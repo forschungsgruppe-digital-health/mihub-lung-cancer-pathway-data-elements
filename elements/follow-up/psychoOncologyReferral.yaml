@@ -22,6 +22,27 @@ value_set:
   - system: snomed-ct
     code: '309625004'
     display: Referral to psychology service
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: '25 Zusätzliche Kontakte (XSD: Modul_Allgemein)'
+  path: '25.1 Kontakt Art = PS (psychoonkologische Beratung), 25.2 Kontakt Status (J, N), 25.3 Kontakt
+    Datum; XSD: Modul_Allgemein/Psychoonkologiekontakt (Datum oder N)'
+  notes: 'Nur näherungsweise: oBDS erfasst den erfolgten Kontakt zur psychoonkologischen Beratung (Datum)
+    bzw. „nein, kein Kontakt“, nicht die Vermittlung. Modul_Allgemein ist optional und hängt an Diagnose-,
+    OP-, ST-, SYST- und Verlaufsmeldung. Feldseite 25.1: https://basisdatensatz.de/feld/336/kontakt-art.
+    Feldnummern nach der oBDS-Feldliste, XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd;
+    die Zuordnung der Feldnummern 25.1–25.3 zu den XML-Elementen steht auf den Feldseiten nicht und ist
+    aus dem Inhalt abgeleitet.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ServiceRequest
+  resource: ServiceRequest
+  path: ServiceRequest.code = SNOMED 309625004; ServiceRequest.authoredOn; ServiceRequest.status; „ja“
+    = Ressource vorhanden
+  notes: FHIR R4 (4.0.1), ohne Profil. MII KDS Onkologie 2026.0.3 hat kein allgemeines Profil für zusätzliche
+    Kontakte (nur das organspezifische mii-pr-onko-mamma-sozialdienst). Der boolesche Wert ergibt sich
+    aus der Existenz einer Vermittlung; ein ausdrückliches „nein“ ist so nicht darstellbar (alternativ
+    Observation.valueBoolean). Der durchgeführte Kontakt als Procedure, vgl. psychoOncologyContact (Hausarzt-Phase).
 care_process:
   trigger: positives Distress-Screening (z. B. Distress-Thermometer) oder anderweitig erkannter psychoonkologischer
     Bedarf im strukturierten Nachsorge-/Verlaufsplan (S3-LL Lungenkarzinom 5.1 Empf. 16.1/16.2); Bedarfsprüfung
@@ -34,7 +55,8 @@ evidence:
     version: 5.1 (Juli 2026, AWMF 020-007OL)
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
     section: 'Empf. 16.1 (EK, geprüft 2026); Empf. 16.2 (EK: Verlaufsplan Stadium IV); Empf. 8.77 (EK,
-      geprüft 2026); Kap. 11 (Verweis auf S3-LL Psychoonkologie)'
+      geprüft 2026; Kap. 8.6.1, NSCLC Stadium IV ohne Indikation zur definitiven Lokaltherapie); Kap.
+      11 (Verweis auf S3-LL Psychoonkologie)'
     recommendation_grade: EK
     evidence_level: n/a
     quote: psychoonkologischen Unterstützung, Sozialberatung bzw. Unterstützung durch Selbsthilfegruppen
@@ -82,7 +104,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -105,8 +126,12 @@ provenance:
     date: '2026-10-15'
     change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): „ja“ bedeutet jetzt erfolgte Vermittlung
       nach festgestelltem Bedarf (nicht nur festgestellter Bedarf). Zudem Leitlinien-Resync, Terminologie-
-      und Mapping-Korrekturen'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      und Mapping-Korrekturen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur
+      auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe
+      2026-12-03); 2026-12-20: Population zu Empf. 8.77 ergänzt (Nachprüfung gegen S3, Onkopedia, S3 Tabak
+      und DKG)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §19
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -136,6 +161,17 @@ provenance:
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 2 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-20'
+    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstelle präzisiert; Nummer, Grad, Seite und Zitat unverändert
+    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.distressThermometerScore.v0.2

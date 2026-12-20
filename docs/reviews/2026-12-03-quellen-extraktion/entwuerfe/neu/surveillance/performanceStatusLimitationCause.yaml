@@ -1,0 +1,141 @@
+id: mihub.lung.surveillance.performanceStatusLimitationCause.v0.1
+uuid: ca0abb9e-89ea-4554-aacb-6337b07796ed
+name: performanceStatusLimitationCause
+label_de: Ursache des eingeschränkten Allgemeinzustands (ECOG)
+definition_de: Angabe, ob ein eingeschränkter Allgemeinzustand nach ECOG durch die Tumorerkrankung oder
+  durch Begleiterkrankungen bedingt ist. Beim SCLC begründet ein krankheitsbedingter ECOG 3 bei disseminierter
+  Progression oder Rezidiv die Indikation zur systemischen Zweitlinientherapie (Onkopedia SCLC Kap. 6.1.2.2).
+phase: surveillance
+tumor_entity:
+- SCLC
+category: befund
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  codings:
+  - system: local-no-standard-binding
+    code: tumor-related
+    display: tumorbedingt (krankheitsbedingt)
+  - system: local-no-standard-binding
+    code: comorbidity-related
+    display: durch Begleiterkrankungen bedingt
+  - system: local-no-standard-binding
+    code: both
+    display: tumorbedingt und durch Begleiterkrankungen
+  - system: local-no-standard-binding
+    code: unclear
+    display: unklar
+  notes: 'Werte tumorbedingt und durch Begleiterkrankungen bedingt aus dem Kandidaten (Onkopedia SCLC:
+    „krankheitsbedingt“); beides und unklar sind ein Vorschlag. Kein Standardcode gefunden (Suche „tumor
+    related“, „disease related“, „comorbid“, „due to“, „performance status“ am MII TermServ, SNOMED CT
+    International 20260701, 2026-12-04). SNOMED CT drückt die Ursache nur nachkoordiniert aus (Attribut
+    42752001 Due to mit der Tumordiagnose, z. B. 363346000 Malignant neoplastic disease, oder der Begleiterkrankung).
+    Die projekt-lokalen Codes sind Platzhalter; Datentyp code mit Bindung example nach der Regel „code-Bindung“
+    der Gesamtprüfung (2026-12-04).'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-allgemeiner-leistungszustand-ecog
+  resource: Observation
+  path: kein Feld; Observation.component (code lokal, valueCodeableConcept) am ECOG-Befund
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Allgemeiner_Leistungszustand_ECOG) legt nur code und
+    value fest; component ist im Profil nicht eingeschränkt. Kein Feld in oBDS 3.1.0 (Allgemeiner_Leistungszustand
+    nur als Wert) und mCODE STU4 (4.0.0, ECOGPerformanceStatus nur als Wert).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.component (code lokal; valueCodeableConcept) in der ECOG-Observation (ecogPerformanceStatusSurveillance)
+  notes: FHIR R4 (4.0.1). Ein Verweis auf die verursachende Erkrankung (Condition) ist über component
+    nicht möglich (value[x] ohne Reference); dafür eine Erweiterung, z. B. die R4-Core-Extension workflow-supportingInfo
+    (wie bei opioidDailyOmme).
+instruction_de: Bei eingeschränktem Allgemeinzustand (ECOG ≥ 2) zum ECOG-Wert angeben, ob die Einschränkung
+  tumorbedingt, durch Begleiterkrankungen bedingt, beides oder unklar ist; vor allem vor der Entscheidung
+  über eine Zweitlinientherapie bei Progression oder Rezidiv.
+constraints_de: Nur zusammen mit einem ECOG-Wert in ecogPerformanceStatusSurveillance und nur bei ECOG
+  ≥ 2 (Vorschlag; die Quelle nutzt die Ursache bei PS 2 und PS 3).
+care_process:
+  trigger: eingeschränkter ECOG-Status (≥ 2) unter Systemtherapie; Progression bzw. Rezidiv vor der Entscheidung
+    über die Zweitlinie
+  frequency_pattern: ad-hoc (je eingeschränktem ECOG-Wert)
+  responsible_role: Onkolog:in
+evidence:
+  guideline_references:
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    section: 'Kap. 6.1.2.2 Systemischer Progress – Zweitlinientherapie (Onkopedia ohne Empfehlungsgrad;
+      Wortlaut: Text mit Handlungsfolge)'
+    locator: Absatz zur disseminierten Progression; Druckfassung S. 29
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    quote: Bei disseminierter Progression bzw. Rezidiv besteht bei Pat. mit ECOG PS 0-2 und mit krankheitsbedingtem
+      ECOG PS 3 die Indikation zu einer systemischen Zweitlinientherapie.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - SCLC
+  - ECOG
+  - Allgemeinzustand
+  - Zweitlinientherapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat performanceStatusLimitationCause,
+      Batch 1; Gesamtprüfung 2026-12-04, Frage ergaenzungen-10)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: keine Standardcodes; 4 projekt-lokale Codes (local-no-standard-binding) nicht prüfbar; Suche
+      nach Standardcodes am Server ohne passenden Treffer
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng5.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstelle, davon 1 mit wörtlichem Zitat aus kandidaten.json
+    report: docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md
+issues:
+- 'G2: Teilangabe von ecogPerformanceStatusSurveillance (surveillance, integer; isPartOf); die Ergänzungskopie
+  ecogPerformanceStatusSurveillance trägt hasPart hierher. Entscheidung ergaenzungen-10 (a) der Gesamtprüfung
+  (2026-12-04).'
+- Kein Standardcode; projekt-lokale Platzhalter (siehe value_set.notes). Die Werte beides und unklar sind
+  ein Vorschlag.
+- Eine therapiebedingte Einschränkung (z. B. Toxizität unter Systemtherapie) nennt die Quelle nicht; ob
+  sie als eigener Wert geführt wird, ist offen.
+- Die Schwelle „eingeschränkt“ (ECOG ≥ 2) ist ein Vorschlag; die Quelle nennt die Ursache bei PS 2 und
+  PS 3.
+- 'Onkopedia SCLC Kap. 6.1.1.4.1.4 (Absatz zu Pat. mit Performance Score 2; Druckfassung S. 24): Bei einer
+  durch Tumorlast bedingten PS-2-Situation ist eine zusätzliche Immuntherapie in der Erstlinie gerechtfertigt.
+  Das betrifft die Ursache vor Therapiebeginn (Phase diagnostics bzw. treatment), nicht die laufende Systemtherapie;
+  ecogPerformanceStatusDiagnostics (Entwurf) hält nur den Wert. Bei Bedarf dort als G1-Element bzw. Komponente
+  anlegen; hier nicht als Fundstelle geführt.'
+- Die Quelle betrifft nur das SCLC; ob die Angabe auch beim NSCLC gebraucht wird (z. B. Therapiewahl bei
+  ECOG 2, platinumEligibility), bei der Freigabe klären.
+- 'Verwandt: comorbidity (primarycare; Begleiterkrankungen), platinumEligibility (Entwurf, treatment).'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.surveillance.ecogPerformanceStatusSurveillance.v0.1

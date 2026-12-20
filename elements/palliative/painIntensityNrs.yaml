@@ -27,6 +27,39 @@ value_set:
     display: Schmerz
   notes: 'ICF-Codes sind nicht verifizierbar: ICF (BfArM) ist auf dem MII TermServ nicht verfügbar (Stand
     2026-10-13); Codes gemäß ICF-Browser belassen.'
+standard_mappings:
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Observation_Pain_Scale_Score
+  resource: Observation
+  path: Observation.code.coding:snomed = SNOMED 1284857008; Observation.valueQuantity (UCUM-Code 1); Observation.category:survey
+  notes: 'KBV-Basisprofile 1.10.0 (kbv.basis; Profildatum 15.10.2026), Profil KBV_PR_Base_Observation_Pain_Scale_Score.
+    category:survey 1..1. code.coding:snomed (0..*; system, version, code und display darin Pflicht) ist
+    EXTENSIBLE an https://fhir.kbv.de/ValueSet/KBV_VS_Base_Pain_Scale_SNOMED_CT gebunden: 1284857008 Numeric
+    Pain Rating Scale score, 443394008 Visual analogue scale pain score, 1144798005 Verbal Rating Scale
+    pain intensity score. Das Slicing von code.coding ist offen, LOINC 72514-3 kann als weiteres Coding
+    mitgeführt werden. value[x] nur Quantity oder CodeableConcept; valueQuantity mit system http://unitsofmeasure.org
+    und code 1, nicht {score}. Der Integerwert des Elements wird zu valueQuantity.value. Das Schema hat
+    keinen eigenen standard-Wert für KBV-Basisprofile, daher other.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-score-instance
+  resource: Observation
+  path: Observation.code = LOINC 72514-3; Observation.valueQuantity (UCUM {score}); Observation.performer
+  notes: 'MII KDS PRO 2026.7.0 (stabil), generische Score-Instanz; ein eigenes NRS-Schmerzprofil gibt
+    es in MII KDS nicht. value[x] erlaubt nur Quantity, CodeableConcept oder string, kein integer. Vorbild
+    im selben Modul: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-promis-29-pain-intensity
+    bildet ein Einzelitem 0–10 als Score-Instanz ab (LOINC 75261-8, durchschnittlicher Schmerz der letzten
+    7 Tage; anderes Item, nicht verwenden). Gilt nur für die Selbsteinschätzung; Fremdeinschätzungen sind
+    keine patientenberichteten Daten.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code = LOINC 72514-3; Observation.valueInteger (0..10); Observation.performer (Patient
+    | RelatedPerson | Practitioner)
+  notes: FHIR R4 (4.0.1). Observation.performer unterscheidet Selbsteinschätzung (Patient) von Fremdeinschätzung
+    (RelatedPerson, Practitioner); siehe offenen Punkt zum Erfassungsmodus. Kein Schmerzprofil in ISiK
+    6.0.0, kein Feld in oBDS 3.1.0, kein Profil in mCODE STU4. Der KBV PIO Überleitungsbogen 1.0.0 (KBV_PR_MIO_ULB_Observation_Pain)
+    bildet nur das Vorliegen von Schmerz ab (SNOMED 406189006 mit kein Schmerz | Schmerz | unbekannt),
+    nicht die Intensität.
 care_process:
   trigger: bei jeder Visite + bei jeder schmerztherapeutischen Maßnahme
   frequency_pattern: per-encounter
@@ -84,7 +117,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -105,8 +137,11 @@ provenance:
   - version: 0.1.1
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -136,6 +171,12 @@ provenance:
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 3 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
 issues:
 - 'Erfassungsmodus kennzeichnen: Selbsteinschätzung (S3-LL Palliativmedizin 3.0, Kap. 10.2, Empf. 10.1,
   EK) vs. Fremdeinschätzung durch Angehörige oder Personal (Empf. 10.2, EK), z. B. über Observation.performer

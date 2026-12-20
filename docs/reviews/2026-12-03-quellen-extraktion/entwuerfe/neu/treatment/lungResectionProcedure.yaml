@@ -1,0 +1,279 @@
+id: mihub.lung.treatment.lungResectionProcedure.v0.1
+uuid: de941202-8601-4887-81ff-f9ad19a7c158
+name: lungResectionProcedure
+label_de: Lungenresektion (Art, OPS-Kode, Datum, Zugang)
+definition_de: Durchgeführte Lungenresektion mit Resektionsverfahren, OPS-Kode, Operationsdatum und Zugangsweg
+  (offen, VATS, RATS). Bezugspunkt für die Frist der adjuvanten Therapie und für mehrere Qualitätsindikatoren.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '173171007'
+    display: Lobectomy of lung
+  - system: snomed-ct
+    code: '173170008'
+    display: Bilobectomy of lung
+  - system: snomed-ct
+    code: '173172000'
+    display: Excision of segment of lung
+  - system: snomed-ct
+    code: '232632009'
+    display: Wedge excision of lung
+  - system: snomed-ct
+    code: '49795001'
+    display: Total pneumonectomy
+  - system: snomed-ct
+    code: '232640003'
+    display: Lobectomy with bronchoplastic procedure
+  - system: snomed-ct
+    code: '116165008'
+    display: Bronchial sleeve resection with pulmonary resection
+  - system: snomed-ct
+    code: '261563006'
+    display: Sleeve pulmonary artery excision
+  - system: ops
+    code: 5-322
+    display: Atypische Lungenresektion
+  - system: ops
+    code: 5-323
+    display: Segmentresektion der Lunge
+  - system: ops
+    code: 5-324
+    display: Einfache Lobektomie und Bilobektomie der Lunge
+  - system: ops
+    code: 5-325
+    display: Erweiterte Lobektomie und Bilobektomie der Lunge
+  - system: ops
+    code: 5-327
+    display: Einfache (Pleuro-)Pneum(on)ektomie
+  - system: ops
+    code: 5-328
+    display: Erweiterte (Pleuro-)Pneum(on)ektomie
+  - system: loinc
+    code: 21938-6
+    display: Surgical approach
+  - system: snomed-ct
+    code: '129236007'
+    display: Open approach
+  - system: snomed-ct
+    code: '262256007'
+    display: Video-assisted thoracoscopic surgery
+  - system: snomed-ct
+    code: '1366218003'
+    display: Thoracoscopic surgery using robotic assistance
+  notes: 'Verfahren: Lobektomie 173171007, Bilobektomie 173170008, Segmentresektion 173172000, Keilresektion
+    232632009, Pneumonektomie 49795001, Manschettenresektion bronchoplastisch 232640003 bzw. 116165008,
+    angioplastisch 261563006. OPS-Gruppen (Version 2026, Viersteller; gemeldet wird der endständige Kode):
+    anatomische Lungenresektion = 5-323 bis 5-328 (QI 10, DKG-Kennzahl 11a), 5-322 atypisch (z. B. Keilresektion).
+    Zugang: LOINC 21938-6 als Beobachtungscode; offen = 129236007 Open approach, VATS = 262256007 (Qualifier),
+    RATS = 1366218003 Thoracoscopic surgery using robotic assistance (Prozedur, Kind von 711364006 Robotic
+    assisted surgery). Für die Konversion zu offen kein Code gefunden. Das Operationsdatum braucht keinen
+    Code (Procedure.performedDateTime). Operationsdatum und Zugang sind Komponenten des Elements (Entscheidung
+    r1-8 a, 2026-12-04).'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP_Typ
+  path: OP/Datum (Feld 13.2); OP/Menge_OPS/OPS/Code und Version (Felder 13.3, 13.4); OP/Intention (Feld
+    13.1)
+  notes: 'oBDS 3.1.0: Pflicht in der Meldung Operation. Ein Feld für den Zugangsweg gibt es nicht.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.code.coding:ops (OPS mit Version); Procedure.performed[x] (performedDateTime); Procedure.extension:Intention
+    (1..1)
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Operation); SNOMED als weiteres Coding. Zugang ohne eigenes
+    Element.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-related-surgical-procedure
+  resource: Procedure
+  path: Procedure.code (SNOMED, extensible); Procedure.performed[x]; Procedure.bodySite mit lateralityQualifier
+  notes: mCODE STU4 (4.0.0), CancerRelatedSurgicalProcedure.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.performedDateTime; Zugang als zusätzliches Coding oder Extension
+  notes: FHIR R4 (4.0.1), ohne Profil; R4 Procedure hat kein eigenes Feld für den Zugangsweg.
+instruction_de: Je Lungenresektion das Verfahren (Lobektomie, Bilobektomie, Segmentresektion, Keilresektion,
+  Pneumonektomie, Manschettenresektion) mit dem endständigen OPS-Kode, das Operationsdatum und den Zugang
+  (offen, VATS, RATS) erfassen.
+care_process:
+  trigger: Lungenresektion bei Lungenkarzinom
+  frequency_pattern: per-procedure
+  responsible_role: Thoraxchirurg:in
+  data_flows:
+  - system: kis
+    actor_role: Thoraxchirurg:in
+    usage_type: capture
+    sector: stationaer
+    notes: OP-Bericht mit OPS-Kode
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: derive
+    sector: stationaer
+    mandatory: false
+    notes: DKG-Kennzahlenbogen Lunge, Kennzahlen 11a (anatomische Resektion, OPS 5-323 bis 5-328) und
+      13 (VATS/RATS)
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: false
+    notes: 'oBDS 3.1.0 Meldung Operation: OP-Datum (13.2), OPS (13.3, 13.4)'
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 10 (neu 2022; Nenner)
+    locator: S. 508
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Alle Patienten mit Erstdiagnose NSCLC IB–IIIA u. kurativer Tumorresektion (anatomische Lungenresektion
+      [OPS-Code 5-323 – 5-328] und R0-Resektion)
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 6 (geprüft 2022; Nenner)
+    locator: S. 506
+    recommendation_grade: A
+    evidence_level: LoE 1a (8.25, 8.27, 8.41), LoE 1b (8.42)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: IIIA1/A2, ECOG 0/1, R0-Resektion und Lymphknotendissektion
+    accessed: '2026-12-03'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 11a [Kennzahl (Zähler/Nenner)]
+    locator: Tabellenblatt KB_Lunge, KN 11a
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: 'Operative Primärfälle mit anatomischer Lungenresektion (OPS: 5-323 bis 5-328, 6-stellig, ausschließlich
+      mit ICD-10 C34)'
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 13 [Kennzahl (Zähler/Nenner)]
+    locator: Tabellenblatt KB_Lunge, KN 13
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Operationen des Nenners, die videothorakoskopisch (VATS) und/ oder Roboter-assistiert (RATS)
+      durchgeführt wurden
+    accessed: '2026-12-04'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.3.2, Empf. 8.14 (modifiziert 2026, Starker Konsens)
+    locator: S. 215
+    recommendation_grade: A
+    evidence_level: '3'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Beim NSCLC im Stadium I soll bei ausreichender kardiopulmonaler Funktion die radikale Resektion
+      als Lobektomie durchgeführt werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.2, Empf. 8.37 (neu 2026)
+    locator: S. 248
+    recommendation_grade: A
+    evidence_level: '3'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: … soll als chirurgisches Verfahren eine anatomische Segmentresektion angestrebt werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.2, Empf. 8.42 (modifiziert 2026, Starker Konsens)
+    locator: S. 251
+    recommendation_grade: A
+    evidence_level: '1'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Die Chemotherapie soll nach Abschluss der Wundheilung innerhalb von 60 Tagen nach Resektion
+      erfolgen.
+    accessed: '2026-12-03'
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    section: Kap. 6.1.1.1 Stadium I-IIA (Very Limited Disease, VLD)
+    locator: Absatz zur Datenbankanalyse zum Ausmaß der Resektion; Druckfassung S. 17
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    quote: Somit sollte bei primärer Operation diese in Form einer Lobektomie mit systematischer Lymphadenektomie
+      erfolgen.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Operation
+  - Lungenresektion
+  - OPS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat lungResectionProcedure, Batch 6; Teile
+      01 Nr. 94, 02 Nr. 20, 02 Nr. 21, 05 Nr. 37, 02 Nr. 22, 07 Nr. 21)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Datum und Zugang als Komponenten; hasPart lymphNodeDissectionExtent)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83, OPS 2026)
+      mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 18 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n5.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 8 Fundstellen, davon 8 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md; docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'G2: Teilangabe des Sammelelements cancerTreatmentHistory (Phase primarycare), das die Operation nur
+  als Therapieart führt; das Sammelelement bleibt.'
+- Datum und Zugang sind Komponenten des Elements (Procedure.performedDateTime bzw. zusätzliches Coding;
+  Entscheidung r1-8 a, 2026-12-04); oBDS 13.2 und die DKG-Kennzahl 13 lesen sie je Operation, ein eigenes
+  Element ist nicht nötig.
+- 'Frist der adjuvanten Chemotherapie (innerhalb von 60 Tagen nach Resektion, Empf. 8.42): abgeleitet
+  aus Operationsdatum und Therapiebeginn, gehört in die Auswertungsschicht.'
+- DKG-Kennzahlen 11b (mindestens 75 anatomische Resektionen je Abteilung) und 12 (broncho-/angioplastische
+  Operationen zu Pneumonektomien) sind Zählwerte je Einrichtung und keine Elemente.
+- oBDS hat kein Feld für den Zugangsweg; ob er aus dem OPS-Kode ableitbar ist, wurde nicht geprüft. Konversion
+  zu offen ist ein Zusatzvorschlag ohne Beleg in der Quelle.
+- 'Verwandt: curativeTreatmentModality (followup) führt OPS 5-323, 5-324 und 5-327 als grobe Modalität.
+  Die Lymphknotendissektion ist ein eigenes Element (lymphNodeDissectionExtent).'
+- 'Weitere Fundstellen nicht aufgenommen (Grenze 8): Empf. 8.9, 8.15, 8.36, 8.40, Onkopedia NSCLC Kap.
+  6.2.1.1 (zwei Stellen); weitere laut Teil 02: Empf. 8.8, 8.35, 8.39.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.lymphNodeDissectionExtent.v0.1

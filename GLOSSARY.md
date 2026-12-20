@@ -117,6 +117,7 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 | **NRT** | Nikotinersatztherapie | Pflaster, Kaugummi, Lutschtablette, Spray, Inhaler | S3-LL Rauchen und Tabakabhängigkeit v3.1 (AWMF 076-006, Langversion 03/2021); ATC N07BA01 |
 | **DiGA** | Digitale Gesundheitsanwendung | BfArM-zugelassene Software-Medizinprodukte; verordnungsfähig nach §33a SGB V | BfArM DiGA-Verzeichnis [diga.bfarm.de](https://diga.bfarm.de/) |
 | **ABC-Schema** | — | Tabakentwöhnungs-Algorithmus: **A**sk – **B**rief advice – **C**essation support | S3-LL Lungenkarzinom v5.1 Empf. 4.3 |
+| **Motivational Interviewing** | Motivierende Gesprächsführung | Gesprächsmethode (Empathie zeigen, Diskrepanzen offenlegen, Zuversicht stärken, Widerstand aufnehmen); sollte Rauchenden mit geringer Änderungsbereitschaft angeboten werden | S3-LL Rauchen und Tabakabhängigkeit v3.1 Empf. 4.1.3.3 (B, S. 52) |
 
 ## 8 Genetische Marker & Molekularpathologie
 
@@ -234,7 +235,7 @@ Australian Palliative Care Phases — übernommen in S3-LL Palliativmedizin Kap.
 | **eRezept** | gematik elektronisches Rezept | DE gesetzliche elektronische Verordnung | gematik.de |
 | **ISiK** | Informationstechnische Systeme im Krankenhaus | gematik FHIR-IGs für KIS/AIS-Primärsysteme; Mapping-Prüfung gegen Paket `de.gematik.isik` 6.0.0 | gematik.de/isik |
 | **KBV MIO** | KBV Medizinisches Informationsobjekt | DE ePA-Module (Patientenkurzakte, Impfpass, Mutterpass, ZahnBonusheft u. a.) | mio.kbv.de |
-| **KDL** | Klinische Dokumentenklassen-Liste (DVMD) | DE-Standard-Klassifikation für klinische Dokumente; verbindlich seit 01.01.2024; OID `urn:oid:1.2.276.0.76.5.451`; auf dem MII TermServ seit 11/2026 nicht mehr abrufbar (Stand 2026-11-25) | DVMD; gemspec.gematik.de/ig/fhir/terminology |
+| **KDL** | Klinische Dokumentenklassen-Liste (DVMD) | DE-Standard-Klassifikation für klinische Dokumente; verbindlich seit 01.01.2024; System-URI `http://dvmd.de/fhir/CodeSystem/kdl` (die OID wechselt je Jahrgang, KDL 2026: `urn:oid:1.2.276.0.76.5.562`); auf tx.fhir.de als KDL 2026.0.0, auf dem MII TermServ als Jahrgang 2025 verfügbar (Stand 2026-12-20; am 2026-11-25 dort nicht abrufbar) | DVMD; gemspec.gematik.de/ig/fhir/terminology |
 | **mCODE** | minimal Common Oncology Data Elements | HL7 FHIR Onkologie IG; aktuell STU4 (~40 Profile in 6 Bereichen) | hl7.org/fhir/us/mcode/ |
 | **SNOMED CT Germany Edition** | Nationale Edition von SNOMED CT für Deutschland (Modul 11000274103) | auf dem MII TermServ als Version 20261115; enthält für einen Teil der Konzepte deutsche Bezeichnungen (z. B. 103735009 „Palliative Versorgung“). Der Katalog referenziert die International Edition 20260701; alle Codes sind auch in der Germany Edition aktiv (Prüfung 2026-11-25) | BfArM (National Release Center); MII TermServ |
 | **OMOP CDM** | Observational Medical Outcomes Partnership Common Data Model | OHDSI; international Versorgungsforschung; mit Onkologie-Extension | ohdsi.github.io/CommonDataModel/ |
@@ -304,6 +305,7 @@ Australian Palliative Care Phases — übernommen in S3-LL Palliativmedizin Kap.
 | **BfArM** | Bundesinstitut für Arzneimittel und Medizinprodukte | Zulassung Arzneimittel/Medizinprodukte; Klassifikations-Herausgeber (ICD, OPS, DiGA) | bfarm.de |
 | **GKV-SV** | GKV-Spitzenverband | Spitzenorganisation der gesetzlichen Krankenkassen | gkv-spitzenverband.de |
 | **DKG** | Deutsche Krebsgesellschaft | Wissenschaftliche Fachgesellschaft Onkologie | krebsgesellschaft.de |
+| **DKG-EB** | Erhebungsbogen der DKG für Lungenkrebszentren und Mesotheliomeinheiten | Anforderungskatalog für die Zertifizierung; hier Version K1 vom 11.12.2026 (Auditjahr 2027). Das Datenblatt (Anlage EB Version K1.1, Datei vom 15.12.2026) enthält die Kennzahlen | onkozert.de/organ/lunge |
 | **DKH** | Deutsche Krebshilfe (Stiftung) | Förderorganisation; Co-Träger Leitlinienprogramm | krebshilfe.de |
 | **AWMF** | Arbeitsgemeinschaft der Wissenschaftlichen Medizinischen Fachgesellschaften | Dachverband; Leitlinien-Register | awmf.org |
 | **DGHO** | Deutsche Gesellschaft für Hämatologie und Medizinische Onkologie | Wiss. Fachgesellschaft; Träger Onkopedia | dgho.de; onkopedia.com |
@@ -318,15 +320,15 @@ Australian Palliative Care Phases — übernommen in S3-LL Palliativmedizin Kap.
 | Kategorie | Verifikation | Anmerkung |
 | --- | --- | --- |
 | ISO-Normen-Nummern (13606/13940/13972/21090/23903) | ✓ verifiziert | Stand: aktuelle Editions im DIN-/ISO-Katalog |
-| OIDs (KDL `1.2.276.0.76.5.451`; ICD-O-3 `2.16.840.1.113883.6.43.1`; MedDRA `2.16.840.1.113883.6.163`) | ✓ verifiziert | offizielle DVMD-/HL7-Registry |
+| System-Kennungen (KDL: URI `http://dvmd.de/fhir/CodeSystem/kdl`, OID je Jahrgang, 2026: `1.2.276.0.76.5.562`; ICD-O-3 `2.16.840.1.113883.6.43.1`; MedDRA `2.16.840.1.113883.6.163`) | ✓ verifiziert 2026-11-28 | Pakete `dvmd.kdl.r4#2026.0.0` und `hl7.terminology.r4#7.5.0`; maßgebliche Tabelle: `scripts/_codesystems.py` |
 | Score-Bereiche (PHQ-9, HADS, Zarit, NRS, EORTC, ECOG, Karnofsky) | ✓ stichprobenartig verifiziert | Zarit per Web-Lookup bestätigt; übrige aus Primärpublikation |
 | RECIST 1.1 (CR/PR/SD/PD/NE) | ✓ verifiziert | Eisenhauer 2009 |
 | CTCAE-Grade 1–5 | ✓ verifiziert | NCI-Standard |
 | LL-Empfehlungs-Verweise (S3-LL Lung v5.1 Juli 2026, Onkopedia NSCLC April 2025 / SCLC August 2026, S3-LL Palliativ v3.0, OCP, AG LONKO, Klein 2026, S3-LL Tabak 3.1; seit 2026-11-25 auch S3-LL Supportive Therapie 2.1, G-BA KFE-RL, STIKO 2026) | ✓ verifiziert (2026-10-13; Zweitprüfung aller Elemente 2026-10-14; Aktualität aller Quellen erneut geprüft 2026-11-25) | Leitlinien-Abgleiche in `docs/reviews/2026-10-13-leitlinien-abgleich/`; Erratum zu den Empfehlungsgraden in `audit-log.md` §13.1 |
-| SNOMED-CT-IDs | ✓ verifiziert (2026-10-13; erneut 2026-10-14/15 und 2026-11-25) | alle Codings per `$lookup` gegen den MII TermServ (SNOMED CT 20260701; 2026-11-25 zusätzlich alle aktiv in der Germany Edition 20261115) — `docs/reviews/2026-10-13-terminologie-verifikation.md`; Anzeigetexte = Server-Displays |
+| SNOMED-CT-IDs | ✓ verifiziert (2026-10-13; erneut 2026-10-14/15 und 2026-11-25) | alle Codings per `$lookup` gegen den MII TermServ (SNOMED CT 20260701; 2026-11-25 zusätzlich alle aktiv in der Germany Edition 20261115; 2026-12-20 Querprüfung an tx.fhir.de, einschließlich der neuen Codes) — `docs/reviews/2026-10-13-terminologie-verifikation.md`; Anzeigetexte = Server-Displays |
 | LOINC-, ICD-10-GM-, OPS-, ATC-, ICD-O-3-Codes | ✓ verifiziert (2026-10-13; erneut 2026-11-25) | MII TermServ (LOINC 2.83, ICD-10-GM/OPS/ATC 2026, ICD-O-3; ICD-10-GM 2026 gilt laut BfArM voraussichtlich bis Ende 2028); Instrumente ohne Code (Distress-Thermometer, Zarit, AKPS, Atemnot-NRS) als `pending-mapping` markiert |
-| KDL-Codes | ⚠ derzeit nicht verifizierbar | 2026-10-13/15 am MII TermServ verifiziert; seit 11/2026 ist die KDL dort nicht mehr abrufbar (Stand 2026-11-25, `docs/audit-log.md` §16) |
-| ICF- und MedDRA-Codes | ⚠ nicht verifizierbar | Codesysteme nicht auf dem MII TermServ (Stand 2026-10-15); ICF gemäß ICF-Browser; MedDRA gegen das MII-ValueSet `mii-vs-onko-nebenwirkung-art` (CTCAE v4.03) geprüft |
+| KDL-Codes | ✓ verifiziert (2026-10-13/15; erneut 2026-12-20) | 2026-12-20 alle 58 Codings an beiden Servern: tx.fhir.de (KDL 2026.0.0) und MII TermServ (KDL 2025; am 2026-11-25 dort nicht abrufbar), `docs/audit-log.md` §19.5 |
+| ICF- und MedDRA-Codes | ⚠ nicht verifizierbar | Codesysteme weder auf dem MII TermServ noch auf tx.fhir.de (Stand 2026-12-20); ICF gemäß ICF-Browser; MedDRA gegen das MII-ValueSet `mii-vs-onko-nebenwirkung-art` (CTCAE v4.03) geprüft |
 | Genetische Marker / Drug-Indications | ✓ aus Onkopedia/NEJM-Primärquellen | Stand der aktuellen Onkologie-Leitfäden |
 | Frequenz-Code-Pattern | ✓ projekt-eigene Konvention | dokumentiert in §11 |
 | Standard-Mapping-Ziele (`standard_mappings`) | ✓ verifiziert (2026-10-14/15) | alle FHIR-Canonicals als StructureDefinition-`url` in den publizierten Paketen (MII KDS, ISiK, KBV, gematik, mCODE, Genomics Reporting); oBDS gegen Feldliste und XSD 3.0.5, 2026-11-25 mit XSD 3.1.0 abgeglichen — `docs/reviews/2026-10-14-zweitpruefung.md`, `docs/audit-log.md` §16 |

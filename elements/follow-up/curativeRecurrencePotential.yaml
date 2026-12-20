@@ -3,15 +3,17 @@ uuid: f12ad8dd-8e22-5545-b94c-2855e39c9ac8
 name: curativeRecurrencePotential
 label_de: Kuratives Potenzial bei Rezidiv / Zweitkarzinom
 definition_de: Tumorboard-Einschätzung, ob bei einem in der Nachsorge detektierten Rezidiv oder Zweitkarzinom
-  ein kurativer Therapieanspruch besteht. Bei „ja“ kann das Nachsorgeintervall auf 6–8 Wochen verkürzt
-  werden (Onkopedia) und die Rezidivdiagnostik (PET-CT, histologische Sicherung) ergänzt werden.
+  ein kurativer Therapieanspruch besteht. Die ergänzende Rezidivdiagnostik (weitere Bildgebung ggf. einschließlich
+  PET-CT und/oder histologische Sicherung) ist schon bei Verdacht auf ein lokalisiertes oder lokal behandelbares
+  Rezidiv fällig (Onkopedia SCLC Kap. 10.2), also vor der Einschätzung. Bei „ja“ kann das Nachsorgeintervall
+  auf 6–8 Wochen verkürzt werden (nur Onkopedia NSCLC Kap. 8.1).
 phase: followup
 tumor_entity:
 - NSCLC
 - SCLC
 category: versorgungsplanung
 datatype: boolean
-cardinality: 0..1
+cardinality: 0..*
 value_set:
   binding_strength: extensible
   standard_binding_status: n/a
@@ -75,14 +77,14 @@ evidence:
   - source: Onkopedia SCLC
     version: Stand August 2026
     url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
-    section: 'Tab. 9 Fußnote (lokalisiertes / lokal behandelbares Rezidiv: weitere Bildgebung ggf. PET-CT
-      und/oder histologische Sicherung); Kap. 6.1.2.1'
+    section: 'Kap. 10.2, Text nach Tab. 9 (lokalisiertes / lokal behandelbares Rezidiv: weitere Bildgebung
+      ggf. PET-CT und/oder histologische Sicherung); Kap. 6.1.2.1'
     recommendation_grade: n/a
     evidence_level: n/a
     quote: Bei neuem Rundherd … kann hier eine nochmalige primäre Resektion erfolgen. … der V.a. ein lokalisiertes
       Rezidiv oder eine evtl. lokal behandelbare Rezidivsituation, ist die Diagnostik durch weitere Bildgebung
       ggf. einschließlich PET-CT und/oder Methoden zur histologischen Sicherung zu ergänzen.
-    accessed: '2026-10-15'
+    accessed: '2026-12-20'
     locator: Onkopedia SCLC Kap. 6.1.2.1; Kap. 10.2 (Absatz nach Tab. 9)
   - source: S3-LL Lungenkarzinom
     version: 5.1 (Juli 2026, AWMF 020-007OL)
@@ -125,7 +127,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
@@ -142,9 +143,13 @@ provenance:
     date: '2026-10-13'
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026)
-      abgeglichen'
+      abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
+      vor); 2026-12-20: Reihenfolge der Rezidivdiagnostik in der Definition korrigiert, 6–8-Wochen-Intervall
+      als Einzelaussage von Onkopedia NSCLC gekennzeichnet, Fundstelle Onkopedia SCLC berichtigt, Kardinalität
+      von 0..1 auf 0..* gelockert (eine Einschätzung je Ereignis, wie recurrenceOrSecondPrimary) (Nachprüfung
+      gegen S3, Onkopedia, S3 Tabak und DKG)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16
+      §16; docs/audit-log.md §17; docs/audit-log.md §19
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -180,6 +185,11 @@ provenance:
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-12-20'
+    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+    scope: cardinality, definition_de, evidence.guideline_references, issues
+    result: Kardinalität gelockert; Definition korrigiert, 1 Fundstelle berichtigt, 1 offener Punkt angepasst
+    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
 issues:
 - '6–8-Wochen-Intervall nur Onkopedia-gestützt: Die Folgeaussage in definition_de („Bei ja kann das Nachsorgeintervall
   auf 6–8 Wochen verkürzt werden“) stammt ausschließlich aus Onkopedia NSCLC Kap. 8.1 (Stand 04/2025),
@@ -188,8 +198,9 @@ issues:
   Empf. 16.7 (EK) = alle 3 Monate in Jahr 1–2, ab Jahr 3 halbjährlich; verkürzte Intervalle (Wiedervorstellung
   alle 3–6 Wochen, CT alle 6–9 Wochen) nur in Empf. 16.9 unter Systemtherapie Stadium IV. Der Onkopedia-Wortlaut
   ist zudem zeitlich ambig (prospektive Eignung für kurative Salvage-Therapie vs. nach Detektion/Salvage).
-  Klinisch zu klären; bis dahin als Onkopedia-Einzelaussage kennzeichnen (betrifft auch followUpInterval,
-  Code Q6-8W-curative-recurrence). UNSICHER: ob die S3-Fassung 11/2022 den Passus enthielt (nicht geprüft).'
+  Klinisch zu klären; bis dahin in definition_de als Einzelaussage von Onkopedia NSCLC gekennzeichnet
+  (betrifft auch followUpInterval, Code Q6-8W-curative-recurrence). UNSICHER: ob die S3-Fassung 11/2022
+  den Passus enthielt (nicht geprüft).'
 - 'Repräsentation von curativeRecurrencePotential (boolean) festlegen. Weder ClinicalImpression.finding
   (nur itemCodeableConcept oder itemReference) noch die MII-Tumorkonferenz (CarePlan) noch oBDS 18/19
   haben ein Feld für den kurativen Anspruch. Optionen: (a) eigene Observation mit valueBoolean und lokalem

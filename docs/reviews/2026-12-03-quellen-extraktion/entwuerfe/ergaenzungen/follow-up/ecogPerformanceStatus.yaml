@@ -1,0 +1,238 @@
+id: mihub.lung.followup.ecogPerformanceStatus.v0.1
+uuid: 23efddf4-86f7-5300-8f5d-cdeae1327f35
+name: ecogPerformanceStatus
+label_de: ECOG Performance Status
+definition_de: Eastern Cooperative Oncology Group Performance Status (0–4). Funktionsstatus zur Risiko-
+  und Therapieabwägung.
+phase: followup
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: integer
+cardinality: 0..1
+value_set:
+  binding_strength: required
+  codings:
+  - system: loinc
+    code: 89262-0
+    display: ECOG Performance Status [Interpretation]
+  - system: snomed-ct
+    code: '423740007'
+    display: ECOG performance status
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 12 Allgemeiner Leistungszustand (in der Verlaufsmeldung 17 bzw. der Diagnosemeldung 5)
+  path: '12.1 Allgemeiner Leistungszustand (XSD: Verlauf/Allgemeiner_Leistungszustand bzw. Diagnose/Allgemeiner_Leistungszustand)'
+  notes: 'Pflichtmeldung gem. § 65c SGB V; im XSD Pflichtfeld der Diagnose- und der Verlaufsmeldung. Allgemeiner_Leistungszustand_Typ:
+    ECOG 0, 1, 2, 3, 4, U (unbekannt) oder Karnofsky 10% bis 100%. Feldseite 12.1: https://basisdatensatz.de/feld/189/allgemeiner-leistungszustand.
+    Feldnummern nach der oBDS-Feldliste, XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd.
+    Abgeglichen mit oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die Landeskrebsregister geplant ab 01.04.2027):
+    diese Felder unverändert gegenüber 3.0.5.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-allgemeiner-leistungszustand-ecog
+  resource: Observation
+  path: 'Observation.valueCodeableConcept.coding:obds (CodeSystem https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-allgemeiner-leistungszustand-ecog:
+    0, 1, 2, 3, 4, U)'
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Allgemeiner_Leistungszustand_ECOG). value[x] 1..1 nur
+    CodeableConcept, valueInteger ist unzulässig; coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-ecog;
+    optional coding:loinc (MII-ConceptMap mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc: 0 → LA9622-2
+    bis 4 → LA9626-3 (diese Codes gibt es in LOINC 2.83 nicht; richtig LA9622-7, LA9623-5, LA9624-3, LA9625-0,
+    LA9626-8, Antwortliste LL529-9; MII TermServ 2026-12-04), U ohne Entsprechung). Observation.code:
+    coding:snomed 1..1 Pattern 423740007 und coding:loinc Pattern 89262-0, also die beiden Codings des
+    Elements. Transformation: Integerwert n → Code ''n''; ''U'' (unbekannt) hat kein Integer-Pendant (siehe
+    offener Punkt zur Abweichung vom MII-Profil).'
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-ecog-performance-status
+  resource: Observation (Profil ECOGPerformanceStatus)
+  path: Observation.valueInteger; Observation.code = LOINC 89247-1 (fix)
+  notes: mCODE STU4 (4.0.0). value[x] ist auf integer eingeschränkt und passt damit zum Datentyp des Elements.
+    Observation.code ist fest LOINC 89247-1; das Element führt LOINC 89262-0 (wie das MII-Profil). Bei
+    einem Export nach mCODE ist der Code umzusetzen.
+constraints_de: Wertebereich 0..4. Bei Sterbephase ggf. nicht erfassbar.
+care_process:
+  trigger: bei jeder Visite
+  frequency_pattern: per-encounter
+  responsible_role: Onkologe
+evidence:
+  guideline_references:
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc
+    section: Kap. 5.6 Allgemeinzustand und Komorbidität — ECOG PS als Standard-Erfassung im onkologischen
+      Kontext
+    recommendation_grade: n/a
+    evidence_level: n/a
+    quote: Der individuelle Allgemeinzustand wird in der Onkologie üblicherweise mit dem ECOG Performance
+      Score (PS) angegeben, der auch bei der Selektion von Pat. für klinische Studien zur Anwendung kommt.
+    accessed: '2026-10-15'
+    locator: Onkopedia NSCLC Kap. 5.6 Allgemeinzustand und Komorbidität
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    section: Tab. 6 (Funktionsstatus — ECOG neben AKPS, ADL, Barthel; Kontext Empf. 5.4, EK, modifiziert
+      2026)
+    recommendation_grade: n/a
+    evidence_level: n/a
+    quote: Bei Patient:innen mit einer nicht-heilbaren Krebserkrankung soll die Komplexität … der Situation
+      durch die Patienten- und Angehörigenbedürfnisse, den Funktionsstatus d. Patient:in und die Krankheitsphase
+      eingeschätzt werden. … 3. Funktionsstatus … Eastern Cooperative Oncology Group (ECOG) [43]
+    accessed: '2026-10-15'
+    locator: S3 Palliativmedizin 3.0 Empf. 5.4 (EK, Starker Konsens, modifiziert 2026), Kap. 5.3; Tab.
+      6, S. 56
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: Empf. 8.80 (Kap. 8.6.1, NSCLC Stadium IV; EK, Starker Konsens, geprüft 2026 — ECOG-Erhebung
+      vor Therapieeinleitung; in Kap. 16 Nachsorge nicht explizit genannt)
+    recommendation_grade: EK
+    evidence_level: n/a
+    quote: Vor Einleitung der Therapie soll der ECOG Performance Status erhoben werden.
+    accessed: '2026-10-15'
+    locator: S3 Lungenkarzinom Kap. 8.6.1, Empf. 8.80 (EK, Starker Konsens, geprüft 2026), S. 288
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.2, Hintergrund und Tab. 19 (ECOG/WHO 0–4)
+    locator: S. 113
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Der Allgemeinzustand eines Patienten und seine Leistungsfähigkeit kann anhand des Karnofsky-Index
+      und des ECOG/WHO Performance Status quantifiziert werden
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste, Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: 'Feld 12.1 Allgemeiner Leistungszustand, Pflicht in Diagnose- und Verlaufsmeldung [Pflichtangabe
+      (XML-Schema 3.1.0: 1..1)]'
+    locator: Feldseite feld/189
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    accessed: '2026-12-04'
+    quote: ECOG oder Karnofsky
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - followup
+  authors:
+  - MiHUB Konsortium AP8 — Datenelement-Erhebung
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.1
+  creation_date: '2026-05-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    date: '2026-05-04'
+    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.1.1
+    date: '2026-10-15'
+    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen; 2026-11-28: Sprachangabe
+      korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt
+      bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-04: Ergänzungen aus der Quellen-Extraktion
+      (Fundstellen Kap. 6.2 Tab. 19, oBDS Feld 12.1; offene Punkte); Gesamtprüfung 2026-12-04 (ECOG bei
+      Erstdiagnose auf den Entwurf ecogPerformanceStatusDiagnostics verwiesen, G1, ergaenzungen-26); Folgerungen
+      aus der Gesamtprüfung (Mapping-Notiz fhir-mii-kds und offener Punkt: LOINC-Antwortcodes der MII-ConceptMap
+      gibt es in LOINC 2.83 nicht, richtige Codes genannt)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §16; docs/audit-log.md §17; docs/audit-log.md §18
+  verification:
+  - date: '2026-10-13'
+    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-10-13-terminologie-verifikation.md
+  - date: '2026-10-14'
+    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
+      Terminologie/Semantik)'
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 5 Änderungen übernommen, 4 Vorschläge verworfen
+    report: docs/reviews/2026-10-14-zweitpruefung.md
+  - date: '2026-10-15'
+    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
+      maschinell geprüft)
+    scope: standard_mappings
+    result: 3 Mapping-Operationen
+    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
+  - date: '2026-10-15'
+    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+    scope: value_set.codings
+    result: 2 OK
+    report: docs/audit-log.md §14.5
+  - date: '2026-10-15'
+    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
+      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+    scope: evidence.guideline_references
+    result: 3/3 Zitate gefunden
+    report: docs/audit-log.md §14.8
+  - date: '2026-11-25'
+    method: Aktualitätsprüfung der Primärquellen und Standards (Leitlinienprogramm Onkologie, Onkopedia,
+      AWMF/G-BA/RKI, basisdatensatz.de) und Abgleich mit neuen bzw. aktualisierten Quellen
+    scope: evidence, value_set, standard_mappings, issues (soweit geändert)
+    result: 1 Änderung(en) übernommen
+    report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 1 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-04'
+    method: Ergänzung aus der Quellen-Extraktion 2026-12-03/04 (KI-Agent mit KI-Gegenprüfung und Gesamtprüfung)
+    scope: evidence.guideline_references, standard_mappings, issues
+    result: 2 Fundstellen mit wörtlichem Zitat; 2 offene Punkte; offener Punkt zu ECOG bei Erstdiagnose
+      auf den Entwurf ecogPerformanceStatusDiagnostics verwiesen (ergaenzungen-26); Hinweis zu den LOINC-Antwortcodes
+      der MII-ConceptMap in Mapping-Notiz und offenem Punkt (am MII TermServ geprüft; Folgerung aus der
+      Gesamtprüfung)
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/e2.md
+issues:
+- 'Abweichung vom MII-Profil mii-pr-onko-allgemeiner-leistungszustand-ecog (MII KDS Onkologie 2025.0.4,
+  2026.0.3, 2027.0.0-ballot.1): Observation.value[x] ist dort CodeableConcept 1..1 mit required-Bindung
+  an mii-vs-onko-allgemeiner-leistungszustand-ecog (Codes 0–4 und U „Unbekannt“; ab 2026.0.3 als Slice
+  coding:obds). Der Mapping-Pfad muss daher Observation.valueCodeableConcept.coding:obds.code statt Observation.valueInteger
+  lauten. Zu klären: datatype integer (0..4) beibehalten und beim Mapping in die Profil-Codes übersetzen
+  oder auf CodeableConcept umstellen und „U“ (unbekannt) zulassen.'
+- 'Trigger „bei jeder Visite“ / per-encounter ist nicht wörtlich leitlinienbelegt: S3-LL Lungenkarzinom
+  5.1, Empf. 8.80 „Vor Einleitung der Therapie“ (NSCLC Stadium IV) und Statement 9.2 (SCLC, ohne Zeitpunkt);
+  S3 Kap. 16 und Onkopedia NSCLC Kap. 8.1, Tab. 12 nennen ECOG für die Nachsorge nicht; OCP Lung Step
+  3.6.1 „should be frequently assessed“ (prätherapeutischer Kontext); S3-LL Palliativmedizin 3.0, Empf.
+  5.3 „regelmäßig“ (Komplexitätseinschätzung). Als Expert:innen-Praxis MiHUB kennzeichnen oder Quelle
+  ergänzen.'
+- 'Ergänzung zum offenen Punkt zur Abweichung vom MII-Profil: Auch oBDS 12.1 erwartet Codes (0 bis 4,
+  U) statt einer Ganzzahl. Mit der Entscheidung über den datatype zugleich festlegen, ob zusätzlich LOINC-Antwortcodes
+  geführt werden (MII-ConceptMap: 0 → LA9622-2, 1 → LA9623-0, 2 → LA9624-8, 3 → LA9625-5, 4 → LA9626-3
+  (diese Codes gibt es in LOINC 2.83 nicht; richtig LA9622-7, LA9623-5, LA9624-3, LA9625-0, LA9626-8,
+  Antwortliste LL529-9; MII TermServ 2026-12-04); für U keine Entsprechung). Die Codings 89262-0 und 423740007
+  des Elements bezeichnen das Merkmal (Observation.code), nicht den Wert.'
+- 'Quellen-Extraktion 2026-12-04 (Teile 01, 03, 07): QI 2, 6, 7, 12 und 14 der S3-LL Lungenkarzinom und
+  die DKG-Kennzahlen 22 und 26 brauchen den ECOG-Wert bei Erstdiagnose bzw. vor Therapiebeginn; Statement
+  9.2 (ST, LoE 2, Kap. 9.2, S. 410) verlangt ihn beim SCLC als Prognosefaktor bei Erstdiagnose. ECOG bei
+  Erstdiagnose: Abgedeckt durch den Entwurf mihub.lung.diagnostics.ecogPerformanceStatusDiagnostics.v0.1
+  (Gesamtprüfung 2026-12-04); Verweis gilt nur, wenn dieser freigegeben wird. QI 2, Kennzahl 26 und Statement
+  9.2 sind deshalb hier nicht als Fundstelle übernommen (Statement 9.2 zitiert der Entwurf baselineLaboratoryPanel
+  der Phase diagnostics). Gleiche Angabe in Phase diagnostics: mihub.lung.diagnostics.ecogPerformanceStatusDiagnostics.v0.1
+  (G1). Gleiche Angabe in Phase surveillance: mihub.lung.surveillance.ecogPerformanceStatusSurveillance.v0.1
+  (G1).'
+- 'Zusatzfundstelle aus Teil 08 der Quellen-Extraktion (ICHOM Lung Cancer Standard Set, Tab. 1 und 2):
+  ECOG bei Diagnose, nach 1 Jahr und danach jährlich; als Beleg für den Erhebungszeitpunkt in der Nachsorge
+  prüfen (offener Punkt zum Trigger).'

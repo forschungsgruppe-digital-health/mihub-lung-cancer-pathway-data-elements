@@ -172,7 +172,7 @@ def to_element(er: dict, flow_rows: list[dict], code_rows: list[dict], today: st
         "creation_date": today,
         "publication_status": "AuthorDraft",
         "publisher": "MiHUB Konsortium AP8",
-        "language": ["de", "en"],
+        "language": ["de"],
         "license": "CC-BY-4.0",
     }
     doc["provenance"] = {

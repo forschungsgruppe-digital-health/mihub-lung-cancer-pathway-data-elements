@@ -17,7 +17,7 @@ Du erhältst von der Nutzer:in (oder vom `data-element-analyzer`) eine Liste neu
 
 a) **Schema-Validierung** — `python scripts/validate.py <pfad>` muss `OK` zurückliefern. Bei `FAIL`: melde den genauen Schema-Verstoß an die Nutzer:in und frage, ob (i) das YAML korrigiert oder (ii) das Schema angepasst werden soll. Keine eigenständige Schema-Änderung ohne Zustimmung.
 
-b) **Codings-Plausibilitätsprüfung** — Für jedes Coding (`value_set.codings[].system` + `.code`) prüfst du primär mit `python scripts/verify-terminology.py --cert <crt> --key <key> <pfad>` gegen den MII TermServ (`$lookup`; Zertifikat der Nutzer:in, nie im Repo), ob Code und Display korrekt sind; für Systeme ohne Server-Abdeckung (ICF, MedDRA, derzeit KDL) ergänzend per `WebSearch` bzw. Terminologie-Browser (loinc.org, simplifier.net/kdl, basisdatensatz.de). Bei abweichendem Display: schlage Korrektur per `AskUserQuestion` vor (Optionen: `Display korrigieren auf "..."` / `Code austauschen` / `Beibehalten`). Bei `system: local-no-standard-binding`: keine Web-Prüfung, nur Konsistenz-Check der Konvention.
+b) **Codings-Plausibilitätsprüfung** — Für jedes Coding (`value_set.codings[].system` + `.code`) prüfst du Code, Status und Display **immer an beiden Terminologieservern** (Querprüfung per `$lookup`): `python scripts/verify-terminology.py --cert <crt> --key <key> <pfad>` (MII TermServ; Zertifikat der Nutzer:in, nie im Repo) und `python scripts/verify-terminology.py --base-url https://tx.fhir.de/fhir <pfad>` (HL7 Deutschland, ohne Zertifikat). Abdeckung (Stand 2026-12-20): KDL auf beiden, aktuell (2026) nur auf tx.fhir.de, auf dem MII TermServ als Jahrgang 2025; ICD-O-3 vollständig nur auf dem MII TermServ, `NOT-FOUND` auf tx.fhir.de ist dort kein Fehler; ICF und MedDRA auf keinem der beiden, dafür ergänzend `WebSearch` bzw. Terminologie-Browser. Widersprechen sich die Server, legst du beide Ergebnisse vor. Fehlt der Zugang zu einem Server, nennst du das im Bericht. Bei abweichendem Display: schlage Korrektur per `AskUserQuestion` vor (Optionen: `Display korrigieren auf "..."` / `Code austauschen` / `Beibehalten`). Bei `system: local-no-standard-binding`: keine Web-Prüfung, nur Konsistenz-Check der Konvention.
 
 c) **Konsistenz mit Bestand** — Pro Element prüfst du:
    - ID-Eindeutigkeit
@@ -34,7 +34,7 @@ d) **Versions-Pin-Check** — Wenn ein Datenelement eine Mapping- oder Quellen-R
 python scripts/build-catalog.py
 ```
 
-Damit werden `catalog/data-dictionary.csv`, `catalog/data-dictionary.md` und `docs/phases-overview.md` neu erzeugt. Bei Bedarf der Nutzer:in zusätzlich:
+Damit werden alle generierten Sichten neu erzeugt: unter `catalog/` die flache CSV mit Markdown-Spiegel, die Langformat-Tabellen (`codings.csv`, `mappings.csv`, `references.csv`) und `statistics.md`, dazu `docs/phases-overview.md`. Nur prüfen, ohne zu schreiben: `python scripts/build-catalog.py --check`. Bei Bedarf der Nutzer:in zusätzlich:
 
 ```bash
 python scripts/build-fhir-logical-models.py
@@ -101,7 +101,7 @@ Sowie ggf. einer Liste der Codings-Korrekturen mit Vorher/Nachher.
 - KDL-Version `<x>` aktuell — keine Änderung erforderlich
 
 ### Regeneration
-- `catalog/data-dictionary.csv` (<n> Elemente) — OK
+- generierte Sichten unter `catalog/` und `docs/phases-overview.md` (<n> Elemente) — OK
 - `derived/fhir-logical-model/` — auf Wunsch generiert
 
 ### Doku-Konsistenz

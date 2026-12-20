@@ -20,6 +20,23 @@ value_set:
   - system: snomed-ct
     code: '105408001'
     display: Spiritual assessment
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct = SNOMED 105408001; Procedure.status; Procedure.performed[x]
+  notes: 'MII KDS Prozedur (Basismodul 2026.0.1). code.coding:sct ist REQUIRED an https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/ValueSet/procedures-sct
+    gebunden (Nachfahren von 71388002 |Procedure|); 105408001 Spiritual assessment (procedure) wird davon
+    subsumiert (SNOMED CT International 20260701). performed[x] 1..1. Vorschlag für das Boolean-Element,
+    analog advanceCarePlanning: true = Procedure mit status completed, false = keine Procedure bzw. status
+    not-done. Die Einwilligungsvorgabe aus constraints_de (Dokumentation nur mit Einverständnis) ist im
+    Profil nicht abbildbar und gehört ins Zugriffskonzept.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.status; Procedure.performed[x]
+  notes: FHIR R4 (4.0.1). Kein spezifisches Profil oder Feld in oBDS 3.1.0, ISiK 6.0.0, KBV-Basisprofilen
+    1.10.0, KBV PIO Überleitungsbogen 1.0.0 und mCODE STU4.
 constraints_de: Dokumentation dieses Ja/Nein-Merkmals sowie spiritueller/existentieller Bedürfnisse und
   erfolgter Interventionen nur mit Einverständnis der Patient:in. Umfang und Personenkreis der Weitergabe
   bzw. Einsichtnahme außerhalb des Betreuungsteams (z. B. in elektronischen Systemen) vorab mit der Patient:in
@@ -81,7 +98,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -104,8 +120,11 @@ provenance:
     date: '2026-10-15'
     change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): Code vom Befund „spirituelles
       Anliegen“ zur Prozedur „Erfassung“; „nein“ bedeutet jetzt „nicht erfasst“. Zudem Leitlinien-Resync,
-      Terminologie- und Mapping-Korrekturen'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      Terminologie- und Mapping-Korrekturen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
+      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
+      Freigabe 2026-12-03)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -135,3 +154,9 @@ provenance:
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 2 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md

@@ -7,7 +7,7 @@ Dieses Dokument bündelt zwei Audit-Funktionen:
 
 Beide Funktionen erfüllen gemeinsam die Audit-Pflicht aus `AGENTS.md` §3 und dienen als operative Evidenz menschlicher Aufsicht im Sinne der EU-AI-Act-Transparenzpflichten (siehe `AI_USAGE.md` §4).
 
-Stand: 2026-11-25 · Iteration v0.2.0 (zuletzt Quellen-Aktualität, §16) · **112 Datenelemente** (51 aus v0.1 + 61 aus Klinik-Erhebungen und Leitlinien-Abgleich 2026-10; siehe §13). Historischer Stand v0.1 (2026-05-04): 51 Datenelemente (44 Erhebungs- + 7 Ergebnis-Artefakte).
+Stand: 2026-12-20 · Iteration v0.2.0 (zuletzt Nachprüfung der Nachsorge-Elemente, §19) · **112 Datenelemente** (51 aus v0.1 + 61 aus Klinik-Erhebungen und Leitlinien-Abgleich 2026-10; siehe §13). Historischer Stand v0.1 (2026-05-04): 51 Datenelemente (44 Erhebungs- + 7 Ergebnis-Artefakte).
 
 ## 1 Vorgehen
 
@@ -810,6 +810,93 @@ Doku: `docs/github-workflow.md` §3 Nr. 3.
 - Bis zum Merge nach `main` gilt dort der alte Stand mit dem Mehrfachkommentar.
 - Nicht dokumentiert ist, ob ein übersprungener Job die Warteschlange der `concurrency`-Gruppe berührt. Ausnahmefall: Ein nicht passendes Label direkt nach einer Bearbeitung könnte die Aktualisierung des Kommentars ausfallen lassen.
 
+**Commit und Push (Auftrag der Maintainer:in, 2026-11-27):** die Änderungen aus §16.9 und §16.10 als ein Commit (`fda8c99`) auf `feat/source-check-2026-11-25`, am selben Tag auf Anweisung gepusht; Draft-PR #33 zeigt ihn als Commit 8, die PR-Beschreibung ist um ihn ergänzt (Freigabe 2026-11-27). Für diese Schritte gilt die ausdrückliche Anweisung anstelle der Regel „keine `git`-Operationen durch Agenten“ (AGENTS.md Nr. 6).
+
+## 17 v0.2.0 (Fortsetzung) — Umsetzung der Nutzbarkeitsprüfung (2026-11-28 bis 2026-12-03)
+
+**Auftrag der Maintainer:in (2026-11-28)**, je Paket der Nutzbarkeitsprüfung vom 2026-11-27 (Bericht `docs/reviews/2026-11-27-nutzbarkeit.md`, bisher nur auf dem lokalen Branch `docs/usability-review-2026-11-27`): 2 vervollständigen · 3 einfachen Vorschlag erarbeiten · 4 im Pfad-Repo prüfen und die Kategorien der Zuordnung hinterfragen · 5 Adresse auf `mihub.digital` anpassen, Verbesserungen vorschlagen bzw. umsetzen · 6 Mappings prüfen und angeben · 7 Lizenzbedingungen prüfen und anwenden · 8 Sprache Deutsch, Alternativen für Zenodo prüfen · 9 und 10 Vorschläge erarbeiten · 11 Skripte korrigieren. Paket 1 (veröffentlichter Stand) war nicht Teil des Auftrags.
+
+**KI-Unterstützung:** Claude Code (Fable 5.2) mit KI-Sub-Agenten. Je Paket ein Agent für Recherche und Entwurf, ein zweiter für die Gegenprüfung; die Änderungen an Skripten, Schema und Doku hat ein eigener Review-Lauf geprüft (§17.8). Keine Person hat die Inhalte fachlich oder rechtlich geprüft. Stand 2026-12-03, vor dem Commit: Alle Änderungen lagen nur im Arbeitsbaum von `feat/source-check-2026-11-25`.
+
+### 17.1 Generierte Sichten (Paket 2)
+
+- `scripts/build-catalog.py` neu gefasst. `catalog/data-dictionary.csv` ist eine flache Sicht mit 33 Spalten (bisher 25): Listenfelder (Codings, Mappings, Quellen) sind vollständig und mit ` | ` getrennt; neu sind `uuid`, `definition_de`, `publication_status` und Zähler. Die bisherigen Spalten mit nur dem ersten Eintrag entfallen (`value_set_system`, `value_set_code_example`, `standard_mapping_primary`, `standard_mapping_resource`, `guideline_source`, `guideline_section`, `recommendation_grade`, `evidence_level`); an ihre Stelle treten die vollständigen Spalten.
+- Neu: `catalog/codings.csv`, `catalog/mappings.csv`, `catalog/references.csv` (Langformat, eine Zeile je Eintrag; das wörtliche Zitat steht nur im YAML) und `catalog/statistics.md` (Kennzahlen).
+- `docs/phases-overview.md`: 10 Spalten; alle Codings, Standards und Quellen je Element in Kurzform (Quellen mit Fundstelle und Empfehlungsgrad), Name als Link auf die YAML, Zeile mit Mapping-Abdeckung je Phase. Die Sammelquelle `andere` erscheint mit dem Kurztitel aus `version`.
+- Doku angepasst: `README.md` („Vollsicht“ und „REDCap-kompatibel“ ersetzt, neue Dateien), `docs/methodology.md` §4.1 und §7, `docs/howto-add-element.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `skills/data-element-validator/SKILL.md`, `docs/releases/v0.2.0-rc.1.md`.
+
+### 17.2 Skripte und CI (Paket 11)
+
+- `scripts/build-catalog.py`: `--help`, `--check` (schreibt nichts, Exit-Code 1 bei Abweichung), `--out DIR`; Reihenfolge der Elemente unabhängig vom Betriebssystem.
+- `scripts/validate.py`: `--help`, Ordner als Argument, Prüfung der Formate `date` und `uuid`, lesbare Meldung bei nicht lesbaren Dateien, Ausgabe immer in UTF-8, Regel zur Sprachangabe (§17.4).
+- `scripts/check-duplicates.py`: Ausgabe immer in UTF-8; Exit-Codes 0 = keine Dublette, 1 = Dublette, 2 = technischer Fehler; die eigene Datei wird aus dem Vergleich ausgenommen (Schritt B6.5 der Anleitung meldete sonst jedes Element als Dublette seiner selbst).
+- `.github/workflows/validate.yml`: Drift-Prüfung über `build-catalog.py --check` (erkennt auch nie eingecheckte Sichten); `docs/github-workflow.md` §3 Nr. 1 entsprechend angepasst.
+- `schemas/TEMPLATE.element.yaml`: Datumsangaben in Anführungszeichen (die Vorlage validierte nach dem Ausfüllen nicht).
+
+### 17.3 Basisadresse und FHIR-Ableitung (Paket 5)
+
+- Basisadresse auf Anweisung der Maintainer:in von `mihub.de` auf `mihub.digital` umgestellt: `$id` des Schemas (`https://mihub.digital/schemas/data-element.schema.json`) und Default `--namespace-base` des FHIR-Generators (`https://mihub.digital/fhir`). Die Domain ist erreichbar (geprüft 2026-11-28); unter der Schema-Adresse liegt noch keine Datei (HTTP 404).
+- `scripts/build-fhir-logical-models.py`: Codes und Einheiten mit Schrägstrich bleiben unverändert (z. B. ICD-O-3 `8140/3`, UCUM `kg/m2`; bisher zu `8140-3`, `kg-m2` verfälscht); Kurztexte für alle Elemente des Logical Model; neue Ausgabe `sushi-config.yaml`; das erzeugte README ist mit dem aktuellen SUSHI-Aufruf neu gefasst; `definition_en` wird ausgegeben; der Generator liest die geschriebenen Codes zurück und bricht bei Abweichung ab. Geprüft mit SUSHI 3.20.0: 0 Fehler, 0 Warnungen (vorher 60 Fehler).
+- Neu `scripts/_codesystems.py`: gemeinsame Tabelle Codesystem-Kürzel → System-URI für FHIR-Generator und `verify-terminology.py`. Geändert im Generator: KDL `http://dvmd.de/fhir/CodeSystem/kdl`, ICD-O-3 `http://terminology.hl7.org/CodeSystem/icd-o-3`, MedDRA `https://www.meddra.org` (bisher OIDs); in `verify-terminology.py`: MedDRA (bisher `…/CodeSystem/mdr`). Beleg: Pakete `dvmd.kdl.r4#2026.0.0` und `hl7.terminology.r4#7.5.0`. `GLOSSARY.md`: KDL-Kennung berichtigt (URI; die OID wechselt je Jahrgang, 2026: `1.2.276.0.76.5.562`). Schema: Beschreibung von `value_set.uri` berichtigt (Beispiel einer ValueSet-URL statt KDL-OID, Verweis auf `scripts/_codesystems.py`).
+- `docs/howto-add-element.md` §C: welcher Schlüssel stabil bleibt (`uuid`, `name`; Ausnahme Major-Sprung).
+- Nicht umgesetzt, als Vorschlag im Prüfbericht: Rolle je Coding (Element, Antwortwert, Kontext), Bezugsrahmen der Kardinalität, Vokabular für `frequency_pattern`, deutsche Anzeigetexte je Coding, CodeSystem für die lokalen Codes (Issue #23), CI-Lauf mit SUSHI.
+
+### 17.4 Sprachangabe (Paket 8)
+
+- `iso13972_metadata.language` in allen 112 Elementen von `[de, en]` auf `[de]` gesetzt (Anweisung der Maintainer:in; Inhalte liegen nur auf Deutsch vor, `label_en` ist in keinem Element gefüllt). Kein Versionssprung: Die 51 veröffentlichten Elemente tragen schon eine noch nicht veröffentlichte Version, die 61 neuen bleiben bei `0.1.0`; der Vermerk steht im letzten Eintrag von `provenance.history`.
+- Schema-Beschreibung, Vorlage, Anleitung und Excel-Import angeglichen; `validate.py` lässt `en` nur zu, wenn die englischen Inhalte gepflegt sind.
+
+### 17.5 Lizenzhinweise (Paket 7)
+
+- `README.md`: Abschnitt „Lizenz und Drittinhalte“ (eigene Lizenzen je Ordner, soweit festgelegt; Hinweise zu LOINC, SNOMED CT, BfArM-Klassifikationen, KDL, MedDRA, UCUM, HL7; wörtliche Zitate sind Zitate nach § 51 UrhG und nicht von CC BY erfasst). Neu `NOTICE.md` (Hinweise je Rechteinhaber mit Quelle, gelesen 2026-11-28). `DISCLAIMER.md` § 8 (DE/EN) ergänzt. `CITATION.cff`: Kommentar zur Lizenzangabe. `.github/scripts/validate-agent-skills.py`: SPDX-Kopf. `.gitattributes`: `NOTICE.md` in der Liste des Release-Archivs.
+- Bewusst nicht gesetzt: jede Aussage über eine vorhandene Lizenz oder Erlaubnis (kein „used by permission“). Als „in Klärung“ gekennzeichnet: SNOMED CT (Affiliate-Lizenz), MedDRA (3 Codings), ATC (11), KDL (58), ICD-O-3/ICF (deutsche Fassungen nur für Deutschland bestimmt; 3 von 4 ICF-Anzeigetexten weichen vom amtlichen Titel ab).
+
+### 17.6 Standard-Mappings (Paket 6)
+
+Geprüft wurden alle Mappings der Phasen Nachsorge, Surveillance und Palliativ, die 15 MII-Mappings ohne Version und 8 Hausarzt-Mappings als Stichprobe (Berichte `docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md`, `06b-mappings-surveillance.md`, `06c-mappings-nachsorge.md`; je Eintrag ID, Ziel, Beleg). Kein vorhandenes Mapping war falsch.
+
+**Freigabe der Maintainer:in (2026-12-03), je Gruppe mit Nennung der Elemente; 118 Änderungen an 115 Einträgen in 70 Elementen (82 neue, 33 geänderte Einträge; bei `patientContactMasterData`, `reasonForEncounter` und `responsiblePrimaryCarePhysician` treffen Versionsangabe und formale Korrektur denselben Eintrag), Mappings 153 → 235:**
+
+| Gruppe | Änderungen | Elemente |
+| --- | --- | --- |
+| formale Korrektur vorhandener Einträge (Profil-URL, eine Ressource je Eintrag, Pfad) | 22 | `abdominalUltrasoundFollowUp`, `advanceDirectiveDocument`, `chestXRayFollowUp`, `consultationModality`, `ctAbdomenFollowUp`, `ctThoraxScan`, `firstFollowUpVisitDate`, `followUpHistoryFinding`, `followUpVisitDate`, `patientContactMasterData`, `petCtFollowUp`, `qualityOfLifeScore`, `reasonForEncounter`, `rehabilitationAndSocialCounselling`, `rehabilitationMeasure`, `responsiblePrimaryCarePhysician`, `screeningProgramEnrolment`, `structuredFollowUpPlan`, `structuredSurveillancePlan`, `survivorshipCarePlan`, `treatmentDecisionDocumentation` |
+| Versionsangabe ergänzt (MII Basis 2026.0.1, Laborbefund 2026.0.3) | 15 | `acuteIntercurrentIllness`, `birthYear`, `bronchoscopyFollowUp`, `cancerDiagnosis`, `comorbidity`, `followUpVisitDate`, `laboratoryTestFollowUp`, `lastPracticeContactDate`, `patientContactMasterData`, `patientName`, `postInductionEvaluationDate`, `reasonForEncounter`, `responsiblePrimaryCarePhysician`, `surveillanceVisit`, `treatmentSideEffectOrComplication` |
+| neues spezifisches Ziel (oBDS 3.1.0, MII KDS, KBV-Basisprofil, KBV PIO Überleitungsbogen) | 37 | `adverseEventCtcae`, `advanceDirectiveDocument`, `brainMriFinding`, `brainMriHighRisk`, `brainMriUnderTherapy`, `ctAbdomenFollowUp`, `ctThoraxFinding`, `ctThoraxScan`, `distressThermometerScore`, `ecogPerformanceStatusSurveillance`, `functionalStatus`, `immuneRelatedAdverseEvent`, `molecularResistanceFinding`, `molecularRetestingCtdna`, `painIntensityNrs`, `petCtFollowUp`, `phq9DepressionScore`, `postTherapyComplication`, `pulmonaryFunctionTest`, `qolEortcQlqC30`, `recistResponse`, `restagingImagingDate`, `symptomAssessmentInstrument`, `systemicTherapyRegimen`, `therapyLineNumber`, `tobaccoCessationCounselling` |
+| generisches Ziel, weil ein eigenes Profil oder Feld für das Merkmal fehlt (21 × FHIR R4, 4 × allgemeines MII-Profil, 1 × ISiK) | 26 | `anxietyHadsScore`, `caregiverBurden`, `caregiverBurdenScore`, `complexityLevel`, `distressThermometerScore`, `dyingPhaseDiagnosed`, `dyspneaIntensityNrs`, `earlyPalliativeReferral`, `followUpInterval`, `functionalStatus`, `illnessPhase`, `painIntensityNrs`, `painType`, `palliativeCareTier`, `phq9DepressionScore`, `psychoOncologyReferral`, `spiritualNeedsAssessment`, `symptomAssessmentInstrument`, `tobaccoCessationCounselling`, `weightChangePercent`, `wishToDie` |
+| Näherung, im Text als solche gekennzeichnet | 7 | `molecularRetestingCtdna`, `postTherapyComplication`, `psychoOncologyReferral`, `rehabilitationAndSocialCounselling`, `restagingImagingDate` |
+| internationales Ziel (mCODE, OMOP, HL7 IPS, HL7 Genomics Reporting) oder generisches FHIR R4 neben einem nationalen Profil (`S19`, `S22`, `S29`) | 11 | `advanceDirectiveDocument`, `ecogPerformanceStatus`, `ecogPerformanceStatusSurveillance`, `functionalStatus`, `molecularRetestingCtdna`, `postInductionEvaluationDate`, `qolEortcQlqC30`, `surveillanceVisit`, `systemicTherapyRegimen`, `therapyLineNumber` |
+
+- Kein Versionssprung (Standard-Mappings sind nicht brechend; howto §C). Je Element: Vermerk im letzten Eintrag von `provenance.history` und ein Eintrag in `provenance.verification` mit Verweis auf den Bericht.
+- Nicht übernommen (15 Einträge, laut Berichten nicht empfohlen): `V01`, `V05`, `V10`, `V14`, `V21`, `V27`, `V31`, `V42` (u. a. Hospiz- und Palliativregister: Datensatzfassung nicht bestätigt), `S07`, `S20`, `Y-11`, `Y-19c`, `Y-27`, `M-14`, `M-15`.
+- Formale Ergänzung über die Bausteine hinaus: bei sechs `fhir-r4-base`-Einträgen der Surveillance (`S06`, `S19`, `S22`, `S27`, `S29`, `S34`) die Core-URL der Ressource als `profile_or_url`, bei dreien (`S19`, `S22`, `S29`) der Hinweis „FHIR R4 (4.0.1), ohne Profil.“ — wie bei den formalen Korrekturen.
+- Reihenfolge der Einträge: unverändert, Neues nach der Hausordnung eingefügt. Nicht umgesetzt, weil eigene Entscheidung: Umsortieren in `treatmentDecisionDocumentation` und `molecularResistanceFinding`.
+- Codings unverändert. Vorgeschlagene neue Codes (z. B. SNOMED `1284857008` für `painIntensityNrs`, MII-Katalogcode für MIDOS2) brauchen erst die Prüfung am MII TermServ.
+- Folge für die Kennzahlen: Jedes der 112 Elemente hat jetzt mindestens einen Mapping-Eintrag; 28 davon nur ein generisches FHIR-R4-Ziel (`catalog/statistics.md`): 18 in Nachsorge, Surveillance und Palliativ, für die am 2026-11-28 kein spezifisches Ziel gefunden wurde, und 10 in der Hausarzt-Phase, die darauf nicht geprüft wurde.
+
+### 17.7 Vorschläge (Pakete 3, 4, 8, 9, 10)
+
+Ohne Umsetzung, je Dokument mit Kurzfassung, Entscheidungen und Belegen unter `docs/reviews/2026-11-28-nutzbarkeit-umsetzung/`: `03-methodik.md` (Methodenteil in acht Schritten, 15 Fragen ans Team), `04-bpmn-bezug.md` (Inventar des Pfad-Repos; Zuordnung als eigene Datei statt als Feld; für `surveillance` und `primarycare` gibt es kein Modell), `07-lizenzen.md` (Bedingungen je Rechteinhaber, Entscheidungen für das Justiziariat), `08-zenodo-sprache.md` (Typ „Dataset“ über `.zenodo.json`, Ergänzungen zu Zenodo), `09-einstieg-recherche.md` (Nutzungsanleitung, Phasen-Glossar, Schlagworte, offene Punkte), `10-datenschutz-pflege.md` (Datenschutz-Merkmale, Daten Dritter, Prüfregel, DISCLAIMER).
+
+### 17.8 Prüfungen
+
+- `validate.py` 112/112 OK; `build-catalog.py --check`: alle 7 Sichten aktuell; `validate-agent-skills.py` OK; SUSHI 3.20.0 ohne Fehler.
+- Review der Änderungen an Skripten, Schema und Doku durch vier KI-Prüfer mit je einem Gegenprüfer: 34 bestätigte Befunde, alle eingearbeitet (u. a. Sortierung unter Windows, unabhängige Code-Prüfung im FHIR-Generator, unerfüllbare Sprachregel, Datumsangaben der Vorlage, Exit-Codes).
+- Recherche: 9 Entwürfe, 8 davon mit Gegenprüfung jeder Angabe (Paket 9 ohne). Mapping-Listen zweimal gegen Berichte, YAML und Schema geprüft, Probelauf auf Kopien vor dem Schreiben.
+
+### 17.9 Offene Punkte
+
+1. Abschnitt, Elemente und Berichte verweisen aufeinander: `docs/reviews/2026-11-28-nutzbarkeit-umsetzung/` und `NOTICE.md` müssen mit eingecheckt werden.
+2. Schema unter `https://mihub.digital/schemas/data-element.schema.json` ablegen oder weiterleiten (derzeit HTTP 404).
+3. ICF: Die System-URI `http://fhir.de/CodeSystem/bfarm/icf` ist nicht gegen ein Paket belegt; HL7 Terminology nennt `http://hl7.org/fhir/sid/icf` (4 Codings in 3 Elementen).
+4. `definition_en` fehlt im Schema (das Logical Model kennt `definitionEn`); Entscheidung der Maintainer:in.
+5. Lizenz für `schemas/`, `templates/`, `skills/`, `.github/` und Konfigurationsdateien festlegen; Rechtsfragen aus §17.5 an das Justiziariat.
+6. `AI_USAGE.md`: Modell Fable 5.2 und die Läufe vom 2026-11-27/28 nachtragen (Lauf des `ai-usage-curator`); Liste der generierten Sichten dort angleichen.
+7. Glossar: neue Kürzel aus den Mappings und Lizenzhinweisen (z. B. MTB, PRO, SPDX, GPS) nach Rückfrage ergänzen (Regel 5).
+8. `docs/go-public-checklist.md` nennt noch den README-Abschnitt „Lizenz“.
+9. Paket 1 der Nutzbarkeitsprüfung (veröffentlichter Stand auf `main` und Zenodo) ist unbearbeitet.
+10. Offene Punkte der Elemente nachziehen (Freigabe je Element): Diese Texte nennen ein Mapping als fehlend oder offen, das seit 2026-12-03 eingetragen ist: `adverseEventCtcae`, `brainMriFinding`, `ctThoraxFinding`, `qualityOfLifeScore` (Mapping-Teil erledigt, Datentyp offen), `qolEortcQlqC30` (`value_set.notes`). Bei `followUpHistoryFinding` verlangt der offene Punkt Encounter in `resource`; der Eintrag nennt seit der formalen Korrektur nur noch Observation.
+11. Die 10 Hausarzt-Elemente mit nur generischem FHIR-R4-Ziel sind nicht auf ein spezifisches Standard-Ziel geprüft; 8 dieser Einträge haben keine `notes`.
+
 **Commit (Auftrag der Maintainer:in, 2026-11-27):** die Änderungen aus §16.9 und §16.10 als ein Commit auf `feat/source-check-2026-11-25`; nicht gepusht, Draft-PR #33 zeigt ihn erst nach dem Push. Für diesen Schritt gilt die ausdrückliche Anweisung anstelle der Regel „keine `git`-Operationen durch Agenten“ (AGENTS.md Nr. 6).
 
 ## 18 Vorbereitung der Phase `screening` (Datenelement-Erhebung)
@@ -839,3 +926,81 @@ Je Gruppe ermittelte ein Agent die Codes am MII TermServ, ein zweiter die Profil
 2. ~~Codes gegen den MII TermServ prüfen~~ → erledigt 2026-10-15 (§18.3); offen bleiben die 61 lokalen Platzhalter (Konzeptbedarf).
 3. DPIA-Berührungspunkte (Einwilligungen, Portal-Selbstauskunft, Rückkanal aus der Abklärung) vor der Aufnahme der Gruppen G5/G11/G12 klären.
 4. Befunde am BPMN-Screeningmodell (Dossier, Abschnitt 8.4) an die Modellierer:innen des Pfad-Repositorys geben.
+
+## 19 v0.2.0 (Fortsetzung) — Nachprüfung der Nachsorge-Elemente, Merge der offenen PRs (2026-12-20)
+
+**Auftrag der Maintainer:in (2026-12-20):** Nachsorge-Elemente nochmals gegen DKG, Onkopedia und die S3-Leitlinien (Lungenkarzinom, Tabak) prüfen; offene Punkte, Issues und PRs zeigen; Korrekturen einzeln vorlegen; alle offenen PRs in `dev` mergen. **KI-Unterstützung:** Claude Code (Opus 5.5) mit KI-Sub-Agenten, je Gruppe ein Agent für Prüfung bzw. Entwurf und einer für die Gegenprüfung. Keine Person hat die Inhalte klinisch geprüft.
+
+### 19.1 Ergebnis der Prüfung
+
+Die Stände der geprüften Quellen sind aktuell; die S3-LL Rauchen und Tabakabhängigkeit 3.1 ist seit 31.12.2025 abgelaufen und in Überarbeitung. Nicht geprüft sind die im Bericht genannten weiteren Quellen. Neu gegenüber dem bisherigen Stand sind der DKG-Erhebungsbogen K1 (11.12.2026) und das Datenblatt K1.1 (Datei vom 15.12.2026). Von 68 Befunden wurden 38 bestätigt, 28 teilweise bestätigt und 2 widerlegt: 46 an 20 bestehenden Elementen, 11 Lücken, 9 an nicht freigegebenen Entwürfen. Bericht mit allen Befunden: `docs/reviews/2026-12-20-nachsorge-nachpruefung.md`.
+
+### 19.2 Freigegebene Änderungen je Element
+
+Je Element einzeln vorgelegt und von der Maintainer:in freigegeben (24 von 24, 2026-12-20); Nr. 23 und 24 sind Geschwister-Elemente anderer Phasen mit demselben Fehler. Keine Änderung ist brechend, IDs und Versionen bleiben gleich (howto §C).
+
+| Nr. | Element | Änderung | weiter offen |
+| --- | --- | --- | --- |
+| 1 | `recurrenceOrSecondPrimary` | Kardinalität 0..1 → 0..* mit Datum je Ereignis; Zweitkarzinom jeder Entität mit Verweis auf `cancerDiagnosis`; S3-Fundstelle in Empfehlung (EK) und Hintergrundtext geteilt; DKG-EB 10.6.1 und 10.3.2 neu | Aufteilung in eigene Elemente und Lokalisation (Issue #31); eigener Wert für das regionäre Lymphknotenrezidiv; Zählregeln der DKG-Kennzahlen 1b/1c nicht aufgenommen |
+| 2 | `postTherapyComplication` | Definition um bleibende oder anhaltende Toxizitäten der Systemtherapie erweitert und gegen irAE und CTCAE-Ereignisse abgegrenzt; Code 767659008 neu; Onkopedia-Fundstellen ergänzt, 6–24 Monate neutral gefasst | Ototoxizität (275482009) und Nierenschaden (53556002) als Werte; Zuordnung zur auslösenden Therapie (Issue #29) |
+| 3 | `brainMriHighRisk` | Label „Schädel-MRT in der Nachsorge“; anlassbezogene MRT (Verdacht; SCLC LD vor Resektion des Primärtumors) in Definition und Trigger; S3 Empf. 9.37 neu | Raster für Mischtumoren und SCLC mit PCI; Zuständigkeit für die MRT nach alleiniger Radiochirurgie |
+| 4 | `tobaccoCessationCounselling` | Trigger um Folgekontakte nach Rauchstopp erweitert; Bupropion mit Code 719509001; Statusregel angeboten/durchgeführt/abgelehnt (Festlegung des Projekts); 3 Fundstellen neu, Seiten ergänzt | Motivational Interviewing als Wert; eigenes Element für die Phase `treatment` |
+| 5 | `curativeTreatmentModality` | Wert 1255831008 (zielgerichtete Therapie) nur als Komponente neben lokaler Therapie; S3 Empf. 8.21, 8.46–8.48 und 8.69 neu | Zählt eine noch laufende Systemtherapie zur abgeschlossenen kurativen Therapie? |
+| 6 | `curativeRecurrencePotential` | Kardinalität 0..1 → 0..* (eine Einschätzung je Ereignis); Rezidivdiagnostik schon bei Verdacht; 6–8 Wochen nur Onkopedia NSCLC Kap. 8.1; Fundstelle „Text nach Tab. 9“ | 6–8-Wochen-Intervall klinisch klären (bestand schon) |
+| 7 | `distressThermometerScore` | Kardinalität 0..1 → 0..*; Visitenraster als Festlegung des Projekts gekennzeichnet | Bezugsrahmen der Kardinalität (katalogweit, §17.3) |
+| 8 | `ecogPerformanceStatus` | Kardinalität 0..1 → 0..*; LOINC-Antwortcodes LA9622-7 bis LA9626-8 berichtigt | Datentyp gegenüber dem MII-Profil (bestand schon) |
+| 9 | `smokingStatus` | Definition: „ehemals“ gilt zum Zeitpunkt der Erhebung; DKG-EB 2.1.2 neu | Konsummenge und -zeiten; Produktart des Tabakrauchens |
+| 10 | `petCtFollowUp` | Trigger und Definition: PET-CT vor Resektion des persistierenden oder progredienten Primärtumors (SCLC LD); Fundstellen berichtigt; Verweis `dependsOn` auf `curativeRecurrencePotential` entfernt, weil das PET-CT schon bei Rezidivverdacht und damit vor der Einschätzung liegt | – |
+| 11 | `ctThoraxScan` | Trigger nach dem Wortlaut von S3 Empf. 16.6; „einmalig“ entfernt | – |
+| 12 | `prophylacticCranialIrradiationStatus` | Trigger: Einteilung VLD/LD und PCI nach operierter LD; S3 Empf. 9.11 neu; Empf. 9.26 auf S. 443 berichtigt; S3-Aussage zur MRT nach PCI ergänzt | T1–2 N1 (Stadium IIB): VLD oder LD? |
+| 13 | `rehabilitationMeasure` | Trigger: Operation, Strahlentherapie, medikamentöse Tumortherapie, auch kombiniert | – |
+| 14 | `pulmonaryFunctionTest` | „(6–24 Monate)“ als Ende des Pneumonitis-Risikos aus der Frequenz gestrichen | – |
+| 15 | `laboratoryTestFollowUp` | Hinweis und Fundstelle: Tumormarker auch in der Rezidivdiagnostik nicht routinemäßig (S3 Kap. 6.2, S. 113) | – |
+| 16 | `brainMriFinding` | gebündelte S3-Fundstelle geteilt: Empf. 9.26 (A, LoE 2) als eigene Referenz | – |
+| 17 | `dlcoPercentPredicted` | Fundstelle Onkopedia NSCLC Kap. 6.2.2.1 neutral gefasst | – |
+| 18 | `psychoOncologyReferral` | Geltungsbereich von S3 Empf. 8.77 ergänzt | – |
+| 19 | `ctThoraxFinding` | nur offener Punkt | Befund vor Durvalumab ohne Wert für lokale Progression (Entscheidung D43) |
+| 20 | `brainMetastasisRiskProfile` | nur offener Punkt | kleinzellige Karzinome und Mischtumoren bei tumor_entity NSCLC |
+| 21 | `firstFollowUpVisitDate` | nur offener Punkt | Bezugsdatum der 8-Wochen-Frist |
+| 22 | `rehabilitationAndSocialCounselling` | nur offener Punkt | Rehabilitations-Information vor Therapieende; Sozialdienstberatung bei Rezidiv (Kennzahl 6) |
+| 23 | `ecogPerformanceStatusSurveillance` | LOINC-Antwortcodes in der Mapping-Notiz berichtigt | – |
+| 24 | `laboratoryResultsReport` | Hinweis: Tumormarker auch in der Rezidivdiagnostik nicht empfohlen | – |
+
+Bilanz: 3 Codings ergänzt (434 → 437), 13 Quellenangaben mehr (339 → 352), 10 offene Punkte mehr (125 → 135), 4 Kardinalitäten gelockert, 1 Verweis ergänzt, 1 Verweis entfernt. Den Verweis in `petCtFollowUp` (Nr. 10) hat erst die Gegenprüfung nach der Übernahme gefunden; die Maintainer:in hat das Entfernen am 2026-12-20 gesondert freigegeben. Zu §13.8 Nr. 4 (MRT nach PCI): Die S3 nennt im Hintergrundtext zum ED-SCLC (Kap. 9.6.3.1, S. 443), dass sich nach PCI regelmäßige Schädel-MRT erübrigen; für SCLC LD mit PCI bleibt das Raster offen (`brainMriHighRisk`).
+
+### 19.3 Merge der offenen PRs
+
+Auf Anweisung der Maintainer:in, Umfang „nur PR-Stand“: #15 (`8aa6012`), #33 (`3bc542d`) und #16 (`aed1424`) in `dev` gemergt, Branches erhalten, `main` unverändert. Die Konflikte von #16 sind nach Issue #27, Option 1, gelöst (Commit `767b6a4`): Screening-Glossar §22, Screening-Abschnitt im Audit-Log §18. Für keinen der PRs gab es eine Review auf GitHub; die klinische Review steht aus. Die Änderungen aus §17, aus diesem Abschnitt und der Arbeitsstand der Quellen-Extraktion (§20) folgen mit einem eigenen PR gegen `dev`, auf Anweisung der Maintainer:in vom selben Tag. Beim Zusammenführen mit #16 sind beide Seiten erhalten: Phase `screening` neben `diagnostics` und `treatment`, Codesystem-Kürzel `dicom-dcm`, `radlex` und `ncit` in `scripts/_codesystems.py`, §18 vor §19; Erhebungsmappe und Sichten neu erzeugt.
+
+### 19.4 Doku
+
+`GLOSSARY.md`: DKG-EB (§17) und Motivational Interviewing (§7), je mit Freigabe. Die neue Quelle DKG-EB und die Zähler in `README.md`, `docs/methodology.md` (§9 und Iterations-Log) und `docs/releases/v0.2.0-rc.1.md`; SNOMED-Stand in `README.md` und `NOTICE.md`; generierte Sichten neu erzeugt. `docs/phases-overview.md` und `catalog/statistics.md` zeigen jetzt auch die im Schema angelegten, noch leeren Phasen `diagnostics` und `treatment`.
+
+**Terminologiequelle:** Die Maintainer:in hat tx.fhir.de am 2026-12-20 als weitere Quelle bestimmt, die Verankerung im Repo freigegeben und die Querprüfung jedes Codes an beiden Servern zur Regel gemacht. Eingetragen in den Skills `data-element-validator` und `data-element-analyzer`, `AGENTS.md`, `CONTRIBUTING.md`, `docs/howto-add-element.md` (B6.6), `docs/methodology.md` (§2 Nr. 4, §9, Iterations-Log), `README.md`, `GLOSSARY.md` (KDL, §18), den Release-Notes und der Hilfe von `scripts/verify-terminology.py` (nur Text, kein geändertes Verhalten).
+
+### 19.5 Prüfungen
+
+- `validate.py` 112/112 OK; `build-catalog.py --check`: alle 7 Sichten aktuell.
+- Zitate der 34 Nachsorge-Elemente und der 2 Geschwister-Elemente maschinell geprüft: 108 gefunden, darunter alle neuen; 15 ohne Textfassung; 3 nicht wörtlich gefunden (unverändert; 2 S3-LL Palliativmedizin, weil nur die Kurzversion vorlag, 1 Onkopedia NSCLC wegen der Tabellentrennung).
+- Neue Codes 767659008, 1255831008 und 719509001 am MII TermServ geprüft (SNOMED CT International 20261201): vorhanden, aktiv, in der erwarteten Hierarchie.
+- Gegenprüfung nach der Übernahme (2 KI-Agenten, nur lesend): Die 24 Dateien entsprechen der Freigabe. Gefundene Fehler in der Doku sind korrigiert; der Vermerk in `postTherapyComplication` nennt jetzt auch die neutral gefassten 6–24 Monate.
+- **Querprüfung aller 437 Codings** am MII TermServ (SNOMED CT International 20261201, LOINC 2.83, ICD-10-GM/OPS/ATC 2026, ICD-O-3, KDL 2025) und an `https://tx.fhir.de/fhir` (HL7 Deutschland, öffentlich; SNOMED CT Germany Edition 20261115, LOINC 2.83, ICD-10-GM/OPS/ATC 2026, KDL 2026.0.0): 390 an beiden vorhanden und aktiv, 9 ICD-O-3-Codes nur am MII TermServ (auf tx.fhir.de unvollständig), 31 lokal, 7 an keinem der beiden prüfbar (ICF 4, MedDRA 3); kein Code fehlt oder ist inaktiv, jeder Anzeigetext entspricht dem eines Servers. **Die KDL ist auf dem MII TermServ wieder abrufbar** (§16: am 2026-11-25 nicht), als Jahrgang 2025; alle 58 KDL-Codings stimmen an beiden Servern überein.
+
+### 19.6 Offene Punkte
+
+1. Lücken ohne Element (Bericht, Abschnitt 2), am wichtigsten Vitalstatus und Tumorstatus in der Nachsorge; entscheiden zusammen mit der Quellen-Extraktion.
+2. Entwürfe der Quellen-Extraktion an DKG-Erhebungsbogen K1 und Datenblatt K1.1 anpassen (46 Dateien zitieren noch ältere Fassungen) und die 9 Korrekturen aus Abschnitt 3 des Berichts einarbeiten.
+3. `screeningProgramEnrolment`: KFE-RL-Fundstelle auf `source: G-BA KFE-RL` umstellen (Wert kommt mit PR #16 ins Schema; Freigabe je Element); danach Issue #27 schließen.
+4. MII melden: Die ConceptMap `mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc` (MII KDS Onkologie 2026.0.3) führt LOINC-Antwortcodes mit falschen Prüfziffern.
+5. Die 228 Entwürfe und Kopien der Quellen-Extraktion nennen `docs/audit-log.md` §18 als ihren Abschnitt. Diese Nummer trägt auf `dev` die Phase `screening`: bei der Übernahme auf §20 umstellen.
+6. Elf Ergänzungskopien der Quellen-Extraktion beruhen auf dem Stand vor dieser Nachprüfung: `brainMriFinding`, `curativeTreatmentModality`, `distressThermometerScore`, `ecogPerformanceStatus`, `ecogPerformanceStatusSurveillance`, `postTherapyComplication`, `prophylacticCranialIrradiationStatus`, `psychoOncologyReferral`, `recurrenceOrSecondPrimary`, `rehabilitationAndSocialCounselling`, `smokingStatus`. Vor der Übernahme die Änderungen aus §19.2 dort nachziehen, sonst gehen sie verloren.
+7. `AI_USAGE.md`: zusammen mit §17.9 Nr. 6 auch den Lauf vom 2026-12-20 und tx.fhir.de als Prüfwerkzeug nachtragen (Lauf des `ai-usage-curator`).
+8. Issue #19 (KDL nicht mehr auf dem MII TermServ) ist durch die Querprüfung erledigt und kann geschlossen werden; Entscheidung der Maintainer:in.
+
+## 20 Quellen-Extraktion (2026-12-03/04) — Arbeitsstand, nicht freigegeben
+
+**Auftrag der Maintainer:in (2026-12-03):** Für die Lungenkrebsversorgung relevante Datenelemente aus S3-Leitlinien, Onkopedia, Früherkennungs-Regelungen, Tumordokumentation und internationalen Quellen extrahieren. **KI-Unterstützung:** Claude Code (Opus 5.5) mit KI-Sub-Agenten und KI-Gegenprüfung; keine klinische Review.
+
+**Stand:** 451 Kandidaten aus acht Teilen, daraus 186 Entwürfe neuer Elemente und 42 Ergänzungen bestehender Elemente. Die Maintainer:in hat am 2026-12-04 über Zuschnitt und Regeln entschieden (`10-gesamtpruefung/01-entscheidungen.md`), die Entwürfe selbst aber **nicht freigegeben**; die Fragen D1–D86 und F1–F5 (`10-gesamtpruefung/03-offene-punkte.md`) sind offen. Am Datenbestand unter `elements/` wurde nichts geändert. Im Schema sind die Phasen `diagnostics` und `treatment` angelegt, noch ohne Elemente.
+
+**Ablage:** Am 2026-12-20 auf Wunsch der Maintainer:in als Arbeitsstand unter `docs/reviews/2026-12-03-quellen-extraktion/` aufgenommen; die `README.md` dort nennt, was vor einer Übernahme zu tun ist.

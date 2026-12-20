@@ -1,0 +1,215 @@
+id: mihub.lung.treatment.responseAfterChemoradiotherapy.v0.1
+uuid: 8dfc789f-269e-40ae-b3d7-7768eed24b23
+name: responseAfterChemoradiotherapy
+label_de: Ansprechen nach definitiver Radiochemotherapie
+definition_de: 'Beurteilung des Tumoransprechens nach Abschluss einer definitiven (kurativ intendierten)
+  Radiochemotherapie: Remission, kein Progress oder Progress. Voraussetzung für die Konsolidierung beim
+  NSCLC Stadium III und die prophylaktische Schädelbestrahlung beim SCLC Limited Disease.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '260415000'
+    display: Not detected
+  - system: snomed-ct
+    code: '268910001'
+    display: Patient's condition improved
+  - system: snomed-ct
+    code: '359746009'
+    display: Patient's condition stable
+  - system: snomed-ct
+    code: '271299001'
+    display: Patient's condition worsened
+  - system: snomed-ct
+    code: '709137006'
+    display: Patient condition undetermined
+  notes: 'Wertebereich wie recistResponse (mCODE ConditionStatusTrendVS, SNOMED CT): komplette Remission
+    = 260415000 Not detected, partielle Remission = 268910001 Patient''s condition improved, keine Veränderung
+    (NC bzw. SD) = 359746009 Patient''s condition stable, Progress = 271299001 Patient''s condition worsened,
+    nicht beurteilbar = 709137006 Patient condition undetermined. Begriffe der QI und Empfehlungen: „Remission“
+    (QI 15, Empf. 9.17) = 260415000 oder 268910001; „ohne Progress“ (QI 13, Empf. 8.68) = 260415000, 268910001
+    oder 359746009; „Progress“ = 271299001. Komponenten (Regel Zuschnitt): Datum der Beurteilung (Observation.effectiveDateTime;
+    oBDS 17.1) und Methode (z. B. CT-Thorax).'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Verlauf_Typ (Meldung Verlauf)
+  path: Menge_Meldung/Meldung/Verlauf/Untersuchungsdatum_Verlauf (17.1); Verlauf/Gesamtbeurteilung_Tumorstatus
+    (17.2)
+  notes: 'XSD „3.1.0 vom 14.10.2026“: Gesamtbeurteilung V Vollremission, T Teilremission, K keine Änderung
+    (NC), P Progression, D divergentes Geschehen, B klinische Besserung (MR), R Vollremission mit residualen
+    Auffälligkeiten, Y Rezidiv, U Beurteilung unmöglich, X fehlende Angabe. Abbildung: 260415000 → V,
+    268910001 → T, 359746009 → K, 271299001 → P, 709137006 → U.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-verlauf
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.effectiveDateTime; Observation.focus
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Verlauf): valueCodeableConcept extensible an mii-vs-onko-verlauf-gesamtbeurteilung
+    (V, T, K, P, D, B, R, Y, U, X); focus 1..1 auf die Primärtumor-Condition. Die ConceptMap mii-cm-onko-verlauf-gesamtbeurteilung-sct
+    bildet alle fünf Werte auf andere SNOMED-Codes ab als dieses Element: V 550991000124107, T 551001000124108,
+    K 260388006, P 419835002, U 385432009 (am MII TermServ aktiv, SNOMED CT International 20260701).'
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-disease-status
+  resource: Observation (CancerDiseaseStatus)
+  path: Observation.valueCodeableConcept; Observation.effectiveDateTime
+  notes: 'mCODE STU4 (4.0.0): valueCodeableConcept preferred an ConditionStatusTrendVS (die vier Zustandsbefunde,
+    ohne 260415000).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.effectiveDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Nach Abschluss einer definitiven Radiochemotherapie das Ansprechen mit Datum beurteilen.
+  Grundlage für die Konsolidierung beim NSCLC Stadium III (ohne Progress) und die prophylaktische Schädelbestrahlung
+  beim SCLC Limited Disease (Remission). Das Ansprechen nach neoadjuvanter Therapie vor der Operation
+  erfasst postInductionRestaging, das Ansprechen unter Systemtherapie im Verlauf recistResponse (surveillance).
+constraints_de: Nur nach definitiver Radiochemotherapie, nicht nach neoadjuvanter Therapie.
+care_process:
+  trigger: Abschluss einer definitiven Radiochemotherapie (NSCLC Stadium III, SCLC Limited Disease)
+  frequency_pattern: once-per-treatment-completion
+  responsible_role: Onkolog:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: Nenner von QI 13 (ohne Progress) und QI 15 (Remission).
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    notes: oBDS-Meldung Verlauf (17.1, 17.2).
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 13 (neu 2022; Nenner)
+    locator: S. 509
+    recommendation_grade: A
+    evidence_level: 1b
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Alle Patienten nach definitiver Radiochemotherapie ohne Progress
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 15 Prophylaktische Schädelbestrahlung bei SCLC T3-4 N0-1 M0 und T1-4
+      N2-3 M0 (neu 2022; Nenner)
+    locator: S. 513
+    recommendation_grade: A
+    evidence_level: '1a (Tab. 45; Empf. 9.17: 1)'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Alle Patienten mit SCLC in den Tumorstadien T3-4 N0-1 M0 und T1-4 N2-3 M0 (Limited disease)
+      und Remission nach Chemo-Strahlentherapie
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.4, Empf. 8.68 (geprüft 2026, Starker Konsens)
+    locator: S. 274
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Patienten mit NSCLC Stadium III nach definitiver Radiochemotherapie ohne Progress, die keine
+      typische aktivierende EGFR-Mutation (del 19, L858R) aufweisen …
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 9.5.2.4, Empf. 9.17 (evidenzbasiert, geprüft 2026, Konsens)
+    locator: S. 427
+    recommendation_grade: A
+    evidence_level: '1'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Bei allen Patienten mit SCLC Stadium III mit Remission nach Abschluss der Chemo-Strahlentherapie
+      soll eine prophylaktische Schädelbestrahlung angeboten werden.
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.1.4.4 Stadium IIIA4, Stadium IIIB (ohne Empfehlungsgrad; Wortlaut: Text mit Handlungsfolge)'
+    locator: dritter Absatz; Druckfassung S. 30
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+    quote: Der definitiven Radiochemotherapie folgt Durvalumab für 1 Jahr als konsolidierende Immuntherapie
+      bei Pat. ohne Krankheitsprogress, ohne Zeichen einer Pneumonitis und mit einer PD-L1-Expression
+      ≥1 %, siehe Kapitel 6.1.4.3.
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Radiochemotherapie
+  - Ansprechen
+  - Konsolidierung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat responseAfterChemoradiotherapy, Batch
+      7; Gesamtprüfung 2026-12-04, Frage ergaenzungen-16)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 5 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 5 Fundstellen, davon 5 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng1.md
+issues:
+- 'Gleiche Angabe in Phase surveillance: mihub.lung.surveillance.recistResponse.v0.2 (G1). Dort das Ansprechen
+  unter Systemtherapie im Verlauf, hier die einmalige Beurteilung nach definitiver Radiochemotherapie
+  (Gesamtprüfung ergaenzungen-16 a: eigenes Element in treatment nach G1); Fundstellen und Code-Zuordnung
+  aus dem offenen Punkt der Kopie übernommen.'
+- Doppelerfassung mit ctThoraxFinding (followup; CT-Thorax vor Durvalumab nach Empf. 16.6) klären (Gesamtprüfung
+  ergaenzungen-16).
+- 'Abgrenzung: postInductionRestaging (treatment) gilt nur nach neoadjuvanter Therapie vor der Operation;
+  currentTumorStatus (primarycare) und postInductionEvaluationDate (surveillance) berühren die Angabe
+  ebenfalls.'
+- Die QI nennen kein Kriteriensystem (RECIST 1.1 oder klinische Beurteilung). Die SNOMED-Codes sind Zustandsbefunde,
+  keine Ansprechkategorien (offener Punkt in recistResponse); die MII-ConceptMap nutzt für alle fünf Werte
+  andere Codes (siehe Mapping MII KDS).
+- QI 13 und QI 15 sind Kennzahlen der Auswertungsschicht; ihre Nenner brauchen zusätzlich Stadium und
+  PD-L1-Expression (QI 13) bzw. TNM (QI 15).
+- 'Fundstellen nicht übernommen: S3-LL Lungenkarzinom 5.1, Kap. 16.3, Empf. 16.6 (S. 497; CT-Thorax zum
+  Ausschluss einer Progression vor Durvalumab; stützt die Untersuchung, nicht dieses Element; in ctThoraxScan
+  zitiert); Kap. 8.5.4, Empf. 8.69 (S. 274; Osimertinib-Konsolidierung; stützt das Regime, nicht das Ansprechen);
+  Onkopedia NSCLC Kap. 6.1, Abb. 4, Fußnote 4 (Druckfassung S. 22; nur Legende der Abkürzungen CR, PR,
+  NC); QI 13 und QI 15 je ein zweites Mal (doppelt).'
+- Beim SCLC Stadium III folgt bei fehlendem Progress die Durvalumab-Erhaltung (S3-LL Empf. 9.18, in systemicTherapyRegimenTreatment
+  zitiert).
+- 'Lesart der Kardinalität je Linie/Serie: GLOSSARY §21, eigene Freigabe offen'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.chemoradiotherapySequence.v0.1

@@ -1,0 +1,143 @@
+id: mihub.lung.treatment.tumorBoardGuidelineDeviation.v0.1
+uuid: f33234fd-88e0-4df5-ab18-6c015e30fc3c
+name: tumorBoardGuidelineDeviation
+label_de: Abweichung der Tumorboard-Entscheidung von der Leitlinie (mit Begründung)
+definition_de: Angabe, ob die Entscheidung des Tumorboards von der gültigen Leitlinie abweicht (ja, nein,
+  unbekannt), mit Begründung. Die Quelle verlangt Begründung und Dokumentation im Tumorboardprotokoll.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '373066001'
+    display: 'Yes'
+  - system: snomed-ct
+    code: '373067005'
+    display: 'No'
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+  notes: 'Wert (Abweichung von der Leitlinie): ja = 373066001 Yes, nein = 373067005 No, unbekannt = 261665006
+    Unknown, gleiches Muster wie tumorBoardRecommendationDeviation (Entscheidung r1-3 a, 2026-12-04).
+    Die Begründung ist eine Komponente (Freitext); Gründe laut Hintergrundtext (S. 502): Alter, Komorbiditäten,
+    wirtschaftliche Aspekte (keine Werteliste der Quelle). Suche am MII TermServ (SNOMED CT International
+    20260701, 2026-12-04) nach „guideline“, „clinical guideline“, „deviation from“, „protocol deviation“,
+    „non-standard treatment“: kein Konzept für die Abweichung von einer Leitlinie (Observation.code offen).
+    oBDS 19.2 und MII statusReason (J/N/U) erfassen nur die Abweichung auf Wunsch der Patient:in.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tumorkonferenz (Tumorkonferenz_Typ)
+  path: oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/Tumorkonferenz/Therapieempfehlung/Abweichung_Patientenwunsch
+    (Feld 19.2; JNU_Typ)
+  notes: 'Nur teilweise: deckt allein die Abweichung auf Wunsch der Patient:in ab. Das Schema hat kein
+    Element für die Abweichung von der Leitlinie oder ihre Begründung.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: 'CarePlan.activity:obds.detail.statusReason (required mii-vs-onko-therapieabweichung: J, N, U;
+    nur Patientenwunsch); Begründung in CarePlan.note'
+  notes: MII KDS Onkologie 2026.0.3; kein Feld für die Leitlinienabweichung.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept (ja, nein, unbekannt); Observation.component bzw. Observation.note
+    (Begründung); Observation.focus (CarePlan der Tumorkonferenz)
+  notes: FHIR R4 (4.0.1), ohne Profil; ein eigener Observation.code fehlt (siehe value_set.notes).
+instruction_de: Bei jeder Tumorboard-Entscheidung angeben, ob sie von der gültigen Leitlinie abweicht
+  (ja, nein, unbekannt); bei ja die Begründung als Komponente erfassen und im Tumorboardprotokoll festhalten
+  (Empf. 17.2). Therapiemodifikationen zum Vorteil der Patient:in im Einzelfall (Empf. 17.4) ebenfalls
+  hier erfassen und begründen.
+constraints_de: Die Abweichung von der eigenen Empfehlung der Tumorkonferenz im späteren Verlauf steht
+  in tumorBoardRecommendationDeviation.
+care_process:
+  trigger: jede Tumorkonferenz mit Therapieempfehlung
+  frequency_pattern: ad-hoc
+  responsible_role: Thorax-Onkologisches Tumorboard
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 17, Empf. 17.2 (geprüft 2026, Starker Konsens)
+    locator: S. 501
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Abweichende Therapieentscheidungen sollen im Tumorboardprotokoll begründet und dokumentiert
+      werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Empf. 17.4 (konsensbasiert, geprüft 2026, Starker Konsens)
+    locator: Kap. 17, S. 501
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Deshalb sollten, entsprechend der individuellen Behandlungssituation, Therapiemodifikationen
+      zum Vorteil des Patienten vorgenommen werden können.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Tumorboard
+  - Leitlinienabweichung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat tumorBoardGuidelineDeviation, Batch
+      1; Teile 02 Nr. 2, 01 Nr. 89, 03 Nr. 54)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Datentyp CodeableConcept mit ja/nein/unbekannt wie tumorBoardRecommendationDeviation; Begründung
+      als Komponente)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md; docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md;
+      docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung der ergänzten Codings am MII TermServ (SNOMED CT International 20260701)
+      mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: '3 Codes geprüft (ergänzt: ja, nein, unbekannt), Anzeigetexte vom Server übernommen'
+    report: docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/r1.md
+issues:
+- 'G2: Teilangabe des Sammelelements tumorBoardDecision (primarycare, Freitext); das Sammelelement bleibt
+  unverändert, die Teilangabe ist ein eigenes Element mit isPartOf (Entscheidung der Maintainer:in 2026-12-04).
+  Phase treatment laut Zuweisung 2026-12-04 (Kandidat: primarycare).'
+- 'Datentyp: Der Kandidat nennt boolean + Text. Nach Entscheidung r1-3 a (2026-12-04) wie tumorBoardRecommendationDeviation
+  ja/nein/unbekannt als CodeableConcept, die Begründung als Komponente (Entscheidung r1-8 a); kein eigenes
+  Element, weil kein Register- oder Kennzahlfeld die Begründung einzeln braucht.'
+- 'Codes offen: kein Standardcode für die Leitlinienabweichung; keine Werteliste der Gründe.'
+- 'Abgrenzung zu tumorBoardRecommendationDeviation entschieden (r1-3 a, 2026-12-04): zwei Elemente, weil
+  Bezug (Leitlinie bzw. Konferenzempfehlung), Zeitpunkt und Meldeweg verschieden sind; gleiches Muster.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1

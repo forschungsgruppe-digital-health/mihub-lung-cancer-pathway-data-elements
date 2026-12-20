@@ -30,6 +30,30 @@ value_set:
     10061229, Pneumonitis 10035742, Confusion 10010300 (Grad 5 in v4.03 vorhanden, ab v5.0 gestrichen).
     In CTCAE v6.0 ist ''Lung infection'' gestrichen und durch ''Pneumonia'' (10035664) ersetzt; 10035664
     ist nicht im v4.03-basierten MII-ValueSet enthalten. CTCAE-Begriffe sind MedDRA-LLT-basiert.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 15 Nebenwirkungen von Strahlentherapie oder systemischer Therapie (Meldung SYST bzw. ST)
+  path: '15.2 Nebenwirkungen nach CTCAE Art: SYST/Nebenwirkungen/Menge_Nebenwirkung/Nebenwirkung/Art (MedDRA_Code
+    oder Bezeichnung) mit Version (15.3) und Grad (15.1)'
+  notes: 'Pflichtmeldung gem. § 65c SGB V. Feldseite 15.2: https://www.basisdatensatz.de/feld/206/nebenwirkungen-nach-ctcae-art.
+    XML-Schema oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die Landeskrebsregister geplant ab 01.04.2027),
+    https://www.basisdatensatz.de/xml/oBDS_v3.1.0.xsd, Nebenwirkung_Typ: Die Art wird nur für Einzelereignisse
+    ab Grad 3 gemeldet (MedDRA_Code 8-stellig oder Bezeichnung als Freitext); bei Grad ≤ 2 entfällt die
+    Art, gemeldet wird nur Grad_maximal2_oder_unbekannt. Die MedDRA-Codes des Elements passen ohne Umsetzung
+    in MedDRA_Code. Version (15.3): 4, 4.03, 5.0, 6.0 oder Sonstige. Der Grad ist das Element adverseEventCtcaeGrade.
+    Für Strahlentherapie analog ST/Nebenwirkungen.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event
+  resource: AdverseEvent
+  path: AdverseEvent.event.coding:meddra
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Nebenwirkung_Adverse_Event). AdverseEvent.event 1..1
+    MS; event.coding ist REQUIRED an mii-vs-onko-nebenwirkung-art gebunden, Slice coding:meddra 0..1 (System
+    https://www.meddra.org). In 2026.0.3 schließt dieses ValueSet das gesamte MedDRA ein. In 2027.0.0-ballot.1
+    liegt die Bindung am Slice coding:meddra und umfasst nur noch die MedDRA-Codes der CTCAE v4.03 (10035664
+    Pneumonia fehlt); neu sind dort der Slice coding:snomed und die Extension ctcaeVersion. Pflichtangaben
+    des Profils, die andere Elemente liefern: seriousness 1..1 (Element adverseEventCtcaeGrade) und suspectEntity
+    1..* (auslösende Therapie als Procedure bzw. MedicationStatement).'
 care_process:
   trigger: bei jedem Kontakt unter Therapie
   frequency_pattern: per-encounter
@@ -85,7 +109,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -109,9 +132,11 @@ provenance:
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
       Abgleich 2026-11-25: value_set.uri auf NCI-Seite „CTCAE and AE Reporting“ (CTCAE v6.0) umgestellt;
       offener Punkt zur CTCAE-Version an oBDS 3.1.0 angepasst; Quelle ergänzt: S3-LL Supportive Therapie
-      bei onkologischen PatientInnen 2.1 – Kap. 13.1.2.2, Hintergrundtext, S. 637'
+      bei onkologischen PatientInnen 2.1 – Kap. 13.1.2.2, Hintergrundtext, S. 637; 2026-11-28: Sprachangabe
+      korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt
+      bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16
+      §16; docs/audit-log.md §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -148,6 +173,12 @@ provenance:
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 3 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 2 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
 issues:
 - 'CTCAE-Version je Ereignis mitführen: MII KDS Onkologie 2027.0.0-ballot.1 (Extension mii-ex-onko-nebenwirkung-ctcae-version,
   required gebunden; in 2026.0.3 noch nicht enthalten) kennt nur die CTCAE-Versionen 4, 4.03, 5.0 und

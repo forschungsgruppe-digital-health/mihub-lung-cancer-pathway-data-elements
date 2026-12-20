@@ -60,6 +60,8 @@ def load_schema_enums(schema_path: Path = SCHEMA_PATH) -> dict[str, list[str]]:
 
 PHASE_LAYMEN: dict[str, str] = {
     "Krebsfrüherkennung / LDCT-Screening": "screening",
+    "Diagnostik und Staging": "diagnostics",
+    "Therapieplanung und Therapie (Tumorkonferenz, OP, Bestrahlung, Systemtherapie)": "treatment",
     "Onkologische Nachsorge (kurativ behandelt)": "followup",
     "Verlaufsbeobachtung / Surveillance (unter Systemtherapie)": "surveillance",
     "Palliativversorgung": "palliative",

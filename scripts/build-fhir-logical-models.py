@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Generator: YAML-Datenelemente → FHIR Logical Model (FSH-Form).
 
 Projekt-agnostisch wiederverwendbar: das eingebettete Schema (BaseDataElement
@@ -23,8 +24,16 @@ Aufruf:
       --namespace-base https://example.org/data-elements/fhir \\
       --title "MyProject Data Element Specification"
 
+Was die Ausgabe ist: ein Meta-Modell der Katalogeinträge (je Datenelement eine Instanz von
+BaseDataElement), kein klinisches Datenmodell und keine FHIR-Profile. Nicht abgebildet sind
+care_process.data_flows, das wörtliche Zitat (quote), das Prüfdatum (accessed) und der Fundort
+nicht öffentlicher Quellen (locator) sowie provenance.origin, provenance.history und
+provenance.verification.
+
 Erzeugte Struktur:
   <out>/
+  ├── README.md                        ← Hinweise + SUSHI-Aufruf
+  ├── sushi-config.yaml                ← minimale SUSHI-Konfiguration (FSHOnly)
   ├── _schema/
   │   ├── base-data-element.fsh        ← Logical Model
   │   └── codesystems-valuesets.fsh    ← CodeSystems + ValueSets
@@ -35,14 +44,20 @@ Erzeugte Struktur:
 
 Voraussetzungen:
   pip install pyyaml
-  (FHIR-Validierung optional via Sushi — nicht hier integriert.)
+  (Kompilieren optional mit SUSHI, siehe das erzeugte README.md — nicht hier integriert.)
+
+Der Generator liest am Ende die erzeugten Code- und Einheiten-Zeilen zurück und vergleicht sie
+mit den YAML-Werten (Exit-Code 1 bei Abweichung, leerem Code oder Leerraum am Rand).
 """
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 import yaml
+
+from _codesystems import SYSTEM_URL as _SYSTEM_URL
 
 ROOT = Path(__file__).resolve().parent.parent
 ELEMS = ROOT / "elements"
@@ -112,10 +127,10 @@ Characteristics: #can-be-target
 * standardMapping 0..* BackboneElement "Mappings auf etablierte Standards"
 * standardMapping.standard 1..1 code "Standard-Identifier"
 * standardMapping.standard from StandardsVS (required)
-* standardMapping.profileOrUrl 0..1 uri
-* standardMapping.resource 0..1 string
-* standardMapping.path 0..1 string
-* standardMapping.notes 0..1 string
+* standardMapping.profileOrUrl 0..1 uri "Canonical-URL des Profils oder URL der Spezifikation"
+* standardMapping.resource 0..1 string "Ressource bzw. Abschnitt im Zielstandard"
+* standardMapping.path 0..1 string "Pfad bzw. Feld im Zielstandard"
+* standardMapping.notes 0..1 string "Hinweise zum Mapping (Version, Abweichungen)"
 
 // --- Anwendungshinweise --------------------------------------------
 * instructionDe 0..1 markdown "Erfassungs-/Interpretationshinweis"
@@ -123,52 +138,52 @@ Characteristics: #can-be-target
 
 // --- Versorgungsprozess --------------------------------------------
 * careProcess 0..1 BackboneElement "Bezug zum Versorgungsprozess"
-* careProcess.trigger 0..1 string
-* careProcess.frequencyPattern 0..1 string
-* careProcess.responsibleRole 0..1 string
+* careProcess.trigger 0..1 string "Auslöser der Erhebung"
+* careProcess.frequencyPattern 0..1 string "Erhebungsfrequenz (Muster laut Glossar)"
+* careProcess.responsibleRole 0..1 string "Verantwortliche Rolle"
 
 // --- Evidenz -------------------------------------------------------
 * evidence 0..1 BackboneElement "Evidenzbasis"
 * evidence.guidelineReference 0..* BackboneElement "Leitlinien-/Quellen-Referenz"
-* evidence.guidelineReference.source 1..1 code
+* evidence.guidelineReference.source 1..1 code "Quelle (Leitlinie, Erhebung, andere)"
 * evidence.guidelineReference.source from GuidelineSourceVS (extensible)
-* evidence.guidelineReference.version 0..1 string
-* evidence.guidelineReference.section 0..1 string
-* evidence.guidelineReference.recommendationGrade 0..1 code
+* evidence.guidelineReference.version 0..1 string "Version bzw. Stand der Quelle"
+* evidence.guidelineReference.section 0..1 string "Abschnitt, Empfehlung oder Tabelle"
+* evidence.guidelineReference.recommendationGrade 0..1 code "Empfehlungsgrad"
 * evidence.guidelineReference.recommendationGrade from RecommendationGradeVS (extensible)
-* evidence.guidelineReference.evidenceLevel 0..1 string
-* evidence.guidelineReference.url 0..1 uri
+* evidence.guidelineReference.evidenceLevel 0..1 string "Evidenzlevel in der Notation der Quelle"
+* evidence.guidelineReference.url 0..1 uri "URL der Quelle"
 
 // --- ISO 13972 Metadaten ------------------------------------------
 * metadata 1..1 BackboneElement "ISO 13972 Metadaten"
-* metadata.type 0..1 code
+* metadata.type 0..1 code "ISO 13972 Typ des Elements"
 * metadata.type from Iso13972TypeVS (required)
-* metadata.keyword 1..* string
-* metadata.author 1..* string
-* metadata.endorsingAuthority 1..1 string
-* metadata.versionNumber 1..1 string
-* metadata.creationDate 1..1 date
-* metadata.publicationDate 0..1 date
-* metadata.expirationDate 0..1 date
-* metadata.nextRevisionDate 0..1 date
+* metadata.keyword 1..* string "Schlagwort"
+* metadata.author 1..* string "Autor:in bzw. Autorengruppe"
+* metadata.endorsingAuthority 1..1 string "Verantwortende Stelle"
+* metadata.versionNumber 1..1 string "Version des Datenelements (SemVer)"
+* metadata.creationDate 1..1 date "Erstellungsdatum"
+* metadata.publicationDate 0..1 date "Veröffentlichungsdatum"
+* metadata.expirationDate 0..1 date "Ablaufdatum"
+* metadata.nextRevisionDate 0..1 date "Datum der nächsten Überprüfung"
 * metadata.publicationStatus 1..1 code "ISO 13972 PublicationStatus (alle 8 Werte)"
 * metadata.publicationStatus from Iso13972PublicationStatusVS (required)
-* metadata.publisher 1..1 string
-* metadata.language 1..* code
-* metadata.license 0..1 string
+* metadata.publisher 1..1 string "Herausgeber"
+* metadata.language 1..* code "Sprache der Inhalte (ISO 639-1)"
+* metadata.license 0..1 string "Lizenz (SPDX-Kennung)"
 
 // --- Provenance ----------------------------------------------------
 * provenance 1..1 BackboneElement "Bearbeitungs-Audit"
-* provenance.createdBy 1..1 string
-* provenance.reviewer 0..* string
-* provenance.gitCommit 0..1 string
+* provenance.createdBy 1..1 string "Erstellt von"
+* provenance.reviewer 0..* string "Reviewer:in"
+* provenance.gitCommit 0..1 string "Git-Commit der Fassung"
 
 // --- Issues + Beziehungen ------------------------------------------
 * issue 0..* markdown "Offene Diskussions-/Reviewpunkte"
 * relatedElement 0..* BackboneElement "Beziehung zu anderen Datenelementen"
-* relatedElement.relation 1..1 code
+* relatedElement.relation 1..1 code "Art der Beziehung"
 * relatedElement.relation from RelationVS (required)
-* relatedElement.target 1..1 string
+* relatedElement.target 1..1 string "ID des Ziel-Datenelements"
 '''
 
 VALUESETS_FSH = '''// =====================================================================
@@ -184,16 +199,15 @@ CodeSystem: PhasesCS
 Id: phases
 Title: "Care Pathway Phases"
 * ^url = "{NAMESPACE_BASE}/CodeSystem/phases"
-* ^version = "0.1.0"
 * ^status = #draft
 * ^content = #complete
+* #diagnostics "Diagnostik und Staging"
+* #treatment "Therapieplanung und Therapie (kurativ und palliativ intendiert)"
 * #followup "Onkologische Nachsorge nach kurativer Therapie"
 * #surveillance "Verlaufsbeobachtung unter Systemtherapie"
 * #palliative "Palliativversorgung"
 * #primarycare "Hausärztliche Versorgung / sektorenübergreifende Basisdaten"
 * #screening "Krebsfrüherkennung (Lungenkrebs-Früherkennung mittels Niedrigdosis-CT)"
-* #diagnostics "Diagnostik & Staging (geplant)"
-* #treatment "Therapie kurativ + palliativ (geplant)"
 * #rehabilitation "Rehabilitation (geplant)"
 * #transition "Sektorenübergang (geplant)"
 
@@ -419,20 +433,13 @@ Id: relation-vs
 # Mapping-Tabellen YAML → FHIR-Codes
 # ============================================================================
 
-SYSTEM_URL = {
-    "snomed-ct": "http://snomed.info/sct",
-    "loinc": "http://loinc.org",
-    "icd-10-gm": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
-    "icd-o-3": "urn:oid:2.16.840.1.113883.6.43.1",
-    "icf": "http://fhir.de/CodeSystem/bfarm/icf",
-    "ops": "http://fhir.de/CodeSystem/bfarm/ops",
-    "atc": "http://fhir.de/CodeSystem/bfarm/atc",
-    "ucum": "http://unitsofmeasure.org",
-    "meddra": "urn:oid:2.16.840.1.113883.6.163",
-    "hl7-v3": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
-    "kdl": "urn:oid:1.2.276.0.76.5.451",
-    "local-no-standard-binding": "{NAMESPACE_BASE}/CodeSystem/local-no-standard-binding",
-}
+# Codesystem-Kürzel → System-URI: gemeinsame Tabelle mit verify-terminology.py (scripts/_codesystems.py).
+# Die URI der projekt-lokalen Codes hängt von der Namespace-Basis ab und wird in main() gesetzt.
+SYSTEM_URL = dict(_SYSTEM_URL)
+SYSTEM_URL["local-no-standard-binding"] = "{NAMESPACE_BASE}/CodeSystem/local-no-standard-binding"
+
+# Werte, die in den generierten CodeSystems (BindingStatusCS, RecommendationGradeCS) anders heißen
+ENUM_CODES = {"n/a": "n-a"}
 
 GUIDELINE_SOURCE_CODES = {
     "S3-LL Lungenkarzinom": "s3-ll-lungenkarzinom",
@@ -467,10 +474,18 @@ def fsh_str(s) -> str:
 
 
 def fsh_code(s) -> str:
+    """FSH-Code, unverändert (z. B. ICD-O-3 '8140/3', UCUM 'kg/m2'); mit Leerraum in Anführungszeichen."""
     if s is None:
         return "#unknown"
-    s = str(s).strip().replace("/", "-")
+    s = str(s).strip()
+    if any(ch.isspace() for ch in s) or '"' in s:
+        return '#"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
     return f"#{s}"
+
+
+def fsh_enum(s) -> str:
+    """Code aus einem der generierten CodeSystems; 'n/a' heißt dort 'n-a'."""
+    return fsh_code(ENUM_CODES.get(str(s).strip(), s) if s is not None else s)
 
 
 # ============================================================================
@@ -506,6 +521,8 @@ def render_instance(doc: dict) -> str:
     if doc.get("label_en"):
         out.append(f"* labelEn = {fsh_str(doc['label_en'])}")
     out.append(f"* definitionDe = {fsh_str(definition)}")
+    if doc.get("definition_en"):
+        out.append(f"* definitionEn = {fsh_str(doc['definition_en'])}")
     out.append(f"* phase = {fsh_code(doc['phase'])}")
     for i, te in enumerate(doc.get("tumor_entity", []) or []):
         out.append(f"* tumorEntity[{i}] = {fsh_code(te)}")
@@ -522,7 +539,7 @@ def render_instance(doc: dict) -> str:
         out.append("// --- ValueSet binding ---")
         out.append(f"* valueSet.bindingStrength = {fsh_code(vs.get('binding_strength', 'example'))}")
         sb = vs.get("standard_binding_status", "mapped")
-        out.append(f"* valueSet.standardBindingStatus = {fsh_code(sb)}")
+        out.append(f"* valueSet.standardBindingStatus = {fsh_enum(sb)}")
         if vs.get("uri"):
             out.append(f"* valueSet.uri = {fsh_str(vs['uri'])}")
         if vs.get("notes"):
@@ -578,7 +595,7 @@ def render_instance(doc: dict) -> str:
             if ref.get("section"):
                 out.append(f"* evidence.guidelineReference[{i}].section = {fsh_str(ref['section'])}")
             if ref.get("recommendation_grade"):
-                out.append(f"* evidence.guidelineReference[{i}].recommendationGrade = {fsh_code(ref['recommendation_grade'])}")
+                out.append(f"* evidence.guidelineReference[{i}].recommendationGrade = {fsh_enum(ref['recommendation_grade'])}")
             if ref.get("evidence_level"):
                 out.append(f"* evidence.guidelineReference[{i}].evidenceLevel = {fsh_str(ref['evidence_level'])}")
             if ref.get("url"):
@@ -639,34 +656,97 @@ Dieser Ordner ist **autogeneriert** durch `scripts/build-fhir-logical-models.py`
 
 Single Source of Truth bleibt `elements/<phase>/*.yaml`.
 
+**Was das ist:** ein Meta-Modell der Katalogeinträge. Je Datenelement gibt es eine Instanz von
+`BaseDataElement`. Es ist kein klinisches Datenmodell und es sind keine FHIR-Profile; für eine
+FHIR-Fassade oder ein Erfassungsformular braucht es weitere Schritte. **Nicht abgebildet** sind
+`care_process.data_flows`, das wörtliche Zitat (`quote`), das Prüfdatum (`accessed`) und der
+Fundort nicht öffentlicher Quellen (`locator`) sowie `provenance.origin`, `provenance.history`
+und `provenance.verification`. Quellen außerhalb der festen Liste erscheinen als `#other`. Für die
+projekt-lokalen Codes (`local-no-standard-binding`) wird noch kein CodeSystem erzeugt.
+
 Hintergrund: `docs/methodology.md` (§3.6, §7) und `python scripts/build-fhir-logical-models.py --help`.
 
 ## Struktur
 
 ```
+README.md
+sushi-config.yaml                  ← minimale SUSHI-Konfiguration (FSHOnly)
 _schema/
-├── base-data-element.fsh           ← Logical Model (kind=logical, Parent=Base)
+├── base-data-element.fsh          ← Logical Model (kind=logical, Parent=Base)
 └── codesystems-valuesets.fsh      ← CodeSystems + ValueSets
 
 instances/<phase>/
 └── <name>.fsh                     ← Instance of BaseDataElement
 ```
 
-## Sushi-/IG-Publisher-Workflow (optional)
+## Mit SUSHI kompilieren (optional)
+
+Geprüft mit SUSHI 3.20 (`npm install -g fsh-sushi`). SUSHI erwartet die FSH-Dateien unter
+`input/fsh/`:
 
 ```bash
-# 1. Sushi-Projekt-Skelett anlegen
-sushi --init  # oder vorhandenes sushi-config.yaml verwenden
-
-# 2. FSH-Dateien einbinden
-ln -s <out>/_schema input/fsh/
-ln -s <out>/instances input/fsh/
-
-# 3. Build
-sushi .          # erzeugt fsh-generated/resources/*.json
-ig-publisher --ig ig.json
+mkdir -p sushi-project/input/fsh
+cp -R _schema instances sushi-project/input/fsh/
+cp sushi-config.yaml sushi-project/
+cd sushi-project
+sushi build .        # erzeugt fsh-generated/resources/*.json
 ```
+
+Die Konfiguration steht auf `FSHOnly: true`, es entsteht also kein Implementation Guide. Für
+einen IG ein Projekt mit `sushi init` anlegen und den HL7 IG Publisher verwenden
+(`_genonce.sh` bzw. `java -jar publisher.jar -ig .`).
 '''
+
+SUSHI_CONFIG = '''# Autogeneriert durch scripts/build-fhir-logical-models.py — minimale SUSHI-Konfiguration.
+# Titel des Modells: {TITLE}
+canonical: {NAMESPACE_BASE}
+status: draft
+version: {VERSION}
+fhirVersion: 4.0.1
+FSHOnly: true
+'''
+
+
+def catalog_version() -> str:
+    vf = ROOT / "version.txt"
+    try:
+        return vf.read_text(encoding="utf-8").strip() or "0.0.0"
+    except OSError:
+        return "0.0.0"
+
+
+def read_fsh_code(token: str) -> str:
+    """Kehrt die FSH-Schreibweise eines Codes um: '#abc' -> 'abc', '#"a b"' -> 'a b'."""
+    token = token.strip()
+    if token.startswith('#"') and token.endswith('"'):
+        return token[2:-1].replace('\\"', '"').replace("\\\\", "\\")
+    return token[1:] if token.startswith("#") else token
+
+
+def check_codes_preserved(doc: dict, fsh: str) -> list[str]:
+    """Liest Codes und Einheit aus dem erzeugten FSH zurück und vergleicht sie mit dem YAML.
+
+    Unabhängig von fsh_code(): geprüft wird die geschriebene Zeile, nicht der Rechenweg.
+    """
+    problems: list[str] = []
+    lines = fsh.split("\n")
+
+    def written(prefix: str) -> str | None:
+        hits = [ln[len(prefix):] for ln in lines if ln.startswith(prefix)]
+        return read_fsh_code(hits[0]) if len(hits) == 1 else None
+
+    for i, c in enumerate((doc.get("value_set") or {}).get("codings") or []):
+        want = c.get("code")
+        got = written(f"* valueSet.coding[{i}].code = ")
+        if want is None or str(want) == "" or str(want) != str(want).strip():
+            problems.append(f"coding[{i}]: Code fehlt, ist leer oder hat Leerraum am Rand ({want!r})")
+        elif got != str(want):
+            problems.append(f"coding[{i}]: YAML {str(want)!r} -> FSH {got!r}")
+    if doc.get("unit"):
+        want, got = str(doc["unit"]), written("* unit = ")
+        if want != want.strip() or got != want:
+            problems.append(f"unit: YAML {want!r} -> FSH {got!r}")
+    return problems
 
 
 def main() -> int:
@@ -678,9 +758,9 @@ def main() -> int:
     )
     parser.add_argument(
         "--namespace-base",
-        default="https://mihub.de/fhir",
+        default="https://mihub.digital/fhir",
         help=("FHIR-Canonical-URL-Basis für CodeSystems/ValueSets/Logical-Model. "
-              "Default 'https://mihub.de/fhir'. Beispiel: "
+              "Default 'https://mihub.digital/fhir'. Beispiel: "
               "'https://example.org/data-elements/fhir' für ein anderes Projekt."),
     )
     parser.add_argument(
@@ -712,20 +792,34 @@ def main() -> int:
     (schema_dir / "base-data-element.fsh").write_text(logical_fsh, encoding="utf-8")
     (schema_dir / "codesystems-valuesets.fsh").write_text(valuesets_fsh, encoding="utf-8")
     (out_root / "README.md").write_text(README_TEXT, encoding="utf-8")
+    (out_root / "sushi-config.yaml").write_text(
+        SUSHI_CONFIG.replace("{NAMESPACE_BASE}", namespace_base)
+        .replace("{TITLE}", args.title.replace('"', "'"))
+        .replace("{VERSION}", catalog_version()),
+        encoding="utf-8",
+    )
 
     # 2. Instances aus YAMLs
     files = sorted(ELEMS.glob("*/*.yaml"))
+    altered: list[str] = []
     for fp in files:
         with fp.open(encoding="utf-8") as f:
             doc = yaml.safe_load(f)
         phase_dir = instances_dir / fp.parent.name
         phase_dir.mkdir(parents=True, exist_ok=True)
-        (phase_dir / (fp.stem + ".fsh")).write_text(render_instance(doc), encoding="utf-8")
+        fsh = render_instance(doc)
+        (phase_dir / (fp.stem + ".fsh")).write_text(fsh, encoding="utf-8")
+        altered.extend(f"{fp.stem}: {code}" for code in check_codes_preserved(doc, fsh))
 
+    if altered:
+        print("FEHLER: Codes/Einheiten stehen nicht unverändert in der FSH-Ausgabe: " + "; ".join(altered),
+              file=sys.stderr)
+        return 1
     print(f"Wrote FHIR Logical Model artifacts to {out_root}")
     print(f"  _schema/base-data-element.fsh           (Logical Model)")
     print(f"  _schema/codesystems-valuesets.fsh      (CodeSystems + ValueSets)")
     print(f"  instances/                             ({len(files)} FSH instances)")
+    print(f"  sushi-config.yaml, README.md           (SUSHI-Konfiguration, Hinweise)")
     return 0
 
 

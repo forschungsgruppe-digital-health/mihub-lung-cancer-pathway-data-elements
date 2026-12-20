@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Validate this repo's Agent Skills + Claude subagents against the Agent Skills
 standard (https://agentskills.io/specification) and the repo's own conventions.
 

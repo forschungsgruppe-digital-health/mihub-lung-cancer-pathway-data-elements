@@ -1,0 +1,120 @@
+id: mihub.lung.diagnostics.pretherapeuticWeightLoss.v0.1
+uuid: 71e0a9f8-24f2-4a7b-9b64-08f2e6583ebd
+name: pretherapeuticWeightLoss
+label_de: Gewichtsverlust vor Therapiebeginn
+definition_de: Ungewollter Gewichtsverlust vor Beginn der Therapie als Prognosefaktor, der bei der Therapieentscheidung
+  im Stadium III erfasst werden soll.
+phase: diagnostics
+tumor_entity:
+- lung_cancer_any
+category: messwert
+datatype: Quantity
+cardinality: 0..1
+unit: '%'
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Elementcode 248349002 (Prozent des Ausgangsgewichts, UCUM %). Liegt nur der Verlust in kg vor:
+    363806002 mit UCUM kg. 448765001 kennzeichnet den ungewollten Verlust.'
+  codings:
+  - system: snomed-ct
+    code: '248349002'
+    display: Percentage weight loss
+  - system: snomed-ct
+    code: '448765001'
+    display: Unintentional weight loss
+  - system: snomed-ct
+    code: '363806002'
+    display: Weight loss (amount)
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueQuantity (UCUM %); Observation.effectivePeriod (Bezugszeitraum); Observation.derivedFrom
+    → Körpergewicht (Ausgangs- und aktuelles Gewicht)
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Vor Therapiebeginn den ungewollten Gewichtsverlust in Prozent des Ausgangsgewichts erfassen,
+  mit Bezugszeitraum. Ist nur der Verlust in kg bekannt, diesen mit der Einheit kg angeben.
+constraints_de: Nur ungewollter Gewichtsverlust vor Therapiebeginn; Veränderungen ab Therapiebeginn erfasst
+  weightChangePercent (surveillance).
+care_process:
+  trigger: Erstdiagnose und Therapieplanung, vor Therapiebeginn
+  frequency_pattern: once vor Therapiebeginn
+  responsible_role: Pneumolog:in / Onkolog:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.1, Empf. 8.34 (modifiziert 2026, Starker Konsens)
+    locator: S. 235
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Relevante Prognosefaktoren, wie z.B. Gewichtsverlust, ECOG, LDH, sollen besonders bei Patienten
+      mit NSCLC im Stadium III erfasst und bei der Therapieentscheidung berücksichtigt werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.7.6.1 (Kapitel ausgesetzt 2026) [Hintergrundtext]
+    locator: S. 188
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Ein Gewichtsverlust von mehr als 10 % innerhalb von 6 bis 8 Wochen wird oftmals als klinisch
+      und prognostisch relevant angegeben.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Gewichtsverlust
+  - Prognosefaktor
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pretherapeuticWeightLoss, Batch 3;
+      Teile 02 Nr. 9, 01 Nr. 27)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Begründung des Datentyps Quantity nach Regel Prozentwerte; r2-6)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n3.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md; docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md
+issues:
+- 'Gleiche Angabe in Phase surveillance: mihub.lung.surveillance.weightChangePercent.v0.1 (G1)'
+- 'Bezugszeitraum festlegen: die Empfehlung nennt keinen; Kap. 6.7.6.1 (in Version 5.1 ausgesetzt) nennt
+  mehr als 10 % in 6 bis 8 Wochen als oft angegebene Relevanzschwelle.'
+- 'Einheit: Prozentwerte als Quantity mit UCUM % nach Entscheidung r2-6 a) der Gesamtprüfung (2026-12-04);
+  kg (363806002) nur als Alternative. Das G1-Element weightChangePercent (surveillance, decimal in %)
+  bei Gelegenheit angleichen.'
+- Empf. 8.34 gilt für das NSCLC im Stadium III; tumor_entity vorläufig lung_cancer_any wegen Kap. 6.7.6.1.
+- 'Verwandt: malnutritionScreening (surveillance) und oncologicalBaselineScreening (treatment, Dimension
+  Mangelernährungsrisiko), Entwürfe anderer Gruppen; Screening-Instrumente wie NRS 2002 bewerten den Gewichtsverlust
+  mit.'
+related_elements: []

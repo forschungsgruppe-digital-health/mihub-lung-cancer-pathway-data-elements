@@ -1,0 +1,172 @@
+id: mihub.lung.followup.psychoOncologicalDiagnosticInterview.v0.1
+uuid: d1be0dae-5721-4871-b35d-c40e3f52c0ac
+name: psychoOncologicalDiagnosticInterview
+label_de: Psychoonkologisches diagnostisches Gespräch (Angebot und Durchführung)
+definition_de: Angebot und Durchführung eines diagnostischen Gesprächs zur Abklärung psychosozialer Belastungen,
+  psychischer Komorbidität sowie des Unterstützungs- und Behandlungsbedarfs bei auffälligem Belastungsscreening
+  und/oder geäußertem subjektivem Unterstützungsbedarf; je Ereignis ein Eintrag mit Status (angeboten,
+  durchgeführt, abgelehnt, nicht angeboten) und Datum.
+phase: followup
+tumor_entity:
+- NSCLC
+- SCLC
+category: mitbetreuung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '371585000'
+    display: Psychosocial assessment
+  - system: snomed-ct
+    code: '410527000'
+    display: Offered
+  - system: snomed-ct
+    code: '385658003'
+    display: Done
+  - system: snomed-ct
+    code: '443390004'
+    display: Declined
+  - system: snomed-ct
+    code: '410530007'
+    display: Not offered
+  notes: 'Maßnahme: 371585000 Psychosocial assessment (procedure; wie in der Kopie von psychoOncologyContact
+    für das diagnostische Gespräch). Status: angeboten = 410527000 Offered, durchgeführt = 385658003 Done,
+    abgelehnt = 443390004 Declined, nicht angeboten = 410530007 Not offered (Muster der Angebots-Elemente
+    wie nutritionalCounsellingOffer; Vorschlag, die Quelle nennt keine Werteliste). Nicht aufgenommen:
+    165172002 Diagnostic psychiatric interview und 108311000 Psychiatric procedure, interview AND/OR consultation
+    (psychiatrisch, enger als das psychoonkologische Gespräch), 170977008 Counseling offered (inaktiv).
+    SNOMED CT International 20260701 (MII TermServ, 2026-12-04). Datum: ServiceRequest.authoredOn (Angebot)
+    bzw. Procedure.performed[x] (Durchführung).'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: '25 Zusätzliche Kontakte (XSD: Modul_Allgemein, Modul_Allgemein_Typ)'
+  path: Modul_Allgemein/Psychoonkologiekontakt (Datum oder N); Felder 25.1 Kontakt Art = PS, 25.2 Kontakt
+    Status, 25.3 Kontakt Datum
+  notes: 'Nur näherungsweise und nur für „durchgeführt“: optional (0..1); erfasst den erfolgten psychoonkologischen
+    Kontakt (Datum) bzw. N, nicht die Art (diagnostisches Gespräch), das Angebot oder die Ablehnung. Modul_Allgemein
+    hängt an Diagnose-, OP-, ST-, SYST- und Verlaufsmeldung.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct = 371585000; Procedure.status; Procedure.performed[x]
+  notes: MII KDS Basismodul Prozedur 2026.0.1 (MII_PR_Prozedur_Procedure) für das durchgeführte Gespräch;
+    coding:sct required an procedures-sct (371585000 enthalten, $validate-code am MII TermServ 2026-12-04);
+    performed[x] Pflicht.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ServiceRequest
+  resource: ServiceRequest
+  path: ServiceRequest.code = 371585000; ServiceRequest.authoredOn (Datum des Angebots); ServiceRequest.reasonReference
+    (auffälliges Screening)
+  notes: FHIR R4 (4.0.1), ohne Profil; für das Angebot. Kein Profil in MII KDS Onkologie 2026.0.3 oder
+    mCODE STU4.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code = 371585000; Procedure.status (completed bzw. not-done); Procedure.statusReason
+    (z. B. 443390004 Declined); Procedure.performedDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil; für Durchführung und Ablehnung.
+instruction_de: Bei auffälligem Belastungsscreening (psychosocialDistressScreening) und/oder geäußertem
+  Unterstützungsbedarf erfassen, ob ein diagnostisches Gespräch angeboten wurde und ob es stattfand oder
+  abgelehnt wurde, jeweils mit Datum (je Statuswechsel ein Eintrag). Ergebnis und Behandlungsbedarf aus
+  dem Gespräch gehören nicht zu diesem Element.
+constraints_de: Nur das diagnostische Gespräch nach Screening oder geäußertem Bedarf (Empf. 7.6); weitere
+  psychoonkologische Gespräche und Interventionen in psychoOncologyContact (primarycare), die Vermittlung
+  in psychoOncologyReferral.
+care_process:
+  trigger: Nach auffälligem Belastungsscreening und/oder geäußertem subjektivem Unterstützungsbedarf (Empf.
+    7.6)
+  frequency_pattern: ad-hoc
+  responsible_role: Psychoonkolog:in / Onkolog:in
+evidence:
+  guideline_references:
+  - source: andere
+    version: S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL)
+    section: 'QI 4 Diagnostik: Diagnostische Verfahren (seit 2014), Zähler [Qualitätsindikator]'
+    locator: Kap. 13, Tab. 12, S. 170
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie
+    quote: Patient*innen des Nenners mit einem diagnostischen Gespräch zur Abklärung psychosozialer Belastungen
+      und psychischer Komorbidität
+    accessed: '2026-12-03'
+  - source: andere
+    version: S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL)
+    section: Empf. 7.6 (konsensbasiert, geprüft 2023, Konsens)
+    locator: Kap. 7.3, S. 53
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie
+    quote: Bei positivem Screening und/oder subjektivem Unterstützungsbedarf soll ein diagnostisches Gespräch
+      zur Abklärung psychosozialer Belastungen, psychischer Komorbidität sowie dem Unterstützungs- und
+      Behandlungsbedarf angeboten werden.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Psychoonkologie
+  - Diagnostisches Gespräch
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat psychoOncologicalDiagnosticInterview,
+      Batch 10; Gesamtprüfung 2026-12-04, Frage ergaenzungen-21)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 5 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng3.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md
+issues:
+- 'Abgeleitet, gehört in die Auswertungsschicht: QI 4 der S3-LL Psychoonkologie (Anteil der Patient:innen
+  mit diagnostischem Gespräch; Zähler aus dem Status „durchgeführt“).'
+- Gilt ab der Diagnose in allen Abschnitten (Konsolidierung der Quellen-Extraktion; der Kandidat schlug
+  primarycare vor, Zuweisung followup am 2026-12-04). G1-Element der Phase treatment bei deren Bearbeitung
+  prüfen (r4-10).
+- 'Gleiche Angabe in Phase primarycare: mihub.lung.primarycare.psychoOncologyContact.v0.1 (G1). Gilt nur
+  für das durchgeführte diagnostische Gespräch (dort Wert 371585000, so auch in der Kopie unter entwuerfe/ergaenzungen
+  vermerkt). Das Bestandselement erfasst durchgeführte psychoonkologische Gespräche, auch außerhalb des
+  Zentrums, und bleibt nach Entscheidung ergaenzungen-21 bei „durchgeführt“; Angebot, Ablehnung und Nicht-Angebot
+  stehen nur hier. Doppelerfassung des durchgeführten Gesprächs (auch über das gemeinsame oBDS-Feld Psychoonkologiekontakt)
+  bei der Freigabe klären.'
+- 'Auslöser „subjektiver Unterstützungsbedarf“: subjectivePsychosocialSupportNeed liegt in treatment;
+  ein Element der Phase followup fehlt (G1 erst bei Bearbeitung, r4-10).'
+- Die Statuswerte sind ein Vorschlag (nicht aus der Quelle). Die Kernmerkmale der psychoonkologischen
+  Dokumentation (Kandidat psychoOncologyCareDocumentation, S3-LL Psychoonkologie Kap. 12.2.4) bleiben
+  offener Punkt in psychoOncologyContact (ergaenzungen-21).
+- 'Schutzbedürftige Angabe (psychische Belastung; in der Quellen-Extraktion als sensibel markiert): Erfassung
+  und Weitergabe nur im Rahmen der Einwilligung bzw. des Behandlungsvertrags; Zugriffsregeln im Rechte-
+  und Consent-Konzept festlegen.'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.followup.psychosocialDistressScreening.v0.1

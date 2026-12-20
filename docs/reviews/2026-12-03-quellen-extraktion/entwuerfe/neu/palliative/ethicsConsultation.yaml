@@ -1,0 +1,107 @@
+id: mihub.lung.palliative.ethicsConsultation.v0.1
+uuid: d8c20e88-b2b1-40b5-9f66-1b65302242c0
+name: ethicsConsultation
+label_de: Ethikberatung
+definition_de: Angabe, ob in einer schwierigen oder strittigen Entscheidungssituation eine Ethikberatung
+  stattgefunden hat, mit Datum und Verweis auf das Ergebnis.
+phase: palliative
+tumor_entity:
+- lung_cancer_any
+category: prozedur
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '61491000087109'
+    display: Clinical ethics support service
+  - system: loinc
+    code: 86451-2
+    display: Ethics Consult Note
+  notes: '61491000087109 Clinical ethics support service (qualifier value, Kind von 224891009 Healthcare
+    services) bezeichnet den Dienst; ein Prozedurkonzept „Ethikberatung“ fehlt (Suche „ethics“, „ethical“,
+    „ethic consultation“, „ethics committee“, auch in der Germany Edition 20261115). Das Ergebnis als
+    Dokument: LOINC 86451-2 Ethics Consult Note. SNOMED CT International 20260701, LOINC 2.83, Suche am
+    MII TermServ 2026-12-04.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Encounter
+  resource: Encounter
+  path: Encounter.serviceType = SNOMED 61491000087109; Encounter.period (Datum); Encounter.reasonCode
+    (Entscheidungssituation)
+  notes: FHIR R4 (4.0.1). Die Ethikberatung als Kontakt mit dem Ethikdienst der Einrichtung; Encounter.serviceType
+    hat nur eine Beispielbindung.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/DocumentReference
+  resource: DocumentReference
+  path: DocumentReference.type = LOINC 86451-2; DocumentReference.date; DocumentReference.content.attachment
+  notes: FHIR R4 (4.0.1). Verweis auf Protokoll bzw. Stellungnahme. Kein Ziel in oBDS 3.1.0, MII KDS Onkologie
+    2026.0.3 und mCODE STU4 (4.0.0).
+instruction_de: Datum jeder Ethikberatung in einer schwierigen oder strittigen Entscheidungssituation
+  angeben (in der Form, die die Einrichtung anbietet) und auf das Protokoll verweisen; mehrere Beratungen
+  als getrennte Einträge.
+constraints_de: Nur Tatsache, Datum und Verweis; der Inhalt der Beratung ist schutzbedürftig und gehört
+  nicht in das Element.
+care_process:
+  trigger: schwierige oder strittige Entscheidungssituation
+  frequency_pattern: ad-hoc
+  responsible_role: behandelnde Ärzt:in / Ethikberatung der Einrichtung
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 8.2 Grundlegende Aspekte im Prozess der Entscheidungsfindung
+    locator: Empf. 8.3 (EK, geprüft 2026, Konsens), S. 149
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Ethikberatung
+  - Entscheidungsfindung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat ethicsConsultation, Batch 11; Teil
+      04 Nr. 19)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 2 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n8.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstelle, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- Die Empfehlung (Empf. 8.3) fordert die Ethikberatung, nicht ihre Dokumentation (Teil 04).
+- Kein Prozedurcode für die Ethikberatung; Codes offen (siehe value_set.notes).
+- Ein kodiertes Ergebnis der Beratung ist nicht vorgesehen; nur der Verweis auf das Protokoll.

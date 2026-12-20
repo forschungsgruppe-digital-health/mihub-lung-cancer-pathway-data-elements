@@ -1,0 +1,244 @@
+id: mihub.lung.treatment.chemoradiotherapySequence.v0.1
+uuid: 4f539d2b-08a9-4fd0-9122-c4882616c02b
+name: chemoradiotherapySequence
+label_de: Abfolge von Strahlen- und Chemotherapie (simultan / sequenziell)
+definition_de: Angabe, ob die Strahlentherapie gleichzeitig mit der Chemotherapie (simultan), nach ihr
+  (sequenziell) oder ohne Chemotherapie gegeben wurde. Die simultane Gabe ist beim SCLC im Stadium Limited
+  Disease Gegenstand einer starken Empfehlung (Empf. 9.15) und des Qualitätsindikators 8, beim NSCLC im
+  Stadium IIIA4/IIIB/IIIC einer konsensbasierten Soll-Empfehlung (Empf. 8.63); QI 7 zählt dort jede kombinierte
+  Radiochemotherapie.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '703423002'
+    display: Combined chemotherapy and radiation therapy
+  - system: snomed-ct
+    code: '1148692008'
+    display: Radiation therapy following chemotherapy
+  notes: 'Zuordnung: simultan = 703423002 Combined chemotherapy and radiation therapy (Näherung: das Konzept
+    umfasst jede kombinierte Radiochemotherapie, Unterbegriffe u. a. 394934009 präoperative und 394935005
+    postoperative Kombination; SNOMED CT 20260701 kennt kein eigenes Konzept für die simultane bzw. concurrent
+    Radiochemotherapie, Suche „concurrent“, „concomitant“, „simultaneous“ ohne Treffer); sequenziell (konsekutiv,
+    Chemotherapie vor der Bestrahlung) = 1148692008 Radiation therapy following chemotherapy (Synonym
+    „Consolidation radiotherapy“; kein Unterbegriff von 703423002). Alleinige Strahlentherapie: kein eigener
+    Code. 1287742003 Radiotherapy (in curativeTreatmentModality für die Modalität „alleinige Strahlentherapie“
+    genutzt) ist Oberbegriff beider Kombinationscodes und drückt „ohne Chemotherapie“ nicht aus; deshalb
+    hier nicht als Wert geführt. oBDS 3.1.0 unterscheidet nur RCJ (mit Chemotherapie/Sensitizer) und RCN
+    (ohne); „sequenziell“ ist dort kein Wert. Datentyp CodeableConcept mit Bindung extensible nach der
+    Regel „code-Bindung“ der Gesamtprüfung (2026-12-04); vorher code mit Bindung extensible. „Ohne Chemotherapie“
+    ist mit CodeableConcept als Text ohne Code möglich, bis ein lokaler Code oder die Ableitung festgelegt
+    ist.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: ST_Typ (Meldung Strahlentherapie), Bestrahlung
+  path: ST/Menge_Bestrahlung/Bestrahlung/Applikationsart/Perkutan/Radiochemo (Teil von 14.7 Applikationsart)
+  notes: Werte RCJ = mit Chemotherapie/Sensitizer, RCN = ohne Chemotherapie/Sensitizer (minOccurs 0).
+    Nach dem Wortlaut entspricht RCJ der simultanen Gabe; sequenziell und alleinig fallen beide unter
+    RCN und sind nur über die Zeiträume von Bestrahlung (ST/…/Beginn, Ende) und Systemtherapie (SYST/Beginn,
+    Ende) zu trennen. XSD „3.1.0 vom 14.10.2026“.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie
+  resource: Procedure
+  path: Procedure.extension:Applikationsart.valueCodeableConcept (mii-cs-onko-strahlentherapie-applikationsart)
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Strahlentherapie_Bestrahlung_Strahlentherapie). Codes
+    PRCJ, PRCJ-ST, PRCJ-4D, PRCJ-ST4D = mit Chemotherapie/Sensitizer; PRCN… = ohne. Die MII-ConceptMap
+    mii-cm-onko-strahlentherapie-applikationsart-sct ordnet PRCJ… keinem SNOMED-Code zu (unmatched). Die
+    Erweiterung „Stellung zur OP“ beschreibt nicht die Abfolge von Chemo- und Strahlentherapie.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code
+  notes: FHIR R4 (4.0.1), ohne Profil; Bezug zur Chemotherapie über Procedure.partOf bzw. die Zeiträume
+    (Procedure.performedPeriod) beider Therapien.
+instruction_de: 'Je thorakaler Strahlentherapie (Primärtumor, Mediastinum) angeben, spätestens bei Abschluss
+  der Bestrahlung. Simultan: Chemotherapie und Bestrahlung laufen gleichzeitig (beim SCLC im Stadium LD
+  sollte die Bestrahlung laut Onkopedia spätestens mit Beginn des dritten Zyklus starten). Sequenziell:
+  die Chemotherapie ist vor Beginn der Bestrahlung abgeschlossen. Alleinige Strahlentherapie: keine Chemotherapie
+  im selben Konzept (z. B. Empf. 8.73).'
+constraints_de: Nur für die Bestrahlung von Primärtumor und Mediastinum bzw. Thorax; nicht für die prophylaktische
+  Schädelbestrahlung und nicht für die palliative Bestrahlung einzelner Metastasen.
+care_process:
+  trigger: Abschluss der thorakalen Strahlentherapie bzw. Radiochemotherapie (NSCLC Stadium IIIA4/IIIB/IIIC,
+    SCLC Stadium IIB–IIIC)
+  frequency_pattern: per-procedure
+  responsible_role: Radioonkolog:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: Zähler der DKG-Kennzahlen 22 und 26 (Kennzahlenbogen Lunge); im zertifizierten Zentrum anzugeben.
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: false
+    notes: oBDS-Meldung Strahlentherapie; das Feld Radiochemo (RCJ/RCN) ist optional (minOccurs 0).
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Empf. 9.15 (evidenzbasiert, geprüft 2026, Starker Konsens)
+    locator: Kap. 9.5.2.1, S. 424
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Die Applikation der Strahlentherapie beim SCLC in den Tumorstadien T3-4 N0-1 und T1-4N2-3M0
+      (Limited disease) soll simultan zur Chemotherapie mit Cisplatin und Etoposid erfolgen.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: QI 8 Kombinierte Radiochemotherapie bei SCLC … (Limited disease) (modifiziert 2022), Zähler
+    locator: Kap. 18, Tab. 45, S. 507
+    recommendation_grade: A
+    evidence_level: '1b (laut Tab. 45; Empfehlungskasten 9.15: 2)'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Pat. im Nenner mit simultaner Radiochemotherapie (Cisplatin/Etoposid)
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 7 (modifiziert 2022; Referenz-Empfehlung 8.63)
+    locator: S. 507
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Die Chemotherapie soll bei definitiver Radiochemotherapie simultan und nur bei medizinischer
+      Kontraindikation allein sequentiell durchgeführt werden.
+    accessed: '2026-12-03'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix) – Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 22
+    locator: Tabellenblatt KB_Lunge, KN 22
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Primärfälle des Nenners mit kombinierter Radiochemotherapie | NSCLC-Primärfälle Stad. IIIA4/IIIB/IIIC
+      mit ECOG 0/1
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix) – Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 26
+    locator: Tabellenblatt KB_Lunge, KN 26
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Wenn möglich, Radiochemotherapie bei SCLC Stadium IIB-IIIC, ECOG 0/1
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge) – Anlage EB Version K1.1, Vorschau
+      vom 16.09.2026 (Vorschau, nicht final; Auditjahr 2027 / Kennzahlenjahr 2026)
+    section: Kennzahlenbogen Lunge, Kennzahl 22 (2027)
+    locator: Datenblatt K1.1, KN 22
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Kombinierte Radiochemotherapie im Stad. III A4/IIIB/IIIC mit klarer Inoperabilität
+    accessed: '2026-12-04'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.4, Empf. 8.73 (modifiziert 2026, Starker Konsens)
+    locator: S. 275
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: … kann die alleinige Radiotherapie angeboten werden.
+    accessed: '2026-12-03'
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    section: 'Kap. 6.1.1.2 Stadium IIB und III (Limited Disease, LD) (ohne Empfehlungsgrad; Wortlaut:
+      „sollte“)'
+    locator: zweiter Absatz (Chemotherapie, vor Tabelle 7), letzter Satz; Druckfassung S. 17
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    quote: Die Strahlentherapie sollte spätestens mit Beginn des dritten Zyklus gestartet werden.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Radiochemotherapie
+  - Strahlentherapie
+  - Qualitätsindikator
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat chemoradiotherapySequence, Batch 7;
+      Teile 01, 02, 03, 05, 07)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Datentyp CodeableConcept nach der Regel code-Bindung; isPartOf radiotherapyCourse, r4-3; einzige
+      Stelle für simultan, r4-2; Hinweis zur Kardinalität, r4-11)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 2 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 8 Fundstellen, davon 8 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'G2: In der Konsolidierung als Detail von curativeTreatmentModality (Phase followup) markiert, das „Radiochemotherapie“
+  nur als Modalität führt; hier als eigenes Element mit isPartOf auf dieses Element angelegt (Entscheidung
+  5). Nach der Gesamtprüfung (r4-3) bestätigt und zusätzlich isPartOf radiotherapyCourse (statt dependsOn),
+  weil dessen Definition die Abfolge zur Chemotherapie als Teilangabe nennt und der oBDS RCJ/RCN in der
+  Strahlentherapie-Meldung führt.'
+- 'Nenner: QI 7 und DKG-Kennzahl 22 brauchen die Robinson-Untergruppe IIIA4 (Entwurf stageIIIAN2Subgroup,
+  diagnostics) und ECOG; Kennzahl 26 ECOG. Kennzahl 22 ab Datenblatt 2027 (Vorschau, nicht final) nur
+  „mit klarer Inoperabilität“, Angabe optional; Kennzahl 26 ohne Sollvorgabe.'
+- 'Abweichung in der Quelle: Tab. 45 nennt für QI 8 LoE 1b, der Empfehlungskasten 9.15 Evidenzlevel 2.
+  Der Titel von QI 8 nennt „Limited disease“, das Qualitätsziel „SCLC Stadium IIB-IIIC, ECOG 0/1“.'
+- Aus den Zeiträumen von Bestrahlung (radiotherapyCourse) und Systemtherapie (systemicTherapyPeriod) grundsätzlich
+  ableitbar; als eigene Angabe entworfen, weil QI 7 (kombiniert oder alleinig), QI 8 (simultan) und der
+  oBDS (RCJ/RCN) sie direkt zählen.
+- 'Von 13 Fundstellen des Kandidaten übernommen: 8; weggelassen: die zweiten Einträge zu QI 7 und QI 8
+  aus Tab. 45, Empf. 8.63 (gleicher Wortlaut wie QI 7), Onkopedia SCLC Kap. 6.1.1.2.2 (inhaltlich wie
+  Empf. 9.15) und Onkopedia NSCLC Kap. 6.1.4.4. Gegenprüfung: Onkopedia SCLC Kap. 6.1.1.2 statt Kap. 6.1.1.2.2
+  übernommen, weil instruction_de sich darauf stützt.'
+- 'Einzige Stelle für die Abfolge zur Strahlentherapie (r4-2): systemicTherapySetting führt den Wert 703423002
+  „simultan zur Strahlentherapie“ nicht mehr.'
+- 'Lesart der Kardinalität je Linie/Serie: GLOSSARY §21, eigene Freigabe offen'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.followup.curativeTreatmentModality.v0.1
+- relation: isPartOf
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyPeriod.v0.1

@@ -1,0 +1,111 @@
+id: mihub.lung.palliative.icdDeactivation.v0.1
+uuid: ab42694f-b789-4796-857d-72a32104e60b
+name: icdDeactivation
+label_de: ICD-Schockfunktion deaktiviert
+definition_de: Angabe, ob bei Patient:innen mit implantiertem Kardioverter-Defibrillator die Schockfunktion
+  in der Sterbephase abgeschaltet wurde, mit Datum.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: boolean
+cardinality: 0..1
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '1371279004'
+    display: Reprogramming of cardioverter defibrillator
+  - system: snomed-ct
+    code: '443325000'
+    display: Automatic implantable cardiac defibrillator in situ
+  notes: 'Die Deaktivierung der Schockfunktion ist eine Umprogrammierung des ICD; nächster Code 1371279004
+    „Reprogramming of cardioverter defibrillator“ (procedure, International Edition seit 2025-08). Ein
+    Code für die Deaktivierung selbst fehlt (Suche „deactivation“ ohne Treffer, auch in der Germany Edition).
+    Vorbedingung ICD vorhanden: 443325000 (finding).'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code = 1371279004; Procedure.status (completed bzw. not-done); Procedure.performedDateTime;
+    Procedure.focalDevice (ICD)
+  notes: FHIR R4 (4.0.1), ohne Profil. Das MII-Profil Prozedur bindet code.coding:sct an procedures-sct
+    in der SNOMED-Version 20250701; 1371279004 ist dort noch nicht enthalten.
+instruction_de: Bei Patient:innen mit implantiertem Kardioverter-Defibrillator in der Sterbephase angeben,
+  ob die Schockfunktion deaktiviert wurde (ja oder nein), mit Datum.
+constraints_de: Nur bei liegendem ICD; der Wert „kein ICD vorhanden“ des Kandidaten ist als Vorbedingung
+  abgebildet (Element entfällt).
+care_process:
+  trigger: Sterbephase bei liegendem ICD (Empf. 21.33)
+  frequency_pattern: once
+  responsible_role: Ärzt:in (Palliativ-Team, Kardiologie)
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 21.5 Medikamente und Maßnahmen in der Sterbephase / Absetzen von Medikamenten und Maßnahmen
+      in der Sterbephase
+    locator: Empf. 21.33 (EK, modifiziert 2026, Starker Konsens), S. 556
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Kardioverter-Defibrillator
+  - Sterbephase
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat icdDeactivation, Batch 14; Teile 04
+      Nr. 51)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Fundstelle Hintergrund S. 117 in issues verschoben)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 2 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n9.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 0 mit wörtlichem Zitat; nach der Gesamtprüfung 1 (Kap. 6.5, Hintergrund
+      S. 117 in issues verschoben)
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- Gefordert ist die Maßnahme, nicht ihre Dokumentation.
+- 'Fundstelle ohne umgesetzte Angabe, nach der Regel zu Fundstellen der Gesamtprüfung vom 2026-12-04 aus
+  evidence hierher verschoben: S3-LL Palliativmedizin 3.0, Kap. 6.5 Vorausschauende Versorgungsplanung,
+  Hintergrund S. 117 (Hinweis auf die mögliche Deaktivierung schon bei der Aufklärung zum ICD); das Element
+  erfasst nur die Deaktivierung in der Sterbephase. Der Hintergrund verweist dafür auf „Empfehlung 21.27“;
+  in Version 3.0 trägt die ICD-Empfehlung die Nummer 21.33.'
+- Wert „kein ICD vorhanden“ als Vorbedingung statt als Wert abgebildet; zu bestätigen.
+- 'Codes offen: kein SNOMED-Code für die Deaktivierung der Schockfunktion.'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.palliative.dyingPhaseDiagnosed.v0.1

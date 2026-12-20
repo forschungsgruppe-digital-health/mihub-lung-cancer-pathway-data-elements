@@ -1,0 +1,143 @@
+id: mihub.lung.palliative.psychiatricConsultation.v0.1
+uuid: 88ba2f68-fa64-4113-855f-b6f74179104b
+name: psychiatricConsultation
+label_de: Psychiatrisches / psychotherapeutisches Konsil
+definition_de: Angabe, ob psychiatrische oder psychotherapeutische Expertise hinzugezogen wurde, mit Datum
+  und Anlass.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: mitbetreuung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '108311000'
+    display: Psychiatric procedure, interview AND/OR consultation
+  - system: snomed-ct
+    code: '305693007'
+    display: Seen by psychiatrist
+  - system: snomed-ct
+    code: '305761008'
+    display: Seen by psychotherapist
+  - system: snomed-ct
+    code: '308477009'
+    display: Referral to psychiatrist
+  - system: snomed-ct
+    code: '306343005'
+    display: Referral to psychotherapist
+  - system: snomed-ct
+    code: '306136006'
+    display: Referral to liaison psychiatry service
+  notes: 'Durchgeführtes Konsil: 108311000 (procedure; Sammelbegriff für psychiatrische Gespräche und
+    Konsile). Als Befund, dass die Expertise hinzugezogen wurde: 305693007 „Seen by psychiatrist“ bzw.
+    305761008 „Seen by psychotherapist“ (finding). Hinzuziehung als Überweisung bzw. Konsilanforderung:
+    308477009 (Psychiatrie), 306343005 (Psychotherapie), 306136006 (Konsiliar- und Liaisonpsychiatrie).
+    Die Anlässe (Unsicherheit bei Diagnose oder Behandlungsplanung, komplexe psychiatrische Vorgeschichte,
+    akute Selbst- oder Fremdgefährdung, (per)akute Suizidalität, Beratungswunsch des Teams) haben keine
+    Codes; (per)akute Suizidalität steht im Element suicidalityAssessment.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct = 108311000; Procedure.performed[x] (Datum); Procedure.reasonCode (Anlass)
+  notes: MII KDS Basismodul Prozedur (Paket base 2026.0.1, MII_PR_Prozedur_Procedure). code.coding:sct
+    REQUIRED an procedures-sct (descendent-of 71388002, SNOMED 20250701); 108311000 ist enthalten. performed[x]
+    ist Pflicht.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ServiceRequest
+  resource: ServiceRequest
+  path: ServiceRequest.code (308477009, 306343005, 306136006); ServiceRequest.authoredOn; ServiceRequest.reasonCode
+  notes: FHIR R4 (4.0.1), ohne Profil; für die Anforderung des Konsils.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code = 108311000; Procedure.performedDateTime; Procedure.reasonCode
+  notes: FHIR R4 (4.0.1), ohne Profil; für das durchgeführte Konsil.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code = 305693007 bzw. 305761008; Observation.effectiveDateTime; Observation.meta.security
+  notes: FHIR R4 (4.0.1), ohne Profil; Befund, dass psychiatrische bzw. psychotherapeutische Expertise
+    hinzugezogen wurde.
+instruction_de: Datum der Hinzuziehung psychiatrischer oder psychotherapeutischer Expertise (Konsil, Mitbehandlung)
+  angeben und den Anlass nennen; mehrere Konsile als getrennte Einträge.
+care_process:
+  trigger: Angst oder Todeswunsch mit Unsicherheit bei Diagnose oder Behandlungsplanung, komplexer psychiatrischer
+    Vorgeschichte, akuter Selbst- oder Fremdgefährdung, (per)akuter Suizidalität oder Beratungswunsch
+    des Teams (Empf. 17.8, 20.12)
+  frequency_pattern: ad-hoc
+  responsible_role: Palliativ-Team / behandelnde Ärzt:in
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 20.4.4 Strategien und Techniken
+    locator: Empf. 20.12 (EK, geprüft 2026, Starker Konsens), S. 522
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 17.4 Haltungen und allgemeine nicht-medikamentöse Maßnahmen
+    locator: Empf. 17.8 (EK, geprüft 2026, Starker Konsens), S. 422
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Konsil
+  - Psychiatrie
+  - Psychotherapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat psychiatricConsultation, Batch 13;
+      Teile 04 Nr. 38)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Zuschnitt: Anlass als Komponente)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 6 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n9.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- 'Schutzbedürftige Angabe: Einwilligung und Zugriffsregeln (Rechte- und Consent-Konzept) vor der Nutzung
+  festlegen.'
+- Anlass als Komponente im Element (reasonCode), kein eigenes Element (Grundsatzregel Zuschnitt der Gesamtprüfung
+  vom 2026-12-04); Codes für die Anlässe offen, eine lokale Werteliste bei der Freigabe festlegen.
+- Nicht deckungsgleich mit psychoOncologyReferral (Nachsorge) und psychoOncologyContact (Hausarzt-Phase).

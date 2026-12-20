@@ -1,12 +1,15 @@
 id: mihub.lung.followup.brainMriHighRisk.v0.1
 uuid: 371370d3-c946-5219-a108-5e5867b9ec94
 name: brainMriHighRisk
-label_de: Schädel-MRT bei Hochrisiko
-definition_de: 'MRT des Schädels zur ZNS-Metastasen-Detektion in der Nachsorge nach kurativer Therapie
-  bei Patient:innen mit erhöhtem Risiko: NSCLC mit molekularem/Stadien-Risiko (S3 Empf. 16.8: z. B. EGFR+,
-  ALK+, ROS1+, Adenokarzinom Stadium III) oder histologischem Risiko (Onkopedia NSCLC Kap. 8.1: z. B.
-  großzellige Karzinome, undifferenzierte Adenokarzinome, kleinzellige Karzinome oder Mischtumoren, seltene
-  Lungentumorhistologien); SCLC LD ohne PCI (Onkopedia SCLC Tab. 9).'
+label_de: Schädel-MRT in der Nachsorge
+definition_de: 'MRT des Schädels zur ZNS-Metastasen-Detektion in der Nachsorge nach kurativer Therapie,
+  regelmäßig bei Patient:innen mit erhöhtem Risiko: NSCLC mit molekularem/Stadien-Risiko (S3 Empf. 16.8:
+  z. B. EGFR+, ALK+, ROS1+, Adenokarzinom Stadium III) oder histologischem Risiko (Onkopedia NSCLC Kap.
+  8.1: z. B. großzellige Karzinome, undifferenzierte Adenokarzinome, kleinzellige Karzinome oder Mischtumoren,
+  seltene Lungentumorhistologien); SCLC LD ohne PCI (Onkopedia SCLC Tab. 9). Anlassbezogen bei klinischem
+  Verdacht auf Hirnmetastasen, unabhängig vom Risikoprofil (vgl. S3 Tab. 44, Kap. 16.3.4), sowie bei SCLC
+  LD vor einer im Einzelfall erwogenen Resektion des nach Chemo-Strahlentherapie persistierenden oder
+  progredienten Primärtumors (Onkopedia SCLC Kap. 6.1.2.1).'
 phase: followup
 tumor_entity:
 - NSCLC
@@ -33,6 +36,25 @@ value_set:
   - system: kdl
     code: DG020107
     display: MRT-Befund
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
+  resource: ImagingStudy
+  path: ImagingStudy.started
+  notes: MII KDS Bildgebung 2026.0.0 (MII_PR_Bildgebung_Bildgebungsstudie); wie ctThoraxScan. Modalität
+    über ImagingStudy.modality bzw. ImagingStudy.series.modality (REQUIRED DICOM CID 33), hier MR. Das
+    Profil beschreibt eine DICOM-Studie; ohne DICOM-Studie alternativ Procedure https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsprozedur
+    mit Procedure.performed[x] (code.coding:sct REQUIRED an Nachfahren von 363679005 Imaging; Procedure.basedOn
+    1..* → mii-pr-bildgebung-anforderung-bildgebung) oder das generische MII-Prozedur-Profil (eigener
+    Eintrag).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:ops (OPS 3-800 bzw. 3-820); Procedure.performed[x]
+  notes: MII KDS Prozedur, seit 2026 im Paket de.medizininformatikinitiative.kerndatensatz.base (2026.0.1;
+    letzte Einzelversion prozedur 2025.0.1). Ziel für die Untersuchung als OPS-kodierte Prozedur, unabhängig
+    von einer DICOM-Studie. code 1..1, coding:ops REQUIRED mii-vs-prozedur-ops; bei OPS-Kodierung zusätzlich
+    Procedure.category mit SNOMED-Coding (Invariante proc-mii-1); performed[x] 1..1 (dateTime oder Period).
 care_process:
   trigger: 'NSCLC — individuell hohes Risiko einer ZNS-Metastasierung (Steuerbedingung: brainMetastasisRiskProfile):
     (a) molekular/Stadium nach S3 Empf. 16.8 (EK, „sollte“): z. B. EGFR+, ALK+, ROS1+, Adenokarzinom Stadium
@@ -41,11 +63,17 @@ care_process:
     erwägen“): z. B. großzellige Karzinome, undifferenzierte Adenokarzinome, kleinzellige Karzinome oder
     Mischtumoren, seltene Lungentumorhistologien — in Abständen von 6–9 Monaten, nur in den ersten drei
     Jahren nach Lokaltherapie. SCLC LD ohne PCI: standardmäßig gemäß Onkopedia SCLC Tab. 9 (Steuerbedingung:
-    prophylacticCranialIrradiationStatus ≠ performed). ED-SCLC mit active surveillance statt PCI („Watch
-    and Wait“, S3 Kap. 16.3.4; S3 Empf. 9.26: MRT 3-monatlich im 1. Jahr, danach 6-monatlich) → brainMriUnderTherapy
-    (Surveillance).'
+    prophylacticCranialIrradiationStatus ≠ performed); S3 Empf. 9.37 (0, LoE 3) nennt bei > 70 J. oder
+    Komorbidität die engmaschige ZNS-MRT als Alternative zur PCI, ohne festes Intervall. Anlassbezogen
+    (ad hoc): klinischer Verdacht auf Hirnmetastasen, unabhängig vom Risikoprofil (vgl. S3 Tab. 44, Kap.
+    16.3.4; im Stadium IV unter bzw. nach Systemtherapie → brainMriUnderTherapy); SCLC LD vor einer im
+    Einzelfall erwogenen Resektion des nach Chemo-Strahlentherapie persistierenden oder wieder progredienten
+    Primärtumors bei kompletter Remission der Lymphknoten (Onkopedia SCLC Kap. 6.1.2.1). ED-SCLC mit active
+    surveillance statt PCI („Watch and Wait“, S3 Kap. 16.3.4; S3 Empf. 9.26: MRT 3-monatlich im 1. Jahr,
+    danach 6-monatlich) → brainMriUnderTherapy (Surveillance).'
   frequency_pattern: 'NSCLC: Q6-9M-Y1-Y3 (Onkopedia; S3 nennt kein Intervall) · SCLC LD ohne PCI: Q3M-Y1;Q6M-Y2;Q12M-Y3
-    (Mo 3–36 obligat, Mo 48/60 fakultativ; Onkopedia SCLC Tab. 9)'
+    (Mo 3–36 obligat, Mo 48/60 fakultativ; Onkopedia SCLC Tab. 9) · ad-hoc bei klinischem Verdacht bzw.
+    vor Resektion des Primärtumors (SCLC LD)'
   responsible_role: Radiologie / Onkologie
 evidence:
   guideline_references:
@@ -54,27 +82,43 @@ evidence:
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
     section: 'Empf. 16.8 (EK, Starker Konsens, geprüft 2026) — regelmäßiges Schädel-MRT bei Hochrisikopatient:innen
       (z. B. EGFR+, ALK+, ROS1+, Adenokarzinome Stadium III) nach Maßgabe des interdisziplinären Behandlungsteams,
-      Intervall nicht festgelegt; Kap. 16.3.4 (Hintergrund: Screening auf Hirnmetastasen ohne Risikoindikation
-      nicht empfohlen; abweichend in Risikosituationen beim LD-SCLC und ED-SCLC [ED-SCLC → brainMriUnderTherapy];
-      Risikokollektive EGFR/ALK/ROS1 im Stadium IVA/IVB mit steigendem kumulativem Risiko); Tab. 44 (MRT:
-      Hirn- und Knochenmetastasen)'
+      Intervall nicht festgelegt; Kap. 16.3.4 (Hintergrund: Screening auf Hirnmetastasen bei klinisch
+      unauffälligen Patient:innen ohne Risikoindikation nicht empfohlen; abweichend in Risikosituationen
+      beim LD-SCLC und ED-SCLC [ED-SCLC → brainMriUnderTherapy]; Risikokollektive EGFR/ALK/ROS1 im Stadium
+      IVA/IVB mit steigendem kumulativem Risiko); Tab. 44 (MRT: Hirn- und Knochenmetastasen)'
     recommendation_grade: EK
     evidence_level: n/a
     quote: IVA und IVB NSCLC Risikokollektive, bei denen eine hohe kumulative Entwicklung von Hirnmetastasen
       … Bei Hochrisikopatienten (z.B. EGF-R+, ALK+, ROS-1+, Adenokarzinome mit Stadium … III) sollte,
       nach Maßgabe des interdisziplinären Behandlungsteams, regelmäßig ein Schädel-MRT durchgeführt werden.
-    accessed: '2026-10-15'
-    locator: S3 Kap. 16.3.4 (S. 496); Empf. 16.8 (EK, Starker Konsens, geprüft 2026), S. 498
+      … MRT … Hirn- und Knochenmetastasen
+    accessed: '2026-12-20'
+    locator: S3 Kap. 16.3.4 (S. 496); Empf. 16.8 (EK, Starker Konsens, geprüft 2026), S. 498; Tab. 44,
+      S. 499
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: 'Empf. 9.37 (evidenzbasiert, modifiziert 2026, Starker Konsens): SCLC LD bei > 70 Jahren
+      oder Komorbidität – engmaschige ZNS-MRT als Alternative zur PCI (partizipative Entscheidung); Intervall
+      nicht festgelegt'
+    recommendation_grade: '0'
+    evidence_level: '3'
+    quote: Für Patienten > 70 Jahre sowie für Patienten mit Komorbiditäten … eine engmaschige MRT-Kontrolle
+      des ZNS stellt hierbei eine sinnvolle Behandlungsalternative zur PCI dar.
+    accessed: '2026-12-20'
+    locator: Empf. 9.37 (evidenzbasiert, modifiziert 2026, Starker Konsens), Kap. 9.7.2, S. 450
   - source: Onkopedia SCLC
     version: Stand August 2026
     url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
-    section: 'Kap. 10.2, Tab. 9 (MRT Schädel bei LD ohne PCI: X Mo 3/6/9/12/18/24/36, (X) Mo 48/60)'
+    section: 'Kap. 10.2, Tab. 9 (MRT Schädel bei LD ohne PCI: X Mo 3/6/9/12/18/24/36, (X) Mo 48/60); Kap.
+      6.1.2.1 (LD nach Chemo-Strahlentherapie: MRT Schädel zum Ausschluss einer Hirnmetastasierung vor
+      Resektion des persistierenden oder progredienten Primärtumors, Resektion nur im Einzelfall)'
     recommendation_grade: n/a
     evidence_level: n/a
     quote: 'Tabelle 9: Strukturierte Nachsorge nach kurativer Therapie … MRT Schädel bei LD ohne PCI X
-      X X X X X X (X) (X)'
-    accessed: '2026-10-15'
-    locator: Onkopedia SCLC Kap. 10.2, Tab. 9
+      X X X X X X (X) (X) … ebenso mittels MRT Schädel eine cerebrale Metastasierung'
+    accessed: '2026-12-20'
+    locator: Onkopedia SCLC Kap. 10.2, Tab. 9; Kap. 6.1.2.1
   - source: Onkopedia NSCLC
     version: Stand April 2025
     url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc
@@ -102,7 +146,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -123,8 +166,14 @@ provenance:
   - version: 0.1.1
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20:
+      Label „Schädel-MRT in der Nachsorge“ (technischer Name brainMriHighRisk bleibt aus Stabilitätsgründen),
+      anlassbezogene MRT in Definition und Trigger, Referenz S3 Empf. 9.37, offener Punkt zu Raster und
+      Zuständigkeit (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §19
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -154,6 +203,24 @@ provenance:
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 2 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-20'
+    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+    scope: label_de, definition_de, care_process, evidence, issues
+    result: '5 Befunde: 3 eingearbeitet, 2 als offener Punkt aufgenommen'
+    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
+issues:
+- 'Raster und Zuständigkeit klären: (1) Welches Raster gilt für Mischtumoren und für SCLC mit PCI: Onkopedia
+  SCLC Tab. 9 (nennt nur LD ohne PCI), alle 6–9 Monate nach Onkopedia NSCLC Kap. 8.1 (nennt auch kleinzellige
+  Karzinome und Mischtumoren) oder nach PCI keine regelmäßige MRT (S3 Kap. 9.6.3.1, S. 443, Hintergrundtext
+  nur zum ED-SCLC)? (2) Gehört die MRT alle 2–3 Monate nach alleiniger Radiochirurgie limitierter Hirnmetastasen
+  (S3 Kap. 8.6.14, S. 398, Hintergrundtext ohne Grad) hierher (Nachsorge nach lokal ablativer Therapie
+  bei OMD, S3 Empf. 16.1) oder zu brainMriUnderTherapy (Stadium IV)?'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.prophylacticCranialIrradiationStatus.v0.1

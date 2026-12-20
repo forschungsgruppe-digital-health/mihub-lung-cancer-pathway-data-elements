@@ -23,6 +23,24 @@ value_set:
     Clinical course = Chronic). Ein allgemeines Konzept für nozizeptiven Schmerz existiert auf dem MII
     TermServ nicht ($expand „nociceptive pain“: nur 735644008 und 789494008; Stand 2026-10-14). Für Mischschmerz
     gibt es kein Konzept (siehe issues).'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
+  resource: Condition
+  path: Condition.code.coding:sct (SNOMED 247398009 bzw. 735644008)
+  notes: 'MII KDS Diagnose (Basismodul 2026.0.1). code.coding:sct ist REQUIRED an https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/ValueSet/diagnoses-sct
+    gebunden (is-a 404684003 Clinical finding, 272379006 Event, 243796009 Situation with explicit context).
+    247398009 Neuropathic pain (finding) und 735644008 Chronic nociceptive pain (finding) werden von 404684003
+    subsumiert (SNOMED CT International 20260701) und sind damit zulässig. Mischschmerz ist nur als zwei
+    Conditions darstellbar (siehe offenen Punkt). Eine spezifische ICD-10-GM-Entsprechung für die Unterscheidung
+    nozizeptiv/neuropathisch wurde nicht geprüft. Alternative nur als Ballot: MII KDS Symptom 2027.0.0-ballot
+    (finding-observation, finding-condition).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Condition
+  resource: Condition
+  path: Condition.code
+  notes: FHIR R4 (4.0.1). Kein spezifisches Profil oder Feld in oBDS 3.1.0, ISiK 6.0.0, KBV-Basisprofilen
+    1.10.0, KBV PIO Überleitungsbogen 1.0.0 und mCODE STU4.
 care_process:
   trigger: Erstanamnese + bei Therapie-Anpassung
   frequency_pattern: ad-hoc
@@ -82,7 +100,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -105,8 +122,11 @@ provenance:
     date: '2026-10-15'
     change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): Codes aus der required-Bindung
       entfernt bzw. ersetzt: [''snomed-ct|278860009'', ''snomed-ct|410429000'']. Zudem Leitlinien-Resync,
-      Terminologie- und Mapping-Korrekturen'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      Terminologie- und Mapping-Korrekturen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
+      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
+      Freigabe 2026-12-03)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -136,6 +156,12 @@ provenance:
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 2 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
 issues:
 - 'Mischschmerz (mixed, siehe definition_de) ist unter dem required-Binding mit 247398009 „Neuropathic
   pain“ und 735644008 „Chronic nociceptive pain“ nicht abbildbar, auch nicht über einen lokalen Code.

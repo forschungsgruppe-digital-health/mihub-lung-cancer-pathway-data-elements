@@ -1,0 +1,144 @@
+id: mihub.lung.treatment.extravasationEvent.v0.1
+uuid: a2e5570d-580e-4866-8009-271c2513235a
+name: extravasationEvent
+label_de: Paravasat (Ereignis und Dokumentation)
+definition_de: Austritt eines Zytostatikums ins umgebende Gewebe bei der Infusion; dokumentiert auf einem
+  standardisierten Bogen mit Zeitpunkt, Substanz, Menge, Lokalisation und eingeleiteten Maßnahmen.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: diagnose
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '95384003'
+    display: Injection site extravasation
+  - system: snomed-ct
+    code: '371100002'
+    display: Extravasation injury
+  notes: 95384003 Injection site extravasation (Disorder; Unterbegriff von 95376002 Injection site disorder,
+    mit dem Unterbegriff 427924001 Extravasation of intravenous contrast medium) bezeichnet den Austritt
+    an der Injektions- bzw. Infusionsstelle, 371100002 Extravasation injury (Disorder) die Gewebeschädigung.
+    264522001 Extravasation of drug ist eine morphologische Veränderung (morphologic abnormality) und
+    gehört als Wert eines Ereignisses nicht in AdverseEvent.event bzw. Condition.code; nicht übernommen.
+    Ein eigenes Konzept für das Paravasat eines Zytostatikums gibt es nicht (Suche „extravasation of chemotherapy“,
+    „extravasation of antineoplastic“, „cytotoxic extravasation“, „vesicant“, „infusion site“; SNOMED
+    CT International 20260701 und Germany Edition 20261115, 2026-12-04); die Substanz steht in AdverseEvent.suspectEntity.
+    ICD-10-GM 2026 T80.8 Sonstige Komplikationen nach Infusion, Transfusion oder Injektion zu therapeutischen
+    Zwecken nennt das Paravasat in der Systematik nicht ausdrücklich (BfArM-Seite geprüft); nicht übernommen.
+    Als Code nehmen MII-Profil und oBDS nur MedDRA an, sonst nur Text (AdverseEvent.event.text bzw. Art/Bezeichnung);
+    MedDRA ist am MII TermServ nicht prüfbar (siehe offene Punkte).
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Systemische Therapie, Nebenwirkungen (Nebenwirkung_Typ)
+  path: 'oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/SYST/Nebenwirkungen/Menge_Nebenwirkung/Nebenwirkung
+    (Art: Bezeichnung oder MedDRA_Code; Grad; Version) (Felder 15.1–15.3 laut Feldliste 2021)'
+  notes: 'Meldung nur als Nebenwirkung nach CTCAE: einzeln mit Art und Grad erst ab Grad 3, bis Grad 2
+    nur zusammengefasst (Grad_maximal2_oder_unbekannt). Die Einzelangaben des Dokumentationsbogens (Volumen,
+    Lokalisation, Maßnahmen) hat das oBDS nicht. XSD 3.1.0 vom 14.10.2026.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event
+  resource: AdverseEvent
+  path: AdverseEvent.event.coding:meddra; AdverseEvent.seriousness (CTCAE-Grad); AdverseEvent.suspectEntity.instance
+    (Zytostatikum-Gabe); AdverseEvent.date
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Nebenwirkung_Adverse_Event, Nebenwirkung von Strahlen-
+    und systemischer Therapie). event.coding ist required an mii-vs-onko-nebenwirkung-art gebunden (nur
+    MedDRA); die SNOMED-Codes dieses Elements sind dort nicht zulässig. seriousness (1..1) und suspectEntity
+    (1..*) sind Pflicht.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/AdverseEvent
+  resource: AdverseEvent
+  path: AdverseEvent.event; AdverseEvent.date; AdverseEvent.suspectEntity.instance
+  notes: FHIR R4 (4.0.1), ohne Profil. Lokalisation, Volumen und Maßnahmen haben in AdverseEvent kein
+    eigenes Feld (Erweiterung oder verknüpfte Observation/Procedure).
+instruction_de: 'Nach der Akutversorgung unverzüglich auf einem standardisierten Dokumentationsbogen erfassen.
+  Die 15 Punkte der Empfehlung sind Komponenten dieses Elements: (1) Name der Patient:in (ergibt sich
+  aus dem Patientenbezug), (2) Datum und Uhrzeit des Auftretens, (3) Kanülenlage bzw. zentralvenöser Zugang,
+  (4) Zahl und Ort der Venenpunktionen, (5) appliziertes Zytostatikum mit Name und Volumen, (6) vermutetes
+  Paravasat-Volumen, (7) Beschreibung der Paravasatstelle, (8) mögliche Differenzialdiagnosen, (9) applizierende
+  Person, (10) Person, die das Paravasat festgestellt hat, (11) allgemein eingeleitete Maßnahmen, (12)
+  Antidot oder lokale Thermotherapie, (13) Vorstellung in der Chirurgie, (14) Markierung der Paravasatstelle
+  und wenn möglich Fotodokumentation, (15) Verlaufsdokumentation.'
+constraints_de: Nur Paravasate von Tumortherapeutika bei der Infusion.
+care_process:
+  trigger: Bei Auftreten eines Paravasats, unverzüglich nach der Akutversorgung
+  frequency_pattern: ad-hoc
+  responsible_role: Onkologische Pflege / Onkolog:in
+evidence:
+  guideline_references:
+  - source: andere
+    version: S3-LL Supportive Therapie bei onkologischen PatientInnen, Version 2.1 (Juni 2026, AWMF 032-054OL)
+    section: Empf. 12.20 (konsensbasiert, geprüft 2025, Starker Konsens)
+    locator: Kap. 12 Paravasate, S. 624
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie
+    quote: Nach Akutversorgung der Paravasatstelle soll eine ausführliche, unverzügliche Dokumentation
+      auf einem standardisierten Dokumentationsbogen erfolgen
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Paravasat
+  - Supportivtherapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat extravasationEvent, Batch 9; Teile
+      03 Nr. 41)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (specializes adverseEventCtcaeTreatment, r4-6; Dokumentationspunkte als Komponenten); 2026-12-04:
+      Folgerungen aus der Gesamtprüfung (alle 15 Dokumentationspunkte der Empf. 12.20 in instruction_de,
+      mit der Quelle abgeglichen; 2026-12-05: Hinweis zu MedDRA präzisiert)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 2 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n7.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstellen, davon 1 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md
+issues:
+- 'Die Dokumentationspunkte der Empfehlung (u. a. Zugang, Substanz, Volumen, Lokalisation, Maßnahmen,
+  Verlauf) sind nach der Zuschnittsregel der Gesamtprüfung (2026-12-04) Komponenten des Elements (instruction_de);
+  kein Register- oder Indikatorfeld braucht sie einzeln. Mit der Quelle (S. 624) abgeglichen: alle 15
+  Punkte als Komponenten.'
+- Einzige Empfehlung im geprüften Ausschnitt der S3-LL Supportive Therapie, die eine Dokumentation Punkt
+  für Punkt vorschreibt.
+- 'Sonderfall eines unerwünschten Ereignisses: specializes adverseEventCtcaeTreatment (Phase treatment,
+  G1 zu adverseEventCtcae; r4-6); CTCAE führt „Infusion site extravasation“.'
+- 'Codes offen: MedDRA-Code für das Paravasat (für MII-Profil und oBDS) nicht geprüft; MedDRA ist am MII
+  TermServ nur als CodeSystem ohne Inhalt hinterlegt (content not-present, 2026-12-04).'
+related_elements:
+- relation: specializes
+  target: mihub.lung.treatment.adverseEventCtcaeTreatment.v0.1

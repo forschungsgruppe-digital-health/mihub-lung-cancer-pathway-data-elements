@@ -1,0 +1,298 @@
+id: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1
+uuid: 0b79659d-6df7-49e7-a83f-fbf34e780e66
+name: systemicTherapyRegimenTreatment
+label_de: Systemtherapie-Regime in der Therapiephase (neoadjuvant, adjuvant, mit Bestrahlung, konsolidierend,
+  Erstlinie)
+definition_de: 'Codiertes tumorspezifisches Systemtherapie-Regime, das in der Therapiephase begonnen wird:
+  neoadjuvant, adjuvant bzw. perioperativ, als Chemotherapie einer definitiven Radiochemotherapie (simultan
+  oder sequenziell), als Konsolidierung bzw. Erhaltung nach definitiver Radiochemotherapie oder als palliative
+  Erstlinientherapie. Je Regime die Substanzen (ATC), die Therapieart (Chemo-, Immun-, zielgerichtete
+  Therapie, Kombinationen) und der Protokollname.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: medikation
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: atc
+    code: L01XA01
+    display: Cisplatin
+  - system: atc
+    code: L01XA02
+    display: Carboplatin
+  - system: atc
+    code: L01CA04
+    display: Vinorelbin
+  - system: atc
+    code: L01BA04
+    display: Pemetrexed
+  - system: atc
+    code: L01CB01
+    display: Etoposid
+  - system: atc
+    code: L01CD01
+    display: Paclitaxel
+  - system: atc
+    code: L01FF01
+    display: Nivolumab
+  - system: atc
+    code: L01FF02
+    display: Pembrolizumab
+  - system: atc
+    code: L01FF05
+    display: Atezolizumab
+  - system: atc
+    code: L01FF03
+    display: Durvalumab
+  - system: atc
+    code: L01FF12
+    display: Serplulimab
+  - system: atc
+    code: L01FF09
+    display: Tislelizumab
+  - system: atc
+    code: L01EB04
+    display: Osimertinib
+  - system: atc
+    code: L01ED03
+    display: Alectinib
+  - system: atc
+    code: L01ED05
+    display: Lorlatinib
+  notes: 'Die ATC-Codes (BfArM ATC 2026) sind Beispiele für die Therapiephase; vorgesehen sind Wirkstoffe
+    der ATC-Gruppe L01 „Antineoplastische Mittel“. Ein Kombinationsregime wird als mehrere Werte abgebildet
+    (je Wirkstoff ein CodeableConcept mit einem ATC-Coding bzw. ein MedicationStatement), nicht als mehrere
+    Codings in einem CodeableConcept. Komponenten (Regel Zuschnitt): Therapieart nach oBDS 16.3 (u. a.
+    CH Chemotherapie, IM Immun-/Antikörpertherapie, ZS zielgerichtete Substanzen, CI Chemo- und Immun-/Antikörpertherapie,
+    CZ, CIZ, IZ Kombinationen; MII-ValueSet mii-vs-onko-systemische-therapie-art) und Protokollname (oBDS
+    16.4, Freitext; MII usedCode extensible an mii-vs-onko-systemische-therapie-protokolle). Stellung
+    im Behandlungskonzept, Zyklenzahl, Zeitraum, geplante Dauer und Endegrund sind eigene Teilelemente
+    (hasPart).'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: SYST_Typ (Meldung Systemtherapie)
+  path: 'Menge_Meldung/Meldung/SYST/Menge_Substanz/Substanz (16.6: Bezeichnung oder ATC/Code mit ATC/Version);
+    SYST/Therapieart (16.3); SYST/Protokoll (16.4)'
+  notes: 'XSD „3.1.0 vom 14.10.2026“: Therapieart Pflicht (CH, HO, IM, ZS, CI, CZ, CIZ, IZ, SZ, AS, WS,
+    WW, SO), Protokoll optional (Freitext), Substanz je Wirkstoff als ATC-Code der 5. Ebene mit Version
+    oder als Bezeichnung; die ATC-Codes des Elements passen ohne Umsetzung. Intention (16.1), Stellung_OP
+    (16.2), Beginn, Ende und Ende_Grund liefern die Teilelemente.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie-medikation
+  resource: MedicationStatement
+  path: MedicationStatement.medicationCodeableConcept; MedicationStatement.partOf
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Systemische_Therapie_Medikation). Je Substanz ein MedicationStatement
+    mit ATC-Coding; partOf (1..*) verweist auf das Regime als Procedure.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie
+  resource: Procedure
+  path: Procedure (Regime als Ganzes); Procedure.code.coding:systemische_therapie_art (Therapieart); Procedure.usedCode
+    (Protokoll); Procedure.extension:StellungZurOp; Procedure.extension:Intention; Procedure.performedPeriod
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Systemische_Therapie): Therapieart 0..1 required an
+    mii-vs-onko-systemische-therapie-art, usedCode extensible an mii-vs-onko-systemische-therapie-protokolle.
+    Pflicht im Profil: extension:Intention 1..1 und performedPeriod.start 1..1 (Teilelemente systemicTherapySetting
+    und systemicTherapyPeriod).'
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-related-medication-request
+  resource: MedicationRequest (CancerRelatedMedicationRequest)
+  path: MedicationRequest.medication[x]
+  notes: mCODE STU4 (4.0.0); je Substanz eine Ressource, medication[x] extensible an ein VSAC-ValueSet
+    (Inhalt nicht eingesehen; ob ATC genügt, ist offen). Ein Profil für das Regime als Ganzes hat mCODE
+    STU4 nicht.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/MedicationStatement
+  resource: MedicationStatement
+  path: MedicationStatement.medicationCodeableConcept; MedicationStatement.partOf
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Bei Beginn jeder Systemtherapie der Therapiephase (neoadjuvant, adjuvant, perioperativ,
+  Chemotherapie einer definitiven Radiochemotherapie mit der Abfolge in chemoradiotherapySequence, Konsolidierung
+  bzw. Erhaltung nach definitiver Radiochemotherapie, palliative Erstlinie) alle Substanzen einzeln (ATC),
+  die Therapieart und den Protokollnamen angeben. Das aktuelle Regime im weiteren Verlauf erfasst systemicTherapyRegimen
+  (surveillance).
+care_process:
+  trigger: Beginn einer Systemtherapie in der Therapiephase
+  frequency_pattern: per-line
+  responsible_role: Onkolog:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: Zähler der QI 3, 13, 14 und 16 (S3-LL) und der DKG-Kennzahl 28.
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: 'oBDS-Meldung Systemtherapie: Therapieart (16.3) Pflicht, Protokoll (16.4) und Substanz (16.6).'
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 14 (modifiziert 2023; Zähler)
+    locator: S. 509
+    recommendation_grade: A
+    evidence_level: 1b
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Patienten des Nenners mit (Chemo)-Immuntherapie
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 13 (neu 2022; Zähler)
+    locator: S. 509
+    recommendation_grade: A
+    evidence_level: 1b
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Patienten des Nenners mit begonnener Durvalumab-Therapie
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 3 (modifiziert 2022; Zähler)
+    locator: S. 505
+    recommendation_grade: A
+    evidence_level: 1b
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Patienten im Nenner mit Beginn ZNS-wirksamer ALK-spezifischer TKI-Therapie
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 16 (neu 2022; Zähler)
+    locator: S. 513
+    recommendation_grade: A
+    evidence_level: 1b
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Patienten des Nenners mit Kombination mit PD-L1-Antikörper-Therapie (Atezolizumab oder Durvalumab)
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 28 [Kennzahl (Zähler/Nenner)]
+    locator: Tabellenblatt KB_Lunge, KN 28
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+    quote: Primärfälle des Nenners mit Kombination mit PD-L1-Antikörper-Therapie (Atezolizumab oder Durvalumab)
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge), Anlage EB Version K1.1, Vorschau
+      vom 16.09.2026 (Auditjahr 2027 / Kennzahlenjahr 2026; Vorschau, nicht final)
+    section: Kennzahlenbogen Lunge, Kennzahl 28 (2027) [Kennzahl (Zähler/Nenner)]
+    locator: Datenblatt K1.1, KN 28
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+    quote: oder PD-1-Antikörper (Serplulimab o. Tislelizumab)
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.2, Empf. 8.43 (modifiziert 2026, Starker Konsens)
+    locator: S. 252
+    recommendation_grade: B
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Die adjuvante Chemotherapie beim NSCLC im Stadium II/III sollte bei fehlender Kontraindikation
+      als eine cisplatinhaltige Kombination über 4 Zyklen erfolgen.
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 9.5.3, Empf. 9.18 (konsensbasiert, geprüft 2026, Starker Konsens)
+    locator: S. 428
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Allen Patienten mit SCLC Stadium III ohne Progress nach Abschluss der Chemo-Strahlentherapie
+      soll eine 24-monatige Erhaltungstherapie mit Durvalumab angeboten werden.
+iso13972_metadata:
+  type: medication
+  keywords:
+  - Lungenkarzinom
+  - Systemtherapie
+  - Regime
+  - ATC
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat systemicTherapyRegimen, Batch 8; Gesamtprüfung
+      2026-12-04, Fragen r4-1 und ergaenzungen-23)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung; 2026-12-04:
+      Folgerungen aus der Gesamtprüfung (Verweis auf systemicTherapyRegimen: Therapieart und Protokoll
+      dort ebenfalls Komponenten)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (ATC 2026) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 15 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 8 Fundstellen, davon 8 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng1.md
+issues:
+- 'Gleiche Angabe in Phase surveillance: mihub.lung.surveillance.systemicTherapyRegimen.v0.1 (G1).'
+- 'Abgrenzung zu systemicTherapyRegimen (surveillance): dort das aktuelle Regime im Verlauf, hier das
+  in der Therapiephase begonnene Regime. Die palliative Erstlinie liegt nach dem Auftrag in treatment;
+  der Übergang zur Phase surveillance ist bei der Freigabe festzulegen.'
+- 'Gegenprüfung 2026-12-04: Die Chemotherapie einer definitiven Radiochemotherapie (z. B. Platin/Etoposid
+  beim SCLC Limited Disease, Chemotherapie beim NSCLC Stadium III) ist in Bezeichnung, Definition und
+  Erfassungshinweis ergänzt. Sie beginnt in der Therapiephase, wird nach oBDS als Systemtherapie gemeldet
+  (Stellung_OP O), und chemoradiotherapySequence stützt sich auf ihren Zeitraum (systemicTherapyPeriod,
+  Teil dieses Elements). systemicTherapySetting führt dafür keinen eigenen Wert (nach r4-2 ohne „simultan“).
+  Bei der Freigabe bestätigen.'
+- 'G2: Sammelelement für systemicTherapySetting, systemicTherapyCycleCount, systemicTherapyEndReason,
+  systemicTherapyPeriod und plannedSystemicTherapyDuration (Gesamtprüfung r4-1, ergaenzungen-23). Weitere
+  Entwürfe verweisen mit dependsOn hierher (u. a. emetogenicRiskLevel, febrileNeutropeniaRiskClass, offLabelUse,
+  neurotoxicityAssessment).'
+- QI 3, 13, 14 und 16 und die DKG-Kennzahl 28 zählen begonnene Therapien bestimmter Art; sie brauchen
+  zusätzlich Linie (therapyLineNumber), Stellung (systemicTherapySetting) und Beginn (systemicTherapyPeriod)
+  und gehören als Kennzahlen in die Auswertungsschicht. Der Zähler von QI 13 steht auch in systemicTherapySetting
+  (Entscheidung ergaenzungen-23).
+- Der Zähler von QI 16 und die Kennzahl 28 (2026) nennen nur Atezolizumab und Durvalumab, Empf. 9.19 (2026)
+  und die Kennzahl 28 (2027, Vorschau) auch Serplulimab und Tislelizumab. QI 14 enthält im PDF einen defekten
+  Verweis auf Empf. 8.72.
+- Therapieart und Protokoll sind Komponenten nach der Zuschnittsregel, wie in systemicTherapyRegimen (Procedure
+  mit Therapieart und Protokoll, Substanzen als MedicationStatement mit partOf).
+- Zitat zu QI 13 (Zähler) aus dem Kandidaten systemicTherapySetting (kandidaten.json); der Kandidat systemicTherapyRegimen
+  nennt für QI 13 nur den Titel.
+- 'Von 13 Fundstellen des Kandidaten übernommen: 8 (Höchstzahl; QI 14 und QI 16 je doppelt). Nicht übernommen:
+  S3-LL Lungenkarzinom 5.1, Kap. 8.6.3.1, Empf. 8.98 (S. 312–313), Kap. 9.6.1, Empf. 9.19 (S. 431) und
+  Empf. 9.20 (S. 434); alle drei stehen in systemicTherapyRegimen (surveillance).'
+- 'Lesart der Kardinalität je Linie/Serie: GLOSSARY §21, eigene Freigabe offen'
+related_elements:
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapySetting.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapyCycleCount.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapyEndReason.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapyPeriod.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.plannedSystemicTherapyDuration.v0.1

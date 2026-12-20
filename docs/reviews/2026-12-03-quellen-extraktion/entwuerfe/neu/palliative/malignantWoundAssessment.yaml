@@ -1,0 +1,138 @@
+id: mihub.lung.palliative.malignantWoundAssessment.v0.1
+uuid: 6bf51b7f-62dc-43cc-8be6-5bfdd04ae40a
+name: malignantWoundAssessment
+label_de: Maligne Wunde – Anamnese und Wundassessment
+definition_de: 'Strukturierte Erfassung einer malignen Wunde zu Beginn und im Verlauf: Lage, Größe, Exsudat,
+  Geruch, Blutung, Schmerz sowie subjektives Erleben und Fähigkeit zum Selbstmanagement.'
+phase: palliative
+tumor_entity:
+- lung_cancer_any
+category: assessment
+datatype: Reference
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 39135-9
+    display: Wound assessment panel
+  - system: snomed-ct
+    code: '225395003'
+    display: Wound assessment
+  - system: snomed-ct
+    code: '1145523004'
+    display: Wound due to malignant neoplastic disease
+  - system: snomed-ct
+    code: '413281002'
+    display: Fungating tumor
+  notes: 'Das Assessment als strukturierter Bogen: LOINC 39135-9 Wound assessment panel bzw. die Prozedur
+    225395003 Wound assessment. Die Wunde selbst: 1145523004 Wound due to malignant neoplastic disease,
+    exulzerierender Tumor 413281002 Fungating tumor. Die Kriterien laut Tab. 41 sind Teilangaben des Bogens
+    und hier nicht als Werte kodiert; mögliche Messgrößen: Lage 1371000124108 Location of wound, Größe
+    401238003 Length of wound und 401239006 Width of wound, Exsudat 763285000 Wound discharge observable,
+    Geruch LOINC 72288-4 Odor of Exudate from wound. 445916002 Wound odor ist ein Befund (Geruch vorhanden)
+    und deckt die fünfstufige Skala nicht ab. Ohne Code: die fünfstufige Geruchsskala (kein bis sehr stark)
+    und die Instrumente HOPE Wundversorgung, FKB-20, FLQA-wk und Wound-QoL (Suche „wound-qol“, „wound
+    quality of life“, „FLQA“, „HOPE“; LOINC 96389-2 Wound impact on quality of life ist ein Einzelitem).
+    SNOMED CT International 20260701, LOINC 2.83, Suche am MII TermServ 2026-12-04.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code = LOINC 39135-9; Observation.hasMember (Einzelkriterien); Observation.focus ->
+    Condition (maligne Wunde); Observation.effectiveDateTime; Observation.derivedFrom -> QuestionnaireResponse
+    (Wunddokumentationsbogen)
+  notes: FHIR R4 (4.0.1). Kein Ziel in oBDS 3.1.0, MII KDS Onkologie 2026.0.3 und mCODE STU4 (4.0.0).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
+  resource: Condition
+  path: Condition.code.coding:sct (1145523004 bzw. 413281002); Condition.bodySite.coding:snomed-ct (Lage)
+  notes: MII KDS Diagnose (Basismodul 2026.0.1) für die Wunde als Diagnose, auf die das Assessment verweist;
+    1145523004 und 413281002 werden von 404684003 subsumiert (SNOMED CT International 20260701).
+instruction_de: Zu Beginn der Versorgung eine wundbezogene Anamnese (subjektives Erleben, Selbstmanagement)
+  und ein vollständiges Wundassessment mit einem strukturierten Bogen erheben und regelmäßig im Verlauf
+  wiederholen; das Element verweist auf den ausgefüllten Bogen. Für den QI 8 das verwendete spezifische
+  Instrument angeben.
+constraints_de: Nur maligne (exulzerierende) Wunden.
+care_process:
+  trigger: Beginn der Versorgung einer malignen Wunde; danach regelmäßig im Verlauf
+  frequency_pattern: regelmäßig im Verlauf (Intervall in der Quelle nicht festgelegt)
+  responsible_role: Pflegefachperson (Wundversorgung) / Palliativ-Team
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 24 Qualitätsindikatoren, Tab. 75 (Qualitätsindikator)
+    locator: 'QI 8: Assessment maligner Wunden, S. 640'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 16.2 Erfassung und Evaluation
+    locator: Empf. 16.1 (EK, modifiziert 2026, Starker Konsens), S. 358
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 16.2 Erfassung und Evaluation (Hintergrundtext)
+    locator: Tab. 41 und Hintergrund, S. 361–363
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - maligne Wunde
+  - Wundassessment
+  - Qualitätsindikator
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat malignantWoundAssessment, Batch 12;
+      Teil 04 Nr. 35)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (LOINC 2.83, SNOMED CT International 20260701)
+      mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 4 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n8.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 3 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- Für Lungenkrebs selten relevant (Einschätzung der KI, steht so nicht in der Quelle; Teil 04).
+- Fotodokumentation nennt der Hintergrund als mögliche Ergänzung; nicht Teil des Elements.
+- QI 8 (Anteil mit Assessment durch ein spezifisches Instrument) ist abgeleitet, gehört in die Auswertungsschicht.
+- Codes offen für die Geruchsskala und die Instrumente (HOPE Wundversorgung, FKB-20, FLQA-wk, Wound-QoL).
+- 'Sensible Angabe (Kandidat: sensibel): vor der Aufnahme Einwilligung und Zugriffsregeln klären (wer
+  die Angabe sehen darf, z. B. Angehörige, Hausarztpraxis, Notdienst).'

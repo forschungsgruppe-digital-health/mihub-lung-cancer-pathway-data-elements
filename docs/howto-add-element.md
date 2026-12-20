@@ -127,11 +127,11 @@ Pflichtfelder (Schema `required`, im CSV mit `*` markiert):
 | Feld | Was eintragen |
 | --- | --- |
 | `id` | `mihub.lung.<phase>.<elementName>.v0.1` |
-| `uuid` | mit `uuidgen` neu erzeugen (Konvention; das Schema erzwingt das Feld nicht, `validate.py` prüft die Eindeutigkeit) |
+| `uuid` | mit `uuidgen` neu erzeugen (Konvention; das Schema erzwingt das Feld nicht, im CSV daher mit `+` markiert; `validate.py` prüft die Eindeutigkeit). Einmal vergeben, bleibt die `uuid` des Elements gleich — auch wenn sich Version und `id` ändern (siehe §C) |
 | `name` | technischer camelCase-Name (identisch mit Dateiname ohne `.yaml`) |
 | `label_de` | klinisch verständliche deutsche Bezeichnung |
 | `definition_de` | semantische Definition (1–3 Sätze) |
-| `phase` | `followup`, `surveillance`, `palliative` oder `primarycare` |
+| `phase` | `followup`, `surveillance`, `palliative` oder `primarycare`; angelegt, noch ohne Elemente: `screening`, `diagnostics`, `treatment` |
 | `category` (optional) | klinische Kategorie aus dem Schema-Enum (z. B. `befund`, `bildgebung`, `assessment`; siehe `GLOSSARY.md` §20) |
 | `datatype` | aus dem Schema-Enum (z. B. `integer`, `CodeableConcept`, `Quantity`) |
 | `cardinality` | `0..1`, `1..1`, `0..*`, `1..*` |
@@ -139,7 +139,7 @@ Pflichtfelder (Schema `required`, im CSV mit `*` markiert):
 | `iso13972_metadata.creation_date` | heutiges Datum, ISO-Format `YYYY-MM-DD` |
 | `iso13972_metadata.publication_status` | `AuthorDraft` für Erstanlage |
 | `iso13972_metadata.publisher` | `MiHUB Konsortium AP8` |
-| `iso13972_metadata.language` | `[de, en]` |
+| `iso13972_metadata.language` | `[de]` — Sprache der Inhalte. `en` erst ergänzen, wenn die englischen Inhalte gepflegt sind (derzeit `label_en`; `validate.py` prüft das) |
 | `provenance.created_by` | Ihr Name |
 
 Empfohlene Felder (im CSV mit `+` markiert):
@@ -166,8 +166,10 @@ Ergebnis muss `OK` sein. Bei `FAIL` zeigt das Skript den Pfad und die Schema-Ver
 python scripts/build-catalog.py
 ```
 
-Aktualisiert `catalog/data-dictionary.csv` (25 Spalten), den Markdown-Spiegel `catalog/data-dictionary.md` und
-`docs/phases-overview.md`. **Alle drei Dateien gehören in den Commit** — die CI bricht sonst ab.
+Aktualisiert alle generierten Sichten: `catalog/data-dictionary.csv` (flache Sicht) und ihren Markdown-Spiegel,
+`catalog/codings.csv`, `catalog/mappings.csv`, `catalog/references.csv`, `catalog/statistics.md` und
+`docs/phases-overview.md`. **Alle geänderten Dateien gehören in den Commit** — die CI bricht sonst ab.
+Nur prüfen, ohne zu schreiben: `python scripts/build-catalog.py --check`.
 
 ### Schritt B6.5 — Dubletten prüfen
 
@@ -175,13 +177,23 @@ Aktualisiert `catalog/data-dictionary.csv` (25 Spalten), den Markdown-Spiegel `c
 python scripts/check-duplicates.py --candidates elements/<phase>/<elementName>.yaml
 ```
 
-### Schritt B6.6 — Codings gegen den Terminologieserver prüfen (optional, empfohlen)
+### Schritt B6.6 — Codings an zwei Terminologieservern prüfen (optional, empfohlen)
 
 ```bash
+python scripts/verify-terminology.py --base-url https://tx.fhir.de/fhir elements/<phase>/<elementName>.yaml
 python scripts/verify-terminology.py --cert client.crt --key client.key elements/<phase>/<elementName>.yaml
 ```
 
-Prüft jedes Coding per `$lookup` gegen den MII TermServ (mTLS; Zertifikat **nicht** ins Repo) und zeigt nicht auffindbare/inaktive Codes sowie abweichende Anzeigetexte. Konvention: `display` = Anzeigetext des Servers.
+Prüft jedes Coding per `$lookup` und zeigt nicht auffindbare/inaktive Codes sowie abweichende Anzeigetexte. Der erste Aufruf nutzt tx.fhir.de (HL7 Deutschland, öffentlich, ohne Zertifikat), der zweite den MII TermServ (mTLS; Zertifikat **nicht** ins Repo). Beide Läufe gehören zusammen (Querprüfung); ohne Zertifikat bitte im PR vermerken, dass der zweite fehlt. Konvention: `display` = Anzeigetext des Servers.
+
+| Codesystem (Stand 2026-12-20) | tx.fhir.de | MII TermServ |
+| --- | --- | --- |
+| SNOMED CT, LOINC, ICD-10-GM, OPS, ATC | ja | ja |
+| KDL | ja (2026) | ja (2025; am 2026-11-25 nicht abrufbar) |
+| ICD-O-3 | unvollständig, `NOT-FOUND` ist hier kein Fehler | ja |
+| ICF, MedDRA | nein | nein |
+
+tx.fhir.de ist für Validierung gedacht, nicht für Massenabrufe.
 
 Bei Einstufung `DUBLETTE`/`NAH-DUBLETTE`: bestehendes Element verfeinern statt neu anlegen; bei
 `VERWANDT`: per `related_elements[]` verlinken — `target` ist die vollständige Element-ID
@@ -219,6 +231,13 @@ damit Daten, die gegen eine veröffentlichte Fassung erfasst wurden, eindeutig a
 Änderungen lassen die ID stabil. Ob eine geänderte Definition brechend ist, entscheidet die Frage „Würde ein bereits
 erfasster Wert umgedeutet?“ — im Zweifel brechend.
 
+**Welcher Schlüssel bleibt stabil?** `uuid` und `name` eines Elements bleiben über alle Patch- und Minor-Sprünge gleich und
+werden nicht neu vergeben. Die `id` enthält die Version und wechselt bei brechenden Änderungen. Für Verweise, die über diese
+Versionen hinweg gelten sollen (z. B. Fremdschlüssel in einer Datenbank), die `uuid` nehmen; für Verweise auf genau eine
+Fassung die `id`. Die flache CSV führt beide. Ausnahme ist der Major-Sprung ab `1.0`: Der Nachfolger ist ein eigenes Element
+mit eigener `uuid` und eigenem `name` (beide sind katalogweit eindeutig); die Verbindung läuft über
+`related_elements` (`supersedes` / `supersededBy`).
+
 Jeder Sprung wird in `provenance.history[]` festgehalten (Version, Datum, Änderung, Verweis auf Audit-Log/PR); Prüfläufe
 stehen in `provenance.verification[]`. Beispiel: [`elements/surveillance/adverseEventCtcaeGrade.yaml`](../elements/surveillance/adverseEventCtcaeGrade.yaml).
 
@@ -230,7 +249,7 @@ Wenn z. B. eine Phase „Rehabilitation" oder „Diagnostik" ergänzt werden sol
 
 1. `schemas/data-element.schema.json` — Enum `phase` ergänzen, ID-Pattern erweitern (ggf. `tumor_entity`).
 2. `elements/<neue-phase>/` Ordner anlegen (bei zusammengesetzten Namen Ordner mit Bindestrich, Enum-Wert ohne: `primary-care` ↔ `primarycare`).
-3. `scripts/build-catalog.py` — Phasenliste `phases` in `write_phases_overview()` (Ordner, Titel, Beschreibung) ergänzen; `docs/phases-overview.md` wird daraus generiert.
+3. `scripts/build-catalog.py` — Konstante `PHASES` (Ordner, phase-Wert, Titel, Beschreibung) ergänzen; daraus entstehen `docs/phases-overview.md` und die Phasen-Tabellen in `catalog/statistics.md`.
 4. `scripts/_elicitation.py` — `PHASE_LAYMEN` (Excel-Dropdown) ergänzen und `templates/datenelement-erhebung.xlsx` neu erzeugen.
 5. `.github/ISSUE_TEMPLATE/new-data-element.yml` — Phase-Dropdown ergänzen.
 6. `scripts/build-fhir-logical-models.py` — `PhasesCS` ergänzen (nur für die FSH-Ableitung).

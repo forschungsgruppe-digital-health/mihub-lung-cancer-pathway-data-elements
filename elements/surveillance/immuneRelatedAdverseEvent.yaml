@@ -43,6 +43,36 @@ value_set:
     code: '439990003'
     display: Drug-induced tubulointerstitial nephritis
   standard_binding_status: mapped
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 15 Nebenwirkungen von Strahlentherapie oder systemischer Therapie (Meldung SYST)
+  path: '15.2 Nebenwirkungen nach CTCAE Art: SYST/Nebenwirkungen/Menge_Nebenwirkung/Nebenwirkung/Art (MedDRA_Code
+    oder Bezeichnung)'
+  notes: 'Pflichtmeldung gem. § 65c SGB V. XML-Schema oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die
+    Landeskrebsregister geplant ab 01.04.2027), https://www.basisdatensatz.de/xml/oBDS_v3.1.0.xsd, Nebenwirkung_Typ.
+    Der oBDS kennt keine Kennzeichnung ''immunvermittelt'': Eine irAE wird wie jede Nebenwirkung gemeldet,
+    als Einzelereignis nur ab Grad 3. Die SNOMED-Codes des Elements sind nicht meldbar; möglich sind die
+    Bezeichnung als Freitext oder ein MedDRA-Code nach Umsetzung. Feldseite 15.2: https://www.basisdatensatz.de/feld/206/nebenwirkungen-nach-ctcae-art.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event
+  resource: AdverseEvent
+  path: AdverseEvent.event (coding:meddra bzw. text)
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Nebenwirkung_Adverse_Event), gleiches Ziel wie adverseEventCtcae.
+    AdverseEvent.event.coding ist in 2026.0.3 REQUIRED an ein reines MedDRA-ValueSet gebunden; die SNOMED-Codes
+    des Elements sind dort als Coding nicht zulässig (nur MedDRA-Code oder event.text). Ab 2027.0.0-ballot.1
+    gibt es den Slice event.coding:snomed (0..1), der die SNOMED-Codes aufnimmt. Die auslösende Checkpoint-Inhibitor-Therapie
+    über suspectEntity (1..*), der Grad über seriousness (Element adverseEventCtcaeGrade).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
+  resource: Condition
+  path: Condition.code.coding:sct
+  notes: MII KDS Basismodul Diagnose (Paket de.medizininformatikinitiative.kerndatensatz.base 2026.0.1,
+    MII_PR_Diagnose_Condition), falls die irAE als Diagnose dokumentiert ist; gleiches Ziel wie das Element
+    treatmentSideEffectOrComplication, das adverseEventCtcae generalisiert. code.coding:sct REQUIRED an
+    SNOMED-CT-Konzepte unter 404684003 Clinical finding, 272379006 Event und 243796009 Situation with
+    explicit context; daneben code.coding:icd10-gm (Version Pflicht). recordedDate 1..1. Ob alle SNOMED-Codes
+    des Elements in diesem ValueSet liegen, ist nicht am Terminologieserver geprüft.
 care_process:
   trigger: Verdachtsfall unter oder nach Checkpoint-Inhibitor-Therapie (irAE können auch nach Therapieende
     auftreten)
@@ -163,7 +193,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -192,9 +221,11 @@ provenance:
       bei onkologischen PatientInnen 2.1 – Kap. 13.1.1.2 Monitoring im Verlauf einer ICI-Behandlung, Empf.
       13.2 (EK, neu 2025), S. 629; Quelle ergänzt: S3-LL Supportive Therapie bei onkologischen PatientInnen
       2.1 – Kap. 13.1.2 Verdacht auf irAE, Empf. 13.11 (B, LoE 4, neu 2025), S. 636; Quelle ergänzt: S3-LL
-      Supportive Therapie bei onkologischen PatientInnen 2.1 – Kap. 13.1.2.2, Hintergrundtext, S. 637'
+      Supportive Therapie bei onkologischen PatientInnen 2.1 – Kap. 13.1.2.2, Hintergrundtext, S. 637;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §16.8
+      §16; docs/audit-log.md §16.8; docs/audit-log.md §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -231,6 +262,12 @@ provenance:
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 5 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 3 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
 related_elements:
 - relation: specializes
   target: mihub.lung.surveillance.adverseEventCtcae.v0.1

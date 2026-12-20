@@ -1,0 +1,112 @@
+id: mihub.lung.palliative.oralCare.v0.1
+uuid: 6daeaa28-8d23-4a85-b551-5b531b40671f
+name: oralCare
+label_de: Mundpflege durchgeführt
+definition_de: Angabe, ob bei Mundtrockenheit Mundpflege erfolgt (regelmäßiges Befeuchten von Mundschleimhaut
+  und Lippen nach Bedürfnis), mit Datum.
+phase: palliative
+tumor_entity:
+- lung_cancer_any
+category: prozedur
+datatype: boolean
+cardinality: 0..*
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '717778001'
+    display: Mouth care
+  notes: 717778001 Mouth care (regime/therapy, unter 71388002 Procedure; in der Germany Edition 20261115
+    auch unter „Mundpflege“ gefunden). 385937007 Mouth care management (Pflegemanagement) und 225963009
+    Assisting with mouthcare (Unterstützung) sind andere Konzepte. SNOMED CT International 20260701, Suche
+    am MII TermServ 2026-12-04.
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct = 717778001; Procedure.status; Procedure.performed[x]
+  notes: MII KDS Prozedur (Basismodul 2026.0.1). code.coding:sct ist REQUIRED an procedures-sct (Nachfahren
+    von 71388002) gebunden; 717778001 wird subsumiert (SNOMED CT International 20260701).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.status; Procedure.performed[x]; Procedure.reasonReference -> Condition
+    (Mundtrockenheit)
+  notes: FHIR R4 (4.0.1). Kein Ziel in oBDS 3.1.0, MII KDS Onkologie 2026.0.3 und mCODE STU4 (4.0.0).
+instruction_de: Bei dokumentierter Mundtrockenheit (dryMouth) angeben, ob Mundpflege erfolgt; befeuchtet
+  wird mit Substanzen nach den Vorlieben der Patient:in. Quelle der Angabe ist die Pflegedokumentation.
+constraints_de: Nur bei dokumentierter Mundtrockenheit (Nenner des QI 7).
+care_process:
+  trigger: bei Mundtrockenheit
+  frequency_pattern: regelmäßig und nach Bedürfnis
+  responsible_role: Pflegefachperson
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 24 Qualitätsindikatoren, Tab. 75 (Qualitätsindikator)
+    locator: 'QI 7: Mundpflege, S. 640'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 21.4.4 Mundtrockenheit (Xerostomie)
+    locator: Empf. 21.21 (B, LoE 4, geprüft 2026, Starker Konsens), S. 551
+    recommendation_grade: B
+    evidence_level: '4'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Mundpflege
+  - Pflege
+  - Qualitätsindikator
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat oralCare, Batch 12; Teil 04 Nr. 50)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 1 Code geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n8.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- Pflegerische Maßnahme; Datenquelle ist die Pflegedokumentation (Teil 04).
+- QI 7 (Anteil mit Mundpflege bei Mundtrockenheit) ist abgeleitet aus oralCare und dryMouth, gehört in
+  die Auswertungsschicht.
+- Empf. 21.21 steht im Kapitel zur Sterbephase; QI 7 gilt für alle Patient:innen in APV und SPV.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.palliative.dryMouth.v0.1

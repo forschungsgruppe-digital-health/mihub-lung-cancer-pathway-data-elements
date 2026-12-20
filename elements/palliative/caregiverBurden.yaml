@@ -32,6 +32,18 @@ value_set:
   - system: local-no-standard-binding
     code: ZBI
     display: Zarit Burden Interview (dt. Version G-ZBI; Kurzformen ZBI-1/ZBI-7)
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.method (Instrument) in der Score-Observation von caregiverBurdenScore; alternativ
+    QuestionnaireResponse.questionnaire
+  notes: 'FHIR R4 (4.0.1). Kein Standard-Ziel für die Instrumente: Der Fragebogenkatalog des MII-KDS-Moduls
+    PRO 2026.7.0 (26 Codes) enthält weder CAREPAL noch Zarit Burden Interview noch Häusliche Pflegeskala;
+    LOINC- und SNOMED-Codes fehlen (siehe value_set.notes). Das Instrument lässt sich daher nur mit lokalem
+    Code führen: als Observation.method der Score-Observation oder, wenn ein eigener Fragebogen als Questionnaire
+    hinterlegt ist, über QuestionnaireResponse.questionnaire mit source -> RelatedPerson (Angehörige:r)
+    und subject -> Patient.'
 care_process:
   trigger: bei Aufnahme sowie proaktiv und wiederholt im Verlauf, insbesondere bei Veränderungen der Situation
   frequency_pattern: weekly (Beispiel der S3-LL Palliativmedizin 3.0, Kap. 7.4.1; evidenzbasierte Zeitpunkte
@@ -78,7 +90,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -99,8 +110,11 @@ provenance:
   - version: 0.1.1
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -130,6 +144,12 @@ provenance:
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 1 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
 issues:
 - 'Wertemenge unvollständig: Die S3-LL Palliativmedizin 3.0 nennt für das Angehörigen-Screening vier Instrumente,
   darunter das Distress-Thermometer (Kap. 7.4.2); es fehlt hier (vgl. Element distressThermometerScore).

@@ -1,0 +1,235 @@
+id: mihub.lung.surveillance.adverseEventCtcaeGrade.v0.2
+uuid: 0da2cffb-e8ad-5cd6-b6ed-bea3a1adea4a
+name: adverseEventCtcaeGrade
+label_de: CTCAE-Grad
+definition_de: Schweregrad eines therapieassoziierten unerwünschten Ereignisses nach NCI Common Terminology
+  Criteria for Adverse Events (CTCAE) v5.0/v6.0. Wertebereich 1 (mild) bis 5 (Tod). Ergänzt das Datenelement
+  'adverseEventCtcae'.
+phase: surveillance
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '255604002'
+    display: Mild
+  - system: snomed-ct
+    code: '6736007'
+    display: Moderate severity
+  - system: snomed-ct
+    code: '24484000'
+    display: Severe
+  - system: snomed-ct
+    code: '442452003'
+    display: Life threatening severity
+  - system: snomed-ct
+    code: '399166001'
+    display: Fatal
+  uri: https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events
+  notes: 'Nationale Referenzkodierung (oBDS 2021, 15.1; MII KDS Onkologie 2027.0.0-ballot.1, AdverseEvent.seriousness,
+    required): ValueSet https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-nebenwirkung-ctcae-grad
+    (CodeSystem mii-cs-onko-nebenwirkung-ctcae-grad: 1 mild, 2 moderat, 3 schwerwiegend, 4 lebensbedrohlich,
+    5 tödlich, U unbekannt, K keine; MII TermServ v2025.1.0, geprüft 2026-10-14). Die SNOMED-CT-Schweregrade
+    (255604002, 6736007, 24484000, 442452003, 399166001) dienen als Zweitkodierung in Anlehnung an die
+    MII-ConceptMap mii-cm-onko-nebenwirkung-sct (laut eigener Beschreibung weder offiziell endorsed noch
+    final qualitätsgesichert; erstellt gegen SNOMED CT 20240401). Abweichend davon ist für Grad 2 bewusst
+    6736007 ''Moderate severity'' (Parent 272141005 Severities, wie die übrigen Grade) statt 1255665007
+    ''Moderate'' (Parent 35105006 Increased) gewählt.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 15 Nebenwirkungen von Strahlentherapie oder systemischer Therapie (Meldung SYST bzw. ST)
+  path: '15.1 Nebenwirkungen nach CTCAE-Grad: SYST/Nebenwirkungen/Menge_Nebenwirkung/Nebenwirkung/Grad
+    (3, 4, 5) mit Art (15.2: MedDRA_Code oder Bezeichnung) und Version (15.3); Grad ≤ 2 nur aggregiert
+    über SYST/Nebenwirkungen/Grad_maximal2_oder_unbekannt (K, 1, 2, U)'
+  notes: 'Pflichtmeldung gem. § 65c SGB V. Feldseite 15.1: https://basisdatensatz.de/feld/205/nebenwirkungen-nach-ctcae-grad
+    (Link aus der Feldliste). XML-Schema oBDS 3.1.0 (https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, Nebenwirkung_Typ):
+    Einzelereignisse werden nur ab Grad 3 gemeldet, Grad 1–2 nur als Maximalgrad je Therapie; zulässige
+    CTCAE-Versionen bis oBDS 3.0.5: 4, 4.03, 5.0 und ''Sonstige''; ab oBDS 3.1.0 (XSD vom 14.10.2026;
+    Annahme durch die Landeskrebsregister geplant ab 01.04.2027) zusätzlich ''6.0'' (bis dahin CTCAE v6.0
+    → ''Sonstige''). Transformation: SNOMED-Schweregrad des Elements → oBDS-Grad (255604002→1, 6736007→2,
+    24484000→3, 442452003→4, 399166001→5). Für Strahlentherapie analog ST/Nebenwirkungen.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event
+  resource: AdverseEvent
+  path: AdverseEvent.seriousness
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Nebenwirkung_Adverse_Event); MII bildet Nebenwirkungen
+    als AdverseEvent ab, nicht als Observation. AdverseEvent.seriousness (1..1, MS) ist REQUIRED an mii-vs-onko-nebenwirkung-ctcae-grad
+    gebunden (CodeSystem https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-nebenwirkung-ctcae-grad:
+    1 mild, 2 moderat, 3 schwerwiegend, 4 lebensbedrohlich, 5 tödlich, U unbekannt, K keine). Transformation:
+    SNOMED-Schweregrad des Elements → MII-Code (255604002→1, 6736007→2, 24484000→3, 442452003→4, 399166001→5).
+    Der MII-Code ist Pflicht; der SNOMED-Code kann als zusätzliches Coding mitgeführt werden (seriousness.coding
+    ist nicht gesliced). Die MII-ConceptMap mii-cm-onko-nebenwirkung-sct führt für Grad 2 den Code 1255665007,
+    das Element bewusst 6736007 (siehe value_set.notes). Art des Ereignisses (MedDRA, AdverseEvent.event.coding:meddra)
+    = Element adverseEventCtcae; AdverseEvent.suspectEntity (1..*) verweist auf die auslösende Therapie
+    (Procedure bzw. MedicationStatement).'
+constraints_de: Wertebereich 1..5 (1=mild, 2=moderat, 3=schwer, 4=lebensbedrohlich, 5=Tod); zulässige
+  Grade sind termspezifisch gemäß CTCAE (z. B. Pruritus max. Grad 3; Confusion ohne Grad 5 in v5.0/v6.0).
+  oBDS/MII sehen zusätzlich U (unbekannt) und K (keine) vor.
+care_process:
+  trigger: bei jedem Auftreten eines unerwünschten Ereignisses
+  frequency_pattern: per-event
+  responsible_role: Onkologe
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: Empf. 16.9 (EK, Toxizitäten)
+    recommendation_grade: EK
+    evidence_level: n/a
+    quote: Unter einer Systemtherapie im Stadium IVA/B sollten Ansprechen, … Beschwerdebild einen Monat
+      nach Abschluss der Behandlung durch das den Patienten betreuende Team evaluiert werden.
+    accessed: '2026-10-15'
+    locator: Kap. 16.4, Empf. 16.9 (EK, geprüft 2026, Starker Konsens), S. 499
+  - source: andere
+    version: S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie
+    section: 'Kap. 13.1.2.2 Allgemeine therapeutische Prinzipien bei Verdacht auf irAE (Hintergrundtext:
+      Schweregrad der irAE nach der jeweils neuesten CTCAE-Version; organspezifische Kapitel 13.2–13.11)'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    quote: Zur Behandlung von irAE haben sich in den letzten Jahren grundsätzliche Behandlungsstrategien
+      entwickelt, die sich in der Regel dem Schweregrad und betroffenen Gewebe bzw. Organ orientieren.
+      Der Schweregrad richtet sich nach der neusten Version Common Terminology Criteria for Adverse Events
+      (CTCAE).
+    accessed: '2026-11-25'
+    locator: Kap. 13.1.2.2, Hintergrundtext, S. 637
+  - source: andere
+    version: S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie
+    section: 'Empf. 13.12 (EK, neu 2025, Starker Konsens): Vorgehen bei steroidrefraktären oder höhergradigen
+      (Grad ≥ 2) irAE interdisziplinär festlegen'
+    recommendation_grade: EK
+    evidence_level: n/a
+    quote: Das therapeutische Vorgehen bei steroidrefraktären oder höhergradigen (Grad ≥ 2) irAE sollte
+      im interdisziplinären Austausch unter Beteiligung der jeweiligen Organspezialist*innen festgelegt
+      werden.
+    accessed: '2026-11-25'
+    locator: Kap. 13.1.2.2, Empf. 13.12 (EK, neu 2025), S. 639
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    section: Kennzahlenbogen Lunge, Kennzahl 29 (Kennzahl, Zähler/Nenner; ohne Sollvorgabe)
+    recommendation_grade: n/a
+    evidence_level: n/a
+    quote: Primärfälle des Nenners mit CTCAE Grad V unter Systemtherapie | Primärfälle Stadium III oder
+      IV mit Systemtherapie
+    accessed: '2026-12-04'
+    locator: Tabellenblatt KB_Lunge, KN 29
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - surveillance
+  - result-artifact
+  authors:
+  - MiHUB Konsortium AP8 — Datenelement-Erhebung
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.2.0
+  creation_date: '2026-05-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    id: mihub.lung.surveillance.adverseEventCtcaeGrade.v0.1
+    date: '2026-05-04'
+    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.2.0
+    date: '2026-10-15'
+    change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): datatype integer → CodeableConcept.
+      Zudem Leitlinien-Resync, Terminologie- und Mapping-Korrekturen; Abgleich 2026-11-25: oBDS-Mapping
+      auf XSD 3.1.0 (14.10.2026) abgeglichen; value_set.uri auf NCI-Seite „CTCAE and AE Reporting“ (CTCAE
+      v6.0) umgestellt; Quelle ergänzt: S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 –
+      Kap. 13.1.2.2, Hintergrundtext, S. 637; Quelle ergänzt: S3-LL Supportive Therapie bei onkologischen
+      PatientInnen 2.1 – Kap. 13.1.2.2, Empf. 13.12 (EK, neu 2025), S. 639; 2026-11-26: offener Punkt
+      zur value_set.uri erledigt (URI am 2026-11-25 umgestellt); 2026-11-28: Sprachangabe korrigiert (language:
+      [de], Inhalte liegen nur auf Deutsch vor); 2026-12-04: Ergänzungen aus der Quellen-Extraktion (Fundstelle
+      DKG-Kennzahl 29; offene Punkte)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §16; docs/audit-log.md §16.8; docs/audit-log.md §17; docs/audit-log.md §18
+  verification:
+  - date: '2026-10-13'
+    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-10-13-terminologie-verifikation.md
+  - date: '2026-10-14'
+    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
+      Terminologie/Semantik)'
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 9 Änderungen übernommen, 1 Vorschlag verworfen
+    report: docs/reviews/2026-10-14-zweitpruefung.md
+  - date: '2026-10-15'
+    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
+      maschinell geprüft)
+    scope: standard_mappings
+    result: 3 Mapping-Operationen
+    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
+  - date: '2026-10-15'
+    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+    scope: value_set.codings
+    result: 5 OK
+    report: docs/audit-log.md §14.5
+  - date: '2026-10-15'
+    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
+      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+    scope: evidence.guideline_references
+    result: 1/1 Zitate gefunden
+    report: docs/audit-log.md §14.8
+  - date: '2026-11-25'
+    method: Aktualitätsprüfung der Primärquellen und Standards (Leitlinienprogramm Onkologie, Onkopedia,
+      AWMF/G-BA/RKI, basisdatensatz.de) und Abgleich mit neuen bzw. aktualisierten Quellen; neue Zitate
+      maschinell gegen die Quelltexte geprüft (scripts/verify-quotes.py)
+    scope: evidence, value_set, standard_mappings, issues (soweit geändert)
+    result: 4 Änderung(en) übernommen
+    report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-12-04'
+    method: Ergänzung aus der Quellen-Extraktion 2026-12-03/04 (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references, issues
+    result: 1 Fundstelle mit wörtlichem Zitat ergänzt (DKG-Datenblatt, Teil 07); 2 offene Punkte
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/e1.md
+issues:
+- 'Repräsentation CTCAE-Grad: Das Element kodiert den Grad als CodeableConcept mit fünf SNOMED-Schweregraden
+  (255604002, 6736007, 24484000, 442452003, 399166001). Die nationale Referenzkodierung (MII-CodeSystem
+  mii-cs-onko-nebenwirkung-ctcae-grad: 1–5, U, K) steht nur in value_set.notes. MII Onkologie 2026.0.3
+  verlangt in AdverseEvent.seriousness (1..1, REQUIRED) einen Code dieses CodeSystems; SNOMED ist dort
+  nur als zusätzliches Coding möglich. oBDS (3.0.5 und 3.1.0) meldet Grad 3–5 je Ereignis (Menge_Nebenwirkung/Nebenwirkung/Grad)
+  und Grad ≤ 2 nur aggregiert als Maximalgrad je Therapie (Grad_maximal2_oder_unbekannt: K/1/2/U). Zu
+  entscheiden: (a) ob die MII-Codes 1–5 als zusätzliche Codings ins Element aufgenommen werden oder die
+  Abbildung SNOMED → MII-Code nur als Transformation im Mapping dokumentiert bleibt; (b) wie U (unbekannt)
+  und K (keine) abgebildet werden – in constraints_de erwähnt, aber ohne Coding (MII-ConceptMap: U→261665006,
+  K→260413007); (c) wie für oBDS der Maximalgrad ≤ 2 je Therapie aus den Einzelereignissen gebildet wird.
+  Die Grad-2-Abweichung (6736007 statt ConceptMap-Ziel 1255665007) ist in value_set.notes bereits begründet.'
+- 'DKG-Kennzahl 29 (Anteil der Primärfälle Stadium III oder IV mit Systemtherapie und CTCAE-Grad 5): abgeleitet
+  aus diesem Element und der Systemtherapie, gehört in die Auswertungsschicht.'
+- 'ICHOM Lung Cancer Standard Set (Teil 08 der Quellen-Extraktion, Zusatzfundstelle ohne Eintrag in den
+  Fundstellen): schwere Toxizität als CTCAE (Version 4) Grad ≥ 3 innerhalb von 6 Monaten. Zeitbezug und
+  CTCAE-Version (Katalog: v5.0/v6.0) beim Abgleich mit ICHOM prüfen.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.surveillance.adverseEventCtcae.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.immuneRelatedAdverseEvent.v0.1

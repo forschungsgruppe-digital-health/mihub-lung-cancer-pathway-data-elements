@@ -1,0 +1,241 @@
+id: mihub.lung.treatment.systemicTherapySetting.v0.1
+uuid: 2d6dcd3c-815e-4bd0-a70a-63e8d4109626
+name: systemicTherapySetting
+label_de: Stellung der Systemtherapie im Behandlungskonzept und zur Operation
+definition_de: 'Einordnung einer Systemtherapie im Behandlungskonzept: neoadjuvant, adjuvant, perioperativ,
+  Konsolidierung bzw. Erhaltung nach Radiochemotherapie oder palliativ. Ob die Chemotherapie simultan
+  oder sequenziell zur Strahlentherapie gegeben wird, steht in chemoradiotherapySequence.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungskontext
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '373847000'
+    display: Neoadjuvant intent
+  - system: snomed-ct
+    code: '373846009'
+    display: Adjuvant - intent
+  - system: snomed-ct
+    code: '816151001'
+    display: Consolidation antineoplastic chemotherapy
+  - system: snomed-ct
+    code: '1345242003'
+    display: Maintenance antineoplastic therapy
+  - system: snomed-ct
+    code: '363676003'
+    display: Palliative intent
+  notes: 'Zuordnung: neoadjuvant = 373847000 Neoadjuvant intent; adjuvant = 373846009 Adjuvant - intent;
+    perioperativ = beide Werte (Kardinalität 0..*); Konsolidierung nach Radiochemotherapie = 816151001
+    Consolidation antineoplastic chemotherapy (FSN „Administration of consolidation antineoplastic agent“,
+    umfasst damit auch die Konsolidierung mit Durvalumab; nur die Vorzugsbezeichnung nennt Chemotherapie);
+    Erhaltung = 1345242003 Maintenance antineoplastic therapy; palliativ ohne Bezug zur Operation = 363676003
+    Palliative intent (wie MII-ConceptMap und mCODE procedure-intent). Die Therapielinie steht in therapyLineNumber.
+    Intraoperativ (oBDS I) = 277671009 Intraoperative ist am TermServ vorhanden, beim Lungenkarzinom ohne
+    Bedeutung. Datentyp CodeableConcept mit Bindung extensible nach der Regel „code-Bindung“ der Gesamtprüfung
+    (2026-12-04); vorher code mit Bindung extensible. Der Wert 703423002 Combined chemotherapy and radiation
+    therapy (simultan zur Strahlentherapie) ist nach der Gesamtprüfung (r4-2) gestrichen: Die Abfolge
+    zur Strahlentherapie steht nur in chemoradiotherapySequence, weil QI 7, QI 8 und der oBDS (RCJ/RCN)
+    sie an der Bestrahlung zählen.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: SYST_Typ (Meldung Systemtherapie)
+  path: SYST/Stellung_OP (16.2); SYST/Intention (16.1)
+  notes: 'XSD „3.1.0 vom 14.10.2026“: Stellung_OP O ohne Bezug zu einer operativen Therapie, A adjuvant,
+    N neoadjuvant, I intraoperativ, S Sonstiges; Intention K kurativ, P palliativ, S Sonstiges, X keine
+    Angabe. Perioperativ, Konsolidierung, Erhaltung und simultan zur Strahlentherapie sind keine Werte;
+    die DKG-Kennzahlen 21 und 23 sind daraus nicht direkt ableitbar.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie
+  resource: Procedure
+  path: Procedure.extension:StellungZurOp; Procedure.extension:Intention
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Systemische_Therapie); Erweiterungen mii-ex-onko-systemische-therapie-stellungzurop
+    (ValueSet mii-vs-onko-systemische-therapie-stellungzurop: O, A, N, I, S; Z additiv nur bei der Strahlentherapie)
+    und mii-ex-onko-systemische-therapie-intention.'
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-related-medication-request
+  resource: MedicationRequest (CancerRelatedMedicationRequest)
+  path: MedicationRequest.extension:treatmentIntent (mcode-procedure-intent)
+  notes: mCODE STU4 (4.0.0); mcode-procedure-intent-vs kennt nur die Intention (u. a. kurativ, palliativ),
+    nicht neoadjuvant/adjuvant.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.category bzw. Procedure.extension
+  notes: FHIR R4 (4.0.1), ohne Profil; kein Basisfeld für die Stellung im Behandlungskonzept.
+instruction_de: Bei Beginn jeder Systemtherapie ihre Stellung im Behandlungskonzept angeben; perioperative
+  Konzepte mit beiden Werten (neoadjuvant und adjuvant). Konsolidierung bzw. Erhaltung nach definitiver
+  Radiochemotherapie gesondert angeben (Zähler der QI 12/13 und der DKG-Kennzahl 23).
+care_process:
+  trigger: Beginn einer Systemtherapie
+  frequency_pattern: per-line
+  responsible_role: Onkolog:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: Zähler der QI 6, 12 und 13 (S3-LL) und der DKG-Kennzahlen 21 und 23.
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: 'oBDS-Meldung Systemtherapie: Stellung_OP (16.2) und Intention (16.1) sind Pflichtfelder.'
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 6 (geprüft 2022; Zähler)
+    locator: S. 506
+    recommendation_grade: A
+    evidence_level: 1a (8.25, 8.27, 8.41), LoE 1b (8.42)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Patienten im Nenner mit einer adjuvanten Chemotherapie mit Cisplatin-basierter Kombination
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 13 (neu 2022; Zähler)
+    locator: S. 509
+    recommendation_grade: A
+    evidence_level: 1b
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Patienten des Nenners mit begonnener Durvalumab-Therapie
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 12 (Referenz-Empf. 8.56)
+    locator: S. 508
+    recommendation_grade: A
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: 'QI 12: Multimodale Therapie bei NSCLC Stadium IIIA3 (neu 2022)'
+    accessed: '2026-12-03'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix) – Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 21
+    locator: Tabellenblatt KB_Lunge, KN 21
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Primärfälle des Nenners mit neoadjuvanter oder perioperativer Systemtherapie | Operative Primärfälle
+      im prätherapeutischen/ klinischen Stadium IIB -IIIA
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix) – Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 23
+    locator: Tabellenblatt KB_Lunge, KN 23
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Primärfälle des Nenners mit begonnener Durvalumab-Therapie | Primärfälle mit NSCLC Stadium
+      III nach definitiver Radiochemotherapie ohne Progress und mit PD-L1-Expression von ≥ 1% auf Tumorzellen
+    accessed: '2026-12-04'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.3, Empf. 8.56 (modifiziert 2026, Starker Konsens)
+    locator: S. 265
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Derzeitige multimodale Optionen sind Konzepte mit Operation nach neoadjuvanter Therapie oder
+      die definitive Radiochemotherapie ohne OP +/- Durvalumab oder Osimertinib je nach Zulassung.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.3, Empf. 8.58 (modifiziert 2026, Starker Konsens)
+    locator: S. 266
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Die Checkpointinhibitortherapie kann postoperativ, abhängig vom Zulassungsstatus, fortgesetzt
+      werden.
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.2.3 Medikamentöse Therapie (ohne Empfehlungsgrad; Wortlaut: Text, keine Empfehlung)'
+    locator: erster Absatz; Druckfassung S. 53
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    quote: Systemische Tumortherapie wird beim nicht-kleinzelligen Lungenkarzinom eingesetzt in der primären
+      neoadjuvanten und der adjuvanten Situation, in Kombination mit Strahlentherapie und in der nicht-kurativ
+      intendierten Behandlungssituation, siehe Abbildungen 4, 5, 6 und 7.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Systemtherapie
+  - neoadjuvant
+  - adjuvant
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat systemicTherapySetting, Batch 8; Teile
+      01, 02, 05, 07)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Datentyp CodeableConcept nach der Regel code-Bindung; Wert simultan gestrichen, r4-2; Sammelelement
+      systemicTherapyRegimenTreatment, r4-1; Hinweis zur Kardinalität)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 6 Codes geprüft, Anzeigetexte vom Server übernommen; nach der Gesamtprüfung 5 (703423002 gestrichen,
+      r4-2)
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 8 Fundstellen, davon 8 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md; docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- Gilt nach Teil 02 auch für die Strahlentherapie (oBDS 14.2 Stellung zur OP, zusätzlich Z additiv); hier
+  nur für die Systemtherapie entworfen.
+- 'Verwandt: treatmentIntent (kurativ/palliativ) und treatmentStatus (laufend, Erhaltung, abgeschlossen,
+  therapiefrei); beide decken die Stellung zur Operation nicht ab.'
+- 'QI 6: Die Spalte Referenz-Empfehlung nennt 8.20 und 8.42, die Spalte Evidenzgrundlage 8.25, 8.27, 8.41
+  und 8.42; QI 13 nennt keine Referenz-Empfehlung. Empf. 8.54 ist als Grad B gedruckt, im Text steht „soll“
+  (Teil 02).'
+- Die Nenner der Kennzahlen 21 und 23 brauchen Stadium und PD-L1-Expression.
+- 'Von 9 Fundstellen übernommen: 8 (QI 6 doppelt weggelassen).'
+- Abfolge zur Strahlentherapie (simultan, sequenziell) nur in chemoradiotherapySequence (r4-2); der Wert
+  703423002 ist hier gestrichen.
+- 'G2: Teilangabe des Sammelelements systemicTherapyRegimenTreatment (Phase treatment; G1-Element zu systemicTherapyRegimen,
+  Phase surveillance), nach der Gesamtprüfung (r4-1, ergaenzungen-23). Der Zähler von QI 13 steht in beiden
+  Elementen (Wirkstoff im Regime, Stellung hier).'
+- 'Lesart der Kardinalität je Linie/Serie: GLOSSARY §21, eigene Freigabe offen'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

@@ -1,0 +1,209 @@
+id: mihub.lung.palliative.painIntensityNrs.v0.1
+uuid: 34a3074b-8624-59be-8569-cb76da132b12
+name: painIntensityNrs
+label_de: Tumorschmerz-Intensität (NRS 0–10)
+definition_de: Selbsteingeschätzte Schmerzintensität auf NRS 0–10; bei kognitiver oder körperlicher Einschränkung
+  Fremdeinschätzung.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: integer
+cardinality: 0..*
+unit: '{score}'
+value_set:
+  binding_strength: required
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 72514-3
+    display: Pain severity - 0-10 verbal numeric rating [Score] - Reported
+  - system: kdl
+    code: VL010103
+    display: Schmerzerhebungsbogen
+  - system: icf
+    code: b280
+    display: Schmerz
+  notes: 'ICF-Codes sind nicht verifizierbar: ICF (BfArM) ist auf dem MII TermServ nicht verfügbar (Stand
+    2026-10-13); Codes gemäß ICF-Browser belassen.'
+standard_mappings:
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Observation_Pain_Scale_Score
+  resource: Observation
+  path: Observation.code.coding:snomed = SNOMED 1284857008; Observation.valueQuantity (UCUM-Code 1); Observation.category:survey
+  notes: 'KBV-Basisprofile 1.10.0 (kbv.basis; Profildatum 15.10.2026), Profil KBV_PR_Base_Observation_Pain_Scale_Score.
+    category:survey 1..1. code.coding:snomed (0..*; system, version, code und display darin Pflicht) ist
+    EXTENSIBLE an https://fhir.kbv.de/ValueSet/KBV_VS_Base_Pain_Scale_SNOMED_CT gebunden: 1284857008 Numeric
+    Pain Rating Scale score, 443394008 Visual analogue scale pain score, 1144798005 Verbal Rating Scale
+    pain intensity score. Das Slicing von code.coding ist offen, LOINC 72514-3 kann als weiteres Coding
+    mitgeführt werden. value[x] nur Quantity oder CodeableConcept; valueQuantity mit system http://unitsofmeasure.org
+    und code 1, nicht {score}. Der Integerwert des Elements wird zu valueQuantity.value. Das Schema hat
+    keinen eigenen standard-Wert für KBV-Basisprofile, daher other.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-score-instance
+  resource: Observation
+  path: Observation.code = LOINC 72514-3; Observation.valueQuantity (UCUM {score}); Observation.performer
+  notes: 'MII KDS PRO 2026.7.0 (stabil), generische Score-Instanz; ein eigenes NRS-Schmerzprofil gibt
+    es in MII KDS nicht. value[x] erlaubt nur Quantity, CodeableConcept oder string, kein integer. Vorbild
+    im selben Modul: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-promis-29-pain-intensity
+    bildet ein Einzelitem 0–10 als Score-Instanz ab (LOINC 75261-8, durchschnittlicher Schmerz der letzten
+    7 Tage; anderes Item, nicht verwenden). Gilt nur für die Selbsteinschätzung; Fremdeinschätzungen sind
+    keine patientenberichteten Daten.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code = LOINC 72514-3; Observation.valueInteger (0..10); Observation.performer (Patient
+    | RelatedPerson | Practitioner)
+  notes: FHIR R4 (4.0.1). Observation.performer unterscheidet Selbsteinschätzung (Patient) von Fremdeinschätzung
+    (RelatedPerson, Practitioner); siehe offenen Punkt zum Erfassungsmodus. Kein Schmerzprofil in ISiK
+    6.0.0, kein Feld in oBDS 3.1.0, kein Profil in mCODE STU4. Der KBV PIO Überleitungsbogen 1.0.0 (KBV_PR_MIO_ULB_Observation_Pain)
+    bildet nur das Vorliegen von Schmerz ab (SNOMED 406189006 mit kein Schmerz | Schmerz | unbekannt),
+    nicht die Intensität.
+care_process:
+  trigger: bei jeder Visite + bei jeder schmerztherapeutischen Maßnahme
+  frequency_pattern: per-encounter
+  responsible_role: Palliativ-Team / Pflege
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    section: 'Kap. 10.2 Schmerzerfassung, Empf. 10.1 (geprüft 2026, Konsens) — Selbsteinschätzung der
+      Schmerzintensität mit einfachen eindimensionalen Skalen (Hintergrund: VRS 4-stufig oder NRS 0–10)'
+    recommendation_grade: EK
+    evidence_level: n/a
+    quote: Die Einschätzung der Schmerzintensität soll nach Möglichkeit durch den Patient:innen selbst
+      erfolgen, z. B. durch einfache eindimensionale Schmerzintensitätsskalen … oder einer elfstufigen
+      numerischen Ratingsskala (NRS, 0–10).
+    accessed: '2026-10-15'
+    locator: Kap. 10.2, Empf. 10.1 (S. 185); Hintergrund Schmerzdiagnostik (S. 186)
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    section: Kap. 10.2 Schmerzerfassung, Empf. 10.2 (geprüft 2026, Starker Konsens) — Fremdeinschätzung
+      durch Angehörige oder Personal bei deutlicher kognitiver oder körperlicher Einschränkung
+    recommendation_grade: EK
+    evidence_level: n/a
+    quote: Bei Patient:innen mit einer nicht heilbaren Krebserkrankung und Schmerzen sowie … einer deutlichen
+      kognitiven oder körperlichen Einschränkung soll die Erfassung der Schmerzintensität durch Fremdeinschätzung
+      von Angehörigen oder Personal erfolgen.
+    accessed: '2026-10-15'
+    locator: Kap. 10.2, Empf. 10.2 (S. 185)
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: 'Kap. 14.3.2 Schmerzerfassung (Hintergrundtext ohne Empfehlungskasten, zitiert S3-LL Palliativmedizin:
+      Erfassung zu Beginn und im Verlauf; Intensität per VRS 4-stufig oder NRS 0–10) — Wortlaut verifiziert
+      2026-10-14'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    quote: „Zu Beginn und im Verlauf sollten Patienten (mit einer Lungenkarzinomerkrankung - Anmerkung
+      des Verfassers) nach dem Vorhandensein von Schmerzen befragt und untersucht werden. … oder einer
+      elfstufigen numerischen Ratingsskala (NRS, 0–10).“[549]
+    accessed: '2026-10-15'
+    locator: Kap. 14.3.2 Schmerzerfassung (S. 481–482)
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 24 Qualitätsindikatoren, Tab. 75, QI 2 Reduktion Schmerz [Qualitätsindikator]
+    locator: 'QI 2: Reduktion Schmerz, S. 638'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - palliative
+  authors:
+  - MiHUB Konsortium AP8 — Datenelement-Erhebung
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.1
+  creation_date: '2026-05-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    date: '2026-05-04'
+    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.1.1
+    date: '2026-10-15'
+    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-04:
+      Ergänzungen aus der Quellen-Extraktion (Fundstelle QI 2; offener Punkt)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §18
+  verification:
+  - date: '2026-10-13'
+    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-10-13-terminologie-verifikation.md
+  - date: '2026-10-14'
+    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
+      Terminologie/Semantik)'
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 4 Änderungen übernommen, 0 Vorschläge verworfen
+    report: docs/reviews/2026-10-14-zweitpruefung.md
+  - date: '2026-10-15'
+    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
+      maschinell geprüft)
+    scope: standard_mappings
+    result: keine Änderung nötig
+    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
+  - date: '2026-10-15'
+    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+    scope: value_set.codings
+    result: 2 OK, 1 UNVERIFIABLE
+    report: docs/audit-log.md §14.5
+  - date: '2026-10-15'
+    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
+      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+    scope: evidence.guideline_references
+    result: 3/3 Zitate gefunden
+    report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 3 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
+  - date: '2026-12-04'
+    method: Ergänzung aus der Quellen-Extraktion 2026-12-03/04 (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references, issues
+    result: 1 Fundstelle ergänzt (ohne Zitat, Regel Teil 04); 1 offener Punkt
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/e2.md
+issues:
+- 'Erfassungsmodus kennzeichnen: Selbsteinschätzung (S3-LL Palliativmedizin 3.0, Kap. 10.2, Empf. 10.1,
+  EK) vs. Fremdeinschätzung durch Angehörige oder Personal (Empf. 10.2, EK), z. B. über Observation.performer
+  (Patient vs. RelatedPerson/Practitioner). In dieses Element nur NRS-0–10-Werte übernehmen: Die von der
+  Leitlinie gleichrangig genannte 4-stufige VRS (eine Zuordnung zur NRS nimmt die Leitlinie bewusst nicht
+  vor) und Werte strukturierter Beobachtungsbögen der Fremdeinschätzung (BISAD, BeSD) gehören in eigene
+  Codes bzw. Elemente (analog RDOS bei dyspneaIntensityNrs). Optional den Bezug mitführen (aktuelle, maximale
+  oder minimale Schmerzstärke; Ruhe/Belastung; letzte 24 h). LOINC 72514-3 bezeichnet eine berichtete
+  verbale numerische Einschätzung (Methode „Reported“); klären, ob vom Personal beobachtete Fremdeinschätzungen
+  damit kodiert werden dürfen.'
+- 'Quellen-Extraktion 2026-12-04 (Teil 04 Nr. 24): QI 2 der S3-LL Palliativmedizin (Tab. 75; Rückgang
+  des Schmerzes innerhalb von 48 Stunden bei Patient:innen in APV und SPV mit mittlerem oder starkem Schmerz)
+  braucht je Messung Zeitstempel, Erfassungsart (selbst oder fremd) und Bezug (aktuell, stärkster und
+  geringster Schmerz der letzten 24 Stunden; Ruhe oder Belastung). Eine Schwelle für mittel und stark
+  nennt die Quelle nicht. Der Indikator ist abgeleitet und gehört in die Auswertungsschicht; Erfassungsart
+  und Bezug siehe offenen Punkt Erfassungsmodus.'

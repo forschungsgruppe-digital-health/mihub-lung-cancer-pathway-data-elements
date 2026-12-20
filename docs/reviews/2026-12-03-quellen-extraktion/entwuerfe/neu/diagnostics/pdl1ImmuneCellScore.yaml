@@ -1,0 +1,134 @@
+id: mihub.lung.diagnostics.pdl1ImmuneCellScore.v0.1
+uuid: d70aab8d-bc33-4067-90c8-add91022eef8
+name: pdl1ImmuneCellScore
+label_de: 'PD-L1-Expression: Immune Cell Score (IC-Score)'
+definition_de: Flächenanteil PD-L1-positiver Immunzellen in Prozent, immunhistochemisch bestimmt; bei
+  Tumoren im Stadium IV zusätzlich zum TPS anzugeben.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: messwert
+datatype: Quantity
+cardinality: 0..1
+unit: '%'
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 105305-7
+    display: Tumor area infiltrated with PD-L1 expressing immune cells/Total tumor area [Area Fraction]
+      in Tissue by Immune stain
+  - system: loinc
+    code: 105302-4
+    display: Immune stain PD-L1 scoring method - Tissue
+  - system: loinc
+    code: LA34416-0
+    display: PD-L1 IC Score
+  notes: 'Messwert: LOINC 105305-7 (Area Fraction), Einheit UCUM %. Bewertungsmethode über LOINC 105302-4
+    mit Antwort LA34416-0 PD-L1 IC Score. „Nicht bestimmbar“ (z. B. zytologische Präparate, viele EBUS-TBNA-Präparate)
+    ohne Wert über Observation.dataAbsentReason. Die klonspezifischen LOINC-Codes (z. B. 83057-0 PD-L1
+    by clone SP142 [Presence]) sind qualitativ und nicht übernommen.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation (MII_PR_Patho_Finding)
+  path: Observation.code; Observation.valueQuantity; Observation.method; Observation.specimen
+  notes: MII KDS Patho 2026.0.0. code nur example-gebunden; category:section-type (required) z. B. LOINC
+    22635-7 Pathology report microscopic observation Narrative Other stain. Ein eigenes PD-L1-Profil gibt
+    es in MII KDS Onkologie 2026.0.3 nicht.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-tumor-marker-test
+  resource: Observation (TumorMarkerTest)
+  path: Observation.code; Observation.valueQuantity
+  notes: mCODE STU4 (4.0.0). code extensible an mcode-tumor-marker-test-vs; das VS enthält nur klonspezifische
+    PD-L1-Codes (z. B. 83057-0, 85149-3), 105305-7 über die extensible-Bindung.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.valueQuantity (UCUM %); Observation.dataAbsentReason
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Immunhistochemisch am Gewebe bestimmen und als Prozentsatz positiver Immunzellen (IC-Score)
+  zusammen mit dem TPS angeben. Ist der IC-Score nicht bestimmbar (zytologische Präparate, viele EBUS-TBNA-Präparate),
+  dies ohne Wert kennzeichnen.
+constraints_de: Gewebeproben therapienaiver Patient:innen im Stadium IV (Empf. 6.62); nur NSCLC.
+care_process:
+  trigger: Gewebeprobe therapienaiver Patient:innen im Stadium IV, parallel zur molekularpathologischen
+    Untersuchung
+  frequency_pattern: once-per-diagnosis
+  responsible_role: Pathologie
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.10, Empf. 6.62 (geprüft 2026, Starker Konsens)
+    locator: S. 176
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Das Ergebnis ist als Prozentsatz membranös positiver Tumorzellen (Tumour Proportion Score,
+      TPS) und als Prozentsatz positiver Immunzellen (Immun Cell Score, IC-Score) anzugeben.
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.10, Hintergrund (Testung auf PD-L1-Expression)
+    locator: S. 178
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: ist seine Angabe bei zytologischen Präparaten und vielen EBUS-TBNA-Präparaten allerdings nicht
+      möglich
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - PD-L1
+  - Immunhistochemie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pdl1ImmuneCellScore, Batch 5; Teil
+      01); Wortlaut zu Empf. 6.62 aus Teil 02 (Kandidat pdl1TumorProportionScore)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Aufteilung in zwei PD-L1-Elemente und Quantity mit % bestätigt)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (LOINC 2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n4.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md
+issues:
+- 'Nach der Gesamtprüfung (r2-7 a): PD-L1 als zwei Elemente (IC-Score hier, TPS in pdl1TumorProportionScore),
+  wie in Frage 6 der Übersicht vorgeschlagen; bei der Freigabe bestätigen. Prozentwert als Quantity mit
+  UCUM % (r2-6 a).'
+- oBDS 3.1.0 hat kein PD-L1-Feld; die Neufassung sieht PD-L1 Score und Bestimmungsmethode (CPS, TPS, IC)
+  vor (Felder 26.1, 26.2, nicht in Kraft).
+- Antikörperklon und Testverfahren nennt die Quelle nicht.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.structuredPathologyReport.v0.1

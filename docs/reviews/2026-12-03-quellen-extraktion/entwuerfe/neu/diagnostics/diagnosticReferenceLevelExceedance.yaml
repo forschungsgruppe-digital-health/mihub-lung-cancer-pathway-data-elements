@@ -1,0 +1,109 @@
+id: mihub.lung.diagnostics.diagnosticReferenceLevelExceedance.v0.1
+uuid: a82b5bea-47e0-47e1-bb45-19b784e27d12
+name: diagnosticReferenceLevelExceedance
+label_de: Begründung bei Überschreitung der diagnostischen Referenzwerte
+definition_de: Dokumentierter Grund, wenn bei einer Röntgen- oder CT-Untersuchung der diagnostische Referenzwert
+  des Bundesamts für Strahlenschutz überschritten wurde.
+phase: diagnostics
+tumor_entity:
+- lung_cancer_any
+category: administrativ
+datatype: text
+cardinality: 0..*
+value_set:
+  codings: []
+  standard_binding_status: n/a
+  notes: Freitext-Begründung, kein Coding. Für die Überschreitung eines diagnostischen Referenzwerts wurde
+    kein SNOMED- oder LOINC-Konzept gefunden. Die Dosiswerte selbst (CTDIvol, DLP) gehören zu den Untersuchungsdaten
+    der Radiologie (DICOM-Dosisbericht) und sind nicht Teil des Elements.
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueString (Begründung); Observation.partOf → ImagingStudy bzw. Procedure; Observation.effectiveDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: 'Wurde bei einer Röntgen- oder CT-Untersuchung der Diagnostik der diagnostische Referenzwert
+  des Bundesamts für Strahlenschutz überschritten, den Grund als Freitext festhalten, je Untersuchung
+  ein Eintrag. Maßgeblich sind die jeweils geltenden diagnostischen Referenzwerte des BfS; die Leitlinie
+  nennt noch die Werte von 2016 (z. B. CT-Thorax: CTDIvol höchstens 10 mGy, DLP höchstens 350 mGy·cm).'
+constraints_de: Nur bei Überschreitung. Aufzeichnung und Aufbewahrung liegen beim Strahlenschutzverantwortlichen.
+care_process:
+  trigger: Röntgen- oder CT-Untersuchung mit Überschreitung des diagnostischen Referenzwerts
+  frequency_pattern: ad-hoc je Untersuchung
+  responsible_role: Radiolog:in (Strahlenschutzverantwortliche:r)
+  data_flows:
+  - system: ris-pacs
+    actor_role: Radiolog:in
+    usage_type: capture
+    mandatory: true
+    notes: Aufzeichnungspflicht nach § 85 Abs. 1a StrlSchG
+evidence:
+  guideline_references:
+  - source: andere
+    version: StrlSchG, § 85, geltende Fassung laut gesetze-im-internet.de am 2026-12-03
+    section: § 85 Aufzeichnungs-, Aufbewahrungs- und behördliche Mitteilungspflichten von Daten und Bilddokumenten
+      bei der Anwendung am Menschen; Verordnungsermächtigung [Gesetz]
+    locator: § 85 Abs. 1a
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.gesetze-im-internet.de/strlschg/__85.html
+    quote: Der Strahlenschutzverantwortliche hat dafür zu sorgen, dass eine Überschreitung diagnostischer
+      Referenzwerte sowie die Gründe für diese Überschreitung aufgezeichnet werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.3.1, Hintergrund (Strahlenbelastung) [Hintergrundtext; gesetzliche Pflicht laut Quelle]
+    locator: S. 121
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: … Überschreitung der DRW ist der Grund dafür zu dokumentieren (§85 Abs. 1a StrlSchG)
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Strahlenschutz
+  - Diagnostischer Referenzwert
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat diagnosticReferenceLevelExceedance,
+      Batch 3; Teile 01 Nr. 36)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md
+issues:
+- 'Ob die Angabe in den Pfad-Katalog gehört, ist zu entscheiden: die Pflicht trifft den Strahlenschutzverantwortlichen
+  und betrifft die Aufzeichnungen der Radiologie (§ 85 Abs. 1a StrlSchG).'
+- 'Verwandt: Screening-Entwürfe ctdiVol, ctdiVolExceedanceReason und ldctAcquisitionParameters (Niedrigdosis-CT,
+  anderer Schwellenwert, gleiche Vorschrift).'
+- 'Codes offen: kein SNOMED- oder LOINC-Konzept für die Überschreitung eines diagnostischen Referenzwerts.'
+- Die Leitlinie nennt die diagnostischen Referenzwerte des BfS von 2016. Das BfS hat die Referenzwerte
+  für Röntgen- und CT-Untersuchungen 2022 aktualisiert (Bekanntmachung vom 23.11.2022, BAnz vom 11.01.2023);
+  die Zahlen in instruction_de sind nur Beispiele aus der Leitlinie und vor der Aufnahme gegen die geltende
+  Bekanntmachung zu prüfen.
+related_elements: []

@@ -1,0 +1,231 @@
+id: mihub.lung.treatment.residualTumorClassification.v0.1
+uuid: c28c29e7-3520-47f3-b743-fd1d68630144
+name: residualTumorClassification
+label_de: Residualtumor-Klassifikation (R)
+definition_de: Angabe, ob nach der Behandlung, in der Regel nach der Operation, Resttumor vorliegt (R-Klassifikation).
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '445200009'
+    display: Status of residual neoplasm
+  - system: loinc
+    code: 84892-9
+    display: Residual tumor classification [Type] in Cancer specimen
+  - system: snomed-ct
+    code: '1352526005'
+    display: R0 (UICC)
+  - system: snomed-ct
+    code: '1352529003'
+    display: R1 (UICC)
+  - system: snomed-ct
+    code: '1352528006'
+    display: R2 (UICC)
+  - system: snomed-ct
+    code: '1352527001'
+    display: RX (UICC)
+  notes: 'Beobachtungscode: SNOMED 445200009 bzw. LOINC 84892-9 (wie im MII-Profil Residualstatus). Werte:
+    R0 = 1352526005, R1 = 1352529003, R2 = 1352528006, RX = 1352527001 (UICC-Qualifier; Zuordnung wie
+    in der MII-ConceptMap mii-cm-onko-residualstatus-uicc-sct). R1(is) und R1(cy+) haben keinen SNOMED-Code
+    (MII-ConceptMap: unmatched); sie stehen im MII-CodeSystem mii-cs-onko-residualstatus und im oBDS.
+    R0(un) gibt es weder in SNOMED noch im oBDS noch in MII. Datentyp CodeableConcept mit Bindung extensible
+    statt code (Regel code-Bindung, Entscheidung r1-6 a, 2026-12-04), weil R1(is), R1(cy+) und R0(un)
+    keinen SNOMED-Code haben; R1(is) und R1(cy+) als Coding aus mii-cs-onko-residualstatus. Lokale und
+    Gesamtbeurteilung (oBDS 10.1, 10.2) je ein Wert mit dem Bezug als Komponente.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Residualstatus_Typ (in OP); Pathologie_Typ
+  path: OP/Residualstatus/Lokale_Beurteilung_Residualstatus (Feld 10.1), OP/Residualstatus/Gesamtbeurteilung_Residualstatus
+    (Feld 10.2); Pathologie/Lokale_Beurteilung_Residualstatus
+  notes: 'oBDS 3.1.0 (R_Typ): R0, R1, R2, R1(is), R1(cy+), RX, U (Residualstatus nicht bekannt); R0(un)
+    ist kein Wert.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-residualstatus
+  resource: Observation
+  path: Observation.code (LOINC 84892-9, SNOMED 445200009); Observation.valueCodeableConcept (REQUIRED
+    mii-vs-onko-gesamtbeurteilung-residualstatus)
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Residualstatus), globaler Residualstatus; partOf → Operation.
+    Werte aus mii-cs-onko-residualstatus (R0, R1, R1(is), R1(cy+), R2, RX, U); die SNOMED-Codes des Elements
+    nur als Zusatz-Codings.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.outcome (REQUIRED mii-vs-onko-beurteilung-lokaler-residualstatus)
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Operation): lokaler Residualstatus der Operation.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Nach Abschluss der operativen Therapie die R-Klassifikation aus Pathologiebefund und Angaben
+  der Operateur:in zusammenfassend angeben; R2 braucht die Angabe der Operateur:in. Lokale Beurteilung
+  (Resektat, ggf. mit Zusatz „lokal“ bzw. „lokoregionär“) und Gesamtbeurteilung (einschließlich Fernmetastasen)
+  getrennt angeben.
+constraints_de: Nach der IASLC-Definition (S3-LL Kap. 8.5.1, Hintergrund zur Resektabilität, S. 237) setzt
+  R0 mikroskopisch freie Absetzungsränder und die Dissektion von mindestens drei mediastinalen und einer
+  hilären Lymphknotenstation voraus.
+care_process:
+  trigger: Abschluss der operativen Therapie nach histologischer Aufarbeitung des Resektats
+  frequency_pattern: per-procedure
+  responsible_role: Patholog:in / Thoraxchirurg:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: stationaer
+    mandatory: false
+    notes: DKG-Kennzahlenbogen Lunge, Kennzahlen 16 und 17 (lokale R0-Resektion im Zähler)
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: false
+    notes: oBDS 3.1.0 Residualstatus (Felder 10.1, 10.2) in der Meldung Operation bzw. Pathologie
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.7, Empf. 6.54 (EK, Starker Konsens, geprüft 2026)
+    locator: S. 171
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Bei der Beurteilung von Resektionspräparaten sollen standardmäßig die Resektionsränder histologisch
+      untersucht werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.7, Hintergrund zu Empf. 6.54
+    locator: S. 171
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Anhand der gewonnenen Resultate ist zusammenfassend die R-Klassifikation anzugeben
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.5.1, Hintergrund zu Empf. 6.45 (R-Klassifikation)
+    locator: S. 152
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: ist ebenfalls eine R1-Resektion zu dokumentieren. Diese Dokumentation ist vom Operateur vorzunehmen.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 10 (neu 2022; Nenner)
+    locator: S. 508
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: kurativer Tumorresektion (anatomische Lungenresektion [OPS-Code 5-323 – 5-328] und R0-Resektion)
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 19.2 Template Pathologiebefund-Resektionspräparat, Tab. 47 (Stand 03/2025), Zeile R-Klassifikation
+    locator: S. 516
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: 'Angabe (ggf. mit Zusatz: z.B. R0 (lokal) oder R0 (lokoregionär): …'
+    accessed: '2026-12-03'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahlen 16 und 17 [Kennzahl (Zähler/Nenner)]
+    locator: Tabellenblatt KB_Lunge, KN 16/17
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Primärfälle des Nenners mit lokalen R0-Resektionen nach Abschluss der operativen Therapie
+    accessed: '2026-12-04'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.2, Empf. 8.41 (modifiziert 2026, Starker Konsens)
+    locator: S. 251
+    recommendation_grade: A
+    evidence_level: '3'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Bei allen NSCLC-Patienten mit Resektion im Stadium II/III soll das Thorax-Onkologische Tumorboard
+      den detaillierten R-Status im Bereich der Lymphknoten und lokal (IASLC-Klassifikation) betrachten
+      …
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.3.2, Empf. 8.13 (modifiziert 2026, Starker Konsens)
+    locator: S. 215
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: … eine radikale Resektion angeboten werden, deren Ziel die R0-Tumorentfernung ist.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Pathologie
+  - Residualtumor
+  - R-Klassifikation
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat residualTumorClassification, Batch
+      6; Teile 01 Nr. 56, 02 Nr. 24, 05 Nr. 39, 07 Nr. 23)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Datentyp CodeableConcept; lokale und Gesamtbeurteilung als Komponente)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 6 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n5.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 8 Fundstellen, davon 8 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md; docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- Werte R0(un) und R1(is)/R1(cy+) ohne SNOMED-Code; R0(un) fehlt auch in oBDS und MII. Schreibweise in
+  der Quelle schwankt zwischen R1(cy+) und R1(cyt+). Kriterien für R(un) nennt die S3-LL im Hintergrundtext
+  auf S. 263.
+- Eingangsgröße für die adjuvante Therapie (Empf. 8.20, 8.42, 8.46–8.52), die Nachbesprechung nach R1
+  (Empf. 8.18) und QI 6 und QI 10.
+- DKG-Kennzahlen 16 (Stadium IA–IIB, Sollvorgabe ≥ 95 %) und 17 (Stadium IIIA/B, ≥ 85 %) sind abgeleitet
+  aus R-Klassifikation und Stadium; die Quote gehört in die Auswertungsschicht.
+- 'Weitere Fundstellen nicht aufgenommen (Grenze 8; Empfehlungen vor Hintergrundtext): Kap. 8.5.1, Hintergrund
+  zur IASLC-Definition der R0-Resektion (S. 237; Grundlage von constraints_de), Onkopedia NSCLC Kap. 6.1.2,
+  Onkopedia SCLC Kap. 8.1.'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.resectionMarginDistance.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.lymphNodeDissectionExtent.v0.1

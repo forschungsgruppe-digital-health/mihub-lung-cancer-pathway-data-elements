@@ -24,6 +24,37 @@ value_set:
   - system: kdl
     code: PT130102
     display: Molekularpathologiebefund
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 23 Genetische Variante (XSD Menge_Genetik; in den Meldungen Verlauf, Pathologie, Diagnose
+    und OP)
+  path: Menge_Genetik/Genetische_Variante/Datum (optional) mit Bezeichnung (23.1) und Auspraegung (23.2)
+  notes: 'XML-Schema oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die Landeskrebsregister geplant ab
+    01.04.2027), https://www.basisdatensatz.de/xml/oBDS_v3.1.0.xsd, Menge_Genetik_Typ. Der oBDS kennt
+    keine eigene Angabe, dass eine erneute Testung stattgefunden hat: Meldbar ist das Ergebnis je Variante
+    mit optionalem Datum. Material (Liquid Biopsy oder Gewebe) und Anlass (Progression) sind nicht abbildbar.
+    Das Ergebnis ist das Element molecularResistanceFinding.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/molekulargenetischer-befundbericht
+  resource: DiagnosticReport
+  path: DiagnosticReport.specimen; DiagnosticReport.issued; DiagnosticReport.result
+  notes: 'MII KDS Molekulargenetischer Befundbericht 2026.0.4 (MII_PR_MolGen_MolekulargenetischerBefundbericht,
+    abgeleitet von genomics-reporting genomic-report 3.0.0). Die erneute Testung erscheint als Befundbericht:
+    Material (ctDNA aus Blut oder Gewebe) über DiagnosticReport.specimen (MS), Befunddatum über issued
+    (MS), Ergebnisse über result:variant (Element molecularResistanceFinding). DiagnosticReport.code ist
+    im Basisprofil per Pattern auf LOINC 51969-4 festgelegt (dieses Coding muss enthalten sein); die Element-Codes
+    (LOINC 107453-3, SNOMED 405825005, KDL PT130102) können nur als zusätzliche Codings mitgeführt werden.
+    Die Durchführung selbst über https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/mii-pr-molgen-genomic-study
+    (Procedure.performed[x], Procedure.code), die Anforderung über https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/anforderung-genetischer-test
+    (ServiceRequest).'
+- standard: fhir-genomics
+  profile_or_url: http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-report
+  resource: DiagnosticReport (GenomicReport)
+  path: DiagnosticReport.specimen; DiagnosticReport.issued; DiagnosticReport.result
+  notes: HL7 Genomics Reporting STU3 (3.0.0). DiagnosticReport.code 1..1 mit Pattern LOINC 51969-4; specimen
+    0..*, issued 0..1; Verweis auf die Untersuchung über die Extension http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-reference
+    auf das Profil genomic-study (Procedure).
 instruction_de: Gewebe-Rebiopsie einer progredienten Manifestation bevorzugen (höhere Sensitivität; erfasst
   auch eine SCLC-Transformation). Liquid Biopsy (NGS-Panel an ctDNA) ergänzend bei negativer oder klinisch
   nicht vertretbarer Biopsie bzw. als Alternative; bei negativer Liquid Biopsy Gewebeentnahme anstreben.
@@ -85,7 +116,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -106,8 +136,11 @@ provenance:
   - version: 0.1.1
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -137,6 +170,12 @@ provenance:
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 3 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
 issues:
 - 'tumor_entity SCLC prüfen: Molekulares Retesting bei Progression unter zielgerichteter Therapie betrifft
   das NSCLC (EGFR/ALK/ROS1/RET). Die SCLC-Transformation EGFR-mutierter NSCLC wird leitliniengemäß im

@@ -1,0 +1,124 @@
+id: mihub.lung.treatment.bodySurfaceArea.v0.1
+uuid: 69cf451a-cff2-4f98-bc55-b030849eceb4
+name: bodySurfaceArea
+label_de: Körperoberfläche
+definition_de: Gemessene oder aus Körpergröße und Körpergewicht berechnete Körperoberfläche mit Datum
+  und Berechnungsformel; Bezugsgröße für die Dosierung vieler Zytostatika.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: messwert
+datatype: Quantity
+cardinality: 0..*
+unit: m2
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 8277-6
+    display: Body surface area
+  - system: loinc
+    code: 3140-1
+    display: Body surface area Derived from formula
+  - system: snomed-ct
+    code: '301898006'
+    display: Body surface area
+  notes: Observation.code = LOINC 8277-6 Body surface area (Pattern im mCODE-Profil BodySurfaceArea);
+    bei berechneter Körperoberfläche alternativ 3140-1 Body surface area Derived from formula. 301898006
+    Body surface area (SNOMED CT) ist im mCODE-ValueSet mcode-normalization-basis-vs der Code für die
+    Dosisbezugsgröße einer Verordnung. Die Formel (z. B. nach DuBois oder Mosteller) hat keinen Standardcode
+    (Observation.method als Text). Einheit UCUM m2.
+standard_mappings:
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-body-surface-area
+  resource: Observation (BodySurfaceArea)
+  path: Observation.code (LOINC 8277-6); Observation.valueQuantity (m2); Observation.effective[x]; Observation.method
+  notes: mCODE STU4 (4.0.0); fachliche Passung in Teil 08 nicht geprüft.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-normalization-basis
+  resource: Extension (NormalizationBasis) in CancerRelatedMedicationRequest
+  path: MedicationRequest.extension:normalizationBasis (301898006 Body surface area)
+  notes: 'mCODE STU4 (4.0.0): Bezugsgröße der Dosierung (Körpergewicht, Körperoberfläche, Fixdosis, Alter).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueQuantity; Observation.effectiveDateTime; Observation.derivedFrom (Größe, Gewicht)
+  notes: FHIR R4 (4.0.1), ohne Profil. oBDS 3.1.0 und MII KDS Onkologie 2026.0.3 haben kein Feld.
+instruction_de: Vor jeder körperoberflächenbezogenen Dosierung die aktuelle Körperoberfläche mit Datum
+  und Formel angeben bzw. aus Körpergröße und Körpergewicht berechnen.
+constraints_de: Wert > 0 m2.
+care_process:
+  trigger: Planung bzw. Beginn eines Zyklus einer körperoberflächenbezogen dosierten Systemtherapie
+  frequency_pattern: per-cycle
+  responsible_role: Onkolog:in
+evidence:
+  guideline_references:
+  - source: andere
+    version: HL7 FHIR IG mCODE – STU4, Paket 4.0.0 (2025-02-16)
+    section: Artifacts Summary › Other
+    locator: Profil „Body Surface Area“ (mcode-body-surface-area)
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://hl7.org/fhir/us/mcode/STU4/artifacts.html
+    accessed: '2026-12-03'
+  - source: andere
+    version: HL7 FHIR IG mCODE – STU4, Paket 4.0.0 (2025-02-16)
+    section: Artifacts Summary › Other
+    locator: Extension „Normalization Basis“
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://hl7.org/fhir/us/mcode/STU4/artifacts.html
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Körperoberfläche
+  - Dosierung
+  - Systemtherapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat bodySurfaceArea, Batch 8; Teile 08)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/08-europaeisch-international.md
+issues:
+- 'Nur internationale Fundstelle (mCODE STU4, Teil 08); die Teile 01–06 nennen die Körperoberfläche nicht.
+  Eine deutsche Primärquelle fehlt (Entscheidung: internationale Quellen nur als zusätzliche Fundstelle)
+  – vor einer Aufnahme klären.'
+- Dass die Dosierung von Zytostatika auf die Körperoberfläche bezogen wird, ist fachlich zu bestätigen;
+  die Quelle nennt sie nur als eine mögliche Bezugsgröße.
+- 'Verwandt: bodyMassIndex (primarycare) und weightChangePercent (surveillance); Körpergröße und Körpergewicht
+  führt der Katalog nicht als Einzelwerte.'
+- 'Codes offen: Berechnungsformel ohne Standardcode.'

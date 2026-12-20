@@ -1,0 +1,139 @@
+id: mihub.lung.palliative.lastTumorSpecificTherapyDate.v0.1
+uuid: 884c4428-b0a2-4ade-9223-06a6a75802bf
+name: lastTumorSpecificTherapyDate
+label_de: Letzte tumorspezifische Therapie (Datum, Art)
+definition_de: Datum und Art der letzten tumorspezifischen Maßnahme (Systemtherapie, Strahlentherapie).
+  Zeigt, ob in den letzten 14 Tagen vor dem Tod noch tumorspezifisch behandelt wurde.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: dateTime
+cardinality: 0..1
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '61371000210101'
+    display: Systemic anti cancer therapy regimen
+  - system: snomed-ct
+    code: '1287742003'
+    display: Radiotherapy
+  notes: 'Art: Systemtherapie = 61371000210101 (regime/therapy, International Edition seit 2025-08), Strahlentherapie
+    = 1287742003 (procedure). Im oBDS und in den MII-Onkologie-Profilen ergibt sich die Art aus der Meldung
+    bzw. dem Profil (SYST, ST); feinere Arten über cancerTreatmentHistory.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: SYST_Typ; ST_Typ
+  path: Meldung/SYST/Ende (Feld 16.8); Meldung/ST/Menge_Bestrahlung/Bestrahlung/Ende (Feld 14.6)
+  notes: oBDS 3.1.0 (XSD vom 14.10.2026); Feldnummern wie in cancerTreatmentHistory. Das Datum der letzten
+    Maßnahme ist das späteste Ende über alle SYST- und ST-Meldungen (abgeleitet). Bei laufender Therapie
+    fehlt Ende; das Datum der letzten Gabe führt der oBDS nicht.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie
+  resource: Procedure
+  path: Procedure.performed[x]:performedPeriod.end
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Systemische_Therapie); Ende Must Support.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie
+  resource: Procedure
+  path: Procedure.performed[x]:performedPeriod.end
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Strahlentherapie); Ende Must Support.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (Art); Procedure.performedPeriod.end bzw. Procedure.performedDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: In Kontexten ohne eigene Therapiedaten (Hausarztpraxis, Palliativversorgung) das Datum
+  der letzten Gabe einer Systemtherapie bzw. der letzten Bestrahlung angeben und die Art (Systemtherapie
+  oder Strahlentherapie) als Komponente wählen. Liegen systemicTherapyPeriod und radiotherapyCourse vor,
+  den Wert daraus ableiten und mit einem erfassten Wert abgleichen.
+care_process:
+  trigger: Ende oder Abbruch der tumorspezifischen Therapie; spätestens beim Tod
+  frequency_pattern: ad-hoc
+  responsible_role: Hausärzt:in bzw. Palliativ-Team (ohne eigene Therapiedaten); sonst abgeleitet aus
+    den Therapiedaten (Onkolog:in, Strahlentherapeut:in)
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 24 Qualitätsindikatoren, Tab. 75 [Qualitätsindikator]
+    locator: 'QI 6: Beenden von tumorspezifischen Maßnahmen in der Sterbephase, S. 640'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 21.5 Medikamente und Maßnahmen in der Sterbephase / Absetzen von Medikamenten und Maßnahmen
+      in der Sterbephase
+    locator: Empf. 21.28 (EK, geprüft 2026, Konsens), S. 555
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Tumortherapie
+  - Sterbephase
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat lastTumorSpecificTherapyDate, Batch
+      14; Teile 04 Nr. 45)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (r5-6: erfassen ohne Therapiedaten, sonst ableiten und abgleichen)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 2 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n9.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- 'G2: Teilangabe des Sammelelements cancerTreatmentHistory (Hausarzt-Phase); dieses verlangt den Zeitraum
+  jeder Behandlung, führt das Datum der letzten Maßnahme aber nicht als eigenen Wert. Das Sammelelement
+  bleibt unverändert.'
+- Phase palliative nach Zuweisung 2026-12-04; der Kandidat schlug primarycare vor.
+- Nach Entscheidung r5-6 a der Gesamtprüfung vom 2026-12-04 erfasst in Kontexten ohne Therapiedaten (Hausarzt,
+  Palliativ); wo Therapiedaten vorliegen, abgeleitet aus dem spätesten Ende in systemicTherapyPeriod und
+  radiotherapyCourse (treatment; dependsOn) bzw. aus systemicTherapyRegimen (surveillance) und systemicTherapyRegimenTreatment
+  (treatment) und mit dem erfassten Wert abgeglichen.
+- Ob in den letzten 14 Tagen vor dem Tod tumorspezifisch behandelt wurde (QI 6), ist abgeleitet aus diesem
+  Element und dateOfDeath und gehört in die Auswertungsschicht.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyPeriod.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1

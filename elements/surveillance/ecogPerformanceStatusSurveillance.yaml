@@ -19,6 +19,36 @@ value_set:
   - system: snomed-ct
     code: '423740007'
     display: ECOG performance status
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 12 Allgemeiner Leistungszustand (in der Verlaufsmeldung 17)
+  path: '12.1 Allgemeiner Leistungszustand (XSD: Verlauf/Allgemeiner_Leistungszustand)'
+  notes: 'Pflichtmeldung gem. § 65c SGB V; im XSD Pflichtfeld der Verlaufsmeldung (Verlauf_Typ). Allgemeiner_Leistungszustand_Typ:
+    ECOG 0, 1, 2, 3, 4, U (unbekannt) oder Karnofsky als Prozentangabe. Feldseite 12.1: https://www.basisdatensatz.de/feld/189/allgemeiner-leistungszustand;
+    XML-Namen nach https://www.basisdatensatz.de/xml/oBDS_v3.1.0.xsd, oBDS 3.1.0 (XSD vom 14.10.2026;
+    Annahme durch die Landeskrebsregister geplant ab 01.04.2027). Der oBDS führt den ECOG je Verlaufsmeldung,
+    nicht je Therapiezyklus; die Erhebung vor jedem Zyklus geht also über die Meldepflicht hinaus. Transformation:
+    Integerwert n → Code ''n''; ''U'' hat kein Integer-Pendant (siehe offene Punkte im Element ecogPerformanceStatus).'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-allgemeiner-leistungszustand-ecog
+  resource: Observation
+  path: 'Observation.valueCodeableConcept.coding:obds (CodeSystem https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-allgemeiner-leistungszustand-ecog:
+    0, 1, 2, 3, 4, U)'
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Allgemeiner_Leistungszustand_ECOG). value[x] 1..1 nur
+    CodeableConcept, valueInteger ist unzulässig; coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-ecog;
+    optional coding:loinc (MII-ConceptMap mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc, dort mit
+    falschen Prüfziffern: LA9622-2 bis LA9626-3 statt LA9622-7 bis LA9626-8; U ohne Entsprechung). Observation.code:
+    coding:snomed 1..1 Pattern 423740007 und coding:loinc Pattern 89262-0, also die beiden Codings des
+    Elements. Transformation: Integerwert n → Code ''n''. Gleiches Ziel wie das generalisierende Element
+    ecogPerformanceStatus; der Erhebungszeitpunkt (vor jedem Zyklus) steht in Observation.effective[x].'
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-ecog-performance-status
+  resource: Observation (ECOGPerformanceStatus)
+  path: Observation.valueInteger
+  notes: mCODE STU4 (4.0.0). Observation.code = LOINC 89247-1 (Pattern), nicht 89262-0 wie im Element;
+    value[x] ist valueInteger und passt zum datatype integer. Observation.interpretation ist REQUIRED
+    an die LOINC-Antwortliste LL529-9 gebunden.
 constraints_de: Wertebereich 0–4 (ECOG/WHO-Grad, S3-LL Lungenkarzinom 5.1, Tab. 19). Grad 5 (Tod; LOINC-Antwort
   LA9627-6 „Dead“ in der Antwortliste LL529-9) wird nicht als Messwert erfasst.
 care_process:
@@ -79,7 +109,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -100,8 +129,13 @@ provenance:
   - version: 0.1.1
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20:
+      LOINC-Antwortcodes in der Mapping-Notiz berichtigt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und
+      DKG)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §19
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -131,6 +165,17 @@ provenance:
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 3 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
+  - date: '2026-12-20'
+    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+    scope: standard_mappings
+    result: falsche Prüfziffern der MII-ConceptMap gekennzeichnet, richtige Codes ergänzt
+    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
 related_elements:
 - relation: specializes
   target: mihub.lung.followup.ecogPerformanceStatus.v0.1

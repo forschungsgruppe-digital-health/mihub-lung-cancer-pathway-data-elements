@@ -1,0 +1,138 @@
+id: mihub.lung.treatment.surgeryUrgency.v0.1
+uuid: 337f0a4f-3cf8-4753-bade-5fbac3158212
+name: surgeryUrgency
+label_de: Art des Eingriffs (elektiv oder Notfall)
+definition_de: Angabe, ob eine tumorbezogene Operation als Elektiv- oder als Notfalleingriff durchgeführt
+  wurde. Dient der Risikoadjustierung von Ergebnissen.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: prozedur
+datatype: code
+cardinality: 0..1
+value_set:
+  binding_strength: required
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 78927-1
+    display: Procedure urgency
+  - system: snomed-ct
+    code: '103390000'
+    display: Elective
+  - system: snomed-ct
+    code: '25876001'
+    display: Emergency
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+  notes: 'Beobachtungscode: LOINC 78927-1. Werte: E (Elektiveingriff) = 103390000 Elective, N (Notfalleingriff)
+    = 25876001 Emergency, U (unbekannt) = 261665006 Unknown. Nationales Ziel ist das MII-CodeSystem mii-cs-onko-operation-urgency
+    (E, N, U).'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-ex-onko-operation-urgency
+  resource: Procedure (Extension)
+  path: Procedure.extension:Urgency.valueCodeableConcept (REQUIRED mii-vs-onko-operation-urgency)
+  notes: MII KDS Onkologie 2026.0.3 (MII_EX_Onko_Operation_Urgency); im Profil mii-pr-onko-operation als
+    Slice Urgency (0..1).
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Modul_Darm_Typ (in OP)
+  path: OP/Modul_Darm/ArtEingriff
+  notes: 'oBDS 3.1.0: {E, N, U} nur im Modul Darm, nicht im allgemeinen Teil. Die Neufassung sieht Feld
+    13.6 „Art des Eingriffs“ im allgemeinen Teil vor (noch nicht in Kraft).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.extension
+  notes: 'FHIR R4 (4.0.1): Procedure hat kein Feld für die Dringlichkeit; Angabe nur über eine Extension
+    (vgl. ServiceRequest.priority für die Anforderung).'
+instruction_de: Bei jeder tumorbezogenen Operation angeben, ob sie elektiv oder als Notfall durchgeführt
+  wurde (E, N, U).
+care_process:
+  trigger: Tumorbezogene Operation
+  frequency_pattern: per-procedure
+  responsible_role: Thoraxchirurg:in
+  data_flows:
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: false
+    notes: oBDS-Neufassung Feld 13.6 (noch nicht in Kraft); nach oBDS 3.1.0 nur im Modul Darm meldbar
+evidence:
+  guideline_references:
+  - source: andere
+    version: 'oBDS – Druckansicht „Aktualisierter einheitlicher onkologischer Basisdatensatz“, Druck-
+      und Änderungsansicht auf basisdatensatz.de (Kopfzeile „Neufassung 2021“; die Änderungsansicht markiert
+      die Felder als „(Neu)“ bzw. „(aktualisiert)“), nicht im XML-Schema 3.1.0 und nicht im Bundesanzeiger;
+      ob es die am 02.11.2026 an das BMG übermittelte Fassung ist: nicht bestätigt'
+    section: Feld 13.6 Art des Eingriffs (neu) [noch nicht in Kraft (Neufassung)]
+    locator: Druck- und Änderungsansicht (drucksatz, drucksatz_diff), Gruppe OP
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/drucksatz
+    quote: Modalität der Eingriffsdurchführung. … Wesentlicher Aspekt zur Risikoadjustierung.
+    accessed: '2026-12-04'
+  - source: andere
+    version: MII Kerndatensatz Modul Onkologie, 2026.0.3 (Paket-Registry „latest“; daneben 2027.0.0-ballot.1)
+    section: Extension mii-ex-onko-operation-urgency [Profil (FHIR)]
+    locator: StructureDefinition.description
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://packages.simplifier.net/de.medizininformatikinitiative.kerndatensatz.onkologie/2026.0.3
+    quote: Modalität der Eingriffsdurchführung (Art des Eingriffs) im Rahmen des oBDS (KR6)
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Operation
+  - Risikoadjustierung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat surgeryUrgency, Batch 6; Teile 07
+      Nr. 16)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Verweis auf den Entwurf postoperativeComplication)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 4 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n5.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- Feld im allgemeinen Teil des oBDS erst mit der Neufassung (Feld 13.6, noch nicht in Kraft); ob die Druckansicht
+  der an das BMG übermittelten Fassung entspricht, ist nicht bestätigt.
+- Keine Leitlinienfundstelle; Begründung (Risikoadjustierung) aus oBDS-Druckansicht und MII-Profil.
+- 'Verwandt: postoperativeComplication (Entwurf, treatment; Entscheidung ergaenzungen-26 a, 2026-12-04)
+  und postTherapyComplication (followup).'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1

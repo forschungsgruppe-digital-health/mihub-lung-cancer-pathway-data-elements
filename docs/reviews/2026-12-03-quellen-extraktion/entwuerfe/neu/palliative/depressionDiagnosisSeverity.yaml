@@ -1,0 +1,176 @@
+id: mihub.lung.palliative.depressionDiagnosisSeverity.v0.1
+uuid: 61fca5c0-ed58-4a2d-9bc8-c6a6f83c48a1
+name: depressionDiagnosisSeverity
+label_de: Depression – Diagnose mit Schweregrad
+definition_de: Nach auffälligem Screening gestellte Diagnose einer Depression nach den ICD-10-Kriterien
+  mit Schweregrad und Verlauf; abgegrenzt von Anpassungsstörung, Dysthymie, organischer depressiver Störung
+  und Trauerreaktion.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: diagnose
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: icd-10-gm
+    code: F32.0
+    display: Leichte depressive Episode
+  - system: icd-10-gm
+    code: F32.1
+    display: Mittelgradige depressive Episode
+  - system: icd-10-gm
+    code: F32.2
+    display: Schwere depressive Episode ohne psychotische Symptome
+  - system: icd-10-gm
+    code: F32.3
+    display: Schwere depressive Episode mit psychotischen Symptomen
+  - system: icd-10-gm
+    code: F33.0
+    display: Rezidivierende depressive Störung, gegenwärtig leichte Episode
+  - system: icd-10-gm
+    code: F33.1
+    display: Rezidivierende depressive Störung, gegenwärtig mittelgradige Episode
+  - system: icd-10-gm
+    code: F33.2
+    display: Rezidivierende depressive Störung, gegenwärtig schwere Episode ohne psychotische Symptome
+  - system: icd-10-gm
+    code: F33.3
+    display: Rezidivierende depressive Störung, gegenwärtig schwere Episode mit psychotischen Symptomen
+  - system: snomed-ct
+    code: '310495003'
+    display: Mild depression
+  - system: snomed-ct
+    code: '310496002'
+    display: Moderate depression
+  - system: snomed-ct
+    code: '310497006'
+    display: Severe depression
+  - system: snomed-ct
+    code: '255604002'
+    display: Mild
+  - system: snomed-ct
+    code: '6736007'
+    display: Moderate severity
+  - system: snomed-ct
+    code: '24484000'
+    display: Severe
+  notes: 'Diagnose mit Schweregrad als ICD-10-GM-Kode (Condition.code): leicht = F32.0/F33.0, mittelgradig
+    = F32.1/F33.1, schwer = F32.2, F32.3/F33.2, F33.3 (ohne bzw. mit psychotischen Symptomen); der Verlauf
+    (einzelne Episode F32, rezidivierend F33) steckt im Kode. F33.3 ist gegenüber dem Kandidaten ergänzt.
+    SNOMED 310495003, 310496002, 310497006 (disorder) tragen den Verlauf nicht. Schweregrad zusätzlich
+    in Condition.severity mit 255604002, 6736007, 24484000 (Codes des FHIR-R4-ValueSets condition-severity).
+    Abzugrenzende Diagnosen (u. a. F43.2 Anpassungsstörungen, F34.1 Dysthymia, F06.3 Organische affektive
+    Störungen, Trauerreaktion) gehören nicht in dieses Element. ICD-10-GM 2026 am MII TermServ und auf
+    der BfArM-Seite (Block F30–F39) geprüft.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
+  resource: Condition
+  path: Condition.code.coding:icd10-gm (F32.-/F33.-); Condition.code.coding:sct; Condition.onset[x]
+  notes: MII KDS Basismodul Diagnose (Paket de.medizininformatikinitiative.kerndatensatz.base 2026.0.1,
+    MII_PR_Diagnose_Condition). icd10-gm REQUIRED an mii-vs-diagnose-icd10gm; sct REQUIRED an diagnoses-sct
+    (is-a 404684003 u. a.), die drei SNOMED-Codes sind Störungen und damit zulässig. Condition.severity
+    ist im Profil nicht eingeschränkt.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Condition
+  resource: Condition
+  path: Condition.code; Condition.severity; Condition.recordedDate
+  notes: 'FHIR R4 (4.0.1), ohne Profil. Condition.severity: preferred-Bindung condition-severity.'
+instruction_de: Nach auffälligem Depressionsscreening (depressionScreening, z. B. Zwei-Fragen-Test oder
+  PHQ-9) zuerst klären, welcher Diagnosegruppe die depressive Symptomatik zuzuordnen ist (Empf. 18.1);
+  bei Depression die Diagnose über Haupt- und Zusatzsymptome nach ICD-10 stellen und mit Schweregrad (leicht,
+  mittelgradig, schwer) und Verlauf (einzelne Episode, rezidivierend) kodieren.
+care_process:
+  trigger: Auffälliges Depressionsscreening oder klinischer Verdacht (Empf. 18.5)
+  frequency_pattern: ad-hoc
+  responsible_role: Ärzt:in (Palliativmedizin, Psychiatrie/Psychosomatik)
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 18.3.2 Diagnosestellung einer Depression
+    locator: Empf. 18.5 (EK, modifiziert 2026, Starker Konsens), S. 452
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 18.2 Differentialdiagnose Depression
+    locator: Empf. 18.1 (EK, geprüft 2026, Starker Konsens), S. 444
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 18.3.3 Einschätzung des Schweregrades [Hintergrundtext]
+    locator: Hintergrund und Abb. 13, S. 455–456
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Depression
+  - Schweregrad
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat depressionDiagnosisSeverity, Batch
+      13; Teile 04 Nr. 40)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (r5-3, ergaenzungen-9: eigenes Element bestätigt, dependsOn auf depressionScreening)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (ICD-10-GM 2026, SNOMED CT International
+      20260701) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 14 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n9.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 3 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- 'Schutzbedürftige Angabe: Einwilligung und Zugriffsregeln (Rechte- und Consent-Konzept) vor der Nutzung
+  festlegen.'
+- 'Teilmenge von comorbidity (Hausarzt-Phase, ICD-10-GM; laut Ergänzung einschließlich F00–F99), daher
+  specializes. Eigenes Element nach Entscheidung r5-3 a der Gesamtprüfung vom 2026-12-04: Die Therapieempfehlungen
+  18.6–18.9 hängen am Schweregrad, und die Angabe ist schutzbedürftig. Nachbar auch mentalHealthStatus
+  (Hausarzt-Phase, Einschätzung der psychischen Situation).'
+- Empf. 18.5 ist in Version 3.0 geändert; die Therapieempfehlungen 18.6–18.9 hängen am Schweregrad.
+- Das Screening steht im Entwurf depressionScreening (palliative, instrumentenneutral, phq9DepressionScore
+  als Teilangabe; Entscheidung ergaenzungen-9 a der Gesamtprüfung vom 2026-12-04); dieses Element hält
+  nur die Diagnose. dependsOn zeigt deshalb auf depressionScreening statt auf phq9DepressionScore.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.palliative.depressionScreening.v0.1
+- relation: specializes
+  target: mihub.lung.primarycare.comorbidity.v0.1

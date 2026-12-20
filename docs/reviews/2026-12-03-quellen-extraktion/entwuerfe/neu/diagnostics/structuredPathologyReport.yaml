@@ -1,0 +1,198 @@
+id: mihub.lung.diagnostics.structuredPathologyReport.v0.1
+uuid: 9a7f9dca-8f6b-4cb4-aed8-4210f4fc82f3
+name: structuredPathologyReport
+label_de: Pathologiebericht Lungenkarzinom an Biopsie und Zytologie
+definition_de: 'Pathologiebefund an Biopsie oder zytologischem Material mit den Angaben des Leitlinien-Templates
+  (S3-LL Tab. 46): klinische Angaben, Makroskopie, Mikroskopie, Beurteilung und Ergebnisse zu molekularen
+  Therapiezielen, mit Befunddatum.'
+phase: diagnostics
+tumor_entity:
+- lung_cancer_any
+category: dokument
+datatype: Reference
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 60568-3
+    display: Pathology synoptic report
+  - system: loinc
+    code: 66107-4
+    display: Lung Pathology biopsy report
+  - system: loinc
+    code: 22034-3
+    display: Pathology report Cancer Narrative
+  - system: snomed-ct
+    code: '371528001'
+    display: Pathology report
+  - system: kdl
+    code: PT080102
+    display: Histologiebefund
+  - system: kdl
+    code: PT260102
+    display: Zytologiebefund
+  notes: 'Strukturierter Bericht: LOINC 60568-3 (Pattern in MII_PR_Patho_Report); Biopsie-Bericht Lunge
+    66107-4; LOINC 22034-3 ist der Pattern-Code von MII_PR_Onko_Befund. Dokumentklasse: KDL PT080102 Histologiebefund
+    bzw. PT260102 Zytologiebefund; SNOMED 371528001 Pathology report (Record artifact). Befunddatum: DiagnosticReport.issued
+    (SNOMED-Observable 399737008 Date of pathology report verfügbar, nicht als Coding geführt). Komponenten:
+    Befunddatum (DiagnosticReport.issued) und Datum der Probenentnahme (DiagnosticReport.effective[x]
+    bzw. Specimen.collection.collectedDateTime; oBDS Feld 6.1).'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-report
+  resource: DiagnosticReport (MII_PR_Patho_Report)
+  path: DiagnosticReport.code.coding:pathology-report (60568-3); DiagnosticReport.issued (Befunddatum);
+    DiagnosticReport.effective[x]; DiagnosticReport.specimen; DiagnosticReport.result (macroscopic-, microscopic-,
+    additional-observations, diagnostic-conclusion); DiagnosticReport.presentedForm
+  notes: MII KDS Patho 2026.0.0. specimen 1..*, result:diagnostic-conclusion 1..1, basedOn → mii-pr-patho-service-request.
+    Die Abschnitte der Leitlinien-Templates entsprechen den Grouper-Observations (Makroskopie, Mikroskopie,
+    Zusatzuntersuchungen, Beurteilung).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-befund
+  resource: DiagnosticReport (MII_PR_Onko_Befund)
+  path: DiagnosticReport.code.coding:pathology-report (22034-3); DiagnosticReport.conclusion; DiagnosticReport.specimen
+  notes: MII KDS Onkologie 2026.0.3, Standardziel aus dem Kandidaten (Profilname geprüft). conclusion
+    1..1; allgemeiner onkologischer Pathologiebefund, nicht nach den Leitlinien-Templates gegliedert.
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Meldung Pathologie (Pathologie_Typ)
+  path: Menge_Meldung/Meldung/Pathologie/Befundtext (vollständiger Befundbericht); Meldung/Pathologie/Histologie/Tumor_Histologiedatum
+    (Feld 6.1); Histologie/Histologie_EinsendeNr
+  notes: 'XML-Schema oBDS 3.1.0: Befundtext 0..1 (FreitextCLOB). Ein Befunddatum gibt es nicht, nur das
+    Entnahmedatum der Gewebeprobe (Feld 6.1, optional).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/DiagnosticReport
+  resource: DiagnosticReport
+  path: DiagnosticReport.code; DiagnosticReport.issued; DiagnosticReport.specimen; DiagnosticReport.result;
+    DiagnosticReport.presentedForm
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Je Pathologiebefund an Biopsie oder zytologischem Material (S3-LL Tab. 46) mit den Abschnitten
+  klinische Angaben/Fragestellung, Makroskopie, Mikroskopie, Beurteilung und, soweit untersucht, Ergebnissen
+  zu molekularen Therapiezielen. Befunddatum ist Pflichtangabe; das Datum der Probenentnahme (oBDS Feld
+  6.1) getrennt davon führen. Den Bericht am Resektat erfasst resectionPathologyReport (treatment).
+constraints_de: Die Einzelangaben des Templates (z. B. Untersuchungsmaterial, PD-L1, molekulare Ergebnisse)
+  sind eigene Elemente; der Bericht fasst sie zusammen. Berichte am Resektionspräparat (Tab. 47) gehören
+  nicht hierher.
+care_process:
+  trigger: Abschluss des pathologischen Befunds an Biopsie bzw. Zytologie bei der Diagnosesicherung
+  frequency_pattern: per-specimen
+  responsible_role: Pathologie
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 19.1, Einleitung zu Tab. 46 und 47 (Stand 03/2025)
+    locator: S. 514
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Die nachfolgenden Tabellen fassen zusammen, welche Angaben in einem Pathologiebericht enthalten
+      sein sollen.
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.2, Hintergrund zu Empf. 6.46/6.47
+    locator: S. 164
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Ein Template für die Pathologiebefunde von Biopsie und Resektionspräparat kann den Anlagen
+      Kapitel 19.1 und Kapitel 19.2 entnommen werden.
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: Kap. 2.1.5 (Anforderung ohne Dokumentationspflicht)
+    locator: EB 2.1.5
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+    quote: 'Zeit bis zum ersten pathologischen Befund (Primärdiagnostik) Anforderung: ≤ 3 Arbeitstage'
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste; Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: 'Feld 6.1 Tumor Histologiedatum (XML-Schema 3.1.0: 0..1)'
+    locator: Feldseite feld/156
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    accessed: '2026-12-04'
+    quote: Datum, an dem die Gewebeprobe entnommen wurde.
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Pathologie
+  - Befundbericht
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat structuredPathologyReport, Batch 5;
+      Teile 01, 07)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (auf Biopsie und Zytologie beschränkt, G1 zu resectionPathologyReport; hasPart histologicGrade entfernt;
+      Entnahmedatum als Komponente)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83, KDL 2025) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 6 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n4.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 4 Fundstellen, davon 4 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'Teil des Sammelelements mihub.lung.primarycare.diagnosticReportDocument.v0.1 (G2): Das Sammelelement
+  bleibt; dieser Entwurf führt den strukturierten Pathologiebericht als eigenes Element.'
+- 'Gleiche Angabe in Phase treatment: mihub.lung.treatment.resectionPathologyReport.v0.1 (G1).'
+- 'Die Zeit bis zum ersten pathologischen Befund (DKG-Erhebungsbogen 2.1.5: ≤ 3 Arbeitstage) ist abgeleitet
+  aus Entnahme- bzw. Eingangsdatum und Befunddatum und gehört in die Auswertungsschicht.'
+- 'Zusammengelegt mit pathologyReportDate (Teil 07): Befunddatum als Angabe des Berichts; der oBDS führt
+  kein Befunddatum, nur das Entnahmedatum (Feld 6.1).'
+- 'MII_PR_Onko_Befund: Profilname geprüft, Passung zu den Leitlinien-Templates offen.'
+- Nach der Gesamtprüfung (r2-4 a, r1-4 a) auf Biopsie und Zytologie beschränkt. Den Bericht am Resektat
+  (Tab. 47) mit den Resektat-Befunden als Teilen führt resectionPathologyReport (treatment); histologicGrade
+  (Empf. 6.55, Resektat) ist nach treatment verschoben und keine Teilangabe dieses Berichts mehr.
+- 'PD-L1 und molekulare Befunde werden auch nach Resektion erhoben (molekular: QI 10, Empf. 6.58; PD-L1:
+  Empf. 8.49 vor adjuvanter Immuntherapie); sie bleiben Teilangaben dieses Berichts in diagnostics. Ob
+  resectionPathologyReport sie ebenfalls als Teile führt, bei der Freigabe entscheiden.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.diagnosticReportDocument.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.pathologySpecimen.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.immunohistochemicalMarkerExpression.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.proliferationIndexKi67.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.pdl1TumorProportionScore.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.pdl1ImmuneCellScore.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.driverAlterationFinding.v0.1

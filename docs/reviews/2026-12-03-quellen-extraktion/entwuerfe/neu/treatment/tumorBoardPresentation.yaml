@@ -1,0 +1,223 @@
+id: mihub.lung.treatment.tumorBoardPresentation.v0.1
+uuid: d81ef662-eb0f-4026-808c-f45c41f2ac24
+name: tumorBoardPresentation
+label_de: Vorstellung im Thorax-Onkologischen Tumorboard (Datum, Art)
+definition_de: 'Datum und Art jeder Vorstellung im Thorax-Onkologischen Tumorboard: prätherapeutisch,
+  postoperativ oder posttherapeutisch. Grundlage für den Qualitätsindikator „prätherapeutische Vorstellung“
+  und für die Frist bis zur Therapieentscheidung.'
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: versorgungsplanung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '399414003'
+    display: Multidisciplinary care conference for cancer care planning
+  - system: snomed-ct
+    code: '307153007'
+    display: Before procedure
+  - system: snomed-ct
+    code: '262061000'
+    display: Postoperative period
+  - system: snomed-ct
+    code: '303110006'
+    display: Postprocedural period
+  notes: '399414003 bezeichnet die Tumorkonferenz selbst (procedure). Art der Vorstellung nach oBDS 18.2
+    bzw. MII mii-cs-onko-therapieplanung-typ mit den SNOMED-Entsprechungen der MII-ConceptMap mii-cm-onko-therapieplanung-sct
+    (Äquivalenz jeweils wider): prätherapeutisch (praeth) = 307153007 Before procedure, postoperativ (postop)
+    = 262061000 Postoperative period, posttherapeutisch (postth) = 303110006 Postprocedural period. „Therapieplanung
+    ohne Tumorkonferenz“ (ther) hat keine Entsprechung und ist keine Vorstellung im Sinne dieses Elements.
+    Die Art der Vorstellung ist eine Komponente des Elements (CarePlan.category; Entscheidung r1-8 a,
+    2026-12-04).'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tumorkonferenz (Tumorkonferenz_Typ)
+  path: 'oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/Tumorkonferenz/Datum (Feld 18.1); oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/Tumorkonferenz/Typ
+    (Feld 18.2: praeth, postop, postth, ther)'
+  notes: Pflicht innerhalb einer Tumorkonferenz-Meldung (Meldeanlass diagnose, behandlungsbeginn, behandlungsende
+    oder statusaenderung). Feldnummern nach der Feldliste 2021.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: 'CarePlan.created (1..1, Datum der Tumorkonferenz); CarePlan.category.coding (1..1, required mii-vs-onko-therapieplanung-typ:
+    praeth, postop, postth, ther)'
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Tumorkonferenz).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
+  resource: CarePlan
+  path: CarePlan.created; CarePlan.category
+  notes: FHIR R4 (4.0.1). Kein Ziel in mCODE STU4 (4.0.0).
+instruction_de: 'Jede Vorstellung im Thorax-Onkologischen Tumorboard mit Datum und Art erfassen: prätherapeutisch
+  (jede Neudiagnose, Empf. 17.1; neu aufgetretenes Rezidiv oder Fernmetastasierung, DKG EB 1.2.4), postoperativ
+  (z. B. Stadium IB–IIIB, DKG-Kennzahl 3; nach R1-Resektion, Empf. 8.18) oder posttherapeutisch. Bei prätherapeutischer
+  Vorstellung soll die Entscheidung möglichst innerhalb von 10 Arbeitstagen nach Diagnosestellung fallen
+  (Empf. 8.79).'
+constraints_de: Das Ergebnis der Konferenz steht in tumorBoardTherapyRecommendation und als Freitext im
+  Sammelelement tumorBoardDecision.
+care_process:
+  trigger: jede Tumorkonferenz (prätherapeutisch, postoperativ, posttherapeutisch; bei Rezidiv oder Fernmetastasierung)
+  frequency_pattern: ad-hoc
+  responsible_role: Thorax-Onkologisches Tumorboard / Tumordokumentation
+  data_flows:
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: false
+    notes: oBDS-Meldung Tumorkonferenz; im SächsKRegG ist die Tumorkonferenz kein eigener Meldeanlass
+      (Teil 07)
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 5 (modifiziert 2022; Zähler)
+    locator: S. 506
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Patienten im Nenner, die prätherapeutisch in der interdisziplinären Tumorkonferenz vorgestellt
+      wurden
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.6.1, Empf. 8.79 (geprüft 2026, Starker Konsens)
+    locator: S. 288
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Bei prätherapeutischer Vorstellung in einem interdisziplinären Zentrum sollte eine zeitnahe
+      Entscheidungsfindung (möglichst innerhalb 10 Arbeitstagen nach Diagnosestellung) und -Umsetzung
+      (interdisziplinäre Tumorkonferenz; Dokumentation der empfohlenen Therapie) gewährleistet sein.
+    accessed: '2026-12-03'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 2a (Kennzahl, Zähler/Nenner)
+    locator: Tabellenblatt KB_Lunge, KN 2a
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Primärfälle des Nenners, die in der prätherapeutischen Konferenz vorgestellt wurden
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 3 (Kennzahl, Zähler/Nenner)
+    locator: Tabellenblatt KB_Lunge, KN 3
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Primärfälle des Nenners, die in der postoperativen Tumorkonferenz vorgestellt wurden
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: 'Kap. 1.2.4 Tumorkonferenz (Anforderung: „muss“ / „ist zu dokumentieren“)'
+    locator: EB 1.2.4
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Alle Pat., die sich mit Erstmanifestation oder neu aufgetretenem Rezidiv bzw. Fernmetastasierung
+      im Zentrum vorstellen, müssen in der prätherapeutischen Tumorkonferenz u./o. in der TK nach Abschluss
+      der Primärtherapie vorgestellt werden.
+    accessed: '2026-12-04'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 17 Grundsätze des Therapiemanagements, Empf. 17.1 (geprüft 2026, Starker Konsens)
+    locator: S. 501
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Jeder neu diagnostizierte Patient mit Lungenkarzinom soll in einem Thorax-Onkologischen Tumorboard
+      vorgestellt werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.3.2, Empf. 8.18 (geprüft 2026, Starker Konsens)
+    locator: S. 216
+    recommendation_grade: B
+    evidence_level: '4'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Nach R1-Resektion sollten im Thorax-Onkologischen Tumorboard die weiteren Therapiemöglichkeiten
+      (z.B. Nachresektion oder Strahlentherapie) besprochen werden.
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.1 Therapiestruktur (Onkopedia ohne Empfehlungsgrad; Wortlaut: „soll“)'
+    locator: Abbildung 4, Fußnote 2; Druckfassung S. 22
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    quote: Die Festlegung der individuellen Therapie soll in einem interdisziplinären Tumorboard unter
+      Beteiligung aller diagnostisch und therapeutische tätigen Disziplinen erfolgen.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Tumorboard
+  - Tumorkonferenz
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat tumorBoardPresentation, Batch 1; Teile
+      02 Nr. 1, 01 Nr. 87, 03 Nr. 53, 05 Nr. 29, 07 Nr. 17)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Art der Vorstellung als Komponente)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 4 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 8 Fundstellen, davon 8 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md; docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md;
+      docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'G2: Teilangabe des Sammelelements tumorBoardDecision (primarycare, Freitext); das Sammelelement bleibt
+  unverändert, die Teilangabe ist ein eigenes Element mit isPartOf (Entscheidung der Maintainer:in 2026-12-04).
+  Phase treatment laut Zuweisung 2026-12-04 (Kandidat: primarycare).'
+- 'Datentyp: Der Kandidat nennt dateTime + code (Art der Vorstellung). Der Entwurf führt das Datum als
+  Wert und die Art als Komponente (CarePlan.category; Entscheidung r1-8 a, 2026-12-04); oBDS 18.2 und
+  QI 5 lesen die Art je Vorstellung, ein eigenes Element ist nicht nötig.'
+- Die Zeit von der Diagnosestellung bis zur Therapieentscheidung (Empf. 8.79, möglichst ≤ 10 Arbeitstage)
+  und die Zeit vom abschließenden Tumorkonferenzbeschluss bis Therapiebeginn (DKG-Kennzahl 4) sind abgeleitet
+  aus dem Konferenzdatum und dem Diagnose- bzw. Therapiebeginndatum, gehören in die Auswertungsschicht.
+- Die Arten „nach Induktion“ und „bei Rezidiv oder Progress“ kennt die MII-Werteliste nicht (Teil 05).
+  Zu klären, wie die Vorstellung bei Rezidiv oder Fernmetastasen (DKG-Kennzahl 2b) erfasst wird.
+- Teilnehmende Disziplinen (S3-LL Tab. 45; Onkopedia) und die Beteiligung der Palliativversorgung an der
+  Konferenz (Empf. 8.7) sind keine Werte dieses Elements.
+- Die SNOMED-Qualifier für die Art sind laut MII-ConceptMap breiter als die oBDS-Typen (wider).
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1
