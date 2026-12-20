@@ -34,9 +34,10 @@ standard_mappings:
   resource: DiagnosticReport
   path: DiagnosticReport.code; DiagnosticReport.result
   notes: 'MII KDS Laborbefund 2026.0.3 (MII_PR_Labor_Laborbefund). Das Basislabor-Panel ist ein Befund,
-    kein Einzelwert: DiagnosticReport.code.coding:loinc-labReport = LOINC 11502-2 (Pattern, 1..1), category:lab-category
-    = LOINC 26436-6 + v2-0074 LAB. Die Einzelparameter (Blutbild, Elektrolyte, Nieren- und Leberwerte,
-    LDH, Gerinnung) über DiagnosticReport.result (1..*) als ObservationLab (https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ObservationLab)
+    kein Einzelwert: DiagnosticReport.code.coding:loinc-labReport = LOINC 11502-2 „Laboratory report“
+    (Pattern, 1..1), category:lab-category = LOINC 26436-6 „Laboratory studies (set)“ + v2-0074 LAB. Die
+    Einzelparameter (Blutbild, Elektrolyte, Nieren- und Leberwerte, LDH, Gerinnung) über DiagnosticReport.result
+    (1..*) als ObservationLab (https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ObservationLab)
     mit Analyt-LOINC in Observation.code; die Anforderung über DiagnosticReport.basedOn (1..*) als ServiceRequestLab
     (https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ServiceRequestLab).'
 care_process:
@@ -122,9 +123,11 @@ provenance:
       Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: Quelle ergänzt: S3-LL Supportive Therapie
       bei onkologischen PatientInnen 2.1 – Kap. 13.1.1.2, Empf. 13.3 (B, LoE 5, neu 2025), S. 629; Tab.
       99, S. 630; offener Punkt: ICI-Labormonitoring nach S3-LL Supportive Therapie Tab. 99; 2026-11-28:
-      Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+      Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-20: Lizenzprüfung
+      der Terminologien: offizielle LOINC-Namen zu 4 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten
+      ergänzt (Pflicht der LOINC-Lizenz)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17
+      §16; docs/audit-log.md §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -161,15 +164,23 @@ provenance:
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 2 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-12-20'
+    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
+      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 4 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §21
 issues:
 - Onkopedia nennt unter Therapie keine Laborfrequenz; „per-cycle“ ist eine Praxisableitung (UNSICHER).
-- 'Codings mit gemischten Achsen: 15220000 (Prozedur), LOINC 11502-2 (CLASS DOC.MISC = Berichts-/Dokumenttyp)
-  und KDL LB120107 (Dokumentklasse). Für den Mapping-Pfad Observation.code (ObservationLab) sind 11502-2/LB120107
-  ungeeignet. Zu prüfen: panel- bzw. analytspezifische LOINC-Codes (TermServ 2026-10-14 aktiv: 58410-2
-  ''CBC panel - Blood by Automated count'', 24326-1 ''Electrolytes 1998 panel - Serum or Plasma'', 34714-6
-  ''INR in Blood by Coagulation assay'', 3173-2 ''aPTT in Blood by Coagulation assay''; LDH 2532-0 ist
-  DISCOURAGED) oder ein Mapping auf einen Laborbefund-Bericht (DiagnosticReport) statt Observation. Die
-  US-Panels ''… 2000 panel'' (Renal/Hepatic) decken sich nicht 1:1 mit ''Nieren-/Leberparameter''.'
+- 'Codings mit gemischten Achsen: 15220000 (Prozedur), LOINC 11502-2 „Laboratory report“ (CLASS DOC.MISC
+  = Berichts-/Dokumenttyp) und KDL LB120107 (Dokumentklasse). Für den Mapping-Pfad Observation.code (ObservationLab)
+  sind 11502-2/LB120107 ungeeignet. Zu prüfen: panel- bzw. analytspezifische LOINC-Codes (TermServ 2026-10-14
+  aktiv: 58410-2 ''CBC panel - Blood by Automated count'', 24326-1 ''Electrolytes 1998 panel - Serum or
+  Plasma'', 34714-6 ''INR in Blood by Coagulation assay'', 3173-2 ''aPTT in Blood by Coagulation assay'';
+  LDH 2532-0 „Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma“ ist DISCOURAGED) oder
+  ein Mapping auf einen Laborbefund-Bericht (DiagnosticReport) statt Observation. Die US-Panels ''… 2000
+  panel'' (Renal/Hepatic) decken sich nicht 1:1 mit ''Nieren-/Leberparameter''.'
 - 'Stand 2026-11-25: Für die Systemtherapie mit Immuncheckpoint-Inhibitoren legt die S3-LL Supportive
   Therapie 2.1 (Empf. 13.3, B/LoE 5, Tab. 99) Zeitpunkt und Umfang fest: vor jeder Verabreichung Blutbild,
   Elektrolyte und Blutglukose, Kreatinin/GFR, Bilirubin, AST, ALT, γGT, AP, CRP, CK und hochsensitives

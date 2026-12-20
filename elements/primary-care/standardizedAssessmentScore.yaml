@@ -28,8 +28,8 @@ standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-observation-bdi-ii
   resource: Observation
-  path: Observation.code = LOINC 89209-1 (Pattern); Observation.valueQuantity (UCUM {score}); Observation.derivedFrom
-    → QuestionnaireResponse
+  path: Observation.code = LOINC 89209-1 „Beck Depression Inventory II total score [BDI]“ (Pattern); Observation.valueQuantity
+    (UCUM {score}); Observation.derivedFrom → QuestionnaireResponse
   notes: 'Stabil: MII PRO 2026.7.0 (Canonical unverändert seit 2026.3.0), Basis mii-pr-pro-score-instance.
     Das Profil erlaubt nur valueQuantity: Score als Quantity mit system http://unitsofmeasure.org und
     code {score} statt valueInteger.'
@@ -119,9 +119,10 @@ provenance:
     date: '2026-10-13'
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor)'
+      liegen nur auf Deutsch vor); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen
+      zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -151,11 +152,18 @@ provenance:
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-12-20'
+    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
+      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §21
 issues:
-- 'Rollen trennen: Observation.code = Score-Observable (z. B. 718366000 / LOINC 89209-1), Instrument =
-  Observation.method (falls benötigt, BDI-II-Variante 1344725001 ‚Beck Depression Inventory II (assessment
-  scale)‘ statt 273306008). Mapping-Pfad ‚Observation.code (Instrument)‘ entsprechend korrigieren und
-  273306008 aus dem Observation.code-Value-Set herausnehmen.'
+- 'Rollen trennen: Observation.code = Score-Observable (z. B. 718366000 / LOINC 89209-1 „Beck Depression
+  Inventory II total score [BDI]“), Instrument = Observation.method (falls benötigt, BDI-II-Variante 1344725001
+  ‚Beck Depression Inventory II (assessment scale)‘ statt 273306008). Mapping-Pfad ‚Observation.code (Instrument)‘
+  entsprechend korrigieren und 273306008 aus dem Observation.code-Value-Set herausnehmen.'
 - 'Das Element hat datatype integer mit unit {score} (Mapping derzeit Observation.valueInteger). Die nationalen
   MII-PRO-Profile (BDI-II, score-instance) lassen für numerische Scores nur valueQuantity zu (BDI-II:
   UCUM {score}). Zu entscheiden: datatype auf Quantity umstellen (die Einheit {score} ist bereits hinterlegt)

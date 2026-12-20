@@ -146,7 +146,7 @@ Die Bedeutung der Elemente wurde dabei nicht geändert: Wo ein Profil eine ander
 
 | Element | übernommen | verworfen | wesentliche Änderungen |
 | --- | --- | --- | --- |
-| `adverseEventCtcae` | 7 | 0 | Code meddra 10025598 → 10061229; Code meddra 10037087 → 10035742; Code meddra 10010726 → 10010300; Feld `value_set.notes`; + Ref. S3-LL Lungenkarzinom (EK/n/a); + Beziehung hasPart adverseEventCtcaeGrade · 1 offene(r) Punkt(e) |
+| `adverseEventCtcae` | 7 | 0 | Code meddra [MedDRA-Code entfernt] → [MedDRA-Code entfernt]; Code meddra [MedDRA-Code entfernt] → [MedDRA-Code entfernt]; Code meddra [MedDRA-Code entfernt] → [MedDRA-Code entfernt]; Feld `value_set.notes`; + Ref. S3-LL Lungenkarzinom (EK/n/a); + Beziehung hasPart adverseEventCtcaeGrade · 1 offene(r) Punkt(e) |
 | `adverseEventCtcaeGrade` | 9 | 1 | Feld `datatype`; + Code snomed-ct 399166001; Feld `value_set.notes`; Feld `constraints_de`; − Beziehung specializes adverseEventCtcae; − Beziehung specializes immuneRelatedAdverseEvent; + Beziehung isPartOf adverseEventCtcae; + Beziehung isPartOf immuneRelatedAdverseEvent · 1 offene(r) Punkt(e) |
 | `brainMriUnderTherapy` | 8 | 0 | Ref. S3-LL Lungenkarzinom präzisiert (EK/n/a); + Ref. S3-LL Lungenkarzinom (A/2); + Ref. S3-LL Lungenkarzinom (EK/n/a); Feld `care_process.frequency_pattern`; Feld `care_process.trigger`; Feld `definition_de`; Feld `label_de` · 1 offene(r) Punkt(e) |
 | `consultationModality` | 4 | 0 | − Code snomed-ct 448337001; + Ref. S3-LL Lungenkarzinom (n/a/n/a); Feld `constraints_de` · 1 offene(r) Punkt(e) |

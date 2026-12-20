@@ -3,7 +3,10 @@
 Lungenkrebs-Datenelemente – MiHUB (Datenelement-Katalog)\
 Forschungsgruppe Digital Health (FGDH), Technische Universität Dresden (2026)
 
-> **Stand: 2026-11-28.** Alle unten genannten Quellen wurden an diesem Tag gelesen.
+> **Stand: 2026-12-20.** Überarbeitet nach der Lizenzprüfung vom 2026-12-20
+> ([`docs/reviews/2026-12-20-lizenzpruefung.md`](docs/reviews/2026-12-20-lizenzpruefung.md)). Die
+> Quellen wurden am 2026-11-28 gelesen und am 2026-12-20 erneut geprüft, soweit nichts anderes
+> dabeisteht.
 > **Entwurf:** KI-gestützt zusammengestellt (siehe [`AI_USAGE.md`](AI_USAGE.md)), noch nicht
 > juristisch geprüft. Diese Datei ist keine Rechtsberatung. Wo der Lizenzstatus offen ist, steht
 > beim jeweiligen Rechteinhaber „in Klärung“. Dieses Repository behauptet dort keine Lizenz und
@@ -26,7 +29,8 @@ Codesystem: [`catalog/statistics.md`](catalog/statistics.md).
 
 Betroffen sind die Einträge in `value_set.codings[]` der Datenelemente, die daraus erzeugten
 Sichten in `catalog/` und `docs/phases-overview.md` sowie Codes mit Bezeichnung in Hinweis-,
-Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `GLOSSARY.md`).
+Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `GLOSSARY.md`) und in den
+Excel-Mappen.
 
 ### SNOMED CT
 
@@ -34,26 +38,44 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `GLOSSARY.md`).
   Development Organisation, IHTSDO).
 - **Vermerk:** SNOMED Clinical Terms® (SNOMED CT®) ist urheberrechtlich geschütztes Material der
   IHTSDO. „SNOMED“ und „SNOMED CT“ sind eingetragene Marken der IHTSDO.
-- **Im Katalog:** Identifier und englische Bezeichnungen. Stand: SNOMED CT International Edition
-  2026-07-01; zusätzlich geprüft gegen die Germany Edition 2026-11-15. Die am 2026-12-20 ergänzten
-  Codes 767659008 und 719509001 sind gegen die International Edition 2026-12-01 geprüft.
-- **Bedingungen für die Weiterverwendung:** Die Nutzung von SNOMED CT setzt eine Lizenz voraus
-  (Affiliate-Lizenz, Fassung April 2023). In Deutschland ist sie kostenfrei, wird über das
-  National Release Center beim BfArM beantragt und gilt nur für die Nutzung in Deutschland. Wer
-  als Lizenznehmer Produkte mit SNOMED-CT-Inhalten an Personen in Nicht-Mitgliedsländern
-  verteilt, muss das vorher melden; es können Gebühren anfallen. Eigene Übersetzungen sind ohne
-  schriftliche Zustimmung nicht erlaubt. Daneben veröffentlicht SNOMED International seit 2026-03-11 die
-  Identifier, die Fully Specified Names und die englischen Vorzugsbezeichnungen aller Konzepte
-  als Global Patient Set unter CC BY-ND 4.0, ohne Lizenzvertrag.
-- **In Klärung:** Auf welche Grundlage sich die Veröffentlichung der Codes mit Bezeichnungen in
-  diesem Repository stützt (Affiliate-Lizenz, Global Patient Set). Der Abgleich der Codes mit
-  der Datei des Global Patient Set steht aus. Den Hinweistext, den die Affiliate-Lizenz in
-  Klausel 8.3.1 für Lizenznehmer vorschreibt, setzt diese Datei deshalb noch nicht.
+- **Im Katalog:** Identifier und englische Vorzugsbezeichnungen einzelner Konzepte der International
+  Edition, unverändert. Stand: SNOMED CT International Edition 2026-07-01; zusätzlich geprüft gegen
+  die Germany Edition 2026-11-15. Die am 2026-12-20 ergänzten Codes 767659008 und 719509001 sind gegen
+  die International Edition 2026-12-01 geprüft. Keine deutschen Bezeichnungen, keine Hierarchien,
+  keine Synonyme.
+- **Grundlage der Veröffentlichung:** das SNOMED CT Global Patient Set (GPS). Pflichtvermerk:
+
+  > Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus
+  > dem SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons
+  > Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0,
+  > https://creativecommons.org/licenses/by-nd/4.0/). Quelle: https://www.snomed.org/gps. Es gilt der
+  > Gewährleistungs- und Haftungsausschluss dieser Lizenz. SNOMED CT is © and ® SNOMED International.
+  > SNOMED CT® was originally created by the College of American Pathologists. Diese Einträge stehen
+  > nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt weitergegeben werden. SNOMED
+  > International hat diesen Katalog weder geprüft noch empfohlen.
+- **Bedingungen für die Weiterverwendung:** Identifier, Fully Specified Names und englische
+  Vorzugsbezeichnungen der International Edition stellt SNOMED International seit 2026-03-11 als
+  Global Patient Set unter CC BY-ND 4.0 bereit, weltweit und ohne Lizenzvertrag. Veränderte Fassungen
+  dürfen nur mit vorheriger Zustimmung von SNOMED International weitergegeben werden; Übersetzungen
+  und eigene Bezeichnungen sind nicht gedeckt. Das GPS enthält keine Beziehungen, Hierarchien,
+  weiteren Bezeichnungen, Referenzsets, Maps, Erweiterungen oder Übersetzungen. Für diese Inhalte,
+  etwa die deutschen Bezeichnungen der Germany Edition, ist eine SNOMED-CT-Lizenz nötig
+  (Affiliate-Lizenz, Fassung April 2023). In Deutschland ist sie kostenfrei, wird über das National
+  Release Center beim BfArM beantragt und gilt nur für die Nutzung in Deutschland.
+- **Offen:** Der Abgleich mit der GPS-Datei selbst steht aus, weil der Download eine persönliche
+  Registrierung verlangt. Ersatzweise sind alle 175 Codes am 2026-12-20 gegen die International
+  Edition 2026-07-01 geprüft (tx.fhir.org, tx.fhir.de): alle aktiv, jede Bezeichnung gleich der
+  englischen Vorzugsbezeichnung. Laut SNOMED International umfasst das GPS alle Konzepte der
+  International Edition. Ob der Katalog nach CC BY-ND 4.0 eine Sammlung unveränderter Auszüge ist
+  oder abgeleitetes Material, ist juristisch nicht geprüft. In `docs/screening/` und in
+  Entwürfen unter `docs/reviews/` stehen weitere Codes; auch sie sind gegen die International Edition
+  geprüft (Bericht vom 2026-12-20, Abschnitt 3.1).
 - **Quellen (gelesen 2026-11-28):**
   - Affiliate License Agreement, Fassung April 2023:
     https://www.snomed.org/_files/ugd/b17a0e_eb9ad064a1774ccaa7e53000b108afd5.pdf
   - Get SNOMED CT: https://www.snomed.org/get-snomed
-  - Global Patient Set: https://www.snomed.org/gps
+  - Global Patient Set: https://www.snomed.org/gps (erneut gelesen 2026-12-20)
+  - Lizenztext CC BY-ND 4.0: https://creativecommons.org/licenses/by-nd/4.0/legalcode
   - Meldung vom 2026-03-11:
     https://www.snomed.org/news/snomed-international-significantly-expands-the-scope-of-the-global-patient-set
   - BfArM, SNOMED-CT-Lizenz:
@@ -70,63 +92,112 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `GLOSSARY.md`).
   > is a registered United States trademark of Regenstrief Institute, Inc.
 
 - **Im Katalog:** LOINC-Codes mit dem Long Common Name, unverändert. Stand: LOINC 2.83
-  (veröffentlicht 2026-08-19).
+  (veröffentlicht 2026-08-19). Seit 2026-12-20 geben auch die erzeugten Sichten (`catalog/`,
+  `docs/phases-overview.md`) und die Hinweis-, Mapping- und Prüftexte der Elemente zu jedem LOINC-Code
+  den Long Common Name an.
 - **Bedingungen für die Weiterverwendung:** kostenfrei nach der LOINC-Lizenz. Der Hinweis oben
-  muss auf der Seite stehen, von der das Material heruntergeladen wird. Codes nur zusammen mit
-  einem LOINC-Namen verwenden. Feldinhalte nicht ändern. Keine Nutzung für einen
+  muss auf der Seite stehen, von der das Material heruntergeladen wird. Jede entnommene Angabe muss
+  den LOINC-Code tragen und einen LOINC-Namen enthalten („include the corresponding LOINC display
+  name“). Feldinhalte nicht ändern. Keine Nutzung für einen
   konkurrierenden Standard.
 - **Hinweise Dritter zu einzelnen LOINC-Begriffen** (Feld `EXTERNAL_COPYRIGHT_NOTICE`):
-  - 44261-6 (PHQ-9): Copyright © Pfizer Inc. All rights reserved. Developed by Drs. Robert L.
-    Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from
-    Pfizer Inc. No permission required to reproduce, translate, display or distribute.
-  - 89209-1 (BDI-II): Copyright © 2017 NCS Pearson, Inc. Used with permission.
-  - 96761-2 (Barthel Index): Barthel Index© MedChi, 1965. All Rights Reserved. The Maryland
-    State Medical Society holds the copyright for the Barthel Index. Mahoney FI, Barthel D.
-    "Functional evaluation: the Barthel Index." Maryland State Med Journal 1965;14:56-61. Used
+  - 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“ und 44249-1
+    „PHQ-9 quick depression assessment panel [Reported.PHQ]“: Copyright © Pfizer Inc. All rights
+    reserved. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues,
+    with an educational grant from Pfizer Inc. No permission required to reproduce, translate,
+    display or distribute.
+  - 89209-1 „Beck Depression Inventory II total score [BDI]“: Copyright © 2017 NCS Pearson, Inc.
+    Used with permission.
+  - 96761-2 „Total score Barthel Index“: Barthel Index© MedChi, 1965. All Rights Reserved. The
+    Maryland State Medical Society holds the copyright for the Barthel Index. Mahoney FI, Barthel
+    D. "Functional evaluation: the Barthel Index." Maryland State Med Journal 1965;14:56-61. Used
     with permission. Permission is required to modify the Barthel Index or to use it for
     commercial purposes.
+  - 75261-8 „How intense was your average pain in the past 7 days [PROMIS]“ und 92149-4 „PROMIS
+    dyspnea severity - version 1.0 T-score“: Copyright © 2010 PROMIS Health Organization or other
+    individuals/entities that have contributed information and materials to Assessment Center,
+    and are being used with the permission of the copyright holders. Use of PROMIS instruments
+    (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and
+    Conditions available at: http://www.assessmentcenter.net/TandC.aspx
+  - 98070-6 „Medical Research Council breathlessness scale grade“: Used with the permission of the
+    Medical Research Council
 
-  Diese drei Vermerke sind wörtlich aus LOINC übernommen. „Used with permission“ ist dort die
+  Diese Vermerke sind wörtlich aus LOINC übernommen (Detailseiten gelesen 2026-12-20). „Used with permission“ ist dort die
   Aussage von Regenstrief über die eigene Erlaubnis, keine Aussage dieses Repositorys.
-- **Offen:** In Hinweis- und Prüftexten stehen einzelne LOINC-Codes ohne LOINC-Namen.
+- **Offen:** In `GLOSSARY.md`, in den Berichten unter `docs/reviews/` und in `docs/screening/`
+  stehen noch LOINC-Codes ohne LOINC-Namen; dort sind auch weitere Codes mit Hinweisen Dritter
+  genannt (55757-9, 55758-7, 70274-6, 70726-5, 52495-9, 101807-6, 45670-7, 89204-2). Den Namen und
+  den Hinweis nennt die Seite `https://loinc.org/<Code>/`. Vor der Übernahme solcher Codes nach
+  `elements/` sind Name und Hinweis hier aufzunehmen.
 - **Quellen (gelesen 2026-11-28):**
   - LOINC Copyright Notice and License: https://loinc.org/license/
-  - Detailseiten der drei Begriffe: https://loinc.org/44261-6/ , https://loinc.org/89209-1/ ,
-    https://loinc.org/96761-2/
+  - Detailseiten: https://loinc.org/44261-6/ , https://loinc.org/89209-1/ ,
+    https://loinc.org/96761-2/ ; gelesen 2026-12-20: https://loinc.org/44249-1/ ,
+    https://loinc.org/75261-8/ , https://loinc.org/92149-4/ , https://loinc.org/98070-6/
   - Downloads (Version 2.83): https://loinc.org/downloads/
 
 ### ICD-10-GM und OPS
 
 - **Rechteinhaber:** Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM); ICD-10:
   Weltgesundheitsorganisation (WHO).
-- **Quellenangabe (Kurzform der Angaben im Anhang der Downloadbedingungen):** ICD-10-GM und OPS,
-  Version 2026. Herausgegeben vom Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) im
-  Auftrag des Bundesministeriums für Gesundheit (BMG). Die ICD-10-GM beruht auf der
-  Internationalen statistischen Klassifikation der Krankheiten und verwandter
-  Gesundheitsprobleme, 10. Revision (© Weltgesundheitsorganisation (WHO) 1992), und auf der
-  australischen ICD-10-AM, First Edition (© Commonwealth of Australia 1998).
+- **Quellenangabe (wörtlich aus dem Anhang der Downloadbedingungen, Teil I und II):**
+
+  > ICD-10-GM Version 2026. Die vorliegende Ausgabe beruht (1) auf der vollständigen amtlichen
+  > Fassung der Internationalen statistischen Klassifikation der Krankheiten und verwandter
+  > Gesundheitsprobleme, 10. Revision, und (2) auf der australischen ICD-10-AM, First Edition. Die
+  > englischsprachige Originalausgabe zu (1) wurde 1992 von der Weltgesundheitsorganisation (WHO)
+  > veröffentlicht als International Statistical Classification of Diseases and Related Health
+  > Problems, Tenth Revision, Geneva, WHO, Vol. 1, 1992; die englischsprachige Originalausgabe zu (2)
+  > wurde 1998 vom australischen National Centre for Classification in Health veröffentlicht als
+  > Volume 1 of The International Statistical Classification of Diseases and Related Health Problems,
+  > 10th Revision, Australian Modification (ICD-10-AM), First Edition. © zu (1):
+  > Weltgesundheitsorganisation (WHO) 1992. © zu (2): Commonwealth of Australia 1998. Der
+  > Generaldirektor der Weltgesundheitsorganisation (WHO) hat die Übersetzungsrechte für eine
+  > deutschsprachige Ausgabe an das Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM)
+  > vergeben, das für die Übersetzung allein verantwortlich ist. Das Commonwealth of Australia hat die
+  > Übersetzungsrechte für eine deutschsprachige Ausgabe an das Bundesinstitut für Arzneimittel und
+  > Medizinprodukte (BfArM) vergeben, das für die Übersetzung allein verantwortlich ist. Herausgegeben
+  > vom Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) im Auftrag des
+  > Bundesministeriums für Gesundheit (BMG). Die Erstellung bzw. der Druck erfolgt unter Verwendung
+  > der maschinenlesbaren Fassung des Bundesinstituts für Arzneimittel und Medizinprodukte (BfArM).
+
+  > OPS Version 2026. Herausgegeben vom Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM)
+  > im Auftrag des Bundesministeriums für Gesundheit (BMG). Die Erstellung bzw. der Druck erfolgt
+  > unter Verwendung der maschinenlesbaren Fassung des Bundesinstituts für Arzneimittel und
+  > Medizinprodukte (BfArM).
+
+  Die Versionsangabe „Version 2026“ ist ergänzt; der Anhang nennt für Druckwerke zusätzlich ISBN und
+  weitere Angaben, die hier nicht zutreffen.
 - **Im Katalog:** Codes mit deutschen Titeln. Die Anzeigetexte wurden mit dem Terminologieserver
   der Medizininformatik-Initiative abgeglichen (siehe [`docs/reviews/`](docs/reviews/)).
 - **Bedingungen für die Weiterverwendung:** amtliche Werke nach § 5 Abs. 2 UrhG. Die
   Nutzungsrechte bestehen, wenn das Änderungsverbot (§ 62 UrhG) und das Gebot der Quellenangabe
   (§ 63 UrhG) beachtet werden. ICD-10-GM: keine kommerzielle Werbung.
-- **Quelle (gelesen 2026-11-28):** BfArM, Downloadbedingungen für ICD-10-GM, OPS, ICD-10-WHO,
-  Alpha-ID-SE, ICD-O-3 und ICF, Stand 2025-08-01, Teil I und II mit Anhängen:
+- **Quelle (gelesen 2026-11-28, Anhänge wörtlich abgeglichen 2026-12-20; eine neuere Fassung war
+  auf der Download-Seite des BfArM nicht verlinkt):** BfArM, Downloadbedingungen für ICD-10-GM, OPS,
+  ICD-10-WHO, Alpha-ID-SE, ICD-O-3 und ICF, Stand 2025-08-01, Teil I und II mit Anhängen:
   https://www.bfarm.de/SharedDocs/Downloads/DE/Kodiersysteme/downloadbedingungen_20250801.pdf?__blob=publicationFile
 
 ### ICD-O-3 (deutsche Ausgabe)
 
 - **Rechteinhaber:** WHO; deutsche Ausgabe: BfArM.
-- **Quellenangabe (Auszug aus dem Anhang der Downloadbedingungen, „Quellenangaben für die
-  ICD-O-3 Zweite Revision, Stand November 2020“):** Die englischsprachige Originalausgabe
-  wurde 2019 von der Weltgesundheitsorganisation (WHO) veröffentlicht als
-  International Classification of Diseases for Oncology (ICD-O) – 3rd Edition, 2nd Revision, 2019.
-  © World Health Organization (WHO) 2019. ICD-O-3-Kodes, -Begriffe und -Texte © Bundesinstitut
-  für Arzneimittel und Medizinprodukte (BfArM), übersetzt von der International Classification
-  of Diseases for Oncology, 3rd Edition – ICD-O-3, herausgegeben durch die
-  Weltgesundheitsorganisation (WHO). Herausgegeben vom Bundesinstitut für Arzneimittel und
-  Medizinprodukte (BfArM) im Auftrag des Bundesministeriums für Gesundheit (BMG).
-- **Im Katalog:** Codes mit deutschen Begriffen. Einen Ausgabestand nennt der Katalog nicht.
+- **Quellenangabe (wörtlich aus dem Anhang der Downloadbedingungen, „Quellenangaben für die ICD-O-3
+  Zweite Revision, Stand November 2020“):**
+
+  > Die englischsprachige Originalausgabe wurde 2019 von der Weltgesundheitsorganisation (WHO)
+  > veröffentlicht als International Classification of Diseases for Oncology (ICD-O) – 3rd Edition,
+  > 2nd Revision, 2019. © World Health Organization (WHO) 2019. Der Generaldirektor der
+  > Weltgesundheitsorganisation (WHO) hat die Übersetzungs-, Veröffentlichungs- und Verwertungsrechte
+  > für eine deutschsprachige Ausgabe an das Bundesinstitut für Arzneimittel und Medizinprodukte
+  > (BfArM) vergeben, das für die Übersetzung allein verantwortlich ist. ICD-O-3-Kodes, -Begriffe und
+  > -Texte © Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM), übersetzt von der
+  > International Classification of Diseases for Oncology, 3rd Edition – ICD-O-3, herausgegeben durch
+  > die Weltgesundheitsorganisation (WHO). Herausgegeben vom Bundesinstitut für Arzneimittel und
+  > Medizinprodukte (BfArM) im Auftrag des Bundesministeriums für Gesundheit (BMG). Die Erstellung
+  > bzw. der Druck erfolgt unter Verwendung der maschinenlesbaren Fassung des Bundesinstituts für
+  > Arzneimittel und Medizinprodukte (BfArM).
+- **Im Katalog:** 11 Codes mit deutschen Begriffen, wortgleich mit der Online-Fassung des BfArM
+  (geprüft 2026-12-20). Einen Ausgabestand nennt der Katalog nicht.
 - **Bedingungen für die Weiterverwendung:** amtliches Werk nach § 5 Abs. 2 UrhG. Codes,
   Begriffe und Texte nicht ändern, Quelle angeben. Nach den Vorgaben der WHO ist die deutsche
   Ausgabe nur für den Einsatz innerhalb Deutschlands bestimmt. Keine Verwendung für Marketing
@@ -141,23 +212,28 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `GLOSSARY.md`).
 ### ICF (deutsche Ausgabe)
 
 - **Rechteinhaber:** WHO; deutsche Ausgabe übersetzt und herausgegeben vom BfArM.
-- **Quellenangabe (Auszug aus dem Anhang der Downloadbedingungen, „Quellenangaben für die ICF,
-  Stand Oktober 2005“):** Die englischsprachige Originalausgabe wurde 2001 von der
-  Weltgesundheitsorganisation (WHO) veröffentlicht als
-  International Classification of Functioning, Disability and Health. © World Health
-  Organization (WHO) 2001. ICF-Kodes, -Begriffe und -Texte © Weltgesundheitsorganisation (WHO),
-  übersetzt und herausgegeben durch das Bundesinstitut für Arzneimittel und Medizinprodukte
-  (BfArM) von der International Classification of Functioning, Disability and Health – ICF,
-  herausgegeben durch die Weltgesundheitsorganisation (WHO).
-- **Im Katalog:** vier Codes (b280, b440, d4, d5). Einen Ausgabestand nennt der Katalog nicht;
-  die Online-Fassung des BfArM ist die Version 2005.
+- **Quellenangabe (wörtlich aus dem Anhang der Downloadbedingungen, „Quellenangaben für die ICF,
+  Stand Oktober 2005“):**
+
+  > Die englischsprachige Originalausgabe wurde 2001 von der Weltgesundheitsorganisation (WHO)
+  > veröffentlicht als International Classification of Functioning, Disability and Health. © World
+  > Health Organization (WHO) 2001. Der Generaldirektor der Weltgesundheitsorganisation (WHO) hat die
+  > Übersetzungs-, Veröffentlichungs- und Verwertungsrechte für eine deutschsprachige Ausgabe an das
+  > Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) vergeben, das für die Übersetzung
+  > allein verantwortlich ist. ICF-Kodes, -Begriffe und -Texte © Weltgesundheitsorganisation (WHO),
+  > übersetzt und herausgegeben durch das Bundesinstitut für Arzneimittel und Medizinprodukte
+  > (BfArM) von der International Classification of Functioning, Disability and Health – ICF,
+  > herausgegeben durch die Weltgesundheitsorganisation (WHO). Herausgegeben vom Bundesinstitut für
+  > Arzneimittel und Medizinprodukte (BfArM). Die Erstellung bzw. der Druck erfolgt unter Verwendung
+  > der maschinenlesbaren Fassung des Bundesinstituts für Arzneimittel und Medizinprodukte (BfArM).
+- **Im Katalog:** vier Codes mit amtlichem Titel: b280 „Schmerz“, b440 „Atmungsfunktionen“,
+  d4 „Mobilität“, d5 „Selbstversorgung“. Einen Ausgabestand nennt der Katalog nicht; die
+  Online-Fassung des BfArM ist die Version 2005.
 - **Bedingungen für die Weiterverwendung:** wie ICD-O-3. Zusätzlich ist die ICF so zu nutzen,
   wie die Klassifikation es beschreibt.
-- **In Klärung:** Drei der vier Anzeigetexte weichen vom amtlichen Titel ab: d4 und d5 tragen
-  einen eigenen Zusatz, b440 hat einen anderen Wortlaut (amtlich: „Mobilität“,
-  „Selbstversorgung“, „Atmungsfunktionen“). Die Korrektur ist vorgeschlagen und steht zur
-  Entscheidung an. Offen sind außerdem die weltweite Abrufbarkeit und die Frage der Genehmigung
-  nach Teil VI § 1 Nr. 4 d (beides wie bei ICD-O-3).
+- **In Klärung:** die weltweite Abrufbarkeit und die Frage der Genehmigung nach Teil VI § 1 Nr. 4 d
+  (beides wie bei ICD-O-3). Drei Anzeigetexte, die vom amtlichen Titel abwichen, sind seit
+  2026-12-20 berichtigt (`dyspneaIntensityNrs`, `functionalStatus`; Audit-Log §21).
 - **Quellen (gelesen 2026-11-28):**
   - BfArM, Downloadbedingungen, Stand 2025-08-01, Teil VI mit Anhang (Adresse wie bei
     ICD-10-GM)
@@ -192,10 +268,11 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `GLOSSARY.md`).
 
 - **Rechteinhaber:** DVMD e. V.
 - **Vermerk:** Klinische Dokumentenklassen-Liste (KDL) © DVMD e. V.
-- **Im Katalog:** KDL-Codes mit deutschen Bezeichnungen. Einen Ausgabestand nennt der Katalog
-  nicht.
-- **In Klärung:** Veröffentlichte Lizenz- oder Nutzungsbedingungen wurden nicht gefunden. Die
-  Bedingungen sind beim DVMD zu erfragen.
+- **Im Katalog:** KDL-Codes mit deutschen Bezeichnungen, wortgleich mit KDL 2026.0.0 (geprüft an
+  tx.fhir.de, 2026-12-20; Vermerk dort: „2026 DVMD e.V.“).
+- **In Klärung:** Veröffentlichte Lizenz- oder Nutzungsbedingungen wurden nicht gefunden (erneut
+  gesucht am 2026-12-20: DVMD-Seite, Simplifier, Paket `dvmd.kdl.r4`, tx.fhir.de). Die Bedingungen
+  sind beim DVMD zu erfragen.
 - **Quelle (gelesen 2026-11-28):** KDL auf Simplifier: https://simplifier.net/kdl
 
 ### MedDRA
@@ -206,17 +283,21 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `GLOSSARY.md`).
   international medical terminology developed under the auspices of the International Council
   for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use (ICH). MedDRA®
   trademark is registered by ICH.
-- **Im Katalog:** drei Begriffe mit Code als Beispiel in einem Element (`adverseEventCtcae`).
-  Laut Element wurden sie gegen ein öffentliches ValueSet der Medizininformatik-Initiative und
-  die CTCAE-Tabellen des NCI geprüft. Einen Ausgabestand nennt der Katalog nicht.
-- **Bedingungen für die Weiterverwendung:** Die Nutzung von MedDRA setzt eine Subskription
-  voraus. Subskribenten dürfen MedDRA nicht veröffentlichen oder an Dritte weitergeben. In
+- **Im Katalog:** keine MedDRA-Codes mehr. Die drei Beispiel-Codings in `adverseEventCtcae` und
+  zwei weitere Codes in Hinweisen und Entwürfen sind am 2026-12-20 entfernt worden (Entscheidung der
+  Maintainer:in, Audit-Log §21). Das Element nennt Ereignisse als CTCAE-Begriffe des National
+  Cancer Institute und verweist für MedDRA-Codes auf das ValueSet `mii-vs-onko-nebenwirkung-art` der
+  Medizininformatik-Initiative. Ältere Fassungen (Git-Historie, Releases bis `v0.1.0-rc.2`) enthalten
+  die Codes noch. Die CTCAE beruhen nach Angabe des NCI auf MedDRA-Begriffen.
+- **Bedingungen für die Weiterverwendung:** Subskribenten dürfen MedDRA nicht veröffentlichen oder
+  an Dritte weitergeben. Akademische Einrichtungen, die kodierte Daten mit wenig oder keiner
+  Hierarchie erhalten, brauchen laut MSSO keine Subskription. In
   Publikationen sind Beispiele mit weniger als 1 000 Begriffen erlaubt. Nach der MSSO-Erklärung
   vom 2026-05-20 dürfen MedDRA-Inhalte mit KI-Werkzeugen nur intern oder zwischen Subskribenten
   genutzt werden, nicht auf offenen Plattformen oder in öffentlich zugänglichen Datensätzen.
-- **In Klärung:** Ob die drei Begriffe im Katalog bleiben und auf welcher Grundlage. Dieses
-  Repository beruft sich auf keine Subskription. Es ist öffentlich und wird mit KI-Werkzeugen
-  gepflegt (siehe [`AI_USAGE.md`](AI_USAGE.md)).
+- Dieses Repository beruft sich auf keine Subskription. Es ist öffentlich und wird mit
+  KI-Werkzeugen gepflegt (siehe [`AI_USAGE.md`](AI_USAGE.md)); deshalb nimmt es keine MedDRA-Codes
+  auf.
 - **Quellen (gelesen 2026-11-28):**
   - MedDRA, Terms & Conditions: https://www.meddra.org/node/2773
   - MSSO, Statement on MedDRA Data Sharing, 2026-05-20:
@@ -227,13 +308,42 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `GLOSSARY.md`).
 
 - **Rechteinhaber:** Regenstrief Institute, Inc.
 - **Vermerk:** Einheiten nach The Unified Code for Units of Measure (UCUM), Copyright ©
-  1999-2024 Regenstrief Institute, Inc. All rights reserved.
+  Regenstrief Institute, Inc. All rights reserved. Licensed under the UCUM License.
 - **Im Katalog:** einzelne Einheiten im Feld `unit` (zum Beispiel `%`, `mg/d`, `kg/m2`,
   `{score}`), nicht das vollständige Werk.
-- **Bedingungen für die Weiterverwendung:** kostenfrei nach der UCUM-Lizenz, Version 1.1 (Juni
-  2024). Keine Änderung, kein abgeleitetes Werk. Die Hinweispflicht der Lizenz gilt für die
-  Weitergabe des vollständigen Werks.
-- **Quelle (gelesen 2026-11-28):** https://ucum.org/license
+- **Bedingungen für die Weiterverwendung:** kostenfrei nach der UCUM-Lizenz, Version 1.2 (Dezember
+  2026). Keine Änderung, kein abgeleitetes Werk (Abschnitt 3(a)). Die Hinweispflicht der Lizenz gilt
+  für die Weitergabe des vollständigen Werks (Abschnitt 3(b)).
+- **Quelle (gelesen 2026-12-20):** https://ucum.org/license
+
+### RadLex, NCI Thesaurus und DICOM (nur `docs/screening/`)
+
+Diese drei Systeme kommen bisher nur in den Entwürfen und der Erhebungsmappe der Phase `screening`
+vor, nicht in `elements/`. Die Anzeigetexte dort sind noch nicht gegen die Quellen verglichen.
+
+- **RadLex®:** © The Radiological Society of North America (RSNA). Genutzt nach der RadLex License,
+  Version 2.1 (2025-01-06):
+  https://www.rsna.org/uploadedFiles/RSNA/Content/Informatics/RadLex_License_Agreement_and_Terms_of_Use_V2_Final.pdf .
+  Die Lizenz erlaubt die weltweite, kostenfreie Weitergabe, verlangt aber, Empfängern einen Hinweis
+  und eine Kopie der Lizenz zu geben (Abschnitt 3(a)); Code, Name und Synonyme dürfen nicht geändert
+  werden (3(e)). Dieser Katalog ist nicht RadLex und wird von der RSNA weder unterstützt noch
+  empfohlen. **Offen:** Ob der Link genügt oder eine Kopie der Lizenz beigelegt werden muss.
+- **NCI Thesaurus™:** National Cancer Institute, Enterprise Vocabulary Services
+  (https://evs.nci.nih.gov/). Lizenz: CC BY 4.0
+  (https://evs.nci.nih.gov/ftp1/NCI_Thesaurus/ThesaurusTermsofUse.htm). Ausgewählte Einträge.
+- **DICOM®:** Codes aus dem DICOM-Standard, PS3.16 (Content Mapping Resource). Das Urheberrecht am
+  Text des Standards liegt bei der National Electrical Manufacturers Association (NEMA). Für die
+  Nutzung ist laut NEMA keine Lizenzgebühr und keine Erlaubnis nötig
+  (https://www.dicomstandard.org/participate). DICOM® ist eine eingetragene Marke der NEMA.
+
+Nicht geprüft: die im Screening-Dossier genannten Systeme EBM (KBV), RadElement (RSNA/ACR) und
+openEHR-Archetypen.
+
+### Terminologieserver
+
+Die Codes wurden am MII TermServ, an tx.fhir.de und an tx.fhir.org geprüft. Keiner der Server
+gibt ein Recht, abgefragte Inhalte zu veröffentlichen; es gelten die Bedingungen der Rechteinhaber
+oben (tx.fhir.de: https://tx.fhir.de/de/terms ; MII TermServ: https://mii-termserv.de/licenses).
 
 ### HL7 FHIR
 

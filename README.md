@@ -3,7 +3,7 @@
 > **Strukturiertes, versionierbares Repository der klinischen Datenelemente entlang der Lungenkrebs-Patient Journey** im Rahmen des Medical Informatics Hub (MiHUB). Die Datenelemente operationalisieren den in [`mihub-lung-cancer-pathway`](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway) (AP3) modellierten BPMN-Patientenpfad und werden in den Use-Case-Arbeitspaketen **AP6 (Krebsfrüherkennung)**, **AP7 (Kooperative Krebsversorgung _einschließlich Palliativversorgung_)** und **AP8 (Nachsorge und Langzeitbegleitung _einschließlich Palliativversorgung_)** erhoben — in der Wortwahl der drei strategischen Use-Cases des MiHUB-Antrags.
 
 [![DOI](https://zenodo.org/badge/1229623883.svg)](https://zenodo.org/badge/latestdoi/1229623883)
-[![Lizenz Inhalte: CC BY 4.0](https://img.shields.io/badge/Lizenz%20Inhalte-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Lizenz eigene Inhalte: CC BY 4.0](https://img.shields.io/badge/Lizenz%20eigene%20Inhalte-CC%20BY%204.0-lightgrey.svg)](#lizenz-und-drittinhalte)
 [![Lizenz Skripte: Apache 2.0](https://img.shields.io/badge/Lizenz%20Skripte-Apache%202.0-lightgrey.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Projekt: MiHUB](https://img.shields.io/badge/Projekt-MiHUB-blue)](https://mihubx.de/mihub/)
 [![Projekt: MII](https://img.shields.io/badge/Projekt-MII-blue)](https://www.medizininformatik-initiative.de/)
@@ -310,25 +310,30 @@ Nicht unter CC BY 4.0 stehen:
 
 | Terminologie | Rechteinhaber | Was für die Weiterverwendung gilt |
 | --- | --- | --- |
-| SNOMED CT | SNOMED International (IHTSDO) | Nutzung nur mit SNOMED-CT-Lizenz. In Deutschland ist die Affiliate-Lizenz kostenfrei, wird beim National Release Center des BfArM beantragt und gilt nur für die Nutzung in Deutschland. Wer als Lizenznehmer Produkte mit SNOMED-CT-Inhalten an Personen in Nicht-Mitgliedsländern verteilt, muss das vorher melden; es können Gebühren anfallen. Identifier und englische Bezeichnungen stellt SNOMED International zusätzlich als Global Patient Set unter CC BY-ND 4.0 bereit. |
-| LOINC | Regenstrief Institute, Inc. und LOINC Committee | Kostenfrei nach der LOINC-Lizenz. Der Hinweis unten ist mitzugeben. Codes nur zusammen mit dem LOINC-Namen und unverändert verwenden. |
-| ICD-10-GM, OPS | BfArM (ICD-10: WHO) | Amtliche Werke (§ 5 Abs. 2 UrhG): Nutzung frei, Texte nicht ändern, Quelle angeben. |
+| SNOMED CT | SNOMED International (IHTSDO) | Der Katalog enthält nur Identifier und unveränderte englische Vorzugsbezeichnungen der International Edition. Grundlage ist das Global Patient Set unter CC BY-ND 4.0: weitergeben erlaubt, nicht verändern, nicht übersetzen, Vermerk in `NOTICE.md` mitgeben. Für weitere Inhalte (deutsche Bezeichnungen, Hierarchien, Synonyme) ist eine SNOMED-CT-Lizenz nötig; in Deutschland die kostenfreie Affiliate-Lizenz über das BfArM, gültig nur für die Nutzung in Deutschland. |
+| LOINC | Regenstrief Institute, Inc. und LOINC Committee | Kostenfrei nach der LOINC-Lizenz. Der Hinweis unten ist mitzugeben, ebenso die Hinweise Dritter zu einzelnen Codes (`NOTICE.md`). Codes nur zusammen mit dem LOINC-Namen und unverändert verwenden. |
+| ICD-10-GM, OPS | BfArM (ICD-10: WHO) | Amtliche Werke (§ 5 Abs. 2 UrhG): Nutzung frei, Texte nicht ändern, Quellenangabe des BfArM mitgeben (Wortlaut in `NOTICE.md`). |
 | ICD-O-3, ICF (deutsche Fassungen) | WHO; deutsche Ausgabe: BfArM | Wie ICD-10-GM. Nach den Vorgaben der WHO nur für die Verwendung in Deutschland bestimmt; keine Verwendung für Werbung. |
 | ATC | WHO Collaborating Centre for Drug Statistics Methodology; amtliche deutsche Fassung: WIdO (Erstellung), BfArM (Herausgabe) | Quelle angeben, nicht ändern, keine kommerzielle Weiterverbreitung. Die amtliche deutsche Fassung ist urheberrechtlich geschützt (WIdO); Nachdruck, öffentliche Wiedergabe, Vervielfältigung und Verbreitung, auch von Teilen, nur mit ausdrücklicher Genehmigung des AOK-Bundesverbandes. |
 | KDL | DVMD e. V. | Urheberrecht beim DVMD. Veröffentlichte Nutzungsbedingungen wurden nicht gefunden (Stand 2026-11-28). |
-| MedDRA | ICH (verwaltet durch die MSSO) | Nutzung nur mit MedDRA-Subskription, keine Weitergabe an Dritte. Der Katalog nennt drei Begriffe als Beispiel. |
-| UCUM | Regenstrief Institute, Inc. | Kostenfrei nach der UCUM-Lizenz 1.1. Einheiten nicht ändern. |
+| MedDRA | ICH (verwaltet durch die MSSO) | Der Katalog enthält seit 2026-12-20 keine MedDRA-Codes mehr; `adverseEventCtcae` nennt CTCAE-Begriffe des NCI und verweist auf das MII-ValueSet `mii-vs-onko-nebenwirkung-art`. Ältere Fassungen enthalten drei Codes. |
+| UCUM | Regenstrief Institute, Inc. | Kostenfrei nach der UCUM-Lizenz 1.2 (Dezember 2026). Einheiten nicht ändern. |
+| RadLex, NCI Thesaurus, DICOM | RSNA; National Cancer Institute; NEMA | Nur in `docs/screening/` (Entwürfe, Erhebungsmappe). RadLex-Lizenz 2.1: Hinweis und Lizenz mitgeben; NCI Thesaurus: CC BY 4.0; DICOM: frei nutzbar. Einzelheiten in `NOTICE.md`. |
 | HL7 FHIR | Health Level Seven International | Der Katalog verweist nur auf Adressen und Pfade von Ressourcen, Profilen und ValueSets und übernimmt keine Inhalte. Die FHIR-Spezifikation steht unter CC0; die Nutzung von SNOMED CT deckt sie nicht ab. |
 
 LOINC-Hinweis (Wortlaut von Regenstrief vorgeschrieben):
 
 > This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
 
-Weitere Vermerke: SNOMED CT® ist urheberrechtlich geschützt, Rechteinhaber ist SNOMED International (IHTSDO); „SNOMED“ und „SNOMED CT“ sind eingetragene Marken der IHTSDO. MedDRA® trademark is registered by ICH. HL7® und FHIR® sind eingetragene Marken von Health Level Seven International.
+SNOMED-CT-Vermerk (Global Patient Set, CC BY-ND 4.0):
 
-Enthaltene Stände: SNOMED CT International Edition 2026-07-01 (zusätzlich geprüft gegen die Germany Edition 2026-11-15; die am 2026-12-20 ergänzten Codes 767659008 und 719509001 gegen die International Edition 2026-12-01), LOINC 2.83, ICD-10-GM, OPS und ATC 2026. Für KDL, ICD-O-3, ICF und MedDRA nennt der Katalog keinen Ausgabestand.
+> Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus dem SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons Attribution-NoDerivatives 4.0 International (https://creativecommons.org/licenses/by-nd/4.0/). Quelle: https://www.snomed.org/gps. SNOMED CT is © and ® SNOMED International. SNOMED CT® was originally created by the College of American Pathologists. Diese Einträge stehen nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt weitergegeben werden.
 
-**In Klärung (Stand 2026-11-28):** Für SNOMED CT, MedDRA, ATC und KDL ist noch offen, auf welcher Grundlage die Codes mit ihren Bezeichnungen hier veröffentlicht bleiben können. Dieses Repository behauptet dafür keine Lizenz und keine Erlaubnis der Rechteinhaber. Für ICD-O-3 und ICF ist offen, ob der Hinweis auf die Verwendung in Deutschland genügt. Drei der vier ICF-Anzeigetexte weichen vom amtlichen Titel ab; die Korrektur ist vorgeschlagen. Einzelheiten je Rechteinhaber: [`NOTICE.md`](./NOTICE.md).
+Weitere Vermerke: HL7® und FHIR® sind eingetragene Marken von Health Level Seven International. RadLex® ist eine Marke der RSNA, NCI Thesaurus™ des National Cancer Institute, DICOM® der NEMA.
+
+Enthaltene Stände: SNOMED CT International Edition 2026-07-01 (zusätzlich geprüft gegen die Germany Edition 2026-11-15; die am 2026-12-20 ergänzten Codes 767659008 und 719509001 gegen die International Edition 2026-12-01), LOINC 2.83, ICD-10-GM, OPS und ATC 2026. KDL 2026.0.0. Für ICD-O-3 und ICF nennt der Katalog keinen Ausgabestand.
+
+**In Klärung (Stand 2026-12-20, Lizenzprüfung [`docs/reviews/2026-12-20-lizenzpruefung.md`](docs/reviews/2026-12-20-lizenzpruefung.md)):** Für ATC ist offen, ob die Genehmigungspflicht der amtlichen deutschen Fassung auch einzelne Codes mit Wirkstoffnamen erfasst; für KDL gibt es keine veröffentlichten Nutzungsbedingungen. Für ICD-O-3 und ICF ist offen, ob der Hinweis auf die Verwendung in Deutschland bei weltweitem Abruf genügt und ob akademische Einrichtungen eine Genehmigung des BfArM brauchen. Für SNOMED CT steht der Abgleich mit der GPS-Datei selbst aus. Dieses Repository behauptet für diese Punkte keine Erlaubnis der Rechteinhaber. Einzelheiten je Rechteinhaber: [`NOTICE.md`](./NOTICE.md).
 
 Die Namen von Fragebögen und Skalen (z. B. EORTC QLQ-C30, HADS, PHQ-9, NCCN Distress-Thermometer, IPOS, ESAS, MIDOS, Zarit Burden Interview, BDI-II, Barthel-Index) bezeichnen nur das Instrument. Der Katalog enthält keine Fragebogentexte. Wer ein Instrument einsetzt, muss die Bedingungen des jeweiligen Rechteinhabers einhalten; viele verlangen eine Erlaubnis (z. B. EORTC, NCCN).
 

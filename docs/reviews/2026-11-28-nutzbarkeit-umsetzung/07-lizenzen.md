@@ -1,5 +1,7 @@
 # Lizenzen und Drittinhalte (Paket 7) — Vorschlag (2026-11-28)
 
+> **Nachfolger:** Die Lizenzprüfung vom 2026-12-20 ([`../2026-12-20-lizenzpruefung.md`](../2026-12-20-lizenzpruefung.md)) korrigiert und ergänzt diese Fassung (dort Abschnitt 4.3).
+
 > **Momentaufnahme (datiert, unveränderlich).** Auftrag der Maintainer:in (2026-11-28) zu diesem Paket der Nutzbarkeitsprüfung vom 2026-11-27: „Lizenztexte und -bedingungen prüfen und umsetzen/anwenden“.
 >
 > **Stand:** Branch `feat/source-check-2026-11-25`, Commit `fda8c99`, dazu der nicht eingecheckte Arbeitsstand vom 2026-11-28. Angaben `Datei:Zeile` gelten für `fda8c99`.
@@ -87,7 +89,7 @@ Weitere Fundorte derselben Inhalte:
 - **Generierte und begleitende Dateien:** `catalog/data-dictionary.*`, `docs/phases-overview.md`, `docs/reviews/2026-10-13-terminologie-verifikation.md` (Tabellen mit Code und Anzeigetext; die Angabe „50 Paare“ der Erstprüfung wurde nicht nachgezählt), `docs/reviews/2026-10-14-zweitpruefung.md`, `GLOSSARY.md`. Im Arbeitsbaum neu: `catalog/codings.csv` mit allen 434 Codings in einer Tabelle.
 - **Einheiten (UCUM):** 14 Elemente mit `unit`: `{score}` (9), `%` (3), `mg/d` (1), `kg/m2` (1).
 - **HL7:** `value_set.uri` verweist in 2 Elementen auf FHIR-ValueSets (`smoking-status`, `administrative-gender`). HL7-v3-Codes kommen in den Codings nicht vor (das Kürzel `hl7-v3` steht nur in den Skripten).
-- **MedDRA:** nur in `elements/surveillance/adverseEventCtcae.yaml:17-25` (3 Codes: 10061229, 10035742, 10010300, je mit englischem Begriff).
+- **MedDRA:** nur in `elements/surveillance/adverseEventCtcae.yaml:17-25` (3 Codes: [MedDRA-Code entfernt], [MedDRA-Code entfernt], [MedDRA-Code entfernt], je mit englischem Begriff).
 
 Geprüft: Alle 62 LOINC-Anzeigetexte stimmen mit dem Long Common Name auf loinc.org überein (55 Seiten `https://loinc.org/<Code>/` abgerufen). Die Gegenprüfung hat das über zwei andere Dienste bestätigt (NLM Clinical Tables und tx.fhir.org mit LOINC 2.83: 55 Codes, 0 Abweichungen) [S39]. Nicht geprüft: ob die 208 SNOMED-CT-Anzeigetexte jeweils FSN oder Vorzugsbezeichnung sind (laut `provenance.verification` vom MII TermServ übernommen).
 

@@ -59,9 +59,10 @@ standard_mappings:
     Observation.method (REQUIRED TNM-Version, mii-vs-onko-tnm-version); Observation.hasMember → T-, N-,
     M-Kategorie (mii-pr-onko-tnm-t-kategorie usw.)'
   notes: Modul Onkologie 2026.0.3, Namensraum …/fhir/ext/modul-onko/. Die Element-Codes 399390009, 399537006
-    und 399588009 liegen im REQUIRED-ValueSet für Observation.code; die LOINC-Codes 21908-9 und 21902-2
-    sind als alleiniger Observation.code nicht zulässig, allenfalls als Zusatz-Coding neben 399537006
-    bzw. 399588009; die TNM-Version (LOINC 21917-0) gehört in Observation.method (mii-cs-onko-tnm-version).
+    und 399588009 liegen im REQUIRED-ValueSet für Observation.code; die LOINC-Codes 21908-9 „Stage group.clinical
+    Cancer“ und 21902-2 „Stage group.pathology Cancer“ sind als alleiniger Observation.code nicht zulässig,
+    allenfalls als Zusatz-Coding neben 399537006 bzw. 399588009; die TNM-Version (LOINC 21917-0 „Version
+    used [Identifier] TNM classification“) gehört in Observation.method (mii-cs-onko-tnm-version).
 care_process:
   trigger: Staging bei Erstdiagnose (cTNM) bzw. nach Resektion (pTNM); nach neoadjuvanter Therapie (yTNM);
     Re-Staging bei Rezidiv (rTNM); Übernahme in die Hausarztakte
@@ -147,9 +148,10 @@ provenance:
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026)
       abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
-      vor)'
+      vor); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 4 LOINC-Code(s) in
+      Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17
+      §16; docs/audit-log.md §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -185,12 +187,19 @@ provenance:
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-12-20'
+    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
+      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 4 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §21
 issues:
 - 'Das Element bündelt T/N/M-Kategorien (Präfixe c/p/y/r), UICC-Stadiengruppe und TNM-Auflage in einem
-  CodeableConcept. Die Codings sind nur Element-Codes; LOINC 21917-0 (TNM-Auflage) ist eine andere Frage.
-  Ein Wertebereich (UICC-Stadien 0–IVB nach TNM 9, S3 Tab. 26) fehlt. Empfehlung: Teilelemente (Stadiengruppe,
-  T, N, M, TNM-Auflage) oder ein Wertebereich plus TNM-Auflage als eigene Angabe. Das ist relevant, weil
-  Befunde vor 01/2025 nach TNM 8 klassifiziert sind.'
+  CodeableConcept. Die Codings sind nur Element-Codes; LOINC 21917-0 „Version used [Identifier] TNM classification“
+  (TNM-Auflage) ist eine andere Frage. Ein Wertebereich (UICC-Stadien 0–IVB nach TNM 9, S3 Tab. 26) fehlt.
+  Empfehlung: Teilelemente (Stadiengruppe, T, N, M, TNM-Auflage) oder ein Wertebereich plus TNM-Auflage
+  als eigene Angabe. Das ist relevant, weil Befunde vor 01/2025 nach TNM 8 klassifiziert sind.'
 related_elements:
 - relation: isPartOf
   target: mihub.lung.primarycare.cancerDiagnosis.v0.1

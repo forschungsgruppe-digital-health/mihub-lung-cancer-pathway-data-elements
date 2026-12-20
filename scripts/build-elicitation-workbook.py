@@ -150,6 +150,12 @@ def _write_intro(ws) -> None:
         ("", None),
         ("Beiträge erfolgen unter CC BY 4.0. Bitte KEINE personenbezogenen / realen Patientendaten "
          "eintragen — nur die abstrakte Datenelement-Definition.", Font(italic=True)),
+        ("CC BY 4.0 gilt nicht für Codes und Bezeichnungen fremder Terminologien (z. B. SNOMED CT, LOINC, "
+         "ICD-10-GM); für sie gelten die Bedingungen der Rechteinhaber, siehe NOTICE.md. This material contains "
+         "content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical "
+         "Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license "
+         "at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.",
+         Font(italic=True)),
         ("Andere Wege: GitHub-Issue-Formular (online) oder YAML+Pull-Request (technisch) — "
          "siehe CONTRIBUTING.md. Kontakt: digital-health@tu-dresden.de", None),
     ]

@@ -66,10 +66,10 @@ standard_mappings:
     nur bei ungeplanten, symptomgetriggerten Vorstellungen
   notes: Encounter.reasonCode bleibt auf ungeplante, symptomgetriggerte Vorstellungen beschränkt (offener
     Punkt zur Rollentrennung); bei geplanten Nachsorgeterminen ist der Anlass die Nachsorge selbst. SNOMED
-    84100007 'History taking (procedure)' ist eine Prozedur, LOINC 10164-2 ein Narrativ-Code (Skala Nar,
-    Freitext-Anamnese) und KDL AU010101 eine Dokumentklasse; alle drei sind keine Symptomcodes. Als Symptomcodes
-    eignen sich die Befundcodes des Elements (49727002, 267036007, 66857006, 29857009, 262285001 sowie
-    84387000 'Asymptomatic').
+    84100007 'History taking (procedure)' ist eine Prozedur, LOINC 10164-2 „History of Present illness
+    Narrative“ ein Narrativ-Code (Skala Nar, Freitext-Anamnese) und KDL AU010101 eine Dokumentklasse;
+    alle drei sind keine Symptomcodes. Als Symptomcodes eignen sich die Befundcodes des Elements (49727002,
+    267036007, 66857006, 29857009, 262285001 sowie 84387000 'Asymptomatic').
 care_process:
   trigger: bei jedem Nachsorgetermin (followUpVisitDate)
   frequency_pattern: per-encounter
@@ -165,9 +165,10 @@ provenance:
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
       liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03)'
+      Freigabe 2026-12-03); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s)
+      in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -203,15 +204,23 @@ provenance:
     scope: standard_mappings
     result: 1 korrigiert
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-20'
+    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
+      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §21
 issues:
 - 'followUpHistoryFinding value_set: Element-Code und Antwortwerte trennen. Element- bzw. Sektionsebene:
-  LOINC 10164-2 (Narrativ) bzw. SNOMED 84100007 (Tätigkeit „History taking“), konsistent mit historyTakingPrimaryCare,
-  das diese Codes bereits auf Element-Ebene führt. Antwortwerte nur Clinical findings (Symptome und „unauffällig“).
-  KDL AU010101 nur als DocumentReference.type führen. Im standard_mappings-Pfad Encounter.reasonCode nicht
-  streichen, sondern auf ungeplante, symptomgetriggerte Vorstellungen beschränken (dann Encounter auch
-  als resource führen); bei geplanten Nachsorgeterminen ist der Anlass die Nachsorge selbst, der Befund
-  gehört in Observation.code (Symptom) mit Wert bzw. in Condition.code. Die Rollentrennung katalogweit
-  als Schema-Konvention festlegen (vgl. den offenen Punkt zu followUpVisitDate), nicht nur in diesem Element.'
+  LOINC 10164-2 „History of Present illness Narrative“ (Narrativ) bzw. SNOMED 84100007 (Tätigkeit „History
+  taking“), konsistent mit historyTakingPrimaryCare, das diese Codes bereits auf Element-Ebene führt.
+  Antwortwerte nur Clinical findings (Symptome und „unauffällig“). KDL AU010101 nur als DocumentReference.type
+  führen. Im standard_mappings-Pfad Encounter.reasonCode nicht streichen, sondern auf ungeplante, symptomgetriggerte
+  Vorstellungen beschränken (dann Encounter auch als resource führen); bei geplanten Nachsorgeterminen
+  ist der Anlass die Nachsorge selbst, der Befund gehört in Observation.code (Symptom) mit Wert bzw. in
+  Condition.code. Die Rollentrennung katalogweit als Schema-Konvention festlegen (vgl. den offenen Punkt
+  zu followUpVisitDate), nicht nur in diesem Element.'
 - 'Surveillance-Asymmetrie: physicalExaminationFinding ist an surveillanceVisit gekoppelt, followUpHistoryFinding
   nicht, obwohl S3-LL Lungenkarzinom 5.1 Empf. 16.9 Anamnese und körperliche Untersuchung gemeinsam als
   Basis der Evaluation einen Monat nach Abschluss der Behandlung nennt (für die folgenden Wiedervorstellungen

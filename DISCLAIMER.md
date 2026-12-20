@@ -91,21 +91,25 @@ incl. the INA Journey Onkologie and CraNE Joint Action WP6 attributions, and
 The CC BY 4.0 licence covers only the authors' own content. It does **not** cover
 
 - codes and display names from third-party terminologies (SNOMED CT, LOINC, ICD-10-GM, OPS,
-  ICD-O-3, ICF, ATC, KDL, MedDRA, UCUM), which remain subject to the terms of their owners;
+  ICD-O-3, ICF, ATC, KDL, UCUM, and in `docs/screening/` also RadLex, NCI Thesaurus and DICOM),
+  which remain subject to the terms of their owners — SNOMED CT entries, for example, are reused
+  from the SNOMED CT Global Patient Set under CC BY-ND 4.0;
 - verbatim quotations from guidelines and other third-party sources
   (`evidence.guideline_references[].quote`), which are included as quotations under Section 51 of
   the German Copyright Act (UrhG) with source attribution (this classification has not yet been
   legally reviewed); the rights remain with the publishers of the sources;
 - names and trademarks of measurement instruments and organisations.
 
-Anyone who reuses the catalog is responsible for holding the licences they need, for example a
-SNOMED CT licence (in Germany: the free Affiliate Licence via the National Release Center at
-BfArM) or a MedDRA subscription. The catalog contains no questionnaire item texts; using an
+Anyone who reuses the catalog must keep the third-party notices in [`NOTICE.md`](NOTICE.md) and is
+responsible for holding any further licences they need, for example a SNOMED CT licence (in
+Germany: the free Affiliate Licence via the National Release Center at BfArM) for content beyond
+the codes and English preferred terms included here, or a MedDRA subscription for MedDRA codes,
+which this catalog no longer contains. The catalog contains no questionnaire item texts; using an
 instrument is subject to the terms of its owner, which often require permission.
 
-For some third-party content (SNOMED CT, MedDRA, ATC, KDL, and the German editions of ICD-O-3 and
-ICF) the basis for publishing codes together with their display names in this repository is still
-being clarified. This repository claims no licence and no permission from the rights holders for
+For some third-party content (ATC, KDL, and the German editions of ICD-O-3 and ICF) the basis for
+publishing codes together with their display names in this repository is still being clarified;
+for SNOMED CT the comparison with the Global Patient Set file itself is outstanding. This repository claims no licence and no permission from the rights holders for
 that content; details per rights holder are in [`NOTICE.md`](NOTICE.md).
 
 The CC BY 4.0 licence grants **no** trademark or endorsement rights; the names and logos of
@@ -190,22 +194,25 @@ inkl. der Attributionen zu INA Journey Onkologie und CraNE Joint Action WP6, sow
 Die CC-BY-4.0-Lizenz gilt nur für die eigenen Inhalte der Autor:innen. Sie gilt **nicht** für
 
 - Codes und Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, ICD-O-3, ICF,
-  ATC, KDL, MedDRA, UCUM); für sie gelten die Bedingungen der Rechteinhaber;
+  ATC, KDL, UCUM, in `docs/screening/` außerdem RadLex, NCI Thesaurus und DICOM); für sie gelten die
+  Bedingungen der Rechteinhaber, für SNOMED CT zum Beispiel CC BY-ND 4.0 (Global Patient Set);
 - wörtliche Zitate aus Leitlinien und anderen fremden Quellen
   (`evidence.guideline_references[].quote`); sie sind als Zitate nach § 51 UrhG mit Quellenangabe
   aufgenommen (diese Einordnung ist noch nicht juristisch geprüft), die Rechte liegen bei den
   Herausgebern der Quellen;
 - Namen und Marken von Messinstrumenten und Organisationen.
 
-Wer den Katalog weiterverwendet, muss die nötigen Lizenzen selbst halten, zum Beispiel eine
-SNOMED-CT-Lizenz (in Deutschland die kostenfreie Affiliate-Lizenz über das National Release
-Center beim BfArM) oder eine MedDRA-Subskription. Der Katalog enthält keine Fragebogentexte; für
+Wer den Katalog weiterverwendet, muss die Hinweise Dritter aus [`NOTICE.md`](NOTICE.md) mitgeben und
+weitere nötige Lizenzen selbst halten, zum Beispiel eine SNOMED-CT-Lizenz (in Deutschland die
+kostenfreie Affiliate-Lizenz über das National Release Center beim BfArM) für Inhalte über die hier
+enthaltenen Codes und englischen Vorzugsbezeichnungen hinaus, oder eine MedDRA-Subskription für
+MedDRA-Codes, die der Katalog nicht mehr enthält. Der Katalog enthält keine Fragebogentexte; für
 den Einsatz eines Instruments gelten die Bedingungen des Rechteinhabers, oft ist eine Erlaubnis
 nötig.
 
-Für einige Drittinhalte (SNOMED CT, MedDRA, ATC, KDL sowie die deutschen Ausgaben von ICD-O-3 und
-ICF) wird noch geklärt, auf welcher Grundlage die Codes mit ihren Anzeigetexten in diesem
-Repository veröffentlicht werden. Dieses Repository behauptet dafür keine Lizenz und keine
+Für einige Drittinhalte (ATC, KDL sowie die deutschen Ausgaben von ICD-O-3 und ICF) wird noch
+geklärt, auf welcher Grundlage die Codes mit ihren Anzeigetexten in diesem Repository veröffentlicht
+werden; für SNOMED CT steht der Abgleich mit der Datei des Global Patient Set selbst aus. Dieses Repository behauptet dafür keine Lizenz und keine
 Erlaubnis der Rechteinhaber; Einzelheiten je Rechteinhaber stehen in [`NOTICE.md`](NOTICE.md).
 
 Die CC-BY-4.0-Lizenz gewährt **keine** Marken- oder Empfehlungsrechte; Namen und Logos der

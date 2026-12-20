@@ -1004,3 +1004,65 @@ Auf Anweisung der Maintainer:in, Umfang „nur PR-Stand“: #15 (`8aa6012`), #33
 **Stand:** 451 Kandidaten aus acht Teilen, daraus 186 Entwürfe neuer Elemente und 42 Ergänzungen bestehender Elemente. Die Maintainer:in hat am 2026-12-04 über Zuschnitt und Regeln entschieden (`10-gesamtpruefung/01-entscheidungen.md`), die Entwürfe selbst aber **nicht freigegeben**; die Fragen D1–D86 und F1–F5 (`10-gesamtpruefung/03-offene-punkte.md`) sind offen. Am Datenbestand unter `elements/` wurde nichts geändert. Im Schema sind die Phasen `diagnostics` und `treatment` angelegt, noch ohne Elemente.
 
 **Ablage:** Am 2026-12-20 auf Wunsch der Maintainer:in als Arbeitsstand unter `docs/reviews/2026-12-03-quellen-extraktion/` aufgenommen; die `README.md` dort nennt, was vor einer Übernahme zu tun ist.
+
+## 21 Lizenzprüfung der Terminologien (2026-12-20)
+
+**Auftrag der Maintainer:in (2026-12-20):** Lizenzbedingungen der genutzten Terminologien in einem separaten Agenten prüfen, Verstöße feststellen und beheben; Forschungs- und nicht-kommerzieller Kontext; Disclaimer und Lizenzen nach Bedarf aktualisieren; alles in einem eigenen Branch und PR. Branch `docs/terminology-license-compliance` (von `dev`, `dbe4172`). Für Branch, Commit, Push und PR gilt die ausdrückliche Anweisung anstelle von AGENTS.md Regel 6.
+
+**Bericht:** `docs/reviews/2026-12-20-lizenzpruefung.md` (KI-Sub-Agent, nur lesend; Gegenprüfung der tragenden Klauseln an den Primärquellen in Abschnitt 9). Keine Rechtsberatung.
+
+### 21.1 Ergebnis
+
+| Terminologie | Befund | Behebung |
+| --- | --- | --- |
+| LOINC | Verstoß: Codes ohne LOINC-Namen in den erzeugten Sichten und in Hinweistexten; vier Dritthinweise fehlten | Generator gibt `system:code (Anzeigetext)` aus; LOINC-Namen in 44 Elementen ergänzt; Dritthinweise in `NOTICE.md` |
+| ICF | Verstoß: drei Anzeigetexte wichen vom amtlichen Titel ab | b440, d4, d5 berichtigt |
+| RadLex (nur `docs/screening/`) | Verstoß: Hinweis fehlte | Abschnitt in `NOTICE.md` |
+| SNOMED CT | Risiko: Grundlage nicht genannt, eine deutsche Bezeichnung der Germany Edition | Global Patient Set (CC BY-ND 4.0) als Grundlage mit Vermerk; deutsche Bezeichnung entfernt |
+| MedDRA | Risiko: Weitergabe beschränkt | alle MedDRA-Codes entfernt |
+| ATC, KDL, ICD-O-3 | Risiko: Genehmigungs- bzw. Nutzungsfragen offen | unverändert, als „in Klärung“ geführt; Quellenangaben vervollständigt |
+| ICD-10-GM, OPS, UCUM, HL7 FHIR | konform | Quellenangaben wörtlich (BfArM), UCUM-Lizenz 1.2 |
+
+### 21.2 Freigegebene Änderungen an Elementen
+
+Freigabe der Maintainer:in je Element bzw. Gruppe am 2026-12-20. Keine Änderung ist brechend (howto §C: Anzeigetexte, Hinweise, Codes entfernt bei Bindung `extensible`); alle betroffenen Elemente tragen seit dem letzten Release bereits eine neue Patch- oder Minor-Version, daher kein weiterer Sprung. Vermerk je Element im letzten Eintrag von `provenance.history` und in `provenance.verification`.
+
+| Element | Änderung |
+| --- | --- |
+| `adverseEventCtcae` | 3 MedDRA-Codings entfernt, MedDRA-Codes aus Hinweisen, Mapping-Notizen und offenem Punkt entfernt; CTCAE-Begriffe mit Quelle NCI; `standard_binding_status` mapped → pending-mapping |
+| `dyspneaIntensityNrs` | ICF b440 „Atmungsfunktionen“ (statt „Funktionen der Atmung“), auch im offenen Punkt |
+| `functionalStatus` | ICF d4 „Mobilität“, d5 „Selbstversorgung“ (Zusatz „(Aktivität & Partizipation)“ entfernt) |
+| `palliativeCareTier` | deutsche Bezeichnung der SNOMED CT Germany Edition aus dem Hinweis entfernt |
+| 44 Elemente | offizieller LOINC-Name (Long Common Name, LOINC 2.83, tx.fhir.de) hinter 131 LOINC-Codes in Hinweis-, Mapping- und Prüftexten ergänzt; Versionsgeschichte unverändert |
+
+Gleiche Änderungen in den Entwürfen der Quellen-Extraktion (`entwuerfe/ergaenzungen/…/adverseEventCtcae.yaml`, `dyspneaIntensityNrs.yaml`, `palliativeCareTier.yaml`; `entwuerfe/neu/treatment/adverseEventCtcaeTreatment.yaml`: 2 MedDRA-Codings entfernt). MedDRA-Codes in fünf Berichten unter `docs/reviews/` durch „[MedDRA-Code entfernt]“ ersetzt. Die Git-Historie und die Releases bis `v0.1.0-rc.2` enthalten die Codes weiter.
+
+Bilanz: Codings 437 → 434 (`catalog/statistics.md`).
+
+### 21.3 Doku und Werkzeuge
+
+- `NOTICE.md`: SNOMED CT (Grundlage GPS, Vermerk, Grenzen), LOINC (Namenspflicht, sieben Dritthinweise mit LOINC-Namen, offene Stellen), BfArM-Quellenangaben für ICD-10-GM, OPS, ICD-O-3 und ICF wörtlich aus dem Anhang der Downloadbedingungen, KDL 2026.0.0, MedDRA (keine Codes mehr), UCUM 1.2, neue Abschnitte RadLex, NCI Thesaurus, DICOM und Terminologieserver.
+- `README.md`: Badge „Lizenz eigene Inhalte“ (Link auf den Abschnitt „Lizenz und Drittinhalte“), Terminologie-Tabelle, SNOMED-CT-Vermerk, Stände, „In Klärung“ auf Stand 2026-12-20.
+- `DISCLAIMER.md` § 8 (EN/DE): Terminologieliste, Hinweispflicht, SNOMED CT über GPS, MedDRA, offene Punkte. Der Text bleibt ein Entwurf für das Justiziariat.
+- `schemas/data-element.schema.json`: Beschreibung für `iso13972_metadata.license`; Hinweis bei `meddra`.
+- `scripts/build-catalog.py`: Codings mit Anzeigetext, Hinweis auf Drittinhalte in den Markdown-Sichten; Sichten neu erzeugt.
+- `scripts/build-elicitation-workbook.py`: Hinweis auf Drittinhalte und LOINC-Vermerk im Blatt „Anleitung“; `templates/datenelement-erhebung.xlsx` neu erzeugt.
+- `GLOSSARY.md` (§13, mit Freigabe): GPS, CC BY-ND 4.0, RadLex, NCIt; deutsche Beispielbezeichnung bei „SNOMED CT Germany Edition“ entfernt; LOINC-Namen bei vier Einträgen.
+- `docs/methodology.md` (Limitationen, Iterations-Log), `docs/releases/v0.2.0-rc.1.md` (Zähler, Abschnitt „Drittinhalte“, Checkliste), Verweis im Bericht `07-lizenzen.md` auf den Nachfolger.
+
+### 21.4 Prüfungen
+
+- `validate.py` 112/112 OK; `build-catalog.py --check`: alle 7 Sichten aktuell; `validate-agent-skills.py` OK.
+- Alle 85 LOINC-Codes der Hinweistexte per `$lookup` an tx.fhir.de geprüft (LOINC 2.83), Namen von dort übernommen.
+- Gegenprüfung an den Primärquellen: LOINC-Lizenz (Namenspflicht), LOINC-Detailseiten (Dritthinweise), SNOMED GPS, CC BY-ND 4.0, UCUM 1.2, BfArM-Downloadbedingungen (Anhänge wörtlich). Bericht Abschnitt 9.1.
+
+### 21.5 Offene Punkte
+
+1. SNOMED CT: Abgleich der Codes mit der GPS-Datei (Download verlangt eine persönliche Registrierung); Einordnung Sammlung oder abgeleitetes Material nach CC BY-ND 4.0 (Justiziariat).
+2. Anfragen an Rechteinhaber: AOK-Bundesverband/WIdO (ATC), DVMD (KDL), BfArM (ICD-O-3, ICF: weltweiter Abruf, Genehmigung für akademische Einrichtungen). Nur durch die Maintainer:in.
+3. LOINC-Namen und Dritthinweise in `docs/reviews/` und `docs/screening/` (Berichte, Entwürfe, Erhebungsmappe) fehlen noch; vor einer Übernahme nach `elements/` nachholen.
+4. Screening-Erhebungsmappe `docs/screening/datenelement-erhebung-screening.xlsx`: Hinweis auf Drittinhalte und LOINC-Vermerk fehlen (vorbefüllte Mappe, nicht aus der Vorlage neu erzeugt).
+5. RadLex: Link auf die Lizenz oder beigelegte Kopie? Anzeigetexte von RadLex, NCIt und DICOM in den Entwürfen gegen die Quellen prüfen; EBM, RadElement und openEHR nicht geprüft.
+6. Veröffentlichte Stände (`main`, `v0.1.0-rc.1`, `-rc.2`, Zenodo): Text „Drittinhalte“ in die Zenodo-Beschreibungen und GitHub-Release-Notizen übernehmen; korrigierter Stand mit dem nächsten Release. Git-Historie nicht umschreiben.
+7. Glossar, inhaltlich: 4 SNOMED-CT-Codes nicht in der International Edition, 7 LOINC-Codes mit ungültiger Prüfziffer, 2 LOINC-Codes mit falscher Bedeutung (Bericht 9.3).
+8. `AI_USAGE.md`: diesen Lauf nachtragen (zusammen mit §17.9 Nr. 6 und §19.6 Nr. 7; Lauf des `ai-usage-curator`).

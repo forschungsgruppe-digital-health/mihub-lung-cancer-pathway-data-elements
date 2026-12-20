@@ -178,13 +178,13 @@ Art des unerwünschten Ereignisses (MedDRA). Das Teil-Element adverseEventCtcaeG
   notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Nebenwirkung_Adverse_Event). AdverseEvent.event 1..1
     MS; event.coding ist REQUIRED an mii-vs-onko-nebenwirkung-art gebunden, Slice coding:meddra 0..1 (System
     https://www.meddra.org). In 2026.0.3 schließt dieses ValueSet das gesamte MedDRA ein. In 2027.0.0-ballot.1
-    liegt die Bindung am Slice coding:meddra und umfasst nur noch die MedDRA-Codes der CTCAE v4.03 (10035664
+    liegt die Bindung am Slice coding:meddra und umfasst nur noch die MedDRA-Codes der CTCAE v4.03 ([MedDRA-Code entfernt]
     Pneumonia fehlt); neu sind dort der Slice coding:snomed und die Extension ctcaeVersion. Pflichtangaben
     des Profils, die andere Elemente liefern: seriousness 1..1 (Element adverseEventCtcaeGrade) und suspectEntity
     1..* (auslösende Therapie als Procedure bzw. MedicationStatement).'
 ```
 
-Hinweis zur bestehenden Notiz in `value_set.notes`: Die Aussage, das ValueSet mii-vs-onko-nebenwirkung-art enthalte die MedDRA-Codes der CTCAE v4.03, gilt für 2027.0.0-ballot.1 (790 Codes; 10061229, 10035742 und 10010300 enthalten, 10035664 nicht). In der stabilen Fassung 2026.0.3 schließt das ValueSet das ganze MedDRA ein (B04). Die Notiz nennt die Ballot-Version korrekt; ein Leser kann sie trotzdem für den stabilen Stand halten.
+Hinweis zur bestehenden Notiz in `value_set.notes`: Die Aussage, das ValueSet mii-vs-onko-nebenwirkung-art enthalte die MedDRA-Codes der CTCAE v4.03, gilt für 2027.0.0-ballot.1 (790 Codes; [MedDRA-Code entfernt], [MedDRA-Code entfernt] und [MedDRA-Code entfernt] enthalten, [MedDRA-Code entfernt] nicht). In der stabilen Fassung 2026.0.3 schließt das ValueSet das ganze MedDRA ein (B04). Die Notiz nennt die Ballot-Version korrekt; ein Leser kann sie trotzdem für den stabilen Stand halten.
 
 ### adverseEventCtcaeGrade
 

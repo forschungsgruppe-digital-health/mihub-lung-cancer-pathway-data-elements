@@ -39,16 +39,18 @@ standard_mappings:
     CodeableConcept, valueInteger ist unzulässig; coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-ecog;
     optional coding:loinc (MII-ConceptMap mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc, dort mit
     falschen Prüfziffern: LA9622-2 bis LA9626-3 statt LA9622-7 bis LA9626-8; U ohne Entsprechung). Observation.code:
-    coding:snomed 1..1 Pattern 423740007 und coding:loinc Pattern 89262-0, also die beiden Codings des
-    Elements. Transformation: Integerwert n → Code ''n''. Gleiches Ziel wie das generalisierende Element
-    ecogPerformanceStatus; der Erhebungszeitpunkt (vor jedem Zyklus) steht in Observation.effective[x].'
+    coding:snomed 1..1 Pattern 423740007 und coding:loinc Pattern 89262-0 „ECOG Performance Status [Interpretation]“,
+    also die beiden Codings des Elements. Transformation: Integerwert n → Code ''n''. Gleiches Ziel wie
+    das generalisierende Element ecogPerformanceStatus; der Erhebungszeitpunkt (vor jedem Zyklus) steht
+    in Observation.effective[x].'
 - standard: mcode
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-ecog-performance-status
   resource: Observation (ECOGPerformanceStatus)
   path: Observation.valueInteger
-  notes: mCODE STU4 (4.0.0). Observation.code = LOINC 89247-1 (Pattern), nicht 89262-0 wie im Element;
-    value[x] ist valueInteger und passt zum datatype integer. Observation.interpretation ist REQUIRED
-    an die LOINC-Antwortliste LL529-9 gebunden.
+  notes: mCODE STU4 (4.0.0). Observation.code = LOINC 89247-1 „ECOG Performance Status score“ (Pattern),
+    nicht 89262-0 „ECOG Performance Status [Interpretation]“ wie im Element; value[x] ist valueInteger
+    und passt zum datatype integer. Observation.interpretation ist REQUIRED an die LOINC-Antwortliste
+    LL529-9 gebunden.
 constraints_de: Wertebereich 0–4 (ECOG/WHO-Grad, S3-LL Lungenkarzinom 5.1, Tab. 19). Grad 5 (Tod; LOINC-Antwort
   LA9627-6 „Dead“ in der Antwortliste LL529-9) wird nicht als Messwert erfasst.
 care_process:
@@ -133,9 +135,10 @@ provenance:
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
       Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20:
       LOINC-Antwortcodes in der Mapping-Notiz berichtigt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und
-      DKG)'
+      DKG); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 3 LOINC-Code(s) in
+      Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19
+      §17; docs/audit-log.md §19; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -176,6 +179,13 @@ provenance:
     scope: standard_mappings
     result: falsche Prüfziffern der MII-ConceptMap gekennzeichnet, richtige Codes ergänzt
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
+  - date: '2026-12-20'
+    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
+      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 3 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §21
 related_elements:
 - relation: specializes
   target: mihub.lung.followup.ecogPerformanceStatus.v0.1
