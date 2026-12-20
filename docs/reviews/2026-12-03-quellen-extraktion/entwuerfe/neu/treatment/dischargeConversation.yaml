@@ -1,0 +1,143 @@
+id: mihub.lung.treatment.dischargeConversation.v0.1
+uuid: 104923db-6473-4a72-a873-d36d39a2379d
+name: dischargeConversation
+label_de: Entlassungsgespräch (Kurzdokumentation)
+definition_de: Bei jeder Entlassung geführtes Gespräch, in dem mindestens Therapieplanung, individueller
+  Nachsorgeplan, psychoonkologische Betreuung und sozialarbeiterische Beratung angesprochen werden; dokumentiert
+  als Kurzdokumentation oder Checkliste.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: kontakt-visite
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '58000006'
+    display: Patient discharge
+  - system: snomed-ct
+    code: '223484005'
+    display: Discussion about treatment
+  - system: snomed-ct
+    code: '395673000'
+    display: Cancer care plan discussed with patient
+  - system: snomed-ct
+    code: '428997004'
+    display: Psychosocial counseling about cancer
+  - system: snomed-ct
+    code: '410606002'
+    display: Social service procedure
+  notes: 'Anlass: 58000006 Patient discharge (procedure). Themen je Observation.component (angesprochen
+    ja/nein): Therapieplanung 223484005 Discussion about treatment; individueller Nachsorgeplan (ggf.
+    Nachsorgepass) 395673000 Cancer care plan discussed with patient (situation); psychoonkologische Betreuung
+    428997004 Psychosocial counseling about cancer; sozialarbeiterische Beratung 410606002 Social service
+    procedure. Für das Entlassungsgespräch als Ganzes wurde kein eigener Code gefunden.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-fall/StructureDefinition/KontaktGesundheitseinrichtung
+  resource: Encounter
+  path: Encounter.period.end; Encounter.hospitalization.dischargeDisposition (Entlassung als Kontext)
+  notes: MII KDS Base 2026.0.1, Modul Fall (MII_PR_Fall_KontaktGesundheitseinrichtung); kein Feld für
+    das Gespräch selbst.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: 'Observation.code (Entlassungsgespräch); Observation.effectiveDateTime; Observation.component
+    (je Thema: code, valueBoolean); Observation.encounter'
+  notes: FHIR R4 (4.0.1). Kein Ziel in oBDS 3.1.0 (XSD ohne Treffer zu „Entlass“).
+instruction_de: Bei jeder Entlassung ein Gespräch führen und als Kurzdokumentation oder Checkliste festhalten,
+  ob mindestens Therapieplanung, individueller Nachsorgeplan (ggf. Übergabe Nachsorgepass), Möglichkeit
+  psychoonkologischer Betreuung und sozialarbeiterische Beratung angesprochen wurden; Datum des Gesprächs
+  angeben. Patientenbezogen in Arztbriefen und Protokollen dokumentieren (DKG EB 2.1.8).
+constraints_de: Erfasst das Gespräch, nicht den Brief (dischargeOrVisitReport, primarycare); die Inhalte
+  des Nachsorgeplans stehen in structuredFollowUpPlan bzw. survivorshipCarePlan (followup).
+care_process:
+  trigger: jede Entlassung aus der stationären Behandlung im Zentrum
+  frequency_pattern: per-event
+  responsible_role: Stationsärzt:in
+  data_flows:
+  - system: kis
+    actor_role: Stationsärzt:in
+    usage_type: capture
+    sector: stationaer
+    mandatory: true
+    notes: 'Pflicht für zertifizierte Lungenkrebszentren (DKG EB 2.1.8: patientenbezogen zu dokumentieren).'
+evidence:
+  guideline_references:
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: Kap. 2.1.8 Information / Dialog mit Pat. [Anforderung („ist zu dokumentieren“)]
+    locator: EB 2.1.8
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Entlassungsgespräche als Standard … Pat.bezogen ist dies in Arztbriefen und Protokollen/Aufzeichnungen
+      zu dokumentieren.
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: Kap. 1.6.4 Entlassungsgespräch [Anforderung, Gespräch mit Kurzdokumentation / Checkliste]
+    locator: EB 1.6.4
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: 'Mit jedem Pat. wird bei der Entlassung ein Gespräch geführt (Kurzdokumentation / Checkliste),
+      in dem mind. folgende Themen angesprochen und entsprechende Informationen werden: Therapieplanung
+      Individueller Nachsorgeplan (ggf. Übergabe Nachsorgepass) Möglichkeit psychoonkologische Betreuung
+      …'
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Entlassung
+  - Patienteninformation
+  - Zertifizierung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat dischargeConversation, Batch 21; Teile
+      07 (Nr. 8))
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 5 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n10.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- Der Satz in EB 1.6.4 ist unvollständig („entsprechende Informationen werden“); das Zitat folgt der Vorlage.
+- 'Codes offen: kein eigener Code für das Entlassungsgespräch als Ganzes.'
+- Die vier Themen sind Mindestinhalte laut DKG; weitere Themen sind möglich.
+- Entlassungen kommen in allen stationären Abschnitten vor; Phase treatment laut Zuweisung 2026-12-04.
+related_elements: []

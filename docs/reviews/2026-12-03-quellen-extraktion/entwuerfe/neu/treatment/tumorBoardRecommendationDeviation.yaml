@@ -1,0 +1,170 @@
+id: mihub.lung.treatment.tumorBoardRecommendationDeviation.v0.1
+uuid: 473ad18a-05d6-4f97-92c6-38e0d6558318
+name: tumorBoardRecommendationDeviation
+label_de: Abweichung von der Empfehlung der Tumorkonferenz (Grund, geänderte Therapie)
+definition_de: Angabe, ob im Verlauf von der Therapieempfehlung der Tumorkonferenz abgewichen wurde, mit
+  Grund und geänderter Therapie. Der Fall ist dann erneut in der Konferenz vorzustellen.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '373066001'
+    display: 'Yes'
+  - system: snomed-ct
+    code: '373067005'
+    display: 'No'
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+  - system: snomed-ct
+    code: '445528004'
+    display: Treatment changed
+  - system: snomed-ct
+    code: '15635006'
+    display: Requested by patient
+  - system: snomed-ct
+    code: '74964007'
+    display: Other
+  notes: 'Wert (Abweichung): ja = 373066001 Yes, nein = 373067005 No, unbekannt = 261665006 Unknown (wie
+    MII-ConceptMap mii-cm-onko-therapieabweichung-sct für oBDS J/N/U). 445528004 Treatment changed (situation)
+    bezeichnet den Sachverhalt des Elements (Kontext, z. B. Observation.code, falls die Abweichung als
+    eigene Observation erfasst wird). Grund (Vorschlag): Wunsch der Patient:in = 15635006 Requested by
+    patient (qualifier value); sonstiges = 74964007 Other. Für „medizinisch“ gibt es kein Konzept: 397745006
+    Medical contraindication ist inaktiv, 266757004 Medical contraindication to procedure (situation)
+    deckt nur die Kontraindikation ab (nicht z. B. Progress oder Toxizität) und ist deshalb nicht aufgenommen
+    (Gegenprüfung 2026-12-04). Die geänderte Therapie wird nicht hier kodiert, sondern als neue Therapieempfehlung
+    (tumorBoardTherapyRecommendation). Datentyp CodeableConcept mit Bindung extensible statt code (Regel
+    code-Bindung, Entscheidung r1-6 a, 2026-12-04), weil der Grund „medizinisch“ keinen Code hat. Grund
+    und geänderte Therapie sind Komponenten (Entscheidung r1-8 a). oBDS 19.2 (Abweichung auf Wunsch der
+    Patient:in, J/N/U) ergibt sich aus Wert und Grund: J bei ja mit Grund 15635006, N bei nein oder anderem
+    Grund, U bei unbekannt.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tumorkonferenz (Tumorkonferenz_Typ)
+  path: oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/Tumorkonferenz/Therapieempfehlung/Abweichung_Patientenwunsch
+    (Feld 19.2; JNU_Typ)
+  notes: 1..1 innerhalb der optionalen Therapieempfehlung; erfasst nur den Grund „Wunsch der Patient:in“
+    (J, N, U), keinen anderen Grund und keine geänderte Therapie.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: 'CarePlan.activity:obds.detail.statusReason (required mii-vs-onko-therapieabweichung: J, N, U);
+    CarePlan.activity:obds.detail.status'
+  notes: MII KDS Onkologie 2026.0.3; nur Patientenwunsch, die geänderte Therapie als neuer CarePlan.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
+  resource: CarePlan
+  path: CarePlan.activity.detail.status; CarePlan.activity.detail.statusReason (Grund); CarePlan.replaces
+    (neue Empfehlung ersetzt die ursprüngliche)
+  notes: FHIR R4 (4.0.1).
+instruction_de: Wird im Verlauf der Therapie von der ursprünglichen Empfehlung der Tumorkonferenz abgewichen,
+  die Abweichung (ja, nein, unbekannt), den Grund und die geänderte Therapie dokumentieren und den Fall
+  erneut in der Tumorkonferenz vorstellen (DKG EB 1.2.8). Für die Krebsregistermeldung zusätzlich angeben,
+  ob die Abweichung auf Wunsch der Patient:in erfolgte (oBDS 19.2).
+constraints_de: Nicht für die Abweichung der Tumorboard-Entscheidung von der Leitlinie (tumorBoardGuidelineDeviation).
+care_process:
+  trigger: Therapieänderung gegenüber der Empfehlung der Tumorkonferenz im Verlauf
+  frequency_pattern: ad-hoc
+  responsible_role: Onkolog:in / Thorax-Onkologisches Tumorboard
+  data_flows:
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: false
+    notes: oBDS 19.2 (nur Wunsch der Patient:in); Pflichtangabe, wenn eine Therapieempfehlung gemeldet
+      wird
+evidence:
+  guideline_references:
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: 'Kap. 1.2.8 Therapiedurchführung/-empfehlung (Anforderung: „muss“ / „ist zu dokumentieren“)'
+    locator: EB 1.2.8
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Wird im Verlauf der Therapie von der ursprünglichen Therapieempfehlung der Tumorkonferenz abgewichen,
+      muss der Fall erneut in der Konferenz vorgestellt werden. Gründe für die Änderung sowie die geänderte
+      Therapie sind zu dokumentieren.
+    accessed: '2026-12-04'
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste, Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: 'Feld 19.2 Therapieabweichung auf Wunsch des Patienten (Pflichtangabe, wenn eine Therapieempfehlung
+      gemeldet wird; XML-Schema 3.1.0: 1..1 in der optionalen Therapieempfehlung)'
+    locator: Feldseite feld/267
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    quote: Abweichung auf Wunsch des Patienten.
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Tumorkonferenz
+  - Therapieabweichung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat tumorBoardRecommendationDeviation,
+      Batch 1; Teile 07 Nr. 12)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Datentyp CodeableConcept; Grund und geänderte Therapie als Komponenten)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 6 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'G2: Teilangabe des Sammelelements tumorBoardDecision (primarycare, Freitext); das Sammelelement bleibt
+  unverändert, die Teilangabe ist ein eigenes Element mit isPartOf (Entscheidung der Maintainer:in 2026-12-04).
+  Phase treatment laut Zuweisung 2026-12-04 (Kandidat: primarycare).'
+- 'Abgrenzung zu tumorBoardGuidelineDeviation entschieden (r1-3 a, 2026-12-04): zwei Elemente mit gleichem
+  Muster (ja/nein/unbekannt, Grund als Komponente); Bezug, Zeitpunkt und Meldeweg sind verschieden.'
+- 'Die Werteliste der Gründe ist ein Vorschlag. Codes offen: kein Konzept für den Grund „medizinisch“
+  (266757004 deckt nur die Kontraindikation ab).'
+- 'Datentyp: Der Kandidat nennt code + Text. Grund und geänderte Therapie sind Komponenten (Entscheidung
+  r1-8 a, 2026-12-04); die geänderte Therapie als neue Therapieempfehlung (tumorBoardTherapyRecommendation).
+  oBDS 19.2 wird aus Wert und Grund abgeleitet; bei der Freigabe bestätigen, dass dafür kein eigenes Element
+  nötig ist.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.tumorBoardTherapyRecommendation.v0.1

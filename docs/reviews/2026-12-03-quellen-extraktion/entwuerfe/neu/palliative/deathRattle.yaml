@@ -1,0 +1,104 @@
+id: mihub.lung.palliative.deathRattle.v0.1
+uuid: e062c2c1-f439-4ca9-aa77-0ea81a7a9f48
+name: deathRattle
+label_de: Rasselatmung
+definition_de: Angabe, ob in der Sterbephase eine Rasselatmung besteht und ob sie die Patient:in belastet.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: boolean
+cardinality: 0..*
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '271622006'
+    display: Death rattle
+  notes: Observation.code = 271622006 „Death rattle“ (finding) mit valueBoolean (Muster wie wishToDie).
+    „Belastend ja/nein“ als Komponente (Observation.component mit valueBoolean) ohne passenden Code.
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code = 271622006; Observation.valueBoolean; Observation.component (belastend); Observation.effectiveDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil. Befundcode als Observation.code mit valueBoolean ist möglich, aber
+    nicht normiert.
+instruction_de: In der Sterbephase angeben, ob eine Rasselatmung besteht und ob sie die Patient:in belastet
+  (Vorliegen als Wert, Belastung als Komponente, mit Datum).
+care_process:
+  trigger: Sterbephase
+  frequency_pattern: per-encounter
+  responsible_role: Pflegefachperson / Ärzt:in
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 21.4.3 Rasselatmung
+    locator: Empf. 21.15 (EK, modifiziert 2026, Starker Konsens), S. 548
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 21.2 Das Sterben diagnostizieren
+    locator: Empf. 21.1 (0, LoE 4, geprüft 2026, Starker Konsens), S. 536
+    recommendation_grade: '0'
+    evidence_level: '4'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Rasselatmung
+  - Sterbephase
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat deathRattle, Batch 14; Teile 04 Nr.
+      48)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Zuschnitt: „belastend“ als Komponente)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 1 Code geprüft, Anzeigetext vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n9.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- Keine Empfehlung zur Erfassung; der Befund ist Voraussetzung der Therapieempfehlungen 21.15–21.20. Eine
+  veränderte (rasselnde) Atmung ist zudem ein Kriterium für den Beginn der Sterbephase (Empf. 21.1, dyingPhaseDiagnosed).
+- „Belastend“ ist eine Komponente im Element, kein eigenes Element (Grundsatzregel Zuschnitt der Gesamtprüfung
+  vom 2026-12-04); der Wert (boolean) trägt das Vorliegen. Code für die Komponente „belastend“ offen.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.palliative.dyingPhaseDiagnosed.v0.1

@@ -1,0 +1,188 @@
+id: mihub.lung.palliative.palliativeNeedsAssessment.v0.1
+uuid: 6ed0760c-60f7-45d1-a4df-ae12c94e1264
+name: palliativeNeedsAssessment
+label_de: Erfassung der Bedürfnisse und Belastungen (mehrdimensional)
+definition_de: Zeitpunkt und Ergebnis einer Erfassung der körperlichen, psychischen, sozialen und spirituellen
+  Bedürfnisse, der Belastungen und des Informationsbedarfs von Patient:in und Angehörigen mit einem validierten
+  mehrdimensionalen Instrument; wiederholt und bei jeder Änderung der klinischen Situation.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '225343006'
+    display: Assessment of needs
+  - system: ops
+    code: 1-773
+    display: Multidimensionales palliativmedizinisches Screening und Minimalassessment
+  - system: ops
+    code: 1-774
+    display: Standardisiertes palliativmedizinisches Basisassessment (PBA)
+  notes: 'Erfassung als Prozedur: 225343006 Assessment of needs (procedure), wie im G1-Element palliativeNeedsAssessmentTreatment
+    (treatment). Nicht übernommen: 710824005 Assessment of health and social care needs (procedure; Unterbegriff
+    von 1085651000000100 Assessment of social care needs), weil dieser Code das Sammelelement oncologicalBaselineScreening
+    (treatment) kennzeichnet. In Abrechnungsdaten OPS 1-773 bzw. 1-774 (OPS 2026); sie zeigen, dass standardisiert
+    erhoben wurde, nicht mit welchem Instrument. Das Instrument (MIDOS 2, ESAS/ESAS-r, IPOS, Distress-Thermometer
+    mit Problemliste; Tab. 6) steht in der Teilangabe symptomAssessmentInstrument; die Durchführung mit
+    dem IPOS gibt es auch als 718904006 bzw. 718899007 (Assessment using IPOS Patient Version, 1 Woche
+    bzw. 3 Tage). Ergebnis je Dimension (physisch, psychisch, sozial, spirituell, Informationsbedarf)
+    als Komponenten mit den Item- bzw. Summenwerten des Instruments; für die Dimensionen selbst kein Beobachtungscode.
+    Das G1-Element palliativeNeedsAssessmentTreatment schlägt Assessment-Prozeduren als Komponenten-Codes
+    vor (409060008 körperlich, 371585000 psychisch, 1085651000000100 sozial, 105408001 spirituell); hier
+    nicht übernommen, weil 371585000 und 105408001 Hauptcodes anderer Elemente sind (psychoOncologicalDiagnosticInterview,
+    spiritualNeedsAssessment); beim G1-Abgleich entscheiden. SNOMED CT International 20260701, OPS 2026
+    (MII TermServ, 2026-12-04).'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:ops (1-773, 1-774); Procedure.code.coding:sct = 225343006; Procedure.performedDateTime
+    (Zeitpunkt)
+  notes: MII KDS Basismodul Prozedur (Paket base 2026.0.1, MII_PR_Prozedur_Procedure). coding:ops ist
+    REQUIRED an mii-vs-prozedur-ops, coding:sct REQUIRED an procedures-sct gebunden; 1-773, 1-774 und
+    225343006 sind enthalten ($validate-code am MII TermServ, 2026-12-04). performed[x] ist Pflicht. Die
+    Ergebnisse je Dimension haben im Profil keinen Platz.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.authored (Zeitpunkt); QuestionnaireResponse.questionnaire (Instrument);
+    QuestionnaireResponse.item (Ergebnis je Item bzw. Dimension); QuestionnaireResponse.source (Patient:in,
+    Angehörige oder Team)
+  notes: FHIR R4 (4.0.1), ohne Profil. Summen je Dimension als Observation mit derivedFrom auf die QuestionnaireResponse.
+    Für MIDOS 2 gibt es einen Fragebogen im MII-KDS-Modul PRO (siehe symptomAssessmentInstrument). Kein
+    Feld im oBDS 3.1.0; kein Profil in MII KDS Onkologie 2026.0.3 oder mCODE STU4 (4.0.0).
+instruction_de: Zu Beginn der Palliativversorgung, wiederholt im Verlauf und bei jeder Änderung der klinischen
+  Situation Bedürfnisse, Belastungen und Informationsbedarf von Patient:in und Angehörigen in allen vier
+  Dimensionen erfassen, möglichst mit einem validierten mehrdimensionalen Instrument (z. B. MIDOS 2 oder
+  IPOS). Je Erfassung Zeitpunkt, Instrument (symptomAssessmentInstrument), befragte Person (Patient:in,
+  Angehörige oder Fremdeinschätzung durch das Team) und das Ergebnis je Dimension festhalten. In der Sterbephase
+  das Symptomassessment mit einem validierten Instrument fortführen (QI 4).
+constraints_de: Zeitpunkt mit Datum und Uhrzeit, damit sich eine Erfassung den letzten 72 Stunden vor
+  dem Tod zuordnen lässt (QI 4).
+care_process:
+  trigger: Zu Beginn der Palliativversorgung; wiederholt und bei Änderung der klinischen Situation (Empf.
+    5.1); in der Sterbephase (QI 4)
+  frequency_pattern: regelmäßig + bei klinischer Veränderung; instrumentabhängig
+  responsible_role: Palliativ-Team / Behandlungsteam; Patient:in (Selbsteinschätzung), Angehörige
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 5.2 Information zur Palliativversorgung und Erfassen der Patient:innenbedürfnisse
+    locator: Empf. 5.1 (EK, geprüft 2026, Starker Konsens), S. 52
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 24 Qualitätsindikatoren, Tab. 75 [Qualitätsindikator]
+    locator: 'QI 10: Symptomerfassung mittels MIDOS oder IPOS, S. 641'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 24 Qualitätsindikatoren, Tab. 75 [Qualitätsindikator]
+    locator: 'QI 4: Symptomassessment in der Sterbephase, S. 639'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 5.2 Information zur Palliativversorgung und Erfassen der Patient:innenbedürfnisse
+    locator: Empf. 5.2 (EK, geprüft 2026, Konsens), S. 52
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: Kap. 9.1 Palliativversorgung [Anforderung („erforderlich“; keine ausdrückliche Dokumentationspflicht)]
+    locator: EB 9.1
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Zur Identifikation des Behandlungsbedarfs ist es erforderlich, ein Screening zur Erfassung
+      von Symptomen und Belastungen (siehe S3-Leitlinie Palliativmedizin) durchzuführen (MIDOS o. IPOS).
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Bedürfnisse
+  - Belastungen
+  - Symptomerfassung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat palliativeNeedsAssessment, Batch 11;
+      Gesamtprüfung 2026-12-04, Frage ergaenzungen-5)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, OPS
+      2026) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng4.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 5 Fundstellen, davon 1 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md; docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'Gleiche Angabe in Phase treatment: mihub.lung.treatment.palliativeNeedsAssessmentTreatment.v0.1 (G1).
+  G1-Abgleich: Code wie dort 225343006; die Abbildung unterscheidet sich (hier MII-Prozedur und QuestionnaireResponse,
+  dort Observation mit Komponenten und derivedFrom), ebenso die Komponenten-Codes der Dimensionen (siehe
+  value_set.notes); bei der Integration angleichen. DKG-Kennzahl 30 (DKG Datenblatt Lungenkrebszentren,
+  Anlage EB Version J2.1, Tabellenblatt KB_Lunge, KN 30; Nenner: Primärfälle Stadium IV und Patient:innen
+  mit neu aufgetretenem Rezidiv und/oder Fernmetastasen) beginnt bei der Diagnose und gehört nach Entscheidung
+  ergaenzungen-5 dorthin; deshalb hier nicht unter evidence. Ob Erfassungen bei neu aufgetretenem Rezidiv
+  oder Fernmetastasen im Verlauf über dieses Element zählen, bei der Freigabe klären.'
+- 'Schutzbedürftige Angabe (im Kandidaten nicht als sensibel markiert): Die Ergebnisse der psychischen
+  und spirituellen Dimension sind besonders schutzbedürftig; Einwilligung und Zugriffsregeln vor der Nutzung
+  festlegen (wie im G1-Element).'
+- 'Teilangabe: symptomAssessmentInstrument (Bestand; G2, hier hasPart). Der Gegenverweis isPartOf steht
+  in der Kopie symptomAssessmentInstrument unter entwuerfe/ergaenzungen.'
+- 'Abgeleitet, gehört in die Auswertungsschicht: Anteile nach QI 10 (MIDOS oder IPOS) und QI 4 (validiertes
+  Instrument in den letzten 72 Stunden vor dem Tod; braucht dateOfDeath) sowie DKG-Kennzahl 30.'
+- 'Ergebnis je Dimension und Informationsbedarf ohne Codes; Wertebereiche der Instrumente nennt die Quelle
+  nicht (Kandidat). Zuschnitt: Instrument, befragte Person und Ergebnis je Dimension sind Komponenten
+  (Grundsatzregel Zuschnitt der Gesamtprüfung vom 2026-12-04).'
+- 'Verwandt: oncologicalBaselineScreening (treatment, Sammelelement), distressThermometerScore (followup),
+  depressionScreening, anxietyScreening und spiritualNeedsAssessment (palliative) sowie socialSituation
+  (primarycare) als Ergebnisse einzelner Dimensionen; caregiverBurden (palliative) für die Angehörigen;
+  complexityLevel (palliative) nutzt das Ergebnis.'
+related_elements:
+- relation: hasPart
+  target: mihub.lung.palliative.symptomAssessmentInstrument.v0.1

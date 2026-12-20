@@ -1,0 +1,168 @@
+id: mihub.lung.palliative.dateOfDeath.v0.1
+uuid: df703d60-13b9-42a4-bdaf-d7791bf6aa23
+name: dateOfDeath
+label_de: Sterbedatum
+definition_de: Datum des Todes der Patient:in. Bezugspunkt für mehrere Qualitätsindikatoren der S3-Leitlinie
+  Palliativmedizin (Zeitfenster 72 Stunden und 14 Tage vor dem Tod).
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: stammdaten
+datatype: dateTime
+cardinality: 0..1
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '399753006'
+    display: Date of death
+  - system: loinc
+    code: 81954-0
+    display: Date of death [Date]
+  - system: loinc
+    code: 81956-5
+    display: Date and time of death [TimeStamp]
+  notes: 'Codes nur für eine Darstellung als eigene Observation (Observation.code): SNOMED 399753006 (observable
+    entity), LOINC 81954-0 für das taggenaue Datum, 81956-5 für Datum mit Uhrzeit. Im Regelfall steht
+    das Datum ohne Code in Patient.deceasedDateTime bzw. in Observation.effective[x] von mii-pr-onko-tod.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tod_Typ (Meldung Tod)
+  path: Meldung/Tod/Sterbedatum (Feld 20.1; Datum_Tag_genau_Typ, 1..1)
+  notes: oBDS 3.1.0 (XSD vom 14.10.2026); Feldnummer nach der oBDS-Feldliste (BAnz AT 12.07.2021 B4).
+    Taggenau, ohne Uhrzeit.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-person/StructureDefinition/Patient
+  resource: Patient
+  path: Patient.deceased[x]:deceasedDateTime
+  notes: MII KDS Basismodul Person 2026.0.1 (MII_PR_Person_Patient); deceased[x] Must Support.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tod
+  resource: Observation
+  path: Observation.effective[x] (dateTime, Kurzbeschreibung „Sterbedatum“)
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Tod); gemeinsam mit causeOfDeath.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-patient
+  resource: Patient
+  path: Patient.deceased[x]
+  notes: mCODE STU4 (4.0.0), CancerPatient; deceased[x] Must Support.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Patient
+  resource: Patient
+  path: Patient.deceasedDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Taggenaues Datum des Todes angeben (der oBDS verlangt ein exaktes Datum); für die 72-Stunden-Fenster
+  von QI 4 und QI 5 zusätzlich die Uhrzeit, soweit bekannt.
+care_process:
+  trigger: Tod der Patient:in bzw. Kenntnis des Todes (Meldeanlass Tod)
+  frequency_pattern: once
+  responsible_role: behandelnde Ärzt:in / Tumordokumentar:in
+  data_flows:
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: oBDS-Meldung Tod, Sterbedatum Pflichtangabe (20.1); Meldeanlass Tod in Sachsen nach SächsKRegG
+      § 2 Abs. 3 Nr. 7. Meldeanlässe nach Landesrecht; geprüft nur Sachsen (SächsKRegG).
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 24 Qualitätsindikatoren, Tab. 75 [Qualitätsindikator]
+    locator: 'QI 4: Symptomassessment in der Sterbephase, S. 639'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 24 Qualitätsindikatoren, Tab. 75 [Qualitätsindikator]
+    locator: 'QI 6: Beenden von tumorspezifischen Maßnahmen in der Sterbephase, S. 640'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 24 Qualitätsindikatoren, Tab. 75 [Qualitätsindikator]
+    locator: 'QI 11: Spezialisierte Palliativversorgung, S. 641–642'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste, Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: 'Feld 20.1 Sterbedatum [Pflichtangabe, XML-Schema 3.1.0: 1..1]'
+    locator: Feldseite feld/226
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    quote: Datum des Todes. … Ein exaktes (taggenaues) Datum ist anzugeben.
+    accessed: '2026-12-04'
+  - source: andere
+    version: MII Kerndatensatz Modul Onkologie, 2026.0.3 (Paket-Registry „latest“; daneben 2027.0.0-ballot.1)
+    section: Profil mii-pr-onko-tod [Profil (FHIR)]
+    locator: StructureDefinition.description
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://packages.simplifier.net/de.medizininformatikinitiative.kerndatensatz.onkologie/2026.0.3
+    quote: Tumorbedingter Tod
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Sterbedatum
+  - Qualitätsindikator
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat dateOfDeath, Batch 14; Teile 04 Nr.
+      44, 07 Nr. 38)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Folgerungen aus der Gesamtprüfung
+      (Seitenangabe der Fundstelle QI 11 auf S. 641–642 angeglichen, wie im Prüfvermerk der Quellen-Extraktion
+      korrigiert)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n9.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 5 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md; docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- Das taggenaue oBDS-Datum reicht für die 72-Stunden-Fenster von QI 4 und QI 5 nur näherungsweise; die
+  Uhrzeit ist nur dort verfügbar, wo sie dokumentiert wird.
+- 'Abgeleitet aus dem Sterbedatum, gehört in die Auswertungsschicht: QI 4, 5, 6 und 11 der S3-LL Palliativmedizin,
+  30-Tage-Letalität (DKG-Kennzahl 14), Überlebenszeit, Tage zwischen Diagnose und Tod.'
+- Abgleich mit vitalStatus (Entwurf der Gruppe n10) und causeOfDeath.
+- Meldeanlässe nach Landesrecht; geprüft nur Sachsen (SächsKRegG).
+- Fachliche Passung der Profile (Patient, mii-pr-onko-tod) nicht geprüft.

@@ -1,0 +1,152 @@
+id: mihub.lung.diagnostics.cancerRegistryPatientInformation.v0.1
+uuid: 5c96140d-70a0-4a6c-b52d-4ced6402df86
+name: cancerRegistryPatientInformation
+label_de: Information der Patient:in über die Krebsregistermeldung und Widerspruch
+definition_de: Angabe, ob die Patient:in über die Meldung an das Krebsregister informiert wurde und ob
+  sie der Speicherung ihrer Identitätsdaten widersprochen hat. Ein Widerspruch ist mit jeder Meldung an
+  das Register zu übermitteln.
+phase: diagnostics
+tumor_entity:
+- lung_cancer_any
+category: administrativ
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  codings:
+  - system: local-no-standard-binding
+    code: I
+    display: Patientin/Patient wurde informiert und hat nicht widersprochen
+  - system: local-no-standard-binding
+    code: A
+    display: 'Ausnahme: Patientenunterrichtung entfallen wegen möglicher gesundheitlicher Nachteile'
+  - system: local-no-standard-binding
+    code: D
+    display: Meldung von Ärzten ohne unmittelbaren Patientenkontakt
+  - system: local-no-standard-binding
+    code: W
+    display: Patientin/Patient hat der personenbezogenen Speicherung widersprochen
+  - system: local-no-standard-binding
+    code: V
+    display: Verstorben
+  notes: Werte nach oBDS Feld 1.1 bzw. XML-Schema 3.1.0 (Meldebegruendung_Typ), Anzeigetexte aus dem Schema.
+    E (Einwilligung für nicht meldepflichtige Meldeanlässe, derzeit nur Niedersachsen) ist im Schema 3.1.0
+    kein Wert der Meldebegründung, sondern das eigene Element Einwilligung_nicht_meldepflichtig (J/N)
+    und deshalb nicht gelistet. Für diese Meldebegründungen gibt es keinen Code in SNOMED CT oder LOINC.
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Meldung
+  path: oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/Meldebegruendung (Feld 1.1, 1..1); oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/Einwilligung_nicht_meldepflichtig
+    (J/N, 0..1)
+  notes: oBDS-XML-Schema 3.1.0 (14.10.2026).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Consent
+  resource: Consent
+  path: Consent.status; Consent.provision.type (deny bei Widerspruch); Consent.dateTime; Consent.provision.purpose
+    (Krebsregistermeldung)
+  notes: FHIR R4 (4.0.1). Abbildung als Consent ist ein Vorschlag; kein MII-Profil für den Registerwiderspruch.
+instruction_de: Bei jeder Meldung an das Krebsregister angeben, ob die Patient:in über die Meldung informiert
+  wurde und nicht widersprochen hat (I), die Unterrichtung wegen möglicher gesundheitlicher Nachteile
+  entfallen ist (A), ohne unmittelbaren Patientenkontakt gemeldet wird (D), der personenbezogenen Speicherung
+  widersprochen hat (W) oder verstorben ist (V). Der Status wird je Meldung geführt (wie oBDS Feld 1.1);
+  hat die Patient:in einmal widersprochen, in jeder weiteren Meldung W angeben. Ein Widerspruch ist mit
+  der Meldung an das Register zu übermitteln (SächsKRegG § 9 Abs. 1).
+constraints_de: Betrifft nur die Registermeldung, nicht die Einwilligung in die Behandlung oder in die
+  Datennutzung eines Screeningprogramms.
+care_process:
+  trigger: jede Meldung an das klinische Krebsregister
+  frequency_pattern: per-event
+  responsible_role: meldende Ärzt:in; Tumordokumentar:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    mandatory: true
+    notes: oBDS Feld 1.1, Pflichtangabe je Meldung.
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: Widerspruch mit der Meldung übermitteln (SächsKRegG § 9 Abs. 1). Meldeanlässe nach Landesrecht;
+      geprüft nur Sachsen (SächsKRegG).
+evidence:
+  guideline_references:
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste, Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: 'Feld 1.1 Meldebegründung [Pflichtangabe, XML-Schema 3.1.0: 1..1]'
+    locator: Feldseite feld/120
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    quote: Widerspruch/Einwilligung des Patienten … W = Patient hat der personenbezogenen Speicherung
+      widersprochen
+    accessed: '2026-12-04'
+  - source: andere
+    version: Sächsisches Krebsregistergesetz (SächsKRegG) vom 13.06.2024, Fassung gültig ab 29.06.2024
+      (revosax, keine spätere Fassung)
+    section: § 9 Abs. 1 Satz 1–2 [Gesetz (Landesrecht)]
+    locator: § 9 Absatz 1
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.revosax.sachsen.de/vorschrift/20859-Saechsisches-Krebsregistergesetz
+    quote: Die Patientin oder der Patient kann der Verarbeitung von Identitätsdaten nach Maßgabe von Absatz
+      2 unter Angabe von Familiennamen, Vornamen, Geburtsdatum und Anschrift formlos widersprechen. …
+      Der Widerspruch ist vom Leistungserbringer im Rahmen der Meldung dem Krebsregister zu übermitteln.
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Krebsregister
+  - Widerspruch
+  - Patienteninformation
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat cancerRegistryPatientInformation,
+      Batch 21; Teile 07 (Nr. 2))
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Status je Meldung, Widerspruch in Folgemeldungen; r3-9)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- Meldeanlässe nach Landesrecht; geprüft nur Sachsen (SächsKRegG). Auch Informations- und Widerspruchsregeln
+  stehen im Landesrecht.
+- 'Korrektur gegenüber dem Kandidaten: E ist im XML-Schema 3.1.0 kein Wert der Meldebegründung, sondern
+  das eigene Element Einwilligung_nicht_meldepflichtig (nur Niedersachsen).'
+- Je Meldung geführt nach Entscheidung r3-9 a) der Gesamtprüfung (2026-12-04), wie im oBDS; ein einmal
+  erklärter Widerspruch gilt laut SächsKRegG § 9 Abs. 1 auch für spätere Meldungen und ergibt sich aus
+  der ersten Meldung mit W.
+- 'Codes offen: keine Standardcodes; die Werte sind lokal nach oBDS kodiert.'
+- 'Verwandt: treatmentInformedConsent (treatment, Entwurf einer anderen Gruppe) und screeningDataUseConsent
+  (Screening-Entwurf, nicht im Katalog; Krebsregisterabgleich des Screeningprogramms, anderer Zweck).'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.cancerRegistryNotification.v0.1

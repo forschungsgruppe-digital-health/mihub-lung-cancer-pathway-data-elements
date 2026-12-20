@@ -1,0 +1,224 @@
+id: mihub.lung.diagnostics.distantMetastasisSite.v0.1
+uuid: cc28ef1d-ac1d-4d0f-b771-256274941685
+name: distantMetastasisSite
+label_de: Lokalisation der Fernmetastasen
+definition_de: Alle Lokalisationen der Fernmetastasen, je Lokalisation mit der Angabe, ob eine einzelne
+  oder mehrere Metastasen vorliegen.
+phase: diagnostics
+tumor_entity:
+- lung_cancer_any
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  standard_binding_status: mapped
+  notes: 'Element-Code (Observation.code): SNOMED CT 385421009 „Site of distant metastasis“ (Pattern im
+    MII-Profil Fernmetastasen), alternativ LOINC 21920-4. Lokalisationen nach oBDS 11.1 bzw. MII-CodeSystem
+    mii-cs-onko-fernmetastasen; SNOMED-Entsprechung laut MII-ConceptMap mii-cm-onko-fernmetastasen-sct:
+    PUL = 258332000, OSS = 258333005, HEP = 258334004, BRA = 313367003, LYM = 258336002, MAR = 14016003
+    (Bone marrow structure), PLE = 258337006, PER = 258338001, ADR = 258339009, SKI = 258340006, OTH =
+    258348004 (Notationen der Hierarchie 258331007 „Anatomical site notations for tumor staging“); GEN
+    (generalisierte Metastasierung, nur oBDS und MII, nicht in der Leitlinie) = 405843009. Je Lokalisation:
+    einzelne Metastase = 50607009 „Singular“, mehrere = 255204007 „Multiple“ (Qualifier). Eine Zählgröße
+    (z. B. 252105006 „Number of metastases“) ist nicht Teil des Elements.'
+  codings:
+  - system: snomed-ct
+    code: '385421009'
+    display: Site of distant metastasis
+  - system: loinc
+    code: 21920-4
+    display: Site of distant metastasis Cancer
+  - system: snomed-ct
+    code: '258332000'
+    display: PUL
+  - system: snomed-ct
+    code: '258333005'
+    display: OSS
+  - system: snomed-ct
+    code: '258334004'
+    display: HEP
+  - system: snomed-ct
+    code: '313367003'
+    display: BRA - tumor site notation
+  - system: snomed-ct
+    code: '258336002'
+    display: LYM
+  - system: snomed-ct
+    code: '14016003'
+    display: Bone marrow structure
+  - system: snomed-ct
+    code: '258337006'
+    display: PLE
+  - system: snomed-ct
+    code: '258338001'
+    display: PER
+  - system: snomed-ct
+    code: '258339009'
+    display: ADR
+  - system: snomed-ct
+    code: '258340006'
+    display: SKI
+  - system: snomed-ct
+    code: '258348004'
+    display: OTH
+  - system: snomed-ct
+    code: '405843009'
+    display: Widespread metastatic malignant neoplastic disease
+  - system: snomed-ct
+    code: '50607009'
+    display: Singular
+  - system: snomed-ct
+    code: '255204007'
+    display: Multiple
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Meldung/Diagnose (Menge_FM_Typ)
+  path: Meldung/Diagnose/Menge_FM/Fernmetastase/Lokalisation (11.1); Meldung/Diagnose/Menge_FM/Fernmetastase/Diagnosedatum
+    (11.2)
+  notes: 'Pflichtmeldung nach § 65c SGB V. Wertebereich laut XSD 3.1.0: PUL, OSS, HEP, BRA, LYM, MAR,
+    PLE, PER, ADR, SKI, OTH, GEN; je Lokalisation ein Eintrag Fernmetastase. Eine Angabe einzeln/mehrere
+    sieht der oBDS nicht vor. Dieselbe Struktur steht in Verlauf/Menge_FM (Nachsorge).'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-fernmetastasen
+  resource: Observation
+  path: Observation.valueCodeableConcept (REQUIRED mii-vs-onko-fernmetastasen); Observation.effectiveDateTime
+    (1..1); Observation.focus → mii-pr-onko-diagnose-primaertumor
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Fernmetastasen). Observation.code Pattern SNOMED 385421009;
+    eine Observation je Lokalisation; Werte als oBDS-Kürzel im MII-CodeSystem, SNOMED-Entsprechung über
+    mii-cm-onko-fernmetastasen-sct. Für einzeln/mehrere hat das Profil kein Element (Abbildung offen).
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-secondary-cancer-condition
+  resource: Condition (SecondaryCancerCondition)
+  path: Condition.bodySite (extensible mcode-cancer-body-location-vs); Condition.code (extensible mcode-secondary-cancer-disorder-vs);
+    Condition.extension:relatedPrimaryCancerCondition
+  notes: mCODE STU4 (4.0.0). Je Lokalisation eine Condition; die Lokalisations-Codes liegen als Körperstrukturen
+    (is-a 123037004) im bodySite-ValueSet.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept (Lokalisation); Observation.component (einzeln/mehrere)
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Beim Staging jede Lokalisation mit Fernmetastasen einzeln erfassen, jeweils mit der Angabe,
+  ob eine einzelne oder mehrere Metastasen vorliegen. Grundlage ist das abgeschlossene Staging (Bildgebung,
+  ggf. histologische oder zytologische Sicherung) mit dem Datum der Sicherung. Lokalisationen nach der
+  oBDS-Liste; nicht gelistete Organe als OTH. Ohne Fernmetastasen kein Eintrag (M0 steht in clinicalTnmClassification).
+constraints_de: Regionäre Lymphknoten (N-Kategorie) sind keine Fernmetastasen; LYM meint nicht-regionäre
+  Lymphknoten. Neue Fernmetastasen in der Nachsorge erfasst recurrenceOrSecondPrimary.
+care_process:
+  trigger: Abschluss des Stagings bei Erstdiagnose, vor der Therapieentscheidung
+  frequency_pattern: once je Staging bei Erstdiagnose
+  responsible_role: Radiolog:in / Onkolog:in / Tumordokumentation
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: Diagnosemeldung mit Fernmetastasen (oBDS 11.1, 11.2)
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: Meldung nach § 65c SGB V (oBDS Diagnose/Menge_FM)
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.5.1.1.4, Erläuterung zu Tab. 25
+    locator: S. 159
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: ist es wichtig, alle Lokalisationen der Fernmetastasierung zu dokumentieren und anzugeben,
+      ob nur eine einzige Lokalisation oder multiple Lokalisationen befallen sind
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.5.1, Hintergrund zu Empf. 6.45
+    locator: S. 148
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: 'M: beschreibt den Fernmetastasen-Status'
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: Kap. 5.2.1 Erstdiagnose
+    locator: Absatz vor Tabelle 3; Druckfassung S. 12
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    quote: Die häufigsten Lokalisationen sind Lymphknoten, ipsi- oder kontralaterale Lunge, Skelett, Leber,
+      Nebennieren und ZNS.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Staging
+  - Fernmetastasen
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat distantMetastasisSite, Batch 2; Teile
+      01 Nr. 54, 02 Nr. 15, 05 Nr. 15)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Abgrenzung zu oligometastaticBurden; drei Fundstellen zur Oligometastasierung nach oligometastaticDiseaseStatus
+      verschoben; Hinweis zu Hirnmetastasen)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 16 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n2.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 6 Fundstellen, davon 6 mit wörtlichem Zitat; nach der Gesamtprüfung 3 (Statement 8.152, Empf.
+      8.154 und Hintergrund zur EORTC-Definition nach oligometastaticDiseaseStatus verschoben)
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md
+issues:
+- Die Leitlinie (Kap. 6.5.1.1.4, S. 159) verlangt alle Lokalisationen und die Angabe, ob eine oder mehrere
+  Lokalisationen befallen sind (aus der Liste ableitbar). Für M1b, M1c1 und M1c2 (TNM 9) ist zusätzlich
+  je Organsystem „einzeln/mehrere“ nötig; die Definition nimmt beides auf. Wertebereich bestätigen.
+- Weder oBDS (11.1) noch das MII-Profil Fernmetastasen tragen die Angabe einzeln/mehrere; Abbildung offen.
+- GEN (generalisierte Metastasierung) aus oBDS und MII zusätzlich aufgenommen; die Leitlinie nennt den
+  Wert nicht.
+- 'Verwandt: recurrenceOrSecondPrimary (neue Fernmetastasen in der Nachsorge), currentTumorStatus (nur
+  Kategorie ohne Ort), brainMriFinding (Hirnmetastasen in der Nachsorge).'
+- 'Abgrenzung nach der Gesamtprüfung (r2-2 a, r3-2 a): die Lokalisation steht nur in diesem Element; oligometastaticBurden
+  führt nur Zahl und größten Durchmesser der Metastasen, oligometastaticDiseaseStatus den Status.'
+- 'Die Lokalisation steuert mehrere Therapieentscheidungen (Onkopedia NSCLC: Hirn- und Nebennierenmetastasen
+  Kap. 6.3.4/6.3.6, Knochenmetastasen Kap. 6.3.3, Lebermetastasen Kap. 6.1.6.2.2.1.2.1); diese Fundstellen
+  sind im Element nicht einzeln zitiert.'
+- 'Fundstellen zur Oligometastasierung aus dem Element genommen (Regel Fundstellen ohne umgesetzte Angabe;
+  sie stützen Status und Zahl, nicht die Lokalisation) und nach oligometastaticDiseaseStatus übernommen:
+  S3-LL Lungenkarzinom 5.1, Kap. 8.6.14, Statement 8.152 (S. 389), Empf. 8.154 (S. 389) und Hintergrund
+  zur Definition nach EORTC-Konsens (S. 393).'
+- Anzahl und Symptomatik der Hirnmetastasen (Kandidat brainMetastasisStatus) sind zurückgestellt (Gesamtprüfung,
+  ergaenzungen-12 c); BRA mit der Angabe einzeln/mehrere deckt die Anzahl teilweise ab.
+related_elements: []

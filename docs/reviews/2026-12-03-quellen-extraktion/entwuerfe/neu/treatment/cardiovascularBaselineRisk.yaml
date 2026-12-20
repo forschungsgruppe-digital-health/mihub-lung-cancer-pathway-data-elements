@@ -1,0 +1,129 @@
+id: mihub.lung.treatment.cardiovascularBaselineRisk.v0.1
+uuid: d368bcea-a325-4bde-bc63-04b76fb8214f
+name: cardiovascularBaselineRisk
+label_de: Kardiovaskuläre Basis-Risikobewertung vor kardiotoxischer Tumortherapie
+definition_de: Einstufung des kardiovaskulären Risikos vor Beginn einer möglicherweise kardiotoxischen
+  Tumortherapie in drei Stufen (gering, mäßig, hoch/sehr hoch), gestützt auf Anamnese, Untersuchung, 12-Kanal-EKG
+  und Labor.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '827181004'
+    display: Risk of cardiovascular disease
+  - system: snomed-ct
+    code: '441829007'
+    display: Assessment for risk of cardiovascular disease
+  - system: snomed-ct
+    code: '723505004'
+    display: Low risk
+  - system: snomed-ct
+    code: '25594002'
+    display: Moderate risk of
+  - system: snomed-ct
+    code: '723509005'
+    display: High risk
+  notes: 'Frage: 827181004 Risk of cardiovascular disease (Observable, Observation.code); Prozedur 441829007
+    Assessment for risk of cardiovascular disease. Werte: gering = 723505004 Low risk, mäßig = 25594002
+    Moderate risk of, hoch/sehr hoch = 723509005 High risk. Für „mäßig“ gibt es neben Low/High risk kein
+    Konzept derselben Hierarchie (25594002 gehört zu „Risk of“); „sehr hoch“ ist nicht eigens kodiert.
+    Die Konzepte meinen das kardiovaskuläre Risiko allgemein, nicht ausdrücklich das Risiko einer Kardiotoxizität.
+    Für den HFA-ICOS-Risikoscore gibt es keinen Code (Suche „HFA-ICOS“, „Heart Failure Association“, „cardio-oncology“;
+    SNOMED CT International 20260701, LOINC 2.83; 2026-12-04). Datentyp CodeableConcept mit Bindung extensible
+    nach der Regel „code-Bindung“ der Gesamtprüfung (2026-12-04); vorher code mit Bindung preferred.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code (SNOMED 827181004); Observation.valueCodeableConcept (Risikostufe); Observation.method
+    (Instrument, z. B. HFA-ICOS)
+  notes: FHIR R4 (4.0.1), ohne Profil; alternativ RiskAssessment.prediction.qualitativeRisk. Kein Profil
+    in MII KDS Onkologie 2026.0.3 oder mCODE STU4; kein Feld im oBDS 3.1.0.
+instruction_de: Vor Beginn einer möglicherweise kardiotoxischen Tumortherapie die Risikostufe aus Anamnese,
+  Untersuchung, 12-Kanal-EKG und Labor festlegen; ein verwendetes Instrument (z. B. HFA-ICOS-Risikoscore)
+  mit angeben.
+constraints_de: Nur vor potentiell kardiotoxischer Tumortherapie.
+care_process:
+  trigger: Vor Beginn einer potentiell kardiotoxischen Tumortherapie
+  frequency_pattern: once-per-line
+  responsible_role: Onkolog:in, ggf. Kardiolog:in
+evidence:
+  guideline_references:
+  - source: andere
+    version: S3-LL Supportive Therapie bei onkologischen PatientInnen, Version 2.1 (Juni 2026, AWMF 032-054OL)
+    section: Empf. 14.2 (evidenzbasiert, neu 2025, Starker Konsens)
+    locator: Kap. 14 Kardiotoxizität, S. 767
+    recommendation_grade: A
+    evidence_level: '4'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie
+    quote: Vor Beginn einer potentiell kardiotoxischen Tumortherapie soll eine Basis-Risikobewertung erfolgen,
+      die eine Stratifizierung der Patient*innen in geringes, mäßiges oder hohes/sehr hohes kardiovaskulärem
+      Risiko ermöglicht.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Kardiotoxizität
+  - Risikobewertung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat cardiovascularBaselineRisk, Batch
+      9; Teile 03 Nr. 40)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Datentyp CodeableConcept nach der Regel code-Bindung; Verweis auf systemicTherapyRegimenTreatment,
+      r4-1; Hinweis zur Kardinalität)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 5 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n7.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstellen, davon 1 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md
+issues:
+- Der Nenner von QI 5 der Quelle beschränkt sich auf Anthrazyklintherapien, beim Lungenkarzinom nur eine
+  Option der Zweitlinie beim SCLC (Lungenleitlinie Empf. 9.24, Grad 0). Einschlägig bleibt die Empfehlung
+  über Immuncheckpoint-Inhibitoren (Kap. 14.1.1.9, Myokarditis) und EGFR-Inhibitoren (Kap. 14.1.1.7).
+  Empf. 14.3 (EK, S. 767) nennt als Basisdiagnostik u. a. das 12-Kanal-EKG.
+- 'Zusatzfundstelle ESMO (Teil 08 Nr. 15: EKG vor zielgerichteter Therapie mit kardialem Risiko) steht
+  nur im Bericht, nicht in den Referenzen des Kandidaten; nicht übernommen.'
+- 'Verwandt: preoperativeCardiacAssessment (Kandidat der Quellen-Extraktion, vor Operation; Batch 17,
+  zurückgestellt nach Entscheidung 10).'
+- 'Codes: „mäßig“ nur über 25594002 Moderate risk of (andere Hierarchie); „sehr hoch“ nicht eigens kodiert.'
+- 'Lesart der Kardinalität je Linie/Serie: GLOSSARY §21, eigene Freigabe offen'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

@@ -1,0 +1,125 @@
+id: mihub.lung.diagnostics.oligometastaticBurden.v0.1
+uuid: 3de7f6be-23fd-4ae0-ad29-7460367ff9e6
+name: oligometastaticBurden
+label_de: Ausmaß der Oligometastasierung (Zahl der Herde, größter Durchmesser)
+definition_de: 'Für die prätherapeutische Tumorkonferenz bei oligometastasiertem NSCLC: Zahl der Metastasenherde
+  und größter Durchmesser der Organmetastasen. Die Lokalisation der Herde steht in distantMetastasisSite.'
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: befund
+datatype: integer
+cardinality: 0..1
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Hauptwert: Zahl der Metastasenherde (Observation.code 252105006, valueInteger), im Kontext 1255358009
+    (oligometastasierte Erkrankung). Komponente: größter Durchmesser 396790006 (Quantity, UCUM mm). Die
+    Lokalisation (385421009, oBDS 11.1) ist nach Entscheidung r2-2/r3-2 a) der Gesamtprüfung nicht mehr
+    Komponente; sie steht in distantMetastasisSite.'
+  codings:
+  - system: snomed-ct
+    code: '252105006'
+    display: Number of metastases
+  - system: snomed-ct
+    code: '1255358009'
+    display: Oligometastatic malignant neoplasm
+  - system: snomed-ct
+    code: '396790006'
+    display: Tumor size, largest metastasis, greatest dimension
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueInteger (Zahl der Herde); Observation.component (größter Durchmesser als valueQuantity
+    in mm); Observation.effectiveDateTime
+  notes: 'FHIR R4 (4.0.1), ohne Profil. Kein Ziel in oBDS 3.1.0 und MII KDS Onkologie 2026.0.3: beide
+    führen nur die Lokalisation je Fernmetastase (oBDS 11.1, mii-pr-onko-fernmetastasen), siehe distantMetastasisSite.'
+instruction_de: Vor der prätherapeutischen Tumorkonferenz bei oligometastasiertem NSCLC die Zahl der Metastasenherde
+  als ganze Zahl erfassen und für Organmetastasen den größten Durchmesser in mm. Die Lokalisation je Herd
+  in distantMetastasisSite erfassen.
+constraints_de: Nur bei oligometastasiertem NSCLC. Der Status Oligometastasierung (oligometastaticDiseaseStatus)
+  und die Lokalisation der Fernmetastasen (distantMetastasisSite) sind nicht Teil des Elements.
+care_process:
+  trigger: Prätherapeutische Tumorkonferenz bei oligometastasiertem NSCLC
+  frequency_pattern: once vor der Therapieentscheidung
+  responsible_role: Tumorkonferenz / Radiolog:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    mandatory: true
+    notes: Anforderung des DKG-Erhebungsbogens (EB 1.2.5); Pflicht nur für zertifizierte Lungenkrebszentren
+evidence:
+  guideline_references:
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: Kap. 1.2.5 Oligometastasierung bei NSCLC [Anforderung („muss“ / „ist zu dokumentieren“)]
+    locator: EB 1.2.5
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: 'Für oligometastasierte Pat. muss als Information für die prätherapeutische TK zur Verfügung
+      stehen: Zahl der Metastasenherde Metastasenlokalisation Größter Durchmesser der Organmetastasen'
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Oligometastasierung
+  - Tumorkonferenz
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat oligometastaticBurden, Batch 3; Teile
+      07 Nr. 6)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Lokalisation entfernt, nur Zahl und größter Durchmesser; r2-2, r3-2)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 4 Codes geprüft, Anzeigetexte vom Server übernommen; nach der Gesamtprüfung 3 (385421009 gestrichen,
+      r2-2, r3-2)
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n3.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstellen, davon 1 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'Datentyp: die Quelle verlangt Zahl, Lokalisation und größten Durchmesser; der Entwurf führt die Zahl
+  als Hauptwert und den Durchmesser als Komponente. Die Anforderung des EB 1.2.5 erfüllen dieses Element
+  und distantMetastasisSite zusammen.'
+- 'Abgrenzung nach Entscheidung r2-2 a) und r3-2 a) der Gesamtprüfung (2026-12-04): Status in oligometastaticDiseaseStatus,
+  Orte nur in distantMetastasisSite, hier nur Zahl und größter Durchmesser; Lokalisationscode 385421009
+  und die beiden Lokalisations-Mappings (oBDS 11.1, mii-pr-onko-fernmetastasen) entfernt.'
+- Die Definition der Oligometastasierung im EB stützt sich noch auf S3-LL Version 2.0 (Empf. 8.135) und
+  UICC 8. Auflage; Abgleich mit S3-LL 5.1 und TNM 9 offen.
+- Der oBDS führt nur die Lokalisation (Feld 11.1, siehe distantMetastasisSite), keine Zahl und keinen
+  Durchmesser.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.oligometastaticDiseaseStatus.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.distantMetastasisSite.v0.1

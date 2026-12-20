@@ -1,0 +1,176 @@
+id: mihub.lung.diagnostics.sclcDiseaseExtent.v0.1
+uuid: 6fff2a53-3d09-4916-81b4-81fcc06542d6
+name: sclcDiseaseExtent
+label_de: SCLC-Ausbreitung nach VALG (Very Limited / Limited / Extensive Disease)
+definition_de: Einteilung der Tumorausbreitung des kleinzelligen Lungenkarzinoms nach der VALG-Systematik.
+  Sie steuert die stadienbezogenen Therapieempfehlungen der Leitlinie und die Nenner der Qualitätsindikatoren
+  8 und 15.
+phase: diagnostics
+tumor_entity:
+- SCLC
+category: befund
+datatype: code
+cardinality: 0..1
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Kein SNOMED-CT- oder LOINC-Code für die VALG-Stadien (Suche „limited stage“, „limited disease“,
+    „extensive disease“, „very limited“, „Veterans“; SNOMED CT International 20260701, LOINC 2.83; 2026-12-04).
+    Teilentsprechung nur für ED: 683991000119103 „Extensive stage primary small cell carcinoma of lung“
+    (Diagnose, kein Stadienwert; kein Gegenstück für LD und VLD), daher nicht als Wert übernommen. Die
+    Klassifikation selbst führt die MII als NCIt C141685 „Veterans Administration Lung Study Group Clinical
+    Classification“ (mii-vs-onko-weitere-klassifikationen; NCIt ist im Katalog kein geführtes Codesystem).
+    Projekt-lokale Codes.'
+  codings:
+  - system: local-no-standard-binding
+    code: VLD
+    display: Very Limited Disease (UICC T1–2 N0–1 M0)
+  - system: local-no-standard-binding
+    code: LD
+    display: Limited Disease (UICC T3–4 N0–1 M0 sowie T1–4 N2–3 M0)
+  - system: local-no-standard-binding
+    code: ED
+    display: Extensive Disease (UICC M1)
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Meldung/Diagnose (Menge_Weitere_Klassifikation_Typ)
+  path: 'Meldung/Diagnose/Menge_Weitere_Klassifikation/Weitere_Klassifikation: Datum (9.1), Name (9.2,
+    z. B. „VALG“), Stadium (9.3: VLD, LD, ED)'
+  notes: Optionale Angabe; Name und Stadium sind Freitext, eine Werteliste für VALG gibt es nicht. Die
+    Begriffe „limited disease“ und „extensive disease“ kommen im Schema 3.1.0 nicht vor (Textsuche 2026-12-03).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-weitere-klassifikationen
+  resource: Observation
+  path: 'Observation.code.coding (preferred mii-vs-onko-weitere-klassifikationen: NCIt C141685) und Observation.code.text
+    (1..1); Observation.valueCodeableConcept (Text bzw. lokaler Code); Observation.focus → Primärtumor'
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Weitere_Klassifikationen). Die Ausprägungen VLD/LD/ED
+    stehen nicht in mii-vs-onko-weitere-klassifikationen-auspraegungen (Bindung preferred).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: 'Bei SCLC nach abgeschlossenem Staging zusätzlich zur TNM-Klassifikation erfassen; die
+  Therapieempfehlungen beruhen in der Regel auf der VALG-Einteilung. Zuordnung nach Onkopedia SCLC Tab.
+  6: VLD = UICC T1–2 N0–1 M0; LD = T3–4 N0–1 M0 sowie T1–4 N2–3 M0; ED = M1.'
+constraints_de: Aus der TNM-Klassifikation ableitbar; bei Widerspruch gilt die TNM-Klassifikation (Empf.
+  9.1). Supraklavikuläre Lymphknoten und maligner Pleuraerguss werden von einigen Gruppen der Extensive
+  Disease zugerechnet; die Erfassungsregel ist offen.
+care_process:
+  trigger: Abschluss des Stagings bei Erstdiagnose SCLC
+  frequency_pattern: once
+  responsible_role: Onkolog:in / Tumorkonferenz
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Empf. 9.1 (konsensbasiert, geprüft 2026, Starker Konsens)
+    locator: Kap. 9.2, S. 410
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Die Klassifikation der Tumorausbreitung des SCLC sollte nach TNM-Merkmalen und dem aktuellen
+      Stagingsystem der UICC erfolgen.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 9.2 Prognoseparameter, Hintergrundtext (Definition LD/ED/VLD)
+    locator: S. 411
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Nahezu alle bisher publizierten Daten basieren auf der VALG (Veterans Administration Lung Cancer
+      Study Group)-Unterscheidung in limited und extensive disease. … Den nachfolgenden Therapieempfehlungen
+      liegen daher in der Regel die Stadien der VALG zugrunde.
+    accessed: '2026-12-03'
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    section: Kap. 6.1.1 Erstlinientherapie
+    locator: erster Absatz; Druckfassung S. 16
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    quote: Die herkömmliche Einteilung in Very Limited, Limited und Extensive Disease (VLD, LD und ED)
+      wird bei der Beschreibung der Therapieoptionen jedoch weitergeführt
+    accessed: '2026-12-03'
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    section: Kap. 5.3.2 Stadien
+    locator: Tabellen 5 und 6; Druckfassung S. 15
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    quote: Die Zuordnung von TNM-Merkmalen zur Klassifikation der Veterans Administration Lung Study ist
+      in Tabelle 6 zusammengefasst.
+    accessed: '2026-12-03'
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste; Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: Feld 9.2 Hämatoonkologische und sonstige Klassifikationen Name
+    locator: Feldseite feld/183
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    quote: Name der hämatologischen oder sonstigen Klassifikation. Art der Klassifikation. … Klinisch
+      relevante Klassifikationen, die nicht in vorhandenen Klassifikationen im Basisdatensatz und in den
+      Modulen enthalten sind.
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Staging
+  - SCLC
+  - VALG
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat sclcDiseaseExtent, Batch 2; Teile
+      03 Nr. 1, 05 Nr. 14, 07 Nr. 41)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: keine Standardcodes; 3 lokale Codes (local-no-standard-binding) nicht prüfbar; Suche nach
+      Standardcodes am Server ohne passenden Treffer
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n2.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 5 Fundstellen, davon 5 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'Codes offen: kein Standardcode für VLD, LD und ED (lokale Codes).'
+- Erfassungsregel für supraklavikuläre Lymphknoten und malignen Pleuraerguss (Fußnote der Quelle) fehlt.
+- Die Definition nennt die Nenner von QI 8 und QI 15; diese Fundstellen stehen nicht in den Referenzen
+  des Kandidaten und sind vor Aufnahme zu ergänzen.
+- Aus clinicalTnmClassification ableitbar; die Leitlinien führen die Einteilung aber als eigene Größe,
+  und Befunde sowie Tumorkonferenz-Protokolle nennen sie meist direkt.
+- Der Bestand nutzt LD und ED bereits als Bedingung in mihub.lung.followup.prophylacticCranialIrradiationStatus.v0.1,
+  führt aber kein Element dafür.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.clinicalTnmClassification.v0.1

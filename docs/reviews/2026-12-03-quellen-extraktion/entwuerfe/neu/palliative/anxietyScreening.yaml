@@ -1,0 +1,202 @@
+id: mihub.lung.palliative.anxietyScreening.v0.1
+uuid: f276985b-460c-4775-b945-e987cdbf8bca
+name: anxietyScreening
+label_de: Angst-Screening – Instrument und Ergebnis
+definition_de: 'Ergebnis eines Screenings auf Angst mit einem validierten Instrument (z. B. GAD-2, MIDOS,
+  IPOS, HADS-A) oder, wenn keine Selbstauskunft möglich ist, der Einschätzung des multiprofessionellen
+  Teams an nonverbalen Zeichen unter Einbezug der Angehörigen: Instrument bzw. Art der Einschätzung und
+  Ergebnis (auffällig oder unauffällig, mit Score bzw. Ausprägung).'
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '710841007'
+    display: Assessment of anxiety
+  - system: snomed-ct
+    code: '1365853008'
+    display: Generalized Anxiety Disorder 2 item scale
+  - system: snomed-ct
+    code: '1365837005'
+    display: Generalized Anxiety Disorder 2 item score
+  - system: snomed-ct
+    code: '273524006'
+    display: Hospital anxiety and depression scale
+  - system: snomed-ct
+    code: '401319005'
+    display: 'HAD scale: anxiety score'
+  - system: snomed-ct
+    code: '718975008'
+    display: Integrated Palliative care Outcome Scale Patient Version (1 week recall period)
+  - system: snomed-ct
+    code: '718973001'
+    display: Integrated Palliative care Outcome Scale Patient Version (3 day recall period)
+  - system: snomed-ct
+    code: '405051006'
+    display: Level of anxiety
+  - system: snomed-ct
+    code: '263654008'
+    display: Abnormal
+  - system: snomed-ct
+    code: '17621005'
+    display: Normal
+  - system: snomed-ct
+    code: '260413007'
+    display: None
+  - system: snomed-ct
+    code: '255604002'
+    display: Mild
+  - system: snomed-ct
+    code: '6736007'
+    display: Moderate severity
+  - system: snomed-ct
+    code: '24484000'
+    display: Severe
+  notes: 'Screening (Observation.code): 710841007 Assessment of anxiety (procedure); kein instrumentenneutraler
+    Beobachtungscode. Ergebnis (Wert): auffällig = 263654008 Abnormal, unauffällig = 17621005 Normal (wie
+    depressionScreening; Vorschlag, nicht aus der Quelle). Instrument (Observation.method): GAD-2 = 1365853008
+    (assessment scale), HADS = 273524006, IPOS = 718975008 bzw. 718973001 (Patientenversion; für die Fremdeinschätzung
+    die Staff-Versionen 718967002 und 718971004), MIDOS 2 ohne Code (lokaler Platzhalter MIDOS2 wie in
+    symptomAssessmentInstrument). Score als Komponente: GAD-2 = 1365837005 (zwei Fragen je 0–3, Tab. 48),
+    HADS-A = 401319005 (0–21, Teilangabe anxietyHadsScore). Ausprägung als Komponente (code 405051006
+    Level of anxiety, observable entity): keine = 260413007 None, leicht = 255604002 Mild, mittel = 6736007
+    Moderate severity, stark = 24484000 Severe; entspricht der MIDOS-Stufung keine | leichte | mittlere
+    | starke (Tab. 49) und dient der Fremdeinschätzung. Die IPOS-Fragen F3 und F4 (Tab. 50) und die beiden
+    GAD-2-Fragen ohne eigenen Code (LOINC führt die GAD-2-Fragen nur als Items des GAD-7, 69725-0 und
+    68509-9, ohne GAD-2-Gesamtscore). SNOMED CT International 20260701, LOINC 2.83 (MII TermServ, 2026-12-04).'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: 'Observation.code = SNOMED 710841007; Observation.valueCodeableConcept (263654008 / 17621005);
+    Observation.method (Instrument); Observation.component (Score: code 1365837005 bzw. 401319005, valueInteger;
+    Ausprägung: code 405051006, valueCodeableConcept); Observation.performer -> Patient (Selbstauskunft)
+    bzw. Practitioner (Fremdeinschätzung); Observation.effectiveDateTime; Observation.hasMember (anxietyHadsScore)'
+  notes: FHIR R4 (4.0.1), ohne Profil. Kein Feld im oBDS 3.1.0; kein Profil in MII KDS (Basis 2026.0.1,
+    Onkologie 2026.0.3) oder mCODE STU4 (4.0.0). Der HADS-A-Score ist in der Teilangabe anxietyHadsScore
+    auf die Score-Instanz des MII-KDS-Moduls PRO gemappt. Die Durchführung lässt sich zusätzlich als MII-Prozedur
+    führen (710841007 ist im ValueSet procedures-sct enthalten). Vertraulichkeit über Observation.meta.security.
+instruction_de: Bei Aufnahme und regelmäßig im Verlauf aktiv nach Angst fragen. Instrument angeben (z.
+  B. GAD-2, MIDOS, IPOS, HADS-A) und das Ergebnis als auffällig oder unauffällig festhalten, dazu den
+  Score (GAD-2 0–6; HADS-A 0–21 im Element anxietyHadsScore) bzw. die Ausprägung (keine, leichte, mittlere,
+  starke). Ist keine Selbstauskunft möglich, schätzt das multiprofessionelle Team das Ausmaß der Angst
+  an nonverbalen Zeichen ein und bezieht die Angehörigen ein (Empf. 17.4); dann die Ausprägung angeben
+  und die Einschätzung als Fremdeinschätzung kennzeichnen.
+constraints_de: Grenzwerte hängen vom Instrument ab; die Leitlinie nennt keine. In der Sterbephase sind
+  differenzierte Instrumente wie die HADS in der Regel nicht mehr einsetzbar (S3-LL Palliativmedizin 3.0,
+  Kap. 21.4.5; siehe anxietyHadsScore).
+care_process:
+  trigger: Bei Aufnahme und regelmäßig im Verlauf (Empf. 17.1); ohne Selbstauskunft Fremdeinschätzung
+    durch das Team (Empf. 17.4)
+  frequency_pattern: per-encounter (laut Hintergrund zu Kap. 17.2 beim GAD-2 stationär mindestens wöchentlich,
+    ambulant alle 6–8 Wochen bzw. nach Verhaltensänderung)
+  responsible_role: Palliativ-Team / Psychoonkologie; Patient:in (Selbstauskunft)
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 17.2 Erfassung
+    locator: Empf. 17.4 (EK, geprüft 2026, Konsens), S. 408
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 17.2 Erfassung
+    locator: Empf. 17.1 (EK, modifiziert 2026, Starker Konsens), S. 408
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 17.2 Erfassung
+    locator: Empf. 17.2 (0, LoE 3, geprüft 2026, Konsens), S. 408
+    recommendation_grade: '0'
+    evidence_level: '3'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 17.2 Erfassung [Hintergrundtext]
+    locator: Hintergrund und Tab. 48–50, S. 411–412
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Angst
+  - Screening
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat anxietyHadsScore, Batch 13; Gesamtprüfung
+      2026-12-04, Frage ergaenzungen-19)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung; 2026-12-04:
+      Folgerungen aus der Gesamtprüfung (Fremdeinschätzung nach Empf. 17.4 als entschieden vermerkt, Bestätigungsvermerk
+      gestrichen; Gegenstück in der Kopie anxietyHadsScore)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 14 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng4.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 4 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- 'Schutzbedürftige Angabe (Kandidat: sensibel): Erfassung und Weitergabe nur mit Einwilligung der Patient:in;
+  Zugriffsregeln (wer liest, wer schreibt, welche Systeme) vor der Nutzung festlegen.'
+- 'Instrumentenneutrales Element nach Entscheidung ergaenzungen-19 a der Gesamtprüfung vom 2026-12-04,
+  gestaltet wie depressionScreening (ergaenzungen-9). Teilangabe: anxietyHadsScore (Bestand; G2, hier
+  hasPart). Der Gegenverweis isPartOf steht in der Kopie anxietyHadsScore unter entwuerfe/ergaenzungen.'
+- 'Die Fremdeinschätzung ohne Selbstauskunft (Empf. 17.4) ist hier als Ausprägung mit Kennzeichnung über
+  Observation.performer geführt; damit ist der offene Punkt in der Kopie anxietyHadsScore (Fremdeinschätzung
+  hier oder in einem eigenen Element) beantwortet (Entscheidung ergaenzungen-19 a: Empf. 17.4 ist Pflichtgrundlage
+  dieses Elements).'
+- 'Pflichtgrundlage laut kandidaten.json: Empf. 17.4 (das Team erfasst das Ausmaß der Angst; laut Wiedergabe
+  in Teil 04); eine ausdrückliche Dokumentationspflicht nennt die Empfehlung nicht.'
+- Die Werte auffällig/unauffällig und die Zuordnung der Ausprägungen zu SNOMED-CT-Schweregraden sind ein
+  Vorschlag; MIDOS 2 hat keinen Standardcode.
+- 'Zuschnitt: Instrument, Score, Ausprägung und die Kennzeichnung der Fremdeinschätzung sind Komponenten
+  (Grundsatzregel Zuschnitt der Gesamtprüfung vom 2026-12-04).'
+- Die Empfehlungen gelten für Patient:innen mit nicht heilbarer Krebserkrankung, also auch außerhalb der
+  Palliativphase; G1-Elemente für weitere Phasen erst bei Bearbeitung der jeweiligen Phase (r4-10).
+- 'Verwandt: symptomAssessmentInstrument (MIDOS 2, IPOS als Instrumente der Symptomerfassung), mentalHealthStatus
+  und standardizedAssessmentScore (primarycare), psychosocialDistressScreening (followup).'
+related_elements:
+- relation: hasPart
+  target: mihub.lung.palliative.anxietyHadsScore.v0.2

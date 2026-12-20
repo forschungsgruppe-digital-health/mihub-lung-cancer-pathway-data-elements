@@ -1,0 +1,212 @@
+id: mihub.lung.treatment.radiotherapyDoseFractionation.v0.1
+uuid: ba9a57c2-5baa-43e4-be93-eeabc98d504e
+name: radiotherapyDoseFractionation
+label_de: 'Strahlentherapie: Dosis und Fraktionierung'
+definition_de: Gesamtdosis, Einzeldosis und Zahl der Fraktionen einer Bestrahlungsserie, bei zweimal täglicher
+  Bestrahlung zusätzlich die Zahl der Fraktionen pro Tag.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: Quantity
+cardinality: 0..*
+unit: Gy
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '445461008'
+    display: Total radiation dose delivered
+  - system: snomed-ct
+    code: '1389198001'
+    display: Dose per fraction
+  - system: snomed-ct
+    code: '228862004'
+    display: Number of fractions
+  notes: 'Die Codes bezeichnen die Teilangaben (Observation.component.code): Gesamtdosis = 445461008 Total
+    radiation dose delivered, Einzeldosis = 1389198001 Dose per fraction (beide in Gy), Zahl der Fraktionen
+    = 228862004 Number of fractions (ganzzahlig, ohne Einheit). Für die Zahl der Fraktionen pro Tag (1
+    oder 2) und für die verschriebene (nicht applizierte) Gesamtdosis kein eigener Code gefunden. LOINC
+    21958-4 Regional radiation treatment Dose und 21959-2 Number of radiation treatment (Krebsregister-Konzepte
+    aus den USA) am TermServ vorhanden, nicht übernommen.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: ST_Typ (Meldung Strahlentherapie), Bestrahlung
+  path: ST/Menge_Bestrahlung/Bestrahlung/Applikationsart/Perkutan/Gesamtdosis (Dosis 14.9, Einheit 14.11)
+    und …/Perkutan/Einzeldosis (14.10); entsprechend bei Kontakt, Metabolisch und Sonstige
+  notes: 'XSD „3.1.0 vom 14.10.2026“: Gesamt- und Einzeldosis optional (minOccurs 0). Feld 14.10 heißt
+    „Einzeldosis pro Tag“; bei zweimal täglicher Bestrahlung (z. B. 2 × 1,5 Gy) ist die Angabe mehrdeutig.
+    Die Zahl der Fraktionen ist kein oBDS-Feld; Boost in 14.12.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie
+  resource: Procedure
+  path: Procedure.extension:Gesamtdosis.valueQuantity; Procedure.extension:Einzeldosis.valueQuantity
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Strahlentherapie_Bestrahlung_Strahlentherapie); keine
+    Erweiterung für die Zahl der Fraktionen.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-radiotherapy-course-summary
+  resource: Procedure (RadiotherapyCourseSummary)
+  path: Procedure.extension:doseDeliveredToVolume.extension:totalDoseDelivered (Quantity), .extension:fractionsDelivered
+    (unsignedInt); Procedure.extension:actualNumberOfSessions
+  notes: 'mCODE STU4 (4.0.0): Radiotherapy Dose Delivered To Volume Extension und Number of Sessions.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.component.valueQuantity (UCUM Gy) bzw. Observation.component.valueInteger (Fraktionen);
+    Observation.partOf → Procedure
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Je Bestrahlungsserie und Zielgebiet Gesamtdosis und Einzeldosis in Gy und die Zahl der
+  Fraktionen angeben; bei zweimal täglicher Bestrahlung (hyperfraktioniert-akzeleriert, z. B. SCLC 45
+  Gy mit 2 × 1,5 Gy täglich) die Zahl der Fraktionen pro Tag mit angeben. Bei vorzeitigem Ende die tatsächlich
+  applizierte Dosis angeben.
+constraints_de: Gesamtdosis und Einzeldosis > 0 Gy; Einzeldosis ≤ Gesamtdosis; Zahl der Fraktionen ganzzahlig
+  ≥ 1.
+care_process:
+  trigger: Abschluss der Bestrahlungsserie
+  frequency_pattern: per-procedure
+  responsible_role: Radioonkolog:in
+  data_flows:
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: false
+    notes: oBDS 14.9–14.11; optional (minOccurs 0).
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.4, Empf. 8.66 (geprüft 2026, Starker Konsens)
+    locator: S. 273
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Die Dosierung der Strahlentherapie soll biologisch einer Gesamtdosis zwischen 60 und 70 Gy
+      bei konventioneller Fraktionierung (1,8-2 Gy/die) entsprechen.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.4, Empf. 8.74 (modifiziert 2026, Starker Konsens)
+    locator: S. 275
+    recommendation_grade: B
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Verkürzte Fraktionierungsschemata sollten in Abhängigkeit vom Zustand und Wunsch des Patienten
+      eingesetzt werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.3, Empf. 8.62 (modifiziert 2026, Starker Konsens)
+    locator: S. 267
+    recommendation_grade: B
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Die Dosis sollte 50-54 Gy in 5-6 Wochen betragen.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.3.1, Empf. 8.11 (geprüft 2026, Starker Konsens)
+    locator: S. 210
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Für zentrale Tumoren sollen angepasste Dosisregime mit mindestens 4 Fraktionen und einer BED10
+      von 100-135 Gy angewendet werden.
+    accessed: '2026-12-03'
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    section: 'Kap. 6.1.1.2 Stadium IIB und III (Limited Disease, LD) (ohne Empfehlungsgrad; Wortlaut:
+      „bevorzugt“)'
+    locator: dritter Absatz (Strahlentherapieoptionen, vor Tabelle 7); Druckfassung S. 18
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    quote: Die bevorzugten Strahlentherapieoptionen sind eine hyperfraktionierte, akzelerierte Strahlentherapie
+      mit 2 x täglich 1,5 Gy bis zu einer Gesamtdosis von 45 Gy … oder eine konventionell fraktionierte,
+      einmal tägliche Radiotherapie mit 1,8 bis 2,0 Gy ED und einer Gesamtdosis von bis zu 66 Gy.
+    accessed: '2026-12-03'
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    section: 'Kap. 8.2.2 Prophylaktische Schädelbestrahlung (ohne Empfehlungsgrad; Wortlaut: Aufzählung
+      von Optionen)'
+    locator: erster Absatz mit Aufzählung; Druckfassung S. 34
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    quote: Mögliche Bestrahlungsschemata sind … 25 Gy in 10 Fraktionen … 30 Gy in 10-15 Fraktionen
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.1.5 Pancoast-Tumor (ohne Empfehlungsgrad; Wortlaut: Text mit Handlungsfolge)'
+    locator: dritter Absatz; Druckfassung S. 30
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    quote: Die Strahlentherapie wird mit 40 – 50 Gy, konventionell dosiert oder hyperfraktioniert akzeleriert,
+      durchgeführt.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Strahlentherapie
+  - Fraktionierung
+  - Dosis
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat radiotherapyDoseFractionation, Batch
+      7; Teile 02, 05)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Ableitung BED10, r4-8; Hinweis zur Kardinalität)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 7 Fundstellen, davon 7 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md
+issues:
+- Die Zahl der Fraktionen ist Teil der Verordnung (kein abgeleiteter Zählwert im Sinne der Entscheidung
+  15) und als ganzzahlige Komponente geführt.
+- oBDS 14.10 „Einzeldosis pro Tag“ passt nicht eindeutig zur zweimal täglichen Fraktionierung; die Zahl
+  der Fraktionen fehlt im oBDS und im MII-Profil.
+- SCLC Kap. 8.2.1 (Onkopedia) verlangt, Dosisreduktionen und Therapieabbrüche zu vermeiden; die Abweichung
+  vom Plan wäre ein weiteres mögliches Attribut (Teil 05).
+- Ob eine prophylaktische Schädelbestrahlung erfolgte, steht in prophylacticCranialIrradiationStatus;
+  ihr Dosisschema (z. B. 25 Gy in 10 Fraktionen) hier.
+- 'Von 8 Fundstellen übernommen: 7 (Empf. 8.66 doppelt mit kürzerem Zitat weggelassen).'
+- Die biologisch effektive Dosis (BED10) wird nach der Gesamtprüfung (r4-8) aus Einzeldosis und Zahl der
+  Fraktionen dieses Elements abgeleitet; der Entwurf biologicallyEffectiveDose ist nicht zur Aufnahme
+  empfohlen, außer der verschriebene Wert soll selbst dokumentiert werden.
+- 'Lesart der Kardinalität je Linie/Serie: GLOSSARY §21, eigene Freigabe offen'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1

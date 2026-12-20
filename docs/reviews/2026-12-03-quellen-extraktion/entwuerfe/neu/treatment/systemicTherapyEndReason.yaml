@@ -1,0 +1,216 @@
+id: mihub.lung.treatment.systemicTherapyEndReason.v0.1
+uuid: cf047475-fe5d-418d-805e-5a8070735be9
+name: systemicTherapyEndReason
+label_de: Grund für das Ende der Systemtherapie
+definition_de: 'Grund, aus dem eine Systemtherapie beendet oder gewechselt wurde: reguläres Ende (auch
+  mit Dosisreduktion oder Substanzwechsel), Progress, Nebenwirkungen bzw. Toxizität, Wunsch der Patient:in,
+  Tod, sonstiger oder unbekannter Grund.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: medikation
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '182834008'
+    display: Drug course completed
+  - system: snomed-ct
+    code: '419835002'
+    display: Tumor progression
+  - system: snomed-ct
+    code: '395009001'
+    display: Medication stopped - side effect
+  - system: snomed-ct
+    code: '406149000'
+    display: Medication declined
+  - system: snomed-ct
+    code: '419620001'
+    display: Death
+  - system: snomed-ct
+    code: '74964007'
+    display: Other
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+  notes: 'Zuordnung zum oBDS-Schlüssel (SYST/Ende_Grund) bzw. MII-CodeSystem mii-cs-onko-therapie-ende-grund:
+    E reguläres Ende = 182834008 Drug course completed; P Abbruch wegen Progress = 419835002 Tumor progression;
+    A Abbruch wegen Nebenwirkungen = 395009001 Medication stopped - side effect; V Patient verweigert
+    weitere Therapie = 406149000 Medication declined; T Patient verstorben = 419620001 Death (wie im mCODE-ValueSet);
+    S Abbruch aus sonstigen Gründen = 74964007 Other; U unbekannt = 261665006 Unknown. R reguläres Ende
+    mit Dosisreduktion und W reguläres Ende mit Substanzwechsel haben keinen eigenen SNOMED-CT-Code: als
+    182834008 erfassen und den oBDS-Schlüssel mitführen (Zusatzinformation 275975001 Treatment dose changed
+    bzw. 445528004 Treatment changed). Die MII-ConceptMap mii-cm-onko-therapie-ende-sct (gemeinsamer Endegrund-Schlüssel
+    für System- und Strahlentherapie) nutzt teils andere Codes: E → 385656004 Ended, T → 419099009 Dead,
+    V → 183948000 Procedure declined by parent (inhaltlich unpassend); P → 419835002, S → 74964007 und
+    U → 261665006 wie hier; A, R, W und F ohne Zuordnung. mCODE führt für Nebenwirkungen 407563006 Treatment
+    not tolerated. Datentyp CodeableConcept mit Bindung extensible nach der Regel „code-Bindung“ der Gesamtprüfung
+    (2026-12-04); vorher code mit Bindung extensible. Mit CodeableConcept kann der oBDS-Schlüssel (MII-CodeSystem
+    mii-cs-onko-therapie-ende-grund) als weiteres Coding neben dem SNOMED-CT-Code stehen; so bleiben R
+    und W unterscheidbar.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: SYST_Typ (Meldung Systemtherapie)
+  path: SYST/Ende_Grund (16.7)
+  notes: 'XSD „3.1.0 vom 14.10.2026“: E reguläres Ende, R reguläres Ende mit Dosisreduktion, W reguläres
+    Ende mit Substanzwechsel, A Abbruch wegen Nebenwirkungen, P Abbruch wegen Progress, S Abbruch aus
+    sonstigen Gründen, V Patient verweigert weitere Therapie, T Patient verstorben, U unbekannt; optional
+    (minOccurs 0).'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie
+  resource: Procedure
+  path: 'Procedure.outcome (required: mii-vs-systemische-therapie-ende-grund)'
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Systemische_Therapie); CodeSystem mii-cs-onko-therapie-ende-grund
+    (E, R, W, A, P, S, V, T, F, U).
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-related-medication-request
+  resource: MedicationRequest (CancerRelatedMedicationRequest)
+  path: MedicationRequest.statusReason (mcode-treatment-termination-reason-vs)
+  notes: mCODE STU4 (4.0.0). Die Extension mcode-treatment-termination-reason ist als retired geführt
+    (redundant zu statusReason). Das ValueSet enthält 105480006 Refusal of treatment by patient, in SNOMED
+    CT 20260701 inaktiv.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.outcome
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Bei Ende oder Wechsel jeder Systemtherapie (Linie bzw. Abschnitt) den Grund angeben. Ein
+  Therapieabbruch ist eine nicht vollständig erfolgte geplante Therapie (FAQ zum DKG-Erhebungsbogen) und
+  im Tumordokumentationssystem anzugeben.
+care_process:
+  trigger: Ende oder Wechsel einer Systemtherapie
+  frequency_pattern: per-line
+  responsible_role: Onkolog:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: 'DKG-Erhebungsbogen EB 1.2.1.b: Therapieabbrüche sind im Tumordokumentationssystem anzugeben.'
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: false
+    notes: oBDS-Meldung Systemtherapie (Meldeanlass Behandlungsende), Feld 16.7 optional.
+evidence:
+  guideline_references:
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten – Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: Kap. 1.2.1.b Therapieabbrüche
+    locator: EB 1.2.1.b
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: 'Therapieabbrüche: Im Falle einer Erstbehandlung als Primärfall anrechenbar. Sind im Tumordokumentationssystem
+      anzugeben.'
+    accessed: '2026-12-04'
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste – Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: Feld 16.7 Systemische Therapie Ende Grund
+    locator: Feldseite feld/214
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    quote: Gibt den Grund an, warum die Systemtherapie beendet wurde.
+    accessed: '2026-12-04'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.6.2.2, Empf. 8.89 (geprüft 2026, Starker Konsens)
+    locator: S. 303
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: … soll eine Zweitlinientherapie bis zum Progress oder Auftreten von Toxizitäten angeboten werden.
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.1.6.2 Stadium IVB mit multiplen Metastasen (ohne Empfehlungsgrad; Wortlaut: Abbildungsfußnote)'
+    locator: Abbildung 6, Fußnote 8; Druckfassung S. 34
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    quote: PD – progrediente Erkrankung; Therapiewechsel auch bei Unverträglichkeit indiziert
+    accessed: '2026-12-03'
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    section: 'Kap. 6.1.1.4.1.6 Erhaltungstherapie (ohne Empfehlungsgrad; Wortlaut: „sollte“)'
+    locator: ganzer Absatz; Druckfassung S. 25
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    quote: Nach kombinierter Chemo-Immuntherapie sollte die Immuntherapie als Erhaltung gemäß Zulassung
+      für mindestens 2 Jahre oder bis zum Progress weitergeführt werden.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Systemtherapie
+  - Therapieende
+  - Therapieabbruch
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat systemicTherapyEndReason, Batch 8;
+      Teile 02, 05, 07)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Datentyp CodeableConcept nach der Regel code-Bindung; Sammelelement systemicTherapyRegimenTreatment,
+      r4-1; Hinweis zur Kardinalität, r4-11)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 7 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 5 Fundstellen, davon 5 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- Werte R (reguläres Ende mit Dosisreduktion) und W (mit Substanzwechsel) ohne eigenen SNOMED-CT-Code
+  (siehe value_set.notes). Teil 08 (ICHOM „Completed treatment“) stützt, den Abschluss mit Dosisreduktion
+  als Wert zu führen.
+- Für die Strahlentherapie steht der Endegrund (oBDS 14.13) in radiotherapyCourse.
+- Begrenzte Therapiedauern (z. B. Durvalumab 1 bzw. 2 Jahre, Alectinib adjuvant 2 Jahre, Osimertinib adjuvant
+  3 Jahre) siehe plannedSystemicTherapyDuration; ihr reguläres Erreichen ist Wert E.
+- Erklärt den Wechsel der Therapielinie (therapyLineNumber) und macht „Therapieversagen“ in den Empfehlungen
+  zur Folgetherapie auswertbar (Teil 02).
+- 'G2: Teilangabe des Sammelelements systemicTherapyRegimenTreatment (Phase treatment; G1-Element zu systemicTherapyRegimen,
+  Phase surveillance), nach der Gesamtprüfung (r4-1, ergaenzungen-23).'
+- 'Lesart der Kardinalität je Linie/Serie: GLOSSARY §21, eigene Freigabe offen'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyPeriod.v0.1

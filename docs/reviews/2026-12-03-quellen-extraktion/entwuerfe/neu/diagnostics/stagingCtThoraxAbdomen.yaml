@@ -1,0 +1,157 @@
+id: mihub.lung.diagnostics.stagingCtThoraxAbdomen.v0.1
+uuid: 7d1bd247-ea70-4096-9313-3d1e94f6b263
+name: stagingCtThoraxAbdomen
+label_de: Staging-CT von Thorax und Abdomen mit Kontrastmittel
+definition_de: Datum der volldiagnostischen CT von Thorax und Abdomen (Oberbauch und Becken) mit Kontrastmittel
+  bei Verdacht auf oder Nachweis eines Lungenkarzinoms mit Therapieoption.
+phase: diagnostics
+tumor_entity:
+- lung_cancer_any
+category: bildgebung
+datatype: dateTime
+cardinality: 0..1
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Volldiagnostische CT von Thorax, Abdomen und Becken mit Kontrastmittel = 433761009, LOINC 72254-6;
+    Variante Thorax/Oberbauch (Onkopedia NSCLC) = 868213000. OPS 2026 je Region (an der BfArM-Seite geprüft
+    2026-12-04): 3-222 Thorax, 3-225 Abdomen, 3-226 Becken, jeweils mit Kontrastmittel; 3-225 schließt
+    das Becken nicht ein. Als Teil einer PET/CT gilt das Datum der PET/CT (stagingPetCt).'
+  codings:
+  - system: snomed-ct
+    code: '433761009'
+    display: CT of thorax, abdomen and pelvis with contrast
+  - system: snomed-ct
+    code: '868213000'
+    display: CT of chest and upper abdomen with contrast
+  - system: loinc
+    code: 72254-6
+    display: CT Chest and Abdomen and Pelvis W contrast IV
+  - system: ops
+    code: 3-222
+    display: Computertomographie des Thorax mit Kontrastmittel
+  - system: ops
+    code: 3-225
+    display: Computertomographie des Abdomens mit Kontrastmittel
+  - system: ops
+    code: 3-226
+    display: Computertomographie des Beckens mit Kontrastmittel
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:ops (3-222, 3-225, 3-226), Procedure.code.coding:sct; Procedure.performedDateTime
+  notes: MII KDS Prozedur im Paket de.medizininformatikinitiative.kerndatensatz.base 2026.0.1 (MII_PR_Prozedur_Procedure).
+    code 1..1 mit coding:ops (REQUIRED mii-vs-prozedur-ops) und coding:sct (REQUIRED procedures-sct);
+    performed[x] 1..1 (dateTime oder Period); bei OPS-Kodierung zusätzlich Procedure.category mit SNOMED-Coding
+    (Invariante proc-mii-1). Eine Alternative mit DICOM-Bezug ist das MII-Modul Bildgebung (im Bestand
+    bei petCtFollowUp genutzt; Paket hier nicht geprüft).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.performedDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil. Im oBDS 3.1.0 gibt es kein Feld für Staging-Untersuchungen.
+instruction_de: Datum der volldiagnostischen CT von Thorax und Abdomen (Oberbauch und Becken) mit Kontrastmittel
+  im Staging erfassen; wurde sie im Rahmen einer PET/CT durchgeführt, dies vermerken. Der Hintergrundtext
+  (S. 118) fordert eine Schichtdicke von höchstens 2 mm.
+constraints_de: Nur Staging vor der Therapie. CT in der Nachsorge (ctThoraxScan, ctAbdomenFollowUp) und
+  im Verlauf unter Therapie (restagingImagingDate) sind eigene Elemente.
+care_process:
+  trigger: Abklärung bei Verdacht auf Lungenkarzinom und Staging bei Erstdiagnose mit Therapieoption
+  frequency_pattern: once je Staging
+  responsible_role: Radiolog:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.3.1, Empf. 6.4 (EK, Starker Konsens, geprüft 2026)
+    locator: S. 117
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Bei Patienten mit Verdacht auf ein Lungenkarzinom und absehbarer Therapieoption soll eine CT-Untersuchung
+      der Thoraxorgane durchgeführt werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.3.2.1, Empf. 6.5 (A, Starker Konsens, geprüft 2026)
+    locator: S. 121
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Volldiagnostisches CT des Thorax und Abdomen (Oberbauch und Becken) mit Kontrastmittel, ggfs.
+      im Rahmen eines PET-CT
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: Kap. 5.2.1 Erstdiagnose
+    locator: Tabelle 2, Zeile „CT Thorax / Oberbauch mit Kontrastmittel, oder FDG-PET-CT“; Druckfassung
+      S. 12
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    quote: Thorax / Oberbauch mit Kontrastmittel, oder FDG-PET-CT … Methode der ersten Wahl
+    accessed: '2026-12-03'
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    section: Kap. 5.2.1 Erstdiagnose
+    locator: Tabelle 2, Stufe 1, Zeile „CT Thorax / Abdomen mit KM / FDG-PET-CT“; Druckfassung S. 11
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    quote: Thorax / Abdomen mit KM … Methode der ersten Wahl
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Staging
+  - Computertomographie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat stagingCtThoraxAbdomen, Batch 2; Teile
+      01 Nr. 29, 05 Nr. 6)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Teilangaben nach der Regel Zuschnitt)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83, OPS 2026) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 6 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n2.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 4 Fundstellen, davon 4 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md
+issues:
+- 'Gleiche Angabe in Phase followup: mihub.lung.followup.ctThoraxScan.v0.1 (G1).'
+- 'Gleiche Angabe in Phase followup: mihub.lung.followup.ctAbdomenFollowUp.v0.1 (G1).'
+- 'Verwandt in Phase surveillance: mihub.lung.surveillance.restagingImagingDate.v0.1 (Restaging unter
+  Therapie); in Phase treatment: mihub.lung.treatment.postInductionRestaging.v0.1 (CT nach neoadjuvanter
+  Therapie).'
+- Untersuchungsregion und Kontrastmittel stecken im Prozedurcode, die Durchführung im Rahmen einer PET/CT
+  ist ein Vermerk; nach der Regel Zuschnitt (Gesamtprüfung 2026-12-04) keine eigenen Elemente.
+- Der Befund gehört in ein eigenes Element oder in diagnosticReportDocument (primarycare).
+related_elements: []

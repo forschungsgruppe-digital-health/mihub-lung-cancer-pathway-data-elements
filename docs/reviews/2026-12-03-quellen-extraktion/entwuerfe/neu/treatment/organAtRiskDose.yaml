@@ -1,0 +1,118 @@
+id: mihub.lung.treatment.organAtRiskDose.v0.1
+uuid: 143edcb1-6127-48c1-b555-774c7f13d2d3
+name: organAtRiskDose
+label_de: Dosisbelastung der Risikoorgane (Lunge, Herz, Ösophagus)
+definition_de: Dosis-Volumen-Kennwerte der Risikoorgane (Lunge, Herz, Ösophagus) aus dem Bestrahlungsplan.
+  Die Quelle verlangt die Schonung von Herz und Lunge und strenge Dosisgrenzen bei sehr zentralen Tumoren,
+  nennt aber keine Kennwerte.
+phase: treatment
+tumor_entity:
+- NSCLC
+category: messwert
+datatype: Quantity
+cardinality: 0..*
+unit: Gy
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '228812009'
+    display: Critical radiation tissue dose
+  - system: snomed-ct
+    code: '1162586008'
+    display: Organ at risk irradiated volume
+  notes: 'Kennwert-Codes: Dosis am Risikoorgan = 228812009 Critical radiation tissue dose (z. B. mittlere
+    Lungendosis), bestrahlter Volumenanteil = 1162586008 Organ at risk irradiated volume (z. B. V20 der
+    Lunge; Einheit dann UCUM %). Das Risikoorgan in Observation.bodySite (z. B. 39607008 Lung structure).
+    Für einzelne Kennwerte (V20, V5, mittlere Lungendosis, mittlere Herzdosis) kein eigener Code gefunden.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.component (code, valueQuantity in Gy bzw. %); Observation.bodySite (Risikoorgan)
+  notes: FHIR R4 (4.0.1), ohne Profil. oBDS 3.1.0 und MII KDS Onkologie 2026.0.3 haben keine Felder für
+    Risikoorgane; mCODE STU4 führt nur die Dosis an Zielvolumina (doseDeliveredToVolume).
+instruction_de: Je Bestrahlungsplan die Dosis-Volumen-Kennwerte der Risikoorgane aus dem Planungssystem
+  übernehmen (Kennwert, Organ, Wert mit Einheit Gy bzw. %).
+constraints_de: Kennwerte und Grenzwerte sind fachlich festzulegen (siehe issues).
+care_process:
+  trigger: Freigabe des Bestrahlungsplans
+  frequency_pattern: per-procedure
+  responsible_role: Radioonkolog:in bzw. Medizinphysik-Expert:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.4, Empf. 8.65 (modifiziert 2026, Starker Konsens)
+    locator: S. 273
+    recommendation_grade: B
+    evidence_level: '3'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Herz-und Lungenschonung sollten nach dem Stand der Technik optimiert werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.3.1, Empf. 8.11 (geprüft 2026, Starker Konsens)
+    locator: S. 210
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: … kann eine Lungenstereotaxie mit strenger Dosislimitierung der entsprechenden Risikoorgane
+      an spezialisierten Zentren durchgeführt werden …
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Strahlentherapie
+  - Risikoorgan
+  - Dosis
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat organAtRiskDose, Batch 7; Teile 02)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Einheit % nach der Regel Prozentwerte; Hinweis zur Kardinalität)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 2 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md
+issues:
+- 'Ohne radioonkologische Fachquelle (z. B. DEGRO, ESTRO) nicht zu spezifizieren: Kennwerte wie V20 oder
+  mittlere Lungendosis kommen im Leitlinientext nicht vor (Teil 02).'
+- 'Einheit je Kennwert: Gy für Dosiswerte, % (UCUM) für Volumenanteile, beide als Quantity (Regel Prozentwerte
+  der Gesamtprüfung 2026-12-04); das Feld unit nennt nur Gy.'
+- Die Werte liegen im Bestrahlungsplanungssystem; ob sie in die Routinedokumentation gehören, ist fachlich
+  zu klären.
+- 'Lesart der Kardinalität je Linie/Serie: GLOSSARY §21, eigene Freigabe offen'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1

@@ -1,0 +1,231 @@
+id: mihub.lung.treatment.clinicalTrialParticipation.v0.1
+uuid: 01a14487-f75d-429b-9652-453797ed9c7e
+name: clinicalTrialParticipation
+label_de: Studienteilnahme
+definition_de: Angabe, ob die Behandlung in einer klinischen Studie geprüft, angeboten oder durchgeführt
+  wurde, mit Studienkennung.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: versorgungskontext
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '709491003'
+    display: Enrollment in clinical trial
+  - system: snomed-ct
+    code: '1366726007'
+    display: Assessment for clinical trial
+  - system: snomed-ct
+    code: '444734003'
+    display: Does not meet eligibility criteria for clinical trial
+  - system: snomed-ct
+    code: '780816009'
+    display: Invitation to participate in research study
+  - system: snomed-ct
+    code: '1304233003'
+    display: Consent given for clinical trial participation
+  - system: snomed-ct
+    code: '1304232008'
+    display: Entered into clinical trial
+  - system: snomed-ct
+    code: '763284001'
+    display: Clinical trial declined
+  notes: 'Zuordnung: 709491003 Enrollment in clinical trial = Observation.code (Pattern im MII-Profil
+    Studienteilnahme). Werte: geprüft = 1366726007 Assessment for clinical trial (procedure); geprüft,
+    keine passende Studie = 444734003 Does not meet eligibility criteria for clinical trial (deckt nur
+    „Kriterien nicht erfüllt“ ab; „keine Studie offen“ hat kein eigenes Konzept); angeboten = 780816009
+    Invitation to participate in research study (procedure); Einwilligung (Zählzeitpunkt der DKG-Kennzahl
+    7) = 1304233003 Consent given for clinical trial participation; eingeschlossen = 1304232008 Entered
+    into clinical trial; abgelehnt = 763284001 Clinical trial declined (situation). Die inaktiven Konzepte
+    399250008, 399223003 und 399174000 nicht verwenden. oBDS und MII kennen nur J/N/U (SNOMED 373066001/373067005/261665006
+    laut MII-ConceptMap mii-cm-onko-studienteilnahme-sct): eingeschlossen → J, übrige Werte → N, unbekannt
+    → U. Die Studienkennung (z. B. EU-CT-, DRKS- oder NCT-Nummer) ist ein Identifier, kein Code. Statt
+    der allgemeinen Angebotswerte anderer Entwürfe (410527000 Offered, 443390004 Declined, 410530007 Not
+    offered) stehen hier die studienbezogenen Konzepte 780816009 und 763284001, weil sie den Bezug zur
+    Studie mitführen. Studienkennung und Datum der Einwilligung sind Komponenten des Elements (Regel Zuschnitt,
+    2026-12-04).'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Modul_Allgemein (Modul_Allgemein_Typ)
+  path: 'oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/{Diagnose|OP|ST|SYST|Verlauf}/Modul_Allgemein/Studienteilnahme
+    (Datum_NU_Typ: Datum oder NU); Felder 24.1 Status und 24.2 Datum laut Feldliste 2021'
+  notes: Optional (0..1). Laut Feldseite 24.1 nur der Einschluss in eine Studie mit Ethikvotum; Prüfung,
+    Angebot und Ablehnung sind nicht abbildbar.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-studienteilnahme
+  resource: Observation
+  path: 'Observation.code.coding (Pattern SNOMED 709491003); Observation.valueCodeableConcept (1..1, required
+    mii-vs-onko-studienteilnahme: J, N, U); Observation.effectiveDateTime; Observation.focus:studie (ResearchStudy)'
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Studienteilnahme); nur ja/nein/unbekannt.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-studie/StructureDefinition/mii-pr-studie-proband
+  resource: ResearchSubject
+  path: ResearchSubject.status; ResearchSubject.period.start (1..1); ResearchSubject.study; ResearchSubject.consent
+    (1..1); ResearchSubject.identifier:subjectIdentificationCode (1..1)
+  notes: MII KDS Studie 2026.0.0 (MII_PR_Studie_Proband); nur für eingeschlossene Patient:innen. Die Studienkennung
+    über ResearchSubject.study → ResearchStudy (mii-pr-studie-studie).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ResearchSubject
+  resource: ResearchSubject
+  path: ResearchSubject.status; ResearchSubject.study; ResearchSubject.period
+  notes: 'FHIR R4 (4.0.1). ResearchSubject.status bildet die Stufen ab: geprüft, keine passende Studie
+    → ineligible; angeboten → candidate; eingeschlossen → on-study; abgelehnt → not-registered.'
+instruction_de: Je Behandlungsabschnitt (Erstlinie, Folgelinien, Rezidiv) erfassen, ob eine Studie geprüft,
+  angeboten, abgelehnt oder die Patient:in eingeschlossen wurde. Bei Einschluss das Datum der Einwilligung
+  (Zählzeitpunkt der DKG-Kennzahl 7) und die Studienkennung angeben. Als Studienteilnahme zählt nach DKG
+  nur die Einbringung in Studien mit gültigem Ethikvotum; Studien, deren alleiniges Ziel die Materialsammlung
+  (Biobanking) ist, zählen nicht (EB 1.7.5.b).
+constraints_de: Nicht für Biobanking-Studien ohne Behandlungsbezug.
+care_process:
+  trigger: Therapieplanung (Tumorkonferenz) und jeder Therapiewechsel, insbesondere bei potenziell therapierbaren
+    Resistenzmechanismen (Empf. 8.119)
+  frequency_pattern: ad-hoc
+  responsible_role: Onkolog:in / Studienzentrale
+  data_flows:
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: false
+    notes: oBDS Modul_Allgemein/Studienteilnahme (optional)
+evidence:
+  guideline_references:
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 7 (Kennzahl, Zähler/Nenner)
+    locator: Tabellenblatt KB_Lunge, KN 7
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Pat., die in eine Studie mit Ethikvotum eingebracht wurden
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: Kap. 1.7.5.b (Definition im Erhebungsbogen, keine Dokumentationspflicht)
+    locator: EB 1.7.5.b
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Als Studienteilnahme zählt nur die Einbringung von Pat. in Studien, zu denen ein gültiges Ethikvotum
+      vorgelegt werden kann. Einschluss in Studien, deren alleiniges Ziel die Materialsammlung (Biobanking)
+      ist, zählt nicht.
+    accessed: '2026-12-04'
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste, Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: 'Feld 24.1 Studienteilnahme Status (optionales Feld; XML-Schema 3.1.0: 0..1)'
+    locator: Feldseite feld/265
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    quote: Einschluss in eine Studie mit Ethikvotum.
+    accessed: '2026-12-04'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.6.4.2, Empf. 8.119 (geprüft 2026, Starker Konsens)
+    locator: S. 355
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Bei Nachweis von Resistenzmechanismen, die potentiell therapierbar sind, sollten EGFR positive
+      NSCLC-Patienten Stadium IV in Studien eingeschlossen werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.3.3, Empf. 8.19 (geprüft 2026, Starker Konsens)
+    locator: S. 222
+    recommendation_grade: B
+    evidence_level: '1'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: … wird deshalb außerhalb von Studien nicht empfohlen …
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 7.3.2 Aufklärung über Behandlungsmaßnahmen, Hintergrundtext
+    locator: S. 196
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Alternativen in der Behandlung, z.B. im Rahmen einer Teilnahme an klinischen Studien, sind
+      zu erklären.
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.1 Therapiestruktur (Onkopedia ohne Empfehlungsgrad; Wortlaut: „sollen“)'
+    locator: zweiter Absatz; Druckfassung S. 22
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    quote: Wenn möglich und wann immer möglich, sollen Pat. im Rahmen klinischer Studien behandelt werden.
+    accessed: '2026-12-03'
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    section: 'Kap. 6.1.1 Erstlinientherapie (Onkopedia ohne Empfehlungsgrad; Wortlaut: „sollen“)'
+    locator: dritter Absatz (vor Abbildung 5); Druckfassung S. 16
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    quote: Wenn immer möglich, sollen Pat. im Rahmen klinischer Studien behandelt werden.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Studienteilnahme
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat clinicalTrialParticipation, Batch
+      1; Teile 05 Nr. 31, 02 Nr. 53, 03 Nr. 50, 07 Nr. 19)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Hinweis zur Lesart der Kardinalität je Linie; Studienkennung und Datum als Komponenten)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 7 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 8 Fundstellen, davon 8 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md; docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md; docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- Die Werteliste ist ein Vorschlag; die Quellen nennen keine Liste.
+- oBDS und MII kennen nur ja/nein/unbekannt (Einschluss mit Datum); Prüfung, Angebot und Ablehnung sind
+  dort nicht abbildbar.
+- Format der Studienkennung (EU CT, DRKS, NCT) zu klären.
+- Der Anteil der Studienpatient:innen (DKG-Kennzahl 7, Sollvorgabe ≥ 5 % der Primärfälle) ist abgeleitet
+  aus diesem Element und certifiedCentreCare, gehört in die Auswertungsschicht.
+- Meldeanlässe nach Landesrecht; geprüft nur Sachsen (SächsKRegG).
+- 'Lesart der Kardinalität je Linie/Serie: GLOSSARY §21, eigene Freigabe offen'
+related_elements: []

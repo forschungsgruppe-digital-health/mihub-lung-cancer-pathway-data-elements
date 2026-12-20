@@ -1,0 +1,214 @@
+id: mihub.lung.diagnostics.baselineLaboratoryPanel.v0.1
+uuid: 70dc9c45-3004-4f1b-87ac-7ad81c9eb28b
+name: baselineLaboratoryPanel
+label_de: Basislabor bei Erstdiagnostik (einschließlich LDH)
+definition_de: 'Laboruntersuchungen der Basisdiagnostik vor Therapiebeginn als Panel mit Datum: Blutbild
+  mit Differenzialblutbild, Elektrolyte, Leber- und Nierenparameter, Gerinnung und LDH; beim SCLC zusätzlich
+  Harnsäure und NSE ± CEA. Die LDH ist Prognoseparameter beim SCLC und im Stadium III.'
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: laborbefund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: mapped
+  notes: 'Codes für das Panel bzw. den Einzelparameter (DiagnosticReport.code bzw. Observation.code).
+    Elementcode: SNOMED 15220000 bzw. LOINC 11502-2 (Laborbefund). Beispiele: Blutbild mit Differenzialblutbild
+    57021-8, Elektrolyte 24326-1, Leberparameter 24325-3, Nierenparameter 24362-6, Gerinnung SNOMED 3116009
+    bzw. LOINC 34529-8 (Quick/INR und aPTT), LDH 14804-9 (Methode Laktat → Pyruvat; LOINC 2532-0 ohne
+    Methodenangabe hat in LOINC 2.83 den Status DISCOURAGED und ist am TermServ inaktiv), beim SCLC zusätzlich
+    Harnsäure 3084-1, NSE 15060-7 und optional CEA 2039-6. Die Quellen legen die Zusammensetzung der Panels,
+    die Einheiten und die Grenzwerte nicht fest; deshalb Binding example. Einzelwerte mit UCUM-Einheit
+    und Referenzbereich aus dem Laborbefund.'
+  codings:
+  - system: snomed-ct
+    code: '15220000'
+    display: Laboratory test
+  - system: loinc
+    code: 11502-2
+    display: Laboratory report
+  - system: loinc
+    code: 57021-8
+    display: CBC W Auto Differential panel - Blood
+  - system: loinc
+    code: 24326-1
+    display: Electrolytes 1998 panel - Serum or Plasma
+  - system: loinc
+    code: 24325-3
+    display: Hepatic function 2000 panel - Serum or Plasma
+  - system: loinc
+    code: 24362-6
+    display: Renal function 2000 panel - Serum or Plasma
+  - system: snomed-ct
+    code: '3116009'
+    display: Blood coagulation panel
+  - system: loinc
+    code: 34529-8
+    display: PT and aPTT panel - Platelet poor plasma by Coagulation assay
+  - system: loinc
+    code: 14804-9
+    display: Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate
+      reaction
+  - system: loinc
+    code: 3084-1
+    display: Urate [Mass/volume] in Serum or Plasma
+  - system: loinc
+    code: 15060-7
+    display: Enolase.neuron specific [Mass/volume] in Serum or Plasma
+  - system: loinc
+    code: 2039-6
+    display: Carcinoembryonic Ag [Mass/volume] in Serum or Plasma
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/DiagnosticReport
+  resource: DiagnosticReport
+  path: DiagnosticReport.code (Panel); DiagnosticReport.effectiveDateTime (Abnahme); DiagnosticReport.result
+    → Observation (Einzelwert als valueQuantity mit UCUM-Einheit)
+  notes: FHIR R4 (4.0.1), ohne Profil. Das MII-Modul Labor (Laboruntersuchung, Laborbefund) ist das naheliegende
+    nationale Ziel; es war nicht Teil der geprüften Paketliste, deshalb kein eigener Mapping-Eintrag.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-tumor-marker-test
+  resource: Observation
+  path: Observation.code (extensible mcode-tumor-marker-test-vs); Observation.valueQuantity; Observation.effectiveDateTime
+  notes: mCODE STU4 (4.0.0), TumorMarkerTest; nur für NSE und CEA.
+instruction_de: 'Vor Therapiebeginn im Rahmen der Basisdiagnostik je Panel bzw. Parameter einen Eintrag
+  mit Abnahmedatum erfassen; Einzelwerte mit Einheit und Referenzbereich aus dem Laborbefund übernehmen.
+  NSCLC: Blutbild mit Differenzialblutbild, Elektrolyte, Nieren- und Leberparameter, Gerinnung, LDH. SCLC
+  zusätzlich Harnsäure und NSE, optional CEA. Die LDH immer erfassen (Prognoseparameter beim SCLC und
+  im Stadium III).'
+constraints_de: Nur Laborwerte der Erstdiagnostik vor Therapiebeginn. Laborwerte unter Systemtherapie
+  und in der Nachsorge sind andere Elemente (laboratoryPanelSurveillance, laboratoryTestFollowUp). Keine
+  routinemäßige Bestimmung weiterer Tumormarker (CEA, NSE, CYFRA 21-1) beim NSCLC.
+care_process:
+  trigger: Basisdiagnostik bei Erstdiagnose, vor Therapiebeginn
+  frequency_pattern: once vor Therapiebeginn
+  responsible_role: Pneumolog:in / Onkolog:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.1, Empf. 8.34 (modifiziert 2026, Starker Konsens)
+    locator: S. 235
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Relevante Prognosefaktoren, wie z.B. Gewichtsverlust, ECOG, LDH, sollen besonders bei Patienten
+      mit NSCLC im Stadium III erfasst und bei der Therapieentscheidung berücksichtigt werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Statement 9.2 (evidenzbasiert, geprüft 2026, Konsens)
+    locator: Kap. 9.2, S. 410
+    recommendation_grade: Statement
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Aufgrund besonderer prognostischer Bedeutung beim SCLC sollen ECOG Performance Status, Geschlecht
+      und LDH erhoben werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.2, Hintergrund
+    locator: S. 113
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Die Basislaboruntersuchungen umfassen das Blutbild inkl. Differenzialblutbild, die Elektrolyte,
+      die Leber- und Nierenparameter und die Gerinnungswerte.
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 5.2.1 Erstdiagnose [ohne Empfehlungsgrad; Wortlaut: Tabelle, Spalte „Empfehlung“]'
+    locator: Tabelle 2, Zeile „Labor“; Druckfassung S. 12
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    quote: Blutbild, Elektrolyte, Nierenparameter, Leberparameter, LDH, Gerinnung
+    accessed: '2026-12-03'
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    section: 'Kap. 5.2.1 Erstdiagnose [ohne Empfehlungsgrad; Wortlaut: Tabelle, Spalte „Empfehlung“]'
+    locator: Tabelle 2, Stufe 1, Zeile „Labor“; Druckfassung S. 11
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    quote: Blutbild, Elektrolyte, Harnsäure, Nierenparameter, Leberparameter, LDH, Gerinnung, NSE ± CEA
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 9.2 Hintergrundtext
+    locator: S. 411
+    recommendation_grade: n/a
+    evidence_level: 2c (im Text für [1464])
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Der wesentliche Laborparameter mit prognostischer Aussagekraft ist die LDH. Die Prognose verschlechtert
+      sich stetig mit steigendem LDH-Wert.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.1, Hintergrund Prognosefaktoren
+    locator: S. 246
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: … die Befunde der prätherapeutisch bestimmten Serum-LDH als allgemeiner Hinweis auf Tumor-bulk
+      und Tumorvolumen haben auch im Stadium III Relevanz bezüglich Gesamtüberleben (OS) …
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Basisdiagnostik
+  - Labor
+  - LDH
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat baselineLaboratoryPanel, Batch 3;
+      Teile 01 Nr. 25, 05 Nr. 5, 03 Nr. 3, 02 Nr. 10)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 12 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n3.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 7 Fundstellen, davon 7 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md; docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md
+issues:
+- 'Gleiche Angabe in Phase surveillance: mihub.lung.surveillance.laboratoryPanelSurveillance.v0.1 (G1)'
+- 'Verwandt: mihub.lung.followup.laboratoryTestFollowUp.v0.1 (Laborwerte in der Nachsorge) und mihub.lung.primarycare.laboratoryResultsReport.v0.1
+  (Laborbefund als Dokument, Hausarztsicht).'
+- Die LDH ist Teil des Panels und kein eigenes Element (Statement 9.2, Empf. 8.34).
+- Zusammensetzung der Panels, Einheiten und Grenzwerte nennen die Quellen nicht; die LOINC-Panels sind
+  Beispiele.
+- 'Zusatzfundstelle nur in Teil 08 (ESMO SCLC 2021, ESMO NOA, international, nur zusätzliche Referenz):
+  Laborwerte beim Staging, vor Immuncheckpoint-Inhibitoren zusätzlich endokrine und serologische Tests;
+  Werteliste gegebenenfalls ergänzen.'
+- Mapping auf das MII-Modul Labor nachtragen, sobald das Paket geprüft ist.
+related_elements: []

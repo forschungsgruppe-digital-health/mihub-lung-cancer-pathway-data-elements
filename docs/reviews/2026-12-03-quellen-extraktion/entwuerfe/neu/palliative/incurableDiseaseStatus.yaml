@@ -1,0 +1,118 @@
+id: mihub.lung.palliative.incurableDiseaseStatus.v0.1
+uuid: c91824d2-9215-4689-9951-e94fbc69244b
+name: incurableDiseaseStatus
+label_de: Einstufung als nicht heilbare Krebserkrankung
+definition_de: Angabe, ob die Krebserkrankung als nicht heilbar eingestuft wurde, mit Datum der Einstufung.
+  Grundlage für das frühe Angebot der Palliativversorgung parallel zur tumorspezifischen Therapie.
+phase: palliative
+tumor_entity:
+- lung_cancer_any
+category: versorgungskontext
+datatype: boolean
+cardinality: 0..1
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  codings:
+  - system: local-no-standard-binding
+    code: incurable-cancer
+    display: nicht heilbare Krebserkrankung
+  notes: Kein Standardcode für „nicht heilbare Krebserkrankung“ (Suche „incurable“, „curable“, „not curable“,
+    „life-limiting“, „advanced cancer“). 300936002 Terminal illness (finding) ist enger, weil er eine
+    begrenzte Lebenserwartung mitmeint; nicht heilbare Erkrankungen können über Jahre verlaufen. 363676003
+    Palliative intent ist die Intention einer Therapie (Wert von treatmentIntent), nicht die Einstufung
+    der Erkrankung. Der lokale Code ist ein Platzhalter für Observation.code; der Wert ist boolean. SNOMED
+    CT International 20260701, Suche am MII TermServ 2026-12-04.
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code (lokal, offen); Observation.valueBoolean; Observation.effectiveDateTime (Datum
+    der Einstufung); Observation.focus -> Condition (Tumordiagnose)
+  notes: 'FHIR R4 (4.0.1). Kein Ziel in oBDS 3.1.0 (dort nur die Intention je Therapie: OP-, ST- und SYST-Intention),
+    MII KDS Onkologie 2026.0.3 und mCODE STU4 (4.0.0).'
+instruction_de: Bei Diagnosestellung und bei jeder Neubewertung (z. B. Tumorkonferenz nach Rezidiv oder
+  Progress) angeben, ob die Erkrankung als nicht heilbar eingestuft ist, mit Datum der Einstufung. Was
+  als nicht heilbar gilt, legt das Zentrum selbst fest (DKG-Erhebungsbogen EB 9.1 nennt keine einheitliche
+  Definition).
+constraints_de: Nicht gleichzusetzen mit der Intention einer einzelnen Therapie (treatmentIntent) oder
+  mit dem kurativen Potenzial bei Rezidiv (curativeRecurrencePotential).
+care_process:
+  trigger: Diagnosestellung bzw. Tumorkonferenz; erneut bei Rezidiv oder Progress
+  frequency_pattern: ad-hoc (je Einstufung)
+  responsible_role: Thorax-Onkologisches Tumorboard / behandelnde Onkolog:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    notes: 'DKG-Erhebungsbogen EB 9.1: Die Anzahl der Primärfälle mit nicht heilbarer Krebserkrankung
+      ist im zertifizierten Zentrum zu dokumentieren.'
+evidence:
+  guideline_references:
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: 'Kap. 9.1 Palliativversorgung (Anforderung: „muss“ / „ist zu dokumentieren“)'
+    locator: EB 9.1
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Der Zugang zur Palliativversorgung soll Pat. mit einer nicht heilbaren Krebserkrankung parallel
+      zur tumorspezifischen Therapie angeboten werden. … Die Anzahl der Primärfälle mit nicht heilbarer
+      Krebserkrankung ist zu dokumentieren
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Palliativversorgung
+  - nicht heilbar
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat incurableDiseaseStatus, Batch 11;
+      Teil 07 Nr. 13)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (ergaenzungen-2: Verweis auf palliativeCareOfferDate)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: keine Standardcodes; 1 projekt-lokaler Code (local-no-standard-binding) nicht prüfbar; Suche
+      nach Standardcodes am Server ohne passenden Treffer
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n8.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstelle, davon 1 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- Der Erhebungsbogen verlangt, die Gruppe im Zentrum selbst zu definieren; eine einheitliche Definition
+  fehlt (Teil 07).
+- Kein Standardcode; projekt-lokaler Platzhalter (siehe value_set.notes).
+- Die Anzahl der Primärfälle mit nicht heilbarer Krebserkrankung (DKG-EB 9.1) ist abgeleitet aus diesem
+  Element und dem Primärfall-Status, gehört in die Auswertungsschicht.
+- 'Verwandt: treatmentIntent (primarycare), curativeRecurrencePotential (followup), earlyPalliativeReferral
+  (surveillance), goalOfCare (Entwurf dieser Gruppe); palliativeCareOfferDate (surveillance, neuer Entwurf
+  nach Entscheidung ergaenzungen-2 a der Gesamtprüfung vom 2026-12-04, mit dependsOn auf dieses Element)
+  und palliativeCareInTreatmentPlanning (treatment, nach r1-7 a neben earlyPalliativeReferral beibehalten).'

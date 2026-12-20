@@ -1,0 +1,172 @@
+id: mihub.lung.surveillance.palliativeCareOfferDate.v0.1
+uuid: b0be7dd9-0eda-4d83-af87-dd904b91b7a4
+name: palliativeCareOfferDate
+label_de: Datum des Angebots der Palliativversorgung
+definition_de: Datum, an dem einer Patient:in mit nicht heilbarer Lungenkarzinomerkrankung die Integration
+  von Palliativberatung und -versorgung angeboten wurde. Erlaubt die Prüfung der Frist von 2 Monaten nach
+  Diagnosestellung (S3-LL Lungenkarzinom 5.1, Empf. 8.3; DKG-Erhebungsbogen EB 9.1).
+phase: surveillance
+tumor_entity:
+- NSCLC
+- SCLC
+category: mitbetreuung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '103735009'
+    display: Palliative care
+  - system: snomed-ct
+    code: '306237005'
+    display: Referral to palliative care service
+  notes: 'Wert ist das Datum des Angebots (Muster Datum je Ereignis wie dyingPhaseInformationGiven). Gegenstand
+    des Angebots: 103735009 Palliative care (regime/therapy; wie earlyPalliativeReferral) als ServiceRequest.code;
+    erfolgt das Angebot als Überweisung, 306237005 Referral to palliative care service (procedure). Ein
+    Konzept für „Palliativversorgung angeboten“ fehlt (Suche „palliative care offered“, „offered palliative“,
+    „palliative care discussion“, „referral to palliative“); 410527000 Offered (qualifier value) ist nicht
+    vorkoordiniert. SNOMED CT International 20260701 (MII TermServ, 2026-12-04).'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ServiceRequest
+  resource: ServiceRequest
+  path: ServiceRequest.code (103735009 bzw. 306237005); ServiceRequest.authoredOn (Datum des Angebots);
+    ServiceRequest.status; ServiceRequest.reasonReference -> Observation (incurableDiseaseStatus)
+  notes: FHIR R4 (4.0.1), ohne Profil; wie das Mapping von earlyPalliativeReferral (authoredOn = Zeitpunkt
+    des Angebots). Kein Feld in oBDS 3.1.0, MII KDS Onkologie 2026.0.3 und mCODE STU4 (4.0.0).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.topic (103735009); Communication.sent (Datum des Angebots); Communication.recipient
+    (Patient:in); Communication.reasonReference -> Observation (incurableDiseaseStatus)
+  notes: FHIR R4 (4.0.1), ohne Profil; Alternative, wenn das Angebot im Gespräch ohne Anforderung erfolgt.
+    Der Gegenstand des Angebots steht in topic (Inhalt der Mitteilung), der Anlass in reasonReference;
+    reasonCode ist die Indikation der Mitteilung.
+instruction_de: Bei nicht heilbarer Erkrankung (incurableDiseaseStatus) das Datum erfassen, an dem die
+  Integration von Palliativberatung und -versorgung angeboten wurde; erneute Angebote (z. B. nach Ablehnung
+  oder bei Progress) als weitere Einträge. Ob die Anbindung zustande kam, steht in earlyPalliativeReferral.
+constraints_de: Nur bei als nicht heilbar eingestufter Erkrankung (incurableDiseaseStatus). Die Einhaltung
+  der Frist von 2 Monaten nach Diagnosestellung wird nicht erfasst, sondern abgeleitet.
+care_process:
+  trigger: Einstufung der Erkrankung als nicht heilbar (incurableDiseaseStatus) bzw. Diagnosestellung;
+    Angebot innerhalb der ersten 2 Monate
+  frequency_pattern: per-event
+  responsible_role: Onkolog:in / Pneumolog:in (Therapieführung)
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.2, Empf. 8.3 (geprüft 2026, Konsens)
+    locator: S. 202
+    recommendation_grade: B
+    evidence_level: '3'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Das Angebot zur Integration von Palliativberatung und -versorgung bei Patienten mit einer nicht-heilbaren
+      Lungenkarzinomerkrankung sollte frühzeitig (innerhalb der ersten 2 Monate) nach Diagnosestellung
+      erfolgen.
+    accessed: '2026-12-03'
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: 'Kap. 9.1 Palliativversorgung (Anforderung, „sollte“: Angebot in den ersten 2 Monaten nach
+      Diagnosestellung)'
+    locator: EB 9.1
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Das Angebot zur Palliativberatung und -betreuung sollte in den ersten 2 Monaten nach Diagnosestellung
+      einer nichtheilbaren Krebserkrankung erfolgen.
+    accessed: '2026-12-04'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.2, Empf. 8.2 (geprüft 2026, Konsens)
+    locator: S. 202
+    recommendation_grade: A
+    evidence_level: '3'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Patienten mit einer nicht-heilbaren Lungenkarzinomerkrankung sollen nach Diagnosestellung frühzeitig
+      das Angebot einer Integration von Palliativberatung und -versorgung erhalten.
+    accessed: '2026-12-03'
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    section: 'Kap. 8.4 Palliative Therapie – symptomorientiert (Onkopedia ohne Empfehlungsgrad; Wortlaut:
+      „sollen“)'
+    locator: erster Absatz; Druckfassung S. 39
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    quote: Die Notwendigkeit und die Möglichkeiten der Palliativtherapie sollen frühzeitig und umfassend
+      mit allen Betroffenen besprochen werden.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Palliativversorgung
+  - Angebot
+  - Frist
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat palliativeCareOfferDate, Batch 11;
+      Gesamtprüfung 2026-12-04, Frage ergaenzungen-2)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 2 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng5.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 4 Fundstellen, davon 4 mit wörtlichem Zitat aus kandidaten.json
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'G2: Teilangabe von earlyPalliativeReferral (surveillance, boolean; isPartOf); die Ergänzungskopie earlyPalliativeReferral
+  trägt hasPart hierher. Entscheidung ergaenzungen-2 (a) der Gesamtprüfung (2026-12-04), ohne ID-Wechsel
+  des Bestandselements.'
+- 'Abgeleitet aus dem Datum der Diagnosestellung bzw. der Einstufung als nicht heilbar (incurableDiseaseStatus)
+  und diesem Datum, gehört in die Auswertungsschicht: Einhaltung der Frist von 2 Monaten (Empf. 8.3; EB
+  9.1).'
+- 'Keine Dokumentationspflicht: Empf. 8.3 hat Grad B, EB 9.1 formuliert „sollte“.'
+- 'Zeitpunkt: Das Angebot fällt oft in die Therapieplanung (Phase treatment; dort hält palliativeCareInTreatmentPlanning
+  nur, ob die Option geprüft wurde). Phase surveillance nach der Zuweisung der Gesamtprüfung (G2 zu earlyPalliativeReferral).'
+- 'Kein Standardcode für „Palliativversorgung angeboten“; Gegenstand über 103735009 (siehe value_set.notes).
+  Ob die Antwort der Patient:in (angenommen, abgelehnt) als Komponente erfasst wird, ist offen (Muster
+  der Angebots-Entwürfe, z. B. nutritionalCounsellingOffer: 410527000 Offered, 443390004 Declined, 410530007
+  Not offered); die Anbindung steht in earlyPalliativeReferral.'
+- 'ESMO und ERS 2023 (Teil 08, Zusatzfundstelle ohne Eintrag in den Fundstellen): frühe Palliativversorgung
+  parallel zur onkologischen Behandlung im Stadium IV; betrifft das Sammelelement earlyPalliativeReferral,
+  hier nicht übernommen.'
+- 'Schutzbedürftige Angabe (in der Quellen-Extraktion als sensibel markiert): Erfassung und Weitergabe
+  nur im Rahmen der Einwilligung bzw. des Behandlungsvertrags; Zugriffsregeln im Rechte- und Consent-Konzept
+  festlegen.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.surveillance.earlyPalliativeReferral.v0.1
+- relation: dependsOn
+  target: mihub.lung.palliative.incurableDiseaseStatus.v0.1

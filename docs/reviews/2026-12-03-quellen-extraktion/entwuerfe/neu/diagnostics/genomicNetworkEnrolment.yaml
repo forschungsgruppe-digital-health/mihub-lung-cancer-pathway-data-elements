@@ -1,0 +1,101 @@
+id: mihub.lung.diagnostics.genomicNetworkEnrolment.v0.1
+uuid: 4948d4d3-925d-43bd-b5cf-ab89084a9789
+name: genomicNetworkEnrolment
+label_de: Teilnahme am nationalen Netzwerk Genomische Medizin Lungenkrebs (nNGM)
+definition_de: Angabe, ob die Patient:in in das nNGM eingeschlossen ist, mit Datum. Dann werden molekulare
+  Diagnostik, Therapien und Verlauf in der zentralen nNGM-Datenbank dokumentiert.
+phase: diagnostics
+tumor_entity:
+- lung_cancer_any
+category: mitbetreuung
+datatype: boolean
+cardinality: 0..1
+value_set:
+  binding_strength: example
+  standard_binding_status: n/a
+  notes: Boolean ohne Standard-Coding. Auf dem MII TermServ (2026-12-04) gibt es kein Konzept für den
+    Einschluss in ein Versorgungs- bzw. Forschungsnetzwerk; 709491003 Enrollment in clinical trial und
+    1304141009 Participating in clinical research study treffen das nNGM nicht.
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-studie/StructureDefinition/mii-pr-studie-proband
+  resource: ResearchSubject (MII_PR_Studie_Proband)
+  path: ResearchSubject.status; ResearchSubject.period.start (Einschlussdatum); ResearchSubject.consent;
+    ResearchSubject.study → ResearchStudy (nNGM)
+  notes: MII KDS Studie 2026.0.0. period.start 1..1 und consent 1..1 passen zur Angabe; das nNGM ist kein
+    Studienprotokoll, sondern ein Versorgungs- und Forschungsnetz. Ob es als ResearchStudy geführt werden
+    soll, ist offen.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ResearchSubject
+  resource: ResearchSubject
+  path: ResearchSubject.status; ResearchSubject.period.start (Einschlussdatum); ResearchSubject.consent
+    → Consent
+  notes: FHIR R4 (4.0.1), ohne Profil; Basisressource des MII-Profils. Die Einwilligung selbst über Consent
+    (Consent.dateTime = Datum der Einwilligung, Consent.scope research). Kein Feld in oBDS 3.1.0, MII
+    KDS Onkologie 2026.0.3 und mCODE STU4.
+instruction_de: Ja, wenn die Patient:in nach Einwilligung in das nNGM eingeschlossen ist; das Datum der
+  Einwilligung bzw. des Einschlusses mitführen.
+care_process:
+  trigger: Molekulare Diagnostik über ein nNGM-Zentrum
+  frequency_pattern: once
+  responsible_role: Onkolog:in / Pneumolog:in
+evidence:
+  guideline_references:
+  - source: andere
+    version: nNGM – nNGM Datenbank Plattform (NDP), Webseite, zuletzt geändert 19.10.2026
+    section: Seite „nNGM Datenbank Plattform (NDP)“
+    locator: Abschnitt zur zentralen klinischen Datenbank
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://nngm.de/ueber-das-nngm/nngm-datenbank-plattform-ndp/
+    accessed: '2026-12-04'
+    quote: Insbesondere werden epidemiologische, klinische (Therapien) und molekular-pathologische (Diagnostik)
+      Daten kontinuierlich erfasst und verwaltet.
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - nNGM
+  - Netzwerk
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat genomicNetworkEnrolment, Batch 5;
+      Teil 07)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstelle, davon 1 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'Datentyp: ja/nein mit Datum der Einwilligung; als boolean entworfen, das Datum über das Mapping (ResearchSubject.period.start
+  bzw. Consent.dateTime). Zu entscheiden, ob dateTime (wie screeningProgramEnrolment) passender ist.'
+- Das nNGM veröffentlicht keine Feldliste der NDP. Gefunden wurde nur ein zentrumsspezifisches Anforderungsformular
+  (Version 1.2, PDF von 2020; Aktualität nicht bestätigt); laut Formular braucht die Teilnahme eine Einwilligung
+  und bei GKV-Versicherten eine Teilnahmeerklärung zu einem Vertrag nach § 140a SGB V.
+- 'Die Daten gehen an die zentrale nNGM-Datenbank (auch genetische Tumordaten): Einwilligung und Zugriffsregeln
+  vor der Aufnahme klären.'
+- Grundlage nur die nNGM-Webseite; keine Dokumentationspflicht.
+- 'Abgrenzung zu clinicalTrialParticipation (treatment, gleiches ResearchSubject-Muster): die nNGM-Teilnahme
+  ist kein Studieneinschluss.'

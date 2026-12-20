@@ -1,0 +1,166 @@
+id: mihub.lung.diagnostics.mediastinalNodalDiseasePattern.v0.1
+uuid: fbd5a5e7-0c76-4dc2-9434-224f028dcddc
+name: mediastinalNodalDiseasePattern
+label_de: 'Muster des Lymphknotenbefalls (N1/N2: Anzahl, Größe, bulky, infiltrativ)'
+definition_de: 'Beschreibung des Lymphknotenbefalls als Eingangsgröße der Therapieentscheidung im Stadium
+  II/III: Zahl und Größe befallener N1- und N2-Lymphknoten, eine oder mehrere N2-Stationen, „bulky“ (Kurzachse
+  über 2,5 cm), infiltratives oder kapselüberschreitendes Wachstum.'
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Anzahl befallener N1- bzw. N2-Lymphknoten: 372308003 „Number of regional lymph nodes involved“
+    (je Kategorie getrennt). Größe: 439428006 (kurze Achse, mm). Eine oder mehrere N2-Stationen: 443097008
+    „Lymph node station of involved lymph nodes“ (Stationscodes wie in mediastinalLymphNodeImagingFinding);
+    N2a/N2b selbst als N-Kategorie in clinicalTnmClassification. Infiltratives Wachstum in das umgebende
+    Gewebe bzw. extrakapsulärer Befall: 396642005 „Presence of direct invasion by metastatic neoplasm
+    of lymph node to perilymphatic tissue“ mit ja = 52101004 „Present“, nein = 2667000 „Absent“. 370068001
+    und 370067006 („Tumor invasion into mediastinal lymph node with/without extracapsular extension“)
+    stehen in der Hierarchie „Tumor invasion by site“ (Ausdehnung des Tumors, interpretiert Histopathologie)
+    und werden nicht verwendet. „Bulky“ (Kurzachse über 2,5 cm): kein passender Code; 260873006 „Bulky
+    disease status“ steht in der Hierarchie „Unapproved attribute“ und wird nicht verwendet; als ja/nein-Angabe
+    ohne Code.'
+  codings:
+  - system: snomed-ct
+    code: '372308003'
+    display: Number of regional lymph nodes involved
+  - system: snomed-ct
+    code: '439428006'
+    display: Short axis length of structure by imaging measurement
+  - system: snomed-ct
+    code: '443097008'
+    display: Lymph node station of involved lymph nodes
+  - system: snomed-ct
+    code: '396642005'
+    display: Presence of direct invasion by metastatic neoplasm of lymph node to perilymphatic tissue
+  - system: snomed-ct
+    code: '52101004'
+    display: Present
+  - system: snomed-ct
+    code: '2667000'
+    display: Absent
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Meldung/Diagnose/cTNM (TNM_Typ)
+  path: Meldung/Diagnose/cTNM/N (8.11) mit Version (8.2) = 9
+  notes: Nur die N-Kategorie (N2a, N2b) ist meldbar (Muster [0123X].*); für bulky, infiltratives Wachstum,
+    Anzahl und Größe gibt es kein Feld.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: 'Observation.component: Anzahl befallener N1-/N2-Lymphknoten (valueInteger), Größe (valueQuantity,
+    UCUM mm), Stationen (valueCodeableConcept), infiltrativ/extrakapsulär (code 396642005, valueCodeableConcept
+    Present/Absent), bulky (valueBoolean)'
+  notes: FHIR R4 (4.0.1), ohne Profil. Das MII-Profil mii-pr-onko-anzahl-befallene-lymphknoten zählt befallene
+    Lymphknoten im Resektat (LOINC 21893-3, Kategorie laboratory) und passt nicht für den klinischen Befund.
+instruction_de: 'Bei NSCLC im Stadium II/III vor der Therapieentscheidung aus Bildgebung und invasivem
+  Staging zusammenfassen: Zahl und Größe befallener N1- und N2-Lymphknoten, eine oder mehrere N2-Stationen,
+  bulky (Durchmesser über 2,5 cm im kleineren Durchmesser), infiltratives Wachstum in das Mediastinum
+  und Hinweise auf extrakapsulären Befall.'
+constraints_de: N2a/N2b und N3 gehören in clinicalTnmClassification, die Stadiengruppe in tnmStage; der
+  Bildbefund je Lymphknoten in mediastinalLymphNodeImagingFinding.
+care_process:
+  trigger: prätherapeutische Tumorkonferenz bei NSCLC Stadium II/III
+  frequency_pattern: once
+  responsible_role: Tumorkonferenz / Radiolog:in / Thoraxchirurg:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.1, Empf. 8.30 (modifiziert 2026, Starker Konsens)
+    locator: S. 234
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: … aufgrund von Risikokonstellationen (N0, Anzahl der N1 LK, Größe der N1 LK, Anzahl N2 LK,
+      Größe der N2 LK, infiltrativer Befall der Lymphknoten mit Einwachsen in das umgebende Gewebe, N3-Befall,
+      T3 bzw. T4-Befall …
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.1, Statement 8.27 (modifiziert 2026, Starker Konsens)
+    locator: S. 233
+    recommendation_grade: Statement
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Hierzu soll die aktuelle TNM – Klassifikation (Version 9 inkl. der neuen T- und N-Deskriptoren)
+      die Grundlage darstellen.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.1, Hintergrundtext
+    locator: S. 237
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Neben der Unterscheidung in N2a, N2b und N3 sind auch die Feststellung von bulky mediastinalen
+      Lymphknoten mit einem Durchmesser von mehr als 2.5 cm im kleineren Durchmesser oder ein infiltratives
+      Wachstum ins Mediastinum oder Hinweise auf extrakapsulären Lymphknotenbefall relevant …
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Staging
+  - Lymphknotenbefall
+  - Stadium III
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat mediastinalNodalDiseasePattern, Batch
+      2; Teile 02 Nr. 13)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Teilangaben als Komponenten bestätigt; Stadiengruppe nach der Regel TNM-Werte in tnmStage)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 6 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n2.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 3 Fundstellen, davon 3 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md
+issues:
+- 'Codes offen: bulky (Kurzachse über 2,5 cm) ohne Standardcode.'
+- Teilangaben (Anzahl, Größe, Stationen, bulky, infiltrativ) als Komponenten dieses Elements (r2-7 a,
+  Regel Zuschnitt); bei der Freigabe bestätigen.
+- Die Anzahl befallener Lymphknoten ist eine Befundangabe der Risikokonstellation (Empf. 8.30), keine
+  abgeleitete Zählgröße der Auswertungsschicht; bitte bestätigen. Sie ist auch aus den Einzelbefunden
+  je Station (mediastinalLymphNodeImagingFinding, mediastinalNodalStagingProcedure) ableitbar; gilt die
+  Entscheidung zu Zählwerten (nur Hinweis, Auswertungsschicht) auch hier, entfällt 372308003.
+- 'Überschneidung mit mediastinalLymphNodeImagingFinding (Station, Größe). Abgrenzung zu examinedAndInvolvedLymphNodes
+  (treatment: Zahl und Stationen befallener Lymphknoten am Resektat; 443097008 in beiden): hier nur der
+  prätherapeutische Befund.'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.mediastinalLymphNodeImagingFinding.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.mediastinalNodalStagingProcedure.v0.1

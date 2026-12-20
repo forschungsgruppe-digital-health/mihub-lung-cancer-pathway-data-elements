@@ -1,0 +1,134 @@
+id: mihub.lung.treatment.treatmentInformedConsent.v0.1
+uuid: 8b072c5d-080f-48f0-9bca-1705cc330963
+name: treatmentInformedConsent
+label_de: Aufklärung und Einwilligung zu einer Behandlungsmaßnahme (Dokument)
+definition_de: Dokumentation des Aufklärungsgesprächs und der Einwilligung zu einer Behandlungsmaßnahme
+  mit Zeitpunkt, wesentlichem Inhalt und gegebenenfalls Aufklärungsbogen oder dokumentiertem Verzicht.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: dokument
+datatype: Reference
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '182771004'
+    display: Informed consent for procedure
+  - system: snomed-ct
+    code: '408835000'
+    display: Consent for procedure given
+  - system: loinc
+    code: 64293-4
+    display: Procedure Consent Document
+  - system: kdl
+    code: AM010304
+    display: Aufklärungsbogen Therapie
+  notes: 'Rollen der Codings: Dokumenttyp des referenzierten Aufklärungsbogens = LOINC 64293-4 Procedure
+    Consent Document bzw. KDL AM010304 Aufklärungsbogen Therapie; Vorgang der Aufklärung und Einwilligung
+    = SNOMED CT 182771004 Informed consent for procedure (procedure); erteilte Einwilligung = 408835000
+    Consent for procedure given (finding). Ablehnung: 182773001 Declined consent for surgical procedure
+    gilt nur für Operationen und ist deshalb nicht aufgenommen. Für den Verzicht auf Aufklärung wurde
+    kein Konzept gefunden (MII TermServ, 2026-12-04).'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Consent
+  resource: Consent
+  path: Consent.scope (treatment); Consent.dateTime; Consent.provision.type (permit/deny); Consent.provision.code
+    (Maßnahme); Consent.sourceAttachment bzw. Consent.sourceReference (Aufklärungsbogen)
+  notes: FHIR R4 (4.0.1), ohne Profil. In den geprüften MII-Paketen (Basis 2026.0.1, Onkologie 2026.0.3,
+    Studie 2026.0.0) gibt es kein Profil für die Behandlungseinwilligung. Ort und Dauer des Gesprächs
+    haben in Consent kein eigenes Feld.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/DocumentReference
+  resource: DocumentReference
+  path: DocumentReference.type (LOINC 64293-4 bzw. KDL AM010304); DocumentReference.content.attachment
+  notes: FHIR R4 (4.0.1), für den unterzeichneten Aufklärungsbogen.
+instruction_de: Je aufklärungspflichtiger Behandlungsmaßnahme (z. B. Operation, Strahlentherapie, Systemtherapie)
+  Datum, Ort und Dauer des Aufklärungsgesprächs, den wesentlichen Inhalt, Einwilligung oder Ablehnung
+  und den unterzeichneten Aufklärungsbogen festhalten; einen ausdrücklichen Verzicht auf Aufklärung dokumentieren.
+  Inhalte, Zeitpunkt und Dauer der Aufklärungsgespräche gehören in die Krankenakte (S3-LL Kap. 7.1).
+constraints_de: Nicht für die Einwilligung in eine Studienteilnahme (clinicalTrialParticipation), in die
+  Datennutzung oder in das Lungenkrebs-Screening.
+care_process:
+  trigger: vor jeder aufklärungspflichtigen Behandlungsmaßnahme
+  frequency_pattern: per-procedure
+  responsible_role: behandelnde Ärzt:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 7.1 Einleitung, Hintergrundtext (Verweis auf § 630e und § 630f BGB) (gesetzliche Pflicht
+      laut Quelle)
+    locator: S. 190
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Inhalte, Zeitpunkt und Dauer der Aufklärungsgespräche sind in der Krankenakte zu dokumentieren.
+    accessed: '2026-12-03'
+  - source: andere
+    version: Bürgerliches Gesetzbuch (BGB), Neufassung vom 02.01.2002, laut gesetze-im-internet.de zuletzt
+      geändert durch Art. 1 G v. 30.11.2026 (BGBl. 2026 I Nr. 361); ob diese Änderung § 630f berührt,
+      nicht geprüft
+    section: § 630f Abs. 2 S. 1 (Rechtsnorm, Muss-Vorschrift)
+    locator: amtliche HTML-Fassung ohne Seitenzählung
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.gesetze-im-internet.de/bgb/__630f.html
+    quote: Eingriffe und ihre Wirkungen, Einwilligungen und Aufklärungen
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Aufklärung
+  - Einwilligung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat treatmentInformedConsent, Batch 1;
+      Teile 03 Nr. 48)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (hasPart secondOpinionInformation)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83, KDL 2025) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 4 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md; docs/reviews/2026-12-03-quellen-extraktion/06-frueherkennung.md
+issues:
+- Fundstelle § 630f Abs. 2 S. 1 BGB aus dem Screening-Entwurf ldctInformedConsent (Teil 06) übernommen,
+  wie in der Gegenprüfung 00 empfohlen. § 630e BGB (Aufklärungspflichten) wurde nicht nachgelesen; ob
+  die letzte BGB-Änderung § 630f berührt, ist nicht geprüft.
+- 'Codes offen: kein Standardcode für den Verzicht auf Aufklärung.'
+- Für die Früherkennung gibt es den Screening-Entwurf ldctInformedConsent (kein Katalog-Element).
+related_elements:
+- relation: hasPart
+  target: mihub.lung.treatment.secondOpinionInformation.v0.1

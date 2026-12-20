@@ -1,0 +1,153 @@
+id: mihub.lung.diagnostics.pathologySpecimen.v0.1
+uuid: 4f963d35-7bae-44f2-8c78-0688a395bc01
+name: pathologySpecimen
+label_de: Untersuchungsmaterial an Biopsie und Zytologie (Art, Anzahl, Größe, Lokalisation)
+definition_de: Art des bei der Diagnosesicherung untersuchten Materials (Biopsie oder zytologisches Material)
+  mit Anzahl, Größe und Lokalisation laut Einsender.
+phase: diagnostics
+tumor_entity:
+- lung_cancer_any
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '371439000'
+    display: Specimen type
+  - system: snomed-ct
+    code: '122610009'
+    display: Specimen from lung obtained by biopsy
+  - system: snomed-ct
+    code: '110910004'
+    display: Lung cytologic material
+  - system: snomed-ct
+    code: '110898006'
+    display: Lymph node cytologic material
+  - system: snomed-ct
+    code: '110913002'
+    display: Pleural cytologic material
+  - system: snomed-ct
+    code: '371476002'
+    display: Specimen size, dimension 1
+  notes: 'Beobachtung SNOMED 371439000 Specimen type; Antwortcodes aus der Specimen-Hierarchie: Biopsie
+    122610009, zytologisches Material aus Lunge 110910004, Lymphknoten (z. B. EBUS-TBNA) 110898006, Pleura
+    110913002. Komponenten: Anzahl der Biopsien (ohne eigenes Coding), Größe in mm (371476002 Specimen
+    size, dimension 1; UCUM mm), Lokalisation laut Einsender (Specimen.collection.bodySite, ohne eigenes
+    Coding). Nach der Gesamtprüfung (r2-4 a) entfernt; in resectionSpecimen (treatment) übernommen: die
+    Resektat-Codes 122604009 Keilresektion, 122605005 Segmentresektion, 122606006 Lobektomie, 122607002
+    Pneumonektomie sowie 371477006 und 371478001 (Größe in drei Dimensionen, zusammen mit 371476002).'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-specimen
+  resource: Specimen (MII_PR_Patho_Specimen)
+  path: Specimen.type; Specimen.collection.method; Specimen.collection.bodySite; Specimen.collection.quantity
+  notes: MII KDS Patho 2026.0.0 (abgeleitet von Biobank SpecimenCore). collection.method 1..1, extensible
+    an SNOMED is-a 118292001 Removal (z. B. Biopsie als Prozedurcode). Die Größe über Befund-Observations
+    der Makroskopie (https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-specimen
+  resource: Specimen (MII_PR_Onko_Specimen)
+  path: Specimen.type; Specimen.collection.collectedDateTime; Specimen.accessionIdentifier
+  notes: MII KDS Onkologie 2026.0.3 (Standardziel aus dem Kandidaten); nur Kernangaben.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-human-specimen
+  resource: Specimen (HumanSpecimen)
+  path: Specimen.type; Specimen.collection.bodySite
+  notes: mCODE STU4 (4.0.0). Specimen.type extensible an mcode-human-specimen-type-vs (HL7 v2-0487, nur
+    allgemeine Typen wie TISS Tissue, TUMOR Tumor). Unter extensible gehört ein passender v2-0487-Code
+    ins CodeableConcept; der SNOMED-Specimen-Code dieses Elements steht als zusätzliches Coding.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Specimen
+  resource: Specimen
+  path: Specimen.type; Specimen.collection.method; Specimen.collection.bodySite
+  notes: FHIR R4 (4.0.1), ohne Profil. oBDS 3.1.0 kennt Art, Größe und Lokalisation des Materials nicht
+    (nur Einsendenummer Histologie_EinsendeNr und Entnahmedatum Tumor_Histologiedatum, Feld 6.1).
+instruction_de: Bei Biopsien Anzahl, Größe (mm) und Lokalisation laut Einsender angeben; bei zytologischem
+  Material die Herkunft (Lunge, Lymphknoten, Pleura). Material aus Resektaten erfasst resectionSpecimen
+  (treatment).
+constraints_de: Nur Material der Diagnosesicherung (Biopsie, Zytologie); Resektate gehören nicht hierher.
+care_process:
+  trigger: Eingang des Materials in der Pathologie (Biopsie bzw. Zytologie bei der Diagnosesicherung)
+  frequency_pattern: per-specimen
+  responsible_role: Pathologie
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 19.1, Einleitung zu Tab. 46 und 47 (Stand 03/2025)
+    locator: S. 514
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Die nachfolgenden Tabellen fassen zusammen, welche Angaben in einem Pathologiebericht enthalten
+      sein sollen.
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Pathologie
+  - Untersuchungsmaterial
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pathologySpecimen, Batch 5; Teil 01)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (auf Biopsie und Zytologie beschränkt, G1 zu resectionSpecimen; Resektat-Codes und Resektat-Fundstellen
+      entfernt, Fundstelle Kap. 19.1 ergänzt; Teilangaben als Komponenten); 2026-12-04: Folgerungen aus
+      der Gesamtprüfung (Übernahme der Resektat-Codes und -Fundstellen in resectionSpecimen nachgeführt;
+      mCODE-Notiz zu v2-0487 wie in resectionSpecimen)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 12 Codes geprüft, Anzeigetexte vom Server übernommen; nach der Gesamtprüfung 6 (Resektat-
+      und Größen-Codes gestrichen, r2-4)
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n4.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat; nach der Gesamtprüfung 1 (Empf. 6.46 und Tab.
+      47 in issues verschoben; Einleitung Kap. 19.1 aus structuredPathologyReport, dort geprüft)
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md
+issues:
+- 'Gleiche Angabe in Phase treatment: mihub.lung.treatment.resectionSpecimen.v0.1 (G1).'
+- Nach der Gesamtprüfung (r2-4 a) auf Biopsie und Zytologie beschränkt; Resektate erfasst resectionSpecimen
+  (treatment).
+- 'Fundstellen zum Resektat aus dem Element genommen (Regel Fundstellen ohne umgesetzte Angabe), in resectionSpecimen
+  übernommen: S3-LL Lungenkarzinom 5.1, Kap. 6.6.2, Empf. 6.46 (EK, S. 162: Art und Größe des Präparates,
+  z. B. Pneumonektomie, Lobektomie, Segmentresektion) und Kap. 19.2, Tab. 47 (S. 515: Größe des Präparats
+  in drei Dimensionen in mm).'
+- Fundstelle Kap. 19.1 (Einleitung zu den Templates Tab. 46 und 47) aus dem Kandidaten structuredPathologyReport
+  übernommen; die Zeile zu Anzahl, Größe und Lokalisation der Biopsie in Tab. 46 ist nicht wörtlich extrahiert.
+  Vor der Freigabe prüfen.
+- Anzahl, Größe und Lokalisation sind Komponenten dieses Elements (Regel Zuschnitt, Gesamtprüfung 2026-12-04);
+  kein eigenes Element.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.structuredPathologyReport.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.tissueSamplingProcedure.v0.1

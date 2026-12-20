@@ -1,0 +1,209 @@
+id: mihub.lung.diagnostics.pdl1TumorProportionScore.v0.1
+uuid: 78ad6db6-71c1-4530-a17a-7b9954d646af
+name: pdl1TumorProportionScore
+label_de: 'PD-L1-Expression: Tumour Proportion Score (TPS)'
+definition_de: Anteil der Tumorzellen mit membranöser PD-L1-Färbung in Prozent, immunhistochemisch bestimmt.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: messwert
+datatype: Quantity
+cardinality: 0..1
+unit: '%'
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 105304-0
+    display: Tumor cells.Programmed cell death ligand 1/Viable tumor cells in Tissue by Immune stain
+  - system: loinc
+    code: 105302-4
+    display: Immune stain PD-L1 scoring method - Tissue
+  - system: loinc
+    code: LA34415-2
+    display: PD-L1 TPS/TC/TCE
+  notes: 'Messwert: LOINC 105304-0 (PD-L1-positive Tumorzellen / vitale Tumorzellen), Einheit UCUM %.
+    Bewertungsmethode über LOINC 105302-4 mit Antwort LA34415-2 PD-L1 TPS/TC/TCE. Die klonspezifischen
+    LOINC-Codes (z. B. 83052-1 PD-L1 by clone 22C3 [Presence], 85147-7 Report) sind qualitativ bzw. Berichtscodes
+    und nicht übernommen. Der SNOMED-Code 1255770005 (Presence of programmed cell death 1 ligand 1 in
+    primary malignant neoplasm of lung by immunohistochemistry) beschreibt nur den Nachweis, nicht den
+    Anteil.'
+standard_mappings:
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-tumor-marker-test
+  resource: Observation (TumorMarkerTest)
+  path: Observation.code; Observation.valueQuantity
+  notes: mCODE STU4 (4.0.0), Standardziel aus dem Kandidaten (Profilname geprüft). code extensible an
+    mcode-tumor-marker-test-vs; das VS enthält nur klonspezifische PD-L1-Codes (83052-1, 83055-4, 83057-0
+    u. a.), 105304-0 über die extensible-Bindung.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation (MII_PR_Patho_Finding)
+  path: Observation.code; Observation.valueQuantity; Observation.method; Observation.specimen
+  notes: MII KDS Patho 2026.0.0. code nur example-gebunden; category:section-type (required) z. B. LOINC
+    22635-7 Pathology report microscopic observation Narrative Other stain. Ein eigenes PD-L1-Profil gibt
+    es in MII KDS Onkologie 2026.0.3 nicht.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.valueQuantity (UCUM %)
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: 'Prozentsatz membranös PD-L1-positiver Tumorzellen (TPS) aus dem immunhistochemischen
+  Befund angeben. In den Therapieempfehlungen genutzte Schwellen: ≥ 1 % und ≥ 50 %.'
+constraints_de: Nur NSCLC (beim SCLC laut Onkopedia nicht prädiktiv). Empf. 6.60 betrifft Stadium IB–III,
+  Empf. 6.62 therapienaive Patient:innen im Stadium IV vor der Erstlinientherapie.
+care_process:
+  trigger: Diagnosesicherung NSCLC ab Stadium IB; im Stadium III vor der Radiochemotherapie (DKG-Kennzahl
+    31), im Stadium IV vor der Systemtherapie (DKG-Kennzahl 32)
+  frequency_pattern: once-per-diagnosis
+  responsible_role: Pathologie
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: 'Zertifizierte Lungenkrebszentren: DKG-Kennzahlen 31 und 32 (je Sollvorgabe ≥ 75 %); Nenner
+      von QI 13 der S3-LL.'
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.10, Empf. 6.60 (EK, Starker Konsens, geprüft 2026)
+    locator: S. 175
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Das Ergebnis ist als Prozentsatz membranös positiver Tumorzellen (Tumour Proportion Score,
+      TPS) anzugeben.
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 13 (neu 2022; Nenner)
+    locator: S. 509
+    recommendation_grade: A
+    evidence_level: 1b
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Alle Patienten nach definitiver Radiochemotherapie ohne Progress und mit PD-L1-Expression von
+      ≥ 1% auf Tumorzellen
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.10, Empf. 6.62 (geprüft 2026, Starker Konsens)
+    locator: S. 176
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Das Ergebnis ist als Prozentsatz membranös positiver Tumorzellen (Tumour Proportion Score,
+      TPS) und als Prozentsatz positiver Immunzellen (Immun Cell Score, IC-Score) anzugeben.
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 32 (Zähler | Nenner)
+    locator: Tabellenblatt KB_Lunge, KN 32
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+    quote: Primärfälle des Nenners mit PD-L1-Testung | Primärfälle NSCLC Stadium IV
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 31 (Zähler)
+    locator: Tabellenblatt KB_Lunge, KN 31
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+    quote: Primärfälle des Nenners mit PD-L1-Testung vor Beginn der Radio-Chemotherapie
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.4, Empf. 8.68 (geprüft 2026, Starker Konsens)
+    locator: S. 274
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: … soll bei PD-L1 Expression von ≥1% auf Tumorzellen eine Konsolidierung mit dem PD-L1 Antikörper
+      Durvalumab über 1 Jahr angeboten werden.
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.2, Empf. 8.49 (modifiziert 2026, Starker Konsens)
+    locator: S. 254
+    recommendation_grade: A
+    evidence_level: ⊕⊕⊕⊕ bis ⊕⊕⊕⊝
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Patienten mit NSCLC im Stadium II/III mit einer PD-L1 Expression ≥ 50 % (ohne EGFR- oder ALK-Alteration)
+      soll, nach primärer R0-Resektion und durchgeführter adjuvanter Chemotherapie, eine adjuvante Therapie
+      mit Atezolizumab über 1 Jahr angeboten werden.
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: Kap. 5.2.1 Erstdiagnose
+    locator: Absatz vor Tabelle 3; Druckfassung S. 12
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+    quote: Die Testung auf molekulare Marker sowie auf die Expression von PD-L1 ist ab Stadium IB unverzichtbar
+      für die weitere Therapiestratifizierung.
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - PD-L1
+  - Immunhistochemie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pdl1TumorProportionScore, Batch 5;
+      Teile 01, 02, 05, 07)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Aufteilung in zwei PD-L1-Elemente und Quantity mit % bestätigt)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (LOINC 2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n4.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 8 Fundstellen, davon 8 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md; docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'Nach der Gesamtprüfung (r2-7 a): PD-L1 als zwei Elemente (TPS hier, IC-Score in pdl1ImmuneCellScore),
+  wie in Frage 6 der Übersicht vorgeschlagen; bei der Freigabe bestätigen. Prozentwert als Quantity mit
+  UCUM % (r2-6 a).'
+- oBDS 3.1.0 hat kein PD-L1-Feld; die Neufassung sieht PD-L1 Score und Bestimmungsmethode (CPS, TPS, IC)
+  vor (Felder 26.1, 26.2, nicht in Kraft). MII KDS Onkologie 2026.0.3 hat kein eigenes PD-L1-Profil.
+- Antikörperklon und Testverfahren nennt die Quelle nicht.
+- Die Einstufung nach Schwellen (≥ 1 %, ≥ 50 %) ist aus dem Wert abgeleitet und gehört in die Auswertungsschicht.
+- 'Weitere Fundstellen in der Extraktion (nicht übernommen, höchstens 8): Onkopedia NSCLC Kap. 6.1.6.2
+  (Abb. 7), DKG-Erhebungsbogen 6.2.10.b, oBDS-Neufassung Feld 26.1; Dubletten der Fundstellen zu Empf.
+  6.60 und QI 13 zusammengefasst.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.structuredPathologyReport.v0.1

@@ -1,0 +1,136 @@
+id: mihub.lung.diagnostics.molecularActionabilityTier.v0.1
+uuid: e14c966f-7032-4912-ace7-e40cf4969bcf
+name: molecularActionabilityTier
+label_de: Klinische Handlungsrelevanz einer molekularen Veränderung (ESCAT-Stufe)
+definition_de: Einstufung einer nachgewiesenen genomischen Veränderung nach der ESMO Scale for Clinical
+  Actionability of molecular Targets (ESCAT), mit Angabe der verwendeten ESCAT-Version.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: assessment
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  codings:
+  - system: loinc
+    code: 93044-6
+    display: Level of evidence
+  - system: local-no-standard-binding
+    code: ESCAT-I
+    display: ESCAT-Stufe I (z. B. I-A, I-B, I-C)
+  - system: local-no-standard-binding
+    code: ESCAT-II
+    display: ESCAT-Stufe II (z. B. II-A, II-B)
+  - system: local-no-standard-binding
+    code: ESCAT-III
+    display: ESCAT-Stufe III (z. B. III-A, III-B)
+  - system: local-no-standard-binding
+    code: ESCAT-IV
+    display: ESCAT-Stufe IV
+  - system: local-no-standard-binding
+    code: ESCAT-V
+    display: ESCAT-Stufe V
+  - system: local-no-standard-binding
+    code: ESCAT-X
+    display: ESCAT-Stufe X
+  notes: Für die ESCAT-Stufen gibt es weder SNOMED-CT- noch LOINC-Codes (MII TermServ 2026-12-04); projekt-lokale
+    Platzhalter für die Hauptstufen nach ESCAT 2018 (so in den ESMO-Leitlinien). Unterstufen und ESCAT
+    v2 (Stufe I proven / inferred / extrapolated, drei Unterstufen in II, X-A / X-B, Resistenzskala) sind
+    nicht abgebildet; die Version immer mit angeben. Die Frage ist mit LOINC 93044-6 Level of evidence
+    kodierbar (Komponente evidence-level im Profil therapeutische Implikation).
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/therapeutische-implikation
+  resource: Observation (MII_PR_MolGen_TherapeutischeImplikation)
+  path: Observation.component:evidence-level (code LOINC 93044-6, value[x]); Observation.derivedFrom →
+    Variante; Observation.component:medication-assessed
+  notes: Paket MolGen 2026.0.0, abgeleitet von genomics-reporting therapeutic-implication. evidence-level.value[x]
+    nur example-gebunden; ein ESCAT-CodeSystem gibt es dort nicht.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.valueCodeableConcept; Observation.derivedFrom
+  notes: FHIR R4 (4.0.1), ohne Profil. Kein Feld in oBDS 3.1.0, MII KDS Onkologie 2026.0.3 und mCODE STU4.
+instruction_de: Je nachgewiesener genomischer Veränderung die ESCAT-Stufe mit der verwendeten Version
+  angeben. ESCAT-Werte gelten nur für Veränderungen aus genomischen Analysen (PCR, NGS, ISH).
+care_process:
+  trigger: Bewertung einer nachgewiesenen Veränderung im molekularen Tumorboard bzw. im molekularpathologischen
+    Befund
+  frequency_pattern: per-variant
+  responsible_role: Molekulares Tumorboard / Molekularpathologie
+evidence:
+  guideline_references:
+  - source: ESMO
+    version: 'Living Guideline Early and Locally Advanced NSCLC, v1.3 (August 2026); Grundlage: ESMO CPG,
+      Ann Oncol 2025;36(11):1245–1262'
+    section: Startseite der Living Guideline, Abschnitt „ESMO-MCBS and ESCAT“ (Notes and References)
+    locator: ESCAT-Hinweis
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.esmo.org/guidelines/living-guidelines/esmo-living-guideline-early-and-locally-advanced-nsclc
+    accessed: '2026-12-03'
+  - source: andere
+    version: ESCAT version 2 (El Helali et al.), Ann Oncol 2026;37(12):1628–1643, online 21.10.2026, doi:10.1016/j.annonc.2026.09.008
+    section: Abstract
+    locator: Results
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://doi.org/10.1016/j.annonc.2026.09.008
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - ESCAT
+  - Molekularpathologie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat molecularActionabilityTier, Batch
+      5; Teil 08)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (LOINC 2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 1 Code geprüft, Anzeigetexte vom Server übernommen; 6 projekt-lokale Codes nicht prüfbar
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n4.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/08-europaeisch-international.md
+issues:
+- 'Sensible Daten (genetische Tumordaten): Nutzung und Weitergabe nur mit passender Einwilligung bzw.
+  Rechtsgrundlage; Zugriffsregeln (Rollen, Pseudonymisierung bei Sekundärnutzung) vor der Aufnahme festlegen.'
+- Nur internationale Fundstellen (ESMO, ESCAT); nach der Entscheidung 2026-12-04 sind internationale Quellen
+  nur zusätzliche Fundstellen, eine deutsche Grundlage fehlt. Aufnahme gesondert entscheiden; keine Dokumentationspflicht.
+- ESCAT-Version festlegen (2018 in den ESMO-Leitlinien, v2 seit Oktober 2026); neue Standards nur mit
+  Zustimmung (AGENTS.md Regel 2).
+- 'Codes offen: Für die ESCAT-Stufen gibt es keine Standardcodes; die lokalen Codes sind Platzhalter.'
+- Eher ein Attribut zu driverAlterationFinding und molecularResistanceFinding; Nutzen vor allem im molekularen
+  Tumorboard (Kandidat molecularTumorBoardPresentation).
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.driverAlterationFinding.v0.1

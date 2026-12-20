@@ -1,0 +1,229 @@
+id: mihub.lung.palliative.advanceCarePlanning.v0.2
+uuid: 6713f560-7a57-5804-a980-d35b1dcc2e0e
+name: advanceCarePlanning
+label_de: Vorausschauende Versorgungsplanung (Advance Care Planning)
+definition_de: 'Status der vorausschauenden Versorgungsplanung (Advance Care Planning, ACP), eines strukturierten
+  Prozesses mit Patient:in (und ggf. Angehörigen) inkl. Therapieziel-Findung und Dokumentation: ACP durchgeführt
+  bzw. laufend, Gespräch zur ACP geführt, ACP abgelehnt oder Gespräch zur ACP abgelehnt. Je Statusänderung
+  ein Eintrag (erneut bei wesentlicher Änderung von Befinden und Prognose); das Datum ergibt sich aus
+  dem Zeitpunkt der Angabe (Procedure.performed[x]). Ohne Eintrag ist kein Angebot dokumentiert. Patientenverfügung,
+  Vorsorgevollmacht und Behandlungsentscheidungen werden dokumentiert.'
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  codings:
+  - system: snomed-ct
+    code: '713603004'
+    display: Advance care planning
+  - system: snomed-ct
+    code: '713662007'
+    display: Discussion about advance care planning
+  - system: snomed-ct
+    code: '713615000'
+    display: Advance care planning declined
+  - system: snomed-ct
+    code: '714747005'
+    display: Discussion about advance care planning declined
+  notes: 'Statuswerte (SNOMED CT International 20260701, aktiv; am MII TermServ geprüft, Anzeigetexte
+    vom Server übernommen): 713603004 Advance care planning (procedure) = ACP durchgeführt bzw. laufend;
+    713662007 Discussion about advance care planning (procedure) = Gespräch zur ACP geführt; 713615000
+    Advance care planning declined (situation) = ACP abgelehnt; 714747005 Discussion about advance care
+    planning declined (situation) = Gespräch zur ACP abgelehnt. „Nicht angeboten“ wird nicht kodiert (kein
+    Eintrag). 713615000 und 714747005 sind keine Nachfahren von 71388002 |Procedure| und nicht im ValueSet
+    procedures-sct ($validate-code am MII TermServ, 2026-12-04); Abbildung siehe standard_mappings. Ein
+    Wert true der Fassung v0.1 entspricht 713603004; false ist nicht eindeutig zuzuordnen (nicht angeboten
+    oder abgelehnt).'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct = SNOMED 713603004 bzw. 713662007; Procedure.status; Procedure.statusReason
+    (bei Ablehnung 713615000 bzw. 714747005); Procedure.performed[x]
+  notes: 'ACP ist ein Prozess (SNOMED 713603004 Advance care planning (procedure)), keine Einwilligung,
+    und wird deshalb als Procedure abgebildet. MII KDS Prozedur (Basismodul 2026.0.1): code.coding:sct
+    ist REQUIRED an https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/ValueSet/procedures-sct
+    gebunden (Nachfahren von 71388002 |Procedure|); status 1..1, performed[x] 1..1. Abbildung der Statuswerte:
+    713603004 bzw. 713662007 als Procedure.code mit status completed (laufend: in-progress); 713615000
+    bzw. 714747005 (situation, nicht in procedures-sct) als Procedure.code 713603004 bzw. 713662007 mit
+    status not-done und statusReason 713615000 bzw. 714747005 (statusReason ist im Profil nicht eingeschränkt).
+    performed[x] trägt das Datum der Angabe und bleibt auch bei not-done Pflicht. Die aus dem ACP resultierende
+    Verfügung gehört zum Element advanceDirectiveDocument.'
+care_process:
+  trigger: Diagnose unheilbar; bei jeder substanziellen Verschlechterung erneut
+  frequency_pattern: ongoing
+  responsible_role: Lead-Clinician + Palliativ-Team
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    section: Kap. 6.5 Vorausschauende Versorgungsplanung; Empf. 6.11
+    recommendation_grade: A
+    evidence_level: '2'
+    quote: Patient:innen mit einer nicht heilbaren Krebserkrankung sollen das Angebot einer … vorausschauenden
+      Versorgungsplanung erhalten.
+    accessed: '2026-10-15'
+    locator: Kap. 6.5, Empf. 6.11 (A, LoE 2, modifiziert 2026), S. 113
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    section: Kap. 6.5 Vorausschauende Versorgungsplanung; Empf. 6.13 (frühzeitig im Verlauf sowie wiederholt
+      bei wesentlichen Veränderungen von Befinden und Prognose anbieten)
+    recommendation_grade: EK
+    evidence_level: n/a
+    quote: Die Gesprächsbegleitung zur vorausschauenden Versorgungsplanung soll frühzeitig im Verlauf
+      sowie wiederholt bei wesentlichen Veränderungen von Befinden und Prognose angeboten werden.
+    accessed: '2026-10-15'
+    locator: Kap. 6.5, Empf. 6.13 (EK, geprüft 2026), S. 114
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    section: Kap. 6.5 Vorausschauende Versorgungsplanung; Empf. 6.14 (Einbezug von Angehörigen sowie ggf.
+      Vorsorgebevollmächtigten/Betreuer:innen)
+    recommendation_grade: A
+    evidence_level: '1'
+    quote: In die Gespräche zur vorausschauenden Versorgungsplanung sollen im Einvernehmen mit den Patient:innen
+      dessen Angehörige sowie gegebenenfalls Vorsorgebevollmächtigte/Betreuer:innen einbezogen werden.
+    accessed: '2026-10-15'
+    locator: Kap. 6.5, Empf. 6.14 (A, LoE 1, modifiziert 2026), S. 114
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: Kap. 7.3.4 Vorausschauende Versorgungsplanung (Advance Care Planning, ACP); Empf. 7.7
+    recommendation_grade: A
+    evidence_level: '2'
+    quote: Patienten mit einer nicht heilbaren Lungenkarzinomerkrankung sollen das Angebot einer vorausschauenden
+      Versorgungsplanung erhalten.
+    accessed: '2026-10-15'
+    locator: Kap. 7.3.4, Empf. 7.7 (A, LoE 2, geprüft 2026), S. 197
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 6.5 Vorausschauende Versorgungsplanung, Hintergrundtext (Angebot; Ablehnung respektieren;
+      Dokumentation von Inhalten und Ergebnissen)
+    locator: Hintergrund, S. 117
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - palliative
+  authors:
+  - MiHUB Konsortium AP8 — Datenelement-Erhebung
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.2.0
+  creation_date: '2026-05-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    id: mihub.lung.palliative.advanceCarePlanning.v0.1
+    date: '2026-05-04'
+    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.2.0
+    date: '2026-12-04'
+    change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): datatype boolean → code (Status
+      mit den SNOMED-CT-Werten 713603004, 713662007, 713615000, 714747005), Bindung preferred → required,
+      Kardinalität 1..1 → 0..* (je Statusänderung ein Eintrag, Datum aus Procedure.performed[x]); Definition,
+      Mapping und value_set.notes angepasst; ein Wert true der Fassung v0.1 entspricht 713603004, false
+      ist nicht eindeutig zuzuordnen. Zudem Ergänzungen aus der Quellen-Extraktion (Fundstelle S3-LL Palliativmedizin
+      Kap. 6.5 Hintergrund; offener Punkt zum Schutzbedarf); offene Punkte „ACP-Status“ und Bestätigung
+      aus der Quellen-Extraktion erledigt, Punkt zur Repräsentation neu gefasst. Entscheidung ergaenzungen-18
+      (b), Gesamtprüfung 2026-12-04; hasPart auf den Entwurf preferredPlaceOfCareAndDeath (Regel G2).
+      Zudem nicht brechende Änderungen seit 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise
+      (2026-10-15); 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
+      vor); 2026-12-04: Folgerungen aus der Gesamtprüfung (nie veröffentlichten Eintrag 0.1.1 in diesen
+      Eintrag zusammengeführt, howto §C)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §18
+  verification:
+  - date: '2026-10-13'
+    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-10-13-terminologie-verifikation.md
+  - date: '2026-10-14'
+    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
+      Terminologie/Semantik)'
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 7 Änderungen übernommen, 0 Vorschläge verworfen
+    report: docs/reviews/2026-10-14-zweitpruefung.md
+  - date: '2026-10-15'
+    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
+      maschinell geprüft)
+    scope: standard_mappings
+    result: 2 Mapping-Operationen
+    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
+  - date: '2026-10-15'
+    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+    scope: value_set.codings
+    result: 1 OK
+    report: docs/audit-log.md §14.5
+  - date: '2026-10-15'
+    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
+      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+    scope: evidence.guideline_references
+    result: 4/4 Zitate gefunden
+    report: docs/audit-log.md §14.8
+  - date: '2026-12-04'
+    method: Ergänzung aus der Quellen-Extraktion 2026-12-03/04 (KI-Agent mit KI-Gegenprüfung und Gesamtprüfung)
+    scope: definition_de, datatype, cardinality, value_set, standard_mappings, evidence.guideline_references,
+      issues, related_elements
+    result: '1 Fundstelle ergänzt (ohne Zitat, Regel Teil 04); boolean → code mit 4 Statuswerten, Bindung
+      required, Kardinalität 0..* (brechend, 0.2.0/v0.2, Entscheidung ergaenzungen-18 (b)); offene Punkte:
+      2 erledigt („ACP-Status“ und dessen Bestätigung aus der Quellen-Extraktion), 1 neu gefasst (Repräsentation),
+      2 ergänzt (Schutzbedarf, Angebot ohne Entscheidung); hasPart auf den Entwurf preferredPlaceOfCareAndDeath
+      (Regel G2)'
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/e2.md; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/ergaenzungen.md
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung der neuen Statuswerte am MII TermServ ($lookup; $validate-code gegen
+      procedures-sct; scripts/verify-terminology.py)
+    scope: value_set.codings
+    result: 4 Codes aktiv (SNOMED CT International 20260701), Anzeigetexte vom Server übernommen; 713603004
+      und 713662007 in procedures-sct, 713615000 und 714747005 nicht (Abbildung über statusReason)
+    report: docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/ergaenzungen.md
+issues:
+- 'Mapping fhir-r4-base: „Consent.scope=''advance-directive''“ ist kein gültiger Code der FHIR-ConsentScope-Codes;
+  gültig ist ''adr'' (Advanced Care Directive). Zudem wäre der ACP-Prozess (SNOMED 713603004, procedure)
+  eher als Procedure abzubilden. Consent (scope=adr) bzw. DocumentReference gehört zum Ergebnisdokument
+  (advanceDirectiveDocument).'
+- 'Repräsentation im Mapping auf MII Prozedur (Stand 0.2.0): Die Ablehnung (713615000, 714747005) ist
+  eine Situation und im SCT-Slice von MII Prozedur nicht zulässig; sie wird als Procedure 713603004 bzw.
+  713662007 mit status not-done und statusReason abgebildet. performed[x] ist auch bei not-done Pflicht
+  und trägt das Datum der Ablehnung. Bei der Freigabe bestätigen oder die Ablehnung stattdessen als Observation
+  führen.'
+- 'Angebot ohne Entscheidung: Für „angeboten, noch nicht entschieden“ gibt es unter den geprüften Codes
+  keinen Wert; ein Angebot zeigt sich erst über ein geführtes Gespräch oder eine Ablehnung. Ob dafür ein
+  lokaler Code nötig ist (Empf. 6.11 fordert das Angebot), bei der Freigabe entscheiden.'
+- 'Sensible Gesundheitsangabe: Erfassung und Weitergabe nur mit Einwilligung der Patient:in; Zugriffsregeln
+  (wer liest, wer schreibt, welche Systeme) vor der Nutzung festlegen. Betrifft Behandlungswünsche und
+  Therapieziele am Lebensende.'
+related_elements:
+- relation: hasPart
+  target: mihub.lung.palliative.advanceDirectiveDocument.v0.1
+- relation: hasPart
+  target: mihub.lung.palliative.preferredPlaceOfCareAndDeath.v0.1

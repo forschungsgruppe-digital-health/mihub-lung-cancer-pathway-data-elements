@@ -1,0 +1,196 @@
+id: mihub.lung.treatment.localAblativeTherapyOfMetastases.v0.1
+uuid: 6963f43a-6c84-4257-b88e-aba7352b6ffe
+name: localAblativeTherapyOfMetastases
+label_de: Lokal ablative Therapie von Metastasen
+definition_de: Lokale Behandlung einzelner Metastasen mit Verfahren (Operation, stereotaktische Bestrahlung,
+  Radiochirurgie, sonstige Ablation) und Anlass (Oligometastasierung, Oligoprogression oder rasche lokale
+  Maßnahme); bei Operation und Ablation zusätzlich mit Lokalisation und Datum. Bei einer Bestrahlung stehen
+  Zielgebiet, Beginn und Ende nur in radiotherapyCourse.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '703467000'
+    display: Excision of secondary malignant neoplasm
+  - system: snomed-ct
+    code: '395096001'
+    display: Stereotactic radiotherapy
+  - system: snomed-ct
+    code: '115959002'
+    display: Stereotactic radiosurgery
+  - system: snomed-ct
+    code: '716009005'
+    display: Percutaneous ablation of neoplasm
+  notes: 'Verfahren: Resektion = 703467000 Excision of secondary malignant neoplasm; stereotaktische Bestrahlung
+    = 395096001 Stereotactic radiotherapy; Radiochirurgie (z. B. Gamma-Knife, Cyber-Knife) = 115959002
+    Stereotactic radiosurgery; sonstige ablative Verfahren (z. B. Radiofrequenzablation) = 716009005 Percutaneous
+    ablation of neoplasm. Lokalisation (Hirn, Knochen, Nebenniere, Lunge, Leber …) in Procedure.bodySite
+    (SNOMED-CT-Körperstruktur bzw. oBDS-Zielgebiet), Datum in Procedure.performed[x], beides nur bei Operation
+    und Ablation; bei Bestrahlung über den Verweis auf die Bestrahlungsserie (radiotherapyCourse). Anlass:
+    Oligometastasierung = 1255358009 Oligometastatic malignant neoplasm (Erkrankung, semantic tag disorder;
+    nur als Procedure.reasonCode); für Oligoprogression und Symptomkontrolle kein SNOMED-CT-Konzept gefunden.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: ST_Typ (Meldung Strahlentherapie) bzw. OP_Typ (Meldung Operation)
+  path: ST/Intention = O (14.1); OP/Intention (13.1), OP/Datum (13.2), OP/Menge_OPS/OPS (13.3)
+  notes: 'XSD „3.1.0 vom 14.10.2026“: Intention O = „lokal kurativ bei Oligometastasierung“ gibt es nur
+    bei der Strahlentherapie; die OP-Intention (K, P, D, R, S, X) hat keinen Wert dafür. Operationen an
+    Metastasen sind nur über den OPS-Code erkennbar. Zielgebiet (14.3), Beginn und Ende der Bestrahlung
+    stehen in radiotherapyCourse (Gesamtprüfung r4-5).'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie
+  resource: Procedure
+  path: Procedure.extension:Intention (O)
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Strahlentherapie). Zeitraum (Procedure.performedPeriod)
+    und Zielgebiet (mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie, Procedure.bodySite) führt
+    radiotherapyCourse (Gesamtprüfung r4-5).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.code (OPS); Procedure.performedDateTime; Procedure.extension:Intention
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Operation).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.bodySite; Procedure.performed[x]; Procedure.reasonCode
+  notes: FHIR R4 (4.0.1), ohne Profil. Procedure.bodySite und Procedure.performed[x] nur bei Operation
+    und Ablation (Gesamtprüfung r4-5).
+instruction_de: Je lokal behandelter Metastase Verfahren und Anlass (Oligometastasierung, Oligoprogression,
+  rasche lokale Maßnahme) angeben. Bei Operation oder Ablation auch Lokalisation und Datum; bei Bestrahlung
+  keine Lokalisation und kein Datum, sondern auf die Bestrahlungsserie in radiotherapyCourse verweisen
+  (Intention O, Zielgebiet, Beginn, Ende). Beim oligometastasierten NSCLC ist die lokal ablative Therapie
+  Teil eines im Tumorboard festgelegten multimodalen Konzepts (Empf. 8.157).
+constraints_de: Nicht für die Ganzhirnbestrahlung bei multiplen Hirnmetastasen und nicht für die Behandlung
+  des Primärtumors; diese stehen in radiotherapyCourse bzw. in der Dokumentation der Operation.
+care_process:
+  trigger: Lokale Therapie einer Metastase (Oligometastasierung, Oligoprogression oder akute lokale Komplikation)
+  frequency_pattern: per-procedure
+  responsible_role: Radioonkolog:in bzw. Chirurg:in
+  data_flows:
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: false
+    notes: oBDS-Meldung Strahlentherapie (Intention O) bzw. Operation (OPS).
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.6.14, Empf. 8.157 (geprüft 2026, Starker Konsens)
+    locator: S. 390
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Die lokal ablative Therapie beim oligometastasierten NSCLC soll mit einer systemischen Therapie
+      in ein multimodales Behandlungskonzept integriert werden, welches im Thorax-Onkologischen Tumorboard
+      festgelegt wird.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.6.14, Empf. 8.156 (geprüft 2026, Starker Konsens)
+    locator: S. 390
+    recommendation_grade: B
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Bei synchroner Oligometastasierung sollte eine lokal ablative Therapie aller Oligometastasen
+      sowie des lokoregionären Primärtumors zusätzlich zu einer Systemtherapie durchgeführt werden.
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.6.1, Empf. 8.78 (geprüft 2026, Starker Konsens)
+    locator: S. 287
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: Im gesamten Krankheitsverlauf sollen bei Bedarf lokale Maßnahmen rasch eingeleitet werden,
+      z.B. bei Hirnmetastasen, Pleuraerguss, drohender Querschnittslähmung, Bronchialobstruktion.
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.3.4 Hirnmetastasen (ohne Empfehlungsgrad; Wortlaut: „empfohlen“)'
+    locator: zweiter Satz; Druckfassung S. 65
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    quote: Bei isolierten, resektablen Hirnmetastasen werden die lokale chirurgische Therapie oder die
+      gezielte lokale Bestrahlung (Gamma-Knife, Cyber-Knife, stereotaktische Bestrahlung) empfohlen.
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Oligometastasierung
+  - Stereotaxie
+  - Metastasenresektion
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat localAblativeTherapyOfMetastases,
+      Batch 7; Teile 02, 05)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (bei Bestrahlung nur Anlass und Verweis auf radiotherapyCourse, r4-5; Fundstelle Onkopedia SCLC
+      in issues)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 4 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 5 Fundstellen, davon 5 mit wörtlichem Zitat; nach der Gesamtprüfung 4 (Onkopedia SCLC Kap.
+      8.4.2 in issues verschoben)
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md
+issues:
+- 'Abgrenzung (r4-5): Das Element bleibt, weil es für Metastasenoperationen kein anderes Element gibt
+  und der Anlass sonst nicht auswertbar ist. Bei Bestrahlung nur Verfahren und Anlass mit Verweis auf
+  radiotherapyCourse, kein doppeltes Datum oder Zielgebiet.'
+- 'Codes offen: Anlass Oligoprogression und Symptomkontrolle ohne SNOMED-CT-Konzept; die Oligometastasierung
+  selbst ist ein Befund (Entwurf oligometastaticDiseaseStatus, diagnostics).'
+- 'Weitere Empfehlungen ohne Zitat in der Kandidatenliste: Empf. 8.158 (B) 3–4 Monate Induktion vor der
+  lokalen Therapie, Empf. 8.160 (EK) Wahl des Verfahrens im Tumorboard.'
+- Onkopedia NSCLC Kap. 6.1.6.1 rät bei Oligometastasierung von der Ganzhirnbestrahlung ab. Die Steroidgabe
+  ist nicht Teil dieses Elements.
+- 'Fundstelle nach der Regel „Fundstellen“ der Gesamtprüfung (2026-12-04) hierher verschoben: Onkopedia
+  SCLC, Stand August 2026, Kap. 8.4.2 Hirnmetastasen (ohne Empfehlungsgrad; Wortlaut: „Therapie der Wahl“),
+  zweiter Satz; Druckfassung S. 39. Sie nennt die Ganzhirnbestrahlung bei symptomatischen multiplen Hirnmetastasen
+  die Therapie der Wahl, also den in constraints_de ausgeschlossenen Fall. Ohne sie stützt keine Fundstelle
+  des Elements das SCLC; tumor_entity SCLC vor der Freigabe prüfen.'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.surveillance.progressionPattern.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.oligometastaticDiseaseStatus.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1

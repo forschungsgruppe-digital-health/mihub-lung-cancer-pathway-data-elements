@@ -1,0 +1,164 @@
+id: mihub.lung.treatment.resectionSpecimen.v0.1
+uuid: 50316822-beff-4401-9f2a-6d330057b5da
+name: resectionSpecimen
+label_de: Untersuchungsmaterial am Resektat (Art und Größe des Präparats)
+definition_de: Art des nach einer Lungenresektion untersuchten Präparats (z. B. Keilresektion, Segmentresektion,
+  Lobektomie, Pneumonektomie, Lymphknotendissektat) mit seiner Größe in drei Dimensionen in mm.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '371439000'
+    display: Specimen type
+  - system: snomed-ct
+    code: '309175003'
+    display: Resected lung specimen
+  - system: snomed-ct
+    code: '122604009'
+    display: Specimen from lung obtained by wedge resection
+  - system: snomed-ct
+    code: '122605005'
+    display: Specimen from lung obtained by segmentectomy
+  - system: snomed-ct
+    code: '122606006'
+    display: Specimen from lung obtained by lobectomy
+  - system: snomed-ct
+    code: '122607002'
+    display: Specimen from lung obtained by pneumonectomy
+  - system: snomed-ct
+    code: '399649002'
+    display: Specimen from regional lymph node obtained by lymphadenectomy
+  - system: snomed-ct
+    code: '371476002'
+    display: Specimen size, dimension 1
+  - system: snomed-ct
+    code: '371477006'
+    display: Specimen size, dimension 2
+  - system: snomed-ct
+    code: '371478001'
+    display: Specimen size, dimension 3
+  notes: 'Beobachtung SNOMED 371439000 Specimen type; Antwortcodes aus der Specimen-Hierarchie unter 309175003
+    Resected lung specimen: Keilresektion 122604009, Segmentresektion 122605005, Lobektomie 122606006,
+    Pneumonektomie 122607002 (aus pathologySpecimen hierher, Gesamtprüfung r2-4 a); 309175003 für andere
+    Resektionsarten. Lymphknotendissektat 399649002 Specimen from regional lymph node obtained by lymphadenectomy.
+    Komponente Größe des Präparats in drei Dimensionen: 371476002, 371477006 und 371478001 (Specimen size,
+    dimension 1 bis 3; UCUM mm). 440472000 (Präparat einer transplantierten Lunge) ist nicht aufgenommen.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-specimen
+  resource: Specimen (MII_PR_Patho_Specimen)
+  path: Specimen.type; Specimen.collection.method; Specimen.collection.bodySite; Specimen.collection.quantity
+  notes: MII KDS Patho 2026.0.0 (abgeleitet von Biobank SpecimenCore). collection.method 1..1, extensible
+    an SNOMED is-a 118292001 Removal (Resektionsverfahren als Prozedurcode). Die Größe über Befund-Observations
+    der Makroskopie (https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-specimen
+  resource: Specimen (MII_PR_Onko_Specimen)
+  path: Specimen.type; Specimen.collection.collectedDateTime; Specimen.accessionIdentifier
+  notes: MII KDS Onkologie 2026.0.3; nur Kernangaben.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-human-specimen
+  resource: Specimen (HumanSpecimen)
+  path: Specimen.type; Specimen.collection.bodySite
+  notes: mCODE STU4 (4.0.0). Specimen.type extensible an mcode-human-specimen-type-vs (HL7 v2-0487, nur
+    allgemeine Typen wie TISS Tissue, TUMOR Tumor). Unter extensible gehört ein passender v2-0487-Code
+    ins CodeableConcept; der SNOMED-Specimen-Code dieses Elements steht als zusätzliches Coding.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Specimen
+  resource: Specimen
+  path: Specimen.type; Specimen.collection.method; Specimen.collection.bodySite
+  notes: FHIR R4 (4.0.1), ohne Profil. oBDS 3.1.0 kennt Art und Größe des Präparats nicht (nur Histologie_EinsendeNr
+    und Tumor_Histologiedatum, Feld 6.1).
+instruction_de: Je Präparat aus der Lungenresektion die Art laut Einsender und die Größe in drei Dimensionen
+  (mm) angeben; Lymphknotendissektate als eigene Präparate. Material aus Biopsien und Zytologie erfasst
+  pathologySpecimen (diagnostics).
+constraints_de: Nur Material aus Resektionen; Biopsien und Zytologie gehören nicht hierher.
+care_process:
+  trigger: Eingang und makroskopische Untersuchung des Resektionspräparats
+  frequency_pattern: per-specimen
+  responsible_role: Pathologie
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026)
+    locator: S. 162
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Art und Größe des Präparates (z. B. Pneumonektomie, Lobektomie, Segmentresektion)
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 19.2, Tab. 47 (Stand 03/2025) [keine (Anlage, Template ohne Empfehlungsgrad)]
+    locator: S. 515
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+    quote: Angabe Größe Präparat in 3 Dimensionen in mm
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Pathologie
+  - Resektat
+  - Untersuchungsmaterial
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pathologySpecimen, Batch 5; Gesamtprüfung
+      2026-12-04, Frage r2-4)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 10 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng1.md
+issues:
+- 'Gleiche Angabe in Phase diagnostics: mihub.lung.diagnostics.pathologySpecimen.v0.1 (G1).'
+- 'G2: Teilangabe des Sammelelements resectionPathologyReport (Phase treatment).'
+- Die Größe in drei Dimensionen ist Komponente dieses Elements (Regel Zuschnitt, Gesamtprüfung 2026-12-04);
+  kein eigenes Element.
+- Das Lymphknotendissektat (399649002) nennen die beiden Fundstellen nicht; ergänzt nach Tab. 47, Zeile
+  Lymphknoten (Fundstelle in examinedAndInvolvedLymphNodes). Bei der Freigabe bestätigen.
+- Das Resektionsverfahren als Prozedur steht in lungResectionProcedure (OPS, oBDS OP); die Präparateart
+  hier folgt dem Einsender. Beide können abweichen (z. B. mehrere Präparate aus einer Operation).
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1

@@ -1,0 +1,186 @@
+id: mihub.lung.treatment.socialServiceCounselling.v0.1
+uuid: 2f7d0bcc-6921-45c3-91f8-bf3185031f9b
+name: socialServiceCounselling
+label_de: Beratung durch den Sozialdienst (ab Diagnose)
+definition_de: Datum einer Beratung der Patient:in durch den Sozialdienst, stationär oder ambulant, ab
+  der Diagnose und bei neu aufgetretenem Rezidiv oder Fernmetastasen; Vermittlung an den Sozialdienst
+  und abgelehnte Beratung als Status.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: mitbetreuung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '2658000'
+    display: Social service interview of patient
+  - system: snomed-ct
+    code: '308440001'
+    display: Referral to social worker
+  - system: snomed-ct
+    code: '183959009'
+    display: Social services help declined
+  notes: 'Beratung = 2658000 Social service interview of patient (procedure; Procedure.code; Unterbegriff
+    1371267004 In person social service interview). Beratung aus der Ferne: 1371266008 Remote social service
+    interview (procedure) ist kein Unterbegriff von 2658000 (Elternkonzepte 185316007 Indirect encounter
+    und 410606002 Social service procedure); bei der Auswertung der Kennzahl 6 einschließen. Vermittlung:
+    308440001 Referral to social worker (procedure; wie in rehabilitationAndSocialCounselling). Abgelehnt:
+    183959009 Social services help declined (situation). Kein Kontakt (oBDS „N“): Procedure.status = not-done.
+    Nicht in die Werteliste aufgenommen: 185283008 Seen by social worker (finding; bezeichnet denselben
+    Kontakt wie 2658000, doppelte Codierung desselben Ereignisses vermeiden) und 306238000 Referral to
+    Social Services (procedure; Pattern-Code des MII-Profils Sozialdienst im Organmodul Mamma; bezeichnet
+    die Überweisung, nicht die Beratung, und überschneidet sich mit 308440001; nur beim Export in dieses
+    Profil setzen). Inhalt der Beratung (z. B. 171001002 Counseling about benefits) als Procedure.reasonCode.
+    410311006 Social work/counseling education, guidance, and counseling ist inaktiv. SNOMED CT International
+    20260701 (MII TermServ, 2026-12-04).'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Modul_Allgemein (Modul_Allgemein_Typ)
+  path: 'oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/{Diagnose|OP|ST|SYST|Verlauf}/Modul_Allgemein/Sozialdienstkontakt
+    (Datum_N_Typ: Datum oder N); Felder 25.1 Kontakt Art = S, 25.2 Kontakt Status, 25.3 Kontakt Datum
+    laut Feldliste 2021'
+  notes: 'Optional (0..1) je Meldung: ein Datum oder „N“ (kein Kontakt), nicht jede Beratung. Die Zuordnung
+    der Feldnummern 25.1–25.3 zu den XML-Elementen ist aus dem Inhalt abgeleitet (wie in rehabilitationAndSocialCounselling).'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct (2658000); Procedure.performedDateTime; Procedure.status
+  notes: MII KDS Basismodul Prozedur (Paket base 2026.0.1, MII_PR_Prozedur_Procedure); performed[x] ist
+    Pflicht, passt also nur zur durchgeführten Beratung. Das Profil mii-pr-onko-mamma-sozialdienst (MII
+    KDS Onkologie 2026.0.3, Pattern 306238000) gilt nur für das Modul Mamma.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (2658000); Procedure.performedDateTime; Procedure.status (completed | not-done);
+    Procedure.encounter (stationär oder ambulant); Vermittlung als ServiceRequest.code (308440001)
+  notes: FHIR R4 (4.0.1), ohne Profil; zweite Ressource http://hl7.org/fhir/StructureDefinition/ServiceRequest.
+    Kein Profil in mCODE STU4 (4.0.0).
+instruction_de: Je Beratung durch den Sozialdienst (stationär oder ambulant) das Datum erfassen, ab der
+  Diagnose sowie bei neu aufgetretenem Rezidiv oder Fernmetastasen. Vermittlung an den Sozialdienst und
+  Ablehnung als Status vermerken; wurde ausdrücklich kein Kontakt festgestellt, als nicht erfolgt kennzeichnen
+  (oBDS „N“).
+constraints_de: Nur Beratungen durch den Sozialdienst. Psychosoziale Beratung durch die Psychoonkologie
+  gehört nicht hierher; Information und Beratung zu Rehabilitation und sozialrechtlichen Ansprüchen nach
+  Therapieabschluss stehen in rehabilitationAndSocialCounselling (followup).
+care_process:
+  trigger: Diagnose (Primärfall) sowie neu aufgetretenes Rezidiv oder Fernmetastasen; stationärer Aufenthalt
+    oder ambulanter Kontakt im Zentrum
+  frequency_pattern: ad-hoc (je Beratung)
+  responsible_role: Sozialdienst / Onkolog:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: DKG-Kennzahl 6 und Erhebungsbogen 1.5.2 (zertifizierte Lungenkrebszentren)
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: false
+    notes: oBDS Modul_Allgemein/Sozialdienstkontakt (optional)
+evidence:
+  guideline_references:
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 6 [Kennzahl (Zähler/Nenner)]
+    locator: Tabellenblatt KB_Lunge, KN 6
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Pat. des Nenners, die stationär oder ambulant durch den Sozialdienst beraten wurden
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: Kap. 1.5.2 Sozialarbeit – Angebot und Zugang [Anforderung („muss“ / „ist zu dokumentieren“)]
+    locator: EB 1.5.2
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    quote: Die Anzahl der Pat., die vom Sozialdienst eine Betreuung erfahren haben, ist zu dokumentieren
+      und auszuwerten.
+    accessed: '2026-12-04'
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste, Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: 'Feld 25.1 Kontakt Art [optional (XML-Schema 3.1.0: 0..1)]'
+    locator: Feldseite feld/336
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    quote: Art des Kontakts. … S = Sozialdienst
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Sozialdienst
+  - Sozialberatung
+  - Zertifizierung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat socialServiceCounselling, Batch 10;
+      Gesamtprüfung 2026-12-04, Frage ergaenzungen-22)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng2.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 3 Fundstellen, davon 3 mit wörtlichem Zitat aus kandidaten.json
+    report: docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md; docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng2.md
+issues:
+- 'Gleiche Angabe in Phase followup: mihub.lung.followup.rehabilitationAndSocialCounselling.v0.1 (G1)'
+- 'DKG-Kennzahl 6 ist abgeleitet (Auswertungsschicht): Nenner Primärfälle und Patient:innen mit neu aufgetretenem
+  Rezidiv oder Fernmetastasen, Zähler mit Beratung durch den Sozialdienst; derzeit keine Sollvorgabe.'
+- 'Phase: Die Kennzahl gilt ab der Diagnose. Beratungen schon in der Diagnostik (z. B. stationärer Aufenthalt
+  zur Diagnosesicherung) gehören nach der Zuweisung (ergaenzungen-22) in dieses Element; ein eigenes Element
+  der Phase diagnostics ist nicht vorgesehen.'
+- 'oBDS: nur ein Datum je Meldung; welches Datum gemeldet wird (z. B. erste Beratung nach dem Meldeanlass),
+  bei der Freigabe festlegen.'
+- 'Abgrenzung: psychosocialCounsellingOffer (followup, Entwurf aus der Gesamtprüfung; psychosoziale Beratung),
+  subjectivePsychosocialSupportNeed (treatment), socialSituation (primarycare), oncologicalBaselineScreening
+  (treatment; Dimension sozialrechtlich relevante Fragestellungen, hasPart erst nach Freigabe der Einzelelemente,
+  r4-4).'
+- 'Verwandt, nicht übernommen (Grundsatzregel Fundstellen ohne umgesetzte Angabe): S3-LL Lungenkarzinom
+  Kap. 7.3.2 (Hintergrundtext, S. 196): Angebote sozialrechtlicher Unterstützung ansprechen und bei Bedarf
+  Kontakte vermitteln; Empf. 8.77 (Kap. 8.6.1, S. 287; EK, geprüft 2026, Starker Konsens; Stadium IV):
+  die Möglichkeiten u. a. der Sozialberatung ansprechen. Beide betreffen die Aufklärung über Angebote,
+  nicht die Beratung durch den Sozialdienst. Zitiert in rehabilitationAndSocialCounselling; Empf. 8.77
+  auch in den Entwürfen selfHelpGroupInformation und psychoOncologySupportInformation.'
+- Im Kandidaten nicht als sensibel markiert; Inhalte der Beratung (soziale und finanzielle Lage) nicht
+  in diesem Element erfassen.
+related_elements: []

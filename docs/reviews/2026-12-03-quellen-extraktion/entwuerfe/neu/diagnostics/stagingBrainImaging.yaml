@@ -1,0 +1,155 @@
+id: mihub.lung.diagnostics.stagingBrainImaging.v0.1
+uuid: 10f638a6-a7ec-4557-8ed8-112277720fa4
+name: stagingBrainImaging
+label_de: MRT des Hirnschädels im Staging
+definition_de: Datum der MRT des Hirnschädels im Staging; bei Kontraindikation gegen MRT ersatzweise CT
+  des Hirnschädels mit Kontrastmittel.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: bildgebung
+datatype: dateTime
+cardinality: 0..1
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Verfahren über den Code der Prozedur: MRT = 241601008 „MRI of head“ bzw. 16327691000119101 (mit
+    Kontrastmittel), LOINC 24590-2 bzw. 24589-4, OPS 3-800 (nativ) bzw. 3-820 (mit Kontrastmittel); Ersatz-CT
+    mit Kontrastmittel = 711232001, LOINC 24727-0, OPS 3-220. OPS 2026 an der BfArM-Seite geprüft (2026-12-04).'
+  codings:
+  - system: snomed-ct
+    code: '241601008'
+    display: MRI of head
+  - system: snomed-ct
+    code: '16327691000119101'
+    display: MRI of brain with contrast
+  - system: snomed-ct
+    code: '711232001'
+    display: CT of head with contrast
+  - system: loinc
+    code: 24590-2
+    display: MR Brain
+  - system: loinc
+    code: 24589-4
+    display: MR Brain W contrast IV
+  - system: loinc
+    code: 24727-0
+    display: CT Head W contrast IV
+  - system: ops
+    code: 3-800
+    display: Native Magnetresonanztomographie des Schädels
+  - system: ops
+    code: 3-820
+    display: Magnetresonanztomographie des Schädels mit Kontrastmittel
+  - system: ops
+    code: 3-220
+    display: Computertomographie des Schädels mit Kontrastmittel
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:ops (3-800, 3-820 bzw. 3-220), Procedure.code.coding:sct; Procedure.performedDateTime
+  notes: MII KDS Prozedur im Paket de.medizininformatikinitiative.kerndatensatz.base 2026.0.1 (MII_PR_Prozedur_Procedure).
+    code 1..1 mit coding:ops (REQUIRED mii-vs-prozedur-ops) und coding:sct (REQUIRED procedures-sct);
+    performed[x] 1..1 (dateTime oder Period); bei OPS-Kodierung zusätzlich Procedure.category mit SNOMED-Coding
+    (Invariante proc-mii-1). Eine Alternative mit DICOM-Bezug ist das MII-Modul Bildgebung (im Bestand
+    bei petCtFollowUp genutzt; Paket hier nicht geprüft).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.performedDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil. Im oBDS 3.1.0 gibt es kein Feld für Staging-Untersuchungen.
+instruction_de: Datum der Schädel-MRT im Staging erfassen; das Verfahren (MRT oder bei Kontraindikation
+  ersatzweise CT mit Kontrastmittel) ergibt sich aus dem Prozedurcode.
+constraints_de: Nur Staging vor der Therapie. Schädel-MRT in der Nachsorge (brainMriHighRisk) und unter
+  Systemtherapie (brainMriUnderTherapy) sind eigene Elemente; Hirnmetastasen als Befund erfasst distantMetastasisSite
+  (BRA).
+care_process:
+  trigger: Staging bei Erstdiagnose (Empf. 6.5)
+  frequency_pattern: once je Staging
+  responsible_role: Radiolog:in / Onkolog:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.3.2.1, Empf. 6.5 (A, Starker Konsens, geprüft 2026)
+    locator: S. 121
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    quote: MRT des Hirnschädels, bei Kontraindikation gegen MRT ersatzweise CT des Hirnschädels mit Kontrastmittel
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: Kap. 5.2.1 Erstdiagnose
+    locator: Tabelle 3, Zeile „MRT Schädel“; Druckfassung S. 13
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    quote: Methode der ersten Wahl zur Diagnostik zerebraler Metastasen
+    accessed: '2026-12-03'
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    section: Kap. 5.2.1 Erstdiagnose
+    locator: Tabelle 2, Stufe 3; Druckfassung S. 11
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    quote: MRT Schädel … alternativ CT Schädel bei zweifelsfreiem Nachweis einer intrazerebralen Metastasierung
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Staging
+  - MRT Schädel
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat stagingBrainImaging, Batch 2; Teile
+      01 Nr. 30, 05 Nr. 8)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83, OPS 2026) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 9 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n2.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 3 Fundstellen, davon 3 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md
+issues:
+- 'Gleiche Angabe in Phase followup: mihub.lung.followup.brainMriHighRisk.v0.1 (G1).'
+- 'Gleiche Angabe in Phase surveillance: mihub.lung.surveillance.brainMriUnderTherapy.v0.2 (G1).'
+- Onkopedia SCLC nennt die CT des Schädels als Alternative nur bei zweifelsfreiem Nachweis einer intrazerebralen
+  Metastasierung; die S3-LL bei Kontraindikation gegen MRT. Regel abstimmen.
+- 'Teil 08 (Zusatzfundstelle 13): ESMO Early [III, A] sowie ESMO NOA- und OA-mNSCLC, Staging [IV, B] bzw.
+  [IV, A] bei neurologischen Zeichen: Schädel-MRT bei Stadium II–III vor kurativer Therapie, bei Stadium
+  IV erwägen. Laut Entscheidung als zusätzliche Fundstelle ohne Zitat vorgesehen; nicht übernommen, weil
+  sie nicht in den references des Kandidaten steht und Teil 08 für ESMO Early keinen Abschnitt nennt.
+  Vor Aufnahme mit Abschnitt ergänzen (Abruf laut Teil 08: 2026-12-03).'
+- Den Befundbericht führt diagnosticReportDocument (primarycare).
+related_elements: []
