@@ -1064,7 +1064,7 @@ Bilanz: Codings 437 → 434 (`catalog/statistics.md`).
 4. ~~Screening-Erhebungsmappe: Hinweis auf Drittinhalte und LOINC-Vermerk~~ erledigt 2026-12-20, siehe §21.6.
 5. RadLex: Link auf die Lizenz oder beigelegte Kopie? Anzeigetexte von RadLex, NCIt und DICOM in den Entwürfen gegen die Quellen prüfen; EBM, RadElement und openEHR nicht geprüft.
 6. Veröffentlichte Stände (`main`, `v0.1.0-rc.1`, `-rc.2`, Zenodo): Text „Drittinhalte“ in die Zenodo-Beschreibungen und GitHub-Release-Notizen übernehmen; korrigierter Stand mit dem nächsten Release. Git-Historie nicht umschreiben.
-7. Glossar, inhaltlich: 4 SNOMED-CT-Codes nicht in der International Edition, 7 LOINC-Codes mit ungültiger Prüfziffer, 2 LOINC-Codes mit falscher Bedeutung (Bericht 9.3).
+7. ~~Glossar, inhaltlich: 4 SNOMED-CT-Codes, 7 LOINC-Codes mit ungültiger Prüfziffer, 2 LOINC-Codes mit falscher Bedeutung~~ erledigt 2026-12-20, siehe §21.7.
 8. `AI_USAGE.md`: diesen Lauf nachtragen (zusammen mit §17.9 Nr. 6 und §19.6 Nr. 7; Lauf des `ai-usage-curator`).
 
 ### 21.6 Nachtrag: LOINC-Namen in Berichten und Screening-Unterlagen (2026-12-20)
@@ -1078,3 +1078,24 @@ Auftrag der Maintainer:in (Chat, 2026-12-20): „LOINC-Namen auch in docs/review
 | Hinweise Dritter für 8 weitere Codes | `NOTICE.md`, Abschnitt LOINC (55757-9, 55758-7, 70274-6, 70726-5, 52495-9, 101807-6, 89204-2, 45670-7) | Detailseiten `https://loinc.org/<Code>/`, gelesen 2026-12-20; für alle 269 Codes abgefragt, 15 tragen einen Hinweis | `EXTERNAL_COPYRIGHT_NOTICE` ist weiterzugeben |
 
 Verfahren: Name hinter dem ersten Vorkommen je Code und Absatz bzw. Textfeld, Format `CODE „Name“`; ausgelassen, wo der Name dort schon stand. In YAML und JSON nur Textfelder; `code`, `system`, `display` und Kennungen blieben unverändert. YAML und JSON wurden vorab auf byte-gleiche Rückschreibung geprüft. Die Namen bekannter Fehlcodes (z. B. 73831-0, 89200-0) zeigen jetzt die tatsächliche LOINC-Bedeutung; die Stellen waren dort schon als falsch markiert. 45670-7 (interRAI) ist auf nicht-kommerzielle Nutzung beschränkt und kommt nur im Screening-Prüfprotokoll vor; vor einer Übernahme klären. Berichte bleiben sonst unveränderte Momentaufnahmen.
+
+### 21.7 Nachtrag: Codes im Glossar korrigiert (2026-12-20)
+
+Auftrag der Maintainer:in (Chat, 2026-12-20): „Codierungen korrigieren“. Freigabe per Rückfrage: alle neun Ersatzcodes wie in den Elementen, PD mit 271299001, irAE mit 62014003 und Hinweis auf spezifische Begriffe, als Commit in PR #35. Geändert ist nur `GLOSSARY.md` (Spalte „Quelle“). Die Elemente führten die richtigen Codes schon seit der Terminologie-Verifikation vom 2026-10-13 (`docs/reviews/2026-10-13-terminologie-verifikation.md`); das Glossar war damals nicht nachgezogen worden. Berichte bleiben unveränderte Momentaufnahmen.
+
+| Begriff | Alt | Neu | Begründung |
+| --- | --- | --- | --- |
+| EORTC QLQ-C30 | LOINC 73831-0 | SNOMED 273446001 | 73831-0 = „Adolescent depression screening assessment“; LOINC führt das Instrument nicht |
+| IPOS | Hinweis „LOINC 89200-0 war ein Fehlcode“ | Hinweis gestrichen | SNOMED 718975008 stand schon da |
+| HADS | LOINC 62106-6 | SNOMED 273524006, 401319005, 401320004 | 62106-6 ungültige Prüfziffer; LOINC führt die HADS nicht |
+| PD | SNOMED 271879005 | SNOMED 271299001 | 271879005 existiert nicht; Konvention von mCODE wie `recistResponse` |
+| irAE | SNOMED 1217138004 | SNOMED 62014003 und Beispiele 1345085000, 1406968007 | 1217138004 existiert nicht; kein Sammelbegriff in SNOMED CT |
+| ACP | SNOMED 713600000 | SNOMED 713603004 | wie `advanceCarePlanning` |
+| EGFR | LOINC 21678-9 | LOINC 21665-5 | ungültige Prüfziffer; wie `molecularResistanceFinding` |
+| KRAS | LOINC 81238-6 | LOINC 21702-6 | ungültige Prüfziffer; Bericht 2026-10-13 |
+| ctDNA | LOINC 84141-0 | LOINC 107453-3 | ungültige Prüfziffer; wie `molecularRetestingCtdna` |
+| CT | LOINC 30688-4 | LOINC 24627-2, SNOMED 169069000 | ungültige Prüfziffer; wie `ctThoraxScan` |
+| Barthel-Index | LOINC 65488-5 | LOINC 96761-2, SNOMED 725594005 | ungültige Prüfziffer; wie `functionalStatus` |
+| DLCO / TLCO | LOINC 17129-7, SNOMED 252464004 | LOINC 98130-8, SNOMED 36421003 | ungültige Prüfziffer bzw. nicht existent; wie `dlcoPercentPredicted` |
+
+Prüfung: Alle neuen Codes sind am MII TermServ (SNOMED CT International 20260701, LOINC 2.83) und an tx.fhir.de aktiv, mit gleichem Anzeigetext; die Suche nach Alternativen (irAE, HADS, EORTC, PD) lief zusätzlich an tx.fhir.org. Danach alle 12 LOINC- und 22 SNOMED-Codes des Glossars an beiden Servern geprüft: keine weiteren Fehler. Zusätzlich die LOINC-Namen bei 24590-2 (MRT) und 20150-9 (FEV1) ergänzt; damit tragen alle LOINC-Codes im Glossar ihren Namen. LOINC-Codes stehen mit LOINC-Namen, SNOMED-Codes mit dem englischen Preferred Term der International Edition.

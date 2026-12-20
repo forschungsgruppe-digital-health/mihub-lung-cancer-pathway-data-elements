@@ -159,7 +159,7 @@ Excel-Mappen.
     vor; vor einer Übernahme nach `elements/` ist die Nutzung zu klären.
 
   Vor der Übernahme eines dieser Codes nach `elements/` gehören Name und Hinweis in den Abschnitt
-  davor. In `GLOSSARY.md` stehen noch LOINC-Codes ohne LOINC-Namen (siehe Bericht, Abschnitt 9.3).
+  davor.
 - **Quellen (gelesen 2026-11-28):**
   - LOINC Copyright Notice and License: https://loinc.org/license/
   - Detailseiten: https://loinc.org/44261-6/ , https://loinc.org/89209-1/ ,

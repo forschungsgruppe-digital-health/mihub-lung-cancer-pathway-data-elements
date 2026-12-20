@@ -38,7 +38,7 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 | **KPS** | Karnofsky Performance Status | 0–100 in 10er-Schritten; höher = besser; 100 = normal, 50 = Hilfe nötig, 10 = moribund | Karnofsky DA, Burchenal JH (1949); SNOMED 373802001 |
 | **AKPS** | Australian-modified Karnofsky Performance Status | Adaption an Palliativkontext (insb. häuslich); 0–100 | Abernethy AP et al. BMC Palliat Care (2005); kein LOINC-/SNOMED-CT-Code auf dem MII TermServ (2026-10) |
 | **ADL** | Activities of Daily Living | Aktivitäten des täglichen Lebens (i. d. R. Barthel, ADL-Index) | Katz S et al. JAMA 185:914 (1963) |
-| **Barthel-Index** | — | Selbstversorgungs-Skala 0–100 (10er-Schritte); höher = mehr Selbstständigkeit | Mahoney FI, Barthel DW. Md State Med J 14:61 (1965); LOINC 65488-5 |
+| **Barthel-Index** | — | Selbstversorgungs-Skala 0–100 (10er-Schritte); höher = mehr Selbstständigkeit | Mahoney FI, Barthel DW. Md State Med J 14:61 (1965); LOINC 96761-2 „Total score Barthel Index“; SNOMED 725594005 „Barthel Index of Activities of Daily Living score“ |
 
 ## 3 PROM / Symptomerfassungs-Instrumente
 
@@ -47,16 +47,16 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 | **PROM** | Patient-Reported Outcome Measurement | Übergreifender Begriff für Selbsteinschätzungs-Instrumente | ISO 9001 / FDA Guidance (2009) |
 | **NRS** | Numerische Rating-Skala | 0–10; verwendet für Schmerz, Atemnot, Distress u. a. | S3-LL Palliativ v3.0 Kap. 9.2 + 10.2 |
 | **VAS** | Visuelle Analogskala | i. d. R. 0–100 mm | Wewers ME, Lowe NK. Res Nurs Health 13:227 (1990) |
-| **EORTC QLQ-C30** | European Org. for Research and Treatment of Cancer · Quality of Life Questionnaire — Core 30 | 30 Items in 5 Funktions-Skalen + 9 Symptom-Skalen + globale QoL; 0–100 (höher = besser bei QoL/Funktion) | Aaronson NK et al. JNCI 85:365 (1993); LOINC 73831-0 |
+| **EORTC QLQ-C30** | European Org. for Research and Treatment of Cancer · Quality of Life Questionnaire — Core 30 | 30 Items in 5 Funktions-Skalen + 9 Symptom-Skalen + globale QoL; 0–100 (höher = besser bei QoL/Funktion) | Aaronson NK et al. JNCI 85:365 (1993); SNOMED 273446001 „European Organisation for Research and Treatment of Cancer - Quality of Life questionnaire“ (kein LOINC-Code) |
 | **EORTC QLQ-LC13** | EORTC Lung Cancer Module | 13 Items, ergänzt QLQ-C30 für Lungenkarzinom | Bergman B et al. Eur J Cancer 30A:635 (1994) |
 | **EORTC QLQ-C15-Pal** | Palliativ-Modul (15 Items) | Verkürzte palliative Version von QLQ-C30 | Groenvold M et al. Eur J Cancer 42:55 (2006); S3-LL Palliativ Tab. 9 |
 | **MIDOS2** | Minimales Dokumentationssystem 2 | Symptomerfassung in der dt. Palliativversorgung; 7+ Items | Stiel S et al. Schmerz 24:596 (2010); S3-LL Palliativ Tab. 6 |
 | **ESAS-r** | Edmonton Symptom Assessment System — Revised | 0–10 für 9 Kernsymptome (Schmerz, Müdigkeit, Atemnot, …) | Watanabe SM et al. J Pain Symptom Manage 41:456 (2011); S3-LL Palliativ Tab. 6 |
-| **IPOS** | Integrated Palliative care Outcome Scale | 17 Items (Patient + Personal); mehrdimensional | Murtagh FE et al. Palliat Med 33:1045 (2019); SNOMED CT 718975008 (Patient Version, 1 week recall) — LOINC 89200-0 war ein Fehlcode |
+| **IPOS** | Integrated Palliative care Outcome Scale | 17 Items (Patient + Personal); mehrdimensional | Murtagh FE et al. Palliat Med 33:1045 (2019); SNOMED CT 718975008 (Patient Version, 1 week recall) |
 | **POS** | Palliative care Outcome Scale | Vorgänger von IPOS; 12 Items | Hearn J, Higginson IJ. Qual Health Care 8:219 (1999) |
 | **Distress-Thermometer** | NCCN Distress Thermometer + Problemliste | 0–10; Cut-off ≥ 5 = Indikation für Psychoonkologie/Sozialberatung | NCCN Guidelines for Distress Management; Mehnert A et al. (deutsche Validierung); kein LOINC-/SNOMED-CT-Code auf dem MII TermServ (2026-10) — Mapping offen |
 | **PHQ-9** | Patient Health Questionnaire (9 Items) — Depression | 0–27; Cut-off ≥ 5 mild · ≥ 10 mittelschwer · ≥ 15 schwer · ≥ 20 sehr schwer | Kroenke K et al. JGIM 16:606 (2001); LOINC 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“ |
-| **HADS** | Hospital Anxiety and Depression Scale | 14 Items, Subskalen Angst (HADS-A) und Depression (HADS-D), je 0–21; Cut-off ≥ 8 auffällig · ≥ 11 wahrscheinlich klinisch | Zigmond AS, Snaith RP. Acta Psychiatr Scand 67:361 (1983); LOINC 62106-6 |
+| **HADS** | Hospital Anxiety and Depression Scale | 14 Items, Subskalen Angst (HADS-A) und Depression (HADS-D), je 0–21; Cut-off ≥ 8 auffällig · ≥ 11 wahrscheinlich klinisch | Zigmond AS, Snaith RP. Acta Psychiatr Scand 67:361 (1983); SNOMED 273524006 „Hospital anxiety and depression scale“, 401319005 „HAD scale: anxiety score“, 401320004 „HAD scale: depression score“ |
 | **Zarit ZBI** | Zarit Burden Interview | Langform (ZBI-22): 22 Items × 0–4 → 0–88; in der Literatur gebräuchliche Cut-offs der Langform 0–20 (gering) / 21–40 (mild-moderat) / 41–60 (moderat-schwer) / 61–88 (schwer) — nicht Teil der S3-LL Palliativmedizin; Kurzformen (z. B. ZBI-7, ZBI-1) und die deutsche Fassung G-ZBI haben eigene Wertebereiche | Zarit SH et al. Gerontologist 20:649 (1980); kein LOINC-Code in LOINC 2.83 (MII TermServ 2026-10) — Mapping offen |
 | **CAREPAL** | Multidimensionaler CAREPAL-Fragebogen | Belastung Angehöriger pflegebedürftiger Krebspatient:innen, mehrdimensional | S3-LL Palliativ v3.0 Tab. 6 |
 | **HPS-DEGAM** | Häusliche Pflegeskala der DEGAM | Hausärztliches Belastungs-Assessment, mehrdimensional | DEGAM Praxisempfehlung Pflege |
@@ -71,7 +71,7 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 | **CR** | Complete Response | Verschwinden aller Zielläsionen | RECIST 1.1; SNOMED 182840001 |
 | **PR** | Partial Response | ≥ 30 % Abnahme der Summe der längsten Durchmesser der Zielläsionen | RECIST 1.1; SNOMED 268910001 |
 | **SD** | Stable Disease | Weder PR noch PD | RECIST 1.1; SNOMED 359746009 |
-| **PD** | Progressive Disease | ≥ 20 % Zunahme der Summe der längsten Durchmesser ODER neue Läsion | RECIST 1.1; SNOMED 271879005 |
+| **PD** | Progressive Disease | ≥ 20 % Zunahme der Summe der längsten Durchmesser ODER neue Läsion | RECIST 1.1; SNOMED 271299001 „Patient's condition worsened“ (Konvention von mCODE, wie im Element `recistResponse`) |
 | **NE** | Not Evaluable | Bewertung nicht möglich (z. B. Bildgebung inadäquat) | RECIST 1.1 |
 | **OS** | Overall Survival | Gesamtüberleben ab definiertem Zeitpunkt (z. B. Diagnose, Therapiebeginn) | klinischer Studienstandard |
 | **PFS** | Progression-Free Survival | Zeit ab Therapiebeginn bis Progression oder Tod | klinischer Studienstandard |
@@ -84,7 +84,7 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 | --- | --- | --- | --- |
 | **AE** | Adverse Event | Unerwünschtes Ereignis, übergreifender Begriff in klinischen Studien | ICH-E2A Guidelines |
 | **CTCAE** | Common Terminology Criteria for Adverse Events | Standardisierte Klassifikation und Graduierung; aktuell v5.0 (2017) und v6.0 (geplant); Grade 1 (mild) bis 5 (Tod) | NCI-CTCAE [ctep.cancer.gov](https://ctep.cancer.gov/protocoldevelopment/electronic_applications/ctc.htm) |
-| **irAE** | immune-related Adverse Event | Spezifische Toxizitäten unter Checkpoint-Inhibitoren (Pneumonitis, Kolitis, Hepatitis, Endokrinopathien, Hautreaktionen) | Brahmer JR et al. JCO 36:1714 (2018); SNOMED 1217138004 |
+| **irAE** | immune-related Adverse Event | Spezifische Toxizitäten unter Checkpoint-Inhibitoren (Pneumonitis, Kolitis, Hepatitis, Endokrinopathien, Hautreaktionen) | Brahmer JR et al. JCO 36:1714 (2018); SNOMED 62014003 „Adverse reaction to drug“ (kein Sammelbegriff für irAE; spezifischer z. B. 1345085000 „Immune checkpoint inhibitor therapy induced enterocolitis“, 1406968007 „Thyroiditis due to and following immune checkpoint inhibitor therapy“) |
 | **MedDRA** | Medical Dictionary for Regulatory Activities | Hierarchische AE-Terminologie (SOC → HLGT → HLT → PT → LLT) | ICH-MedDRA, OID `urn:oid:2.16.840.1.113883.6.163` |
 | **NCI** | National Cancer Institute (USA) | Herausgeber CTCAE | nih.gov/cancer.gov |
 
@@ -97,7 +97,7 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 | **SPV** | Spezialisierte Palliativversorgung | Hohe Komplexität (Schwer behandelbare Symptome, dauerhaft spezialisierte Expertise) | S3-LL Palliativ v3.0 Kap. 5.4 |
 | **SAPV** | Spezialisierte Ambulante Palliativversorgung | Gesetzlicher Anspruch; SAPV-Teams (Mediziner + Pflegende + ggf. Sozial-/Seelsorge) | §37b SGB V; SAPV-Richtlinie G-BA |
 | **AAPV** | Allgemeine Ambulante Palliativversorgung | Hausärztliche Palliativbetreuung außerhalb SAPV | KBV-Vereinbarung BAnz 2010 |
-| **ACP** | Advance Care Planning | Vorausschauende Versorgungsplanung mit Patient:in (+ ggf. Angehörigen): Therapieziele, Patientenverfügung, Vorsorgevollmacht | S3-LL Palliativ v3.0 Kap. 6.5; SNOMED 713600000 |
+| **ACP** | Advance Care Planning | Vorausschauende Versorgungsplanung mit Patient:in (+ ggf. Angehörigen): Therapieziele, Patientenverfügung, Vorsorgevollmacht | S3-LL Palliativ v3.0 Kap. 6.5; SNOMED 713603004 „Advance care planning“ |
 | **OL** | Leitlinienprogramm Onkologie | DKG / DKH / AWMF gemeinsam | leitlinienprogramm-onkologie.de |
 
 ## 7 Therapie-Modalitäten
@@ -123,10 +123,10 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| **EGFR** | Epidermal Growth Factor Receptor | Aktivierende Mutationen v. a. Exon 19-Deletion (Del19) und Exon 21 L858R; Therapie: Osimertinib (1.-Linie), Afatinib | Onkopedia NSCLC Kap. 6.2; LOINC 21678-9 |
+| **EGFR** | Epidermal Growth Factor Receptor | Aktivierende Mutationen v. a. Exon 19-Deletion (Del19) und Exon 21 L858R; Therapie: Osimertinib (1.-Linie), Afatinib | Onkopedia NSCLC Kap. 6.2; LOINC 21665-5 „EGFR gene mutations found [Identifier] in Blood or Tissue by Targeted gene mutation analysis Nominal“ |
 | **ALK** | Anaplastic Lymphoma Kinase | EML4-ALK-Translokation; Therapie: Alectinib (1.-Linie), Brigatinib, Lorlatinib | Hendriks LE et al. Ann Oncol 34:339 (2023) |
 | **ROS1** | ROS Proto-Oncogene 1 | Translokation; Therapie: Crizotinib, Entrectinib, Repotrectinib | Drilon A et al. Lancet Oncol 21:261 (2020) |
-| **KRAS** | Kirsten Rat Sarcoma viral oncogene | Häufigste Mutation in Adeno-NSCLC; G12C-Mutation: Sotorasib, Adagrasib | Hong DS et al. NEJM 383:1207 (2020); LOINC 81238-6 |
+| **KRAS** | Kirsten Rat Sarcoma viral oncogene | Häufigste Mutation in Adeno-NSCLC; G12C-Mutation: Sotorasib, Adagrasib | Hong DS et al. NEJM 383:1207 (2020); LOINC 21702-6 „KRAS gene mutations found [Identifier] in Blood or Tissue by Targeted gene mutation analysis Nominal“ |
 | **BRAF** | B-Raf Proto-Oncogene | V600E-Mutation; Therapie: Dabrafenib + Trametinib | Planchard D et al. Lancet Oncol 17:984 (2016) |
 | **RET** | RET Proto-Oncogene | Fusion (KIF5B-RET u. a.); Therapie: Selpercatinib, Pralsetinib | Drilon A et al. JCO 41:385 (2022) |
 | **NTRK** | Neurotrophic Tyrosine Receptor Kinase | Fusion (NTRK1/2/3); Therapie: Larotrectinib, Entrectinib | Doebele RC et al. Lancet Oncol 21:271 (2020) |
@@ -136,7 +136,7 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 | **T790M** | EGFR-Resistenzmutation Exon 20 | Häufigste Resistenz gegen 1./2.-Generations-EGFR-TKI; Indikation für Osimertinib | Mok TS et al. NEJM 376:629 (2017) |
 | **C797S** | EGFR-Resistenzmutation Exon 20 | Resistenz gegen Osimertinib (3. Generation) | Thress KS et al. Nat Med 21:560 (2015) |
 | **G12C** | KRAS-Mutation Codon 12 (Glycin → Cystein) | Therapie: Sotorasib (AMG 510), Adagrasib | Hong DS et al. NEJM 383:1207 (2020) |
-| **ctDNA** | circulating tumor DNA | Liquid Biopsy aus Plasma; Resistenz-Monitoring, Mutations-Tracking | Onkopedia NSCLC Kap. 8.2; LOINC 84141-0 |
+| **ctDNA** | circulating tumor DNA | Liquid Biopsy aus Plasma; Resistenz-Monitoring, Mutations-Tracking | Onkopedia NSCLC Kap. 8.2; LOINC 107453-3 „Circulating tumor DNA [Interpretation] Narrative“ |
 | **HGVS** | Human Genome Variation Society Nomenclature | Standardisierte Variant-Notation (z. B. `c.2369C>T (p.Thr790Met)`) | varnomen.hgvs.org |
 | **ICD-O-3** | International Classification of Diseases for Oncology, 3rd Edition | M-Codes (Histologie, 8000–9999) und T-Codes (Topographie); BfArM publiziert deutsche Edition | WHO/IARC ICD-O-3.2 (2019); BfArM; OID `urn:oid:2.16.840.1.113883.6.43.1` |
 | **ICD-O-4** | International Classification of Diseases for Oncology, 4th Edition | Nachfolger der ICD-O-3; im oBDS ab XML-Schema 3.1.0 als `Morphologie_ICD_O_4` (Version 40 = ICD-O-4 2026; b6 = neue Codes der WHO-Klassifikationen, 6. Auflage) und als Topographie-Version 40 vorgesehen; Meldungen erst nach einer bundesweit abgestimmten deutschen Übersetzung (Termin offen) | oBDS-XML-Schema 3.1.0; Plattform § 65c |
@@ -145,16 +145,16 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| **CT** | Computertomographie | Schnittbildverfahren mit ionisierender Strahlung | LOINC 30688-4; OPS 3-202 |
-| **MRT / MRI** | Magnetresonanztomographie | Schnittbildverfahren ohne ionisierende Strahlung | LOINC 24590-2 (MR Brain); OPS 3-820 |
+| **CT** | Computertomographie | Schnittbildverfahren mit ionisierender Strahlung | LOINC 24627-2 „CT Chest“; SNOMED 169069000 „CT of chest“; OPS 3-202 |
+| **MRT / MRI** | Magnetresonanztomographie | Schnittbildverfahren ohne ionisierende Strahlung | LOINC 24590-2 „MR Brain“; OPS 3-820 |
 | **PET-CT** | Positronen-Emissions-Tomographie + CT | Hybrid-Bildgebung mit ¹⁸F-FDG; Stoffwechselaktivität + Anatomie | Onkopedia NSCLC Kap. 5 |
 | **LDCT** | Low-Dose-CT | Strahlenarmes CT; Lungenkarzinom-Screening (NLST, NELSON) | de Koning HJ et al. NEJM 382:503 (2020) |
 | **NDCT** | Niedrigdosis-Computertomographie | Begriff der KFE-RL und der LuKrFrühErkV für das LDCT-Lungenkrebs-Screening | G-BA KFE-RL Abschnitt D III; LuKrFrühErkV |
 | **DICOM** | Digital Imaging and Communications in Medicine | Standard für Bilddaten und Bildbefunde | dicomstandard.org |
 | **DICOM SR** | DICOM Structured Report | Strukturierter Bildbefund-Container | DICOM PS3.3 Annex A.35 |
-| **FEV1** | Forciertes exspiratorisches Volumen in 1 Sekunde | Spirometrie-Hauptparameter; relevant für Operabilität, COPD-Diagnose, Pneumonitis-Verlauf | LOINC 20150-9; SNOMED 59328004 |
+| **FEV1** | Forciertes exspiratorisches Volumen in 1 Sekunde | Spirometrie-Hauptparameter; relevant für Operabilität, COPD-Diagnose, Pneumonitis-Verlauf | LOINC 20150-9 „FEV1“; SNOMED 59328004 |
 | **FVC** | Forced Vital Capacity | Forcierte Vitalkapazität (Maximalvolumen forcierte Ausatmung); SNOMED 50834005 | ATS/ERS Standardisierung 2019 |
-| **DLCO / TLCO** | Diffusing Capacity for Carbon Monoxide / Transfer Factor | Lungengasaustausch; relevant bei Strahlentherapie-Folgen, Pneumonitis | LOINC 17129-7; SNOMED 252464004 |
+| **DLCO / TLCO** | Diffusing Capacity for Carbon Monoxide / Transfer Factor | Lungengasaustausch; relevant bei Strahlentherapie-Folgen, Pneumonitis | LOINC 98130-8 „Diffusion capacity.carbon monoxide/Predicted“; SNOMED 36421003 „Carbon monoxide diffusing capacity measurement“ |
 
 ## 10 Klinische Dokumente, Pläne & Survivorship
 

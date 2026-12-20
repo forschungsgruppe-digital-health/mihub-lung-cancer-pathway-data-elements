@@ -491,7 +491,7 @@ Nicht selbst gegengeprüft: ATC-Impressum, KDL, MedDRA-Erklärung der MSSO, RadL
 - Freigegeben je Element: `dyspneaIntensityNrs` und `functionalStatus` (ICF-Titel), `palliativeCareTier` (deutscher SNOMED-Begriff), LOINC-Namen in den Hinweistexten.
 - Glossar: GPS, CC BY-ND 4.0, RadLex, NCIt.
 
-### 9.3 Inhaltliche Befunde nebenbei (nicht lizenzbezogen, nicht geändert)
+### 9.3 Inhaltliche Befunde nebenbei (nicht lizenzbezogen; im Glossar korrigiert am 2026-12-20, `docs/audit-log.md` §21.7)
 
 - `GLOSSARY.md` nennt SNOMED-CT-Codes, die nicht in der International Edition stehen (271879005, 1217138004, 713600000, 252464004; Bericht 3.1).
 - `GLOSSARY.md` nennt sieben LOINC-Codes mit ungültiger Prüfziffer (65488-5, 62106-6, 21678-9, 81238-6, 84141-0, 30688-4, 17129-7) und zwei gültige Codes, die etwas anderes bezeichnen: 73831-0 beim EORTC QLQ-C30 („Adolescent depression screening assessment“) und 89200-0 beim IPOS („Phenotypic lab test method used to determine resistance [Identifier] in Isolate“).
