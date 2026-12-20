@@ -34,6 +34,35 @@ value_set:
   - system: snomed-ct
     code: '718973001'
     display: Integrated Palliative care Outcome Scale Patient Version (3 day recall period)
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-questionnaire-response
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.questionnaire (Canonical des Instruments)
+  notes: 'MII KDS PRO 2026.7.0 (MII_PR_PRO_QuestionnaireResponse, Basis SDC 3.0.0). Das Instrument ergibt
+    sich aus QuestionnaireResponse.questionnaire. Nur für MIDOS2 gibt es einen MII-Fragebogen: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/Questionnaire/mii-qst-pro-midos-midos2
+    (status draft; 11 Symptom-Items vierstufig, Wohlbefinden, Freitext) mit Questionnaire.code midos-midos2
+    aus https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/CodeSystem/mii-cs-pro-questionnaire-catalogue.
+    Dieser Katalogcode kann den projekt-lokalen Platzhalter MIDOS2 ergänzen. Für ESAS/ESAS-r, IPOS/POS
+    und das Distress-Thermometer enthält der Katalog (26 Codes) keinen Eintrag; dafür wären eigene Questionnaire-Ressourcen
+    nötig. Der Ballot 2027.0.0-ballot.2 ergänzt den Score-Code midos2-symptom-sum.'
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKFormularDaten
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.questionnaire
+  notes: ISiK Stufe 6 (de.gematik.isik 6.0.0). Generisches Profil für ausgefüllte Formulare im Krankenhaus-Primärsystem;
+    questionnaire 1..1, subject 1..1, authored 1..1. Das zugehörige Formular folgt https://gematik.de/fhir/isik/StructureDefinition/ISiKFormularDefinition.
+    ISiK definiert keine Palliativ-Instrumente.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.questionnaire; alternativ Observation.method an den abgeleiteten Score-
+    bzw. Symptom-Observations
+  notes: 'FHIR R4 (4.0.1). Die SNOMED-Codes des Elements (451021004 ESAS, 718975008 und 718973001 IPOS)
+    sind Assessment-scale-Konzepte und eignen sich als Questionnaire.code bzw. Observation.method. Näherung
+    in Abrechnungsdaten: OPS 1-774 Standardisiertes palliativmedizinisches Basisassessment (PBA) und 1-773
+    Multidimensionales palliativmedizinisches Screening und Minimalassessment (Kurzform des Basisassessments)
+    zeigen, dass standardisiert erhoben wurde, nicht mit welchem Instrument (OPS 2027, Stand 16.10.2026).'
 care_process:
   trigger: bei Aufnahme/zu Beginn der Versorgung, wiederholt im Verlauf und bei Änderung der klinischen
     Situation
@@ -81,7 +110,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -102,8 +130,11 @@ provenance:
   - version: 0.1.1
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -133,3 +164,9 @@ provenance:
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 3 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md

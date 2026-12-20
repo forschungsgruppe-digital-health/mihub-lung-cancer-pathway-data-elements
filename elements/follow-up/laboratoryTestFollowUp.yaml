@@ -30,11 +30,17 @@ standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ObservationLab
   resource: Observation (ObservationLab)
-  path: Observation.code
+  path: Observation.code; Datum in Observation.effectiveDateTime
+  notes: 'MII KDS Laborbefund 2026.0.3 (MII_PR_Labor_Laboruntersuchung; stabil). Observation.code MS,
+    preferred an das IPS-ValueSet der Laborbeobachtungen gebunden (LOINC, aktive Codes der Laborklasse,
+    CLASSTYPE 1); category 1..* mit LOINC 26436-6 und observation-category laboratory; effective[x] 1..1
+    (dateTime); value[x] Quantity, CodeableConcept, Range oder Ratio. Zusammenfassender Bericht: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/DiagnosticReportLab
+    (siehe laboratoryResultsReport).'
 constraints_de: Keine routinemäßige Bestimmung von Serum-Tumormarkern in der Nachsorge (S3 Kap. 16.3.4,
   Hintergrundtext ohne Empfehlungsgrad; „Evidenzgrad 1a“ bezieht sich dort auf die zitierte Literatur
-  [1878] zur kontrovers diskutierten Bedeutung der Serummarker). Onkopedia NSCLC Tab. 12 und SCLC Tab.
-  9 enthalten keine Laborzeile.
+  [1878] zur kontrovers diskutierten Bedeutung der Serummarker). Auch in der Rezidivdiagnostik wird die
+  routinemäßige Bestimmung von Tumormarkern nicht empfohlen (S3 Kap. 6.2, S. 113, Hintergrundtext ohne
+  Empfehlungsgrad). Onkopedia NSCLC Tab. 12 und SCLC Tab. 9 enthalten keine Laborzeile.
 care_process:
   trigger: nach Maßgabe des Behandlers (symptom-/toxizitätsorientiert)
   frequency_pattern: ad-hoc
@@ -67,6 +73,17 @@ evidence:
       empfohlen. … Laborparameter Nach Maßgabe des Behandlers
     accessed: '2026-10-15'
     locator: Kap. 16.3.4, S. 496; Kap. 16.4, Tab. 44, S. 499
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: 'Kap. 6.2 Anamnese, klinische Untersuchung, Laboruntersuchungen (Hintergrundtext, ohne Empfehlungsgrad):
+      routinemäßige Bestimmung von Tumormarkern auch in der Rezidivdiagnostik nicht empfohlen'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    quote: routinemäßige Bestimmung von Tumormarkern … in der Primärdiagnostik wie auch in der Rezidivdiagnostik
+      des Lungenkarzinoms nicht empfohlen wird
+    accessed: '2026-12-20'
+    locator: Kap. 6.2 (Hintergrundtext), S. 113
   - source: Expert:innen-Erhebung MiHUB
     version: Excel-Erhebung Nachsorge-WG, Stand 2026-07-30 (Lungenkrebszentrum; Vorlage datenelement-erhebung_Nachsorge_WG_ak.xlsx)
     section: 'DE-026 Laborparameter (Onkologische Nachsorge; Trigger lt. Erhebung: nach Maßgabe des Behandlers)'
@@ -90,7 +107,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
@@ -105,9 +121,13 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und Mapping-Audit
-      geprüft und korrigiert
-    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md
+    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
+      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
+      Freigabe 2026-12-03); 2026-12-20: constraints_de um Tumormarker in der Rezidivdiagnostik und Fundstelle
+      S3 Kap. 6.2 ergänzt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG)'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §19
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -137,6 +157,17 @@ provenance:
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 1 korrigiert
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-20'
+    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+    scope: constraints_de, evidence.guideline_references
+    result: 1 Befund teilweise bestätigt; Aussage zur Rezidivdiagnostik und 1 Fundstelle ergänzt
+    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
 related_elements:
 - relation: generalizes
   target: mihub.lung.primarycare.laboratoryResultsReport.v0.1

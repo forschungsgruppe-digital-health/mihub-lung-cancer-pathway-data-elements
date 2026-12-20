@@ -36,10 +36,19 @@ value_set:
     display: Pulmonary rehabilitation
 standard_mappings:
 - standard: fhir-r4-base
-  resource: ServiceRequest / Procedure
-  path: Procedure.code
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ServiceRequest
+  resource: ServiceRequest
+  path: 'beantragt bzw. empfohlen: ServiceRequest.code (z. B. SNOMED 307374004), ServiceRequest.status,
+    ServiceRequest.authoredOn; durchgeführt: Procedure.code (z. B. SNOMED 52052004, 413743008, 15081005),
+    Procedure.status, Procedure.performed[x]'
+  notes: 'FHIR R4 (4.0.1), ohne Profil; zweite Ressource http://hl7.org/fhir/StructureDefinition/Procedure.
+    Kein nationales Ziel gefunden: oBDS 3.1.0 (Feldliste, XSD) und MII KDS Onkologie 2026.0.3 haben kein
+    Feld für Rehabilitationsmaßnahmen. Setting und Klinik-Schwerpunkt sind so nicht abgebildet (siehe
+    offener Punkt).'
 care_process:
-  trigger: Antrag / Antritt einer Rehabilitationsmaßnahme; Therapieabschluss (OP, RCT) mit Folgestörungen
+  trigger: Antrag / Antritt einer Rehabilitationsmaßnahme; Therapieabschluss (Operation, Strahlentherapie,
+    medikamentöse Tumortherapie, auch kombiniert) mit Folgestörungen (Onkopedia NSCLC Kap. 7, SCLC Kap.
+    9; S3 Empf. 15.5 derzeit ausgesetzt)
   frequency_pattern: ad-hoc
   responsible_role: Sozialdienst / Onkolog:in / Reha-Einrichtung
 evidence:
@@ -47,13 +56,16 @@ evidence:
   - source: Onkopedia NSCLC
     version: Stand April 2025
     url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc
-    section: Kap. 7 Rehabilitation (Klinik mit onkologischem Schwerpunkt, § 9 SGB IX)
+    section: Kap. 7 Rehabilitation (Therapiefolgestörungen; Klinik mit onkologischem Schwerpunkt, § 9
+      SGB IX)
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: Die Pat. sollen über die Möglichkeiten ambulanter und stationärer Rehabilitationsmaßnahmen
-      sowie weiterer Ansprüche, die sich aus dem Sozialrecht ergeben, frühzeitig informiert werden. …
-      Dennoch sollte eine Empfehlung für eine Klinik mit onkologischem Schwerpunkt abgegeben werden
-    accessed: '2026-10-15'
+    quote: Operation, Strahlentherapie, medikamentöse Tumortherapie und Komorbidität können … zu Therapiefolgestörungen
+      unterschiedlichen Schwergrades führen. … Die Pat. sollen über die Möglichkeiten ambulanter und stationärer
+      Rehabilitationsmaßnahmen sowie weiterer Ansprüche, die sich aus dem Sozialrecht ergeben, frühzeitig
+      informiert werden. … Dennoch sollte eine Empfehlung für eine Klinik mit onkologischem Schwerpunkt
+      abgegeben werden
+    accessed: '2026-12-20'
     locator: Onkopedia NSCLC, Kap. 7 Rehabilitation
   - source: S3-LL Lungenkarzinom
     version: 5.1 (Juli 2026, AWMF 020-007OL)
@@ -95,7 +107,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
@@ -110,9 +121,13 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und Mapping-Audit
-      geprüft und korrigiert
-    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md
+    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
+      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
+      Freigabe 2026-12-03); 2026-12-20: Trigger um Strahlentherapie und medikamentöse Tumortherapie erweitert,
+      Zitat Onkopedia NSCLC Kap. 7 ergänzt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG)'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §19
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -142,6 +157,17 @@ provenance:
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 1 korrigiert
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-20'
+    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+    scope: care_process.trigger, evidence.guideline_references (Onkopedia NSCLC)
+    result: 1 Befund teilweise bestätigt; Trigger an Onkopedia NSCLC Kap. 7 und SCLC Kap. 9 angeglichen
+    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
 issues:
 - 'S3-LL Lungenkarzinom 5.1: Kap. 15 „derzeit wegen laufender Überarbeitung ausgesetzt“ — Referenz vorläufig.'
 - 'Label und Definition nennen Attribute, die als einzelnes CodeableConcept (Maßnahmen-Codes) nicht erfassbar

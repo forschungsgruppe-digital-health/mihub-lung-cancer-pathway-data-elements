@@ -3,14 +3,15 @@ uuid: ee807a16-d683-55eb-af59-e08706857098
 name: recurrenceOrSecondPrimary
 label_de: Rezidiv oder Zweittumor
 definition_de: Detektion eines Lokalrezidivs, regionalen Rezidivs, einer Fernmetastasierung oder eines
-  metachronen Zweitkarzinoms.
+  metachronen Zweitkarzinoms (Zweitmalignom jeder Entität). Je Ereignis ein eigener Eintrag mit dem Datum
+  der Feststellung.
 phase: followup
 tumor_entity:
 - NSCLC
 - SCLC
 category: diagnose
 datatype: CodeableConcept
-cardinality: 0..1
+cardinality: 0..*
 value_set:
   binding_strength: extensible
   standard_binding_status: mapped
@@ -80,6 +81,10 @@ standard_mappings:
     neu aufgetretenes Lymphknotenrezidiv) bzw. mii-vs-onko-verlauf-fernmetastasen (R = neu aufgetretene
     Fernmetastase(n) bzw. Metastasenrezidiv); focus 1..1 → mii-pr-onko-diagnose-primaertumor. Lokalisation
     neuer Fernmetastasen über https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-fernmetastasen.
+instruction_de: 'Gleichzeitiges Lokalrezidiv und Fernmetastasierung als zwei Einträge erfassen. Datum
+  der Feststellung: bei Rezidiv und Metastasierung oBDS 17.1, beim Zweitkarzinom MII Feststellungsdatum
+  (siehe standard_mappings). Bei Zentrumspatient:innen mindestens die erste Progression je Art erfassen
+  (DKG-Erhebungsbogen 10.6.1). Entität und Lokalisation eines Zweitkarzinoms erfasst cancerDiagnosis (primarycare).'
 care_process:
   trigger: Detektion in Nachsorge
   frequency_pattern: ad-hoc
@@ -89,17 +94,26 @@ evidence:
   - source: S3-LL Lungenkarzinom
     version: 5.1 (Juli 2026, AWMF 020-007OL)
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: 'Empf. 16.1 (EK, geprüft 2026: Nachsorgeplan nach multimodaler Therapie Stadium I–IIIC/OMD);
+      Empf. 16.2 (EK, geprüft 2026: Verlaufsplan bei systemischer Therapie Stadium IVA/IVB)'
+    recommendation_grade: EK
+    evidence_level: n/a
+    quote: sollte geeignet sein, Rezidive, Zweitkarzinome … zu erkennen … Progression/Rezidive, Zweitkarzinome
+    accessed: '2026-12-20'
+    locator: Empf. 16.1 und 16.2 (EK, Starker Konsens, geprüft 2026), S. 492
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
     section: 'Kap. 16.1 (Hintergrund: Nachsorgeziel frühzeitige Diagnose von Rezidiv- oder Zweittumoren;
       Rezidivrisiko in den ersten 2 Jahren am höchsten, Anteil Zweitkarzinome steigt mit Abstand zur OP);
-      Empf. 16.1 (EK, geprüft 2026); Empf. 16.2 (EK, geprüft 2026); Kap. 16.3.4 (IFCT: vermehrte Detektion
-      von Zweittumoren nach 4–5 Jahren)'
-    recommendation_grade: EK
+      Kap. 16.3.4 (IFCT: vermehrte Detektion von Zweittumoren nach 4–5 Jahren)'
+    recommendation_grade: n/a
     evidence_level: n/a
     quote: zielt die Nachsorge auf die möglichst frühzeitige Diagnose von Rezidiv- oder Zweittumoren …
       Während die Wahrscheinlichkeit eines Rezidivtumors in den ersten beiden Jahren nach Resektion am
       höchsten ist, nimmt der Anteil an Zweitkarzinomen mit dem Abstand zur Operation zu … Diagnose von
       Zweittumoren.
-    accessed: '2026-10-15'
+    accessed: '2026-12-20'
     locator: Kap. 16.1, S. 491; Kap. 16.3.4, S. 496
   - source: Onkopedia NSCLC
     version: Stand April 2025
@@ -128,6 +142,27 @@ evidence:
       … ggf. einschließlich PET-CT und/oder Methoden zur histologischen Sicherung zu ergänzen.
     accessed: '2026-10-15'
     locator: Kap. 6.1.2.1; Kap. 10.2 mit Text unter Tab. 9
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version K1, Stand 11.12.2026
+      (Auditjahr 2027)
+    url: https://www.onkozert.de/organ/lunge/
+    section: EB 10.6.1 Follow-up Status – Angaben (für alle Zentrumspatient:innen zu erheben)
+    recommendation_grade: n/a
+    evidence_level: n/a
+    quote: auftretende Progressionen (Lokalrezidive, ggf. regionäre Lymphknotenrezidive, Fernmetastasen,
+      zumindest jeweils die erste Progression) … Zweitmalignome
+    accessed: '2026-12-20'
+    locator: EB 10.6.1
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version K1, Stand 11.12.2026
+      (Auditjahr 2027)
+    url: https://www.onkozert.de/organ/lunge/
+    section: EB 10.3.2 Selektionsmöglichkeiten des Tumordokumentationssystems (Fallliste)
+    recommendation_grade: n/a
+    evidence_level: n/a
+    quote: Ereignisse mit Datumsangabe (Rezidive/ Metastasierungen, Zweittumoren und Sterbefälle)
+    accessed: '2026-12-20'
+    locator: EB 10.3.2
 iso13972_metadata:
   type: condition
   keywords:
@@ -142,7 +177,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -164,9 +198,13 @@ provenance:
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen'
+      Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen; 2026-11-28: Sprachangabe
+      korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-20: Kardinalität von 0..1
+      auf 0..* gelockert (ein Eintrag je Ereignis mit Datum), Zweitkarzinom jeder Entität mit Verweis
+      auf cancerDiagnosis, S3-Fundstelle in Empfehlung und Hintergrund getrennt, DKG EB 10.6.1 und 10.3.2
+      ergänzt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16
+      §16; docs/audit-log.md §17; docs/audit-log.md §19
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -202,6 +240,12 @@ provenance:
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-12-20'
+    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+    scope: definition_de, cardinality, instruction_de, evidence.guideline_references, related_elements
+    result: Kardinalität gelockert, Definition präzisiert, 1 Fundstelle aufgeteilt, 2 DKG-Fundstellen
+      ergänzt
+    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
 issues:
 - 'recurrenceOrSecondPrimary vereint zwei Sachverhalte, die MII und oBDS getrennt modellieren: Rezidiv
   und Metastasierung als Verlaufsbeurteilung (mii-pr-onko-verlauf; oBDS 17.2 bis 17.5), das metachrone
@@ -228,3 +272,5 @@ related_elements:
   target: mihub.lung.followup.brainMriFinding.v0.2
 - relation: dependsOn
   target: mihub.lung.primarycare.tumorHistology.v0.1
+- relation: dependsOn
+  target: mihub.lung.primarycare.cancerDiagnosis.v0.1

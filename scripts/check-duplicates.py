@@ -17,7 +17,8 @@ Aufruf:
   python scripts/check-duplicates.py --from-issue-file issue_body.md   # GitHub-Issue-Formular
   python scripts/check-duplicates.py --from-xlsx ausgefuellt.xlsx      # benötigt openpyxl
 
-Exit-Code 1, wenn mind. ein Kandidat als DUBLETTE eingestuft wird (CI-tauglich).
+Exit-Codes (CI-tauglich): 0 = keine Dublette, 1 = mindestens ein Kandidat als DUBLETTE eingestuft,
+2 = technischer Fehler (z. B. Datei nicht lesbar) oder falscher Aufruf.
 """
 from __future__ import annotations
 
@@ -69,16 +70,19 @@ def codings_of(doc: dict) -> set[str]:
     return out
 
 
-def descriptor(doc: dict, *, source: str = "") -> dict:
+def descriptor(doc: dict, *, source: str = "", path: Path | None = None) -> dict:
+    if not isinstance(doc, dict):
+        raise ValueError(f"{source or 'Kandidat'}: kein YAML-Objekt (erwartet werden Schlüssel wie name, label_de)")
     return {
+        "path": path.resolve() if path else None,  # um die eigene Datei aus dem Vergleich auszunehmen
         "id": doc.get("id", ""),
         "name": doc.get("name", ""),
-        "label_de": doc.get("label_de", ""),
-        "definition_de": doc.get("definition_de", ""),
+        "label_de": str(doc.get("label_de", "") or ""),
+        "definition_de": str(doc.get("definition_de", "") or ""),
         "phase": doc.get("phase", ""),
         "codings": codings_of(doc),
-        "label_tok": tokens(doc.get("label_de", "")),
-        "def_tok": tokens(doc.get("definition_de", "")),
+        "label_tok": tokens(str(doc.get("label_de", "") or "")),
+        "def_tok": tokens(str(doc.get("definition_de", "") or "")),
         "source": source,
     }
 
@@ -89,7 +93,7 @@ def load_corpus() -> list[dict]:
         if "_incoming" in fp.parts:
             continue
         doc = yaml.safe_load(fp.read_text(encoding="utf-8")) or {}
-        d = descriptor(doc, source=str(fp.relative_to(ROOT)))
+        d = descriptor(doc, source=str(fp.relative_to(ROOT)), path=fp)
         corpus.append(d)
     return corpus
 
@@ -182,12 +186,17 @@ def candidates_from_args(args) -> list[dict]:
         files = sorted(p.glob("*.yaml")) if p.is_dir() else [p]
         for fp in files:
             doc = yaml.safe_load(fp.read_text(encoding="utf-8")) or {}
-            cands.append(descriptor(doc, source=str(fp)))
+            cands.append(descriptor(doc, source=str(fp), path=fp))
     return cands
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
+    # Ausgabe immer als UTF-8 (der Bericht enthält "→" und "—"); die Standardkodierung von
+    # Windows (cp1252) bricht sonst bei umgeleiteter Ausgabe ab
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--candidates", nargs="*", help="YAML-Datei(en) oder Verzeichnis(se) mit Kandidaten")
     ap.add_argument("--from-issue", help="Freitext (z. B. Issue-Titel/-Beschreibung)")
     ap.add_argument("--from-issue-file", help="Datei mit GitHub-Issue-Body (Formular)")
@@ -204,7 +213,10 @@ def main() -> int:
     print(f"# Dubletten-Bericht — {len(cands)} Kandidat(en) gegen {len(corpus)} Bestands-Elemente\n")
     any_dup = False
     for cand in cands:
-        pool = [r for r in corpus if r is not cand] if self_mode else corpus
+        # nie mit sich selbst vergleichen: weder im Bestandsmodus noch, wenn die Kandidatendatei
+        # schon unter elements/ liegt (Schritt B6.5 der Anleitung)
+        pool = [r for r in corpus
+                if r is not cand and (cand.get("path") is None or r.get("path") != cand["path"])]
         ranked = sorted(((score(cand, r), r) for r in pool), key=lambda x: x[0][0], reverse=True)
         if ranked and ranked[0][0][1] == DUP:
             any_dup = True
@@ -215,4 +227,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except Exception as exc:  # noqa: BLE001 — jeder unerwartete Fehler ist ein technischer Fehler
+        # technischer Fehler: eigener Exit-Code, damit er nicht wie "Dublette gefunden" (1) aussieht
+        print(f"Fehler: {type(exc).__name__}: {exc}", file=sys.stderr)
+        raise SystemExit(2)

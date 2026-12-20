@@ -49,6 +49,66 @@ value_set:
     19; OCP Lung Step 3.3). ADL-Index nach Katz: Instrumentkonzept SNOMED CT 273547007. ICF-Codes sind
     nicht verifizierbar: ICF (BfArM) ist auf dem MII TermServ nicht verfügbar (Stand 2026-10-13); Codes
     gemäß ICF-Browser belassen.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 12 Allgemeiner Leistungszustand (in der Diagnosemeldung 5 bzw. der Verlaufsmeldung 17)
+  path: '12.1 Allgemeiner Leistungszustand (XSD: Diagnose/Allgemeiner_Leistungszustand bzw. Verlauf/Allgemeiner_Leistungszustand)'
+  notes: 'Pflichtmeldung gem. § 65c SGB V; im XSD Pflichtfeld der Diagnose- und der Verlaufsmeldung. Allgemeiner_Leistungszustand_Typ:
+    ECOG 0, 1, 2, 3, 4, U (unbekannt) oder Karnofsky 10% bis 100%. Feldseite 12.1: https://basisdatensatz.de/feld/189/allgemeiner-leistungszustand.
+    XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd (oBDS 3.1.0, XSD vom 14.10.2026; Annahme
+    durch die Landeskrebsregister geplant ab 01.04.2027). Deckt nur ECOG und Karnofsky ab, nicht AKPS,
+    Barthel-Index oder ADL-Index nach Katz. Das Element hat keinen Wertebereich; für die Meldung sind
+    die oBDS-Ausprägungen nötig (siehe offenen Punkt zu Datentyp und Wertebereich).'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-allgemeiner-leistungszustand-ecog
+  resource: Observation
+  path: 'Observation.valueCodeableConcept.coding:obds (CodeSystem https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-allgemeiner-leistungszustand-ecog:
+    0, 1, 2, 3, 4, U)'
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Allgemeiner_Leistungszustand_ECOG); nur für das Instrument
+    ECOG. Observation.code: coding:snomed 1..1 Pattern 423740007 und coding:loinc Pattern 89262-0, also
+    zwei Codings des Elements. value[x] 1..1 nur CodeableConcept; coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-ecog,
+    optional coding:loinc (ConceptMap mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc).'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-allgemeiner-leistungszustand-karnofsky
+  resource: Observation
+  path: 'Observation.valueCodeableConcept.coding:obds (CodeSystem https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-allgemeiner-leistungszustand-karnofsky:
+    100% bis 0% in Zehnerschritten)'
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Allgemeiner_Leistungszustand_Karnofsky); nur für den
+    Karnofsky-Index. Observation.code: coding:snomed 1..1 Pattern 761869008 und coding:loinc Pattern 89243-0,
+    also zwei Codings des Elements. value[x] 1..1 nur CodeableConcept; coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-karnofsky,
+    optional coding:loinc (ConceptMap mii-cm-onko-allgemeiner-leistungszustand-karnofsky-loinc). Das CodeSystem
+    enthält auch 0%, das oBDS-XSD 3.1.0 nur 10% bis 100%. Nicht für AKPS-Werte verwenden (siehe value_set.notes).'
+- standard: kbv-mio
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ULB_Observation_Total_Barthel_Index
+  resource: Observation
+  path: Observation.valueQuantity.value (0..100); Observation.hasMember -> 10 Barthel-Einzelitems
+  notes: 'KBV PIO Überleitungsbogen 1.0.0 (kbv.mio.ueberleitungsbogen); nur für den Barthel-Index. Observation.code
+    mit genau zwei Codings: SNOMED 725594005 und LOINC 96761-2, beide im Element vorhanden. valueQuantity
+    1..1 mit Wert 0 bis 100; unit, system und code sind verboten (max 0). hasMember 10..10: Das Profil
+    verlangt alle zehn Einzelitems (Mobilität, Transfer, Toilettenbenutzung, Harn- und Stuhlkontrolle,
+    Treppensteigen, An-/Auskleiden, Essen, Baden, Körperpflege); ein Gesamtwert allein erfüllt es nicht.'
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-ecog-performance-status
+  resource: Observation
+  path: Observation.valueInteger
+  notes: mCODE STU4 (4.0.0); nur für das Instrument ECOG. Observation.code Pattern LOINC 89247-1 (ECOG
+    Performance Status score), nicht das im Element geführte 89262-0 (ECOG Performance Status [Interpretation]).
+    Wert als valueInteger; Observation.interpretation ist REQUIRED an die LOINC-Antwortliste LL529-9 gebunden.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-karnofsky-performance-status
+  resource: Observation
+  path: Observation.valueInteger
+  notes: mCODE STU4 (4.0.0); nur für den Karnofsky-Index. Observation.code Pattern LOINC 89243-0, im Element
+    vorhanden. Wert als valueInteger (0 bis 100 in Zehnerschritten).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code (Instrument bzw. Score); Observation.value[x]
+  notes: 'FHIR R4 (4.0.1). Auffangziel für die Instrumente ohne Profil: AKPS (kein Profil und kein LOINC-/SNOMED-Code;
+    Suche „Australia-modified Karnofsky“ in SNOMED CT International 20260701 ohne Treffer) und ADL-Index
+    nach Katz. Im HL7 International Patient Summary 2.0.1 gehört der Funktionsstatus in Composition.section:sectionFunctionalStatus
+    (LOINC 47420-5; entry Condition, ClinicalImpression oder DocumentReference).'
 care_process:
   trigger: bei jeder Visite
   frequency_pattern: per-encounter
@@ -94,7 +154,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -115,8 +174,11 @@ provenance:
   - version: 0.1.1
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -146,6 +208,12 @@ provenance:
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 7 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
 issues:
 - 'ICF d4 ''Mobilität'' und d5 ''Selbstversorgung'' (Kapitelebene) sind Funktionsdomänen der ICF, keine
   Messgrößen des Funktionsstatus (AKPS/ECOG/Barthel), und auf dem MII TermServ nicht verifizierbar (HTTP

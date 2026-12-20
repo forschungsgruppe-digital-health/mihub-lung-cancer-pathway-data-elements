@@ -28,8 +28,10 @@ value_set:
     display: Care plan
 standard_mappings:
 - standard: fhir-r4-base
-  resource: CarePlan / DocumentReference
-  path: CarePlan.activity / DocumentReference.type
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/DocumentReference
+  resource: DocumentReference
+  path: DocumentReference.type; DocumentReference.content.attachment
+  notes: FHIR R4 (4.0.1). Verweis auf das Dokument mit dem Ergebnis der Entscheidungsfindung.
 - standard: gematik-epa-fhir
   profile_or_url: https://gematik.de/fhir/epa-mhd/StructureDefinition/epa-mhd-document-reference
   resource: DocumentReference
@@ -53,6 +55,13 @@ standard_mappings:
     184216000 Patient record type, ist die Zugehörigkeit nicht belegt (siehe Issue). Dazu type.coding:XDS
     (IHE-D typeCode) und category.coding:XDS (IHE-D classCode, z. B. PLA Planungsdokument). Strukturierte
     Therapieziele und Maßnahmen laufen weiter über CarePlan (fhir-r4-base-Eintrag).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
+  resource: CarePlan
+  path: CarePlan.goal -> Goal (Therapieziel); CarePlan.activity (vereinbarte Maßnahmen)
+  notes: FHIR R4 (4.0.1). Strukturierte Fassung von Therapieziel und Maßnahmen, falls nicht nur ein Dokument
+    abgelegt wird. Für ein einzelnes Behandlungsziel gibt es national https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Treatment_Goal
+    (Goal, KBV-Basisprofile 1.10.0).
 care_process:
   trigger: bei jeder Therapieentscheidung / Therapiezieländerung in der Palliativversorgung
   frequency_pattern: ad-hoc (je Therapieentscheidung/Therapiezieländerung) + regelmäßige Re-Evaluation;
@@ -134,7 +143,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
@@ -149,9 +157,12 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und Mapping-Audit
-      geprüft und korrigiert
-    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md
+    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
+      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
+      Freigabe 2026-12-03)'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -181,6 +192,12 @@ provenance:
     scope: evidence.guideline_references
     result: 5/5 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 1 ergänzt, 1 korrigiert
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
 issues:
 - 'Dokumenttyp-Codes für treatmentDecisionDocumentation festlegen. MII Dokument nimmt im LOINC-Slice nur
   Codes aus c80-doc-typecodes an. 18776-5 steht in R4 4.0.1 nicht darin; Kandidaten sind 56447-6 Plan

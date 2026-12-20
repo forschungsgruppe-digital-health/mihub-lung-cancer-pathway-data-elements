@@ -37,6 +37,39 @@ value_set:
   - system: kdl
     code: DG020103
     display: CT-Befund
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 17 Verlauf (Meldung Verlauf, XSD Verlauf_Typ)
+  path: Verlauf/Untersuchungsdatum_Verlauf (17.1 Untersuchungsdatum Verlauf)
+  notes: 'Näherung: 17.1 ist das taggenaue Datum der letzten Untersuchung, auf der die Einschätzung des
+    Tumorstatus beruht (Feldseite https://www.basisdatensatz.de/feld/219/untersuchungsdatum-verlauf).
+    Beim Restaging ist das in der Regel die CT. Je Verlaufsmeldung gibt es ein Datum; Modalität und Körperregion
+    werden nicht gemeldet. XML-Schema oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die Landeskrebsregister
+    geplant ab 01.04.2027), https://www.basisdatensatz.de/xml/oBDS_v3.1.0.xsd.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.performed[x]; Procedure.code.coding:ops (3-222, 3-225, 3-226) bzw. Procedure.code.coding:sct
+  notes: MII KDS Basismodul Prozedur (Paket de.medizininformatikinitiative.kerndatensatz.base 2026.0.1,
+    MII_PR_Prozedur_Procedure). performed[x] 1..1 (dateTime oder Period); code.coding:ops REQUIRED mii-vs-prozedur-ops
+    (System http://fhir.de/CodeSystem/bfarm/ops), code.coding:sct REQUIRED an Nachfahren von SNOMED CT
+    71388002 Procedure. Bei OPS-Kodierung verlangt die Invariante proc-mii-1 zusätzlich eine SNOMED-CT-kodierte
+    Procedure.category (bevorzugt aus dem ValueSet procedures-category-sct, hier 363679005 Imaging). Je
+    Körperregion eine Procedure. Das ist der Weg über die OPS-Kodierung; die OPS-Codes des Elements (3-222,
+    3-225, 3-226) sind in OPS 2027 unverändert vorhanden. Ob die SNOMED-Codes des Elements im ValueSet
+    liegen, ist nicht am Terminologieserver geprüft.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
+  resource: ImagingStudy
+  path: ImagingStudy.started
+  notes: MII KDS Bildgebung 2026.0.0 (MII_PR_Bildgebung_Bildgebungsstudie); ImagingStudy.started 0..1
+    MS. Modalität über ImagingStudy.modality bzw. ImagingStudy.series.modality (REQUIRED DICOM CID 33,
+    System http://dicom.nema.org/resources/ontology/DCM), hier CT; Körperregion über ImagingStudy.series.bodySite.
+    Das Profil beschreibt eine DICOM-Studie; ohne DICOM-Studie alternativ Procedure https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsprozedur
+    (abgeleitet vom MII-Prozedur-Profil; Procedure.basedOn 1..* auf die Bildgebungs-Anforderung, code.coding:sct
+    REQUIRED an Nachfahren von 363679005 Imaging). Gleiches Ziel wie die Nachsorge-Elemente ctThoraxScan
+    und ctAbdomenFollowUp.
 care_process:
   trigger: 'NSCLC: erste radiologische Verlaufskontrolle unter Erstlinientherapie nach 2 Zyklen (6 Wochen),
     spätestens nach 3 Zyklen (9 Wochen) (S3 Empf. 8.84/8.100); SCLC: Ansprechensbeurteilung nach frühestens
@@ -111,7 +144,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -132,8 +164,11 @@ provenance:
   - version: 0.1.1
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -163,6 +198,12 @@ provenance:
     scope: evidence.guideline_references
     result: 4/4 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 3 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
 issues:
 - Excel-Erhebung Nachsorge-WG 2026-07 (DE-044 CT-Thorax, DE-045 CT-Abdomen, DE-046 CT Becken, Surveillance)
   hier zusammengeführt (Dubletten; Frequenz „alle 3–6 Wochen bei Erhaltungstherapie“ → surveillanceVisit).

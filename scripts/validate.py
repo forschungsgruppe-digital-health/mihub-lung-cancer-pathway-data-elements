@@ -3,17 +3,25 @@
 """Validiert alle YAML-Datenelemente gegen schemas/data-element.schema.json.
 
 Aufruf:
-  python scripts/validate.py                 # validiert alle elements/**/*.yaml
+  python scripts/validate.py                 # validiert alle elements/<phase>/*.yaml
   python scripts/validate.py path/to.yaml    # validiert eine Datei
+  python scripts/validate.py elements/palliative/   # validiert alle *.yaml eines Ordners
+  python scripts/validate.py --help
+
+Exit-Codes: 0 = alle Dateien gültig, 1 = mindestens eine Datei ungültig oder nicht lesbar,
+2 = falscher Aufruf.
 
 Zusätzlich zur Schema-Prüfung (Konsistenz über Dateien hinweg):
   - `id` = mihub.lung.<phase>.<name>.v<major>.<minor> (Phase und Name stimmen mit den Feldern überein)
   - Dateiname = `name`, Ordner passt zur Phase (follow-up, surveillance, palliative, primary-care)
   - `id`, `name`, `uuid` sind katalogweit eindeutig
   - `related_elements[].target` ist die vollständige `id` eines existierenden Datenelements (keine Selbstreferenz)
+  - Formate laut Schema (`date`, `uuid`) werden geprüft
+  - `iso13972_metadata.language` enthält `en` nur, wenn die englischen Inhalte gepflegt sind
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -40,15 +48,27 @@ def load_schema() -> dict:
 
 
 def collect_files(args: list[str]) -> list[Path]:
-    if args:
-        return [Path(a) for a in args]
-    return sorted((ROOT / "elements").glob("*/*.yaml"))
+    """Dateien wie angegeben; Ordner werden zu ihren *.yaml (auch in Unterordnern) aufgelöst."""
+    if not args:
+        return sorted((ROOT / "elements").glob("*/*.yaml"))
+    files: list[Path] = []
+    for a in args:
+        p = Path(a)
+        if p.is_dir():
+            files.extend(sorted(p.rglob("*.yaml")))
+        else:
+            files.append(p)
+    return files
 
 
 def validate_file(validator: Draft202012Validator, path: Path) -> list[str]:
     try:
         with path.open(encoding="utf-8") as f:
             doc = yaml.safe_load(f)
+    except OSError as e:
+        return [f"Datei nicht lesbar: {e.strerror or e}"]
+    except UnicodeDecodeError as e:
+        return [f"Datei nicht lesbar: keine gültige UTF-8-Kodierung ({e.reason} an Position {e.start})"]
     except yaml.YAMLError as e:
         return [f"YAML parse error: {e}"]
     errors = list(validator.iter_errors(doc))
@@ -62,7 +82,7 @@ def load_doc(path: Path) -> dict | None:
     try:
         with path.open(encoding="utf-8") as f:
             doc = yaml.safe_load(f)
-    except (OSError, yaml.YAMLError):
+    except (OSError, UnicodeDecodeError, yaml.YAMLError):
         return None
     return doc if isinstance(doc, dict) else None
 
@@ -77,7 +97,21 @@ def catalog_index() -> dict[str, dict]:
     return index
 
 
-def consistency_errors(path: Path, doc: dict | None, known_ids: set[str]) -> list[str]:
+# Englische Felder, die gepflegt sein müssen, bevor `language` den Wert en tragen darf.
+# definition_en zählt mit, sobald das Schema das Feld kennt.
+def english_fields(schema: dict) -> list[str]:
+    return [f for f in ("label_en", "definition_en") if f in (schema.get("properties") or {})]
+
+
+def consistency_errors(path: Path, doc: dict | None, known_ids: set[str], en_fields: list[str]) -> list[str]:
+    """Konsistenzprüfungen; bei ungültiger Struktur (Schema-Fehler) bricht sie mit einer Meldung ab."""
+    try:
+        return _consistency_errors(path, doc, known_ids, en_fields)
+    except (AttributeError, TypeError, KeyError) as e:
+        return [f"Konsistenzprüfung abgebrochen (Struktur ungültig, siehe Schema-Fehler): {type(e).__name__}: {e}"]
+
+
+def _consistency_errors(path: Path, doc: dict | None, known_ids: set[str], en_fields: list[str]) -> list[str]:
     if not doc:
         return []
     errs: list[str] = []
@@ -88,6 +122,10 @@ def consistency_errors(path: Path, doc: dict | None, known_ids: set[str]) -> lis
     m = re.search(r"\.v(\d+)\.(\d+)$", eid)
     if m and vn and ".".join(vn.split(".")[:2]) != f"{m.group(1)}.{m.group(2)}":
         errs.append(f"id-Suffix v{m.group(1)}.{m.group(2)} passt nicht zu version_number {vn} (Regel: docs/howto-add-element.md §C)")
+    langs = (doc.get("iso13972_metadata") or {}).get("language") or []
+    if isinstance(langs, list) and {"en", "eng"} & set(langs) and not all(doc.get(f) for f in en_fields):
+        errs.append("iso13972_metadata.language: Englisch nur angeben, wenn die englischen Inhalte gepflegt sind "
+                    f"({', '.join(en_fields)})")
     hist = (doc.get("provenance") or {}).get("history") or []
     if hist and vn and hist[-1].get("version") != vn:
         errs.append(f"provenance.history: letzter Eintrag {hist[-1].get('version')} ≠ version_number {vn}")
@@ -110,9 +148,22 @@ def consistency_errors(path: Path, doc: dict | None, known_ids: set[str]) -> lis
 
 
 def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(
+        description="Validiert YAML-Datenelemente gegen schemas/data-element.schema.json und prüft die "
+                    "Konsistenz über Dateien hinweg (id, Dateiname, Ordner, Eindeutigkeit, Verweise).",
+        epilog="Exit-Codes: 0 = alle gültig, 1 = mindestens eine Datei ungültig oder nicht lesbar, 2 = falscher Aufruf.")
+    ap.add_argument("paths", nargs="*", metavar="PFAD",
+                    help="YAML-Datei(en) oder Ordner; ohne Angabe alle elements/<phase>/*.yaml")
+    args = ap.parse_args(argv)
+    # Ausgabe immer als UTF-8: Meldungen enthalten Zeichen wie "≠" und "·" und zitieren YAML-Inhalte;
+    # die Standardkodierung von Windows (cp1252) bricht sonst bei umgeleiteter Ausgabe ab
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     schema = load_schema()
-    validator = Draft202012Validator(schema)
-    files = collect_files(argv)
+    # format_checker: sonst prüft jsonschema die im Schema deklarierten Formate (date, uuid) nicht
+    validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+    files = collect_files(args.paths)
     if not files:
         print("Keine YAML-Dateien gefunden.")
         return 0
@@ -130,7 +181,7 @@ def main(argv: list[str]) -> int:
     dup = {k: v for k, v in seen.items() if len(v) > 1}
     failed = 0
     for f in files:
-        errors = validate_file(validator, f) + consistency_errors(f, docs.get(f), known_ids)
+        errors = validate_file(validator, f) + consistency_errors(f, docs.get(f), known_ids, english_fields(schema))
         d = docs.get(f) or {}
         for key in ("id", "name", "uuid"):
             if d.get(key) and (key, str(d[key])) in dup:

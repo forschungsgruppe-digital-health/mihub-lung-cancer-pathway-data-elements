@@ -25,11 +25,10 @@ jobs:
         run: pip install --quiet pyyaml jsonschema
       - name: Validate YAML against JSON-Schema
         run: python scripts/validate.py
-      - name: Rebuild catalog and detect drift
+      - name: Check that the generated views are up to date
+        # compares in memory, writes nothing; also catches generated files that were never committed
         run: |
-          python scripts/build-catalog.py
-          if ! git diff --quiet -- catalog/ docs/phases-overview.md; then
+          if ! python scripts/build-catalog.py --check; then
             echo "::error::catalog/ or docs/phases-overview.md is out of date. Run 'python scripts/build-catalog.py' locally and commit the result."
-            git diff --stat -- catalog/ docs/phases-overview.md
             exit 1
           fi

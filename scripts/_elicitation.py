@@ -59,6 +59,8 @@ def load_schema_enums(schema_path: Path = SCHEMA_PATH) -> dict[str, list[str]]:
 # Reihenfolge = Reihenfolge im Dropdown. Schlüssel = Anzeigetext, Wert = Schema-Code.
 
 PHASE_LAYMEN: dict[str, str] = {
+    "Diagnostik und Staging": "diagnostics",
+    "Therapieplanung und Therapie (Tumorkonferenz, OP, Bestrahlung, Systemtherapie)": "treatment",
     "Onkologische Nachsorge (kurativ behandelt)": "followup",
     "Verlaufsbeobachtung / Surveillance (unter Systemtherapie)": "surveillance",
     "Palliativversorgung": "palliative",

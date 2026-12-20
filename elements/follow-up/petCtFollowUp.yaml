@@ -3,11 +3,13 @@ uuid: f754adb0-ab88-5b64-a404-0669c0e6b938
 name: petCtFollowUp
 label_de: PET-CT in der Nachsorge
 definition_de: Datum eines FDG-PET-CT in der Nachsorge; indikationsbezogen zum Ausschluss von Metastasen
-  vor erneutem thoraxchirurgischem Eingriff (S3 Tab. 44) bzw. bei V. a. lokalisiertes oder lokal behandelbares
-  Rezidiv (Onkopedia SCLC Kap. 10.2, Tab. 9 Fußnote); nicht Bestandteil der strukturierten Routine-Nachsorge
-  (Onkopedia NSCLC Tab. 12, SCLC Tab. 9). In einer monozentrischen Studie (n = 98, zweijährige Nachbeobachtung)
-  zeigte die PET/CT in der Nachsorge nach kurativ intendierter NSCLC-Behandlung keinen Vorteil gegenüber
-  CT mit Kontrastmittel (S3 Kap. 6.3.2.1).
+  vor erneutem thoraxchirurgischem Eingriff (S3 Tab. 44), bei V. a. lokalisiertes oder lokal behandelbares
+  Rezidiv (Onkopedia SCLC Kap. 10.2, Text nach Tab. 9) sowie bei SCLC LD vor einer im Einzelfall erwogenen
+  Resektion des nach Chemo-Strahlentherapie persistierenden oder progredienten Primärtumors (Onkopedia
+  SCLC Kap. 6.1.2.1); nicht Bestandteil der strukturierten Routine-Nachsorge (Onkopedia NSCLC Tab. 12,
+  SCLC Tab. 9). In einer monozentrischen Studie (n = 98, zweijährige Nachbeobachtung) zeigte die PET/CT
+  in der Nachsorge nach kurativ intendierter NSCLC-Behandlung keinen Vorteil gegenüber CT mit Kontrastmittel
+  (S3 Kap. 6.3.2.1).
 phase: followup
 tumor_entity:
 - NSCLC
@@ -41,10 +43,22 @@ standard_mappings:
     33, System http://dicom.nema.org/resources/ontology/DCM), hier PT für die PET-Serien und CT für die
     CT-Serien. Das Profil beschreibt eine DICOM-Studie; ohne DICOM-Studie alternativ Procedure https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsprozedur
     mit Procedure.performed[x] (1..1; code.coding:sct REQUIRED an Nachfahren von 363679005 Imaging, dazu
-    coding:ops und coding:loinc).
+    coding:ops und coding:loinc; Procedure.basedOn 1..* → mii-pr-bildgebung-anforderung-bildgebung).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:ops (OPS 3-752); Procedure.performed[x]
+  notes: MII KDS Prozedur, seit 2026 im Paket de.medizininformatikinitiative.kerndatensatz.base (2026.0.1;
+    letzte Einzelversion prozedur 2025.0.1). Ziel für die Untersuchung als OPS-kodierte Prozedur, unabhängig
+    von einer DICOM-Studie; mii-pr-bildgebung-bildgebungsprozedur leitet von diesem Profil ab. code 1..1,
+    coding:ops REQUIRED mii-vs-prozedur-ops; bei OPS-Kodierung zusätzlich Procedure.category mit SNOMED-Coding
+    (Invariante proc-mii-1); performed[x] 1..1 (dateTime oder Period).
 care_process:
   trigger: geplanter erneuter thoraxchirurgischer Eingriff bei Rezidiv/Zweittumor (S3 Tab. 44); V. a.
-    lokalisiertes bzw. lokal behandelbares Rezidiv (Onkopedia SCLC Kap. 10.2, Tab. 9 Fußnote)
+    lokalisiertes bzw. lokal behandelbares Rezidiv (Onkopedia SCLC Kap. 10.2, Text nach Tab. 9); SCLC
+    LD vor einer im Einzelfall erwogenen Resektion des nach Chemo-Strahlentherapie persistierenden oder
+    wieder progredienten Primärtumors bei kompletter Remission der Lymphknoten, zum Ausschluss eines N2-/N3-Befalls
+    (Onkopedia SCLC Kap. 6.1.2.1)
   frequency_pattern: ad-hoc
   responsible_role: Nuklearmedizin / Radiolog:in / Thoraxchirurg:in
   data_flows:
@@ -79,13 +93,16 @@ evidence:
   - source: Onkopedia SCLC
     version: Stand August 2026
     url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
-    section: Tab. 9 Fußnote („ggf. einschließlich PET-CT“); Kap. 6.1.2.1 (PET-CT + MRT Schädel vor Re-Resektion/CRT)
+    section: Kap. 10.2, Text nach Tab. 9 („ggf. einschließlich PET-CT“); Kap. 6.1.2.1 (PET-CT, ggf. mediastinales
+      Staging, vor erneuter Resektion bei neuem Rundherd; PET-CT vor Chemo-Strahlentherapie des lokoregionären
+      Rezidivs nach Operation; PET-CT, ggf. mediastinales Staging, und MRT Schädel vor Resektion des persistierenden
+      oder progredienten Primärtumors nach Chemo-Strahlentherapie bei LD)
     recommendation_grade: n/a
     evidence_level: n/a
     quote: Zuvor sollte mittels PET-CT und ggf. weiterem mediastinalem Staging ein N2- oder ein N3-Befall
       ausgeschlossen werden … ist die Diagnostik durch weitere Bildgebung ggf. einschließlich PET-CT und/oder
       Methoden zur histologischen Sicherung zu ergänzen.
-    accessed: '2026-10-15'
+    accessed: '2026-12-20'
     locator: Kap. 6.1.2.1; Kap. 10.2, Text unter Tab. 9
   - source: Expert:innen-Erhebung MiHUB
     version: Excel-Erhebung Nachsorge-WG, Stand 2026-07-30 (Lungenkrebszentrum; Vorlage datenelement-erhebung_Nachsorge_WG_ak.xlsx)
@@ -112,7 +129,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
@@ -127,9 +143,15 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und Mapping-Audit
-      geprüft und korrigiert
-    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md
+    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
+      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
+      Freigabe 2026-12-03); 2026-12-20: Fundstelle „Text nach Tab. 9“ berichtigt, Wiedergabe von Onkopedia
+      SCLC Kap. 6.1.2.1 korrigiert, Anlass „persistierender oder progredienter Primärtumor nach Chemo-Strahlentherapie
+      (SCLC LD)“ ergänzt, Verweis auf `curativeRecurrencePotential` entfernt (Nachprüfung gegen S3, Onkopedia,
+      S3 Tabak und DKG)'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §19
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -159,8 +181,17 @@ provenance:
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 1 ergänzt, 1 korrigiert
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-20'
+    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+    scope: definition_de, care_process.trigger, evidence, related_elements
+    result: 2 Befunde und 1 Zusatzhinweis eingearbeitet
+    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.recurrenceOrSecondPrimary.v0.1
-- relation: dependsOn
-  target: mihub.lung.followup.curativeRecurrencePotential.v0.1

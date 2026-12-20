@@ -13,7 +13,7 @@ Quelle*; CSV/Markdown/FHIR-Sichten werden daraus generiert. Schema:
 ## Harte Grenzen — NIE tun
 - **Keine personenbezogenen / realen Patientendaten** ins Repo oder in Prompts — nur abstrakte
   Datenelement-Definitionen.
-- **Auto-generierte Dateien nicht von Hand editieren:** `catalog/data-dictionary.csv` + `.md`,
+- **Auto-generierte Dateien nicht von Hand editieren:** alles unter `catalog/`,
   `docs/phases-overview.md`, alles unter `derived/`. Stattdessen `python scripts/build-catalog.py`.
 - **Klinische Freigabe (`publication_status`) nicht autonom heben** (AuthorDraft → … →
   ApprovedForProductionUse ist menschliche/klinische Entscheidung).

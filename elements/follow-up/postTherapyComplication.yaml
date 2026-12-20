@@ -5,7 +5,9 @@ label_de: Posttherapeutische Komplikation
 definition_de: 'Erfassung von Komplikationen nach lokal-ablativer Therapie: nach OP (Schmerz, Infektion,
   Lungenfunktionsverlust, Post-Pneumonektomie-Syndrom), nach RTx/CTx-RTx (Ösophagitis, Pneumonitis, Strahlenfibrose,
   Affektionen von Haut, Herz oder Rückenmark) sowie neurokognitive Spätfolgen nach Schädelbestrahlung
-  (PCI, Ganzhirnbestrahlung).'
+  (PCI, Ganzhirnbestrahlung). Eingeschlossen sind bleibende oder anhaltende Toxizitäten der Systemtherapie
+  im kurativen bzw. multimodalen Konzept (z. B. periphere Polyneuropathie). Immunvermittelte Nebenwirkungen
+  (irAE) erfasst immuneRelatedAdverseEvent, Ereignisse während der Therapie adverseEventCtcae (beide surveillance).'
 phase: followup
 tumor_entity:
 - NSCLC
@@ -31,6 +33,9 @@ value_set:
   - system: snomed-ct
     code: '709073001'
     display: Neurocognitive disorder
+  - system: snomed-ct
+    code: '767659008'
+    display: Peripheral neuropathy due to and following antineoplastic therapy
   - system: icd-10-gm
     code: T66
     display: Nicht näher bezeichnete Schäden durch Strahlung
@@ -41,6 +46,50 @@ value_set:
     code: J70.0
     display: Akute Lungenbeteiligung bei Strahleneinwirkung
   standard_binding_status: mapped
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 13 OP (13.5 OP Komplikationen); 15 Nebenwirkungen von Strahlentherapie oder systemischer Therapie
+  path: OP/Komplikationen/Menge_Komplikation/Komplikation (Kuerzel bzw. ICD mit Code und Version; 13.5);
+    ST/Nebenwirkungen bzw. SYST/Nebenwirkungen (Nebenwirkung_Typ; 15.1 Grad, 15.2 Art, 15.3 Version)
+  notes: 'Nur teilweise abbildbar. OP: Komplikationsschlüssel oder ICD-10-Kode; das XSD lässt nur ICD-Kodes
+    mit den Anfangsbuchstaben E, G, I, K, M, R oder T zu, J70.x also nicht; ohne Komplikation Komplikation_nein_oder_unbekannt
+    (N, U). Strahlen- und Systemtherapie: Einzelereignisse nur ab CTCAE-Grad 3 (Art als MedDRA_Code oder
+    Bezeichnung), Grad 1–2 nur als Maximalgrad je Therapie (Grad_maximal2_oder_unbekannt; die XSD-Annotation
+    nennt dort akute Nebenwirkungen bis zum 90. Tag nach Bestrahlungsbeginn). Die Angaben gehören zur
+    OP-, ST- bzw. SYST-Meldung; die Verlaufsmeldung (Verlauf_Typ) hat kein Feld für Komplikationen oder
+    Nebenwirkungen, Spätfolgen aus der Nachsorge sind dort nicht meldbar. Feldseite 13.5: https://basisdatensatz.de/feld/194/op-komplikationen.
+    Feldnummern nach der oBDS-Feldliste, XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.complication:compl_obds bzw. Procedure.complication:compl_icd10
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Operation); FHIR-Gegenstück zu oBDS 13.5, nur für OP-Komplikationen.
+    compl_obds 0..* REQUIRED mii-vs-onko-operation-komplikation (oBDS-Komplikationsschlüssel), compl_icd10
+    0..* REQUIRED http://fhir.de/ValueSet/bfarm/icd-10-gm. Die Komplikation hängt an der Operation, nicht
+    am Nachsorgetermin.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event
+  resource: AdverseEvent
+  path: AdverseEvent.event.coding:meddra (Art); AdverseEvent.seriousness (CTCAE-Grad); AdverseEvent.suspectEntity.instance
+    → auslösende Therapie
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Nebenwirkung_Adverse_Event); FHIR-Gegenstück zu oBDS
+    15.1–15.3, für Folgen von Strahlen- und Systemtherapie. event 1..1, event.coding REQUIRED mii-vs-onko-nebenwirkung-art
+    (MedDRA, System https://www.meddra.org); seriousness 1..1 REQUIRED mii-vs-onko-nebenwirkung-ctcae-grad;
+    suspectEntity 1..*. Die SNOMED- und ICD-10-GM-Codes des Elements sind in event.coding nicht zulässig
+    (allenfalls event.text). Der CTCAE-Grad ist im Profil Pflicht, das Element erfasst ihn nicht. Vergleiche
+    adverseEventCtcae und adverseEventCtcaeGrade (Surveillance).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
+  resource: Condition
+  path: Condition.code.coding:icd10-gm (z. B. J70.0, J70.1, T66) bzw. :sct (z. B. 84004001); Condition.recordedDate;
+    Condition.onset[x]
+  notes: MII KDS Diagnose, seit 2026 im Paket de.medizininformatikinitiative.kerndatensatz.base (2026.0.1;
+    letzte Einzelversion diagnose 2025.0.1); wie das übergeordnete Element treatmentSideEffectOrComplication.
+    code 1..1 mit den Slices icd10-gm, alpha-id, sct und orphanet (je REQUIRED-ValueSet); recordedDate
+    1..1; onset[x] dateTime, Period oder Age. Die auslösende Therapie ist im Profil nicht abgebildet;
+    es kennt nur extension:ReferenzPrimaerdiagnose (condition-related, 0..1) als Verweis auf eine andere
+    Diagnose.
 care_process:
   trigger: Bei Erstvorstellung innerhalb von 8 Wochen nach Therapieende (nach OP Stadium I–III; nach RT/RCT
     Stadium I–II; NSCLC Stadium III nach RT/RCT) und bei jeder Folgevisite
@@ -74,27 +123,32 @@ evidence:
   - source: Onkopedia NSCLC
     version: Stand April 2025
     url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc
-    section: 'Kap. 7 (Therapiefolgestörungen); Kap. 8.1 (Nachsorgeziel: Erkennung von Nebenwirkungen der
-      Therapie); Kap. 6.2.2.1 (Strahlenpneumonitis → Fibrose, 6–24 Monate nach RT); Kap. 6.1.6.1 (kognitive
-      und neurologische Langzeitnebenwirkungen nach Ganzhirnbestrahlung)'
+    section: 'Kap. 7 (Therapiefolgestörungen durch OP, Strahlentherapie und medikamentöse Tumortherapie);
+      Kap. 8.1 (Nachsorgeziel: Erkennung von Nebenwirkungen der Therapie); Kap. 6.2.2.1 (Strahlenpneumonitis
+      und Fibrose; Auftreten innerhalb von 6–24 Monaten nach Ende der Bestrahlung, Bezug im Text nicht
+      eindeutig); Kap. 6.1.6.1 (kognitive und neurologische Langzeitnebenwirkungen nach Ganzhirnbestrahlung);
+      Kap. 6.2.3.1.2 (Cisplatin: Nephrotoxizität, Polyneuropathie, Ototoxizität als schwere Nebenwirkungen
+      Grad 3/4)'
     recommendation_grade: n/a
     evidence_level: n/a
     quote: Der akuten Pneumonitis folgt oft der Übergang in eine pulmonale Fibrose mit Sekundärkomplikationen.
-      Sie kann innerhalb von 6-24 Monaten nach Ende der Bestrahlung auftreten. … zu Therapiefolgestörungen
-      unterschiedlichen Schwergrades führen. … die Erkennung von Nebenwirkungen der Therapie
-    accessed: '2026-10-15'
-    locator: Kap. 6.2.2.1; Kap. 7; Kap. 8.1
+      Sie kann innerhalb von 6-24 Monaten nach Ende der Bestrahlung auftreten. … Nephrotoxizität, Polyneuropathie,
+      Ototoxizität … medikamentöse Tumortherapie und Komorbidität können … zu Therapiefolgestörungen unterschiedlichen
+      Schwergrades führen. … die Erkennung von Nebenwirkungen der Therapie
+    accessed: '2026-12-20'
+    locator: Kap. 6.2.2.1; Kap. 6.2.3.1.2; Kap. 7; Kap. 8.1
   - source: Onkopedia SCLC
     version: Stand August 2026
     url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
-    section: 'Kap. 6.1.1.3 (kognitive Einschränkung nach PCI); Kap. 10.2 (Nachsorgeziel: Nebenwirkungen
-      der Therapie)'
+    section: 'Kap. 6.1.1.3 (kognitive Einschränkung nach PCI); Kap. 9 (Therapiefolgestörungen durch medikamentöse
+      Tumortherapie, OP und Strahlentherapie); Kap. 10.2 (Nachsorgeziel: Nebenwirkungen der Therapie)'
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: Die PCI kann mit Einschränkungen der kognitiven Fähigkeit verbunden sein. … die Erkennung von
-      Nebenwirkungen der Therapie und Vorsorge.
-    accessed: '2026-10-15'
-    locator: Kap. 6.1.1.3; Kap. 10.2
+    quote: Die PCI kann mit Einschränkungen der kognitiven Fähigkeit verbunden sein. … Medikamentöse Tumortherapie
+      … zu Therapiefolgestörungen unterschiedlichen Schwergrades … die Erkennung von Nebenwirkungen der
+      Therapie und Vorsorge.
+    accessed: '2026-12-20'
+    locator: Kap. 6.1.1.3; Kap. 9; Kap. 10.2
   - source: S3-LL Lungenkarzinom
     version: 5.1 (Juli 2026, AWMF 020-007OL)
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
@@ -133,7 +187,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -157,9 +210,14 @@ provenance:
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
       Abgleich 2026-11-25: Quelle ergänzt: S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1
       – Kap. 11.11 Radiogene Pneumonitis, Hintergrundtext, S. 555; offener Punkt aus Reviewer-Kommentar
-      der Nachsorge-WG (2026-06-12) ergänzt'
+      der Nachsorge-WG (2026-06-12) ergänzt; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
+      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
+      Freigabe 2026-12-03); 2026-12-20: Definition um bleibende oder anhaltende Toxizitäten der Systemtherapie
+      erweitert und gegen irAE und CTCAE-Ereignisse abgegrenzt, Code 767659008 ergänzt, Onkopedia-Fundstellen
+      ergänzt, 6–24 Monate (Onkopedia NSCLC Kap. 6.2.2.1) neutral gefasst, offene Punkte angepasst (Nachprüfung
+      gegen S3, Onkopedia, S3 Tabak und DKG)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16
+      §16; docs/audit-log.md §17; docs/audit-log.md §19
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -197,6 +255,18 @@ provenance:
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 2 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 4 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-20'
+    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+    scope: definition_de, value_set.codings, evidence.guideline_references, issues
+    result: Definition erweitert, 1 Code ergänzt (767659008, am MII TermServ geprüft), 2 Fundstellen erweitert,
+      2 offene Punkte angepasst
+    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
 issues:
 - 'Der Wertebereich deckt die Definition nur teilweise ab. Für Haut-, Rückenmarks- und kardiale RT-Folgen
   sowie die OP-Komplikationen (Schmerz, Infektion, Lungenfunktionsverlust, Post-Pneumonektomie-Syndrom)
@@ -205,20 +275,26 @@ issues:
   Heart disease caused by ionizing radiation (kardialer Oberbegriff); 33558009 Post-radiation pericarditis
   (Teilaspekt kardial, kein Subtyp von 430401005); 239175003 Post-thoracotomy pain syndrome (Schmerz nach
   Thorakotomie). Für das Post-Pneumonektomie-Syndrom fand die $expand-Textsuche kein SNOMED-Konzept (UNSICHER).
-  Zusätzlich ist die Abgrenzung zu immuneRelatedAdverseEvent zu klären: S3-LL Lungenkarzinom 5.1, Kap.
-  16.3 nennt „immun-bezogene Komplikationen“.'
+  Für bleibende Folgen der Systemtherapie ist 767659008 (periphere Neuropathie) aufgenommen; weitere Kandidaten
+  (MII TermServ, 2026-12-20): 275482009 Drug ototoxicity - deafness; 53556002 Disorder of kidney caused
+  by cisplatin. Klinisch zu bestätigen: nur die Neuropathie führen oder auch Ototoxizität und Nierenschaden?
+  Onkopedia nennt alle drei als schwere Nebenwirkungen von Cisplatin (NSCLC Kap. 6.2.3.1.2, SCLC Kap.
+  8.3.1.4), nicht als bleibende Folgen. Ebenfalls zu bestätigen: irAE bleiben bei immuneRelatedAdverseEvent,
+  obwohl S3-LL Lungenkarzinom 5.1, Kap. 16.3 „immun-bezogene Komplikationen“ zu den posttherapeutischen
+  Komplikationen zählt.'
 - 'Reviewer-Kommentar der Nachsorge-WG (Word-Fassung der Phasen-Übersicht, 2026-06-12; von der WG in die
   Erhebungsmappe übernommen, docs/reviews/2026-10-13-erhebungen.md#wg-de-011; docs/audit-log.md §16.7):
   „Für Hausarzt sehr allgemein. Komplikation zuordnen zu Operation/Chemo/Strahlentherapie. Wenn das überhaupt
   möglich ist. Patient kommt mit Beratungsanlass Müdigkeit.“ Beratungsanlass und Diagnose decken in der
   Hausarztpraxis reasonForEncounter und treatmentSideEffectOrComplication ab; die auslösende Therapie
-  je Eintrag fehlt dort wie hier. Die Definition gliedert nach OP- und RT/CTx-RTx-Folgen (S3-LL Lungenkarzinom
-  5.1, Kap. 16.3.1); die Codings nennen die Ursache nur bei Strahlenfolgen, nicht bei 205237003 (Pneumonitis)
-  und 709073001 (Neurocognitive disorder); dependsOn curativeTreatmentModality gilt nur auf Elementebene.
-  Zu entscheiden: (a) Teilangabe „auslösende Therapie“ (OP / Strahlentherapie / systemische Therapie /
-  mehrere / unklar) je Eintrag, einheitlich mit treatmentSideEffectOrComplication; (b) FHIR-Abbildung,
-  zu prüfen: Extension condition-dueTo → Procedure bzw. AdverseEvent.suspectEntity wie in adverseEventCtcaeGrade;
-  (c) keine Zuordnung, wenn sie nicht sicher möglich ist (z. B. Müdigkeit), Hinweis über reasonForEncounter.'
+  je Eintrag fehlt dort wie hier. Die Definition gliedert nach OP-, RT/CTx-RTx- und Systemtherapiefolgen
+  (S3-LL Lungenkarzinom 5.1, Kap. 16.3.1 und Empf. 16.1); die Codings nennen die Ursache nur bei Strahlenfolgen
+  und 767659008, nicht bei 205237003 (Pneumonitis) und 709073001 (Neurocognitive disorder); dependsOn
+  curativeTreatmentModality gilt nur auf Elementebene. Zu entscheiden: (a) Teilangabe „auslösende Therapie“
+  (OP / Strahlentherapie / systemische Therapie / mehrere / unklar) je Eintrag, einheitlich mit treatmentSideEffectOrComplication;
+  (b) FHIR-Abbildung, zu prüfen: Extension condition-dueTo → Procedure bzw. AdverseEvent.suspectEntity
+  wie in adverseEventCtcaeGrade; (c) keine Zuordnung, wenn sie nicht sicher möglich ist (z. B. Müdigkeit),
+  Hinweis über reasonForEncounter.'
 related_elements:
 - relation: specializes
   target: mihub.lung.primarycare.treatmentSideEffectOrComplication.v0.1

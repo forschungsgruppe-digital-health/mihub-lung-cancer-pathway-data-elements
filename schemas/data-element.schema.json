@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mihub.de/schemas/data-element.schema.json",
+  "$id": "https://mihub.digital/schemas/data-element.schema.json",
   "title": "MiHUB Patientenpfad — Data Element Definition (Onkologie / Lungenkarzinom)",
-  "description": "Schema für die strukturierte, versionierbare Erhebung von Datenelementen entlang des gesamten onkologischen Patientenpfads (Lungenkarzinom: NSCLC, SCLC) — befüllte Versorgungsphasen: Onkologische Nachsorge, Verlaufsbeobachtung/Surveillance, Palliativversorgung, Hausärztliche Versorgung (primarycare); weitere Phasen (Diagnostik, Therapie, Rehabilitation u. a.) können additiv ergänzt werden. Strukturiert gemäß ISO 13972:2022 §6+§7 (CIM), kompatibel zu ISO 13606-2 §6.2 (archetype description), HL7 HSRA und nationalen wie internationalen Implementation Guides (MII KDS, gematik ePA, KBV MIO, oBDS, mCODE, OMOP CDM u. a.). Feldnamen Englisch, Inhalte Deutsch.",
+  "description": "Schema für die strukturierte, versionierbare Erhebung von Datenelementen entlang des gesamten onkologischen Patientenpfads (Lungenkarzinom: NSCLC, SCLC) — befüllte Versorgungsphasen: Diagnostik und Staging (diagnostics), Therapieplanung und Therapie (treatment), Onkologische Nachsorge, Verlaufsbeobachtung/Surveillance, Palliativversorgung, Hausärztliche Versorgung (primarycare); weitere Phasen (Früherkennung, Rehabilitation u. a.) können additiv ergänzt werden. Strukturiert gemäß ISO 13972:2022 §6+§7 (CIM), kompatibel zu ISO 13606-2 §6.2 (archetype description), HL7 HSRA und nationalen wie internationalen Implementation Guides (MII KDS, gematik ePA, KBV MIO, oBDS, mCODE, OMOP CDM u. a.). Feldnamen Englisch, Inhalte Deutsch.",
   "type": "object",
   "required": [
     "id",
@@ -20,7 +20,7 @@
     "id": {
       "type": "string",
       "description": "Stabiler, lesbarer Identifier. Konvention: mihub.lung.<phase>.<element>.v<major>.<minor>",
-      "pattern": "^mihub\\.lung\\.(followup|surveillance|palliative|primarycare)\\.[a-zA-Z][a-zA-Z0-9]*\\.v[0-9]+\\.[0-9]+$"
+      "pattern": "^mihub\\.lung\\.(diagnostics|treatment|followup|surveillance|palliative|primarycare)\\.[a-zA-Z][a-zA-Z0-9]*\\.v[0-9]+\\.[0-9]+$"
     },
     "uuid": {
       "type": "string",
@@ -46,8 +46,8 @@
     },
     "phase": {
       "type": "string",
-      "enum": ["followup", "surveillance", "palliative", "primarycare"],
-      "description": "Versorgungsphase im Patientenpfad. Befüllt: followup = Onkologische Nachsorge nach kurativer Therapie; surveillance = Verlaufsbeobachtung unter Systemtherapie; palliative = Palliativversorgung; primarycare = Hausärztliche Versorgung / sektorenübergreifende Basisdaten (Übergabe Onkologie ↔ Hausarztpraxis, Langzeitbegleitung). Weitere Phasen können additiv ergänzt werden (z. B. screening, diagnostics, treatment, rehabilitation, transition)."
+      "enum": ["diagnostics", "treatment", "followup", "surveillance", "palliative", "primarycare"],
+      "description": "Versorgungsphase im Patientenpfad. Befüllt: diagnostics = Diagnostik und Staging (Abklärung, Diagnosesicherung, Staging, Pathologie an der Biopsie, Biomarker, Anamnese bei Erstdiagnose); treatment = Therapieplanung und Therapie (Tumorkonferenz, Operation mit Resektat-Pathologie, Strahlen-, System- und Supportivtherapie, kurativ wie palliativ intendiert; die Verlaufskontrolle unter Systemtherapie liegt in surveillance); followup = Onkologische Nachsorge nach kurativer Therapie; surveillance = Verlaufsbeobachtung unter Systemtherapie; palliative = Palliativversorgung; primarycare = Hausärztliche Versorgung / sektorenübergreifende Basisdaten (Übergabe Onkologie ↔ Hausarztpraxis, Langzeitbegleitung). Weitere Phasen können additiv ergänzt werden (z. B. screening, rehabilitation, transition)."
     },
     "tumor_entity": {
       "type": "array",
@@ -111,7 +111,7 @@
         },
         "uri": {
           "type": "string",
-          "description": "FHIR ValueSet URL (z. B. http://snomed.info/sct, urn:oid:1.2.276.0.76.5.* für KDL)."
+          "description": "FHIR ValueSet URL (z. B. http://hl7.org/fhir/ValueSet/smoking-status). Die System-URIs der Codesysteme stehen in scripts/_codesystems.py (KDL: http://dvmd.de/fhir/CodeSystem/kdl)."
         },
         "notes": {
           "type": "string",
@@ -366,7 +366,7 @@
         "language": {
           "type": "array",
           "items": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-          "description": "ISO 639 codes (de, en)."
+          "description": "Sprache(n), in denen die Inhalte des Elements vorliegen (ISO 639-1), nicht die Sprache der Feldnamen. Derzeit [\"de\"]; \"en\" erst, wenn die englischen Inhalte gepflegt sind (scripts/validate.py prüft das)."
         },
         "license": { "type": "string", "default": "CC-BY-4.0" }
       }

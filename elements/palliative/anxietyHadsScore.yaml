@@ -22,6 +22,24 @@ value_set:
     Gesamtinstrument (beide Subskalen) und ist kein Element-Code; bei Bedarf als Observation.method bzw.
     Questionnaire.code führen (vgl. MII-KDS-Modul PRO 2026.7.0, Questionnaire mii-qst-pro-hads). Element-Code
     bleibt 401319005 (HADS-A-Score).
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-score-instance
+  resource: Observation
+  path: Observation.code = SNOMED 401319005; Observation.valueQuantity (UCUM {score}); Observation.method
+    = SNOMED 273524006; Observation.derivedFrom -> QuestionnaireResponse
+  notes: 'MII KDS PRO 2026.7.0 (stabil), generische Score-Instanz; ein eigenes HADS-Profil gibt es nicht.
+    value[x] erlaubt nur Quantity, CodeableConcept oder string, kein integer: Wert als valueQuantity mit
+    system http://unitsofmeasure.org und code {score}. Der Score-Katalog https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/CodeSystem/mii-cs-pro-score-catalogue
+    (47 Codes) enthält keinen HADS-Code, daher der SNOMED-Code des Elements als Observation.code. Der
+    Fragebogenkatalog führt hads; der Fragebogen https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/Questionnaire/mii-qst-pro-hads
+    enthält aber nur einen Lizenzhinweis und keine Items. Eine Erfassung der Einzelantworten ist darüber
+    nicht möglich.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code = SNOMED 401319005; Observation.valueInteger (0..21); Observation.category survey
+  notes: FHIR R4 (4.0.1). valueInteger ist in R4 zulässig, im MII-Profil nicht.
 constraints_de: Wertebereich 0..21 (HADS-A). In der Sterbephase sind differenzierte Erfassungsinstrumente
   wie die HADS i. d. R. nicht mehr einsetzbar (S3-LL Palliativmedizin 3.0, Kap. 21.4.5).
 care_process:
@@ -67,7 +85,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -89,8 +106,11 @@ provenance:
   - version: 0.2.0
     date: '2026-10-15'
     change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): Codes aus der required-Bindung
-      entfernt bzw. ersetzt: [''loinc|62106-6'']. Zudem Leitlinien-Resync, Terminologie- und Mapping-Korrekturen'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      entfernt bzw. ersetzt: [''loinc|62106-6'']. Zudem Leitlinien-Resync, Terminologie- und Mapping-Korrekturen;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -120,6 +140,12 @@ provenance:
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 2 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
 issues:
 - 'Instrumentenwahl prüfen: Zum Erfassungsinstrument für Angst gibt die S3-LL Palliativmedizin 3.0 nur
   eine Kann-Empfehlung für ein validiertes und standardisiertes Screeninginstrument ohne Instrumentnennung

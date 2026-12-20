@@ -52,6 +52,20 @@ value_set:
     nicht als mehrere Codings innerhalb eines CodeableConcept (diese gelten in FHIR als alternative Codierungen
     desselben Konzepts). Der Protokollname kann ergänzend als Text erfasst werden.
 standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 16 Systemische Therapie (Meldung SYST, XSD SYST_Typ)
+  path: 'SYST/Menge_Substanz/Substanz (16.6: Bezeichnung oder ATC/Code mit ATC/Version); SYST/Protokoll
+    (16.4); SYST/Therapieart (16.3); SYST/Beginn (16.5); SYST/Ende (16.8)'
+  notes: 'Pflichtmeldung gem. § 65c SGB V (Meldeanlass behandlungsbeginn bzw. behandlungsende). XML-Schema
+    oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die Landeskrebsregister geplant ab 01.04.2027), https://www.basisdatensatz.de/xml/oBDS_v3.1.0.xsd.
+    Je Substanz ein Eintrag, entweder als Bezeichnung (Freitext) oder als ATC-Code der 5. Ebene mit ATC-Version
+    (Jahr); die ATC-Codes des Elements passen ohne Umsetzung. Protokoll ist optionaler Freitext (übliche
+    Abkürzung des Protokollnamens). Therapieart (Pflicht): CH, HO, IM, ZS, CI, CZ, CIZ, IZ, SZ, AS, WS,
+    WW, SO; das Element führt sie nicht (siehe offener Punkt ''Repräsentation Regime''). Weitere Pflichtangaben
+    der Meldung, die das Element nicht trägt: Intention (16.1), Stellung zur operativen Therapie (16.2),
+    Beginn (16.5), Nebenwirkungen. Feldseiten: https://www.basisdatensatz.de/feld/213/systemische-therapie-substanz,
+    https://www.basisdatensatz.de/feld/211/systemische-therapie-protokoll.'
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie-medikation
   resource: MedicationStatement
@@ -75,6 +89,16 @@ standard_mappings:
     ZS zielgerichtete Substanzen, CI Chemo- + Immun-/Antikörpertherapie, CZ, CIZ, IZ). Die Substanzen
     (ATC) hängen als MedicationStatement (mii-pr-onko-systemische-therapie-medikation) über partOf an
     dieser Procedure.'
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-related-medication-administration
+  resource: MedicationAdministration (CancerRelatedMedicationAdministration)
+  path: MedicationAdministration.medication[x]
+  notes: mCODE STU4 (4.0.0). Je Substanz eine Ressource; medication[x] 1..1 ist extensible an das VSAC-ValueSet
+    'Medication Clinical Drug' (http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1010.4) gebunden,
+    dessen Inhalt nicht eingesehen wurde; ob ATC-Codes der Bindung genügen, ist offen. effective[x] 1..1;
+    Therapieintention über die Extension http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-procedure-intent
+    (Slice treatmentIntent). Für Verordnungen analog http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-related-medication-request.
+    Ein Profil für das Regime als Ganzes hat mCODE STU4 nicht.
 care_process:
   trigger: Therapieinitiierung / Linienwechsel
   frequency_pattern: per-line
@@ -151,7 +175,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -172,8 +195,11 @@ provenance:
   - version: 0.1.1
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -203,6 +229,12 @@ provenance:
     scope: evidence.guideline_references
     result: 5/5 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 2 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
 issues:
 - 'Repräsentation Regime: Im MII-Onko-Modell ist das Regime eine Procedure (mii-pr-onko-systemische-therapie)
   mit Therapieart (code.coding:systemische_therapie_art, MS, REQUIRED mii-vs-onko-systemische-therapie-art,

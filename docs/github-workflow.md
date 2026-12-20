@@ -28,7 +28,7 @@
 Aktive Workflows (`.github/workflows/`):
 
 1. **`validate.yml`** — Schema-Validierung (`python scripts/validate.py`) **und** Catalog-Drift-Check
-   (`build-catalog.py`; bricht ab, wenn `catalog/` oder `docs/phases-overview.md` nicht aktuell committed sind).
+   (`build-catalog.py --check`; bricht ab, wenn `catalog/` oder `docs/phases-overview.md` nicht aktuell committed sind).
 2. **`skill-lint.yml`** — prüft die Agent Skills + Sub-Agenten + Symlinks + Copilot-Brücke
    (`python3 .github/scripts/validate-agent-skills.py`).
 3. **`duplicate-check.yml`** — pflegt bei „data-element"-Issues genau einen Kommentar mit möglichen

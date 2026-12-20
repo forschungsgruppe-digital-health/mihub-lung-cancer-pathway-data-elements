@@ -18,12 +18,14 @@ Befüllt: Nachsorge (`followup`), Surveillance, Palliativ, Hausärztliche Versor
 ## Repository-Konventionen
 
 - **Einzige Quelle (SSoT):** ein YAML je Datenelement unter `elements/<phase>/*.yaml`.
-- **Auto-generiert (nicht von Hand editieren):** `catalog/data-dictionary.csv` + `.md`,
+- **Auto-generiert (nicht von Hand editieren):** alles unter `catalog/` (`data-dictionary.csv` + `.md`,
+  `codings.csv`, `mappings.csv`, `references.csv`, `statistics.md`),
   `docs/phases-overview.md`, alles unter `derived/`.
 - **Schema:** `schemas/data-element.schema.json` (ISO 13972:2022 / ISO 13606-2 / HL7 HSRA).
-- **Validierung:** `python scripts/validate.py` · **Aggregation:** `python scripts/build-catalog.py`
-  · **FHIR (optional):** `python scripts/build-fhir-logical-models.py` · **Terminologie (optional, mTLS):**
-  `python scripts/verify-terminology.py --cert <crt> --key <key>` (MII TermServ).
+- **Validierung:** `python scripts/validate.py` · **Aggregation:** `python scripts/build-catalog.py` (`--check` prüft nur)
+  · **FHIR (optional):** `python scripts/build-fhir-logical-models.py` · **Terminologie (optional), immer als
+  Querprüfung an zwei Servern:** `python scripts/verify-terminology.py --cert <crt> --key <key>` (MII TermServ, mTLS)
+  und `python scripts/verify-terminology.py --base-url https://tx.fhir.de/fhir` (HL7 Deutschland, ohne Zertifikat).
 - **Branching:** Beiträge per Pull Request gegen **`dev`** (Integrations-/Review-Branch);
   **`main`** ist die Release-Branch. Nicht direkt auf `main` pushen, nicht selbst mergen.
 - **Drei Beitrags-Spuren** (siehe [`CONTRIBUTING.md`](CONTRIBUTING.md)): GitHub-Issue-Formular ·

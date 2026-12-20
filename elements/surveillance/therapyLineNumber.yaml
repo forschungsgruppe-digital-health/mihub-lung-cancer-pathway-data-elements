@@ -16,6 +16,28 @@ value_set:
   notes: 'Kein Standard-Elementcode für die Liniennummer. Optionale codierte Darstellung: SNOMED CT 708255002
     |First line treatment|, 708256001 |Second line treatment|, 708257005 |Third line treatment| (procedure);
     ab der 4. Linie gibt es kein SNOMED-Konzept, daher ist der Integerwert führend.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-systemische-vortherapie
+  resource: Procedure
+  path: Procedure.extension:Leitlinie.extension:Therapielinie.valueUnsignedInt
+  notes: MII KDS Molekulares Tumorboard 2026.0.1 (MII_PR_MTB_Systemische_Vortherapie, abgeleitet von mii-pr-onko-systemische-therapie).
+    Die Therapielinie steht in der Extension https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-ex-mtb-leitlinie-dokumentation
+    (Slice Procedure.extension:Leitlinie 0..1 MS; Sub-Extension Therapielinie 0..1 MS, unsignedInt). Dieselbe
+    Extension hängt im Profil mii-pr-mtb-behandlungsepisode an ClinicalImpression.supportingInfo:Vortherapie.
+    Extension und logisches Modell des Moduls beschreiben das Feld als Therapielinie der Vortherapie mit
+    Wertebereich 0 bis 9 (nur als Text, keine Invariante); es gilt für Vortherapien im Kontext des Molekularen
+    Tumorboards, nicht allgemein für die laufende Linie. Kein Feld für die Therapielinie in oBDS 3.1.0,
+    MII KDS Onkologie 2026.0.3 und mCODE STU4 (4.0.0).
+- standard: omop-cdm
+  profile_or_url: https://ohdsi.github.io/CommonDataModel/cdm54.html
+  resource: EPISODE
+  path: EPISODE.episode_number
+  notes: 'OMOP CDM v5.4: episode_number gibt die Reihenfolge aufeinanderfolgender Episoden an; die Spezifikation
+    nennt Therapielinien ausdrücklich als Beispiel. Die Liniennummer ist damit die Ordnungszahl einer
+    Behandlungs-Episode (episode_concept_id aus der Domain Episode), kein eigenes Merkmal. Concept-IDs
+    nicht gegen Athena verifiziert. In CDM v5.5 (https://ohdsi.github.io/CommonDataModel/cdm55.html) ist
+    das Feld wortgleich beschrieben.'
 constraints_de: 'Wertebereich 1..n (1 = Erstlinie). NSCLC: Zählung ab der ersten Systemtherapie im metastasierten
   bzw. palliativen Setting (Stadium IV inkl. metastasiertem Rezidiv sowie Stadium III ohne Indikation
   zur definitiven Lokaltherapie). SCLC: Die Systemtherapie der Primärbehandlung aller Stadien (bei LD
@@ -76,7 +98,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -97,8 +118,11 @@ provenance:
   - version: 0.1.1
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise'
-    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -128,6 +152,12 @@ provenance:
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 2 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
 related_elements:
 - relation: dependsOn
   target: mihub.lung.surveillance.systemicTherapyRegimen.v0.1

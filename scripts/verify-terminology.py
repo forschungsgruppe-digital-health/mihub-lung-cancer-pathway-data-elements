@@ -7,10 +7,15 @@ Default-Ziel ist der MII TermServ (Ontoserver, mTLS mit Client-Zertifikat). Für
 Servers vs. Anzeigetext im Repo) wird als Tabelle ausgegeben und optional als JSON gespeichert.
 Codesysteme, die der Server nicht führt (z. B. ICF, MedDRA), werden als UNVERIFIZIERBAR gelistet.
 
+Projektregel: Codes immer an zwei Servern prüfen (Querprüfung), am MII TermServ und an tx.fhir.de
+(HL7 Deutschland, öffentlich, ohne Zertifikat; für Validierung gedacht, nicht für Massenabrufe).
+ICD-O-3 ist auf tx.fhir.de unvollständig, NOT-FOUND ist dort kein Fehler; die aktuelle KDL führt nur
+tx.fhir.de, der MII TermServ den Jahrgang 2025 (Stand 2026-12-20).
+
 Aufruf (Zertifikat + Schlüssel liegen NICHT im Repo; Pfade als Argumente übergeben):
   python scripts/verify-terminology.py --cert client.crt --key client.key
   python scripts/verify-terminology.py --cert client.crt --key client.key --json report.json
-  python scripts/verify-terminology.py --base-url https://other.termserver/fhir elements/follow-up/ctThoraxScan.yaml
+  python scripts/verify-terminology.py --base-url https://tx.fhir.de/fhir elements/follow-up/ctThoraxScan.yaml
 
 Nur Standardbibliothek + PyYAML; keine Schreibzugriffe auf `elements/`.
 """
@@ -29,21 +34,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Repo-Systemkürzel → kanonische FHIR-CodeSystem-URL (wie auf dem MII TermServ hinterlegt).
-SYSTEM_URL: dict[str, str] = {
-    "snomed-ct": "http://snomed.info/sct",
-    "loinc": "http://loinc.org",
-    "icd-10-gm": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
-    "ops": "http://fhir.de/CodeSystem/bfarm/ops",
-    "atc": "http://fhir.de/CodeSystem/bfarm/atc",
-    "kdl": "http://dvmd.de/fhir/CodeSystem/kdl",
-    "ucum": "http://unitsofmeasure.org",
-    "icd-o-3": "http://terminology.hl7.org/CodeSystem/icd-o-3",
-    "icf": "http://fhir.de/CodeSystem/bfarm/icf",
-    "meddra": "http://terminology.hl7.org/CodeSystem/mdr",
-    "hl7-v3": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
-}
-LOCAL_SYSTEMS = {"local-no-standard-binding"}
+# Repo-Systemkürzel → kanonische FHIR-CodeSystem-URL: gemeinsame Tabelle mit dem FHIR-Generator
+from _codesystems import LOCAL_SYSTEMS, SYSTEM_URL  # noqa: E402
 
 
 def lookup(base_url: str, ctx: ssl.SSLContext | None, system: str, code: str, timeout: int) -> dict:

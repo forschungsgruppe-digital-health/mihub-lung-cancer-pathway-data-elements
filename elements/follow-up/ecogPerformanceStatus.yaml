@@ -10,7 +10,7 @@ tumor_entity:
 - SCLC
 category: assessment
 datatype: integer
-cardinality: 0..1
+cardinality: 0..*
 value_set:
   binding_strength: required
   codings:
@@ -37,10 +37,18 @@ standard_mappings:
     0, 1, 2, 3, 4, U)'
   notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Allgemeiner_Leistungszustand_ECOG). value[x] 1..1 nur
     CodeableConcept, valueInteger ist unzulässig; coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-ecog;
-    optional coding:loinc (MII-ConceptMap mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc: 0 → LA9622-2
-    bis 4 → LA9626-3, U ohne Entsprechung). Observation.code: coding:snomed 1..1 Pattern 423740007 und
-    coding:loinc Pattern 89262-0, also die beiden Codings des Elements. Transformation: Integerwert n
-    → Code ''n''; ''U'' (unbekannt) hat kein Integer-Pendant (siehe offener Punkt zur Abweichung vom MII-Profil).'
+    optional coding:loinc (MII-ConceptMap mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc, dort mit
+    falschen Prüfziffern: LA9622-2 bis LA9626-3 statt LA9622-7 bis LA9626-8; U ohne Entsprechung). Observation.code:
+    coding:snomed 1..1 Pattern 423740007 und coding:loinc Pattern 89262-0, also die beiden Codings des
+    Elements. Transformation: Integerwert n → Code ''n''; ''U'' (unbekannt) hat kein Integer-Pendant (siehe
+    offener Punkt zur Abweichung vom MII-Profil).'
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-ecog-performance-status
+  resource: Observation (Profil ECOGPerformanceStatus)
+  path: Observation.valueInteger; Observation.code = LOINC 89247-1 (fix)
+  notes: mCODE STU4 (4.0.0). value[x] ist auf integer eingeschränkt und passt damit zum Datentyp des Elements.
+    Observation.code ist fest LOINC 89247-1; das Element führt LOINC 89262-0 (wie das MII-Profil). Bei
+    einem Export nach mCODE ist der Code umzusetzen.
 constraints_de: Wertebereich 0..4. Bei Sterbephase ggf. nicht erfassbar.
 care_process:
   trigger: bei jeder Visite
@@ -96,7 +104,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -118,9 +125,13 @@ provenance:
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen'
+      Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen; 2026-11-28: Sprachangabe
+      korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt
+      bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20: Kardinalität 0..1 → 0..*
+      (wiederholte Erhebung), LOINC-Antwortcodes im offenen Punkt und in der Mapping-Notiz berichtigt
+      (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16
+      §16; docs/audit-log.md §17; docs/audit-log.md §19
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -156,6 +167,17 @@ provenance:
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 1 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-20'
+    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+    scope: cardinality, standard_mappings, issues
+    result: Kardinalität gelockert; 5 LOINC-Antwortcodes berichtigt (Prüfziffern der MII-ConceptMap falsch)
+    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
 issues:
 - 'Abweichung vom MII-Profil mii-pr-onko-allgemeiner-leistungszustand-ecog (MII KDS Onkologie 2025.0.4,
   2026.0.3, 2027.0.0-ballot.1): Observation.value[x] ist dort CodeableConcept 1..1 mit required-Bindung
@@ -171,6 +193,8 @@ issues:
   ergänzen.'
 - 'Ergänzung zum offenen Punkt zur Abweichung vom MII-Profil: Auch oBDS 12.1 erwartet Codes (0 bis 4,
   U) statt einer Ganzzahl. Mit der Entscheidung über den datatype zugleich festlegen, ob zusätzlich LOINC-Antwortcodes
-  geführt werden (MII-ConceptMap: 0 → LA9622-2, 1 → LA9623-0, 2 → LA9624-8, 3 → LA9625-5, 4 → LA9626-3;
-  für U keine Entsprechung). Die Codings 89262-0 und 423740007 des Elements bezeichnen das Merkmal (Observation.code),
+  geführt werden (Antwortliste LL529-9: 0 → LA9622-7, 1 → LA9623-5, 2 → LA9624-3, 3 → LA9625-0, 4 → LA9626-8;
+  für U keine Entsprechung). Die MII-ConceptMap (MII KDS Onkologie 2026.0.3) führt diese Codes mit falschen
+  Prüfziffern (LA9622-2, LA9623-0, LA9624-8, LA9625-5, LA9626-3); so gibt es sie in LOINC 2.83 nicht (MII
+  TermServ, 2026-12-04). Die Codings 89262-0 und 423740007 des Elements bezeichnen das Merkmal (Observation.code),
   nicht den Wert.'

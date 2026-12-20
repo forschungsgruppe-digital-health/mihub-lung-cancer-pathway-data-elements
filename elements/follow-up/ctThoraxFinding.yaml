@@ -66,6 +66,18 @@ standard_mappings:
     (eigene Tumorzuordnung). Feldnummern nach der oBDS-Feldliste, XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd.
     Abgeglichen mit oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die Landeskrebsregister geplant ab 01.04.2027):
     diese Felder unverändert gegenüber 3.0.5.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-verlauf
+  resource: Observation
+  path: Observation.valueCodeableConcept (Gesamtbeurteilung); Observation.component:Tumor_Verlauf, :Lymphknoten_Verlauf
+    und :Fernmetastasen_Verlauf (valueCodeableConcept); Datum in Observation.effectiveDateTime; Observation.focus
+    → Primärtumor-Condition
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Verlauf); FHIR-Gegenstück zu oBDS 17.1–17.5. Observation.code
+    Pattern SNOMED 396432002; value[x] extensible mii-vs-onko-verlauf-gesamtbeurteilung (V, T, K, P, D,
+    B, R, Y, U, X); Komponenten je 0..1, REQUIRED mii-vs-onko-verlauf-primaertumor, mii-vs-onko-verlauf-lymphknoten
+    bzw. mii-vs-onko-verlauf-fernmetastasen (K, T, P, N, R, F, U, X); focus 1..1. Die Werte sind oBDS-Codes;
+    die SNOMED-Codes des Elements nur als zusätzliche Codings der Gesamtbeurteilung. Ein Zweitkarzinom
+    ist kein Verlaufsstatus, sondern eine eigene Diagnose (mii-pr-onko-diagnose-primaertumor).
 - standard: mcode
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-disease-status
   resource: Observation (Profil CancerDiseaseStatus)
@@ -116,7 +128,6 @@ iso13972_metadata:
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
   created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
@@ -140,9 +151,12 @@ provenance:
     change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): Befundkategorien neu geschnitten
       (lokoregionäres Rezidiv, Metastasierung, Zweitkarzinom, unklarer Befund). Zudem Leitlinien-Resync,
       Terminologie- und Mapping-Korrekturen; Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026)
-      abgeglichen'
+      abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
+      vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03);
+      2026-12-20: offener Punkt zum CT-Befund vor Durvalumab (S3 Empf. 16.6) ergänzt (Nachprüfung gegen
+      S3, Onkopedia, S3 Tabak und DKG)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16
+      §16; docs/audit-log.md §17; docs/audit-log.md §19
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -178,6 +192,17 @@ provenance:
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 1 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-20'
+    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+    scope: value_set, care_process, issues
+    result: 1 offener Punkt ergänzt, Werteliste und Auslöser unverändert
+    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
 issues:
 - 'Werte für MII Bildgebung prüfen: DiagnosticReport.conclusionCode.coding:sct ist REQUIRED an Clinical
   findings (< 404684003) gebunden (MII_VS_Bildgebung_Findings_SCT); die SNOMED-CT-Werte des Elements müssen
@@ -198,6 +223,12 @@ issues:
   Diagnose-Meldung. (3) FHIR-seitig entspricht oBDS 17 dem stabilen Profil mii-pr-onko-verlauf (MII Onkologie
   2026.0.3); offen ist, ob es zusätzlich als Mapping-Ziel aufgenommen wird. Zu entscheiden: Trend- und
   Ereigniscodes trennen und die Transformationsregeln festschreiben.'
+- 'CT-Befund vor Durvalumab: S3-LL Lungenkarzinom 5.1, Empf. 16.6 (A, S. 497) verlangt beim NSCLC Stadium
+  III nach lokal ablativer Therapie ein CT Thorax zum Ausschluss einer Progression; für eine lokale Progression
+  hat das Element keinen Befundwert (97509-4 ist der Merkmalscode). Wo wird dieser Befund geführt: (a)
+  im Entwurf responseAfterChemoradiotherapy (Phase treatment), sobald er übernommen ist, und hier nur
+  Befunde nach Abschluss der gesamten Therapie (Trigger entsprechend begrenzen; empfohlen) oder (b) hier
+  mit einem zusätzlichen Wert für Progression?'
 related_elements:
 - relation: specializes
   target: mihub.lung.followup.ctThoraxScan.v0.1
