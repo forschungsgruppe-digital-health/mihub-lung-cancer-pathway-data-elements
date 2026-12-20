@@ -6,6 +6,8 @@ Stand: **112 Datenelemente**. Codings, Standards und Quellen sind je Element vol
 
 > **Drittinhalte:** Codes und Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, ICD-O-3, ICF, ATC, KDL, UCUM) stehen nicht unter CC BY 4.0, sondern unter den Bedingungen ihrer Rechteinhaber; Hinweise und Pflichtvermerke in `NOTICE.md`.
 
+> This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
+
 ## Krebsfrüherkennung (Lungenkrebs-Früherkennung mittels Niedrigdosis-CT)
 
 Datenelemente der Screening-Episode nach LuKrFrühErkV / G-BA Krebsfrüherkennungs-Richtlinie: Eignungsprüfung, Raucheranamnese, Bericht, Aufklärung, Niedrigdosis-CT, Befundung und Befundkategorie, Empfehlung, Qualitätsdaten. Episode in Vorbereitung — Elemente entstehen aus der Erhebung 2026-10 (siehe docs/screening/).

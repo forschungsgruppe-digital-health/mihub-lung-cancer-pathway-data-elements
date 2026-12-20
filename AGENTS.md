@@ -20,7 +20,7 @@ läuft: Krebsfrüherkennung / LDCT-Screening (`screening`; Quellen-Dossier und v
 
 - **Einzige Quelle (SSoT):** ein YAML je Datenelement unter `elements/<phase>/*.yaml`.
 - **Auto-generiert (nicht von Hand editieren):** alles unter `catalog/` (`data-dictionary.csv` + `.md`,
-  `codings.csv`, `mappings.csv`, `references.csv`, `statistics.md`),
+  `codings.csv`, `mappings.csv`, `references.csv`, `statistics.md`, `README.md`),
   `docs/phases-overview.md`, alles unter `derived/`.
 - **Schema:** `schemas/data-element.schema.json` (ISO 13972:2022 / ISO 13606-2 / HL7 HSRA).
 - **Validierung:** `python scripts/validate.py` · **Aggregation:** `python scripts/build-catalog.py` (`--check` prüft nur)

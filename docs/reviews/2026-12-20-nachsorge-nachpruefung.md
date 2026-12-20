@@ -21,7 +21,7 @@ Geprüft wurden die 34 Nachsorge-Elemente und die noch nicht freigegebenen Entw�
 | 5 | `curativeTreatmentModality` | Wert 1255831008 (zielgerichtete Therapie) nur als Komponente neben lokaler Therapie; S3 Empf. 8.21, 8.46–8.48 und 8.69 neu | Zählt eine noch laufende Systemtherapie zur abgeschlossenen kurativen Therapie? |
 | 6 | `curativeRecurrencePotential` | Kardinalität 0..1 → 0..* (eine Einschätzung je Ereignis); Rezidivdiagnostik schon bei Verdacht; 6–8 Wochen nur Onkopedia NSCLC Kap. 8.1; Fundstelle „Text nach Tab. 9“ | 6–8-Wochen-Intervall klinisch klären (bestand schon) |
 | 7 | `distressThermometerScore` | Kardinalität 0..1 → 0..*; Visitenraster als Festlegung des Projekts gekennzeichnet | Bezugsrahmen der Kardinalität (katalogweit, §17.3) |
-| 8 | `ecogPerformanceStatus` | Kardinalität 0..1 → 0..*; LOINC-Antwortcodes LA9622-7 bis LA9626-8 berichtigt | Datentyp gegenüber dem MII-Profil (bestand schon) |
+| 8 | `ecogPerformanceStatus` | Kardinalität 0..1 → 0..*; LOINC-Antwortcodes LA9622-7 „Fully active, able to carry on all pre-disease performance without restriction“ bis LA9626-8 „Completely disabled. Cannot carry on any selfcare. Totally confined to bed or chair“ berichtigt | Datentyp gegenüber dem MII-Profil (bestand schon) |
 | 9 | `smokingStatus` | Definition: „ehemals“ gilt zum Zeitpunkt der Erhebung; DKG-EB 2.1.2 neu | Konsummenge und -zeiten; Produktart des Tabakrauchens |
 | 10 | `petCtFollowUp` | Trigger und Definition: PET-CT vor Resektion des persistierenden oder progredienten Primärtumors (SCLC LD); Fundstellen berichtigt; Verweis `dependsOn` auf `curativeRecurrencePotential` entfernt, weil das PET-CT schon bei Rezidivverdacht und damit vor der Einschätzung liegt | – |
 | 11 | `ctThoraxScan` | Trigger nach dem Wortlaut von S3 Empf. 16.6; „einmalig“ entfernt | – |
@@ -342,10 +342,10 @@ Ohne Änderung: `structuredFollowUpPlan` (Befund dkg-17 betrifft nur einen Rück
 ### smokingStatus (tabak-03)
 
 - **Schwere:** niedrig · **Gegenprüfung:** bestätigt · **Status:** neu
-- **Befund:** DKG-EB 2.1.2 (Auditjahr 2027) empfiehlt die Einteilung in current smoker, ex heavy smoker, light smoker und Nie-Raucher. Der Wertebereich unterscheidet nicht nach Intensität („Occasional“ ist nicht „light“), und das EB ist nicht als Quelle genannt. Der offene Punkt zur ISiK-Abbildung ordnet LA18981-3 und LA18982-1 keinem Wert zu.
+- **Befund:** DKG-EB 2.1.2 (Auditjahr 2027) empfiehlt die Einteilung in current smoker, ex heavy smoker, light smoker und Nie-Raucher. Der Wertebereich unterscheidet nicht nach Intensität („Occasional“ ist nicht „light“), und das EB ist nicht als Quelle genannt. Der offene Punkt zur ISiK-Abbildung ordnet LA18981-3 „Heavy tobacco smoker“ und LA18982-1 „Light tobacco smoker“ keinem Wert zu.
 - **Fundstelle:** dkg-eb-K1-2026-12-11.txt Z. 219, Nr. 2.1.2
 - **Vorschlag der Prüfung:** DKG-EB 2.1.2 als Fundstelle ergänzen (source: andere). Im offenen Punkt zur LOINC-Abbildung entscheiden, ob starker und leichter Konsum aufgenommen oder aus Zigaretten/Tag abgeleitet wird.
-- **Gegenprüfung im Wortlaut:** DKG-EB 2.1.2 (Z. 219) empfiehlt diese Einteilung wörtlich. Der Wertebereich kennt keine Intensität, das EB ist nicht zitiert. Im offenen Punkt zur ISiK-Abbildung fehlen LA18981-3 und LA18982-1; sie stehen nur in den Mapping-Hinweisen. Einschränkung zum Vorschlag: Das EB nennt 'ex heavy smoker', also ehemals starke Rauchende. Das ist mit einer Stufe 'starker Konsum' allein nicht abgebildet. Es ist eine Empfehlung, keine Pflicht. Mit tabak-02 gemeinsam entscheiden (gleiche Fundstelle).
+- **Gegenprüfung im Wortlaut:** DKG-EB 2.1.2 (Z. 219) empfiehlt diese Einteilung wörtlich. Der Wertebereich kennt keine Intensität, das EB ist nicht zitiert. Im offenen Punkt zur ISiK-Abbildung fehlen LA18981-3 „Heavy tobacco smoker“ und LA18982-1 „Light tobacco smoker“; sie stehen nur in den Mapping-Hinweisen. Einschränkung zum Vorschlag: Das EB nennt 'ex heavy smoker', also ehemals starke Rauchende. Das ist mit einer Stufe 'starker Konsum' allein nicht abgebildet. Es ist eine Empfehlung, keine Pflicht. Mit tabak-02 gemeinsam entscheiden (gleiche Fundstelle).
 
 ### structuredFollowUpPlan (dkg-17)
 

@@ -76,11 +76,18 @@ python scripts/verify-terminology.py --cert <crt> --key <key> <neu.yaml>   # opt
 - Versions-Bumps folgen SemVer (siehe `docs/howto-add-element.md` §C).
 - **Branching:** Beiträge gehen per Pull Request gegen **`dev`** (Integrations-/Review-Branch).
   **`main`** ist die Release-Branch — nicht direkt auf `main` pushen.
+- **KI-Nutzung im Commit:** Commits mit KI-Anteil tragen den Trailer
+  `Co-Authored-By: Claude <Modell> <noreply@anthropic.com>` (ältere Commits: `Assisted-by:`).
+  KI-Agenten setzen kein `Signed-off-by:`. Details: [`AI_USAGE.md`](AI_USAGE.md) §5.
+- **Drittinhalte:** Codes fremder Terminologien nur mit dem offiziellen Anzeigetext, unverändert
+  (bei LOINC immer mit dem LOINC-Namen); keine SNOMED-CT-Übersetzungen, keine MedDRA-Codes. Was
+  wofür gilt: [`NOTICE.md`](NOTICE.md).
 
 ## Verhaltenskodex & Lizenz
 
 Es gilt der [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Beiträge erfolgen unter **CC BY 4.0**
-(Inhalte) bzw. **Apache 2.0** (Skripte unter `scripts/`). Bitte **keine** personenbezogenen oder
+(Inhalte) bzw. **Apache 2.0** (Skripte unter `scripts/`); Codes und Anzeigetexte fremder
+Terminologien und wörtliche Zitate sind davon ausgenommen (siehe [`NOTICE.md`](NOTICE.md)). Bitte **keine** personenbezogenen oder
 realen Patientendaten eintragen — nur die abstrakte Datenelement-Definition. Sensible klinische
 Sachverhalte (z. B. Todeswunsch, Sterbephase, Suizidalität) werden mit besonderer Sorgfalt und
 vertraulich behandelt. Zweckbestimmung/Haftung: [`DISCLAIMER.md`](DISCLAIMER.md).

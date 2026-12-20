@@ -137,6 +137,7 @@ Jedes Datenelement ist eine eigene, versionierte `.yaml`-Datei (Versionsregeln: 
 | [`catalog/references.csv`](./catalog/references.csv)                               | Langformat: eine Zeile je Quellenangabe (Quelle, Version, Abschnitt, Fundstelle, Empfehlungsgrad, Evidenzlevel); das wörtliche Zitat steht nur im YAML |
 | [`catalog/statistics.md`](./catalog/statistics.md)                                 | Kennzahlen: Elemente je Phase, Codings je Codesystem, Mappings je Standard, Quellen, Empfehlungsgrade, Herkunft, offene Punkte |
 | [`catalog/data-dictionary.md`](./catalog/data-dictionary.md)                       | 1:1-Markdown-Spiegel der CSV (für PR-Diffs, Web-Browsing) |
+| [`catalog/README.md`](./catalog/README.md) | Begleittext zu den Sichten: Lizenz, Drittinhalte und Pflichtvermerke (LOINC, SNOMED CT), gilt auch für die CSV-Dateien |
 | [`docs/phases-overview.md`](./docs/phases-overview.md)                             | Lesefreundliche Phasen-Übersicht (10 Spalten, gruppiert); Codings, Standards und Quellen je Element vollständig in Kurzform, mit Link zur YAML |
 | [`docs/methodology.md`](./docs/methodology.md)                                     | Methodik, Gap-Analyse, Designentscheidungen               |
 | [`docs/audit-log.md`](./docs/audit-log.md)                           | Audit-Trail (Quellen, Codings, Iterationen)               |
@@ -289,10 +290,12 @@ Die eigenen Inhalte dieses Repositorys stehen unter zwei abgestimmten Lizenzen. 
 | --- | --- |
 | `elements/` | CC BY 4.0 (zusätzlich je Element im Feld `iso13972_metadata.license`) |
 | `catalog/` | CC BY 4.0 |
-| `docs/` und die Markdown-Dateien im Wurzelverzeichnis (einschließlich `GLOSSARY.md`) | CC BY 4.0. Ausnahme: `CODE_OF_CONDUCT.md` ist aus dem Contributor Covenant 2.1 angepasst; die Lizenz der Vorlage ist nicht bestätigt (siehe `NOTICE.md`) |
+| `docs/` und die Markdown-Dateien im Wurzelverzeichnis (einschließlich `GLOSSARY.md`) | CC BY 4.0. Ausnahme: `CODE_OF_CONDUCT.md` ist aus dem Contributor Covenant 2.1 angepasst; die Lizenz der Vorlage ist nicht bestätigt (siehe `NOTICE.md`); `docs/screening/RadLex-License-2.1.pdf` ist der Lizenztext der RSNA, den die RadLex-Lizenz mitzugeben verlangt |
+| `schemas/` | CC BY 4.0 (Entscheidung der Maintainer:in, 2026-12-20) |
+| `templates/` (Erhebungsmappe und Anleitung) | CC BY 4.0 (Entscheidung der Maintainer:in, 2026-12-20); Beiträge, die mit der Mappe eingehen, ebenfalls unter CC BY 4.0 |
 | `scripts/` | Apache 2.0 (Kopfzeile `SPDX-License-Identifier: Apache-2.0` in jeder Datei) |
 
-Noch nicht festgelegt (Entscheidung der Maintainer:in offen): Für `schemas/`, `templates/`, `skills/`, `.github/`, `CITATION.cff`, die Konfigurationsdateien im Wurzelverzeichnis und die Ausgabe von `scripts/build-fhir-logical-models.py` (Ordner `derived/`, nicht eingecheckt) gibt es noch keine ausdrückliche Zuordnung. Das Python-Skript `.github/scripts/validate-agent-skills.py` trägt wie die Skripte unter `scripts/` die Kopfzeile `SPDX-License-Identifier: Apache-2.0`.
+Noch nicht festgelegt (Entscheidung der Maintainer:in offen): Für `skills/`, `.github/`, `CITATION.cff`, die Konfigurationsdateien im Wurzelverzeichnis und die Ausgabe von `scripts/build-fhir-logical-models.py` (Ordner `derived/`, nicht eingecheckt) gibt es noch keine ausdrückliche Zuordnung. Das Python-Skript `.github/scripts/validate-agent-skills.py` trägt wie die Skripte unter `scripts/` die Kopfzeile `SPDX-License-Identifier: Apache-2.0`.
 
 [![CC BY 4.0](https://licensebuttons.net/l/by/4.0/88x31.png)](https://creativecommons.org/licenses/by/4.0/)
 

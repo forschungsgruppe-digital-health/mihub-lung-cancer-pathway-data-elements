@@ -528,7 +528,7 @@ Belege: [mCODE STU4, ECOG](http://hl7.org/fhir/us/mcode/STU4/StructureDefinition
   path: Observation.valueInteger
   notes: 'mCODE STU4 (4.0.0); nur für das Instrument ECOG. Observation.code Pattern LOINC 89247-1 „ECOG Performance Status score“ (ECOG
     Performance Status score), nicht das im Element geführte 89262-0 (ECOG Performance Status [Interpretation]).
-    Wert als valueInteger; Observation.interpretation ist REQUIRED an die LOINC-Antwortliste LL529-9 gebunden.'
+    Wert als valueInteger; Observation.interpretation ist REQUIRED an die LOINC-Antwortliste LL529-9 „ECOG_Performance status“ gebunden.'
 ```
 
 **V20 · anhängen** · Gruppe `international` · Empfehlung: ja · Sicherheit: hoch · Entscheidung: E10

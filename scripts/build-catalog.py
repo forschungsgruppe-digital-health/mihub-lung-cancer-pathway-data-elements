@@ -14,6 +14,7 @@ Erzeugte Dateien (nicht von Hand ändern):
   catalog/mappings.csv          Langformat: eine Zeile je Standard-Mapping (mit Pfad und Hinweisen)
   catalog/references.csv        Langformat: eine Zeile je Quellenangabe (ohne das wörtliche Zitat)
   catalog/statistics.md         Kennzahlen (Elemente, Codings, Mappings, Quellen, Herkunft, offene Punkte)
+  catalog/README.md             Begleittext: Lizenz, Drittinhalte und Pflichtvermerke (auch für die CSV-Dateien)
   docs/phases-overview.md       lesefreundliche Übersicht je Versorgungsphase
 
 Alle CSV-Dateien: Trennzeichen Semikolon, UTF-8 ohne BOM. Die wörtlichen Zitate, die Versionshistorie und
@@ -128,6 +129,13 @@ def coding_label(c: dict) -> str:
 THIRD_PARTY_NOTE = ("> **Drittinhalte:** Codes und Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, "
                     "ICD-O-3, ICF, ATC, KDL, UCUM) stehen nicht unter CC BY 4.0, sondern unter den Bedingungen ihrer "
                     "Rechteinhaber; Hinweise und Pflichtvermerke in `NOTICE.md`.")
+
+# Pflichtvermerk der LOINC-Lizenz (Wortlaut vorgeschrieben); steht in jeder Markdown-Sicht und in
+# catalog/README.md, dem Begleittext der CSV-Dateien
+LOINC_NOTE = ("> This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief "
+              "Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is "
+              "available at no cost under the license at http://loinc.org/license. LOINC® is a registered United "
+              "States trademark of Regenstrief Institute, Inc.")
 
 
 def mappings_of(doc: dict[str, Any]) -> list[dict]:
@@ -297,6 +305,8 @@ def render_mirror(rows: list[dict], total: int) -> str:
     lines.append("")
     lines.append(THIRD_PARTY_NOTE)
     lines.append("")
+    lines.append(LOINC_NOTE)
+    lines.append("")
     lines.append(f"> **Zielgruppe:** technische Nutzer:innen (flache Sicht, eine Zeile je Datenelement, {len(HEADER)} "
                  "Spalten). Listenfelder (Codings, Mappings, Quellen) sind vollständig und mit ` | ` getrennt; "
                  "Einzelheiten je Eintrag stehen im Langformat in `codings.csv`, `mappings.csv` und `references.csv`, "
@@ -330,6 +340,8 @@ def render_overview(docs_by_dir: dict[str, list[dict]], total: int) -> str:
                "und `catalog/statistics.md`.")
     out.append("")
     out.append(THIRD_PARTY_NOTE)
+    out.append("")
+    out.append(LOINC_NOTE)
     out.append("")
     for phase_dir, _phase, title, desc in PHASES:
         docs = docs_by_dir.get(phase_dir, [])
@@ -416,6 +428,8 @@ def render_statistics(docs: list[dict]) -> str:
     lines.append("")
     lines.append(THIRD_PARTY_NOTE)
     lines.append("")
+    lines.append(LOINC_NOTE)
+    lines.append("")
     lines.append("## Überblick")
     lines.append("")
     lines.extend(md_table(["Kennzahl", "Wert"], [
@@ -498,6 +512,50 @@ def render_statistics(docs: list[dict]) -> str:
 
 # --- Aufbau und Ausgabe ---------------------------------------------------------------------
 
+def render_catalog_readme(total: int) -> str:
+    """Begleittext zu catalog/: Lizenz, Drittinhalte und Pflichtvermerke für die CSV-Dateien,
+    die selbst keinen Kopf mit Hinweisen tragen können."""
+    lines = [
+        "# catalog/ — erzeugte Sichten des Datenelement-Katalogs",
+        "",
+        "> **Auto-generiert** durch `scripts/build-catalog.py` aus `elements/<phase>/*.yaml` "
+        f"({total} Datenelemente). Nicht von Hand ändern.",
+        "",
+        "| Datei | Inhalt |",
+        "| --- | --- |",
+        "| `data-dictionary.csv` | flache Sicht, eine Zeile je Datenelement |",
+        "| `data-dictionary.md` | Spiegel der CSV in Markdown |",
+        "| `codings.csv` | eine Zeile je Coding, mit Anzeigetext |",
+        "| `mappings.csv` | eine Zeile je Standard-Mapping |",
+        "| `references.csv` | eine Zeile je Quellenangabe, ohne wörtliches Zitat |",
+        "| `statistics.md` | Kennzahlen |",
+        "",
+        "## Lizenz und Drittinhalte",
+        "",
+        "Eigene Inhalte (Auswahl, Struktur, Definitionen, Hinweise): CC BY 4.0, siehe `LICENSE`. "
+        "Dieser Hinweis gilt für alle Dateien in diesem Ordner, auch für die CSV-Dateien. "
+        "Wer eine CSV-Datei weitergibt, gibt diesen Text mit.",
+        "",
+        THIRD_PARTY_NOTE,
+        "",
+        LOINC_NOTE,
+        "",
+        "> Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus "
+        "dem SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons "
+        "Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0, "
+        "https://creativecommons.org/licenses/by-nd/4.0/). Quelle: https://www.snomed.org/gps. Es gilt der "
+        "Gewährleistungs- und Haftungsausschluss dieser Lizenz. SNOMED CT is © and ® SNOMED International. "
+        "SNOMED CT® was originally created by the College of American Pathologists. Diese Einträge stehen "
+        "nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt weitergegeben werden. SNOMED "
+        "International hat diesen Katalog weder geprüft noch empfohlen.",
+        "",
+        "Alle weiteren Pflichtvermerke (BfArM für ICD-10-GM, OPS, ICD-O-3 und ICF; Hinweise Dritter zu "
+        "einzelnen LOINC-Begriffen; UCUM): `NOTICE.md`.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def build_outputs() -> tuple[dict[str, str], int]:
     """Erzeugt alle Sichten im Speicher: relativer Pfad -> Inhalt."""
     docs_by_dir: dict[str, list[dict]] = {}
@@ -518,6 +576,7 @@ def build_outputs() -> tuple[dict[str, str], int]:
         "catalog/mappings.csv": to_csv(MAPPING_COLUMNS, map_rows),
         "catalog/references.csv": to_csv(REFERENCE_COLUMNS, ref_rows),
         "catalog/statistics.md": render_statistics(docs),
+        "catalog/README.md": render_catalog_readme(len(docs)),
         "docs/phases-overview.md": render_overview(docs_by_dir, len(docs)),
     }
     return outputs, len(docs)

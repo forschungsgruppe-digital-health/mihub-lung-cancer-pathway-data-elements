@@ -500,3 +500,7 @@ Nicht selbst gegengeprüft: ATC-Impressum, KDL, MedDRA-Erklärung der MSSO, RadL
 
 Am 2026-12-20 wurden in `docs/reviews/` und `docs/screening/` an 764 Stellen die LOINC-Namen ergänzt, die Screening-Erhebungsmappe bekam den Hinweis auf Drittinhalte, und `NOTICE.md` nennt die Hinweise Dritter für 8 weitere Codes. Einzelheiten: `docs/audit-log.md` §21.6.
 
+### 9.5 Nachtrag: unabhängige Nachprüfung und Zenodo
+
+Am 2026-12-20 hat ein zweiter KI-Sub-Agent den ganzen Baum unabhängig nachgeprüft, ein dritter die Veröffentlichung bei Zenodo recherchiert. Befunde, Umsetzung (u. a. `.zenodo.json`, `catalog/README.md`, RadLex-Lizenz, Zitatquellen in NOTICE §2) und verbleibende Punkte: `docs/audit-log.md` §21.8.
+

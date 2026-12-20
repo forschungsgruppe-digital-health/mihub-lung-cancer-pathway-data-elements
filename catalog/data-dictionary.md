@@ -4,6 +4,8 @@
 
 > **Drittinhalte:** Codes und Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, ICD-O-3, ICF, ATC, KDL, UCUM) stehen nicht unter CC BY 4.0, sondern unter den Bedingungen ihrer Rechteinhaber; Hinweise und Pflichtvermerke in `NOTICE.md`.
 
+> This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
+
 > **Zielgruppe:** technische Nutzer:innen (flache Sicht, eine Zeile je Datenelement, 33 Spalten). Listenfelder (Codings, Mappings, Quellen) sind vollständig und mit ` | ` getrennt; Einzelheiten je Eintrag stehen im Langformat in `codings.csv`, `mappings.csv` und `references.csv`, Kennzahlen in `statistics.md`. Wörtliche Zitate, Versionshistorie und offene Punkte im Wortlaut stehen nur im YAML. Lesefreundliche Phasen-Übersicht: `docs/phases-overview.md`.
 
 Marker im Header gelten für die Katalog-Spalten, nicht für das Datenelement: `*` = im Schema Pflichtangabe · `+` = empfohlen · (kein Suffix) = optional oder berechnet. Ob ein Datenelement bei der Erhebung Pflicht ist, sagt die Spalte `cardinality*`. Stand: 112 Datenelemente.

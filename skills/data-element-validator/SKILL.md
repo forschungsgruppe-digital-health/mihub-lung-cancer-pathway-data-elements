@@ -34,7 +34,7 @@ d) **Versions-Pin-Check** — Wenn ein Datenelement eine Mapping- oder Quellen-R
 python scripts/build-catalog.py
 ```
 
-Damit werden alle generierten Sichten neu erzeugt: unter `catalog/` die flache CSV mit Markdown-Spiegel, die Langformat-Tabellen (`codings.csv`, `mappings.csv`, `references.csv`) und `statistics.md`, dazu `docs/phases-overview.md`. Nur prüfen, ohne zu schreiben: `python scripts/build-catalog.py --check`. Bei Bedarf der Nutzer:in zusätzlich:
+Damit werden alle generierten Sichten neu erzeugt: unter `catalog/` die flache CSV mit Markdown-Spiegel, die Langformat-Tabellen (`codings.csv`, `mappings.csv`, `references.csv`), `statistics.md` und der Begleittext `README.md` (Lizenz, Pflichtvermerke), dazu `docs/phases-overview.md`. Nur prüfen, ohne zu schreiben: `python scripts/build-catalog.py --check`. Bei Bedarf der Nutzer:in zusätzlich:
 
 ```bash
 python scripts/build-fhir-logical-models.py

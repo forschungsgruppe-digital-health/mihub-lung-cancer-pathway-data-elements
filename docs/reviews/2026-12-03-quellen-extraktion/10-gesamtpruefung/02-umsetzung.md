@@ -292,7 +292,7 @@ Den Stand nach der Gesamtprüfung (umgesetzte Folgerungen, gegengeprüfte Empfeh
 - `docs/audit-log.md` §18 anlegen; alle Entwürfe und Kopien verweisen darauf.
 - GLOSSARY §21: Lesart der Kardinalität je Linie bzw. Serie (r4-11).
 - Glossar-Pflicht: neue Begriffe mit Rückfrage ergänzen, u. a. r- und a-Symbol, WHO-Stufenschema, EDQM, OPS 8-98e/8-98h, ACP-Statuswerte, GAD-2, Whooley-Test, Clavien-Dindo, SPV-Strukturen, DN4, painDETECT.
-- Bestand: Prozentwerte (`dlcoPercentPredicted`, `fev1PercentPredicted`, `weightChangePercent`) auf Quantity angleichen (r2-6). LOINC-Antwortcodes für ECOG in `ecogPerformanceStatus` und `ecogPerformanceStatusSurveillance` korrigieren: LA9622-7, LA9623-5, LA9624-3, LA9625-0, LA9626-8 statt LA9622-2 … LA9626-3; die MII-ConceptMap enthält denselben Fehler (ng2).
+- Bestand: Prozentwerte (`dlcoPercentPredicted`, `fev1PercentPredicted`, `weightChangePercent`) auf Quantity angleichen (r2-6). LOINC-Antwortcodes für ECOG in `ecogPerformanceStatus` und `ecogPerformanceStatusSurveillance` korrigieren: LA9622-7 „Fully active, able to carry on all pre-disease performance without restriction“, LA9623-5 „Restricted in physically strenuous activity but ambulatory and able to carry out work of a light or sedentary nature, e.g., light house work, office work“, LA9624-3 „Ambulatory and capable of all selfcare but unable to carry out any work activities. Up and about more than 50% of waking hours“, LA9625-0 „Capable of only limited selfcare, confined to bed or chair more than 50% of waking hours“, LA9626-8 „Completely disabled. Cannot carry on any selfcare. Totally confined to bed or chair“ statt LA9622-2 … LA9626-3; die MII-ConceptMap enthält denselben Fehler (ng2).
 
 ## Vollständigkeitsprüfung
 

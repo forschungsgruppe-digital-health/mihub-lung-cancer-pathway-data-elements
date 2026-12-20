@@ -890,7 +890,7 @@ Ohne Umsetzung, je Dokument mit Kurzfassung, Entscheidungen und Belegen unter `d
 3. ICF: Die System-URI `http://fhir.de/CodeSystem/bfarm/icf` ist nicht gegen ein Paket belegt; HL7 Terminology nennt `http://hl7.org/fhir/sid/icf` (4 Codings in 3 Elementen).
 4. `definition_en` fehlt im Schema (das Logical Model kennt `definitionEn`); Entscheidung der Maintainer:in.
 5. Lizenz für `schemas/`, `templates/`, `skills/`, `.github/` und Konfigurationsdateien festlegen; Rechtsfragen aus §17.5 an das Justiziariat.
-6. `AI_USAGE.md`: Modell Fable 5.2 und die Läufe vom 2026-11-27/28 nachtragen (Lauf des `ai-usage-curator`); Liste der generierten Sichten dort angleichen.
+6. ~~`AI_USAGE.md`: Modell Fable 5.2 und die Läufe vom 2026-11-27/28 nachtragen; Liste der generierten Sichten angleichen~~ erledigt 2026-12-20, siehe §22.
 7. Glossar: neue Kürzel aus den Mappings und Lizenzhinweisen (z. B. MTB, PRO, SPDX, GPS) nach Rückfrage ergänzen (Regel 5).
 8. `docs/go-public-checklist.md` nennt noch den README-Abschnitt „Lizenz“.
 9. Paket 1 der Nutzbarkeitsprüfung (veröffentlichter Stand auf `main` und Zenodo) ist unbearbeitet.
@@ -994,12 +994,12 @@ Auf Anweisung der Maintainer:in, Umfang „nur PR-Stand“: #15 (`8aa6012`), #33
 4. MII melden: Die ConceptMap `mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc` (MII KDS Onkologie 2026.0.3) führt LOINC-Antwortcodes mit falschen Prüfziffern.
 5. Die 228 Entwürfe und Kopien der Quellen-Extraktion nennen `docs/audit-log.md` §18 als ihren Abschnitt. Diese Nummer trägt auf `dev` die Phase `screening`: bei der Übernahme auf §20 umstellen.
 6. Elf Ergänzungskopien der Quellen-Extraktion beruhen auf dem Stand vor dieser Nachprüfung: `brainMriFinding`, `curativeTreatmentModality`, `distressThermometerScore`, `ecogPerformanceStatus`, `ecogPerformanceStatusSurveillance`, `postTherapyComplication`, `prophylacticCranialIrradiationStatus`, `psychoOncologyReferral`, `recurrenceOrSecondPrimary`, `rehabilitationAndSocialCounselling`, `smokingStatus`. Vor der Übernahme die Änderungen aus §19.2 dort nachziehen, sonst gehen sie verloren.
-7. `AI_USAGE.md`: zusammen mit §17.9 Nr. 6 auch den Lauf vom 2026-12-20 und tx.fhir.de als Prüfwerkzeug nachtragen (Lauf des `ai-usage-curator`).
+7. ~~`AI_USAGE.md`: Lauf vom 2026-12-20 und tx.fhir.de als Prüfwerkzeug nachtragen~~ erledigt 2026-12-20, siehe §22.
 8. Issue #19 (KDL nicht mehr auf dem MII TermServ) ist durch die Querprüfung erledigt und kann geschlossen werden; Entscheidung der Maintainer:in.
 
 ## 20 Quellen-Extraktion (2026-12-03/04) — Arbeitsstand, nicht freigegeben
 
-**Auftrag der Maintainer:in (2026-12-03):** Für die Lungenkrebsversorgung relevante Datenelemente aus S3-Leitlinien, Onkopedia, Früherkennungs-Regelungen, Tumordokumentation und internationalen Quellen extrahieren. **KI-Unterstützung:** Claude Code (Opus 5.5) mit KI-Sub-Agenten und KI-Gegenprüfung; keine klinische Review.
+**Auftrag der Maintainer:in (2026-12-03):** Für die Lungenkrebsversorgung relevante Datenelemente aus S3-Leitlinien, Onkopedia, Früherkennungs-Regelungen, Tumordokumentation und internationalen Quellen extrahieren. **KI-Unterstützung:** Claude Code (Fable 5.2 für die Teile 01–06, Opus 5.5 ab 2026-12-04, wie in den Berichten angegeben; berichtigt 2026-12-20, §22) mit KI-Sub-Agenten und KI-Gegenprüfung; keine klinische Review.
 
 **Stand:** 451 Kandidaten aus acht Teilen, daraus 186 Entwürfe neuer Elemente und 42 Ergänzungen bestehender Elemente. Die Maintainer:in hat am 2026-12-04 über Zuschnitt und Regeln entschieden (`10-gesamtpruefung/01-entscheidungen.md`), die Entwürfe selbst aber **nicht freigegeben**; die Fragen D1–D86 und F1–F5 (`10-gesamtpruefung/03-offene-punkte.md`) sind offen. Am Datenbestand unter `elements/` wurde nichts geändert. Im Schema sind die Phasen `diagnostics` und `treatment` angelegt, noch ohne Elemente.
 
@@ -1062,10 +1062,10 @@ Bilanz: Codings 437 → 434 (`catalog/statistics.md`).
 2. Anfragen an Rechteinhaber: AOK-Bundesverband/WIdO (ATC), DVMD (KDL), BfArM (ICD-O-3, ICF: weltweiter Abruf, Genehmigung für akademische Einrichtungen). Nur durch die Maintainer:in.
 3. ~~LOINC-Namen und Dritthinweise in `docs/reviews/` und `docs/screening/`~~ erledigt 2026-12-20, siehe §21.6.
 4. ~~Screening-Erhebungsmappe: Hinweis auf Drittinhalte und LOINC-Vermerk~~ erledigt 2026-12-20, siehe §21.6.
-5. RadLex: Link auf die Lizenz oder beigelegte Kopie? Anzeigetexte von RadLex, NCIt und DICOM in den Entwürfen gegen die Quellen prüfen; EBM, RadElement und openEHR nicht geprüft.
-6. Veröffentlichte Stände (`main`, `v0.1.0-rc.1`, `-rc.2`, Zenodo): Text „Drittinhalte“ in die Zenodo-Beschreibungen und GitHub-Release-Notizen übernehmen; korrigierter Stand mit dem nächsten Release. Git-Historie nicht umschreiben.
+5. RadLex: ~~Link oder Kopie der Lizenz~~ Kopie beigelegt 2026-12-20 (§21.8). Offen: Anzeigetexte von RadLex, NCIt und DICOM in den Entwürfen gegen die Quellen prüfen; EBM, RadElement und openEHR nicht geprüft.
+6. Veröffentlichte Stände (`main`, `v0.1.0-rc.1`, `-rc.2`, Zenodo): Text „Drittinhalte“ in die Zenodo-Beschreibungen und GitHub-Release-Notizen übernehmen, Zugang zu den Dateien von rc.1/rc.2 sperren; korrigierter Stand mit dem nächsten Release. Git-Historie nicht umschreiben. Schritte jetzt in der Release-Checkliste `docs/releases/v0.2.0-rc.1.md` Nr. 4–8 (§21.8). Nur durch die Maintainer:in.
 7. ~~Glossar, inhaltlich: 4 SNOMED-CT-Codes, 7 LOINC-Codes mit ungültiger Prüfziffer, 2 LOINC-Codes mit falscher Bedeutung~~ erledigt 2026-12-20, siehe §21.7.
-8. `AI_USAGE.md`: diesen Lauf nachtragen (zusammen mit §17.9 Nr. 6 und §19.6 Nr. 7; Lauf des `ai-usage-curator`).
+8. ~~`AI_USAGE.md`: diesen Lauf nachtragen~~ erledigt 2026-12-20, siehe §22.
 
 ### 21.6 Nachtrag: LOINC-Namen in Berichten und Screening-Unterlagen (2026-12-20)
 
@@ -1099,3 +1099,43 @@ Auftrag der Maintainer:in (Chat, 2026-12-20): „Codierungen korrigieren“. Fre
 | DLCO / TLCO | LOINC 17129-7, SNOMED 252464004 | LOINC 98130-8, SNOMED 36421003 | ungültige Prüfziffer bzw. nicht existent; wie `dlcoPercentPredicted` |
 
 Prüfung: Alle neuen Codes sind am MII TermServ (SNOMED CT International 20260701, LOINC 2.83) und an tx.fhir.de aktiv, mit gleichem Anzeigetext; die Suche nach Alternativen (irAE, HADS, EORTC, PD) lief zusätzlich an tx.fhir.org. Danach alle 12 LOINC- und 22 SNOMED-Codes des Glossars an beiden Servern geprüft: keine weiteren Fehler. Zusätzlich die LOINC-Namen bei 24590-2 (MRT) und 20150-9 (FEV1) ergänzt; damit tragen alle LOINC-Codes im Glossar ihren Namen. LOINC-Codes stehen mit LOINC-Namen, SNOMED-Codes mit dem englischen Preferred Term der International Edition.
+
+### 21.8 Nachtrag: unabhängige Nachprüfung, Zenodo und Umsetzung (2026-12-20)
+
+Auftrag der Maintainer:in (Chat, 2026-12-20): „Nochmals prüfen, ob alle Lizenzthemen geprüft wurden und korrekt im Repo kenntlich gemacht wurden und umgesetzt sind. Prüfen, wie eine Veröffentlichung bei Zenodo ohne Lizenzverletzung möglich ist.“ Zwei KI-Sub-Agenten, nur lesend: eine unabhängige Nachprüfung des ganzen Baums (ohne die Befunde der ersten Prüfung als Vorgabe) und eine Recherche zu Zenodo. Die tragenden Befunde hat die Hauptsitzung nachgeprüft; einer traf nicht zu (89283-6 in `dyspneaIntensityNrs` steht nur im Versionsverlauf als entfernter Code). Freigabe per Rückfrage: alle vier Lücken schließen, `.zenodo.json` mit Checkliste, `templates/` und `schemas/` unter CC BY 4.0.
+
+| Element-ID / Ort | Änderungstyp | Quelle | Begründung |
+| --- | --- | --- | --- |
+| `mihub.lung.followup.ecogPerformanceStatus.v0.1`, `mihub.lung.surveillance.ecogPerformanceStatusSurveillance.v0.1` | Antworttexte zu LOINC-Antwortcodes LA9622-7 bis LA9626-8 und zur Antwortliste LL529-9 ergänzt (Hinweis- und Mapping-Texte), Vermerk im Versionsverlauf; keine Versionsänderung (Anzeigetext, nicht brechend) | tx.fhir.de und tx.fhir.org, `$lookup` | LOINC-Lizenz: Code nur mit LOINC-Namen |
+| `docs/reviews/`, `docs/screening/` | Antworttexte bei 60 LOINC-Antwortcodes bzw. Antwortlisten (LA/LL) ergänzt; die fünf nicht existierenden Codes LA9622-2 bis LA9626-3 bleiben als dokumentierte Fehlcodes ohne Namen | tx.fhir.de | wie oben |
+| `smokingStatus`, `functionalStatus`, `treatmentStatus`, `recistResponse` | **nicht geändert**: auch dort stehen LA/LL-Codes ohne Antworttext; nicht freigegeben, als offener Punkt vorgelegt | — | datenelementweise Freigabe |
+| `scripts/build-catalog.py`, `catalog/README.md` (neu, erzeugt), Markdown-Sichten | LOINC-Pflichtvermerk in den Köpfen aller Markdown-Sichten; neuer Begleittext `catalog/README.md` mit Lizenz, Drittinhalten, LOINC- und SNOMED-Pflichtvermerk, gilt auch für die CSV-Dateien | LOINC-Lizenz, NOTICE.md | CSV-Dateien tragen keinen Kopf |
+| `NOTICE.md` §2 | Zitatquellen der Screening-Entwürfe und des DKG-Erhebungsbogens aufgenommen; NHS England mit Vermerk nach Open Government Licence v3.0 (Nutzungsbedingungen von NHS England gelesen 2026-12-20); Gesetze und Verordnungen als amtliche Werke (§ 5 Abs. 1 UrhG) | Nachprüfung, Befund 3 und 5 | Kennzeichnung fehlte |
+| `docs/screening/RadLex-License-2.1.pdf` (neu), `docs/screening/README.md`, `docs/screening/dossier.md`, `NOTICE.md` RadLex | Kopie der RadLex License 2.1 (geladen von rsna.org, 7 Seiten; Fassung vom 2025-01-06) beigelegt; Abschnitt „Lizenz und Drittinhalte“ mit LOINC-, RadLex- und OGL-Vermerk; Lizenzzeile im Dossier | RadLex License 2.1, Abschnitt 3(a) | Kopie der Lizenz an Empfänger |
+| `README.md` | `schemas/` und `templates/` unter CC BY 4.0 (Entscheidung der Maintainer:in); RadLex-PDF als Ausnahme; `catalog/README.md` in der Liste der Sichten | Maintainer:in | Widerspruch README – Mappe behoben |
+| `.zenodo.json` (neu), `CITATION.cff` (Kommentar), `docs/releases/v0.2.0-rc.1.md` Nr. 4–8 | Zenodo-Metadaten mit allen sechs Autor:innen wie `CITATION.cff`, Lizenz `cc-by-4.0` für eigene Inhalte, Beschreibung mit Ausnahme für Drittinhalte, LOINC-, SNOMED-GPS-, BfArM- und RadLex-Vermerk; Release-Checkliste: Test im Zenodo-Sandbox, weitere Rechte in der Weboberfläche, Beschreibungen von rc.1/rc.2 ergänzen und deren Dateien sperren, Restrisiko entscheiden | Zenodo-Hilfe und Entwicklerdoku (`.zenodo.json` hat Vorrang vor `CITATION.cff`; Lizenzfeld ein Wert; Metadaten änderbar, Dateien nicht), CC-FAQ zu Sammlungen, gelesen 2026-12-20 durch den Sub-Agenten | Zenodo übernahm bisher „CC BY 4.0“ für das ganze Archiv |
+| `AGENTS.md`, `docs/howto-add-element.md`, `skills/data-element-validator/SKILL.md` | `catalog/README.md` in den Listen der erzeugten Dateien | — | Doku-Konsistenz |
+| `CONTRIBUTING.md` | Regeln zu Commit-Trailer und Drittinhalten; Ausnahme der Drittinhalte bei der Beitragslizenz | Entscheidung §22, NOTICE.md | Doku-Konsistenz |
+
+Nachprüfung, in Ordnung befunden (Auszug): keine MedDRA-Codes im heutigen Baum; alle LOINC-Anzeigetexte im Katalog gleich dem Long Common Name; die 15 LOINC-Codes mit Hinweis Dritter stimmen mit `NOTICE.md` überein; 175 SNOMED-CT-Codes ohne deutsche Bezeichnungen; ICD-10-GM- und OPS-Texte wortgleich mit tx.fhir.de; keine Itemtexte von Fragebögen; keine Bilder, Schriften oder fremden Skripte.
+
+Offen (nur Maintainer:in, Justiziariat oder Rechteinhaber):
+
+1. Umfang der Leitlinienzitate: 1 306 Zitate mit zusammen rund 77 800 Zeichen aus der S3-LL Lungenkarzinom, deren Rechtevermerk jede Vervielfältigung an die Zustimmung der OL-Redaktion bindet. Ob § 51 UrhG das trägt, juristisch prüfen oder die Erlaubnis einholen; hilfsweise kürzen.
+2. ICD-O-3 und ICF bei weltweitem Abruf (BfArM), ATC (WIdO), KDL (DVMD), SNOMED International zum öffentlichen Archiv: Anfragen wie §21.5 Nr. 2.
+3. LOINC-Antwortcodes ohne Antworttext in `smokingStatus`, `functionalStatus`, `treatmentStatus` und `recistResponse`: Freigabe je Element.
+4. Bedingungen der Herausgeber in NOTICE §2, die als „nicht geprüft“ markiert sind (u. a. ACR, Thieme, KBV, DKG, Fachartikel).
+5. Einwilligung der Beitragenden der Erhebungen in CC BY 4.0 dokumentieren.
+6. Zenodo: Test im Sandbox, Rechte in der Weboberfläche, Bearbeitung und Sperre von rc.1/rc.2 (Release-Checkliste Nr. 4–8).
+
+Prüfungen: `validate.py` 112/112 OK; `build-catalog.py --check`: alle 8 Sichten aktuell; `.zenodo.json` gültiges JSON, Autorenliste gleich `CITATION.cff`.
+
+## 22 AI-Usage-Curator-Lauf (2026-12-20)
+
+**Auslöser:** offene Nachträge §17.9 Nr. 6, §19.6 Nr. 7, §21.5 Nr. 8. Trigger: neues Modell (Fable 5.2), neue Werkzeuge (tx.fhir.de, tx.fhir.org, integrierter Browser, allgemeine Sub-Agenten), neue Artefakte (Quellen-Extraktion, Lizenzprüfung, `NOTICE.md`, `.zenodo.json`), EU-Guidance zu Art. 50. Der `ai-usage-curator` lief als Sub-Agent (Sonnet 5.5) nur mit Vorschlägen; die Hauptsitzung (Opus 5.5) hat die Angaben nachgeprüft (Commit-Trailer per `git log`, Modell der Quellen-Extraktion in den Berichten, Wortlaut von Art. 50 Abs. 2 und 4) und nach Freigabe umgesetzt.
+**Freigabe der Maintainer:in (Rückfrage, 2026-12-20):** alle Vorschläge, Trailer `Co-Authored-By: Claude …` als Standard.
+**Geänderte Dateien:** `AI_USAGE.md` (§1, §2, §3, §4, §5.1, §6, §7, §8, §9, §10, §11), `CONTRIBUTING.md`, `docs/audit-log.md` (§17.9, §19.6, §20, §21.5).
+**Nicht übernommen:** die Zeile zum Digital Omnibus on AI (nur Sekundärquellen, Amtsblatt nicht gelesen).
+**Cross-Konsistenz-Befund:** README-Badge, PR-Template und `AGENTS.md` konsistent. Abweichung beim Commit-Trailer (Doku `Assisted-by:`, Praxis überwiegend `Co-Authored-By: Claude …`; in den letzten 60 Commits 46 zu 15) durch die Entscheidung behoben. Berichtigt: Die Ausnahme bei menschlicher Prüfung und redaktioneller Verantwortung steht in Art. 50 Abs. 4 Unterabs. 2, nicht in Abs. 2 (Wortlaut gelesen 2026-12-20 auf artificialintelligenceact.eu). §20 nannte für die Quellen-Extraktion nur Opus 5.5; die Berichte nennen Fable 5.2 für die Teile 01–06.
+**Web-Befunde:** Code of Practice final seit 2026-06-10; Guidelines-Seite der Kommission zuletzt aktualisiert 2026-12-01; COPE ohne neue Fassung; ICMJE Januar 2026 mit Abschnitt zu KI.
+

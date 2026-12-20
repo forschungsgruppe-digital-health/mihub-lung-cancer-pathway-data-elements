@@ -339,7 +339,7 @@ Spezialisiert `ecogPerformanceStatus` (followup; `related_elements`, Relation sp
   path: Observation.valueInteger
   notes: mCODE STU4 (4.0.0). Observation.code = LOINC 89247-1 „ECOG Performance Status score“ (Pattern), nicht 89262-0 „ECOG Performance Status [Interpretation]“ wie im Element;
     value[x] ist valueInteger und passt zum datatype integer. Observation.interpretation ist REQUIRED
-    an die LOINC-Antwortliste LL529-9 gebunden.
+    an die LOINC-Antwortliste LL529-9 „ECOG_Performance status“ gebunden.
 ```
 
 ### immuneRelatedAdverseEvent

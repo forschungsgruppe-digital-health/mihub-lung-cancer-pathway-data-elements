@@ -362,7 +362,10 @@ vor, nicht in `elements/`. Die Anzeigetexte dort sind noch nicht gegen die Quell
   Die Lizenz erlaubt die weltweite, kostenfreie Weitergabe, verlangt aber, Empfängern einen Hinweis
   und eine Kopie der Lizenz zu geben (Abschnitt 3(a)); Code, Name und Synonyme dürfen nicht geändert
   werden (3(e)). Dieser Katalog ist nicht RadLex und wird von der RSNA weder unterstützt noch
-  empfohlen. **Offen:** Ob der Link genügt oder eine Kopie der Lizenz beigelegt werden muss.
+  empfohlen. Eine Kopie der Lizenz liegt bei: `docs/screening/RadLex-License-2.1.pdf` (geladen
+  2026-12-20 von der Adresse oben). Vermerk nach dem Muster der Lizenz: Copyright 2014 – The
+  Radiological Society of North America (RSNA), all rights reserved. Licensed under RadLex License
+  Version 2.1. You may obtain a copy of the license at: http://www.rsna.org/radlexdownloads/
 - **NCI Thesaurus™:** National Cancer Institute, Enterprise Vocabulary Services
   (https://evs.nci.nih.gov/). Lizenz: CC BY 4.0
   (https://evs.nci.nih.gov/ftp1/NCI_Thesaurus/ThesaurusTermsofUse.htm). Ausgewählte Einträge.
@@ -392,8 +395,9 @@ oben (tx.fhir.de: https://tx.fhir.de/de/terms ; MII TermServ: https://mii-termse
 
 ## 2 Wörtliche Zitate aus Leitlinien und anderen Quellen
 
-Die Texte in `evidence.guideline_references[].quote` und die gleichlautenden Stellen in
-`docs/reviews/` stammen überwiegend aus fremden Quellen. Dieses Repository führt sie als Zitate
+Die Texte in `evidence.guideline_references[].quote` (in `elements/` und in den Entwürfen unter
+`docs/reviews/` und `docs/screening/entwuerfe/`) und die gleichlautenden Stellen in den Berichten,
+im Screening-Dossier und in `docs/screening/quellen.json` stammen überwiegend aus fremden Quellen. Dieses Repository führt sie als Zitate
 nach § 51 UrhG. Ob diese Einordnung trägt, ist noch nicht juristisch geprüft. Die Zitate aus
 fremden Quellen sind **nicht** von der CC-BY-4.0-Lizenz dieses Repositorys erfasst.
 Quelle, Version, Abschnitt, Fundstelle und Abrufdatum stehen bei jedem Zitat. Auslassungen sind
@@ -412,6 +416,17 @@ sich auf keine Erlaubnis der Herausgeber; ob sie zusätzlich eingeholt wird, ist
 | EORTC QLQ-C30 Scoring Manual | EORTC Quality of Life Group | © EORTC; Vervielfältigung nur mit Erlaubnis |
 | Klein A-A et al., Die Onkologie 32(1):91–99, 2026, doi:10.1007/s00761-025-01867-1 | Autor:innen; Springer | CC BY 4.0 laut Crossref-Metadaten des Artikels; Zitate gekürzt |
 | STIKO-Empfehlungen 2026, Epidemiologisches Bulletin 4/2026 | Robert Koch-Institut | CC BY 4.0; Zitat gekürzt |
+| DKG-Erhebungsbogen Lungenkrebszentren (Quelle „andere“ in `elements/`) | Deutsche Krebsgesellschaft (DKG), OnkoZert | Bedingungen nicht geprüft |
+| Nur in `docs/screening/`: ACR Lung-RADS v2022 und Data Dictionary | American College of Radiology | Bedingungen nicht geprüft |
+| Nur in `docs/screening/`: DRG/DGP/DGT-Positionspapier, Whitepaper Blum et al. | Autor:innen; Georg Thieme Verlag (Pneumologie, RöFo) | Bedingungen nicht geprüft |
+| Nur in `docs/screening/`: KBV PraxisInfoSpezial, KV-Berichtsvorlagen (KVBW, KVBB) | Kassenärztliche Bundesvereinigung; Kassenärztliche Vereinigungen | Bedingungen nicht geprüft |
+| Nur in `docs/screening/`: Beschlüsse des (Erweiterten) Bewertungsausschusses, Strahlendiagnostik-Vereinbarung (Anlage 3 BMV-Ä) | KBV und GKV-Spitzenverband | Bedingungen nicht geprüft |
+| Nur in `docs/screening/`: G-BA, Tragende Gründe zur KFE-RL | Gemeinsamer Bundesausschuss | Bedingungen nicht geprüft |
+| Nur in `docs/screening/`: ERS/ESTS/ESTRO/ESR/ESTI/EFOMP-Statement, ESTI-Empfehlungen 2026 | Autor:innen; European Journal of Cardio-Thoracic Surgery, European Radiology | Lizenz der Artikel nicht geprüft (Abruf über PubMed Central) |
+| Nur in `docs/screening/`: NHS England Lung Cancer Screening Programme | NHS England | Open Government Licence v3.0, laut Nutzungsbedingungen von NHS England (gelesen 2026-12-20). Vermerk: Contains public sector information licensed under the Open Government Licence v3.0. |
+| Nur in `docs/screening/`: Ratsempfehlung 2022/C 473/01 | Rat der Europäischen Union (EUR-Lex) | Weiterverwendung von EU-Dokumenten mit Quellenangabe erlaubt (Beschluss 2011/833/EU); nicht im Einzelnen geprüft |
+| LuKrFrühErkV, StrlSchG, StrlSchV, SGB V (nur `docs/screening/`) | Bund | amtliche Werke nach § 5 Abs. 1 UrhG, kein Urheberrechtsschutz |
+| BPMN-Modell und Quellenlisten des Pfad-Repositorys (nur `docs/screening/`) | Forschungsgruppe Digital Health, TU Dresden | eigenes Projekt |
 | Expert:innen-Erhebung MiHUB | Beitragende der Erhebung | eigene Projektinhalte, keine fremde Quelle; Beiträge erfolgen laut `templates/README.md` unter CC BY 4.0. Ob die Zustimmung der Beitragenden dokumentiert ist, wurde nicht geprüft |
 
 Zitierweise der S3-Leitlinie Lungenkarzinom: Leitlinienprogramm Onkologie (Deutsche
@@ -437,6 +452,9 @@ Quellen der Rechteangaben (gelesen 2026-11-28):
 - RKI, Epidemiologisches Bulletin 4/2026, Impressum:
   https://www.rki.de/DE/Aktuelles/Publikationen/Epidemiologisches-Bulletin/2026/04_26.pdf?__blob=publicationFile
 - Lizenztext CC BY 4.0: https://creativecommons.org/licenses/by/4.0/deed.de
+- NHS England, Terms and conditions, Abschnitt Copyright (gelesen 2026-12-20):
+  https://www.england.nhs.uk/terms-and-conditions/ ; Open Government Licence v3.0:
+  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 - UrhG § 51, § 62, § 63: https://www.gesetze-im-internet.de/urhg/__51.html
 
 ## 3 Messinstrumente und Klassifikationen, die nur genannt werden
