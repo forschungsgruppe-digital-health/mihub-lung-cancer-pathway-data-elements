@@ -25,8 +25,12 @@ value_set:
   - system: icf
     code: b280
     display: Schmerz
-  notes: 'ICF-Codes sind nicht verifizierbar: ICF (BfArM) ist auf dem MII TermServ nicht verfügbar (Stand
-    2026-10-13); Codes gemäß ICF-Browser belassen.'
+  - system: snomed-ct
+    code: '1284857008'
+    display: Numeric Pain Rating Scale score
+  notes: ICF am MII TermServ vorhanden (BfArM-ICF 2005, Code per $lookup bestätigt, ohne Anzeigetext;
+    Stand 2026-12-20), nicht auf tx.fhir.de; an tx.fhir.org ICF 2017a (nur englisch); deutsche Bezeichnung
+    gemäß ICF-Browser.
 standard_mappings:
 - standard: other
   profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Observation_Pain_Scale_Score
@@ -139,9 +143,12 @@ provenance:
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
+      (Tiefenprüfung): SNOMED CT 1284857008 Numeric Pain Rating Scale score ergänzt (MII TermServ und
+      tx.fhir.de; Bindung required bleibt); ICF-Hinweis auf tx.fhir.org aktualisiert; ICF-Hinweis berichtigt
+      (ICF liegt am MII TermServ vor, Validierung gegen Primärquellen)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -177,6 +184,12 @@ provenance:
     scope: standard_mappings
     result: 3 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.codings, value_set.notes
+    result: 1 Code ergänzt, ICF-Hinweis aktualisiert; ICF-Hinweis berichtigt
+    report: docs/audit-log.md §21
 issues:
 - 'Erfassungsmodus kennzeichnen: Selbsteinschätzung (S3-LL Palliativmedizin 3.0, Kap. 10.2, Empf. 10.1,
   EK) vs. Fremdeinschätzung durch Angehörige oder Personal (Empf. 10.2, EK), z. B. über Observation.performer

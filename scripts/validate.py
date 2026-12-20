@@ -18,6 +18,14 @@ Zusätzlich zur Schema-Prüfung (Konsistenz über Dateien hinweg):
   - `related_elements[].target` ist die vollständige `id` eines existierenden Datenelements (keine Selbstreferenz)
   - Formate laut Schema (`date`, `uuid`) werden geprüft
   - `iso13972_metadata.language` enthält `en` nur, wenn die englischen Inhalte gepflegt sind
+  - Teil-Ganzes (`hasPart`/`isPartOf`) und Ober-/Unterbegriff (`generalizes`/`specializes`) stehen in
+    beiden Elementen (docs/methodology.md §3.2); eine fehlende Gegenrichtung ist ein Fehler, außer bei den
+    in RECIPROCITY_PENDING genannten, offen dokumentierten Fällen (dort nur ein Hinweis)
+
+Nur Hinweise (kein Fehler, Exit-Code unverändert):
+  - Zyklen über `dependsOn` (A -> B -> A); Semantik von dependsOn offen (Issue #21)
+  - lokaler Code (`system: local-no-standard-binding`) bei `value_set.standard_binding_status` ungleich
+    `no-standard-found` (Regel für gemischte Wertebereiche offen, Issue #23)
 """
 from __future__ import annotations
 
@@ -77,6 +85,20 @@ def validate_file(validator: Draft202012Validator, path: Path) -> list[str]:
 
 PHASE_DIRS = {"followup": "follow-up", "primarycare": "primary-care"}
 
+# Beziehungen, die in beiden Elementen gepflegt werden müssen (docs/methodology.md §3.2)
+INVERSE_RELATION = {"hasPart": "isPartOf", "isPartOf": "hasPart",
+                    "generalizes": "specializes", "specializes": "generalizes"}
+# Bekannte, offen dokumentierte Fälle ohne Gegenrichtung (Quelle, Relation, Ziel) mit Grund.
+# Sie werden nur als Hinweis gemeldet; nach der Klärung den Eintrag entfernen.
+RECIPROCITY_PENDING = {
+    ("mihub.lung.primarycare.currentTumorStatus.v0.1", "generalizes",
+     "mihub.lung.followup.recurrenceOrSecondPrimary.v0.1"):
+        "Gegenrichtung erst nach der Entscheidung zu Issue #31 (docs/audit-log.md §21)",
+    ("mihub.lung.primarycare.tumorBoardDecision.v0.1", "hasPart",
+     "mihub.lung.followup.curativeRecurrencePotential.v0.1"):
+        "Ziel führt dependsOn auf die Quelle; offen, ob isPartOf das dependsOn ersetzt (docs/audit-log.md §21)",
+}
+
 
 def load_doc(path: Path) -> dict | None:
     try:
@@ -101,6 +123,71 @@ def catalog_index() -> dict[str, dict]:
 # definition_en zählt mit, sobald das Schema das Feld kennt.
 def english_fields(schema: dict) -> list[str]:
     return [f for f in ("label_en", "definition_en") if f in (schema.get("properties") or {})]
+
+
+def reciprocity_messages(doc: dict | None, all_docs: dict[str, dict]) -> tuple[list[str], list[str]]:
+    """Fehlende Gegenrichtung von hasPart/isPartOf und generalizes/specializes: (Fehler, Hinweise)."""
+    errs: list[str] = []
+    notes: list[str] = []
+    if not doc:
+        return errs, notes
+    eid = str(doc.get("id", ""))
+    for i, r in enumerate(doc.get("related_elements") or []):
+        rel, t = (r or {}).get("relation"), str((r or {}).get("target", ""))
+        inv = INVERSE_RELATION.get(rel)
+        target = all_docs.get(t)
+        if not inv or not target or t == eid:
+            continue
+        back = [x for x in (target.get("related_elements") or [])
+                if isinstance(x, dict) and str(x.get("target", "")) == eid and x.get("relation") == inv]
+        if back:
+            continue
+        msg = (f"related_elements.{i}: {rel} '{t}' ohne Gegenrichtung "
+               f"(im Ziel fehlt {inv} '{eid}'; docs/methodology.md §3.2)")
+        reason = RECIPROCITY_PENDING.get((eid, rel, t))
+        if reason:
+            notes.append(f"{msg} – offen: {reason}")
+        else:
+            errs.append(msg)
+    return errs, notes
+
+
+def binding_notes(doc: dict | None) -> list[str]:
+    """Hinweis: lokaler Code bei einem Bindungsstatus ungleich no-standard-found (Issue #23)."""
+    notes: list[str] = []
+    if not isinstance(doc, dict) or not isinstance(doc.get("value_set"), dict):
+        return notes
+    vs = doc["value_set"]
+    status = vs.get("standard_binding_status")
+    for c in vs.get("codings") or []:
+        if isinstance(c, dict) and c.get("system") == "local-no-standard-binding" and status != "no-standard-found":
+            notes.append(f"lokaler Code {c.get('code')} bei standard_binding_status={status} "
+                         f"(Schema value_set.codings[].system; Issue #23)")
+    return notes
+
+
+def depends_on_cycles(all_docs: dict[str, dict]) -> list[list[str]]:
+    """Einfache Zyklen über dependsOn (id -> target), je Zyklus einmal, beginnend beim kleinsten Knoten."""
+    graph: dict[str, list[str]] = {}
+    for eid, d in all_docs.items():
+        for r in (d.get("related_elements") or []) if isinstance(d, dict) else []:
+            if isinstance(r, dict) and r.get("relation") == "dependsOn":
+                t = str(r.get("target", ""))
+                if t in all_docs and t != eid:
+                    graph.setdefault(eid, []).append(t)
+    nodes = sorted(graph)
+    order = {n: i for i, n in enumerate(nodes)}
+    cycles: list[list[str]] = []
+    for start in nodes:
+        stack = [(start, [start])]
+        while stack:
+            node, path = stack.pop()
+            for nxt in sorted(set(graph.get(node, [])), reverse=True):
+                if nxt == start:
+                    cycles.append(path + [start])
+                elif nxt in order and order[nxt] > order[start] and nxt not in path:
+                    stack.append((nxt, path + [nxt]))
+    return sorted(cycles)
 
 
 def consistency_errors(path: Path, doc: dict | None, known_ids: set[str], en_fields: list[str]) -> list[str]:
@@ -179,9 +266,17 @@ def main(argv: list[str]) -> int:
                 if d.get("id") not in seen[(key, str(d[key]))]:
                     seen[(key, str(d[key]))].append(str(d.get("id")))
     dup = {k: v for k, v in seen.items() if len(v) > 1}
+    # Gegenrichtung: geprüfte Dateien gehen den Elementen unter elements/ mit gleicher id vor
+    all_docs = dict(index)
+    all_docs.update({str(d["id"]): d for d in docs.values() if d and d.get("id")})
     failed = 0
     for f in files:
         errors = validate_file(validator, f) + consistency_errors(f, docs.get(f), known_ids, english_fields(schema))
+        try:
+            rec_errs, rec_notes = reciprocity_messages(docs.get(f), all_docs)
+        except (AttributeError, TypeError) as e:
+            rec_errs, rec_notes = [f"Prüfung der Gegenrichtung abgebrochen (Struktur ungültig): {type(e).__name__}: {e}"], []
+        errors += rec_errs
         d = docs.get(f) or {}
         for key in ("id", "name", "uuid"):
             if d.get(key) and (key, str(d[key])) in dup:
@@ -193,6 +288,14 @@ def main(argv: list[str]) -> int:
                 print(f"      - {err}")
         else:
             print(f"OK    {rel(f)}")
+        for note in rec_notes + binding_notes(docs.get(f)):
+            print(f"      Hinweis: {note}")
+    # dependsOn-Zyklen: nur Hinweis, bis die Semantik entschieden ist (Issue #21); nur Zyklen mit geprüften Dateien
+    checked = {str(d["id"]) for d in docs.values() if d and d.get("id")}
+    for cyc in depends_on_cycles(all_docs):
+        if checked.intersection(cyc):
+            names = [str(all_docs[c].get("name") or c) for c in cyc]
+            print(f"Hinweis: dependsOn-Zyklus {' -> '.join(names)} (Semantik offen, Issue #21)")
     print(f"\nValidiert: {len(files)} · OK: {len(files) - failed} · FAIL: {failed}")
     return 1 if failed else 0
 

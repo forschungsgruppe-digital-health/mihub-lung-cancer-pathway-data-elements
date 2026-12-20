@@ -87,4 +87,4 @@ vertraulich behandelt. Zweckbestimmung/Haftung: [`DISCLAIMER.md`](DISCLAIMER.md)
 
 ## Bei Fragen
 
-→ Issue „❓ Frage" oder Direktkontakt MI-Lead via [`.github/CODEOWNERS`](.github/CODEOWNERS).
+→ Issue „❓ Frage". Ein Direktkontakt über `.github/CODEOWNERS` folgt, sobald die Reviewer-Teams angelegt sind (Issue #26).

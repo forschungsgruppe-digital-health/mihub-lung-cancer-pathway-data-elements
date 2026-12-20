@@ -30,8 +30,8 @@ standard_mappings:
   notes: 'Kein nationales Profil für einen strukturierten Verlaufsplan gefunden: MII KDS Onkologie 2026.0.3
     führt als CarePlan nur die Tumorkonferenz (mii-pr-onko-tumorkonferenz), oBDS 3.1.0 hat kein Feld.
     Das boolesche Element ist wahr, wenn ein CarePlan mit passender category (z. B. SNOMED CT 736252007
-    Cancer care plan) vorliegt. Pfad gemeinsam mit dem generalisierenden Element structuredFollowUpPlan
-    festlegen (dort CarePlan.intent=''plan'').'
+    Cancer care plan) vorliegt. Gleiches Muster wie structuredFollowUpPlan (CarePlan.intent = plan, category
+    736252007); Unterscheidung über Anlass und Stadium (Empf. 16.2 statt 16.1).'
 care_process:
   trigger: Beginn der Systemtherapie im Stadium IVA/B; Aktualisierung bei Linienwechsel
   frequency_pattern: per-line
@@ -93,9 +93,11 @@ provenance:
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
       liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03)'
+      Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): Beziehung specializes structuredFollowUpPlan gestrichen
+      (Verlaufsplan ist kein Sonderfall des Nachsorgeplans); Mapping-Notiz aktualisiert; offener Punkt
+      zur Rolle des KDL-Codings SD150101 ergänzt (Issue #20)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -131,8 +133,18 @@ provenance:
     scope: standard_mappings
     result: 1 korrigiert
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: related_elements, standard_mappings
+    result: 1 Beziehung gestrichen, Mapping-Notiz aktualisiert
+    report: docs/audit-log.md §21
+issues:
+- 'Offen: KDL SD150101 „Follow up-Bogen“ bezeichnet laut KDL-Definition ein Formular zur Erfassung der
+  Verlaufskontrolle nach Abschluss der Behandlung, nicht den Verlaufsplan selbst; nach Katalogkonvention
+  (audit-log §6) steht KDL für die Dokumentebene (DocumentReference.type bzw. Composition.type). KDL nur
+  behalten, wenn der Plan als Dokument abgelegt wird; katalogweite Entscheidung zur Rolle der KDL-Codings
+  siehe Issue #20 (wie structuredFollowUpPlan).'
 related_elements:
-- relation: specializes
-  target: mihub.lung.followup.structuredFollowUpPlan.v0.2
 - relation: dependsOn
   target: mihub.lung.surveillance.therapyLineNumber.v0.1

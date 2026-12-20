@@ -50,11 +50,13 @@ standard_mappings:
   notes: 'MII KDS Dokument 2026.0.1 (stabil). type.coding ist nach system gesliced (KDL/LNC/SCT/XDS, je
     0..1, jeweils REQUIRED gebunden). KDL (http://dvmd.de/fhir/ValueSet/kdl): VL040309 Behandlungsplan.
     LNC an http://hl7.org/fhir/ValueSet/c80-doc-typecodes: 18776-5 fehlt in der R4-Fassung 4.0.1, enthalten
-    sind 56447-6 Plan of care note und 74156-1 Oncology treatment plan and summary Document. SCT an https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-sct-dokument-typ
-    (Nachfahren von 229059009 |Report|): Für den Element-Code 734163000 Care plan (record artifact), Parent
-    184216000 Patient record type, ist die Zugehörigkeit nicht belegt (siehe Issue). Dazu type.coding:XDS
-    (IHE-D typeCode) und category.coding:XDS (IHE-D classCode, z. B. PLA Planungsdokument). Strukturierte
-    Therapieziele und Maßnahmen laufen weiter über CarePlan (fhir-r4-base-Eintrag).'
+    sind 56447-6 Plan of care note (in LOINC veraltet, nicht verwenden) und 74156-1 Oncology Plan of Care
+    and Summary Note. SCT an https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-sct-dokument-typ
+    (Nachfahren von 229059009 |Report|): Der Element-Code 734163000 Care plan (record artifact) liegt
+    unter 184216000 Patient record type bzw. 307851007, nicht unter 229059009 ($subsumes am MII TermServ:
+    not-subsumed, 2026-12-20); im SCT-Slice daher keinen SNOMED-Code führen. Dazu type.coding:XDS (IHE-D
+    typeCode) und category.coding:XDS (IHE-D classCode, z. B. PLA Planungsdokument). Strukturierte Therapieziele
+    und Maßnahmen laufen weiter über CarePlan (fhir-r4-base-Eintrag).'
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
   resource: CarePlan
@@ -160,9 +162,11 @@ provenance:
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
       liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03)'
+      Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): veralteten LOINC-Kandidaten 56447-6 gekennzeichnet;
+      SNOMED-Teil des offenen Punkts zum Dokumenttyp geschlossen (734163000 nicht unter 229059009; SNOMED-Code
+      im Dokumenttyp weglassen)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -198,16 +202,22 @@ provenance:
     scope: standard_mappings
     result: 1 ergänzt, 1 korrigiert
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: standard_mappings, issues
+    result: Mapping-Notiz und offener Punkt berichtigt; SNOMED-Frage geschlossen
+    report: docs/audit-log.md §21
 issues:
 - 'Dokumenttyp-Codes für treatmentDecisionDocumentation festlegen. MII Dokument nimmt im LOINC-Slice nur
-  Codes aus c80-doc-typecodes an. 18776-5 steht in R4 4.0.1 nicht darin; Kandidaten sind 56447-6 Plan
-  of care note oder 74156-1 Oncology treatment plan and summary Document. Im SNOMED-Slice sind nur Nachfahren
-  von 229059009 Report zulässig. Für den Element-Code 734163000 Care plan (record artifact), Parent 184216000
-  Patient record type, ist das nicht belegt; per $validate-code prüfen, sonst den SNOMED-Code dort weglassen.
-  Die ePA (MHD) verlangt IHE-D-Codes in type und category, daher die Abbildung von KDL VL040309 festlegen.
-  Kandidaten aus IHE-D: classCode PLA Planungsdokument; typeCode z. B. ONKO Onkologische Dokumente oder
-  FPRO Therapiedokumentation (laut IHE-D-Definition für die Durchführung von Therapien, daher nur bedingt
-  passend).'
+  Codes aus c80-doc-typecodes an. 18776-5 steht in R4 4.0.1 nicht darin; Kandidat ist 74156-1 Oncology
+  Plan of Care and Summary Note; 56447-6 steht zwar in c80-doc-typecodes, ist in LOINC aber veraltet (deprecated)
+  und nicht zu verwenden. Im SNOMED-Slice sind nur Nachfahren von 229059009 Report zulässig. Geklärt (2026-12-20):
+  734163000 Care plan (record artifact) liegt unter 184216000/307851007, nicht unter 229059009 ($subsumes
+  am MII TermServ: not-subsumed); den SNOMED-Code im Dokumenttyp weglassen. Die ePA (MHD) verlangt IHE-D-Codes
+  in type und category, daher die Abbildung von KDL VL040309 festlegen. Kandidaten aus IHE-D: classCode
+  PLA Planungsdokument; typeCode z. B. ONKO Onkologische Dokumente oder FPRO Therapiedokumentation (laut
+  IHE-D-Definition für die Durchführung von Therapien, daher nur bedingt passend).'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.palliative.advanceCarePlanning.v0.1

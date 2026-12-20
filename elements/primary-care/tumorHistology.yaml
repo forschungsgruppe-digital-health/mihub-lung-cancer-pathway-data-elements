@@ -39,6 +39,8 @@ value_set:
   - system: kdl
     code: PT080102
     display: Histologiebefund
+  notes: Die ICD-O-3-Codes sind Beispiele; jede ICD-O-3-Morphologie laut Pathologiebefund ist zulässig.
+    SNOMED CT 911750741000004104, LOINC 59847-4 und KDL PT080102 sind Element- bzw. Dokumentcodes.
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -136,9 +138,11 @@ provenance:
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026)
       abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
-      vor)'
+      vor); 2026-12-20 (Tiefenprüfung): value_set.notes (ICD-O-3-Codes als Beispiele, Element-/Dokumentcodes)
+      ergänzt; dependsOn molecularResistanceFinding entfernt (Rebiopsie mit Transformation steht in instruction_de);
+      Gegenrichtung der Beziehung ergänzt (isPartOf diagnosticReportDocument)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17
+      §16; docs/audit-log.md §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -174,6 +178,12 @@ provenance:
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.notes, related_elements
+    result: Werteliste erläutert; Beziehung berichtigt; Gegenrichtung ergänzt
+    report: docs/audit-log.md §21
 issues:
 - 'Das Profil mii-pr-onko-histologie-icdo3 verlangt eine Probenreferenz (Observation.specimen 1..1 auf
   mii-pr-onko-specimen), die in der Hausarztpraxis meist fehlt; Observation.code lässt nur LOINC 59847-4
@@ -182,5 +192,5 @@ issues:
 related_elements:
 - relation: isPartOf
   target: mihub.lung.primarycare.cancerDiagnosis.v0.1
-- relation: dependsOn
-  target: mihub.lung.surveillance.molecularResistanceFinding.v0.2
+- relation: isPartOf
+  target: mihub.lung.primarycare.diagnosticReportDocument.v0.1

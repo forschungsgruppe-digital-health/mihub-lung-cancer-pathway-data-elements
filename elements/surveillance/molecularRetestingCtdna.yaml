@@ -8,12 +8,15 @@ phase: surveillance
 tumor_entity:
 - NSCLC
 - SCLC
-category: laborbefund
+category: prozedur
 datatype: CodeableConcept
 cardinality: 0..*
 value_set:
   binding_strength: extensible
   standard_binding_status: mapped
+  notes: Die drei Codes bezeichnen Test (405825005) bzw. Befund- und Dokumentklasse (107453-3, KDL PT130102),
+    keinen Antwortwert; sie sind nur Element- bzw. Zusatz-Codings. Welcher Wert erfasst wird, ist offen
+    (siehe offener Punkt).
   codings:
   - system: loinc
     code: 107453-3
@@ -57,13 +60,14 @@ standard_mappings:
     auf das Profil genomic-study (Procedure).
 instruction_de: Gewebe-Rebiopsie einer progredienten Manifestation bevorzugen (höhere Sensitivität; erfasst
   auch eine SCLC-Transformation). Liquid Biopsy (NGS-Panel an ctDNA) ergänzend bei negativer oder klinisch
-  nicht vertretbarer Biopsie bzw. als Alternative; bei negativer Liquid Biopsy Gewebeentnahme anstreben.
-  Umfassendes Panel (Mutationen, Amplifikationen inkl. MET/HER2, Fusionen).
+  nicht vertretbarer Biopsie sowie bei Verdacht auf unterschiedliche Resistenzmechanismen, bzw. als Alternative;
+  bei negativer Liquid Biopsy Gewebeentnahme anstreben. Umfassendes Panel (Mutationen, Amplifikationen
+  inkl. MET/HER2, Fusionen).
 care_process:
   trigger: bei akquirierter Resistenz/Progression unter zielgerichteter Therapie (insbesondere EGFR-,
     ALK-, ROS1-, RET-TKI), vor Wechsel der Systemtherapie; Zeitpunkt eher klinisch als nach RECIST
   frequency_pattern: ad-hoc
-  responsible_role: Onkologe / Pathologie / Molekularpathologie
+  responsible_role: Onkolog:in / Pathologie / Molekularpathologie
 evidence:
   guideline_references:
   - source: OCP Lung (AU)
@@ -80,8 +84,19 @@ evidence:
   - source: S3-LL Lungenkarzinom
     version: 5.1 (Juli 2026, AWMF 020-007OL)
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
-    section: Kap. 6.6.10 Empf. 6.65 und 6.66 (geprüft 2026); vgl. Tab. 36 (Kap. 8.6.4.2), Empf. 8.127
-      (ALK) und 8.136 (ROS1)
+    section: 'Kap. 6.6.10 Empf. 6.65 (geprüft 2026): Gewinnung von Tumorzellmaterial zur umfassenden Testung
+      auf Resistenzmechanismen bei akquirierter Resistenz (EGFR, ALK, ROS1, RET)'
+    recommendation_grade: EK
+    evidence_level: n/a
+    quote: sollte eine Gewinnung von Tumorzellmaterial zur umfassenden Testung auf Resistenzmechanismen
+      durchgeführt werden
+    accessed: '2026-12-20'
+    locator: Kap. 6.6.10, Empf. 6.65 (EK, geprüft 2026, Starker Konsens), S. 177
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: Kap. 6.6.10 Empf. 6.66 (geprüft 2026); vgl. Tab. 36 (Kap. 8.6.4.2), Empf. 8.127 (ALK) und
+      8.136 (ROS1)
     recommendation_grade: EK
     evidence_level: n/a
     quote: Bei akquirierter TKI-Resistenz und negativer Biopsie oder klinisch nicht vertretbarer Biopsie
@@ -138,9 +153,14 @@ provenance:
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
+      (Tiefenprüfung): category laborbefund → prozedur, value_set.notes, offener Punkt zum Wert; hasPart
+      molecularResistanceFinding (Regel Ergebnis isPartOf Untersuchung); Empf. 6.65 als eigene Fundstelle,
+      bestehende Fundstelle auf Empf. 6.66 beschränkt; Ausfüllhilfe um die Liquid Biopsy bei Verdacht
+      auf unterschiedliche Resistenzmechanismen ergänzt; Rollenbezeichnung vereinheitlicht (geschlechtsneutrale
+      Form)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -176,7 +196,25 @@ provenance:
     scope: standard_mappings
     result: 3 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: category, value_set.notes, issues, related_elements, evidence.guideline_references, instruction_de,
+      care_process.responsible_role
+    result: Kategorie, Notiz, 1 offener Punkt; 1 Beziehung, 1 Fundstelle mit wörtlichem Zitat, Ausfüllhilfe
+      ergänzt; Rollenname vereinheitlicht
+    report: docs/audit-log.md §21
 issues:
 - 'tumor_entity SCLC prüfen: Molekulares Retesting bei Progression unter zielgerichteter Therapie betrifft
   das NSCLC (EGFR/ALK/ROS1/RET). Die SCLC-Transformation EGFR-mutierter NSCLC wird leitliniengemäß im
   NSCLC-Kontext behandelt (Onkopedia SCLC Kap. 2.5).'
+- 'Wert von molecularRetestingCtdna festlegen: Keiner der Codes benennt das untersuchte Material; Gewebe-Rebiopsie
+  und Liquid Biopsy sind nicht unterscheidbar, die Mapping-Pfade haben kein Ziel für einen codierten Wert.
+  Zu entscheiden: (a) Art des Materials (Gewebe-Rebiopsie / Liquid Biopsy) als CodeableConcept mit zwei
+  geprüften Werten, Pfad DiagnosticReport.specimen, oder (b) Datum der erneuten Testung (dateTime), Pfad
+  DiagnosticReport.issued. Beide Varianten sind gegenüber der veröffentlichten Fassung 0.1.0 brechend
+  (Version 0.2.0, ID v0.2, Verweise in anderen Elementen nachziehen). category wurde am 2026-12-20 an
+  iso13972_metadata.type (procedure) angeglichen.'
+related_elements:
+- relation: hasPart
+  target: mihub.lung.surveillance.molecularResistanceFinding.v0.2

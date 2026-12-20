@@ -12,16 +12,14 @@ tumor_entity:
 - SCLC
 category: mitbetreuung
 datatype: boolean
-cardinality: 0..1
+cardinality: 0..*
 value_set:
   binding_strength: preferred
   codings:
   - system: snomed-ct
-    code: '428997004'
-    display: Psychosocial counseling about cancer
-  - system: snomed-ct
     code: '309625004'
     display: Referral to psychology service
+  standard_binding_status: mapped
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -43,12 +41,15 @@ standard_mappings:
     Kontakte (nur das organspezifische mii-pr-onko-mamma-sozialdienst). Der boolesche Wert ergibt sich
     aus der Existenz einer Vermittlung; ein ausdrückliches „nein“ ist so nicht darstellbar (alternativ
     Observation.valueBoolean). Der durchgeführte Kontakt als Procedure, vgl. psychoOncologyContact (Hausarzt-Phase).
+instruction_de: Je erkanntem Bedarf ein Eintrag mit Datum. Ja = Vermittlung an eine psychoonkologische
+  Versorgung erfolgt. Nein = Bedarf festgestellt, aber nicht vermittelt, auch bei Ablehnung durch die
+  Patient:in. Ohne festgestellten Bedarf kein Eintrag.
 care_process:
   trigger: positives Distress-Screening (z. B. Distress-Thermometer) oder anderweitig erkannter psychoonkologischer
     Bedarf im strukturierten Nachsorge-/Verlaufsplan (S3-LL Lungenkarzinom 5.1 Empf. 16.1/16.2); Bedarfsprüfung
     an Schlüsselzeitpunkten wie Therapieende, Survivorship, Rezidiv (OCP Principle 4)
   frequency_pattern: ad-hoc
-  responsible_role: Onkologe / Psychoonkolog:in
+  responsible_role: Onkolog:in / Psychoonkolog:in
 evidence:
   guideline_references:
   - source: S3-LL Lungenkarzinom
@@ -129,9 +130,11 @@ provenance:
       und Mapping-Korrekturen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur
       auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe
       2026-12-03); 2026-12-20: Population zu Empf. 8.77 ergänzt (Nachprüfung gegen S3, Onkopedia, S3 Tabak
-      und DKG)'
+      und DKG); 2026-12-20 (Tiefenprüfung): Kardinalität 0..1 → 0..*, Code 428997004 (Beratung) entfernt,
+      Bedeutung von „nein“ festgelegt (im Sprung auf v0.2 enthalten); Rollenbezeichnung vereinheitlicht
+      (geschlechtsneutrale Form); standard_binding_status mapped erstmals angegeben'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19
+      §17; docs/audit-log.md §19; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -172,6 +175,13 @@ provenance:
     scope: evidence.guideline_references
     result: 1 Fundstelle präzisiert; Nummer, Grad, Seite und Zitat unverändert
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: cardinality, value_set.codings, instruction_de, care_process.responsible_role, value_set.standard_binding_status
+    result: Code der Beratung entfernt, Kardinalität und Ausfüllhilfe ergänzt; Rollenname vereinheitlicht;
+      Bindungsstatus angegeben
+    report: docs/audit-log.md §21
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.distressThermometerScore.v0.2

@@ -47,7 +47,11 @@ standard_mappings:
   path: DocumentReference.type.coding:KDL = SD150103 (Tumorkonferenzprotokoll); DocumentReference.content.attachment
   notes: Für das Beschlussdokument (Protokoll); Modul Dokument 2026.0.1.
 - standard: fhir-r4-base
-  resource: CarePlan / DocumentReference
+  resource: CarePlan
+  path: CarePlan.description; CarePlan.note
+- standard: fhir-r4-base
+  resource: DocumentReference
+  path: DocumentReference.type; DocumentReference.content.attachment
 care_process:
   trigger: nach jeder Tumorkonferenz
   frequency_pattern: ad-hoc
@@ -84,8 +88,7 @@ evidence:
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
     section: 'Kap. 17: Empf. 17.1 (jeder neu diagnostizierte Pat. im Thorax-Onkologischen Tumorboard;
       QI 5), Empf. 17.2 (leitlinienorientierte Entscheidungen, Abweichungen im Tumorboardprotokoll begründen
-      und dokumentieren); Empf. 8.26 (Operabilität inkl. Resektabilität im Tumorboard festlegen, NSCLC
-      II/III)'
+      und dokumentieren)'
     recommendation_grade: EK
     evidence_level: n/a
     quote: Jeder neu diagnostizierte Patient mit Lungenkarzinom soll in einem Thorax-Onko- … Die im Thorax-Onkologischen
@@ -93,6 +96,18 @@ evidence:
       begründet und dokumentiert werden.
     accessed: '2026-10-15'
     locator: Kap. 17, Empf. 17.1 und 17.2, S. 501
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: 'Kap. 8.5.1, Empf. 8.26 (EK, neu 2026, Starker Konsens): NSCLC, klinisches Stadium II/III
+      – Operabilität einschließlich chirurgisch-technischer Resektabilität im Thorax-Onkologischen Tumorboard
+      festlegen und dokumentieren'
+    recommendation_grade: EK
+    evidence_level: n/a
+    quote: im Konsens die Operabilität festgelegt und dokumentiert werden. Diese umfasst … die chirurgisch-technische
+      Resektabilität
+    accessed: '2026-12-20'
+    locator: Kap. 8.5.1, Empf. 8.26, S. 233
   - source: OCP Lung (AU)
     version: 2nd ed. 2021 (Update 07/2025)
     url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
@@ -135,9 +150,10 @@ provenance:
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026)
       abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
-      vor)'
+      vor); 2026-12-20 (Tiefenprüfung): Empf. 8.26 als eigene Fundstelle mit Seite und Zitat (Kap. 8.5.1,
+      S. 233); FHIR-R4-Mapping in je eine Ressource mit Pfad aufgeteilt'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17
+      §16; docs/audit-log.md §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -173,6 +189,12 @@ provenance:
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: evidence.guideline_references, standard_mappings
+    result: Fundstelle zu Empf. 8.26 ergänzt; Mapping-Pfade ergänzt
+    report: docs/audit-log.md §21
 issues:
 - 'Das Element ist als Freitext (datatype text) definiert; das nationale Profil mii-pr-onko-tumorkonferenz
   und oBDS 18/19 verlangen kodierte Angaben (Konferenztyp, Therapieempfehlung nach oBDS-Codes, Abweichung

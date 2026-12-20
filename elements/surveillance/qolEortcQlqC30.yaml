@@ -17,19 +17,16 @@ value_set:
   binding_strength: preferred
   codings:
   - system: snomed-ct
-    code: '273446001'
-    display: European Organisation for Research and Treatment of Cancer - Quality of Life questionnaire
-  - system: snomed-ct
     code: '709503007'
     display: Assessment of quality of life
   standard_binding_status: mapped
   notes: 'Kein LOINC- oder SNOMED-CT-Code für den Score der QLQ-C30-Globalskala (QL2): LOINC 2.83 enthält
     keine EORTC-QLQ-C30-Inhalte (TermServ-Expand ''QLQ-C30'' ohne Treffer, 2026-10-14); SNOMED CT bietet
     nur 273446001 (assessment scale, Instrument) und das generische 709503007 (procedure, Erhebungsakt).
-    Die vorhandenen Codings bezeichnen daher Instrument bzw. Erhebungsakt, nicht den Messwert. National
-    definiert das MII-KDS-Modul PRO (Paket de.medizininformatikinitiative.kerndatensatz.pros 2026.7.0)
-    den Score-Code eortc-qlq-c30-ql ''EORTC QLQ-C30 Global Health Status / Quality of Life Score'' (CodeSystem
-    https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/CodeSystem/mii-cs-pro-score-catalogue;
+    Das verbleibende Coding 709503007 bezeichnet daher den Erhebungsakt, nicht den Messwert; 273446001
+    steht als Instrumentenangabe im Mapping unter Observation.method. National definiert das MII-KDS-Modul
+    PRO (Paket de.medizininformatikinitiative.kerndatensatz.pros 2026.7.0) den Score-Code eortc-qlq-c30-ql
+    ''EORTC QLQ-C30 Global Health Status / Quality of Life Score'' (CodeSystem https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/CodeSystem/mii-cs-pro-score-catalogue;
     ObservationDefinition mii-obsdef-pro-eortc-qlq-c30-ql: Einheit {score}, decimalPrecision 2); auf dem
     MII TermServ am 2026-10-14 nicht auflösbar. Aufnahme als Coding bzw. Mapping prüfen.'
 standard_mappings:
@@ -37,7 +34,7 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-score-instance
   resource: Observation
   path: Observation.valueQuantity ({score}); Observation.code = eortc-qlq-c30-ql; Observation.derivedFrom
-    -> QuestionnaireResponse
+    -> QuestionnaireResponse; Observation.method = SNOMED CT 273446001
   notes: 'MII KDS PRO 2026.7.0 (MII_PR_PRO_Score_Instance). value[x] erlaubt Quantity, CodeableConcept
     oder string; der Score kommt als valueQuantity mit UCUM {score} und passt zu datatype decimal und
     unit {score} des Elements (ObservationDefinition mii-obsdef-pro-eortc-qlq-c30-ql: Einheit {score},
@@ -45,7 +42,8 @@ standard_mappings:
     eortc-qlq-c30-ql ''EORTC QLQ-C30 Global Health Status / Quality of Life Score''. Die Antworten als
     QuestionnaireResponse (mii-pr-pro-questionnaire-response) zum Fragebogen https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/Questionnaire/mii-qst-pro-eortc-qlq-c30
     (QLQ-C30 Version 3.0, Status active, Copyright EORTC Quality of Life Group), verknüpft über derivedFrom;
-    category survey (MII-Beispiel).'
+    category survey (MII-Beispiel). Das Instrument als Observation.method = SNOMED CT 273446001 (European
+    Organisation for Research and Treatment of Cancer - Quality of Life questionnaire), nicht als Element-Code.'
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
   resource: Observation
@@ -140,9 +138,11 @@ provenance:
     change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): datatype integer → decimal. Zudem
       Leitlinien-Resync, Terminologie- und Mapping-Korrekturen; 2026-11-28: Sprachangabe korrigiert (language:
       [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert
-      (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+      (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): Instrument-Code 273446001
+      aus value_set.codings entfernt und im MII-PRO-Mapping als Observation.method geführt (preferred,
+      nicht brechend); Beziehung specializes qualityOfLifeScore (Gegenrichtung zu generalizes)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -178,6 +178,12 @@ provenance:
     scope: standard_mappings
     result: 2 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.codings, value_set.notes, standard_mappings, related_elements
+    result: 1 Coding ins Mapping verschoben, Notiz angepasst, 1 Beziehung
+    report: docs/audit-log.md §21
 issues:
 - 'Instrumentenwahl, Trigger und Frequenz sind nicht leitliniengestützt: Keine eingeschlossene Leitlinie
   empfiehlt den EORTC QLQ-C30 (Globalskala) für die Routine-Verlaufskontrolle. ''In jeder Linie, bei Restaging''
@@ -185,3 +191,6 @@ issues:
   alle 6–9 Wochen nach S3 Empf. 16.9 koppelbar) und sollten als MiHUB-Festlegung gekennzeichnet werden.
   Zusätzlich die Lizenz klären: Laut Scoring Manual (2001) darf der QLQ-C30 nur mit vorheriger schriftlicher
   Zustimmung des EORTC Data Center genutzt werden (aktuelle Lizenzbedingungen UNSICHER).'
+related_elements:
+- relation: specializes
+  target: mihub.lung.palliative.qualityOfLifeScore.v0.1

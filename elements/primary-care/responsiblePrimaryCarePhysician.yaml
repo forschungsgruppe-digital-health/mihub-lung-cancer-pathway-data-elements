@@ -25,6 +25,7 @@ standard_mappings:
   notes: MII KDS Person, seit 2026 im Paket de.medizininformatikinitiative.kerndatensatz.base (2026.0.1;
     letzte Einzelversion person 2025.0.1). Patient.generalPractitioner ist im MII-Profil nicht ausgeprägt
     (kein Must-Support); Pfad aus dem FHIR-Basistyp.
+instruction_de: Führendes Element für die zuständige Hausarztpraxis; Kontaktdaten stehen in coTreatingProviderContact.
 care_process:
   trigger: Aufnahme; Wechsel der Hausarztpraxis
   frequency_pattern: once (Update ad-hoc)
@@ -37,6 +38,10 @@ care_process:
   - system: pvs
     actor_role: Hausärzt:in
     usage_type: read
+    sector: ambulant
+  - system: pvs
+    actor_role: Hausärzt:in
+    usage_type: capture
     sector: ambulant
   - system: epa
     actor_role: Patient:in
@@ -98,9 +103,10 @@ provenance:
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
       liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03)'
+      Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): Hinweis zum führenden Element (instruction_de)
+      und Datenfluss PVS/Hausärzt:in (capture) ergänzt'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -136,6 +142,13 @@ provenance:
     scope: standard_mappings
     result: 1 Versionsangabe ergänzt, 1 Hinweis zum Profil ergänzt (derselbe Eintrag)
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: instruction_de, care_process.data_flows
+    result: Führungsregel gegenüber coTreatingProviderContact festgehalten; Erfassung in der Hausarztpraxis
+      ergänzt
+    report: docs/audit-log.md §21
 related_elements:
 - relation: dependsOn
   target: mihub.lung.primarycare.coTreatingProviderContact.v0.1

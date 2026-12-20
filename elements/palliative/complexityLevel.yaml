@@ -13,7 +13,7 @@ tumor_entity:
 - SCLC
 category: versorgungskontext
 datatype: code
-cardinality: 1..1
+cardinality: 1..*
 value_set:
   binding_strength: example
   standard_binding_status: no-standard-found
@@ -45,8 +45,15 @@ standard_mappings:
     mCODE STU4 kennen die Komplexitätsstufe der S3-LL Palliativmedizin. Code und Wertebereich bleiben
     projekt-lokal. Die OPS-Kodes 8-982 und 8-98e bezeichnen eine Komplexbehandlung, nicht die Komplexität
     der Situation.'
-instruction_de: Hohe Komplexität → SPV-Indikation. Bewertung anhand Bedürfnissen, Belastungen Angehörige,
-  Funktionsstatus, Krankheitsphase.
+instruction_de: 'Hohe Komplexität → SPV-Indikation. Bewertung anhand Bedürfnissen, Belastungen Angehörige,
+  Funktionsstatus, Krankheitsphase. Orientierung für die Stufen (S3-LL Palliativmedizin 3.0, Kap. 5.3):
+  niedrig = wenig ausgeprägte Symptome, langsames bis mäßiges Fortschreiten, keine belastenden Begleiterkrankungen,
+  psychisch (insbesondere keine floriden psychischen Erkrankungen) und familiär stabile Lage; mittel =
+  Symptome brauchen rasche Hilfe durch erfahrene Behandelnde, sprechen aber auf kurzfristige Maßnahmen
+  an; hoch = schwer behandelbare Symptome mit wiederholtem oder dauerhaftem Bedarf an spezialisierter
+  Expertise oder starke psychische bzw. familiäre Belastung (z. B. ausgeprägte Angst, fehlende Krankheitsbewältigung);
+  kennzeichnend ist auch, dass der Behandlungsplan wegen der schwankenden Lage immer wieder angepasst
+  werden muss. Je Erhebung ein Eintrag mit Zeitpunkt.'
 care_process:
   trigger: ab Diagnose einer nicht-heilbaren Krebserkrankung, danach regelmäßig sowie bei Änderung der
     klinischen Situation (z. B. Phasenwechsel)
@@ -114,9 +121,10 @@ provenance:
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
+      (Tiefenprüfung): Kardinalität 1..1 → 1..* (wiederholte Erhebung); Kriterien der Stufen als Ausfüllhilfe'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -152,9 +160,15 @@ provenance:
     scope: standard_mappings
     result: 1 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: cardinality, instruction_de, issues
+    result: Kardinalität an die wiederholte Erhebung angeglichen, Kriterien der Stufen als Ausfüllhilfe
+    report: docs/audit-log.md §21
 issues:
 - 'KDL SD110105 (''Palliativmedizinische Komplexbehandlungsdokumentation'', KDL 2025) ist eine Dokumentklasse:
-  weder Elementkonzept noch zulässiger Wert (datatype code 1..1: low/medium/high). scripts/build-fhir-logical-models.py
+  weder Elementkonzept noch zulässiger Wert (datatype code 1..*: low/medium/high). scripts/build-fhir-logical-models.py
   übernimmt sie trotzdem als valueSet.coding neben die Werte. Katalogweit entscheiden, ob KDL-Dokumentkontext-Codes
   bei code-Elementen aus value_set.codings in notes oder ein eigenes Feld wandern (betrifft auch illnessPhase,
   palliativeCareTier und recistResponse).'

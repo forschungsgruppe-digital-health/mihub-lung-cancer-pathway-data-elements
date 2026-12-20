@@ -40,6 +40,9 @@ value_set:
   - system: ops
     code: 5-324
     display: Einfache Lobektomie und Bilobektomie der Lunge
+  - system: ops
+    code: 5-325
+    display: Erweiterte Lobektomie und Bilobektomie der Lunge
   - system: icd-10-gm
     code: Z92.4
     display: Größerer operativer Eingriff in der Eigenanamnese, anderenorts nicht klassifiziert
@@ -52,6 +55,9 @@ value_set:
   - system: ops
     code: 5-327
     display: Einfache (Pleuro-)Pneum(on)ektomie
+  - system: ops
+    code: 5-328
+    display: Erweiterte (Pleuro-)Pneum(on)ektomie
   - system: icd-10-gm
     code: Z92.6
     display: Zytostatische Chemotherapie wegen bösartiger Neubildung in der Eigenanamnese
@@ -82,8 +88,8 @@ standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
   resource: Procedure
-  path: Procedure.code.coding:ops (z. B. OPS 5-323, 5-324, 5-327) bzw. :sct (z. B. 119746007); Procedure.extension:Intention
-    = K
+  path: Procedure.code.coding:ops (z. B. OPS 5-323, 5-324, 5-325, 5-327, 5-328) bzw. :sct (z. B. 119746007);
+    Procedure.extension:Intention = K
   notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Operation); baseDefinition ist das generische MII-Prozedur-Profil
     https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure.
     extension:Intention 1..1 REQUIRED mii-vs-onko-operation-intention (K, P, D, R, S, X); performed[x]
@@ -205,6 +211,18 @@ evidence:
     quote: Konsolidierung (bis zur Krankheitsprogression) mit dem EGFR-TKI Osimertinib
     accessed: '2026-12-20'
     locator: Empf. 8.69 (EK, Starker Konsens, geprüft 2026), S. 274
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: 'Kap. 8.5.2, Empf. 8.49 (A, modifiziert 2026): adjuvant Atezolizumab, NSCLC Stadium II/III,
+      PD-L1 ≥ 50 % ohne EGFR-/ALK-Alteration, nach R0-Resektion und adjuvanter Chemotherapie; Empf. 8.50
+      (B, Evidenzlevel 1): adjuvant Pembrolizumab unabhängig vom PD-L1-Status'
+    recommendation_grade: A
+    evidence_level: ⊕⊕⊕⊕ bis ⊕⊕⊕⊝ (gilt für Empf. 8.49)
+    quote: eine adjuvante Therapie mit Atezolizumab über 1 Jahr
+    accessed: '2026-12-20'
+    locator: S3 Kap. 8.5.2, Empf. 8.49 (Empfehlungsgrad A, Starker Konsens, modifiziert 2026) und Empf.
+      8.50 (Empfehlungsgrad B), S. 254
 iso13972_metadata:
   type: procedure
   keywords:
@@ -238,9 +256,12 @@ provenance:
       abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
       vor); 2026-12-20: Wert 1255831008 (zielgerichtete Therapie) als Komponente neben einer lokalen Therapie
       ergänzt, value_set.notes angepasst, S3 Empf. 8.21, 8.46 bis 8.48 und 8.69 als Fundstellen, offener
-      Punkt zu laufender Systemtherapie (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG)'
+      Punkt zu laufender Systemtherapie (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20
+      (Tiefenprüfung): OPS 5-325 und 5-328 ergänzt (Mapping-Pfad und offener Punkt angepasst); S3-Fundstelle
+      Empf. 8.49/8.50 für die adjuvante Immuntherapie ergänzt; Gegenrichtung der Beziehung ergänzt (specializes
+      cancerTreatmentHistory)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §19
+      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -282,6 +303,13 @@ provenance:
     result: 1 Code (1255831008, wie in cancerTreatmentHistory) und 2 Fundstellen ergänzt, 1 offener Punkt
       neu, 1 erweitert
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.codings, standard_mappings, issues, evidence.guideline_references, related_elements
+    result: 2 OPS-Codes ergänzt (an MII TermServ und tx.fhir.de geprüft); Fundstelle Immuntherapie an
+      der S3-Langversion geprüft; Gegenrichtung ergänzt
+    report: docs/audit-log.md §21
 issues:
 - 'Modalitätscodes von curativeTreatmentModality auf die Onko-Profile und oBDS abbilden. Für die durchgeführte
   Therapie führen MII Onkologie und oBDS keinen eigenen Modalitätscode: Je Therapie wird eine Prozedur
@@ -290,7 +318,7 @@ issues:
   bzw. Meldungsart. Eine Therapieart-Codierung gibt es nur für Therapieempfehlungen (oBDS 19.1 Typ_Therapieempfehlung
   = MII mii-cs-onko-therapie-typ: OP, ST, CH, IM, CI …) und für die Art der systemischen Therapie (16.3);
   sie käme als Wertebereich des Elements in Frage (Radiochemotherapie = ST + CH). Vorschlag: 119746007
-  und OPS 5-323, 5-324, 5-327 → Operation; 1287742003 → Strahlentherapie; 703423002 → Strahlentherapie
+  und OPS 5-323, 5-324, 5-325, 5-327, 5-328 → Operation; 1287742003 → Strahlentherapie; 703423002 → Strahlentherapie
   (oBDS Radiochemo = RCJ) plus systemische Therapie; 367336001 → systemische Therapie, Therapieart CH
   (MII-ConceptMap mii-cm-onko-therapie-typ-sct: CH = 367336001); 870387009 → systemische Therapie, Therapieart
   IM bzw. CI (kein direkter ConceptMap-Eintrag); 1255831008 → systemische Therapie, Therapieart ZS bzw.
@@ -302,3 +330,6 @@ issues:
   Therapie (z. B. adjuvant Osimertinib über 3 Jahre, S3 Empf. 8.46, oder Konsolidierung bis zur Krankheitsprogression,
   Empf. 8.69)? Optionen: (a) ja, ab Abschluss der lokalen Therapie erfassen; (b) erst nach Ende der Systemtherapie,
   bis dahin nur systemicTherapyRegimen (surveillance).'
+related_elements:
+- relation: specializes
+  target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1

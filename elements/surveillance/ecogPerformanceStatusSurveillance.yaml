@@ -2,7 +2,7 @@ id: mihub.lung.surveillance.ecogPerformanceStatusSurveillance.v0.1
 uuid: cb09f206-ca6b-5904-a684-4a722069fb88
 name: ecogPerformanceStatusSurveillance
 label_de: ECOG Performance Status (Surveillance)
-definition_de: Funktionsstatus nach ECOG während der laufenden Systemtherapie.
+definition_de: Funktionsstatus nach ECOG (0–4) während der laufenden Systemtherapie.
 phase: surveillance
 tumor_entity:
 - NSCLC
@@ -19,6 +19,7 @@ value_set:
   - system: snomed-ct
     code: '423740007'
     display: ECOG performance status
+  standard_binding_status: mapped
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -49,12 +50,16 @@ standard_mappings:
   notes: mCODE STU4 (4.0.0). Observation.code = LOINC 89247-1 (Pattern), nicht 89262-0 wie im Element;
     value[x] ist valueInteger und passt zum datatype integer. Observation.interpretation ist REQUIRED
     an die LOINC-Antwortliste LL529-9 gebunden.
+instruction_de: 0 = uneingeschränkt aktiv; 1 = mäßig eingeschränkt, nicht bettlägerig; 2 = arbeitsunfähig,
+  meist selbstständig, weniger als 50 % bettlägerig; 3 = weitgehend unfähig, sich selbst zu versorgen,
+  mehr als 50 % bettlägerig; 4 = völlig pflegebedürftig, 100 % bettlägerig. Höher = schlechter (S3-LL
+  Lungenkarzinom 5.1, Tab. 19, S. 114).
 constraints_de: Wertebereich 0–4 (ECOG/WHO-Grad, S3-LL Lungenkarzinom 5.1, Tab. 19). Grad 5 (Tod; LOINC-Antwort
   LA9627-6 „Dead“ in der Antwortliste LL529-9) wird nicht als Messwert erfasst.
 care_process:
   trigger: vor jedem Therapiezyklus
   frequency_pattern: per-cycle
-  responsible_role: Onkologe
+  responsible_role: Onkolog:in
 evidence:
   guideline_references:
   - source: S3-LL Lungenkarzinom
@@ -133,9 +138,12 @@ provenance:
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
       Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20:
       LOINC-Antwortcodes in der Mapping-Notiz berichtigt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und
-      DKG)'
+      DKG); 2026-12-20 (Tiefenprüfung): Definition um den Wertebereich (0–4) ergänzt; Ausfüllhilfe mit
+      den Graden 0–4 nach S3 Tab. 19; Gegenrichtung der Beziehung ergänzt (specializes functionalStatus);
+      Rollenbezeichnung vereinheitlicht (geschlechtsneutrale Form); standard_binding_status mapped erstmals
+      angegeben'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19
+      §17; docs/audit-log.md §19; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -176,6 +184,15 @@ provenance:
     scope: standard_mappings
     result: falsche Prüfziffern der MII-ConceptMap gekennzeichnet, richtige Codes ergänzt
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: definition_de, instruction_de, care_process.responsible_role, related_elements, value_set.standard_binding_status
+    result: Definition ergänzt, Ausfüllhilfe ergänzt; Gegenrichtung ergänzt; Rollenname vereinheitlicht;
+      Bindungsstatus angegeben
+    report: docs/audit-log.md §21
 related_elements:
 - relation: specializes
   target: mihub.lung.followup.ecogPerformanceStatus.v0.1
+- relation: specializes
+  target: mihub.lung.palliative.functionalStatus.v0.1

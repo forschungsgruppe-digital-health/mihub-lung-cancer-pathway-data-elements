@@ -37,6 +37,9 @@ value_set:
   - system: icd-10-gm
     code: D68.9
     display: Koagulopathie, nicht näher bezeichnet
+  notes: SNOMED CT 80943009 und LOINC 8658-7 sind Elementcodes. Der Schweregrad einer Allergie und besondere
+    Konstellationen (z. B. junge Patient:innen nach Krebserkrankung) sind mit den Codes nicht abbildbar,
+    Angabe als Freitext.
 standard_mappings:
 - standard: kbv-mio
   profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Allergy_Intolerance
@@ -47,7 +50,17 @@ standard_mappings:
     im Profil ausgeschlossen (0..0). Gerinnungsstörung und weitere Warnhinweise bleiben bei Condition
     bzw. Flag. Transport im Bundle https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFDxDPE_Bundle.
 - standard: fhir-r4-base
-  resource: AllergyIntolerance / Flag / Condition
+  resource: AllergyIntolerance
+  path: AllergyIntolerance.code
+  notes: Für Allergien.
+- standard: fhir-r4-base
+  resource: Condition
+  path: Condition.code
+  notes: Für die Gerinnungsstörung.
+- standard: fhir-r4-base
+  resource: Flag
+  path: Flag.code
+  notes: Für Warnhinweise.
 care_process:
   trigger: Anamnese; bei Bekanntwerden
   frequency_pattern: ad-hoc
@@ -116,9 +129,11 @@ provenance:
     date: '2026-10-13'
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor)'
+      liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung): value_set.notes zu Elementcodes und nicht
+      abbildbaren Angaben; offener Punkt zum Allergieauslöser um Schweregrad und junge Krebsüberlebende
+      erweitert; FHIR-R4-Mapping in drei Einträge mit Pfad aufgeteilt'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -148,6 +163,12 @@ provenance:
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.notes, issues, standard_mappings
+    result: Werteliste erläutert; offener Punkt erweitert; Mapping-Pfade ergänzt
+    report: docs/audit-log.md §21
 issues:
 - 'Redundanz ''Vorliegen einer Patientenverfügung'': wird in riskFactorAndAlert (DE-036), socialSituation
   (DE-022) und advanceDirectiveDocument erfasst. Führendes Element festlegen (Vorschlag: advanceDirectiveDocument);
@@ -156,7 +177,9 @@ issues:
   (SNOMED aus KBV_VS_MIO_NFD_Allergy_Substance, ATC oder ASK); AllergyIntolerance.code ist ausgeschlossen.
   Die Element-Codes (609328004, 8658-7, Z88.9, Z91.0) sind Kategorie- bzw. Anamnesecodes und keine Substanzcodes.
   Zu entscheiden: den Allergieauslöser als eigenes Unterelement mit Substanzkodierung aufnehmen oder Allergien
-  nur als Hinweis (Condition bzw. Flag) führen.'
+  nur als Hinweis (Condition bzw. Flag) führen. Ebenso festlegen, wie der Schweregrad der Allergie („schwere
+  Allergien“ laut Definition) erfasst wird, und ob ein Wert für junge Krebsüberlebende (besondere Konstellation
+  laut Definition) nötig ist.'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.palliative.advanceDirectiveDocument.v0.1
