@@ -9,7 +9,7 @@
 **Vorgehen (KI-gestützt, Claude Code Opus 5.5):** je Thema zwei unabhängige Entwürfe (Perspektive klinische Praxis bzw.
 Standards und Katalogregeln), Bewertung und Synthese durch eine Jury, adversariale Prüfung gegen die Element-Dateien,
 Verdichtung mit Treueprüfung gegen die geprüfte Langfassung. Genannte Codes wurden stichprobenartig am MII TermServ
-geprüft (ICD-10-GM Y57.98, Y84.9, R53.9; SNOMED CT 261665006; LOINC 80391-6; OPS 9-984.6–.b); als UNSICHER
+geprüft (ICD-10-GM Y57.98, Y84.9, R53.9; SNOMED CT 261665006; LOINC 80391-6 „Level of care [Type]“; OPS 9-984.6–.b); als UNSICHER
 markierte Angaben sind nicht verifiziert.
 
 ## Übersicht
@@ -238,7 +238,7 @@ GitHub-Issue: [#32](https://github.com/forschungsgruppe-digital-health/mihub-lun
 - `ongoingSupportiveServices` (Pflegedienst, SNOMED 90817005, auch ohne Pflegegrad möglich) ersetzt die Angabe nicht; `rehabilitationAndSocialCounselling` ist Beratung, kein Status.
 - Kein Treffer für „Pflegegrad“, „Pflegestufe“, „9-984“, „80391“ (außer §16.7). Dubletten-Check: EIGENSTÄNDIG.
 - Zähler: 112 Elemente (38 primarycare), 434 Codings (18 OPS), 339 Zitate, 125 offene issues.
-- HL7-DE-Basisprofil `observation-de-pflegegrad` 1.6.0: LOINC 80391-6 (TRIAL), Wert OPS 9-984.6–.b, required; KBV Basis 1.10.0 leitet ab (value.coding max 1).
+- HL7-DE-Basisprofil `observation-de-pflegegrad` 1.6.0: LOINC 80391-6 „Level of care [Type]“ (TRIAL), Wert OPS 9-984.6–.b, required; KBV Basis 1.10.0 leitet ab (value.coding max 1).
 - KBV-MIO Überleitungsbogen 1.0.0: Core-Observation (kein Ableger des Basisprofils), OPS 9-984.6–.a (Version 2021), Antrag über Extension `beantragungsstatus`.
 
 **Optionen**
@@ -251,7 +251,7 @@ GitHub-Issue: [#32](https://github.com/forschungsgruppe-digital-health/mihub-lun
 
 **Empfehlung**
 - Option 1, möglichst vor dem Tag: `mihub.lung.primarycare.careGrade.v0.1` „Pflegegrad (SGB XI)“; Name (`careGrade`/`careLevel`) wählt die Maintainer:in.
-- CodeableConcept 0..*, category sozialanamnese; required an `http://fhir.de/ValueSet/pflegegrad-de`; codings nur OPS 9-984.6–.b; LOINC 80391-6 nur im Mapping und in value_set.notes.
+- CodeableConcept 0..*, category sozialanamnese; required an `http://fhir.de/ValueSet/pflegegrad-de`; codings nur OPS 9-984.6–.b; LOINC 80391-6 „Level of care [Type]“ nur im Mapping und in value_set.notes.
 - constraints_de: höchstens ein Pflegegrad je Gültigkeitszeitraum; 9-984.b allein bei Erstantrag, bei Höherstufung als zusätzlicher Eintrag; keine Punktgrenzen, Begutachtungsdetails, „Pflegestufe“; Abgrenzung zu `socialSituation`, `ongoingSupportiveServices`, `rehabilitationAndSocialCounselling`, `caregiverBurden`, `functionalStatus`, ECOG.
 - Mappings: other → Basisprofil und KBV Basis; kbv-mio → ULB mit Regel 9-984.b → beantragungsstatus; fhir-r4-base Observation.
 - frequency_pattern ad-hoc (Anamnese, Entlassung, Bescheid/Antrag, Progression, Palliativ-Übergang). Evidence: rollenbezogener Word-Auszug, § 15 SGB XI; S3-LL 16.1/16.2 nur optional, indirekt. „Kein Pflegegrad/abgelehnt/unbekannt“ zunächst als issue.

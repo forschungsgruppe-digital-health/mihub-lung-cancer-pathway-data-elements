@@ -40,16 +40,17 @@ standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-anforderung-bildgebung
   resource: ServiceRequest
-  path: ServiceRequest.code.coding:loinc (79086-5); ServiceRequest.category.coding:sct (363679005 Imaging);
-    ServiceRequest.supportingInfo (→ eligibilityReport); ServiceRequest.performer; ServiceRequest.status;
-    ServiceRequest.intent
+  path: ServiceRequest.code.coding:loinc (79086-5 „CT Chest for screening WO contrast“); ServiceRequest.category.coding:sct
+    (363679005 Imaging); ServiceRequest.supportingInfo (→ eligibilityReport); ServiceRequest.performer;
+    ServiceRequest.status; ServiceRequest.intent
   notes: de.medizininformatikinitiative.kerndatensatz.bildgebung#2026.0.0 (Profil 'Anforderung einer Bildgebung'),
     stabil; gleiche Canonical in 2025.0.2 und 2027.0.0-ballot.1. code 1..1 MS; code.coding:loinc REQUIRED
-    an http://loinc.org/vs/loinc-rsna-radiology-playbook, 79086-5 ist laut tx.fhir.org (LOINC 2.82) Mitglied.
-    category 1..* mit Slice sct = 363679005. supportingInfo (MS) verweist auf eligibilityReport, performer
-    (nicht MS) auf den Erstbefunder mit KV-Genehmigung (KFE-RL § 43 Abs. 5). reasonCode.coding:sct ist
-    REQUIRED an mii-vs-bildgebung-findings-sct gebunden; der Anlass Früherkennung ist kein Befund und
-    steckt im LOINC-Code (for screening). Passt besser als die Basis-ServiceRequest des Bestands referralOrder.
+    an http://loinc.org/vs/loinc-rsna-radiology-playbook, 79086-5 „CT Chest for screening WO contrast“
+    ist laut tx.fhir.org (LOINC 2.82) Mitglied. category 1..* mit Slice sct = 363679005. supportingInfo
+    (MS) verweist auf eligibilityReport, performer (nicht MS) auf den Erstbefunder mit KV-Genehmigung
+    (KFE-RL § 43 Abs. 5). reasonCode.coding:sct ist REQUIRED an mii-vs-bildgebung-findings-sct gebunden;
+    der Anlass Früherkennung ist kein Befund und steckt im LOINC-Code (for screening). Passt besser als
+    die Basis-ServiceRequest des Bestands referralOrder.
 - standard: ihe-xds
   profile_or_url: http://ihe-d.de/ValueSets/IHEXDSclassCode
   resource: XDS DocumentEntry (Überweisungsschein als Dokument)
@@ -65,8 +66,8 @@ standard_mappings:
   resource: ServiceRequest
   path: ServiceRequest.code; ServiceRequest.category; ServiceRequest.supportingInfo; ServiceRequest.performer
   notes: hl7.fhir.r4.core#4.0.1, stabil. Das Bestandselement referralOrder (primary-care) mappt auf ServiceRequest.reasonCode;
-    für die Spezialisierung ist ServiceRequest.code (79086-5 / 16334891000119106) der Elementinhalt, zusätzlich
-    supportingInfo → eligibilityReport.
+    für die Spezialisierung ist ServiceRequest.code (79086-5 „CT Chest for screening WO contrast“ / 16334891000119106)
+    der Elementinhalt, zusätzlich supportingInfo → eligibilityReport.
 - standard: other
   profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/ServiceRequestOrderEuImaging
   resource: ServiceRequest
@@ -74,7 +75,8 @@ standard_mappings:
     ServiceRequest.supportingInfo; ServiceRequest.extension:reason; ServiceRequest.identifier:accessionNumber
   notes: hl7.fhir.eu.imaging#1.0.0-ballot (status draft), Ballot; europäisches Ziel mit niedriger Priorität,
     kein deutsches Pflichtprofil. Laut Beschreibung 'In DICOM this is referred to as the Requested Procedure';
-    Gegenstück ist die Composition-Sektion 'order' (LOINC 55115-0) im EU-Bildgebungsbericht.
+    Gegenstück ist die Composition-Sektion 'order' (LOINC 55115-0 „Requested imaging studies information
+    Document“) im EU-Bildgebungsbericht.
 - standard: openehr-archetype
   profile_or_url: https://ckm.openehr.org/ckm/archetypes/1013.1.614
   resource: openEHR-EHR-INSTRUCTION.service_request.v1
@@ -187,15 +189,15 @@ issues:
   der Radiologie (BMV-Ä § 13 Abs. 4 S. 1, Fassung 01.04.2026); EBM 01875 setzt die Überweisung zur Niedrigdosis-CT
   voraus. LuKrFrühErkV und KFE-RL verlangen nur den Bericht.'
 - 'Umsetzung: Spezialisierung von referralOrder (primarycare). specializes mihub.lung.primarycare.referralOrder.v0.1.
-  ServiceRequest.code LOINC 79086-5, zusätzlich KDL AU050102. mandatory_by_law = true mit den Quellen
-  BMV-Ä § 13 Abs. 4 S. 1–2 und EBM 01875; die Notiz der Konsolidierung („nicht Pflicht“) ersetzen durch
-  „LuKrFrühErkV und KFE-RL verlangen den Bericht; die Überweisung folgt aus dem Überweisungsvorbehalt
-  der Radiologie im BMV-Ä“. supportingInfo → eligibilityReport; performer = Erstbefunder mit KV-Genehmigung
-  (KFE-RL § 43 Abs. 5). Versicherteninformation S. 7 als Ablaufbeleg behalten.'
+  ServiceRequest.code LOINC 79086-5 „CT Chest for screening WO contrast“, zusätzlich KDL AU050102. mandatory_by_law
+  = true mit den Quellen BMV-Ä § 13 Abs. 4 S. 1–2 und EBM 01875; die Notiz der Konsolidierung („nicht
+  Pflicht“) ersetzen durch „LuKrFrühErkV und KFE-RL verlangen den Bericht; die Überweisung folgt aus dem
+  Überweisungsvorbehalt der Radiologie im BMV-Ä“. supportingInfo → eligibilityReport; performer = Erstbefunder
+  mit KV-Genehmigung (KFE-RL § 43 Abs. 5). Versicherteninformation S. 7 als Ablaufbeleg behalten.'
 - LOINC hat keinen eigenen Code für eine Niedrigdosis-CT des Thorax zur Früherkennung (nur die Antwort
   LA31758-8 'Chest Low Dose'); die Niedrigdosis ist nur über SNOMED CT 16334891000119106 abbildbar.
-- Die Mitgliedschaft von 79086-5 im ValueSet loinc-rsna-radiology-playbook ist nur über tx.fhir.org (LOINC
-  2.82) belegt; das ValueSet liegt nicht auf dem MII TermServ.
+- Die Mitgliedschaft von 79086-5 „CT Chest for screening WO contrast“ im ValueSet loinc-rsna-radiology-playbook
+  ist nur über tx.fhir.org (LOINC 2.82) belegt; das ValueSet liegt nicht auf dem MII TermServ.
 - Für die eÜberweisung (Muster 6) wurde kein FHIR-Paket der KBV gefunden; ob die KBV bereits eine Spezifikation
   veröffentlicht hat, ist ungeklärt. ISiK, ePA, IPS, mCODE und Basis DE enthalten kein Überweisungsprofil.
 - Der Genehmigungsstatus des Erstbefunders (KV-Genehmigung nach § 135 Abs. 2 SGB V) ist in keinem Profil

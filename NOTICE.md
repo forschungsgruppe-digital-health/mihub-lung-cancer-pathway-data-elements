@@ -124,16 +124,51 @@ Excel-Mappen.
 
   Diese Vermerke sind wörtlich aus LOINC übernommen (Detailseiten gelesen 2026-12-20). „Used with permission“ ist dort die
   Aussage von Regenstrief über die eigene Erlaubnis, keine Aussage dieses Repositorys.
-- **Offen:** In `GLOSSARY.md`, in den Berichten unter `docs/reviews/` und in `docs/screening/`
-  stehen noch LOINC-Codes ohne LOINC-Namen; dort sind auch weitere Codes mit Hinweisen Dritter
-  genannt (55757-9, 55758-7, 70274-6, 70726-5, 52495-9, 101807-6, 45670-7, 89204-2). Den Namen und
-  den Hinweis nennt die Seite `https://loinc.org/<Code>/`. Vor der Übernahme solcher Codes nach
-  `elements/` sind Name und Hinweis hier aufzunehmen.
+- **Hinweise Dritter zu LOINC-Begriffen, die nur in `docs/reviews/` und `docs/screening/` vorkommen**
+  (Entwürfe und Prüfberichte, nicht im Katalog):
+  - 55757-9 „Patient Health Questionnaire 2 item (PHQ-2) [Reported]“, 55758-7 „Patient Health
+    Questionnaire 2 item (PHQ-2) total score [Reported]“, 70274-6 „Generalized anxiety disorder 7
+    item (GAD-7) total score [Reported.PHQ]“: Copyright © Pfizer Inc. All rights reserved. Developed
+    by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational
+    grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
+  - 70726-5 „Functional Assessment of Chronic Illness Therapy-Fatigue Questionnaire - version 4
+    (FACIT-F)“: Copyright © 2010 FACIT.org. Used with permission. All translations, adaptations,
+    symptom indices, computer programs, and scoring algorithms, and any other related documents of
+    the Functional Assessment of Chronic Illness Therapy (FACIT) Measurement System, including the
+    Functional Assessment of Cancer Therapy (FACT), are owned and copyrighted by, and the
+    intellectual property of, David Cella, Ph.D.
+  - 52495-9 „Confusion Assessment Method (CAM)“: Copyright © 2003 Sharon K. Inouye, M.D., MPH.
+    Adapted from: Inouye SK, vanDyck CH, Alessi CA, Balkin S, Siegal AP, Horwitz RI. Clarifying
+    confusion: The Confusion Assessment Method. A new method for detection of delirium. Ann Intern
+    Med. 1990; 113: 941-948. Confusion Assessment Method: Training Manual and Coding Guide. Used with
+    permission.
+  - 101807-6 „Malnutrition risk screen results indicator“: © Skipper A, Coltman A, Tomesko J, et
+    al. Position of the Academy of Nutrition and Dietetics: Malnutrition (Undernutrition) Screening
+    Tools for All Adults. J Acad Nutr Diet. Apr 2020;120(4):709-713.
+    doi:10.1016/j.jand.2019.09.011. Used with Permission.
+  - 89204-2 „Patient Health Questionnaire-9: Modified for Teens total score [Reported.PHQ.Teen]“:
+    © 2010 The Reach Institute. Used with permission. Permission granted from the GLAD-PC Steering
+    Committee and the REACH Institute (www.TheReachInstitute.org)
+  - 45670-7 „Emphysema or COPD [Minimum Data Set]“: InterRAI holds the copyright to Version 2.0 of
+    the RAI for long term care outside of the US. Supplemental help and contextual information for
+    MDS items in LOINC was derived from Version 2.0 of the RAI/MDS manual, and should not be
+    reproduced outside of the United States without permission of InterRAI. Within the US, Version
+    2.0 is in the public domain. Die Lizenzbedingungen von interRAI (u. a. nur nicht-kommerzielle
+    Nutzung, Instrument nicht wesentlich ändern) und ein zusätzlicher SNOMED-CT-Vermerk stehen
+    vollständig unter https://loinc.org/45670-7/. Der Code kommt nur im Screening-Prüfprotokoll
+    vor; vor einer Übernahme nach `elements/` ist die Nutzung zu klären.
+
+  Vor der Übernahme eines dieser Codes nach `elements/` gehören Name und Hinweis in den Abschnitt
+  davor. In `GLOSSARY.md` stehen noch LOINC-Codes ohne LOINC-Namen (siehe Bericht, Abschnitt 9.3).
 - **Quellen (gelesen 2026-11-28):**
   - LOINC Copyright Notice and License: https://loinc.org/license/
   - Detailseiten: https://loinc.org/44261-6/ , https://loinc.org/89209-1/ ,
     https://loinc.org/96761-2/ ; gelesen 2026-12-20: https://loinc.org/44249-1/ ,
-    https://loinc.org/75261-8/ , https://loinc.org/92149-4/ , https://loinc.org/98070-6/
+    https://loinc.org/75261-8/ , https://loinc.org/92149-4/ , https://loinc.org/98070-6/ ,
+    https://loinc.org/55757-9/ , https://loinc.org/55758-7/ , https://loinc.org/70274-6/ ,
+    https://loinc.org/70726-5/ , https://loinc.org/52495-9/ , https://loinc.org/101807-6/ ,
+    https://loinc.org/89204-2/ , https://loinc.org/45670-7/ ; die übrigen 254 in `docs/reviews/`
+    und `docs/screening/` genannten LOINC-Codes tragen dort keinen Hinweis Dritter
   - Downloads (Version 2.83): https://loinc.org/downloads/
 
 ### ICD-10-GM und OPS

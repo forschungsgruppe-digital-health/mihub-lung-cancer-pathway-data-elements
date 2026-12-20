@@ -137,7 +137,7 @@ offener Punkt geführt).
 **Korrigiert (Freigabe „Fehler + kleine Verbesserungen“):** Setup-Befehle (`cd data-elements` → Repo-Name),
 Commit-Anleitung und CI-Drift-Check auf alle generierten Sichten, §D „neue Phase“ (zehn statt acht Stellen),
 Vorlage `TEMPLATE.element.yaml` (Phase `primarycare`, `category`, gültiges YAML), Issue-Formular (veraltete
-Leitlinien-Platzhalter, falscher LOINC-Beispielcode 89283-6, fehlende Kardinalität „mindestens einmal“),
+Leitlinien-Platzhalter, falscher LOINC-Beispielcode 89283-6 „CT Neck+Chest+Abdomen+Pelvis W contrast IV“, fehlende Kardinalität „mindestens einmal“),
 Excel-Beispielzeile (LoE 3 statt 2b), Methodik (vier- statt dreistufig, Stand, Reifestufen, oBDS-/ISiK-Pins,
 `mihub`-CodeSystem → `local-no-standard-binding`), widersprüchliche Verifikationsaussagen (README, AI_USAGE,
 Audit-Log §15, Glossar), AI_USAGE (drei Beitrags-Spuren, vier Sub-Agenten, PR-Template-Feld erledigt),

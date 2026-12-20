@@ -11,7 +11,7 @@
 | OK | 94 |
 | UNVERIFIABLE (ICF, MedDRA) | 7 |
 
-Nicht auffindbare Codes waren teils veraltete/fehlerhafte Codes, teils **semantisch falsche** Treffer (gefundener Code mit anderer Bedeutung), z. B. 385763009 = „Hospice care“ (gemeint: psychoonkologische Beratung), 410429000 = „Cardiac arrest“ (gemeint: nozizeptiver Schmerz), 89283-6 = „CT Neck+Chest+Abdomen+Pelvis“ (gemeint: Atemnot-NRS), 233604007 = „Pneumonia“ (gemeint: Pneumonitis), 85756007 = „Body tissue structure“ (gemeint: Fernmetastase), 736378000 = „Medication management plan“ (gemeint: Survivorship Care Plan), 419099009 = „Dead“ (gemeint: Sterbephase), 190787008 = „Abetalipoproteinemia“ (gemeint: Autoimmunhepatitis), 182840001 = „Drug treatment stopped“ (gemeint: Complete Response), 89200-0 = Labor-Resistenztestung (gemeint: IPOS), 89204-2 = PHQ-9 für Jugendliche (gemeint: PRO-Score), 73831-0 = Depressionsscreening Jugendliche (gemeint: EORTC QLQ-C30), 8341-0 = Trockengewicht (gemeint: Gewichtsverlust).
+Nicht auffindbare Codes waren teils veraltete/fehlerhafte Codes, teils **semantisch falsche** Treffer (gefundener Code mit anderer Bedeutung), z. B. 385763009 = „Hospice care“ (gemeint: psychoonkologische Beratung), 410429000 = „Cardiac arrest“ (gemeint: nozizeptiver Schmerz), 89283-6 „CT Neck+Chest+Abdomen+Pelvis W contrast IV“ = „CT Neck+Chest+Abdomen+Pelvis“ (gemeint: Atemnot-NRS), 233604007 = „Pneumonia“ (gemeint: Pneumonitis), 85756007 = „Body tissue structure“ (gemeint: Fernmetastase), 736378000 = „Medication management plan“ (gemeint: Survivorship Care Plan), 419099009 = „Dead“ (gemeint: Sterbephase), 190787008 = „Abetalipoproteinemia“ (gemeint: Autoimmunhepatitis), 182840001 = „Drug treatment stopped“ (gemeint: Complete Response), 89200-0 „Phenotypic lab test method used to determine resistance [Identifier] in Isolate“ = Labor-Resistenztestung (gemeint: IPOS), 89204-2 „Patient Health Questionnaire-9: Modified for Teens total score [Reported.PHQ.Teen]“ = PHQ-9 für Jugendliche (gemeint: PRO-Score), 73831-0 „Adolescent depression screening assessment“ = Depressionsscreening Jugendliche (gemeint: EORTC QLQ-C30), 8341-0 „Dry body weight Measured“ = Trockengewicht (gemeint: Gewichtsverlust).
 
 ## Ergebnis nach dem Update (112 Elemente, 408 Codings)
 
@@ -67,7 +67,7 @@ Nicht auffindbare Codes waren teils veraltete/fehlerhafte Codes, teils **semanti
 | `caregiverBurden` | remove | loinc | 62133-0 | — | 62133-0 nicht in LOINC 2.83; kein LOINC-/SNOMED-Konzept für das Zarit Burden Interview auf dem MII TermServ |
 | `caregiverBurdenScore` | remove | loinc | 62133-0 | — | 62133-0 nicht in LOINC 2.83 |
 | `dyingPhaseDiagnosed` | replace | snomed-ct | 419099009 | 399069006 | 419099009 = Dead (falsches Konzept); korrekt: Dying process |
-| `dyspneaIntensityNrs` | remove | loinc | 89283-6 | — | 89283-6 = CT Neck+Chest+Abdomen+Pelvis W contrast IV (falsches Konzept); kein LOINC-Code für Atemnot-NRS 0–10 gefunden (PROMIS 92149-4 ist ein T-Score) |
+| `dyspneaIntensityNrs` | remove | loinc | 89283-6 | — | 89283-6 = CT Neck+Chest+Abdomen+Pelvis W contrast IV (falsches Konzept); kein LOINC-Code für Atemnot-NRS 0–10 gefunden (PROMIS 92149-4 „PROMIS dyspnea severity - version 1.0 T-score“ ist ein T-Score) |
 | `functionalStatus` | replace | snomed-ct | 373802001 | 761869008 | 373802001 = WHO performance status finding (nicht Karnofsky); korrekt: KPS score |
 | `functionalStatus` | remove | loinc | 70924-1 | — | 70924-1 nicht in LOINC 2.83; kein Code für AKPS gefunden |
 | `functionalStatus` | replace | snomed-ct | 65488-5 | 273302005 | 65488-5 nicht in LOINC 2.83; Barthel-Index als SNOMED CT 273302005 |
@@ -77,7 +77,7 @@ Nicht auffindbare Codes waren teils veraltete/fehlerhafte Codes, teils **semanti
 | `painType` | replace | snomed-ct | 410429000 | 735644008 | 410429000 = Cardiac arrest (falsches Konzept); korrekt: Chronic nociceptive pain |
 | `painType` | remove | snomed-ct | 278860009 | — | 278860009 = Chronic low back pain (falsches Konzept); für Mischschmerz kein SNOMED-CT-Konzept gefunden |
 | `spiritualNeedsAssessment` | replace | snomed-ct | 248058001 | 424823000 | 248058001 nicht auf SNOMED CT 20260701; korrekt: Expresses spiritual concerns |
-| `symptomAssessmentInstrument` | remove | loinc | 89200-0 | — | 89200-0 = Phenotypic lab test method … (falsches Konzept) |
+| `symptomAssessmentInstrument` | remove | loinc | 89200-0 „Phenotypic lab test method used to determine resistance [Identifier] in Isolate“ | — | 89200-0 = Phenotypic lab test method … (falsches Konzept) |
 | `symptomAssessmentInstrument` | remove | loinc | 63994-4 | — | 63994-4 nicht in LOINC 2.83 |
 | `symptomAssessmentInstrument` | add | snomed-ct | — | 718975008 | IPOS Patient Version (1 week recall) als SNOMED CT |
 | `wishToDie` | replace | snomed-ct | 224943005 | 225876004 | 224943005 nicht auf SNOMED CT 20260701; korrekt: Wanting to die |
@@ -88,13 +88,13 @@ Nicht auffindbare Codes waren teils veraltete/fehlerhafte Codes, teils **semanti
 | `immuneRelatedAdverseEvent` | replace | snomed-ct | 233604007 | 205237003 | 233604007 = Pneumonia (falsches Konzept); korrekt: Pneumonitis |
 | `immuneRelatedAdverseEvent` | replace | snomed-ct | 190787008 | 408335007 | 190787008 = Abetalipoproteinemia (falsches Konzept); korrekt: Autoimmune hepatitis |
 | `immuneRelatedAdverseEvent` | add | snomed-ct | — | 1345085000 | Immune checkpoint inhibitor therapy induced enterocolitis (Beispiel irAE) ergänzt |
-| `molecularResistanceFinding` | replace | loinc | 21678-9 | 21665-5 | 21678-9 nicht in LOINC 2.83; korrekt: EGFR gene mutations found [Identifier] … |
-| `molecularResistanceFinding` | replace | loinc | 81238-6 | 21702-6 | 81238-6 nicht in LOINC 2.83; korrekt: KRAS gene mutations found [Identifier] … |
+| `molecularResistanceFinding` | replace | loinc | 21678-9 | 21665-5 „EGFR gene mutations found [Identifier] in Blood or Tissue by Targeted gene mutation analysis Nominal“ | 21678-9 nicht in LOINC 2.83; korrekt: EGFR gene mutations found [Identifier] … |
+| `molecularResistanceFinding` | replace | loinc | 81238-6 | 21702-6 „KRAS gene mutations found [Identifier] in Blood or Tissue by Targeted gene mutation analysis Nominal“ | 81238-6 nicht in LOINC 2.83; korrekt: KRAS gene mutations found [Identifier] … |
 | `molecularResistanceFinding` | replace | snomed-ct | 55342001 | 108369006 | 55342001 = Neoplastic disease (Display 'morphologic abnormality' falsch); korrekt: Neoplasm (morphologic abnormality) |
 | `molecularRetestingCtdna` | replace | loinc | 84141-0 | 107453-3 | 84141-0 nicht in LOINC 2.83; korrekt: Circulating tumor DNA [Interpretation] Narrative |
 | `molecularRetestingCtdna` | replace | snomed-ct | 765168009 | 1285455002 | 765168009 nicht auf SNOMED CT 20260701; Liquid Biopsy: Detection of neoplasm in blood |
 | `patientReportedSymptomWeb` | replace | snomed-ct | 364712001 | 162465004 | 364712001 nicht auf SNOMED CT 20260701; korrekt: Symptom severity |
-| `patientReportedSymptomWeb` | replace | loinc | 89204-2 | 89194-5 | 89204-2 = PHQ-9 Teens (falsches Konzept); korrekt: Patient reported outcome measure score |
+| `patientReportedSymptomWeb` | replace | loinc | 89204-2 „Patient Health Questionnaire-9: Modified for Teens total score [Reported.PHQ.Teen]“ | 89194-5 | 89204-2 = PHQ-9 Teens (falsches Konzept); korrekt: Patient reported outcome measure score |
 | `patientReportedSymptomWeb` | add | snomed-ct | — | 840297006 | Assessment of patient reported outcome measures ergänzt |
 | `qolEortcQlqC30` | remove | loinc | 73831-0 | — | 73831-0 = Adolescent depression screening assessment (falsches Konzept); EORTC QLQ-C30 nicht in LOINC 2.83 |
 | `qolEortcQlqC30` | add | snomed-ct | — | 273446001 | EORTC Quality of Life questionnaire (SNOMED) |

@@ -114,7 +114,7 @@ Die Bedeutung der Elemente wurde dabei nicht geändert: Wo ein Profil eine ander
 | `bronchoscopyFollowUp` | 3 | 2 | Feld `definition_de`; Ref. S3-LL Lungenkarzinom präzisiert (n/a/n/a); Ref. Onkopedia SCLC präzisiert (n/a/n/a) |
 | `chestXRayFollowUp` | 1 | 3 | Feld `definition_de` |
 | `ctAbdomenFollowUp` | 3 | 2 | Ref. S3-LL Lungenkarzinom präzisiert (EK/n/a); + Beziehung dependsOn followUpVisitDate; − Beziehung dependsOn recurrenceOrSecondPrimary |
-| `ctThoraxFinding` | 6 | 5 | Code loinc 59776-5 → 97509-4; Code snomed-ct 419984006 → 709137006; Feld `definition_de`; Ref. S3-LL Lungenkarzinom präzisiert (EK/n/a) · 2 offene(r) Punkt(e) |
+| `ctThoraxFinding` | 6 | 5 | Code loinc 59776-5 „Procedure findings Narrative“ → 97509-4 „Cancer disease progression“; Code snomed-ct 419984006 → 709137006; Feld `definition_de`; Ref. S3-LL Lungenkarzinom präzisiert (EK/n/a) · 2 offene(r) Punkt(e) |
 | `ctThoraxScan` | 2 | 4 | Feld `care_process.frequency_pattern`; Ref. Onkopedia NSCLC präzisiert (n/a/n/a) |
 | `curativeRecurrencePotential` | 4 | 1 | + Ref. S3-LL Lungenkarzinom (n/a/2b); + Ref. OCP Lung (AU) (n/a/n/a); Feld `value_set.notes` · 1 offene(r) Punkt(e) |
 | `curativeTreatmentModality` | 11 | 1 | Ref. S3-LL Lungenkarzinom präzisiert (EK/n/a); + Ref. S3-LL Lungenkarzinom (A/2); + Ref. Onkopedia SCLC (n/a/n/a); Feld `definition_de`; Feld `cardinality`; Feld `value_set.notes`; Code snomed-ct 173171007 → 119746007; + Code ops 5-323; + Code ops 5-327; + Code icd-10-gm Z92.6; − Beziehung dependsOn structuredFollowUpPlan |
@@ -126,13 +126,13 @@ Die Bedeutung der Elemente wurde dabei nicht geändert: Wo ein Profil eine ander
 | `followUpHistoryFinding` | 5 | 0 | Code snomed-ct 816160009 → 262285001; + Code snomed-ct 84387000; Ref. Onkopedia NSCLC präzisiert (n/a/n/a) · 2 offene(r) Punkt(e) |
 | `followUpInterval` | 5 | 0 | − Code local-no-standard-binding Q6-9W; Anzeigetext local-no-standard-binding Q12M-PostY5; + Ref. S3-LL Lungenkarzinom (Statement/1); + Beziehung isPartOf structuredFollowUpPlan · 1 offene(r) Punkt(e) |
 | `followUpVisitDate` | 2 | 0 | Feld `definition_de` · 1 offene(r) Punkt(e) |
-| `laboratoryTestFollowUp` | 5 | 0 | − Code loinc 11502-2; Feld `value_set.notes`; Feld `definition_de`; Feld `constraints_de`; Ref. S3-LL Lungenkarzinom präzisiert (n/a/n/a) |
+| `laboratoryTestFollowUp` | 5 | 0 | − Code loinc 11502-2 „Laboratory report“; Feld `value_set.notes`; Feld `definition_de`; Feld `constraints_de`; Ref. S3-LL Lungenkarzinom präzisiert (n/a/n/a) |
 | `petCtFollowUp` | 4 | 1 | Feld `care_process.trigger`; Feld `definition_de`; Ref. S3-LL Lungenkarzinom präzisiert (n/a/n/a); + Code snomed-ct 1373815000 |
 | `physicalExaminationFinding` | 3 | 0 | + Code snomed-ct 282332003; + Beziehung isPartOf postInductionEvaluationDate · 1 offene(r) Punkt(e) |
 | `postTherapyComplication` | 8 | 0 | Ref. S3-LL Lungenkarzinom präzisiert (B/2); Code snomed-ct 51615001 → 405570007; + Code icd-10-gm J70.0; Feld `definition_de`; + Ref. S3-LL Lungenkarzinom (EK/n/a); + Beziehung specializes treatmentSideEffectOrComplication; + Beziehung dependsOn curativeTreatmentModality · 1 offene(r) Punkt(e) |
 | `prophylacticCranialIrradiationStatus` | 9 | 0 | Ref. S3-LL Lungenkarzinom präzisiert (n/a/n/a); + Ref. S3-LL Lungenkarzinom (A/1); + Ref. S3-LL Lungenkarzinom (A/2); + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. S3-LL Lungenkarzinom (0/3); Ref. Onkopedia SCLC präzisiert (n/a/n/a); Feld `care_process.trigger`; + Beziehung dependsOn recistResponse · 1 offene(r) Punkt(e) |
 | `psychoOncologyReferral` | 7 | 0 | Feld `definition_de`; Feld `care_process.trigger`; + Code snomed-ct 309625004; Ref. OCP Lung (AU) präzisiert; + Ref. S3-LL Lungenkarzinom (n/a/n/a); + Beziehung dependsOn distressThermometerScore; + Beziehung dependsOn structuredFollowUpPlan |
-| `pulmonaryFunctionTest` | 5 | 1 | Code loinc 19911-7 → 81458-2; + Code ops 1-711; Feld `definition_de`; Feld `constraints_de` · 1 offene(r) Punkt(e) |
+| `pulmonaryFunctionTest` | 5 | 1 | Code loinc 19911-7 „Diffusion capacity.carbon monoxide“ → 81458-2 „Pulmonary function test panel“; + Code ops 1-711; Feld `definition_de`; Feld `constraints_de` · 1 offene(r) Punkt(e) |
 | `recurrenceOrSecondPrimary` | 12 | 2 | − Code icd-o-3 8140/3; − Code icd-o-3 8070/3; − Code icd-o-3 8041/3; − Code icd-o-3 8012/3; − Code icd-o-3 C34.9; − Beziehung dependsOn curativeRecurrencePotential; + Beziehung dependsOn ctThoraxFinding; + Beziehung dependsOn brainMriFinding; + Beziehung dependsOn tumorHistology; Ref. S3-LL Lungenkarzinom präzisiert; Ref. Onkopedia SCLC präzisiert · 1 offene(r) Punkt(e) |
 | `rehabilitationAndSocialCounselling` | 6 | 1 | Feld `definition_de`; + Code snomed-ct 308440001; Ref. S3-LL Lungenkarzinom präzisiert (EK/n/a); + Ref. S3-LL Lungenkarzinom (n/a/n/a); − Beziehung hasPart rehabilitationMeasure · 1 offene(r) Punkt(e) |
 | `rehabilitationMeasure` | 8 | 2 | Ref. S3-LL Lungenkarzinom präzisiert (n/a/n/a); + Ref. Onkopedia SCLC (n/a/n/a); + Code snomed-ct 413743008; + Code snomed-ct 15081005; − Beziehung isPartOf rehabilitationAndSocialCounselling; + Beziehung dependsOn rehabilitationAndSocialCounselling · 2 offene(r) Punkt(e) |
@@ -154,7 +154,7 @@ Die Bedeutung der Elemente wurde dabei nicht geändert: Wo ein Profil eine ander
 | `ecogPerformanceStatusSurveillance` | 4 | 0 | + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. OCP Lung (AU) (n/a/n/a); + Code snomed-ct 423740007; Feld `constraints_de` |
 | `immuneRelatedAdverseEvent` | 10 | 2 | Ref. S3-LL Lungenkarzinom präzisiert (n/a/n/a); + Ref. Onkopedia NSCLC (n/a/n/a); + Ref. Onkopedia SCLC (n/a/n/a); + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. S3-LL Lungenkarzinom (n/a/n/a); Code snomed-ct 408335007 → 235876009; Code snomed-ct 205237003 → 427046006; + Code snomed-ct 237539004; + Code snomed-ct 28926001; + Beziehung specializes adverseEventCtcae |
 | `laboratoryPanelSurveillance` | 2 | 2 | Feld `definition_de` · 1 offene(r) Punkt(e) |
-| `molecularResistanceFinding` | 9 | 2 | Ref. OCP Lung (AU) präzisiert (n/a/n/a); + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. Onkopedia NSCLC (n/a/n/a); − Code snomed-ct 108369006; Code loinc 21702-6 → 69548-6; Code snomed-ct 55446002 → 124975008; Feld `definition_de`; Feld `instruction_de` · 1 offene(r) Punkt(e) |
+| `molecularResistanceFinding` | 9 | 2 | Ref. OCP Lung (AU) präzisiert (n/a/n/a); + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. Onkopedia NSCLC (n/a/n/a); − Code snomed-ct 108369006; Code loinc 21702-6 „KRAS gene mutations found [Identifier] in Blood or Tissue by Targeted gene mutation analysis Nominal“ → 69548-6 „Genetic variant assessment“; Code snomed-ct 55446002 → 124975008; Feld `definition_de`; Feld `instruction_de` · 1 offene(r) Punkt(e) |
 | `molecularRetestingCtdna` | 7 | 1 | Ref. OCP Lung (AU) präzisiert; + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. Onkopedia NSCLC (n/a/n/a); Code snomed-ct 1285455002 → 405825005; Feld `care_process.trigger`; Feld `instruction_de` · 1 offene(r) Punkt(e) |
 | `patientReportedSymptomWeb` | 5 | 0 | Ref. Onkopedia NSCLC präzisiert (n/a/n/a); − Code snomed-ct 162465004; Feld `care_process.trigger`; + Ref. OCP Lung (AU) (n/a/n/a) · 1 offene(r) Punkt(e) |
 | `postInductionEvaluationDate` | 3 | 0 | Feld `care_process.trigger`; + Beziehung hasPart physicalExaminationFinding; + Beziehung hasPart brainMriUnderTherapy |
@@ -165,7 +165,7 @@ Die Bedeutung der Elemente wurde dabei nicht geändert: Wo ein Profil eine ander
 | `surveillanceVisit` | 5 | 2 | Feld `care_process.frequency_pattern`; Feld `care_process.trigger`; + Beziehung dependsOn structuredSurveillancePlan; + Beziehung hasPart adverseEventCtcae · 1 offene(r) Punkt(e) |
 | `systemicTherapyRegimen` | 6 | 0 | + Code atc L01CB01; + Code atc L01FX33; + Ref. S3-LL Lungenkarzinom (A/⊕⊕⊕⊕); + Ref. S3-LL Lungenkarzinom (B/⊕⊕⊕⊕); Feld `definition_de`; Feld `value_set.notes` |
 | `therapyLineNumber` | 7 | 0 | Ref. S3-LL Lungenkarzinom präzisiert (n/a); + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. Onkopedia NSCLC (n/a/n/a); Feld `constraints_de`; Feld `value_set.standard_binding_status`; Feld `value_set.notes`; + Beziehung dependsOn systemicTherapyRegimen |
-| `weightChangePercent` | 4 | 0 | − Code loinc 107109-1; Ref. OCP Lung (AU) präzisiert; + Ref. Onkopedia NSCLC (n/a/n/a) · 1 offene(r) Punkt(e) |
+| `weightChangePercent` | 4 | 0 | − Code loinc 107109-1 „Weight loss 3 months“; Ref. OCP Lung (AU) präzisiert; + Ref. Onkopedia NSCLC (n/a/n/a) · 1 offene(r) Punkt(e) |
 
 ### Palliativversorgung
 
@@ -179,7 +179,7 @@ Die Bedeutung der Elemente wurde dabei nicht geändert: Wo ein Profil eine ander
 | `complexityLevel` | 8 | 0 | Ref. S3-LL Palliativmedizin präzisiert (EK/n/a); + Ref. S3-LL Palliativmedizin (A/3); Feld `care_process.trigger`; Feld `care_process.responsible_role`; Feld `definition_de`; + Beziehung dependsOn symptomAssessmentInstrument; + Beziehung dependsOn caregiverBurden · 1 offene(r) Punkt(e) |
 | `dyingPhaseDiagnosed` | 9 | 0 | Ref. S3-LL Palliativmedizin präzisiert (0/4); + Ref. S3-LL Palliativmedizin (B/4); + Ref. S3-LL Palliativmedizin (n/a/n/a); − Code icd-10-gm Z51.5; Feld `definition_de`; Feld `care_process.frequency_pattern`; Feld `care_process.responsible_role`; + Beziehung specializes illnessPhase · 1 offene(r) Punkt(e) |
 | `dyspneaIntensityNrs` | 6 | 0 | Ref. S3-LL Palliativmedizin präzisiert (EK/n/a); Ref. S3-LL Lungenkarzinom präzisiert (EK/n/a); Feld `definition_de`; Feld `constraints_de`; Feld `value_set.notes` · 1 offene(r) Punkt(e) |
-| `functionalStatus` | 7 | 1 | Ref. S3-LL Palliativmedizin präzisiert (EK/n/a); Code snomed-ct 273302005 → 725594005; + Code loinc 96761-2; Feld `definition_de`; Feld `value_set.notes`; + Ref. S3-LL Lungenkarzinom (n/a/n/a) · 1 offene(r) Punkt(e) |
+| `functionalStatus` | 7 | 1 | Ref. S3-LL Palliativmedizin präzisiert (EK/n/a); Code snomed-ct 273302005 → 725594005; + Code loinc 96761-2 „Total score Barthel Index“; Feld `definition_de`; Feld `value_set.notes`; + Ref. S3-LL Lungenkarzinom (n/a/n/a) · 1 offene(r) Punkt(e) |
 | `illnessPhase` | 4 | 0 | Ref. S3-LL Palliativmedizin präzisiert (EK/n/a); Feld `definition_de`; Feld `value_set.notes` · 1 offene(r) Punkt(e) |
 | `opioidDailyOmme` | 5 | 0 | Ref. S3-LL Palliativmedizin präzisiert (B/1-); + Ref. S3-LL Palliativmedizin (B/1-); Feld `constraints_de`; Feld `care_process.trigger` · 1 offene(r) Punkt(e) |
 | `painIntensityNrs` | 4 | 0 | Ref. S3-LL Palliativmedizin präzisiert (EK/n/a); Ref. S3-LL Lungenkarzinom präzisiert (n/a/n/a) · 1 offene(r) Punkt(e) |
@@ -197,30 +197,30 @@ Die Bedeutung der Elemente wurde dabei nicht geändert: Wo ein Profil eine ander
 | Element | übernommen | verworfen | wesentliche Änderungen |
 | --- | --- | --- | --- |
 | `acuteIntercurrentIllness` | 1 | 2 | 1 offene(r) Punkt(e) |
-| `administrativeGender` | 1 | 1 | Code loinc 46098-0 → 107454-1 |
-| `birthYear` | 2 | 0 | + Code loinc 80904-6 · 1 offene(r) Punkt(e) |
+| `administrativeGender` | 1 | 1 | Code loinc 46098-0 „Sex“ → 107454-1 „Administrative gender“ |
+| `birthYear` | 2 | 0 | + Code loinc 80904-6 „Birth year“ · 1 offene(r) Punkt(e) |
 | `bodyMassIndex` | 3 | 0 | + Ref. Onkopedia NSCLC (n/a/n/a); + Ref. OCP Lung (AU) (n/a/n/a); Feld `instruction_de` |
 | `cancerDiagnosis` | 7 | 0 | Ref. andere präzisiert (n/a/n/a); + Ref. OCP Lung (AU) (n/a/n/a); Code snomed-ct 363358000 → 93880001; Feld `value_set.binding_strength`; Feld `value_set.notes`; Feld `definition_de` · 1 offene(r) Punkt(e) |
-| `cancerTreatmentHistory` | 9 | 1 | − Code loinc 21946-9; − Code loinc 21943-6; + Code snomed-ct 119746007; + Code snomed-ct 1255831008; + Code icd-10-gm Z92.6; Ref. andere präzisiert (n/a/n/a); + Ref. OCP Lung (AU) (n/a/n/a); Feld `care_process.frequency_pattern` · 1 offene(r) Punkt(e) |
+| `cancerTreatmentHistory` | 9 | 1 | − Code loinc 21946-9 „Chemotherapy treatment Cancer“; − Code loinc 21943-6 „Radiation treatment Cancer“; + Code snomed-ct 119746007; + Code snomed-ct 1255831008; + Code icd-10-gm Z92.6; Ref. andere präzisiert (n/a/n/a); + Ref. OCP Lung (AU) (n/a/n/a); Feld `care_process.frequency_pattern` · 1 offene(r) Punkt(e) |
 | `coTreatingProviderContact` | 3 | 1 | + Ref. andere (n/a/n/a); + Ref. OCP Lung (AU) (n/a/n/a); + Beziehung isPartOf survivorshipCarePlan |
 | `comorbidity` | 6 | 0 | + Ref. andere (n/a/n/a); + Ref. OCP Lung (AU) (n/a/n/a); + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. AG LONKO / Survivorship (Statement/n/a); Feld `value_set.notes` · 1 offene(r) Punkt(e) |
 | `currentMedicationPlan` | 4 | 0 | + Ref. andere (n/a/n/a); + Ref. OCP Lung (AU) (n/a/n/a); Code snomed-ct 713114000 → 721912009; Feld `value_set.notes` |
 | `currentTumorStatus` | 5 | 0 | Ref. andere präzisiert (n/a/n/a); + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. OCP Lung (AU) (n/a/n/a) · 2 offene(r) Punkt(e) |
 | `diagnosticReportDocument` | 10 | 0 | Ref. andere präzisiert (n/a/n/a); + Ref. Onkopedia NSCLC (n/a/n/a); + Ref. Onkopedia SCLC (n/a/n/a); + Code kdl DG020111; + Code kdl PT260102; Feld `care_process.frequency_pattern`; − Beziehung generalizes ctThoraxFinding; + Beziehung hasPart ctThoraxFinding; − Beziehung generalizes brainMriFinding; + Beziehung hasPart brainMriFinding |
 | `dischargeOrVisitReport` | 4 | 0 | Ref. andere präzisiert (n/a/n/a); + Code kdl AD010111; + Ref. OCP Lung (AU) (n/a/n/a); + Beziehung hasPart recommendationsForPrimaryCare |
-| `historyTakingPrimaryCare` | 1 | 2 | + Code loinc 11329-0 |
+| `historyTakingPrimaryCare` | 1 | 2 | + Code loinc 11329-0 „History general Narrative - Reported“ |
 | `immunizationStatus` | 4 | 3 | + Ref. andere (n/a/n/a); + Ref. andere (A/I–IIu (AGIHO/ESCMID-Skala, nicht AWMF)); Feld `care_process.trigger` · 1 offene(r) Punkt(e) |
 | `laboratoryResultsReport` | 5 | 1 | Code snomed-ct 15220000 → 4241000179101; Feld `constraints_de`; + Ref. S3-LL Lungenkarzinom (n/a/n/a); + Ref. andere (n/a/n/a) · 1 offene(r) Punkt(e) |
 | `lastPracticeContactDate` | 0 | 0 | — |
 | `mentalHealthStatus` | 4 | 1 | + Ref. S3-LL Palliativmedizin (A/4); + Ref. S3-LL Palliativmedizin (EK/n/a); + Ref. S3-LL Lungenkarzinom (EK/n/a) · 1 offene(r) Punkt(e) |
 | `ongoingSupportiveServices` | 6 | 0 | Code snomed-ct 722138006 → 91251008; Code snomed-ct 417511005 → 90817005; + Ref. S3-LL Palliativmedizin (EK/n/a); + Ref. OCP Lung (AU) (n/a/n/a); + Ref. andere (n/a/n/a) · 1 offene(r) Punkt(e) |
-| `patientContactMasterData` | 6 | 0 | Code loinc 54505-3 → 54899-0; Code snomed-ct 370157003 → 428996008; Feld `constraints_de`; + Ref. OCP Lung (AU) (n/a/n/a) · 2 offene(r) Punkt(e) |
-| `patientGoalsAndPreferences` | 5 | 0 | Code loinc 52685-5 → 75773-2; − Code snomed-ct 1397166002; Feld `iso13972_metadata.type`; + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. S3-LL Palliativmedizin (EK/n/a) |
+| `patientContactMasterData` | 6 | 0 | Code loinc 54505-3 „Language“ → 54899-0 „Preferred language“; Code snomed-ct 370157003 → 428996008; Feld `constraints_de`; + Ref. OCP Lung (AU) (n/a/n/a) · 2 offene(r) Punkt(e) |
+| `patientGoalsAndPreferences` | 5 | 0 | Code loinc 52685-5 „Care goals documented“ → 75773-2 „Goals, preferences, and priorities for medical treatment Narrative - Reported“; − Code snomed-ct 1397166002; Feld `iso13972_metadata.type`; + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. S3-LL Palliativmedizin (EK/n/a) |
 | `patientName` | 0 | 0 | — |
 | `plannedFollowUpAppointment` | 3 | 0 | + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. OCP Lung (AU) (n/a/n/a) · 1 offene(r) Punkt(e) |
 | `psychoOncologyContact` | 4 | 0 | + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. OCP Lung (AU) (n/a/n/a); + Code snomed-ct 413736002; + Beziehung dependsOn mentalHealthStatus |
 | `reasonForEncounter` | 3 | 2 | + Ref. andere (n/a/n/a); Feld `value_set.notes`; + Beziehung dependsOn cancerTreatmentHistory |
-| `recommendationsForPrimaryCare` | 6 | 0 | Ref. andere präzisiert (n/a/n/a); Code snomed-ct 424900004 → 427272008; − Code loinc 74156-1; − Code kdl VL040309; + Ref. OCP Lung (AU) (n/a/n/a); + Beziehung isPartOf dischargeOrVisitReport |
+| `recommendationsForPrimaryCare` | 6 | 0 | Ref. andere präzisiert (n/a/n/a); Code snomed-ct 424900004 → 427272008; − Code loinc 74156-1 „Oncology Plan of Care and Summary Note“; − Code kdl VL040309; + Ref. OCP Lung (AU) (n/a/n/a); + Beziehung isPartOf dischargeOrVisitReport |
 | `referralOrder` | 4 | 0 | + Code kdl AU050101; + Code kdl AM160301; + Ref. OCP Lung (AU) (n/a/n/a) · 1 offene(r) Punkt(e) |
 | `responsiblePrimaryCarePhysician` | 2 | 1 | Feld `cardinality`; + Ref. OCP Lung (AU) (n/a/n/a) |
 | `riskFactorAndAlert` | 3 | 0 | Code icd-10-gm Z88 → Z88.9; + Ref. OCP Lung (AU) (n/a/n/a) · 1 offene(r) Punkt(e) |
@@ -231,7 +231,7 @@ Die Bedeutung der Elemente wurde dabei nicht geändert: Wo ein Profil eine ander
 | `treatmentSideEffectOrComplication` | 9 | 1 | + Code snomed-ct 373865001; + Code snomed-ct 18846006; + Code icd-10-gm T88.7; + Code icd-10-gm J70.0; + Code icd-10-gm J70.4; + Ref. andere (n/a/n/a); + Ref. OCP Lung (AU) (n/a/n/a); + Beziehung dependsOn cancerTreatmentHistory · 1 offene(r) Punkt(e) |
 | `treatmentStatus` | 6 | 0 | Feld `value_set.notes`; + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. OCP Lung (AU) (n/a/n/a); − Beziehung dependsOn therapyLineNumber; + Beziehung dependsOn cancerTreatmentHistory · 1 offene(r) Punkt(e) |
 | `tumorBoardDecision` | 5 | 1 | Code snomed-ct 1268903003 → 399414003; + Ref. S3-LL Lungenkarzinom (EK/n/a); + Ref. OCP Lung (AU) (n/a/n/a); − Beziehung dependsOn curativeRecurrencePotential; + Beziehung hasPart curativeRecurrencePotential |
-| `tumorHistology` | 5 | 3 | Code snomed-ct 250537006 → 911750741000004104; Code loinc 22036-8 → 59847-4; + Ref. S3-LL Lungenkarzinom (EK/n/a); Feld `definition_de`; Feld `instruction_de` |
+| `tumorHistology` | 5 | 3 | Code snomed-ct 250537006 → 911750741000004104; Code loinc 22036-8 „Histology Cancer Narrative“ → 59847-4 „Histology and Behavior ICD-O-3 Cancer“; + Ref. S3-LL Lungenkarzinom (EK/n/a); Feld `definition_de`; Feld `instruction_de` |
 | `tumorLocalisation` | 3 | 0 | Code snomed-ct 260716003 → 399687005; + Ref. S3-LL Lungenkarzinom (n/a/n/a) · 1 offene(r) Punkt(e) |
 | `workIncapacityCertificate` | 3 | 1 | − Code icd-10-gm Z56; + Ref. AG LONKO / Survivorship (Statement/n/a) · 1 offene(r) Punkt(e) |
 

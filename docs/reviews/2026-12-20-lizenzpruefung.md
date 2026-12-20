@@ -156,7 +156,7 @@ Außerdem enthält `docs/screening/datenelement-erhebung-screening.xlsx` (Blatt 
 - Alle Anzeigetexte in `elements/` und in den Entwürfen sind offizielle Namen. **Konform.**
 - **Verstoß 1, Codes ohne Namen in erzeugten Dateien:** `catalog/data-dictionary.csv`, `catalog/data-dictionary.md` und `docs/phases-overview.md` geben nur `loinc:<Code>` aus. Ursache sind `scripts/build-catalog.py:205` und `:334`. Betroffen sind alle LOINC-Codes der Elemente. Die Namen stehen nur in `catalog/codings.csv`. `NOTICE.md:91` und die Prüfung vom 2026-11-28 haben das nicht erwähnt.
 - **Verstoß 2, Codes ohne Namen in Hinweistexten:** 44 von 54 fünfstelligen LOINC-Codes in `catalog/mappings.csv`, 22 Dateien unter `elements/` und viele Dateien unter `docs/`. Beispiele: `elements/follow-up/ecogPerformanceStatus.yaml` (6 Codes), `elements/palliative/dyspneaIntensityNrs.yaml` (3), `elements/surveillance/molecularResistanceFinding.yaml` (3). Auch `GLOSSARY.md` (4 Codes) und `NOTICE.md:79-83` nennen statt des LOINC-Namens nur das Instrument.
-- **Verstoß 3, fehlende Dritthinweise:** `NOTICE.md:78-90` nennt drei. In gepflegten Dateien stehen vier weitere betroffene Codes: 44249-1 (`elements/palliative/phq9DepressionScore.yaml:28`), 75261-8 (`elements/palliative/painIntensityNrs.yaml:50`), 92149-4 und 98070-6 (`elements/palliative/dyspneaIntensityNrs.yaml:30`). In Entwürfen und Prüfberichten kommen 55757-9, 55758-7, 70274-6, 70726-5, 52495-9, 101807-6, 45670-7 und 89204-2 dazu.
+- **Verstoß 3, fehlende Dritthinweise:** `NOTICE.md:78-90` nennt drei. In gepflegten Dateien stehen vier weitere betroffene Codes: 44249-1 „PHQ-9 quick depression assessment panel [Reported.PHQ]“ (`elements/palliative/phq9DepressionScore.yaml:28`), 75261-8 „How intense was your average pain in the past 7 days [PROMIS]“ (`elements/palliative/painIntensityNrs.yaml:50`), 92149-4 „PROMIS dyspnea severity - version 1.0 T-score“ und 98070-6 „Medical Research Council breathlessness scale grade“ (`elements/palliative/dyspneaIntensityNrs.yaml:30`). In Entwürfen und Prüfberichten kommen 55757-9 „Patient Health Questionnaire 2 item (PHQ-2) [Reported]“, 55758-7 „Patient Health Questionnaire 2 item (PHQ-2) total score [Reported]“, 70274-6 „Generalized anxiety disorder 7 item (GAD-7) total score [Reported.PHQ]“, 70726-5 „Functional Assessment of Chronic Illness Therapy-Fatigue Questionnaire - version 4 (FACIT-F)“, 52495-9 „Confusion Assessment Method (CAM)“, 101807-6 „Malnutrition risk screen results indicator“, 45670-7 „Emphysema or COPD [Minimum Data Set]“ und 89204-2 „Patient Health Questionnaire-9: Modified for Teens total score [Reported.PHQ.Teen]“ dazu.
 
 **Einstufung: VERSTOSS** gegen die Lizenzbedingungen, gering und vollständig heilbar. Ob die Namenspflicht auch für einen Code gilt, der nur als verworfene Alternative genannt wird, sagt die Lizenz nicht. Der Wortlaut („any information“) spricht dafür.
 
@@ -333,13 +333,13 @@ README und DISCLAIMER nehmen Drittinhalte ausdrücklich aus. Deshalb ist das **k
 
 **b) Zusätzliche LOINC-Dritthinweise** (Wortlaut aus LOINC)
 
-> - 44249-1 „PHQ-9 quick depression assessment panel [Reported.PHQ]“: gleicher Hinweis wie 44261-6 (Pfizer Inc.).
+> - 44249-1 „PHQ-9 quick depression assessment panel [Reported.PHQ]“: gleicher Hinweis wie 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“ (Pfizer Inc.).
 > - 75261-8 „How intense was your average pain in the past 7 days [PROMIS]“ und 92149-4 „PROMIS dyspnea severity - version 1.0 T-score“: Copyright © 2010 PROMIS Health Organization or other individuals/entities that have contributed information and materials to Assessment Center, and are being used with the permission of the copyright holders. Use of PROMIS instruments (e.g., item banks, short forms, profile measures) are subject to the PROMIS Terms and Conditions available at: http://www.assessmentcenter.net/TandC.aspx
 > - 98070-6 „Medical Research Council breathlessness scale grade“: Used with the permission of the Medical Research Council
 
 Bei den vorhandenen drei den LOINC-Namen ergänzen: 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“, 89209-1 „Beck Depression Inventory II total score [BDI]“, 96761-2 „Total score Barthel Index“.
 
-Für die Entwürfe genügt vorerst ein Satz: „Entwürfe unter `docs/` nennen weitere LOINC-Codes mit Hinweisen Dritter (55757-9, 55758-7, 70274-6, 70726-5, 52495-9, 101807-6, 45670-7, 89204-2). Die Hinweise stehen auf der jeweiligen Seite `https://loinc.org/<Code>/`.“ Strenger gelesen müssen auch diese Hinweise im Wortlaut aufgenommen werden, spätestens bei Übernahme nach `elements/`.
+Für die Entwürfe genügt vorerst ein Satz: „Entwürfe unter `docs/` nennen weitere LOINC-Codes mit Hinweisen Dritter (55757-9 „Patient Health Questionnaire 2 item (PHQ-2) [Reported]“, 55758-7 „Patient Health Questionnaire 2 item (PHQ-2) total score [Reported]“, 70274-6 „Generalized anxiety disorder 7 item (GAD-7) total score [Reported.PHQ]“, 70726-5 „Functional Assessment of Chronic Illness Therapy-Fatigue Questionnaire - version 4 (FACIT-F)“, 52495-9 „Confusion Assessment Method (CAM)“, 101807-6 „Malnutrition risk screen results indicator“, 45670-7 „Emphysema or COPD [Minimum Data Set]“, 89204-2 „Patient Health Questionnaire-9: Modified for Teens total score [Reported.PHQ.Teen]“). Die Hinweise stehen auf der jeweiligen Seite `https://loinc.org/<Code>/`.“ Strenger gelesen müssen auch diese Hinweise im Wortlaut aufgenommen werden, spätestens bei Übernahme nach `elements/`.
 
 **c) ICD-10-GM und OPS** (Anhang der Downloadbedingungen)
 
@@ -417,7 +417,7 @@ Nach dem Entfernen ändern sich die Zähler (437 auf 434 Codings) in README, `do
 
 - Es gibt keine `NOTICE.md`, keinen LOINC-Hinweis, keine Quellenangabe des BfArM und keine Ausnahme der Terminologien von CC BY 4.0.
 - SNOMED CT: Von 60 Einträgen tragen 9 die Vorzugsbezeichnung und 6 eine andere offizielle Bezeichnung. 28 haben einen abweichenden Text. 17 Codes sind nicht in der International Edition.
-- LOINC: mehrere veränderte Namen, zum Beispiel 44261-6 „PHQ-9 total score“.
+- LOINC: mehrere veränderte Namen, zum Beispiel 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“ „PHQ-9 total score“.
 - ICD-O-3 und ICF: veränderte Titel, zum Beispiel „Adenokarzinom (M-Code)“.
 - MedDRA: drei Codes, die nicht zu den Begriffen passen.
 - Zenodo: https://doi.org/10.5281/zenodo.21083230 und https://doi.org/10.5281/zenodo.21106995 nennen CC BY 4.0 ohne Hinweis auf Drittinhalte. Kopien liegen auch bei Software Heritage.
@@ -475,7 +475,7 @@ Nach dem Entfernen ändern sich die Zähler (437 auf 434 Codings) in README, `do
 | Aussage des Berichts | Ergebnis |
 | --- | --- |
 | LOINC: Jede entnommene Angabe muss den LOINC-Code tragen und einen LOINC-Namen enthalten | bestätigt im Lizenztext (https://loinc.org/kb/license, Abschnitt zu den Bedingungen der Weitergabe) |
-| LOINC: Dritthinweise zu 44249-1, 75261-8, 92149-4, 98070-6 | bestätigt auf den Detailseiten `https://loinc.org/<Code>/`; Wortlaut in `NOTICE.md` übernommen |
+| LOINC: Dritthinweise zu 44249-1 „PHQ-9 quick depression assessment panel [Reported.PHQ]“, 75261-8 „How intense was your average pain in the past 7 days [PROMIS]“, 92149-4 „PROMIS dyspnea severity - version 1.0 T-score“, 98070-6 „Medical Research Council breathlessness scale grade“ | bestätigt auf den Detailseiten `https://loinc.org/<Code>/`; Wortlaut in `NOTICE.md` übernommen |
 | SNOMED CT GPS: CC BY-ND 4.0, Identifier, FSN und englische Vorzugsbezeichnungen, ohne Beziehungen und Übersetzungen | bestätigt (https://www.snomed.org/gps, Meldung vom 2026-03-11). Die Seiten sagen nicht wörtlich „alle aktiven Konzepte“; der Abgleich mit der GPS-Datei bleibt offen |
 | CC BY-ND 4.0: Weitergabe „in whole or in part“, keine Weitergabe von Adapted Material | bestätigt (Legal Code, Abschnitte 1, 2(a)(1), 3(a), 4) |
 | UCUM-Lizenz Version 1.2, Dezember 2026; Hinweispflicht nur für das vollständige Werk | bestätigt (https://ucum.org/license, 3(b)(i)) |
@@ -495,3 +495,8 @@ Nicht selbst gegengeprüft: ATC-Impressum, KDL, MedDRA-Erklärung der MSSO, RadL
 
 - `GLOSSARY.md` nennt SNOMED-CT-Codes, die nicht in der International Edition stehen (271879005, 1217138004, 713600000, 252464004; Bericht 3.1).
 - `GLOSSARY.md` nennt sieben LOINC-Codes mit ungültiger Prüfziffer (65488-5, 62106-6, 21678-9, 81238-6, 84141-0, 30688-4, 17129-7) und zwei gültige Codes, die etwas anderes bezeichnen: 73831-0 beim EORTC QLQ-C30 („Adolescent depression screening assessment“) und 89200-0 beim IPOS („Phenotypic lab test method used to determine resistance [Identifier] in Isolate“).
+
+### 9.4 Nachtrag: LOINC-Namen in Berichten und Screening-Unterlagen
+
+Am 2026-12-20 wurden in `docs/reviews/` und `docs/screening/` an 764 Stellen die LOINC-Namen ergänzt, die Screening-Erhebungsmappe bekam den Hinweis auf Drittinhalte, und `NOTICE.md` nennt die Hinweise Dritter für 8 weitere Codes. Einzelheiten: `docs/audit-log.md` §21.6.
+

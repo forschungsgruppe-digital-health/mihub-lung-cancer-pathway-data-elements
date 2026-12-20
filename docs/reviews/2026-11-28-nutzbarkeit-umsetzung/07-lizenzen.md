@@ -127,11 +127,11 @@ Volltextsuche nach typischen Item-Formulierungen (deutsch und englisch) in `elem
 | --- | --- | --- |
 | EORTC QLQ-C30, QLQ-C15-PAL | `qolEortcQlqC30`, `qualityOfLifeScore`, Glossar | Name, Skalenname „Global health status/QoL“, Item-Nummern 29 und 30, Rechenformel der linearen Transformation, 1 Zitat aus der Tabellenüberschrift des Scoring Manual (`qolEortcQlqC30.yaml:6`, `:83`) |
 | HADS | `anxietyHadsScore`, Glossar | Name, Subskala, Wertebereich 0–21, Cut-offs |
-| PHQ-9 | `phq9DepressionScore`, Glossar | Name, Wertebereich 0–27, Cut-offs, LOINC 44261-6 |
+| PHQ-9 | `phq9DepressionScore`, Glossar | Name, Wertebereich 0–27, Cut-offs, LOINC 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“ |
 | NCCN Distress-Thermometer | `distressThermometerScore` u. a. | Name, Wertebereich 0–10, Cut-off ≥ 5 |
 | ESAS/ESAS-r, IPOS/POS, MIDOS 2 | `symptomAssessmentInstrument`, Glossar | Namen, SNOMED-CT-Codes der Instrumente, Item-Zahl |
 | Zarit Burden Interview, CAREPAL, Häusliche Pflegeskala | `caregiverBurden`, Glossar | Namen (lokale Codes), Wertebereiche |
-| BDI-II | `standardizedAssessmentScore` | Name, SNOMED CT und LOINC 89209-1 |
+| BDI-II | `standardizedAssessmentScore` | Name, SNOMED CT und LOINC 89209-1 „Beck Depression Inventory II total score [BDI]“ |
 | Barthel-Index, Karnofsky, ECOG | `functionalStatus`, `ecogPerformanceStatus*`, Glossar | Namen, Wertebereiche; im Glossar eine eigene Kurzumschreibung der ECOG- und MRC-Stufen (kein Wortlaut) |
 | CTCAE | `adverseEventCtcae*`, Glossar | Name, Grade 1–5 mit Kurzwort |
 
@@ -165,7 +165,7 @@ EQ-5D kommt im Katalog nicht vor, FACT/FACIT nur als Nebenbemerkung zu einem Suc
 | --- | --- | --- | --- | --- |
 | SNOMED CT: 208 Codings, englische Bezeichnungen | SNOMED International (IHTSDO) | Nutzung und Weitergabe nur mit Affiliate-Lizenz und Unterlizenz an Endnutzer; Hinweistext und Version/Datum Pflicht; keine eigenen Übersetzungen; in Nicht-Mitgliedsländern Melde- und Gebührenpflicht. Daneben: Identifier + FSN + englische Vorzugsbezeichnung aller Konzepte als GPS unter CC BY-ND 4.0, ohne Lizenzvertrag. | Aus CC BY ausnehmen; Hinweistext (Klausel 8.3.1) und Stand der Edition angeben; Lizenzstatus der TU Dresden klären; Texte nicht ändern; Nutzende auf eigene Lizenz hinweisen. | [S1] Klauseln 2.1, 2.4, 8.3, 9, Anhang A/B; [S2]; [S3]; [S4] |
 | SNOMED CT in Deutschland | BfArM (National Release Center) | Affiliate-Lizenz erforderlich, kostenfrei, Antrag über MLDS, gilt nur für die Nutzung in Deutschland; Endnutzer über Unterlizenz. | Wie oben; im Hinweis den Weg über das BfArM nennen. | [S5], [S6] |
-| LOINC: 62 Codings | Regenstrief Institute, Inc. und LOINC Committee | Kostenfrei und dauerhaft nutzbar; fester Hinweistext auf der Download-Seite; Code immer mit LOINC-Namen; Inhalte nicht ändern; nicht für einen konkurrierenden Standard; Hinweise Dritter mitgeben. | Hinweistext wörtlich in README und `NOTICE.md`; Drittvermerke für 44261-6, 89209-1, 96761-2; Anzeigetexte unverändert lassen. | [S7] Abschnitt mit dem Hinweistext („Section 10“) und „Notice of Third-Party Content“; [S8] |
+| LOINC: 62 Codings | Regenstrief Institute, Inc. und LOINC Committee | Kostenfrei und dauerhaft nutzbar; fester Hinweistext auf der Download-Seite; Code immer mit LOINC-Namen; Inhalte nicht ändern; nicht für einen konkurrierenden Standard; Hinweise Dritter mitgeben. | Hinweistext wörtlich in README und `NOTICE.md`; Drittvermerke für 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“, 89209-1 „Beck Depression Inventory II total score [BDI]“, 96761-2 „Total score Barthel Index“; Anzeigetexte unverändert lassen. | [S7] Abschnitt mit dem Hinweistext („Section 10“) und „Notice of Third-Party Content“; [S8] |
 | UCUM: 4 Einheiten | Regenstrief Institute, Inc. | Kostenfrei nach UCUM-Lizenz 1.1; keine Änderungen, keine abgeleiteten Werke; Hinweispflicht nur bei Weitergabe des vollständigen Werks. | Kurzer Hinweis genügt; Einheiten nicht umdefinieren. | [S9] Abschnitte 2, 3 |
 | ICD-10-GM (28), OPS (18) | BfArM; ICD-10: © WHO 1992 | „Anderes amtliches Werk“ nach § 5 Abs. 2 UrhG: Nutzungsrechte bei Beachtung von Änderungsverbot (§ 62) und Quellenangabe (§ 63); ICD-10-GM: keine kommerzielle Werbung. | Quelle mit Jahrgang nennen; Titel unverändert übernehmen. | [S10] Teil I und II; [S11] |
 | ICD-O-3 (11), ICF (4), deutsche Fassungen | WHO; deutsche Ausgabe BfArM | Wie oben; zusätzlich: nach WHO-Vorgabe nur für die Verwendung in Deutschland bestimmt; keine Änderung an Codes, Begriffen und Texten; nicht für Werbung. | Quellenangabe laut Anhang; ICF-Anzeigetexte auf die amtlichen Titel zurückführen (E4); Auslandsnutzung im Hinweis ausschließen. | [S10] Teil V und VI |
@@ -181,9 +181,9 @@ EQ-5D kommt im Katalog nicht vor, FACT/FACIT nur als Nebenbemerkung zu einem Suc
 | Zitate BMG (4), G-BA (1), AWMF 076-006 (2) | BMG, G-BA, AWMF | Nicht geprüft. G-BA-Richtlinien sind vermutlich amtliche Werke nach § 5 Abs. 1 UrhG (nicht bestätigt). | Als Zitate kennzeichnen. | — |
 | EORTC QLQ: Name, Formel, 1 Zitat | EORTC | Nutzung der Fragebögen nur mit Erlaubnis (akademisch kostenfrei, je Studie); Abdruck des Fragebogens nicht erlaubt, nur als Muster mit Wasserzeichen. Das Scoring Manual (3. Auflage 2001) untersagt die Vervielfältigung ohne Erlaubnis und nennt eine Stelle für Erlaubnisanfragen, ausdrücklich auch zum Zitieren aus dem Manual. | Keine Items aufnehmen; Hinweis, dass Nutzende eine Erlaubnis brauchen; das eine Zitat aus dem Manual in E3 einbeziehen. | [S24], [S45] |
 | NCCN Distress-Thermometer: Name, Cut-off | NCCN | NCCN-Inhalte dürfen ohne schriftliche Erlaubnis nicht kopiert oder verwendet werden; eigener Antragsweg für das Distress-Thermometer. | Keine Abbildung, keine Problemliste aufnehmen; Hinweis. | [S25] |
-| PHQ-9: Name, LOINC 44261-6 | Pfizer Inc. | Keine Erlaubnis nötig für Vervielfältigung, Übersetzung, Anzeige, Verbreitung (so der Vermerk in LOINC [S8]). Die PHQ-Seite nimmt ihre Inhalte von Pfizers allgemeinen Urheberrechtsbeschränkungen aus [S26]. | Drittvermerk aus LOINC mitgeben. | [S8], [S26] |
-| BDI-II: Name, LOINC 89209-1 | NCS Pearson, Inc. | Vermerk in LOINC: „Used with permission.“ | Drittvermerk mitgeben; keine Items. | [S8] |
-| Barthel-Index: Name, LOINC 96761-2 | MedChi (Maryland State Medical Society) | Vermerk in LOINC: Erlaubnis nötig für Änderung oder kommerzielle Nutzung. | Drittvermerk mitgeben. | [S8] |
+| PHQ-9: Name, LOINC 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“ | Pfizer Inc. | Keine Erlaubnis nötig für Vervielfältigung, Übersetzung, Anzeige, Verbreitung (so der Vermerk in LOINC [S8]). Die PHQ-Seite nimmt ihre Inhalte von Pfizers allgemeinen Urheberrechtsbeschränkungen aus [S26]. | Drittvermerk aus LOINC mitgeben. | [S8], [S26] |
+| BDI-II: Name, LOINC 89209-1 „Beck Depression Inventory II total score [BDI]“ | NCS Pearson, Inc. | Vermerk in LOINC: „Used with permission.“ | Drittvermerk mitgeben; keine Items. | [S8] |
+| Barthel-Index: Name, LOINC 96761-2 „Total score Barthel Index“ | MedChi (Maryland State Medical Society) | Vermerk in LOINC: Erlaubnis nötig für Änderung oder kommerzielle Nutzung. | Drittvermerk mitgeben. | [S8] |
 | ECOG Performance Status | ECOG-ACRIN | Gemeinfrei; Quellenangabe (Oken et al. 1982) erbeten. | Zitat steht im Glossar (`GLOSSARY.md:37`); kein weiterer Bedarf. | [S27] |
 | HADS, ESAS, IPOS, MIDOS, Zarit, CAREPAL, HPS | verschiedene | **Nicht geprüft.** | Nur Namen enthalten; allgemeiner Hinweis genügt. | — |
 | Profil-URLs MII, mCODE, gematik, KBV, oBDS | jeweilige Herausgeber | MII Prozedur und Fall: CC BY 4.0; MII Onkologie und mCODE: CC0-1.0 laut Paketmetadaten; gematik ISiK und ePA Medication: Apache-2.0; KBV und oBDS nicht geprüft. | Nichts: Es werden nur URLs, Pfade und Feldnummern genannt. | [S28] |
@@ -229,11 +229,11 @@ Quelle [S7] (loinc.org/license leitet auf loinc.org/kb/license weiter). Aktuelle
 
 | LOINC | Element | Vermerk auf loinc.org |
 | --- | --- | --- |
-| 44261-6 | `phq9DepressionScore` | Copyright © Pfizer Inc. All rights reserved. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. |
-| 89209-1 | `standardizedAssessmentScore` | Copyright © 2017 NCS Pearson, Inc. Used with permission. |
-| 96761-2 | `functionalStatus` | Barthel Index© MedChi, 1965. All Rights Reserved. The Maryland State Medical Society holds the copyright for the Barthel Index. Mahoney FI, Barthel D. "Functional evaluation: the Barthel Index." Maryland State Med Journal 1965;14:56-61. Used with permission. Permission is required to modify the Barthel Index or to use it for commercial purposes. |
+| 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“ | `phq9DepressionScore` | Copyright © Pfizer Inc. All rights reserved. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. |
+| 89209-1 „Beck Depression Inventory II total score [BDI]“ | `standardizedAssessmentScore` | Copyright © 2017 NCS Pearson, Inc. Used with permission. |
+| 96761-2 „Total score Barthel Index“ | `functionalStatus` | Barthel Index© MedChi, 1965. All Rights Reserved. The Maryland State Medical Society holds the copyright for the Barthel Index. Mahoney FI, Barthel D. "Functional evaluation: the Barthel Index." Maryland State Med Journal 1965;14:56-61. Used with permission. Permission is required to modify the Barthel Index or to use it for commercial purposes. |
 
-Drei weitere Codes (21902-2, 21976-6, 69548-6) tragen auf loinc.org einen SNOMED-Hinweis für ihre Antwortlisten. Antwortlisten übernimmt der Katalog nicht.
+Drei weitere Codes (21902-2 „Stage group.pathology Cancer“, 21976-6 „Cancer outcome status“, 69548-6 „Genetic variant assessment“) tragen auf loinc.org einen SNOMED-Hinweis für ihre Antwortlisten. Antwortlisten übernimmt der Katalog nicht.
 
 ### 3.4 UCUM
 

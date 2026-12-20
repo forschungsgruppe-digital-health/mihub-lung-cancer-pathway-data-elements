@@ -38,7 +38,7 @@ Eine Zeile je Vorschlag, sortiert nach Element. „Empfehlung“ ist das Ergebni
 | S07 | earlyPalliativeReferral | Näherung | Palliativ-Anbindung → MII Prozedur mit OPS 8-98h, 8-982, 8-98e; nur Hilfsgröße für erfolgte stationäre Behandlung | nein | niedrig | [B41](https://klassifikationen.bfarm.de/ops/kode-suche/htmlops2027/block-8-97...8-98.htm) |
 | S08 | ecogPerformanceStatusSurveillance | spezifisches Ziel | ECOG vor jedem Zyklus → oBDS 12.1 Allgemeiner Leistungszustand in der Verlaufsmeldung (je Meldung, nicht je Zyklus) | ja | hoch | [B28](https://www.basisdatensatz.de/feld/189/allgemeiner-leistungszustand) |
 | S09 | ecogPerformanceStatusSurveillance | spezifisches Ziel | ECOG → MII Onkologie 2026.0.3, Profil ECOG, Observation.valueCodeableConcept.coding:obds (Integer n → Code n) | ja | hoch | [B06](https://github.com/medizininformatik-initiative/kerndatensatzmodul-onkologie/blob/v2026.0.3/fsh-generated/resources/StructureDefinition-mii-pr-onko-allgemeiner-leistungszustand-ecog.json) |
-| S10 | ecogPerformanceStatusSurveillance | international | ECOG → mCODE STU4 ECOGPerformanceStatus, Observation.valueInteger (mCODE verlangt LOINC 89247-1) | ja | hoch | [B34](https://hl7.org/fhir/us/mcode/STU4/StructureDefinition-mcode-ecog-performance-status.html) |
+| S10 | ecogPerformanceStatusSurveillance | international | ECOG → mCODE STU4 ECOGPerformanceStatus, Observation.valueInteger (mCODE verlangt LOINC 89247-1 „ECOG Performance Status score“) | ja | hoch | [B34](https://hl7.org/fhir/us/mcode/STU4/StructureDefinition-mcode-ecog-performance-status.html) |
 | S11 | immuneRelatedAdverseEvent | spezifisches Ziel | irAE → oBDS 15.2 Art der Nebenwirkung (Freitext oder MedDRA); SNOMED nicht meldbar, kein Kennzeichen „immunvermittelt“ | ja | mittel | [B29](https://www.basisdatensatz.de/feld/206/nebenwirkungen-nach-ctcae-art) |
 | S12 | immuneRelatedAdverseEvent | spezifisches Ziel | irAE → MII Onkologie 2026.0.3, Profil Nebenwirkung, AdverseEvent.event (MedDRA oder Text; SNOMED erst im Ballot 2027) | ja | mittel | [B03](https://github.com/medizininformatik-initiative/kerndatensatzmodul-onkologie/blob/v2026.0.3/fsh-generated/resources/StructureDefinition-mii-pr-onko-nebenwirkung-adverse-event.json) |
 | S13 | immuneRelatedAdverseEvent | spezifisches Ziel | irAE als Diagnose → MII Diagnose (Basis 2026.0.1), Condition.code.coding:sct | ja | mittel | [B12](https://github.com/medizininformatik-initiative/kerndatensatz-basis/blob/v2026.0.1/input/fsh/profiles/MII_PR_Diagnose_Condition.fsh) |
@@ -306,7 +306,7 @@ Spezialisiert `ecogPerformanceStatus` (followup; `related_elements`, Relation sp
 | --- | --- | --- | --- | --- | --- | --- |
 | S08 | kein Mapping | oBDS 12.1 in der Verlaufsmeldung | oBDS 3.1.0 | [B26](https://www.basisdatensatz.de/xml/oBDS_v3.1.0.xsd), [B28](https://www.basisdatensatz.de/feld/189/allgemeiner-leistungszustand) | hoch | Pflichtfeld in Verlauf_Typ. oBDS erfasst je Meldung, nicht je Zyklus. |
 | S09 |  | MII Onko ECOG, `Observation.valueCodeableConcept.coding:obds` | MII KDS Onkologie 2026.0.3 | [B06](https://github.com/medizininformatik-initiative/kerndatensatzmodul-onkologie/blob/v2026.0.3/fsh-generated/resources/StructureDefinition-mii-pr-onko-allgemeiner-leistungszustand-ecog.json), [B51](https://github.com/medizininformatik-initiative/kerndatensatzmodul-onkologie/blob/v2026.0.3/fsh-generated/resources/ConceptMap-mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc.json) | hoch | FDPG-Kriterium „ECOG“ vorhanden (B40). Integer → Code; offener Punkt zum Datentyp steht schon bei ecogPerformanceStatus. |
-| S10 |  | mCODE ECOGPerformanceStatus, `Observation.valueInteger` | mCODE STU4 (4.0.0) | [B34](https://hl7.org/fhir/us/mcode/STU4/StructureDefinition-mcode-ecog-performance-status.html) | hoch | mCODE verlangt LOINC 89247-1; das Element führt 89262-0. |
+| S10 |  | mCODE ECOGPerformanceStatus, `Observation.valueInteger` | mCODE STU4 (4.0.0) | [B34](https://hl7.org/fhir/us/mcode/STU4/StructureDefinition-mcode-ecog-performance-status.html) | hoch | mCODE verlangt LOINC 89247-1 „ECOG Performance Status score“; das Element führt 89262-0 „ECOG Performance Status [Interpretation]“. |
 
 **S08, S09 und S10 anhängen.** Das Element hat bisher keinen Block `standard_mappings`; er wird direkt nach `value_set` angelegt. Alle drei hängen an E1.
 
@@ -330,14 +330,14 @@ Spezialisiert `ecogPerformanceStatus` (followup; `related_elements`, Relation sp
     CodeableConcept, valueInteger ist unzulässig; coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-ecog;
     optional coding:loinc (MII-ConceptMap mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc: 0 → LA9622-2
     bis 4 → LA9626-3, U ohne Entsprechung). Observation.code: coding:snomed 1..1 Pattern 423740007 und
-    coding:loinc Pattern 89262-0, also die beiden Codings des Elements. Transformation: Integerwert n
+    coding:loinc Pattern 89262-0 „ECOG Performance Status [Interpretation]“, also die beiden Codings des Elements. Transformation: Integerwert n
     → Code ''n''. Gleiches Ziel wie das generalisierende Element ecogPerformanceStatus; der Erhebungszeitpunkt
     (vor jedem Zyklus) steht in Observation.effective[x].'
 - standard: mcode
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-ecog-performance-status
   resource: Observation (ECOGPerformanceStatus)
   path: Observation.valueInteger
-  notes: mCODE STU4 (4.0.0). Observation.code = LOINC 89247-1 (Pattern), nicht 89262-0 wie im Element;
+  notes: mCODE STU4 (4.0.0). Observation.code = LOINC 89247-1 „ECOG Performance Status score“ (Pattern), nicht 89262-0 „ECOG Performance Status [Interpretation]“ wie im Element;
     value[x] ist valueInteger und passt zum datatype integer. Observation.interpretation ist REQUIRED
     an die LOINC-Antwortliste LL529-9 gebunden.
 ```
@@ -392,7 +392,7 @@ Basislabor unter Systemtherapie. Eintrag am 2026-11-28 nachgeprüft.
 
 | ID | bisher | Vorschlag | Standard/Version | Beleg | Sicherheit | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- |
-| – | MII Labor `DiagnosticReport.code; .result` (2026.0.3) | keine Änderung | MII KDS Laborbefund 2026.0.3 | [B25](https://github.com/medizininformatik-initiative/kerndatensatzmodul-labor/blob/2026.0.3/fsh-generated/resources/StructureDefinition-mii-pr-labor-laborbefund.json) | hoch | Bestätigt: code.coding:loinc-labReport 1..1 = LOINC 11502-2; category:lab-category = 26436-6 + LAB; result 1..*; basedOn 1..*. 2026.0.3 ist die aktuelle stabile Version des Labormoduls (Registry, Abschnitt 2). |
+| – | MII Labor `DiagnosticReport.code; .result` (2026.0.3) | keine Änderung | MII KDS Laborbefund 2026.0.3 | [B25](https://github.com/medizininformatik-initiative/kerndatensatzmodul-labor/blob/2026.0.3/fsh-generated/resources/StructureDefinition-mii-pr-labor-laborbefund.json) | hoch | Bestätigt: code.coding:loinc-labReport 1..1 = LOINC 11502-2 „Laboratory report“; category:lab-category = 26436-6 „Laboratory studies (set)“ + LAB; result 1..*; basedOn 1..*. 2026.0.3 ist die aktuelle stabile Version des Labormoduls (Registry, Abschnitt 2). |
 
 ### molecularResistanceFinding
 
@@ -449,8 +449,8 @@ Erneute molekulare Testung (Liquid Biopsy oder Re-Biopsie). Das spezialisierende
     abgeleitet von genomics-reporting genomic-report 3.0.0). Die erneute Testung erscheint als Befundbericht:
     Material (ctDNA aus Blut oder Gewebe) über DiagnosticReport.specimen (MS), Befunddatum über issued
     (MS), Ergebnisse über result:variant (Element molecularResistanceFinding). DiagnosticReport.code ist
-    im Basisprofil per Pattern auf LOINC 51969-4 festgelegt (dieses Coding muss enthalten sein); die Element-Codes
-    (LOINC 107453-3, SNOMED 405825005, KDL PT130102) können nur als zusätzliche Codings mitgeführt werden.
+    im Basisprofil per Pattern auf LOINC 51969-4 „Genetic analysis report“ festgelegt (dieses Coding muss enthalten sein); die Element-Codes
+    (LOINC 107453-3 „Circulating tumor DNA [Interpretation] Narrative“, SNOMED 405825005, KDL PT130102) können nur als zusätzliche Codings mitgeführt werden.
     Die Durchführung selbst über https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/mii-pr-molgen-genomic-study
     (Procedure.performed[x], Procedure.code), die Anforderung über https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/anforderung-genetischer-test
     (ServiceRequest).'
@@ -458,7 +458,7 @@ Erneute molekulare Testung (Liquid Biopsy oder Re-Biopsie). Das spezialisierende
   profile_or_url: http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-report
   resource: DiagnosticReport (GenomicReport)
   path: DiagnosticReport.specimen; DiagnosticReport.issued; DiagnosticReport.result
-  notes: HL7 Genomics Reporting STU3 (3.0.0). DiagnosticReport.code 1..1 mit Pattern LOINC 51969-4; specimen
+  notes: HL7 Genomics Reporting STU3 (3.0.0). DiagnosticReport.code 1..1 mit Pattern LOINC 51969-4 „Genetic analysis report“; specimen
     0..*, issued 0..1; Verweis auf die Untersuchung über die Extension http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-reference
     auf das Profil genomic-study (Procedure).
 ```
@@ -764,7 +764,7 @@ Relativer Gewichtsverlust in Prozent. Das verwandte Element bodyMassIndex (Hausa
     Basis 2026.0.1, PRO 2026.7.0), ISiK 6.0.0 und mCODE STU4 (4.0.0); KBV-Basisprofile nicht vollständig
     geprüft. Daher generische Observation mit Observation.code = SNOMED CT 248349002 und valueQuantity
     in % (system http://unitsofmeasure.org, code %). Der Wert ist abgeleitet: Ausgangs- und aktuelles
-    Gewicht als Körpergewicht-Observations (LOINC 29463-7) über derivedFrom verknüpfen. Profile dafür:
+    Gewicht als Körpergewicht-Observations (LOINC 29463-7 „Body weight“) über derivedFrom verknüpfen. Profile dafür:
     http://hl7.org/fhir/StructureDefinition/bodyweight (FHIR R4), http://fhir.de/StructureDefinition/observation-de-vitalsign-koerpergewicht
     (de.basisprofil.r4 1.6.0), https://gematik.de/fhir/isik/StructureDefinition/ISiKKoerpergewicht (ISiK
     6.0.0), https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Observation_Body_Weight (kbv.basis 1.10.0).'
@@ -951,7 +951,7 @@ Ergänzende Angaben zu den Belegen:
 - **B26:** HTTP-Kopf der Datei: zuletzt geändert 2026-10-22. Die Versionsseite B27 nennt als Stand des Schemas den 2026-10-14; das Attribut `version` im Schema lautet „3.1.0 vom 14.10.2026“.
 - **B33–B38:** Erstprüfung: Inhalt über ein Abruf-Werkzeug mit Zusammenfassung gelesen; Existenz der Canonicals zusätzlich über B02 geprüft. Gegenprüfung: Profile und ValueSet als JSON von hl7.org gelesen (z. B. `.../STU4/StructureDefinition-mcode-ecog-performance-status.json`), Artefaktliste B33 als HTML.
 - **B44:** Der Inhalt des ValueSets wurde zusätzlich im FHIR-Paket `de.basisprofil.r4` 1.6.0 gelesen (Datei `ValueSet-EncounterClassDE.json`): AMB, IMP, PRENC, VR, SS, HH. Am Git-Tag v1.5.0 (B70) stehen dieselben sechs Codes.
-- **B45–B47:** Existenz der Canonical über B02 geprüft. ISiKKoerpergewicht und das fhir.de-Profil wurden zusätzlich im jeweiligen FHIR-Paket gelesen. LOINC 29463-7 steht im fhir.de-Profil; ISiKKoerpergewicht ist davon abgeleitet. Das KBV-Profil wurde nur auf Existenz geprüft.
+- **B45–B47:** Existenz der Canonical über B02 geprüft. ISiKKoerpergewicht und das fhir.de-Profil wurden zusätzlich im jeweiligen FHIR-Paket gelesen. LOINC 29463-7 „Body weight“ steht im fhir.de-Profil; ISiKKoerpergewicht ist davon abgeleitet. Das KBV-Profil wurde nur auf Existenz geprüft.
 - **B56:** Die Seiten wurden nur auf Erreichbarkeit geprüft. Die genannten Elemente (z. B. ServiceRequest.authoredOn, Encounter.period, Observation.derivedFrom, CarePlan.intent) wurden im FHIR-Paket `hl7.fhir.r4.core` 4.0.1 gelesen.
 - **B57, B58:** Dateilisten über die GitHub-API am Tag gelesen und nach Stichwörtern durchsucht (B57: u. a. Linie, Palliativ, Gewicht; B58: Linie).
 - **B59–B73:** Belege der Gegenprüfung. B66–B70 und B72 sind Dateien am genannten Versions-Tag. B71 wurde zusätzlich im FHIR-Paket `hl7.terminology.r4` 7.5.0 gelesen.
@@ -969,7 +969,7 @@ Gegenprüfung am 2026-11-28 durch einen zweiten KI-Sub-Agenten, ohne fachliche P
 | 1 | Kurzfassung, Abschnitt 2, Abschnitt 6 Nr. 9, Abschnitt 9, E10 | „Keine der zitierten stabilen Versionen ist überholt“; OMOP CDM: neuere Fassung „nicht geprüft“ | OMOP CDM v5.5 ist die aktuelle Version (Release 2026-08-25). recistResponse zitiert v5.4. `episode_number` und die zitierte Abgrenzung von MEASUREMENT und OBSERVATION stehen wortgleich in v5.5. | B60, B61, B62 |
 | 2 | Abschnitt 9 (andere Phasen) | firstFollowUpVisitDate als MII-Mapping ohne Version genannt | Falsch für dieses Element: Seine Notiz nennt das Paket base 2026.0.1. Die Lücke besteht nur bei followUpVisitDate. | `elements/follow-up/firstFollowUpVisitDate.yaml`, Block `standard_mappings` (Commit `fda8c99`) |
 | 3 | therapyLineNumber (S32), YAML-Ausschnitt und Tabelle | `resource: Extension (…)`, `profile_or_url` = Extension | `resource: Procedure`, `profile_or_url` = Profil Systemische Vortherapie; die Extension-Adresse steht in `notes`. Grund: Der Pfad beginnt bei Procedure, und Extension ist kein FHIR-Ressourcentyp (die Nutzbarkeitsprüfung vom 2026-11-27 schlägt vor, `resource` künftig gegen die Ressourcentypen zu prüfen). Ergänzt: zweite Verwendung der Extension in der Behandlungsepisode; „0 bis 9“ steht nur als Text im Profil. | B20, B21, B22, B72 |
-| 4 | molecularRetestingCtdna (S16, S17) | `DiagnosticReport.code` „festgelegt“, Element-Codes „nicht vorgesehen“ | Es ist ein Pattern: LOINC 51969-4 muss enthalten sein, weitere Codings sind formal zulässig. | B37 (JSON der Profilseite) |
+| 4 | molecularRetestingCtdna (S16, S17) | `DiagnosticReport.code` „festgelegt“, Element-Codes „nicht vorgesehen“ | Es ist ein Pattern: LOINC 51969-4 „Genetic analysis report“ muss enthalten sein, weitere Codings sind formal zulässig. | B37 (JSON der Profilseite) |
 | 5 | brainMriUnderTherapy (S03), restagingImagingDate (S25), earlyPalliativeReferral (S07) | Pflichtangabe des MII-Prozedur-Profils fehlte | Bei OPS-Kodierung muss `Procedure.category` SNOMED-kodiert vorliegen (Invariante proc-mii-1). In `notes` und Tabellen ergänzt. | B68, B69 |
 | 6 | postInductionEvaluationDate (S18–S20), YAML-Ausschnitte | ein Block, der den optionalen oBDS-Eintrag enthält | zwei Blöcke: Ersatz (MII, R4) und optionaler oBDS-Eintrag. Grund: Die Empfehlung zu E7 rät von diesem oBDS-Eintrag ab; so wird er nicht versehentlich übernommen. Der Text der Einträge ist unverändert. | – |
 | 7 | consultationModality (S05) | VR in de.basisprofil.r4 1.5.4 „nicht bestätigt“ | VR steht schon am Git-Tag v1.5.0 und in 1.6.0. 1.5.4 selbst ist weiter nicht am Inhalt gelesen. Ergänzt: Die Definition von VR nennt Telefon- und Videokonferenz. | B70, B71 |

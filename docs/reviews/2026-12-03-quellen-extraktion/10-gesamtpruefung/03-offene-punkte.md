@@ -137,10 +137,10 @@ Vier Themen. Innerhalb eines Themas stehen abhängige Punkte hintereinander. Wic
 
 - **Gegenprüfung:** gehalten.
 - **Elemente:** `pleuralEffusionWorkup` (nach D5 umbenannt).
-- **Frage:** Welcher Code bezeichnet die Ergebnis-Observation? LOINC 47523-6 bezeichnet den Bericht.
-- **Optionen:** a) LOINC 55602-7 mit den Werten 167973009 | 309309002, 47523-6 bleibt Berichtscode; b) 47523-6 auch als Observation.code; c) offen lassen.
+- **Frage:** Welcher Code bezeichnet die Ergebnis-Observation? LOINC 47523-6 „Cytology report of Body fluid Cyto stain“ bezeichnet den Bericht.
+- **Optionen:** a) LOINC 55602-7 „Microscopic observation [Identifier] in Pleural fluid by Cyto stain“ mit den Werten 167973009 | 309309002, 47523-6 „Cytology report of Body fluid Cyto stain“ bleibt Berichtscode; b) 47523-6 auch als Observation.code; c) offen lassen.
 - **Empfehlung:** a). Danach `verify-terminology.py`; `value_set.notes`, Mapping-Pfad und issues-Eintrag „Codes offen“ anpassen.
-- **Begründung:** 55602-7 ist in LOINC 2.83 aktiv (Klasse CYTO, Pleural fluid, nominale Skala) und passt zu den SNOMED-Befundwerten; b) führte Bericht und Einzelbefund unter demselben Code.
+- **Begründung:** 55602-7 „Microscopic observation [Identifier] in Pleural fluid by Cyto stain“ ist in LOINC 2.83 aktiv (Klasse CYTO, Pleural fluid, nominale Skala) und passt zu den SNOMED-Befundwerten; b) führte Bericht und Einzelbefund unter demselben Code.
 
 #### D10 – Entlastungspunktion der Pleura (`entlastungspunktion-pleura`)
 
@@ -254,9 +254,9 @@ Vier Themen. Innerhalb eines Themas stehen abhängige Punkte hintereinander. Wic
 
 - **Gegenprüfung:** gehalten (ergänzt).
 - **Elemente:** `pathologicalTnmClassification`, `clinicalTnmClassification`.
-- **Frage:** R2 nennt als Zusätze nur y, r und a. cTNM führt zusätzlich das m-Symbol (LOINC 42030-7, oBDS 8.10), pTNM nicht. Wie einheitlich modellieren?
+- **Frage:** R2 nennt als Zusätze nur y, r und a. cTNM führt zusätzlich das m-Symbol (LOINC 42030-7 „Multiple tumors reported as single primary Cancer“, oBDS 8.10), pTNM nicht. Wie einheitlich modellieren?
 - **Optionen:** a) in beiden führen; b) in beiden streichen; c) unverändert.
-- **Empfehlung:** a). In pTNM: Coding LOINC 42030-7; `definition_de` „… a (Autopsie) und m (multiple Tumoren)“; `instruction_de` „bei multiplen Primärtumoren mit m“; oBDS-Pfad m_Symbol (8.10); im MII-Mapping `hasMember` um `mii-pr-onko-tnm-m-symbol` erweitern. In beiden Elementen die Werteliste `https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-tnm-m-symbol` ((m), (2)–(10)) in `value_set.notes` nennen; optional Hinweis, dass das oBDS-Muster weitere Varianten zulässt. Danach `verify-terminology.py`, R10. Die Kurzfassung von R2 auf „Zusätze (y, r, a, m)“ klarstellen.
+- **Empfehlung:** a). In pTNM: Coding LOINC 42030-7 „Multiple tumors reported as single primary Cancer“; `definition_de` „… a (Autopsie) und m (multiple Tumoren)“; `instruction_de` „bei multiplen Primärtumoren mit m“; oBDS-Pfad m_Symbol (8.10); im MII-Mapping `hasMember` um `mii-pr-onko-tnm-m-symbol` erweitern. In beiden Elementen die Werteliste `https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-tnm-m-symbol` ((m), (2)–(10)) in `value_set.notes` nennen; optional Hinweis, dass das oBDS-Muster weitere Varianten zulässt. Danach `verify-terminology.py`, R10. Die Kurzfassung von R2 auf „Zusätze (y, r, a, m)“ klarstellen.
 - **Begründung:** Im oBDS 3.1.0 nutzen cTNM und pTNM denselben `TNM_Typ` mit `m_Symbol`, und MII 2026.0.3 führt das m-Symbol in der TNM-Klammer; c) bräche die gleiche Modellierung.
 
 #### D23 – a-Symbol in pTNM (`ptnm-a-symbol-definition`)
@@ -265,7 +265,7 @@ Vier Themen. Innerhalb eines Themas stehen abhängige Punkte hintereinander. Wic
 - **Elemente:** `pathologicalTnmClassification`.
 - **Frage:** Der Zusatz a (Autopsie) passt nicht zur Phase treatment; die Definition sagt deshalb „in der Regel am Resektionspräparat“. Wie verfahren?
 - **Optionen:** a) Zusatz a und „in der Regel“ behalten, Hinweis in `issues`; b) zurück auf „am Resektionspräparat“; c) Zusatz a streichen.
-- **Empfehlung:** a). Hinweis in `issues` mit drei Punkten: Die Klassifikation nach Autopsie liegt außerhalb der Phase treatment, des Auslösers und von `resectionPathologyReport`. Der Zusatz bleibt nach R2 (oBDS a_Symbol 8.5; MII LOINC 101660-9, SNOMED 421426001). „In der Regel“, weil pTNM auch an einer Biopsie (z. B. pM1 an einer Metastase) und rpTNM am Rezidivgewebe vergeben werden kann.
+- **Empfehlung:** a). Hinweis in `issues` mit drei Punkten: Die Klassifikation nach Autopsie liegt außerhalb der Phase treatment, des Auslösers und von `resectionPathologyReport`. Der Zusatz bleibt nach R2 (oBDS a_Symbol 8.5; MII LOINC 101660-9 „Cancer staging during autopsy“, SNOMED 421426001). „In der Regel“, weil pTNM auch an einer Biopsie (z. B. pM1 an einer Metastase) und rpTNM am Rezidivgewebe vergeben werden kann.
 - **Begründung:** R2 nennt die Zusätze für cTNM und pTNM gleich; b) widerspräche dem eigenen a-Symbol, c) der Regel der Maintainer:in.
 
 #### D24 – Werte für L, V und Pn (`lvpn-werte-mii`)
@@ -693,7 +693,7 @@ Vier Themen. Innerhalb eines Themas stehen abhängige Punkte hintereinander. Wic
 - **Gegenprüfung:** gehalten.
 - **Elemente:** `suicidalityAssessment`.
 - **Frage:** Welcher Code steht als Observation.code der Befund-Observation?
-- **Optionen:** a) 225337009 Suicide risk assessment; b) LOINC je Frage (94037-9, 94034-6, 94035-3); c) 3161000175102 Suicide risk.
+- **Optionen:** a) 225337009 Suicide risk assessment; b) LOINC je Frage (94037-9 „Suicidal ideation“, 94034-6 „Suicidal intent“, 94035-3 „Suicide plan“); c) 3161000175102 Suicide risk.
 - **Empfehlung:** a). `standard_mappings[0].path` und `value_set.notes` entsprechend fassen.
 - **Begründung:** 225337009 steht schon in der Werteliste und ist ein Unterbegriff von 386053000 Evaluation procedure, und eine Sammelgröße für Gedanken, Absicht und Plan gibt es in SNOMED CT nicht.
 
@@ -878,7 +878,7 @@ Je Punkt ein Satz. Keine Dateiänderung nötig, außer wo eine Bedingung genannt
 | `hivCoinfectionMonitoring` | `hiv-verweis-risikofaktoren` | `dependsOn riskFactorAndAlert` erst nach Freigabe der Ergänzung; bei Ablehnung den Hinweis umformulieren („Voraussetzung HIV-Infektion im Katalog nicht erfasst“), nicht streichen. |
 | `diagnosticReferenceLevelExceedance`, `somatostatinReceptorImaging`, `bodySurfaceArea`, `remissionPressureAssessment`, `biologicallyEffectiveDose` | `nicht-zur-aufnahme` | In der Freigabeliste als „nicht zur Aufnahme empfohlen“ markieren (r3-7, r4-7, r4-8, r4-9); bei Zustimmung zu D13, D21 und D35 kommen `occupationalCarcinogenExposure`, `molecularActionabilityTier` und `palliativeRadiotherapyIndicationReview` hinzu. |
 | `cancerRegistryNotification`, `cancerRegistryPatientInformation` | `register-landesrecht` | Aufnahme mit Hinweis auf sächsisches Landesrecht; vor Einsatz in anderen Ländern deren Krebsregistergesetze prüfen. |
-| `resectionPathologyReport` | `resektatbericht-loinc` | Allgemeiner LOINC 11529-5, weil LOINC 2.83 für die Lunge nur einen Biopsie-Bericht kennt. |
+| `resectionPathologyReport` | `resektatbericht-loinc` | Allgemeiner LOINC 11529-5 „Surgical pathology study“, weil LOINC 2.83 für die Lunge nur einen Biopsie-Bericht kennt. |
 | `resectionSpecimen` | `resektat-praeparat-werte` | Vier Resektionsarten, Lymphknotendissektat 399649002 und Größe in drei Dimensionen als Komponente. |
 | `lymphNodeDissectionExtent` | `lnd-teil-der-resektion` | Nur als Teil einer Resektion; invasive Staging-Eingriffe erfasst `tissueSamplingProcedure`. |
 | `specimenAdequacyForBiomarkerTesting` | `specimen-adequacy-grundlage` | Empf. 6.64 und Onkopedia NSCLC Kap. 5.3.3.2 tragen das Element; Priorität B. |
@@ -892,7 +892,7 @@ Je Punkt ein Satz. Keine Dateiänderung nötig, außer wo eine Bedingung genannt
 | `oncologicalBaselineScreening` | `basisscreening-verknuepfung` | hasPart/isPartOf erst nach Freigabe von Sammel- und Dimensions-Element (r4-4); der Dimensions-Code ist schon angeglichen. |
 | `oncologicalBaselineScreening` | `baseline-screening-2027` | Die Vorschau EB 1.2.13 (2027) genügt nach Entscheidung 16 a); die finale Fassung erneut prüfen. |
 | `psychosocialDistressScreening` | `codes-offen` | Cut-offs nach Tab. 8 der S3-LL Psychoonkologie (Distress-Thermometer 0–4 unauffällig, 5–10 auffällig) und für die anderen Instrumente bestätigen; Instrument ohne Code als Text (Regel D1). |
-| `psychosocialDistressScreening`, `depressionScreening` | `phq9-darstellung` | Der PHQ-9 ist im Mapping einheitlich (method 44249-1, Score 44261-6); katalogweit festlegen, ob Score-Codes in codings oder notes stehen. |
+| `psychosocialDistressScreening`, `depressionScreening` | `phq9-darstellung` | Der PHQ-9 ist im Mapping einheitlich (method 44249-1 „PHQ-9 quick depression assessment panel [Reported.PHQ]“, Score 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“); katalogweit festlegen, ob Score-Codes in codings oder notes stehen. |
 | `psychoOncologySupportInformation` | `empf-877-kontext` | Empf. 8.77 und Kap. 7.3.2 bleiben ergänzende Fundstellen. |
 | `psychoOncologySupportInformation`, `selfHelpGroupInformation` | `zeitpunkt-erstvorstellung` | Den Zeitpunkt „Erstvorstellung in der Nachsorge“ als Vorschlag bestätigen oder streichen. |
 | `dyspneaMeasurementContext` | `atemnot-weitere-skalen` | Kategoriale Skala, VAS und modifizierte Borg-Skala sind zurückgestellt (ergaenzungen-20 c). |

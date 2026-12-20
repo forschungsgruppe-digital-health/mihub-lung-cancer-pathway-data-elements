@@ -222,7 +222,7 @@ Bewusst nicht ergänzt:
 | Prüfpunkt | Ergebnis |
 |---|---|
 | R1: kein `code` mit Bindung extensible | 0 Befunde. 12 Entwürfe mit `code`: 4 required mit Standardcodes (`surgeryUrgency`, `responseAfterChemoradiotherapy`, `lymphovascularPerineuralInvasion`, `histologicGrade`), 8 example mit lokalen Codes. |
-| R2: cTNM und pTNM ohne Wert-Codings | 0 Befunde. Kein T-, N-, M-Wert und keine Stadiengruppe. Beide Entwürfe enthalten den Satz zu M1c1/M1c2. Die Beobachtungscodes sind je c bzw. p verschieden (SNOMED und LOINC für T, N, M); die Zusätze y/r/a (SNOMED 421755005, 421188008, 421426001; LOINC 101658-3, 101659-1, 101660-9) und die Auflage (LOINC 21917-0, SNOMED 1386333000) sind in beiden gleich. Abweichung nur beim m-Symbol (siehe Offen). |
+| R2: cTNM und pTNM ohne Wert-Codings | 0 Befunde. Kein T-, N-, M-Wert und keine Stadiengruppe. Beide Entwürfe enthalten den Satz zu M1c1/M1c2. Die Beobachtungscodes sind je c bzw. p verschieden (SNOMED und LOINC für T, N, M); die Zusätze y/r/a (SNOMED 421755005, 421188008, 421426001; LOINC 101658-3 „Cancer staging after multimodality therapy“, 101659-1 „Cancer staging after tumor recurrence“, 101660-9 „Cancer staging during autopsy“) und die Auflage (LOINC 21917-0 „Version used [Identifier] TNM classification“, SNOMED 1386333000) sind in beiden gleich. Abweichung nur beim m-Symbol (siehe Offen). |
 | R3: keine Prozentangabe als `decimal` | 0 Befunde. Kein neuer Entwurf hat `decimal`. Die 5 Entwürfe mit Einheit `%` (`pdl1TumorProportionScore`, `pdl1ImmuneCellScore`, `proliferationIndexKi67`, `tumorCellContent`, `pretherapeuticWeightLoss`) sind Quantity. |
 | R7: kein `quote` bei S3-LL Palliativmedizin, ESMO, NICE, ERS, IASLC, ESCAT, EORTC | 0 Befunde. Alle 477 Zitate der neuen Entwürfe stehen wörtlich in `kandidaten.json`. |
 | Ordner passt zu `phase` und id, Dateiname = `name` | 0 Befunde (228 Dateien) |
@@ -261,7 +261,7 @@ Den Stand nach der Gesamtprüfung (umgesetzte Folgerungen, gegengeprüfte Empfeh
 
 **TNM und Pathologie**
 
-- m-Symbol: `clinicalTnmClassification` führt LOINC 42030-7 (oBDS 8.10), `pathologicalTnmClassification` nicht. R2 nennt nur y, r und a. Entscheiden: in beiden führen oder in beiden streichen (r1, r2).
+- m-Symbol: `clinicalTnmClassification` führt LOINC 42030-7 „Multiple tumors reported as single primary Cancer“ (oBDS 8.10), `pathologicalTnmClassification` nicht. R2 nennt nur y, r und a. Entscheiden: in beiden führen oder in beiden streichen (r1, r2).
 - pTNM: Der a-Symbol-Zusatz (Autopsie) passt nicht zur Phase `treatment`; die Definition sagt jetzt „in der Regel am Resektionspräparat“ (r1).
 - In den MII-Wertelisten 2026.0.3 fehlen M1c1 und M1c2 (TNM 9). Tis (AIS) und Tis (SCIS) haben keinen Wert. Der TermServ liefert die Auflagen-Werteliste nur in Version 2025.1.0 (Auflagen 1–8) (r1, r2).
 - Gilt R2 auch für L, V und Pn in `lymphovascularPerineuralInvasion`? (r1)

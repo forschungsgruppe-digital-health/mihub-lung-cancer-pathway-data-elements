@@ -1060,9 +1060,21 @@ Bilanz: Codings 437 → 434 (`catalog/statistics.md`).
 
 1. SNOMED CT: Abgleich der Codes mit der GPS-Datei (Download verlangt eine persönliche Registrierung); Einordnung Sammlung oder abgeleitetes Material nach CC BY-ND 4.0 (Justiziariat).
 2. Anfragen an Rechteinhaber: AOK-Bundesverband/WIdO (ATC), DVMD (KDL), BfArM (ICD-O-3, ICF: weltweiter Abruf, Genehmigung für akademische Einrichtungen). Nur durch die Maintainer:in.
-3. LOINC-Namen und Dritthinweise in `docs/reviews/` und `docs/screening/` (Berichte, Entwürfe, Erhebungsmappe) fehlen noch; vor einer Übernahme nach `elements/` nachholen.
-4. Screening-Erhebungsmappe `docs/screening/datenelement-erhebung-screening.xlsx`: Hinweis auf Drittinhalte und LOINC-Vermerk fehlen (vorbefüllte Mappe, nicht aus der Vorlage neu erzeugt).
+3. ~~LOINC-Namen und Dritthinweise in `docs/reviews/` und `docs/screening/`~~ erledigt 2026-12-20, siehe §21.6.
+4. ~~Screening-Erhebungsmappe: Hinweis auf Drittinhalte und LOINC-Vermerk~~ erledigt 2026-12-20, siehe §21.6.
 5. RadLex: Link auf die Lizenz oder beigelegte Kopie? Anzeigetexte von RadLex, NCIt und DICOM in den Entwürfen gegen die Quellen prüfen; EBM, RadElement und openEHR nicht geprüft.
 6. Veröffentlichte Stände (`main`, `v0.1.0-rc.1`, `-rc.2`, Zenodo): Text „Drittinhalte“ in die Zenodo-Beschreibungen und GitHub-Release-Notizen übernehmen; korrigierter Stand mit dem nächsten Release. Git-Historie nicht umschreiben.
 7. Glossar, inhaltlich: 4 SNOMED-CT-Codes nicht in der International Edition, 7 LOINC-Codes mit ungültiger Prüfziffer, 2 LOINC-Codes mit falscher Bedeutung (Bericht 9.3).
 8. `AI_USAGE.md`: diesen Lauf nachtragen (zusammen mit §17.9 Nr. 6 und §19.6 Nr. 7; Lauf des `ai-usage-curator`).
+
+### 21.6 Nachtrag: LOINC-Namen in Berichten und Screening-Unterlagen (2026-12-20)
+
+Auftrag der Maintainer:in (Chat, 2026-12-20): „LOINC-Namen auch in docs/reviews und docs/screening ergänzen“. Kein Element unter `elements/` geändert, daher keine Versionsänderung und keine neuen Einträge in `provenance`.
+
+| Änderungstyp | Ort | Quelle | Begründung |
+| --- | --- | --- | --- |
+| LOINC-Namen ergänzt (764 Stellen in 133 Dateien) | `docs/reviews/**` (Markdown, YAML-Entwürfe, JSON-Extraktionen), `docs/screening/` (Dossier, Entwürfe, `pruefprotokoll.json`, `quellen.json`) | `$lookup` an tx.fhir.de (LOINC 2.83), 269 verschiedene Codes, alle gefunden | LOINC-Lizenz: Code nur zusammen mit einem LOINC-Namen |
+| Hinweis auf Drittinhalte und LOINC-Vermerk ergänzt | `docs/screening/datenelement-erhebung-screening.xlsx`, Blatt „Anleitung“ (eine Zeile nach dem CC-BY-Hinweis; übrige Blätter unverändert; im Blatt „Codes“ trugen alle 25 LOINC-Codes schon den Namen) | LOINC-Lizenz, NOTICE.md | Pflichtvermerk und Abgrenzung der eigenen Lizenz |
+| Hinweise Dritter für 8 weitere Codes | `NOTICE.md`, Abschnitt LOINC (55757-9, 55758-7, 70274-6, 70726-5, 52495-9, 101807-6, 89204-2, 45670-7) | Detailseiten `https://loinc.org/<Code>/`, gelesen 2026-12-20; für alle 269 Codes abgefragt, 15 tragen einen Hinweis | `EXTERNAL_COPYRIGHT_NOTICE` ist weiterzugeben |
+
+Verfahren: Name hinter dem ersten Vorkommen je Code und Absatz bzw. Textfeld, Format `CODE „Name“`; ausgelassen, wo der Name dort schon stand. In YAML und JSON nur Textfelder; `code`, `system`, `display` und Kennungen blieben unverändert. YAML und JSON wurden vorab auf byte-gleiche Rückschreibung geprüft. Die Namen bekannter Fehlcodes (z. B. 73831-0, 89200-0) zeigen jetzt die tatsächliche LOINC-Bedeutung; die Stellen waren dort schon als falsch markiert. 45670-7 (interRAI) ist auf nicht-kommerzielle Nutzung beschränkt und kommt nur im Screening-Prüfprotokoll vor; vor einer Übernahme klären. Berichte bleiben sonst unveränderte Momentaufnahmen.
