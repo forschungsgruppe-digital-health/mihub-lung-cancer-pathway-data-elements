@@ -29,6 +29,9 @@ SYSTEM_URL: dict[str, str] = {
     "meddra": "https://www.meddra.org",
     "ucum": "http://unitsofmeasure.org",
     "hl7-v3": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "dicom-dcm": "http://dicom.nema.org/resources/ontology/DCM",
+    "radlex": "http://radlex.org",
+    "ncit": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
 }
 
 # Projekt-lokale Codes ohne Standardbindung; die System-URI hängt von der Namespace-Basis ab.

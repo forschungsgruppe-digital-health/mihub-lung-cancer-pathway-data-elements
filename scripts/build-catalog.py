@@ -37,6 +37,10 @@ SEP = " | "  # Trenner für Listenfelder innerhalb einer CSV-Zelle
 
 # Phasen in fester Reihenfolge: (Ordner, phase-Wert im YAML, Titel, Beschreibung)
 PHASES = [
+    ("screening", "screening", "Krebsfrüherkennung (Lungenkrebs-Früherkennung mittels Niedrigdosis-CT)",
+     "Datenelemente der Screening-Episode nach LuKrFrühErkV / G-BA Krebsfrüherkennungs-Richtlinie: Eignungsprüfung, "
+     "Raucheranamnese, Bericht, Aufklärung, Niedrigdosis-CT, Befundung und Befundkategorie, Empfehlung, Qualitätsdaten. "
+     "Episode in Vorbereitung — Elemente entstehen aus der Erhebung 2026-10 (siehe docs/screening/)."),
     ("diagnostics", "diagnostics", "Diagnostik und Staging",
      "Datenelemente von der Abklärung bei Verdacht bis zur Therapieentscheidung: Diagnosesicherung, Staging, "
      "Pathologie an der Biopsie und Biomarker, Anamnese und Risikofaktoren bei Erstdiagnose."),

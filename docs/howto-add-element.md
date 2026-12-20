@@ -131,7 +131,7 @@ Pflichtfelder (Schema `required`, im CSV mit `*` markiert):
 | `name` | technischer camelCase-Name (identisch mit Dateiname ohne `.yaml`) |
 | `label_de` | klinisch verständliche deutsche Bezeichnung |
 | `definition_de` | semantische Definition (1–3 Sätze) |
-| `phase` | `followup`, `surveillance`, `palliative` oder `primarycare` |
+| `phase` | `followup`, `surveillance`, `palliative` oder `primarycare`; angelegt, noch ohne Elemente: `screening`, `diagnostics`, `treatment` |
 | `category` (optional) | klinische Kategorie aus dem Schema-Enum (z. B. `befund`, `bildgebung`, `assessment`; siehe `GLOSSARY.md` §20) |
 | `datatype` | aus dem Schema-Enum (z. B. `integer`, `CodeableConcept`, `Quantity`) |
 | `cardinality` | `0..1`, `1..1`, `0..*`, `1..*` |

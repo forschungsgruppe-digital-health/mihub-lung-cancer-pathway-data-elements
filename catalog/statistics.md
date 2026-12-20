@@ -22,6 +22,7 @@
 
 | Phase | Elemente | mit Mapping | davon nur generisch | ohne Mapping | Codings | Quellenangaben | offene Punkte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| screening | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | diagnostics | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | treatment | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | followup | 34 | 34 | 6 | 0 | 144 | 120 | 55 |
@@ -66,20 +67,20 @@
 
 ### Elemente mit Mapping je Standard und Phase
 
-| Standard | diagnostics | treatment | followup | surveillance | palliative | primarycare | gesamt |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| fhir-mii-kds | 0 | 0 | 26 | 17 | 11 | 22 | 76 |
-| fhir-r4-base | 0 | 0 | 18 | 8 | 19 | 17 | 62 |
-| obds | 0 | 0 | 10 | 9 | 1 | 8 | 28 |
-| mcode | 0 | 0 | 2 | 3 | 1 | 3 | 9 |
-| kbv-mio | 0 | 0 | 1 | 0 | 2 | 5 | 8 |
-| gematik-epa-fhir | 0 | 0 | 0 | 0 | 1 | 3 | 4 |
-| fhir-genomics | 0 | 0 | 0 | 2 | 0 | 0 | 2 |
-| other | 0 | 0 | 0 | 0 | 2 | 1 | 3 |
-| fhir-isik | 0 | 0 | 1 | 0 | 1 | 0 | 2 |
-| hl7-cda | 0 | 0 | 0 | 0 | 0 | 2 | 2 |
-| ihe-xds | 0 | 0 | 0 | 0 | 0 | 2 | 2 |
-| omop-cdm | 0 | 0 | 0 | 2 | 0 | 0 | 2 |
+| Standard | screening | diagnostics | treatment | followup | surveillance | palliative | primarycare | gesamt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| fhir-mii-kds | 0 | 0 | 0 | 26 | 17 | 11 | 22 | 76 |
+| fhir-r4-base | 0 | 0 | 0 | 18 | 8 | 19 | 17 | 62 |
+| obds | 0 | 0 | 0 | 10 | 9 | 1 | 8 | 28 |
+| mcode | 0 | 0 | 0 | 2 | 3 | 1 | 3 | 9 |
+| kbv-mio | 0 | 0 | 0 | 1 | 0 | 2 | 5 | 8 |
+| gematik-epa-fhir | 0 | 0 | 0 | 0 | 0 | 1 | 3 | 4 |
+| fhir-genomics | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 2 |
+| other | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 3 |
+| fhir-isik | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 2 |
+| hl7-cda | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 |
+| ihe-xds | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 |
+| omop-cdm | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 2 |
 
 ## Quellenangaben je Quelle
 
@@ -106,24 +107,24 @@ Die Sammelquelle `andere` ist hier nach dem Kurztitel aus `version` aufgeteilt.
 
 ### Elemente mit Beleg je Quelle und Phase
 
-| Quelle | diagnostics | treatment | followup | surveillance | palliative | primarycare | gesamt |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| S3-LL Lungenkarzinom | 0 | 0 | 33 | 18 | 12 | 13 | 76 |
-| Expert:innen-Erhebung MiHUB | 0 | 0 | 9 | 1 | 2 | 38 | 50 |
-| S3-LL Palliativmedizin | 0 | 0 | 2 | 2 | 20 | 5 | 29 |
-| OCP Lung (AU) | 0 | 0 | 4 | 7 | 1 | 22 | 34 |
-| Onkopedia NSCLC | 0 | 0 | 17 | 13 | 0 | 3 | 33 |
-| Onkopedia SCLC | 0 | 0 | 17 | 6 | 0 | 2 | 25 |
-| Klein A-A et al. 2026 | 0 | 0 | 1 | 0 | 0 | 14 | 15 |
-| S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 | 0 | 0 | 1 | 4 | 0 | 1 | 6 |
-| AG LONKO / Survivorship | 0 | 0 | 1 | 0 | 0 | 3 | 4 |
-| DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
-| S3-LL Tabakentwöhnung | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
-| EORTC QLQ-C30 Scoring Manual | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
-| G-BA Krebsfrüherkennungs-Richtlinie | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| Onkopedia-Leitlinie „Impfungen bei malignen Erkrankungen und Immunsuppression“ | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
-| S3-LL Psychoonkologie 2.1 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| STIKO-Empfehlungen 2026 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| Quelle | screening | diagnostics | treatment | followup | surveillance | palliative | primarycare | gesamt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S3-LL Lungenkarzinom | 0 | 0 | 0 | 33 | 18 | 12 | 13 | 76 |
+| Expert:innen-Erhebung MiHUB | 0 | 0 | 0 | 9 | 1 | 2 | 38 | 50 |
+| S3-LL Palliativmedizin | 0 | 0 | 0 | 2 | 2 | 20 | 5 | 29 |
+| OCP Lung (AU) | 0 | 0 | 0 | 4 | 7 | 1 | 22 | 34 |
+| Onkopedia NSCLC | 0 | 0 | 0 | 17 | 13 | 0 | 3 | 33 |
+| Onkopedia SCLC | 0 | 0 | 0 | 17 | 6 | 0 | 2 | 25 |
+| Klein A-A et al. 2026 | 0 | 0 | 0 | 1 | 0 | 0 | 14 | 15 |
+| S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 | 0 | 0 | 0 | 1 | 4 | 0 | 1 | 6 |
+| AG LONKO / Survivorship | 0 | 0 | 0 | 1 | 0 | 0 | 3 | 4 |
+| DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
+| S3-LL Tabakentwöhnung | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
+| EORTC QLQ-C30 Scoring Manual | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| G-BA Krebsfrüherkennungs-Richtlinie | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| Onkopedia-Leitlinie „Impfungen bei malignen Erkrankungen und Immunsuppression“ | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| S3-LL Psychoonkologie 2.1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| STIKO-Empfehlungen 2026 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 
 ## Empfehlungsgrade
 

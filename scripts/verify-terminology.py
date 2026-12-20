@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Repo-Systemkürzel → kanonische FHIR-CodeSystem-URL: gemeinsame Tabelle mit dem FHIR-Generator
 from _codesystems import LOCAL_SYSTEMS, SYSTEM_URL  # noqa: E402
+# Systeme ohne Repo-Schlüssel dürfen als vollständige kanonische URL angegeben werden (z. B. HL7-v3-Codesysteme).
 
 
 def lookup(base_url: str, ctx: ssl.SSLContext | None, system: str, code: str, timeout: int) -> dict:
@@ -95,10 +96,10 @@ def main() -> int:
                    "code": code, "display_repo": c.get("display")}
             if system in LOCAL_SYSTEMS:
                 row.update(status="LOCAL")
-            elif system not in SYSTEM_URL:
+            elif system not in SYSTEM_URL and not str(system).startswith(("http://", "https://", "urn:")):
                 row.update(status="UNKNOWN-SYSTEM")
             else:
-                row.update(lookup(args.base_url, ctx, SYSTEM_URL[system], code, args.timeout))
+                row.update(lookup(args.base_url, ctx, SYSTEM_URL.get(system, system), code, args.timeout))
             rows.append(row)
 
     # Codesysteme, die der Server gar nicht kennt → alle Codes darin als UNVERIFIZIERBAR markieren

@@ -4,6 +4,15 @@ Lesefreundliche 10-Spalten-Sicht je Versorgungsphase. Quelle: `elements/<phase>/
 
 Stand: **112 Datenelemente**. Codings, Standards und Quellen sind je Element vollständig aufgeführt, in Kurzform: Codings als `system:code`, Standards als Kennung, Quellen als Fundstelle mit Empfehlungsgrad. Anzeigetexte, Profil-URLs, Abschnittstexte und wörtliche Zitate stehen im YAML (Link in der Spalte `name`). Für Auswertungen: `catalog/data-dictionary.csv` (flache Sicht, 33 Spalten), `catalog/codings.csv`, `catalog/mappings.csv`, `catalog/references.csv` und `catalog/statistics.md`.
 
+## Krebsfrüherkennung (Lungenkrebs-Früherkennung mittels Niedrigdosis-CT)
+
+Datenelemente der Screening-Episode nach LuKrFrühErkV / G-BA Krebsfrüherkennungs-Richtlinie: Eignungsprüfung, Raucheranamnese, Bericht, Aufklärung, Niedrigdosis-CT, Befundung und Befundkategorie, Empfehlung, Qualitätsdaten. Episode in Vorbereitung — Elemente entstehen aus der Erhebung 2026-10 (siehe docs/screening/).
+
+0 Datenelemente, davon 0 mit mindestens einem Standard-Mapping (0 davon nur mit generischem FHIR-R4-Ziel) und 0 ohne.
+
+| Bezeichnung (DE) | name | Kategorie | Datentyp · Card | Codings | Standards | Trigger | Frequenz | Rolle | Quellen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
 ## Diagnostik und Staging
 
 Datenelemente von der Abklärung bei Verdacht bis zur Therapieentscheidung: Diagnosesicherung, Staging, Pathologie an der Biopsie und Biomarker, Anamnese und Risikofaktoren bei Erstdiagnose.
