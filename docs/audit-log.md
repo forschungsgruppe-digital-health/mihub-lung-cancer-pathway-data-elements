@@ -1108,7 +1108,7 @@ Auftrag der Maintainer:in (Chat, 2026-12-20): „Nochmals prüfen, ob alle Lizen
 | --- | --- | --- | --- |
 | `mihub.lung.followup.ecogPerformanceStatus.v0.1`, `mihub.lung.surveillance.ecogPerformanceStatusSurveillance.v0.1` | Antworttexte zu LOINC-Antwortcodes LA9622-7 bis LA9626-8 und zur Antwortliste LL529-9 ergänzt (Hinweis- und Mapping-Texte), Vermerk im Versionsverlauf; keine Versionsänderung (Anzeigetext, nicht brechend) | tx.fhir.de und tx.fhir.org, `$lookup` | LOINC-Lizenz: Code nur mit LOINC-Namen |
 | `docs/reviews/`, `docs/screening/` | Antworttexte bei 60 LOINC-Antwortcodes bzw. Antwortlisten (LA/LL) ergänzt; die fünf nicht existierenden Codes LA9622-2 bis LA9626-3 bleiben als dokumentierte Fehlcodes ohne Namen | tx.fhir.de | wie oben |
-| `smokingStatus`, `functionalStatus`, `treatmentStatus`, `recistResponse` | **nicht geändert**: auch dort stehen LA/LL-Codes ohne Antworttext; nicht freigegeben, als offener Punkt vorgelegt | — | datenelementweise Freigabe |
+| `smokingStatus`, `functionalStatus`, `treatmentStatus`, `recistResponse` | zunächst nicht geändert (nicht freigegeben); umgesetzt nach Freigabe, siehe §21.9 | — | datenelementweise Freigabe |
 | `scripts/build-catalog.py`, `catalog/README.md` (neu, erzeugt), Markdown-Sichten | LOINC-Pflichtvermerk in den Köpfen aller Markdown-Sichten; neuer Begleittext `catalog/README.md` mit Lizenz, Drittinhalten, LOINC- und SNOMED-Pflichtvermerk, gilt auch für die CSV-Dateien | LOINC-Lizenz, NOTICE.md | CSV-Dateien tragen keinen Kopf |
 | `NOTICE.md` §2 | Zitatquellen der Screening-Entwürfe und des DKG-Erhebungsbogens aufgenommen; NHS England mit Vermerk nach Open Government Licence v3.0 (Nutzungsbedingungen von NHS England gelesen 2026-12-20); Gesetze und Verordnungen als amtliche Werke (§ 5 Abs. 1 UrhG) | Nachprüfung, Befund 3 und 5 | Kennzeichnung fehlte |
 | `docs/screening/RadLex-License-2.1.pdf` (neu), `docs/screening/README.md`, `docs/screening/dossier.md`, `NOTICE.md` RadLex | Kopie der RadLex License 2.1 (geladen von rsna.org, 7 Seiten; Fassung vom 2025-01-06) beigelegt; Abschnitt „Lizenz und Drittinhalte“ mit LOINC-, RadLex- und OGL-Vermerk; Lizenzzeile im Dossier | RadLex License 2.1, Abschnitt 3(a) | Kopie der Lizenz an Empfänger |
@@ -1123,7 +1123,7 @@ Offen (nur Maintainer:in, Justiziariat oder Rechteinhaber):
 
 1. Umfang der Leitlinienzitate: 1 306 Zitate mit zusammen rund 77 800 Zeichen aus der S3-LL Lungenkarzinom, deren Rechtevermerk jede Vervielfältigung an die Zustimmung der OL-Redaktion bindet. Ob § 51 UrhG das trägt, juristisch prüfen oder die Erlaubnis einholen; hilfsweise kürzen.
 2. ICD-O-3 und ICF bei weltweitem Abruf (BfArM), ATC (WIdO), KDL (DVMD), SNOMED International zum öffentlichen Archiv: Anfragen wie §21.5 Nr. 2.
-3. LOINC-Antwortcodes ohne Antworttext in `smokingStatus`, `functionalStatus`, `treatmentStatus` und `recistResponse`: Freigabe je Element.
+3. ~~LOINC-Antwortcodes ohne Antworttext in `smokingStatus`, `functionalStatus`, `treatmentStatus` und `recistResponse`~~ erledigt 2026-12-20, siehe §21.9.
 4. Bedingungen der Herausgeber in NOTICE §2, die als „nicht geprüft“ markiert sind (u. a. ACR, Thieme, KBV, DKG, Fachartikel).
 5. Einwilligung der Beitragenden der Erhebungen in CC BY 4.0 dokumentieren.
 6. Zenodo: Test im Sandbox, Rechte in der Weboberfläche, Bearbeitung und Sperre von rc.1/rc.2 (Release-Checkliste Nr. 4–8).
@@ -1138,4 +1138,17 @@ Prüfungen: `validate.py` 112/112 OK; `build-catalog.py --check`: alle 8 Sichten
 **Nicht übernommen:** die Zeile zum Digital Omnibus on AI (nur Sekundärquellen, Amtsblatt nicht gelesen).
 **Cross-Konsistenz-Befund:** README-Badge, PR-Template und `AGENTS.md` konsistent. Abweichung beim Commit-Trailer (Doku `Assisted-by:`, Praxis überwiegend `Co-Authored-By: Claude …`; in den letzten 60 Commits 46 zu 15) durch die Entscheidung behoben. Berichtigt: Die Ausnahme bei menschlicher Prüfung und redaktioneller Verantwortung steht in Art. 50 Abs. 4 Unterabs. 2, nicht in Abs. 2 (Wortlaut gelesen 2026-12-20 auf artificialintelligenceact.eu). §20 nannte für die Quellen-Extraktion nur Opus 5.5; die Berichte nennen Fable 5.2 für die Teile 01–06.
 **Web-Befunde:** Code of Practice final seit 2026-06-10; Guidelines-Seite der Kommission zuletzt aktualisiert 2026-12-01; COPE ohne neue Fassung; ICMJE Januar 2026 mit Abschnitt zu KI.
+
+### 21.9 Nachtrag: Antworttexte in vier weiteren Elementen (2026-12-20)
+
+Freigabe der Maintainer:in (Chat, 2026-12-20, Antwort „Ja“ auf die Frage, die Antworttexte auch in den vier übrigen Elementen zu ergänzen). Gleiches Verfahren wie §21.8; Namen von tx.fhir.de. Je Element ein Vermerk im letzten Eintrag von `provenance.history`; keine Versionsänderung (Anzeigetext, nicht brechend).
+
+| Element-ID | Ergänzt bei | Feld |
+| --- | --- | --- |
+| `mihub.lung.followup.smokingStatus.v0.2` | LA18976-3, LA18977-1, LA18978-9, LA18979-7, LA18980-5, LA18981-3, LA18982-1 | Mapping-Hinweis |
+| `mihub.lung.palliative.functionalStatus.v0.1` | LL529-9 | Mapping-Hinweis |
+| `mihub.lung.primarycare.treatmentStatus.v0.1` | LL916-8 | `value_set.notes` |
+| `mihub.lung.surveillance.recistResponse.v0.2` | LL4721-8 (die Antwortcodes LA28366-5 u. a. trugen ihre Texte schon) | offener Punkt |
+
+Danach tragen alle LOINC-Antwortcodes und -listen in `elements/` ihren Antworttext. Prüfungen: `validate.py` 112/112 OK; `build-catalog.py --check`: alle 8 Sichten aktuell.
 
