@@ -1650,3 +1650,14 @@ Zustimmung der Maintainer:in für dieses Element (Chat, 2026-12-21: „Ja, erset
 | `mihub.lung.followup.prophylacticCranialIrradiationStatus.v0.1` | `standard_mappings[oBDS].notes`: Satz aus der XSD-Annotation zur Intention der Strahlentherapie durch eigene Umschreibung mit Fundstelle ersetzt; Eintrag in `provenance.history` (Version 0.1.0 unverändert, keine inhaltliche Änderung) | oBDS 3.1.0, XSD | Zitat-Regel in `CONTRIBUTING.md`; letzte Meldung der Prüfung „Zitat? (Text in YAML/JSON)“ |
 
 `catalog/` neu erzeugt (`mappings.csv`). Damit meldet `check-license-privacy.py` keine Warnung mehr.
+
+## 31 `.mailmap`, Schema-Prüfung, Release-Vorbereitung (2026-12-21)
+
+Auftrag der Maintainer:in (Chat, 2026-12-21). Keine Änderung an Elementen oder am Schema.
+
+| Bereich | Änderungstyp | Datei | Begründung |
+| --- | --- | --- | --- |
+| Autorenangaben | neu: `.mailmap` ordnet die Adresse `noreply@anthropic.com` und die GitHub-noreply-Adresse der Maintainer:in zu; Hinweis in `AI_USAGE.md` §5.1 | `.mailmap`, `AI_USAGE.md` | Wunsch der Maintainer:in; `git shortlog` zählt danach nur Personen. GitHub wertet `.mailmap` nicht aus, der Trailer bleibt sichtbar |
+| Schema | kritische Prüfung des Schemas gegen die 112 Elemente; 12 Befunde mit Vorschlägen (u. a. Konzeptcode und Werte vermischt, `frequency_pattern` und `responsible_role` als Freitext mit mehreren Angaben, Versionshistorie und `issues` ohne Struktur, `license` im Element missverständlich) | `docs/reviews/2026-12-21-schema-pruefung.md` | Auftrag; Umsetzung nur nach Zustimmung, empfohlen als gebündelter Schemasprung nach `v0.2.0-rc.1` |
+| Release | Release-Notes: Verweis auf §30 und die neue Zitatprüfung; Texte zum Einfügen für die GitHub-Release-Seite, die Zenodo-Rechteangaben und die Nacharbeiten nach dem Zurückziehen | `docs/releases/v0.2.0-rc.1.md` | Auftrag; `.zenodo.json` und `CITATION.cff` geprüft (Titel, Autor:innen, Schlagwörter gleich) |
+| Alte Releases | **nicht ausgeführt**: Sperre auf Zenodo und Löschung auf GitHub setzen das neue Release voraus (Reihenfolge in `docs/releases/v0.1-zurueckziehen.md`); das neue Release braucht den Merge von PR #37, `dev` → `main` und den Release-PR (Maintainer:in) | — | Reihenfolge laut Auftrag |
