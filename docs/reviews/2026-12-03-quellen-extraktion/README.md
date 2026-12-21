@@ -4,6 +4,8 @@
 
 Die Arbeit ruht seit dem 2026-12-04. Abgelegt am 2026-12-20 auf Wunsch der Maintainer:in, damit der Stand gesichert und einsehbar ist.
 
+**Zitate entfernt (2026-12-21, `docs/audit-log.md` §24):** Die Auszüge aus Leitlinien, Onkopedia, DKG-, G-BA-, BfS-, KBV- und Fachgesellschaftsdokumenten sind aus den JSON-Dateien, den Entwürfen und den Berichten entfernt. Stehen bleiben die Fundstellen (Quelle, Version, Kapitel, Empfehlung, Seite, URL). In den Berichten steht an der Stelle „[Wortlaut nicht wiedergegeben, siehe Fundstelle]“. Wörtlich bleiben nur amtliche Werke nach § 5 UrhG (Gesetze und Verordnungen) und die Einträge aus den eigenen Expert:innen-Erhebungen. Ältere Commits enthalten den Wortlaut noch.
+
 | Inhalt | Ort |
 | --- | --- |
 | Übersicht aller Kandidaten | `00-uebersicht.md`, `kandidaten.json` |

@@ -167,7 +167,7 @@ python scripts/build-catalog.py
 ```
 
 Aktualisiert alle generierten Sichten: `catalog/data-dictionary.csv` (flache Sicht) und ihren Markdown-Spiegel,
-`catalog/codings.csv`, `catalog/mappings.csv`, `catalog/references.csv`, `catalog/statistics.md` und
+`catalog/codings.csv`, `catalog/mappings.csv`, `catalog/references.csv`, `catalog/statistics.md`, `catalog/README.md` und
 `docs/phases-overview.md`. **Alle geänderten Dateien gehören in den Commit** — die CI bricht sonst ab.
 Nur prüfen, ohne zu schreiben: `python scripts/build-catalog.py --check`.
 

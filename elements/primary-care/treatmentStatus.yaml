@@ -15,8 +15,8 @@ value_set:
   standard_binding_status: no-standard-found
   notes: 'Kein deckungsgleiches ValueSet gefunden (MII TermServ, Stand 2026-10-14). LOINC 59557-9 Treatment
     status Cancer (Klasse TUMRRGT) ist nur bedingt als Observation.code geeignet: Seine Antwortliste LL916-8
-    (Treatment given / No treatment given / Active surveillance (watchful waiting) / Unknown if treatment
-    was given) beschreibt, ob behandelt wurde, nicht die aktuelle Therapiephase. SNOMED-CT-Teilentsprechungen:
+    „NAACCR_1285“ (Treatment given / No treatment given / Active surveillance (watchful waiting) / Unknown
+    if treatment was given) beschreibt, ob behandelt wurde, nicht die aktuelle Therapiephase. SNOMED-CT-Teilentsprechungen:
     182992009 Treatment completed (situation; spezifischer 413737006 Cancer hospital treatment completed)
     ≈ completed; 373818007 No anti-cancer treatment - watchful waiting (finding; Kind von 373811001 Reason
     for no specific anti-cancer treatment) nur für „therapiefrei ohne Vortherapie“. 719864002 Monitoring
@@ -42,8 +42,8 @@ standard_mappings:
 - standard: fhir-r4-base
   resource: Observation
   path: Observation.code; Observation.valueCodeableConcept
-  notes: Observation.code als projekt-lokaler Code oder code.text; LOINC 59557-9 ist nur bedingt geeignet
-    (siehe value_set.notes). Werte sind die lokalen Codes des Elements.
+  notes: Observation.code als projekt-lokaler Code oder code.text; LOINC 59557-9 „Treatment status Cancer“
+    ist nur bedingt geeignet (siehe value_set.notes). Werte sind die lokalen Codes des Elements.
 care_process:
   trigger: bei jeder Übergabe / Visite
   frequency_pattern: per-encounter
@@ -64,8 +64,7 @@ care_process:
 evidence:
   guideline_references:
   - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Kontakt AK; Vorlage datenelement-erhebung
-      (1)-Amed.xlsx)
+    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
     section: DE-037 Therapiestatus
     recommendation_grade: n/a
     evidence_level: n/a
@@ -81,20 +80,15 @@ evidence:
       laufender Systemtherapie im Verlaufsintervall von 6–9 Wochen'
     recommendation_grade: EK
     evidence_level: n/a
-    quote: Danach sollten festgelegte Wiedervorstellungen bei laufender Erhaltungstherapie (NSCLC, SCLC)
-      mindestens alle 3-6 Wochen erfolgen. Bei Patienten unter laufender Systemtherapie sind CT Kontrollen
-      im Verlaufsintervall von 6 bis 9 Wochen sinnvoll.
     accessed: '2026-10-15'
     locator: Kap. 16.4, Empf. 16.9, S. 499
   - source: OCP Lung (AU)
     version: 2nd ed. 2021 (Update 07/2025)
     url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
-    section: Step 4.5.4 Communication with the general practitioner („changes in treatment or medications“);
+    section: Step 4.5.4 Communication with the general practitioner (Änderungen von Therapie oder Medikation);
       Step 5.1 Transitioning from active treatment
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: '- changes in treatment or medications … The transition from active treatment to post-treatment
-      care is critical to long-term health.'
     accessed: '2026-10-15'
     locator: Step 4.5.4, S. 41; Step 5.1 Transitioning from active treatment, S. 43
 iso13972_metadata:
@@ -128,9 +122,13 @@ provenance:
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
       liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung): offener Punkt um fehlende Werte erweitert;
-      Mapping-Pfad ohne festen LOINC 59557-9, Hinweis in notes'
+      Mapping-Pfad ohne festen LOINC 59557-9 „Treatment status Cancer“, Hinweis in notes; 2026-12-20:
+      Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping-
+      und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); Antworttexte zur LOINC-Antwortliste LL916-8 ergänzt
+      (docs/audit-log.md §22.9).; 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
+      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -166,6 +164,13 @@ provenance:
     scope: issues, standard_mappings
     result: 1 offener Punkt erweitert; Mapping an value_set.notes angeglichen
     report: docs/audit-log.md §21
+  - date: '2026-12-20'
+    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
+      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
 - 'Die Werte von treatmentStatus sind nicht disjunkt: „maintenance“ ist ein Unterfall von „ongoing“, „completed“
   und „treatment-free“ überlappen nach Therapieende. Für code 1..1 mit dem Erhebungskontakt (DE-037 nennt

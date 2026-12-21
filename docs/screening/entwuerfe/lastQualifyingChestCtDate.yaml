@@ -13,14 +13,15 @@ value_set:
   standard_binding_status: mapped
   notes: 'SNOMED CT INT 20260701, LOINC 2.83, OPS 2026, KDL 2025 (MII TermServ), Stand 2026-10-15. Element-Code
     ist SNOMED 169069000 CT of chest (Procedure.code, jeder Anlass, liegt unter 363679005 Imaging und
-    damit im MII-Bildgebungs-ValueSet) bzw. LOINC 24627-2; LOINC 87279-6 nur zusätzlich bei Anlass Screening,
-    nie statt 24627-2. Methoden-Codes (Untertypen bzw. Leistung): LDCT 713548006, native LDCT 16334891000119106,
-    LOINC 29252-4 sowie OPS 3-202/3-222; die OPS-Codes belegen nur die erbrachte Leistung, nicht die Befundungseignung.
-    Antwortwerte für das Attribut Anlass: 275981009 (Procedure-Konzept, als Procedure.category bzw. reasonCode
-    für Screening) sowie die lokalen Werte ''andere Indikation'' und ''extern/anamnestisch''. 439272007
-    Date of procedure nur, wenn das Datum als eigene Observation geführt wird; im Regelfall steht es in
-    Procedure.performed[x] bzw. ImagingStudy.started. KDL DG020103 ist die Dokumentklasse des Voraufnahme-Befunds.
-    Kodierung konsistent mit ctThoraxScan (specializes). Die 12-Monats-Regel ist ein Constraint in eligibilityCheckResult,
+    damit im MII-Bildgebungs-ValueSet) bzw. LOINC 24627-2 „CT Chest“; LOINC 87279-6 „CT Chest for screening“
+    nur zusätzlich bei Anlass Screening, nie statt 24627-2. Methoden-Codes (Untertypen bzw. Leistung):
+    LDCT 713548006, native LDCT 16334891000119106, LOINC 29252-4 „CT Chest WO contrast“ sowie OPS 3-202/3-222;
+    die OPS-Codes belegen nur die erbrachte Leistung, nicht die Befundungseignung. Antwortwerte für das
+    Attribut Anlass: 275981009 (Procedure-Konzept, als Procedure.category bzw. reasonCode für Screening)
+    sowie die lokalen Werte ''andere Indikation'' und ''extern/anamnestisch''. 439272007 Date of procedure
+    nur, wenn das Datum als eigene Observation geführt wird; im Regelfall steht es in Procedure.performed[x]
+    bzw. ImagingStudy.started. KDL DG020103 ist die Dokumentklasse des Voraufnahme-Befunds. Kodierung
+    konsistent mit ctThoraxScan (specializes). Die 12-Monats-Regel ist ein Constraint in eligibilityCheckResult,
     kein Code. Rollen der Codes: snomed-ct|169069000 = element; loinc|24627-2 = element; loinc|87279-6
     = element; snomed-ct|713548006 = methode; snomed-ct|16334891000119106 = methode; loinc|29252-4 = methode;
     ops|3-202 = methode; ops|3-222 = methode; snomed-ct|275981009 = wert; local-no-standard-binding|other-indication
@@ -75,9 +76,10 @@ standard_mappings:
     Datum der letzten befundungsgeeigneten Lungen-CT, auch aus anderem Anlass. performed[x] 1..1 MS (dateTime|Period;
     Teilpräzision über dateTime). code.coding:sct REQUIRED an mii-vs-bildgebung-imaging-procedure-code-sct
     (Nachfahren von 363679005 Imaging; 169069000 ist enthalten), coding:ops REQUIRED an mii-vs-prozedur-ops
-    (3-202/3-222), coding:loinc REQUIRED an loinc-rsna-radiology-playbook (24627-2). Anlass über Procedure.reasonCode
-    (Bindung example) mit lokaler Werteliste. Für den Qualifier 'befundungsgeeignet für Lungenkarzinom'
-    gibt es kein Element (Extension oder eigene Observation nötig). 'Letzte' ist eine Abfrage (max performed).
+    (3-202/3-222), coding:loinc REQUIRED an loinc-rsna-radiology-playbook (24627-2 „CT Chest“). Anlass
+    über Procedure.reasonCode (Bindung example) mit lokaler Werteliste. Für den Qualifier 'befundungsgeeignet
+    für Lungenkarzinom' gibt es kein Element (Extension oder eigene Observation nötig). 'Letzte' ist eine
+    Abfrage (max performed).
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsprozedur
   resource: Procedure
@@ -178,8 +180,6 @@ evidence:
     section: § 2 Abs. 1 Nr. 2
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: bei denen die letzte Untersuchung der Lunge mittels Computertomographie, die qualitativ zur
-      Befundung im Hinblick …
     accessed: '2026-10-14'
     locator: docs/screening/quellen.json#Q01
   - source: G-BA KFE-RL
@@ -188,9 +188,6 @@ evidence:
     section: § 38 Abs. 2
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: Erfolgte innerhalb der letzten 12 Monate … bereits aus anderen Gründen eine Untersuchung der
-      Lunge mittels Computertomographie und ist diese Voraufnahme qualitativ zur Befundung im Hinblick
-      auf ein Lungenkarzinom geeignet
     accessed: '2026-10-14'
     locator: docs/screening/quellen.json#Q02
   - source: andere
@@ -200,7 +197,6 @@ evidence:
     section: zu § 38 Abs. 2, S. 16
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: mindestens die gesamte Lunge in der erforderlichen Bildqualität
     accessed: '2026-10-14'
     locator: docs/screening/quellen.json#Q03
 iso13972_metadata:
@@ -273,9 +269,9 @@ issues:
   ImagingStudy mit Befundkategorie (für § 2 Abs. 2). „Letzte“ als Abfrage, die 12-Monats-Regel als Constraint
   in eligibilityCheckResult. Label „befundungsgeeignete Lungen-CT“. KFE-RL § 38 Abs. 2 und TrG zu § 38
   Abs. 2 ergänzen.'
-- Für den Qualifier 'qualitativ zur Befundung im Hinblick auf ein Lungenkarzinom geeignet' (LuKrFrühErkV
-  § 2 Abs. 1 Nr. 2; KFE-RL § 38 Abs. 2) gibt es weder einen SNOMED-/LOINC-Code noch ein FHIR-Element;
-  zu entscheiden ist zwischen einer lokalen Extension am Prozedur-Profil und einer eigenen Observation.
+- Für den Qualifier '[Zitat entfernt, siehe Fundstelle]' (LuKrFrühErkV § 2 Abs. 1 Nr. 2; KFE-RL § 38 Abs.
+  2) gibt es weder einen SNOMED-/LOINC-Code noch ein FHIR-Element; zu entscheiden ist zwischen einer lokalen
+  Extension am Prozedur-Profil und einer eigenen Observation.
 - Die Anlass-Werte 'andere Indikation' und 'extern/anamnestisch' haben keinen Standardcode und bleiben
   lokal; eine standardisierte Werteliste für Procedure.reasonCode fehlt.
 - Die Ableitung 'letzte CT' und die 12-Monats-Frist sind in keinem Standard vorgesehen und müssen als

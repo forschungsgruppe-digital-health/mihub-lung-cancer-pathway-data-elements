@@ -65,7 +65,7 @@ Eine Zeile je Änderung, sortiert nach Element. Elemente ohne Zusatz liegen in `
 | Y-11 | `curativeTreatmentModality` | `international` | Kurative Therapiemodalität → mCODE-Prozedurprofile mit Erweiterung treatmentIntent (kurativ); geringer Zusatznutzen | nein (E6) | mittel | [Q17](https://hl7.org/fhir/us/mcode/StructureDefinition-mcode-cancer-related-surgical-procedure.html) |
 | Y-12a | `distressThermometerScore` | `spezifisches-ziel` | Distress-Thermometer → MII PRO Score-Instanz, Wert als valueQuantity {score}; Code für das Instrument fehlt | ja (E7) | mittel | [Q11](https://github.com/medizininformatik-initiative/kerndatensatzmodul-proms/tree/v2026.7.0/fsh-generated/resources) |
 | Y-12b | `distressThermometerScore` | `generisch-kein-standard` | Distress-Thermometer → FHIR R4 Observation.valueInteger (0–10) als Übergang, mit lokalem Code | ja (E7) | mittel | [Q18](https://hl7.org/fhir/R4/observation.html) |
-| Y-14 | `ecogPerformanceStatus` | `international` | ECOG → mCODE ECOGPerformanceStatus, valueInteger; Code dort LOINC 89247-1 statt 89262-0 | ja (E6) | hoch | [Q17](https://hl7.org/fhir/us/mcode/StructureDefinition-mcode-ecog-performance-status.html) |
+| Y-14 | `ecogPerformanceStatus` | `international` | ECOG → mCODE ECOGPerformanceStatus, valueInteger; Code dort LOINC 89247-1 „ECOG Performance Status score“ statt 89262-0 „ECOG Performance Status [Interpretation]“ | ja (E6) | hoch | [Q17](https://hl7.org/fhir/us/mcode/StructureDefinition-mcode-ecog-performance-status.html) |
 | Y-16 | `firstFollowUpVisitDate` | `formale-korrektur` | Erstvorstellung Nachsorge → FHIR R4 Encounter.period.start: Canonical-URL und Version ergänzt | ja (E9) | hoch | [Q18](https://hl7.org/fhir/R4/encounter.html) |
 | T-17 | `followUpHistoryFinding` | `formale-korrektur` | Nachsorge-Anamnese → FHIR R4: resource nur noch „Observation“ statt drei Ressourcen; Pfad und Hinweise unverändert | ja | hoch | [Q18](https://hl7.org/fhir/R4/observation.html) |
 | Y-18 | `followUpInterval` | `generisch-kein-standard` | Nachsorgeintervall → FHIR R4 CarePlan.activity.detail.scheduledTiming; kein nationales Ziel vorhanden | ja | mittel | [Q18](https://hl7.org/fhir/R4/careplan.html) |
@@ -98,7 +98,7 @@ Eine Zeile je Änderung, sortiert nach Element. Elemente ohne Zusatz liegen in `
 | Y-30 | `screeningProgramEnrolment` | `formale-korrektur` | Früherkennungsprogramm → FHIR R4 CarePlan.period.start: URL ergänzt, eine Ressource; kein Standardziel | ja (E9) | mittel | [Q18](https://hl7.org/fhir/R4/careplan.html) |
 | Y-32 | `structuredFollowUpPlan` | `formale-korrektur` | Nachsorgeplan vorhanden → FHIR R4 CarePlan: URL ergänzt, Weg zum Wert statt Festwert im Pfad | ja (E9) | mittel | [Q18](https://hl7.org/fhir/R4/careplan.html) |
 | M-15 | `surveillanceVisit` (`surveillance`) | `versionsangabe` | Verlaufskontroll-Visite → MII Fall: Versionsangabe ergänzt (Paket kerndatensatz.base 2026.0.1) | nein (ersetzt durch S18 bzw. S28 im Teilpaket Surveillance) | hoch | [Q1](https://packages.simplifier.net/de.medizininformatikinitiative.kerndatensatz.base) |
-| Y-33 | `survivorshipCarePlan` | `formale-korrektur` | Survivorship Care Plan → FHIR R4 DocumentReference.type (LOINC 74156-1): URL und Version ergänzt | ja (E9) | hoch | [Q25](https://hl7.org/fhir/R4/documentreference.html) |
+| Y-33 | `survivorshipCarePlan` | `formale-korrektur` | Survivorship Care Plan → FHIR R4 DocumentReference.type (LOINC 74156-1 „Oncology Plan of Care and Summary Note“): URL und Version ergänzt | ja (E9) | hoch | [Q25](https://hl7.org/fhir/R4/documentreference.html) |
 | Y-34a | `tobaccoCessationCounselling` | `spezifisches-ziel` | Raucherentwöhnungsangebot → MII Prozedur mit SNOMED-Code und Datum | ja | mittel | [Q2](https://github.com/medizininformatik-initiative/kerndatensatz-basis/tree/v2026.0.1/input/fsh) |
 | Y-34b | `tobaccoCessationCounselling` | `generisch-kein-standard` | Raucherentwöhnungsangebot → FHIR R4 Procedure.code; Vermittlung als ServiceRequest, Arznei als MedicationRequest | ja | mittel | [Q18](https://hl7.org/fhir/R4/procedure.html) |
 | M-13 | `treatmentSideEffectOrComplication` (`primary-care`) | `versionsangabe` | Nebenwirkung als Diagnose → MII Diagnose: Versionsangabe ergänzt (Paket kerndatensatz.base 2026.0.1) | ja (E1) | hoch | [Q1](https://packages.simplifier.net/de.medizininformatikinitiative.kerndatensatz.base) |
@@ -153,7 +153,7 @@ Spalte „Vorschlag“: `=` unverändert lassen · `+` neuer Eintrag · `~` vorh
 | curativeTreatmentModality | oBDS 13/14/16; MII Onkologie Operation, Strahlentherapie, Systemische Therapie | optional `+` mCODE (Y-11), nicht empfohlen | mCODE STU4 (4.0.0) | Q17 | hoch (Profil), mittel (Nutzen) | Nationale Einträge stimmen. FDPG: Operation und Systemtherapie sind Kriterien, die Intention (kurativ) ist kein abfragbares Attribut (Abschnitt 9). |
 | distressThermometerScore | — | `+` MII PRO Score-Instanz (Y-12a), `+` FHIR R4 (Y-12b) | MII PRO 2026.7.0; FHIR R4 | Q10, Q11, Q18 | mittel | Profil vorhanden, aber kein Code für das Instrument: weder im MII-Score-Katalog noch im MII-Fragebogenkatalog (Q11). LOINC und SNOMED haben laut `value_set.notes` ebenfalls keinen (Gegenprobe per Textsuche auf tx.fhir.org: 0 Treffer, Q24). oBDS: kein Feld. |
 | dlcoPercentPredicted | MII Lungenfunktion 2027.0.0-ballot.1; FHIR R4 | `=` | Ballot | Q12, Q13 | hoch | Weiter nur Ballot. Bei stabilem Release erneut prüfen. |
-| ecogPerformanceStatus | oBDS 12.1; MII Onkologie ECOG | `+` mCODE ECOG (Y-14) | mCODE STU4 (4.0.0) | Q17 | hoch | mCODE erlaubt `valueInteger`, das passt zum Datentyp. mCODE legt LOINC 89247-1 fest, das Element führt 89262-0. |
+| ecogPerformanceStatus | oBDS 12.1; MII Onkologie ECOG | `+` mCODE ECOG (Y-14) | mCODE STU4 (4.0.0) | Q17 | hoch | mCODE erlaubt `valueInteger`, das passt zum Datentyp. mCODE legt LOINC 89247-1 „ECOG Performance Status score“ fest, das Element führt 89262-0 „ECOG Performance Status [Interpretation]“. |
 | fev1PercentPredicted | MII Lungenfunktion 2027.0.0-ballot.1; FHIR R4 | `=` | Ballot | Q12, Q13 | hoch | Wie `dlcoPercentPredicted`. |
 | firstFollowUpVisitDate | MII Fall (Basis 2026.0.1); FHIR R4 ohne URL | `~` FHIR-R4-Eintrag (Y-16) | FHIR R4 4.0.1 | Q2, Q18 | hoch | Der MII-Eintrag stimmt und hat die Version. FDPG: Das Kriterium „Fall“ kennt den Kontakttyp „Nachsorge“ nicht (Abschnitt 9). |
 | followUpHistoryFinding | MII Symptom 2027.0.0-ballot; FHIR R4 | `~` `resource` des R4-Eintrags (T-17) | Ballot; FHIR R4 | Q12, Q13, Q18 | hoch | Weiter nur Ballot. `resource` des R4-Eintrags nennt drei Ressourcen (Abschnitt 7 Nr. 3). |
@@ -284,8 +284,8 @@ Für alle Einträge auf das MII-Prozedur-Profil gilt: Wird die Prozedur per OPS 
 - standard: mcode
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-ecog-performance-status
   resource: Observation (Profil ECOGPerformanceStatus)
-  path: 'Observation.valueInteger; Observation.code = LOINC 89247-1 (fix)'
-  notes: 'mCODE STU4 (4.0.0). value[x] ist auf integer eingeschränkt und passt damit zum Datentyp des Elements. Observation.code ist fest LOINC 89247-1; das Element führt LOINC 89262-0 (wie das MII-Profil). Bei einem Export nach mCODE ist der Code umzusetzen.'
+  path: 'Observation.valueInteger; Observation.code = LOINC 89247-1 „ECOG Performance Status score“ (fix)'
+  notes: 'mCODE STU4 (4.0.0). value[x] ist auf integer eingeschränkt und passt damit zum Datentyp des Elements. Observation.code ist fest LOINC 89247-1 „ECOG Performance Status score“; das Element führt LOINC 89262-0 „ECOG Performance Status [Interpretation]“ (wie das MII-Profil). Bei einem Export nach mCODE ist der Code umzusetzen.'
 ```
 
 ### Y-16 `firstFollowUpVisitDate` — FHIR-R4-Eintrag [1] ersetzen
@@ -338,7 +338,7 @@ Der erste Listeneintrag ist Y-19a (ersetzt [0]), der zweite Y-19b (ersetzt [1]),
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ObservationLab
   resource: Observation (ObservationLab)
   path: 'Observation.code; Datum in Observation.effectiveDateTime'
-  notes: 'MII KDS Laborbefund 2026.0.3 (MII_PR_Labor_Laboruntersuchung; stabil). Observation.code MS, preferred an das IPS-ValueSet der Laborbeobachtungen gebunden (LOINC, aktive Codes der Laborklasse, CLASSTYPE 1); category 1..* mit LOINC 26436-6 und observation-category laboratory; effective[x] 1..1 (dateTime); value[x] Quantity, CodeableConcept, Range oder Ratio. Zusammenfassender Bericht: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/DiagnosticReportLab (siehe laboratoryResultsReport).'
+  notes: 'MII KDS Laborbefund 2026.0.3 (MII_PR_Labor_Laboruntersuchung; stabil). Observation.code MS, preferred an das IPS-ValueSet der Laborbeobachtungen gebunden (LOINC, aktive Codes der Laborklasse, CLASSTYPE 1); category 1..* mit LOINC 26436-6 „Laboratory studies (set)“ und observation-category laboratory; effective[x] 1..1 (dateTime); value[x] Quantity, CodeableConcept, Range oder Ratio. Zusammenfassender Bericht: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/DiagnosticReportLab (siehe laboratoryResultsReport).'
 ```
 
 ### Y-21 `petCtFollowUp` — 1 Eintrag anhängen
@@ -462,7 +462,7 @@ Der erste Listeneintrag ist Y-19a (ersetzt [0]), der zweite Y-19b (ersetzt [1]),
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/DocumentReference
   resource: DocumentReference
-  path: 'DocumentReference.type (LOINC 74156-1); DocumentReference.content.attachment'
+  path: 'DocumentReference.type (LOINC 74156-1 „Oncology Plan of Care and Summary Note“); DocumentReference.content.attachment'
   notes: 'FHIR R4 (4.0.1), ohne Profil.'
 ```
 
@@ -531,7 +531,7 @@ Falsche Canonical-URLs, falsche Pfade oder veraltete Versionen wurden nicht gefu
 4. **Bildgebungsprozedur:** Die `notes` der fünf Bildgebungs-Elemente (`abdominalUltrasoundFollowUp`, `chestXRayFollowUp`, `ctAbdomenFollowUp`, `ctThoraxScan`, `petCtFollowUp`) nennen `mii-pr-bildgebung-bildgebungsprozedur` als Alternative ohne DICOM-Studie. Es fehlt der Hinweis, dass dort `Procedure.basedOn` 1..* Pflicht ist (Verweis auf `mii-pr-bildgebung-anforderung-bildgebung`, Q9). Ergänzung: T-01, T-06, T-07, T-09, T-21.
 5. **`structuredFollowUpPlan`:** `path` ist „CarePlan.intent='plan'“. Das ist ein Festwert, kein Pfad zum booleschen Wert (Y-32).
 6. **Fünf Ballot-Mappings** (`dlcoPercentPredicted`, `fev1PercentPredicted`, `pulmonaryFunctionTest`, `followUpHistoryFinding`, `smokingStatus`) sind richtig als Ballot gekennzeichnet. Für keines der drei Module gibt es am 2026-11-28 ein stabiles Release. Die Profile existieren in den genannten Ballot-Tags (Q13).
-7. **Geprüft und stimmig** (Stichworte): `mii-pr-onko-verlauf` (Komponenten, Bindungen, `focus` 1..1), `mii-pr-onko-diagnose-primaertumor` (`Feststellungsdatum` 1.., `occurredFollowing`), `mii-pr-onko-tumorkonferenz` (`category` 1..1, `activity:obds.detail.code` 1.., `statusReason`), `mii-pr-onko-operation`, `-strahlentherapie`, `-systemische-therapie` (`extension:Intention` 1..1), `mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie` (`bodySite` extensible `mii-vs-strahlentherapie-zielgebiet`), `mii-pr-onko-allgemeiner-leistungszustand-ecog` (Codes 423740007 und 89262-0, `coding:obds` 1..1), `mii-pr-bildgebung-radiologischer-befund` (`imagingStudy` 1.., `conclusionCode`-Slices), MII Fall (Basis 2026.0.1), MII Dokument 2026.0.1, mCODE `CancerDiseaseStatus`, KBV MIO PKA (Profilname im Paket 1.0.0 vorhanden). Die Gegenprüfung hat diese Punkte in den StructureDefinitions der genannten Versionen nachgelesen und bestätigt; bei KBV MIO PKA nur den Profilnamen.
+7. **Geprüft und stimmig** (Stichworte): `mii-pr-onko-verlauf` (Komponenten, Bindungen, `focus` 1..1), `mii-pr-onko-diagnose-primaertumor` (`Feststellungsdatum` 1.., `occurredFollowing`), `mii-pr-onko-tumorkonferenz` (`category` 1..1, `activity:obds.detail.code` 1.., `statusReason`), `mii-pr-onko-operation`, `-strahlentherapie`, `-systemische-therapie` (`extension:Intention` 1..1), `mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie` (`bodySite` extensible `mii-vs-strahlentherapie-zielgebiet`), `mii-pr-onko-allgemeiner-leistungszustand-ecog` (Codes 423740007 und 89262-0 „ECOG Performance Status [Interpretation]“, `coding:obds` 1..1), `mii-pr-bildgebung-radiologischer-befund` (`imagingStudy` 1.., `conclusionCode`-Slices), MII Fall (Basis 2026.0.1), MII Dokument 2026.0.1, mCODE `CancerDiseaseStatus`, KBV MIO PKA (Profilname im Paket 1.0.0 vorhanden). Die Gegenprüfung hat diese Punkte in den StructureDefinitions der genannten Versionen nachgelesen und bestätigt; bei KBV MIO PKA nur den Profilnamen.
 
 Die Zeilenangaben unter Nr. 1 zeigen auf `profile_or_url` des Eintrags, die unter Nr. 2 auf die Zeile `- standard: fhir-r4-base`.
 
@@ -647,7 +647,7 @@ Empfehlung: FDPG-Angaben nicht in die `notes` der Elemente schreiben, sondern al
 | currentMedicationPlan [0] | gematik ePA `emp-medication-request`, `de.gematik.epa.medication` 1.3.5 | Paketliste und Profilliste (Q20) | Richtig. Profil „eMP MedicationRequest“ im Paket vorhanden; 1.3.5 ist `latest` (daneben 1.4.0-ballot.1). |
 | treatmentIntent [1] | mCODE `mcode-procedure-intent` | Erweiterungs- und ValueSet-Seite STU4 (Q17) | Richtig. Der Kontext umfasst Procedure, MedicationRequest, MedicationAdministration, ServiceRequest; 373808002 und 363676003 stehen im ValueSet. |
 | tnmStage [1] | mCODE `mcode-tnm-stage-group` | Profilseite STU4 (Q17) | Richtig. Version 4.0.0; `code` und `value[x]` je preferred gebunden. |
-| laboratoryResultsReport [0] | MII Labor `DiagnosticReportLab` | StructureDefinition Laborbefund 2026.0.3 (Q5) | Richtig. Slice `loinc-labReport` mit Pattern LOINC 11502-2, `result` 1..*. |
+| laboratoryResultsReport [0] | MII Labor `DiagnosticReportLab` | StructureDefinition Laborbefund 2026.0.3 (Q5) | Richtig. Slice `loinc-labReport` mit Pattern LOINC 11502-2 „Laboratory report“, `result` 1..*. |
 
 Ergebnis der Stichprobe: 6 von 8 ohne Einwand, 2 formal richtig mit schwacher Bindung an das Profil. Kein Mapping ist falsch.
 

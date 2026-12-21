@@ -14,14 +14,16 @@ value_set:
   notes: 'MII TermServ, SNOMED CT 20260701, LOINC 2.83; Stand 2026-10-15. Elementcodes (Observation.code):
     647981000005104 ''Use of nicotine'' für tabakfreie Nikotinprodukte (E-Zigarette, Nikotinbeutel) und
     53661000146106 ''Type of tobacco used'' für Tabakprodukte; 647981000005104 allein deckt Zigarre, Pfeife,
-    Shisha und rauchlosen Tabak nur näherungsweise ab. LOINC 81228-9 (Antwortliste LL3975-1) und 105045-9
-    (Antwortliste LL6587-1) sind Fragecode-Mappings. Antwortwerte (je Produkt ein Code, 0..*): SNOMED
-    59978006 Zigarre, 82302008 Pfeife, 698289004 Shisha, 722499006 E-Zigarette (schließt nikotinfreie
-    und Cannabis-E-Zigaretten ein), präziser 785889008 nikotinhaltige E-Zigarette, 1388653002 Tabakerhitzer
-    (INT seit 2026-03), 713914004 rauchloser Tabak, 722494001 als generischer Ausweichwert für andere
-    Nikotinprodukte; Nikotinbeutel lokal, weil SNOMED kein Konzept für aktuelle Nutzer:innen hat. LOINC-Antworten
-    LA15333-0, LA26091-1, LA26092-9, LA34350-1 und LA34143-0 nur als Mapping; LA15332-2 ''Cigarettes''
-    ist ausgeschlossen, Zigaretten stehen in smokingStatusScreening. Binding extensible, damit der lokale
+    Shisha und rauchlosen Tabak nur näherungsweise ab. LOINC 81228-9 „Tobacco product“ (Antwortliste LL3975-1
+    „JC_Tobacco types“) und 105045-9 „Electronic cigarette status“ (Antwortliste LL6587-1 „Electronic
+    cigarette user“) sind Fragecode-Mappings. Antwortwerte (je Produkt ein Code, 0..*): SNOMED 59978006
+    Zigarre, 82302008 Pfeife, 698289004 Shisha, 722499006 E-Zigarette (schließt nikotinfreie und Cannabis-E-Zigaretten
+    ein), präziser 785889008 nikotinhaltige E-Zigarette, 1388653002 Tabakerhitzer (INT seit 2026-03),
+    713914004 rauchloser Tabak, 722494001 als generischer Ausweichwert für andere Nikotinprodukte; Nikotinbeutel
+    lokal, weil SNOMED kein Konzept für aktuelle Nutzer:innen hat. LOINC-Antworten LA15333-0 „Cigars“,
+    LA26091-1 „Pipe tobacco“, LA26092-9 „Smokeless tobacco“, LA34350-1 „Electronic cigarette user“ und
+    LA34143-0 „Nicotine-filled electronic cigarette user“ nur als Mapping; LA15332-2 ''Cigarettes'' ist
+    ausgeschlossen, Zigaretten stehen in smokingStatusScreening. Binding extensible, damit der lokale
     Nikotinbeutel-Code zulässig bleibt. Rollen der Codes: snomed-ct|647981000005104 = element; snomed-ct|53661000146106
     = element; loinc|81228-9 = element; loinc|105045-9 = element; snomed-ct|59978006 = wert; snomed-ct|82302008
     = wert; snomed-ct|698289004 = wert; snomed-ct|722499006 = wert; snomed-ct|785889008 = wert; snomed-ct|1388653002
@@ -89,10 +91,10 @@ standard_mappings:
   resource: Observation
   path: Observation.valueCodeableConcept
   notes: 'de.gematik.isik#6.0.0, stabil; nur Ableitungsbasis (in 6.0.0 abstrakt, LOINC-Coding Pflicht,
-    value[x] offen gesliced, min 1). Eine Observation je Produkt: code.coding:loinc 81228-9 (bzw. 105045-9
-    für E-Zigaretten), valueCodeableConcept mit den SNOMED-Werten des Elements und dem lokalen Nikotinbeutel-Code.
-    LL3975-1 ist als Antwortliste zu eng. ISiKRaucherStatus ist ungeeignet, weil sein required-ValueSet
-    nur den Raucherstatus enthält.'
+    value[x] offen gesliced, min 1). Eine Observation je Produkt: code.coding:loinc 81228-9 „Tobacco product“
+    (bzw. 105045-9 „Electronic cigarette status“ für E-Zigaretten), valueCodeableConcept mit den SNOMED-Werten
+    des Elements und dem lokalen Nikotinbeutel-Code. LL3975-1 „JC_Tobacco types“ ist als Antwortliste
+    zu eng. ISiKRaucherStatus ist ungeeignet, weil sein required-ValueSet nur den Raucherstatus enthält.'
 - standard: openehr-archetype
   profile_or_url: https://raw.githubusercontent.com/openEHR/CKM-mirror/master/local/archetypes/entry/evaluation/openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2.adl
   resource: openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2
@@ -130,8 +132,6 @@ evidence:
     section: zu § 39 Nr. 1
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: Von dem Begriff „Zigarettenkonsum“ wird nur der Konsum von Zigaretten, nicht aber von anderen
-      Tabakprodukten, wie …
     accessed: '2026-10-14'
     locator: docs/screening/quellen.json#Q03
   - source: S3-LL Tabakentwöhnung
@@ -141,7 +141,6 @@ evidence:
     section: Empf. 3.3.3.1, S. 47
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: Der Konsum von Tabak und verwandten Produkten soll in der Patientendokumentation erfasst werden.
     accessed: '2026-10-14'
     locator: docs/screening/quellen.json#Q13
 iso13972_metadata:
@@ -207,12 +206,12 @@ issues:
   in den TrG, S. 17). Erfassungsempfehlung: S3-LL Rauchen und Tabakabhängigkeit Empf. 3.3.3.1 (A; Teil
   „verwandte Produkte“ als Konsenspunkt; Gültigkeit abgelaufen, in Überarbeitung). S3-LL Lungenkarzinom
   Empf. 4.2 gilt nur für Erkrankte.'
-- 'Umsetzung: eigenständig (Raucheranamnese Q3). Als 0..*-Produktelement behalten. LOINC 81228-9 nur als
-  Fragecode, Werte über SNOMED CT (722499006, 1388653002; Nikotinbeutel lokal). Produktliste mit der Quelle
-  abgleichen (Nikotinpflaster bewusst ein- oder ausschließen). E-Zigarette und Passivrauch aus dem Status
-  nehmen (smokingStatusScreening, perspektivisch smokingStatus) und den smokingStatus-Issue „verwandte
-  Produkte“ über related_elements hierauf auflösen. Fundstelle präzisieren: TrG „Zu § 39 Nr. 1 Satz 1
-  2. Halbsatz – Begriffserläuterung Zigarettenkonsum“, S. 17.'
+- 'Umsetzung: eigenständig (Raucheranamnese Q3). Als 0..*-Produktelement behalten. LOINC 81228-9 „Tobacco
+  product“ nur als Fragecode, Werte über SNOMED CT (722499006, 1388653002; Nikotinbeutel lokal). Produktliste
+  mit der Quelle abgleichen (Nikotinpflaster bewusst ein- oder ausschließen). E-Zigarette und Passivrauch
+  aus dem Status nehmen (smokingStatusScreening, perspektivisch smokingStatus) und den smokingStatus-Issue
+  „verwandte Produkte“ über related_elements hierauf auflösen. Fundstelle präzisieren: TrG „Zu § 39 Nr.
+  1 Satz 1 2. Halbsatz – Begriffserläuterung Zigarettenkonsum“, S. 17.'
 - Zu entscheiden ist, ob ein einziger Elementcode (647981000005104, Näherung) oder zwei Kopfcodes je Produktklasse
   (53661000146106 für Tabak, 647981000005104 für tabakfreie Nikotinprodukte) verwendet werden.
 - SNOMED CT 20260701 hat kein Konzept für aktuelle Nutzer:innen von Nikotinbeuteln (nur 584021000052104

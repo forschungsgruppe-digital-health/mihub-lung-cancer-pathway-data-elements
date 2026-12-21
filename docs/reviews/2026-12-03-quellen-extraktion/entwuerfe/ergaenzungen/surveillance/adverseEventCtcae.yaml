@@ -13,23 +13,14 @@ cardinality: 0..*
 value_set:
   binding_strength: extensible
   uri: https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events
-  codings:
-  - system: meddra
-    code: '10061229'
-    display: Lung infection
-  - system: meddra
-    code: '10035742'
-    display: Pneumonitis
-  - system: meddra
-    code: '10010300'
-    display: Confusion
-  standard_binding_status: mapped
-  notes: 'MedDRA ist auf dem MII TermServ nicht verfügbar (Lizenz). Codes geprüft (2026-10-14) gegen MII
-    KDS Onkologie 2027.0.0-ballot.1 (ValueSet mii-vs-onko-nebenwirkung-art = MedDRA-Codes der CTCAE v4.03;
-    ConceptMap mii-cm-onko-nebenwirkung-meddra-sct) und NCI CTCAE v5.0/v6.0 (Excel-Fassungen): Lung infection
-    10061229, Pneumonitis 10035742, Confusion 10010300 (Grad 5 in v4.03 vorhanden, ab v5.0 gestrichen).
-    In CTCAE v6.0 ist ''Lung infection'' gestrichen und durch ''Pneumonia'' (10035664) ersetzt; 10035664
-    ist nicht im v4.03-basierten MII-ValueSet enthalten. CTCAE-Begriffe sind MedDRA-LLT-basiert.'
+  standard_binding_status: pending-mapping
+  notes: Art des Ereignisses als Begriff der NCI CTCAE v5.0/v6.0 (National Cancer Institute), z. B. „Pneumonitis“.
+    Der Katalog führt keine MedDRA-Codes, weil die Weitergabe von MedDRA beschränkt ist (NOTICE.md; Lizenzprüfung
+    2026-12-20, Entscheidung der Maintainer:in). Die CTCAE-Begriffe beruhen auf MedDRA-LLT. Einrichtungen
+    mit MedDRA-Zugang finden die Codes im ValueSet mii-vs-onko-nebenwirkung-art (MII KDS Onkologie; in
+    2027.0.0-ballot.1 nur die MedDRA-Codes der CTCAE v4.03). In CTCAE v6.0 ist „Lung infection“ gestrichen
+    und durch „Pneumonia“ ersetzt; „Pneumonia“ ist im v4.03-basierten MII-ValueSet nicht enthalten. MedDRA
+    ist auf dem MII TermServ nicht verfügbar.
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -40,9 +31,10 @@ standard_mappings:
     XML-Schema oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die Landeskrebsregister geplant ab 01.04.2027),
     https://www.basisdatensatz.de/xml/oBDS_v3.1.0.xsd, Nebenwirkung_Typ: Die Art wird nur für Einzelereignisse
     ab Grad 3 gemeldet (MedDRA_Code 8-stellig oder Bezeichnung als Freitext); bei Grad ≤ 2 entfällt die
-    Art, gemeldet wird nur Grad_maximal2_oder_unbekannt. Die MedDRA-Codes des Elements passen ohne Umsetzung
-    in MedDRA_Code. Version (15.3): 4, 4.03, 5.0, 6.0 oder Sonstige. Der Grad ist das Element adverseEventCtcaeGrade.
-    Für Strahlentherapie analog ST/Nebenwirkungen.'
+    Art, gemeldet wird nur Grad_maximal2_oder_unbekannt. Ein 8-stelliger MedDRA-Code aus mii-vs-onko-nebenwirkung-art
+    passt ohne Umsetzung in MedDRA_Code; das Element selbst führt keine MedDRA-Codes. Version (15.3):
+    4, 4.03, 5.0, 6.0 oder Sonstige. Der Grad ist das Element adverseEventCtcaeGrade. Für Strahlentherapie
+    analog ST/Nebenwirkungen.'
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event
   resource: AdverseEvent
@@ -50,10 +42,10 @@ standard_mappings:
   notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Nebenwirkung_Adverse_Event). AdverseEvent.event 1..1
     MS; event.coding ist REQUIRED an mii-vs-onko-nebenwirkung-art gebunden, Slice coding:meddra 0..1 (System
     https://www.meddra.org). In 2026.0.3 schließt dieses ValueSet das gesamte MedDRA ein. In 2027.0.0-ballot.1
-    liegt die Bindung am Slice coding:meddra und umfasst nur noch die MedDRA-Codes der CTCAE v4.03 (10035664
-    Pneumonia fehlt); neu sind dort der Slice coding:snomed und die Extension ctcaeVersion. Pflichtangaben
-    des Profils, die andere Elemente liefern: seriousness 1..1 (Element adverseEventCtcaeGrade) und suspectEntity
-    1..* (auslösende Therapie als Procedure bzw. MedicationStatement).'
+    liegt die Bindung am Slice coding:meddra und umfasst nur noch die MedDRA-Codes der CTCAE v4.03 („Pneumonia“
+    fehlt); neu sind dort der Slice coding:snomed und die Extension ctcaeVersion. Pflichtangaben des Profils,
+    die andere Elemente liefern: seriousness 1..1 (Element adverseEventCtcaeGrade) und suspectEntity 1..*
+    (auslösende Therapie als Procedure bzw. MedicationStatement).'
 care_process:
   trigger: bei jedem Kontakt unter Therapie
   frequency_pattern: per-encounter
@@ -66,8 +58,6 @@ evidence:
     section: Empf. 16.9 (Toxizitäten)
     recommendation_grade: EK
     evidence_level: n/a
-    quote: Unter einer Systemtherapie im Stadium IVA/B sollten Ansprechen, … Beschwerdebild einen Monat
-      nach Abschluss der Behandlung durch das den Patienten betreuende Team evaluiert werden.
     accessed: '2026-10-15'
     locator: Kap. 16.4, Empf. 16.9 (EK, geprüft 2026, Starker Konsens), S. 499
   - source: S3-LL Lungenkarzinom
@@ -77,9 +67,6 @@ evidence:
       Stadium IVA/IVB zur Erkennung von Komplikationen und Toxizitäten der Therapie)'
     recommendation_grade: EK
     evidence_level: n/a
-    quote: Der strukturierte Verlaufsplan/Follow-up-Plan sollte geeignet sein, Progression/Rezidive, Zweitkarzinome,
-      Komplikationen und Toxizitäten der Therapie und den Bedarf an Psychoonkologie, Palliativmedizin
-      und Sozialberatung zu erkennen.
     accessed: '2026-10-15'
     locator: Kap. 16.1, Empf. 16.2 (EK, geprüft 2026, Starker Konsens), S. 492
   - source: andere
@@ -89,10 +76,6 @@ evidence:
       Schweregrad der irAE nach der jeweils neuesten CTCAE-Version; organspezifische Kapitel 13.2–13.11)'
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: Zur Behandlung von irAE haben sich in den letzten Jahren grundsätzliche Behandlungsstrategien
-      entwickelt, die sich in der Regel dem Schweregrad und betroffenen Gewebe bzw. Organ orientieren.
-      Der Schweregrad richtet sich nach der neusten Version Common Terminology Criteria for Adverse Events
-      (CTCAE).
     accessed: '2026-11-25'
     locator: Kap. 13.1.2.2, Hintergrundtext, S. 637
 iso13972_metadata:
@@ -196,10 +179,10 @@ issues:
   required gebunden; in 2026.0.3 noch nicht enthalten) kennt nur die CTCAE-Versionen 4, 4.03, 5.0 und
   ''Sonstige''; der oBDS (15.3) führt CTCAE v6.0 (NCI, Juli 2025) erst ab Version 3.1.0 (XSD vom 14.10.2026;
   Annahme durch die Landeskrebsregister geplant ab 01.04.2027) und bis dahin nur als ''Sonstige''. Der
-  Termbestand unterscheidet sich (z. B. v6.0: ''Lung infection'' 10061229 gestrichen, ersetzt durch ''Pneumonia''
-  10035664). Standard-Mapping auf mii-pr-onko-nebenwirkung-adverse-event ergänzen (AdverseEvent.event.coding:meddra,
+  Termbestand unterscheidet sich (z. B. v6.0: ''Lung infection'' gestrichen, ersetzt durch ''Pneumonia'').
+  Standard-Mapping auf mii-pr-onko-nebenwirkung-adverse-event ergänzen (AdverseEvent.event.coding:meddra,
   required an mii-vs-onko-nebenwirkung-art); dieses ValueSet enthält nur die MedDRA-Codes der CTCAE v4.03
-  (10035664 nicht enthalten).'
+  (''Pneumonia'' nicht enthalten).'
 - 'Quellen-Extraktion 2026-12-04 (Teil 02 Nr. 38): Toxizität während und kurz nach der kurativen Strahlen-
   bzw. Radiochemotherapie (Stadium I–III); dieses Element gilt in Phase surveillance (Systemtherapie),
   postTherapyComplication erst in der Nachsorge. Abgedeckt durch den Entwurf mihub.lung.treatment.adverseEventCtcaeTreatment.v0.1

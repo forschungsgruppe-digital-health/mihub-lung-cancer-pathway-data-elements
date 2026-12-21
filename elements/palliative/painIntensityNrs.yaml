@@ -40,25 +40,27 @@ standard_mappings:
     category:survey 1..1. code.coding:snomed (0..*; system, version, code und display darin Pflicht) ist
     EXTENSIBLE an https://fhir.kbv.de/ValueSet/KBV_VS_Base_Pain_Scale_SNOMED_CT gebunden: 1284857008 Numeric
     Pain Rating Scale score, 443394008 Visual analogue scale pain score, 1144798005 Verbal Rating Scale
-    pain intensity score. Das Slicing von code.coding ist offen, LOINC 72514-3 kann als weiteres Coding
-    mitgeführt werden. value[x] nur Quantity oder CodeableConcept; valueQuantity mit system http://unitsofmeasure.org
-    und code 1, nicht {score}. Der Integerwert des Elements wird zu valueQuantity.value. Das Schema hat
-    keinen eigenen standard-Wert für KBV-Basisprofile, daher other.'
+    pain intensity score. Das Slicing von code.coding ist offen, LOINC 72514-3 „Pain severity - 0-10 verbal
+    numeric rating [Score] - Reported“ kann als weiteres Coding mitgeführt werden. value[x] nur Quantity
+    oder CodeableConcept; valueQuantity mit system http://unitsofmeasure.org und code 1, nicht {score}.
+    Der Integerwert des Elements wird zu valueQuantity.value. Das Schema hat keinen eigenen standard-Wert
+    für KBV-Basisprofile, daher other.'
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-score-instance
   resource: Observation
-  path: Observation.code = LOINC 72514-3; Observation.valueQuantity (UCUM {score}); Observation.performer
+  path: Observation.code = LOINC 72514-3 „Pain severity - 0-10 verbal numeric rating [Score] - Reported“;
+    Observation.valueQuantity (UCUM {score}); Observation.performer
   notes: 'MII KDS PRO 2026.7.0 (stabil), generische Score-Instanz; ein eigenes NRS-Schmerzprofil gibt
     es in MII KDS nicht. value[x] erlaubt nur Quantity, CodeableConcept oder string, kein integer. Vorbild
     im selben Modul: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-promis-29-pain-intensity
-    bildet ein Einzelitem 0–10 als Score-Instanz ab (LOINC 75261-8, durchschnittlicher Schmerz der letzten
-    7 Tage; anderes Item, nicht verwenden). Gilt nur für die Selbsteinschätzung; Fremdeinschätzungen sind
-    keine patientenberichteten Daten.'
+    bildet ein Einzelitem 0–10 als Score-Instanz ab (LOINC 75261-8 „How intense was your average pain
+    in the past 7 days [PROMIS]“, durchschnittlicher Schmerz der letzten 7 Tage; anderes Item, nicht verwenden).
+    Gilt nur für die Selbsteinschätzung; Fremdeinschätzungen sind keine patientenberichteten Daten.'
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
   resource: Observation
-  path: Observation.code = LOINC 72514-3; Observation.valueInteger (0..10); Observation.performer (Patient
-    | RelatedPerson | Practitioner)
+  path: Observation.code = LOINC 72514-3 „Pain severity - 0-10 verbal numeric rating [Score] - Reported“;
+    Observation.valueInteger (0..10); Observation.performer (Patient | RelatedPerson | Practitioner)
   notes: FHIR R4 (4.0.1). Observation.performer unterscheidet Selbsteinschätzung (Patient) von Fremdeinschätzung
     (RelatedPerson, Practitioner); siehe offenen Punkt zum Erfassungsmodus. Kein Schmerzprofil in ISiK
     6.0.0, kein Feld in oBDS 3.1.0, kein Profil in mCODE STU4. Der KBV PIO Überleitungsbogen 1.0.0 (KBV_PR_MIO_ULB_Observation_Pain)
@@ -77,9 +79,6 @@ evidence:
       Schmerzintensität mit einfachen eindimensionalen Skalen (Hintergrund: VRS 4-stufig oder NRS 0–10)'
     recommendation_grade: EK
     evidence_level: n/a
-    quote: Die Einschätzung der Schmerzintensität soll nach Möglichkeit durch den Patient:innen selbst
-      erfolgen, z. B. durch einfache eindimensionale Schmerzintensitätsskalen … oder einer elfstufigen
-      numerischen Ratingsskala (NRS, 0–10).
     accessed: '2026-10-15'
     locator: Kap. 10.2, Empf. 10.1 (S. 185); Hintergrund Schmerzdiagnostik (S. 186)
   - source: S3-LL Palliativmedizin
@@ -89,9 +88,6 @@ evidence:
       durch Angehörige oder Personal bei deutlicher kognitiver oder körperlicher Einschränkung
     recommendation_grade: EK
     evidence_level: n/a
-    quote: Bei Patient:innen mit einer nicht heilbaren Krebserkrankung und Schmerzen sowie … einer deutlichen
-      kognitiven oder körperlichen Einschränkung soll die Erfassung der Schmerzintensität durch Fremdeinschätzung
-      von Angehörigen oder Personal erfolgen.
     accessed: '2026-10-15'
     locator: Kap. 10.2, Empf. 10.2 (S. 185)
   - source: S3-LL Lungenkarzinom
@@ -102,9 +98,6 @@ evidence:
       2026-10-14'
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: „Zu Beginn und im Verlauf sollten Patienten (mit einer Lungenkarzinomerkrankung - Anmerkung
-      des Verfassers) nach dem Vorhandensein von Schmerzen befragt und untersucht werden. … oder einer
-      elfstufigen numerischen Ratingsskala (NRS, 0–10).“[549]
     accessed: '2026-10-15'
     locator: Kap. 14.3.2 Schmerzerfassung (S. 481–482)
 iso13972_metadata:
@@ -146,9 +139,12 @@ provenance:
       Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
       (Tiefenprüfung): SNOMED CT 1284857008 Numeric Pain Rating Scale score ergänzt (MII TermServ und
       tx.fhir.de; Bindung required bleibt); ICF-Hinweis auf tx.fhir.org aktualisiert; ICF-Hinweis berichtigt
-      (ICF liegt am MII TermServ vor, Validierung gegen Primärquellen)'
+      (ICF liegt am MII TermServ vor, Validierung gegen Primärquellen); 2026-12-20: Lizenzprüfung der
+      Terminologien: offizielle LOINC-Namen zu 5 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt
+      (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
+      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -190,6 +186,13 @@ provenance:
     scope: value_set.codings, value_set.notes
     result: 1 Code ergänzt, ICF-Hinweis aktualisiert; ICF-Hinweis berichtigt
     report: docs/audit-log.md §21
+  - date: '2026-12-20'
+    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
+      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 5 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
 - 'Erfassungsmodus kennzeichnen: Selbsteinschätzung (S3-LL Palliativmedizin 3.0, Kap. 10.2, Empf. 10.1,
   EK) vs. Fremdeinschätzung durch Angehörige oder Personal (Empf. 10.2, EK), z. B. über Observation.performer
@@ -197,6 +200,6 @@ issues:
   Leitlinie gleichrangig genannte 4-stufige VRS (eine Zuordnung zur NRS nimmt die Leitlinie bewusst nicht
   vor) und Werte strukturierter Beobachtungsbögen der Fremdeinschätzung (BISAD, BeSD) gehören in eigene
   Codes bzw. Elemente (analog RDOS bei dyspneaIntensityNrs). Optional den Bezug mitführen (aktuelle, maximale
-  oder minimale Schmerzstärke; Ruhe/Belastung; letzte 24 h). LOINC 72514-3 bezeichnet eine berichtete
-  verbale numerische Einschätzung (Methode „Reported“); klären, ob vom Personal beobachtete Fremdeinschätzungen
-  damit kodiert werden dürfen.'
+  oder minimale Schmerzstärke; Ruhe/Belastung; letzte 24 h). LOINC 72514-3 „Pain severity - 0-10 verbal
+  numeric rating [Score] - Reported“ bezeichnet eine berichtete verbale numerische Einschätzung (Methode
+  „Reported“); klären, ob vom Personal beobachtete Fremdeinschätzungen damit kodiert werden dürfen.'

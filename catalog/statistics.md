@@ -2,12 +2,18 @@
 
 > **Auto-generiert** durch `scripts/build-catalog.py` aus `elements/<phase>/*.yaml`. Nicht von Hand ändern. Zahlen in README, Release-Notes und Publikationen bitte von hier übernehmen.
 
+> **Drittinhalte:** Codes und Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, ICD-O-3, ICF, ATC, KDL, UCUM) stehen nicht unter CC BY 4.0, sondern unter den Bedingungen ihrer Rechteinhaber; Hinweise und Pflichtvermerke in `NOTICE.md`.
+
+> This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
+
+> Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus dem SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0, https://creativecommons.org/licenses/by-nd/4.0/). Quelle: https://www.snomed.org/gps. Es gilt der Gewährleistungs- und Haftungsausschluss dieser Lizenz. SNOMED CT is © and ® SNOMED International. SNOMED CT® was originally created by the College of American Pathologists. Diese Einträge stehen nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt weitergegeben werden. SNOMED International hat diesen Katalog weder geprüft noch empfohlen.
+
 ## Überblick
 
 | Kennzahl | Wert |
 | --- | --- |
 | Datenelemente | 112 |
-| Codings | 443 |
+| Codings | 440 |
 | Standard-Mappings | 241 |
 | verschiedene Mapping-Ziele mit Profil/URL (Standard + Profil/URL) | 79 |
 | Mappings ohne Profil/URL (nur Ressource angegeben) | 21 |
@@ -26,10 +32,10 @@
 | diagnostics | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | treatment | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | followup | 34 | 34 | 6 | 0 | 149 | 121 | 60 |
-| surveillance | 20 | 20 | 3 | 0 | 74 | 78 | 26 |
+| surveillance | 20 | 20 | 3 | 0 | 71 | 78 | 26 |
 | palliative | 20 | 20 | 9 | 0 | 52 | 50 | 31 |
 | primarycare | 38 | 38 | 10 | 0 | 168 | 112 | 43 |
-| gesamt | 112 | 112 | 28 | 0 | 443 | 361 | 160 |
+| gesamt | 112 | 112 | 28 | 0 | 440 | 361 | 160 |
 
 „Nur generisch“ heißt: Alle Mapping-Einträge des Elements haben den Standard `fhir-r4-base`. Ob es ein spezifisches Profil oder Feld gibt, wurde am 2026-11-28 für Nachsorge, Surveillance und Palliativ geprüft (in den geprüften Standards keines gefunden; Berichte: `docs/audit-log.md` §17.6), für die Hausarzt-Phase nicht.
 
@@ -46,7 +52,6 @@
 | atc | 11 | 2 |
 | icd-o-3 | 11 | 2 |
 | icf | 4 | 3 |
-| meddra | 3 | 1 |
 
 ## Mappings je Standard
 

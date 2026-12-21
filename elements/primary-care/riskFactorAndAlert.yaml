@@ -37,9 +37,9 @@ value_set:
   - system: icd-10-gm
     code: D68.9
     display: Koagulopathie, nicht näher bezeichnet
-  notes: SNOMED CT 80943009 und LOINC 8658-7 sind Elementcodes. Der Schweregrad einer Allergie und besondere
-    Konstellationen (z. B. junge Patient:innen nach Krebserkrankung) sind mit den Codes nicht abbildbar,
-    Angabe als Freitext.
+  notes: SNOMED CT 80943009 und LOINC 8658-7 „History of Allergies“ sind Elementcodes. Der Schweregrad
+    einer Allergie und besondere Konstellationen (z. B. junge Patient:innen nach Krebserkrankung) sind
+    mit den Codes nicht abbildbar, Angabe als Freitext.
 standard_mappings:
 - standard: kbv-mio
   profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Allergy_Intolerance
@@ -77,8 +77,7 @@ care_process:
 evidence:
   guideline_references:
   - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Kontakt AK; Vorlage datenelement-erhebung
-      (1)-Amed.xlsx)
+    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
     section: DE-036 Risikofaktoren
     recommendation_grade: n/a
     evidence_level: n/a
@@ -89,14 +88,11 @@ evidence:
   - source: OCP Lung (AU)
     version: 2nd ed. 2021 (Update 07/2025)
     url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
-    section: 'Step 2.3 Initial referral (S. 24: „medications and allergies“ als essential information
-      der Überweisung); Step 4.5.4 Communication with the general practitioner (S. 41: Zwei-Wege-Kommunikation
-      zwischen Lead clinician und Hausärzt:in u. a. über „the presence of an advance care directive or
-      appointment of a substitute decision-maker“)'
+    section: 'Step 2.3 Initial referral (S. 24: Medikation und Allergien als wesentliche Angaben der Überweisung);
+      Step 4.5.4 Communication with the general practitioner (S. 41: Zwei-Wege-Kommunikation zwischen
+      Lead clinician und Hausärzt:in u. a. über eine Patientenverfügung oder eine bevollmächtigte Vertretung)'
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: • family history, current symptoms, medications and allergies … - the presence of an advance
-      care directive or appointment of a substitute decision-maker
     accessed: '2026-10-15'
     locator: Step 2.3 Initial referral, S. 24; Step 4.5.4, S. 41
 iso13972_metadata:
@@ -131,9 +127,12 @@ provenance:
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
       liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung): value_set.notes zu Elementcodes und nicht
       abbildbaren Angaben; offener Punkt zum Allergieauslöser um Schweregrad und junge Krebsüberlebende
-      erweitert; FHIR-R4-Mapping in drei Einträge mit Pfad aufgeteilt'
+      erweitert; FHIR-R4-Mapping in drei Einträge mit Pfad aufgeteilt; 2026-12-20: Lizenzprüfung der Terminologien:
+      offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt,
+      Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -169,17 +168,24 @@ provenance:
     scope: value_set.notes, issues, standard_mappings
     result: Werteliste erläutert; offener Punkt erweitert; Mapping-Pfade ergänzt
     report: docs/audit-log.md §21
+  - date: '2026-12-20'
+    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
+      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
 - 'Redundanz ''Vorliegen einer Patientenverfügung'': wird in riskFactorAndAlert (DE-036), socialSituation
   (DE-022) und advanceDirectiveDocument erfasst. Führendes Element festlegen (Vorschlag: advanceDirectiveDocument);
   hier nur als Warnhinweis bzw. Verweis führen.'
 - 'Für Allergien verlangt KBV_PR_MIO_NFD_Allergy_Intolerance den Auslöser als Substanzcode in AllergyIntolerance.reaction.substance
   (SNOMED aus KBV_VS_MIO_NFD_Allergy_Substance, ATC oder ASK); AllergyIntolerance.code ist ausgeschlossen.
-  Die Element-Codes (609328004, 8658-7, Z88.9, Z91.0) sind Kategorie- bzw. Anamnesecodes und keine Substanzcodes.
-  Zu entscheiden: den Allergieauslöser als eigenes Unterelement mit Substanzkodierung aufnehmen oder Allergien
-  nur als Hinweis (Condition bzw. Flag) führen. Ebenso festlegen, wie der Schweregrad der Allergie („schwere
-  Allergien“ laut Definition) erfasst wird, und ob ein Wert für junge Krebsüberlebende (besondere Konstellation
-  laut Definition) nötig ist.'
+  Die Element-Codes (609328004, 8658-7 „History of Allergies“, Z88.9, Z91.0) sind Kategorie- bzw. Anamnesecodes
+  und keine Substanzcodes. Zu entscheiden: den Allergieauslöser als eigenes Unterelement mit Substanzkodierung
+  aufnehmen oder Allergien nur als Hinweis (Condition bzw. Flag) führen. Ebenso festlegen, wie der Schweregrad
+  der Allergie („schwere Allergien“ laut Definition) erfasst wird, und ob ein Wert für junge Krebsüberlebende
+  (besondere Konstellation laut Definition) nötig ist.'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.palliative.advanceDirectiveDocument.v0.1

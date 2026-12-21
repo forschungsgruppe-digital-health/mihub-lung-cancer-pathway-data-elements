@@ -91,8 +91,8 @@ standard_mappings:
 - standard: mcode
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-disease-status
   resource: Observation (Profil CancerDiseaseStatus)
-  path: Observation.valueCodeableConcept; Observation.code = LOINC 97509-4 (Pattern); Evidenzart über
-    Observation.extension:evidenceType
+  path: Observation.valueCodeableConcept; Observation.code = LOINC 97509-4 „Cancer disease progression“
+    (Pattern); Evidenzart über Observation.extension:evidenceType
   notes: mCODE STU4 (4.0.0). value[x] ist preferred an mcode-condition-status-trend-vs gebunden (268910001
     improved, 359746009 stable, 271299001 worsened, 709137006 undetermined). maxValueSet ist mcode-condition-status-trend-max-vs
     (zusätzlich Remissionscodes 550991000124107, 551001000124108, 103338009, 103337004 sowie 399409002
@@ -100,7 +100,8 @@ standard_mappings:
     (REQUIRED, u. a. is-a 363679005 Imaging). Zweitkarzinom über http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-primary-cancer-condition.
     Metastasen über http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-secondary-cancer-condition
     (beide Condition) bzw. als Status 399409002. Ein Rezidiv über Condition.clinicalStatus = recurrence
-    der PrimaryCancerCondition. LOINC 97509-4 des Elements ist der Observation.code, kein Wert.
+    der PrimaryCancerCondition. LOINC 97509-4 „Cancer disease progression“ des Elements ist der Observation.code,
+    kein Wert.
 instruction_de: 'Bei Mehrfachbefunden Mehrfacheintrag (Cardinality 0..*). Quantitativer Ergänzungsbefund
   (Größenmessung Zielläsion) gehört in eine separate Beobachtung; freier Befundtext gehört in das DiagnosticReport-Dokument.
   Zuordnung der Kategorien: kein Rezidivnachweis = 445150007; unveränderter (stabiler) Restbefund = 359746009;
@@ -123,9 +124,6 @@ evidence:
       + Empf. 16.1 (EK, geprüft 2026: Nachsorgeplan zur Erkennung von Rezidiven und Zweitkarzinomen)'
     recommendation_grade: EK
     evidence_level: n/a
-    quote: Der strukturierte Nachsorgeplan sollte geeignet sein, Rezidive, Zweitkarzinome, Komplikationen
-      und Toxizitäten der Therapie … geeignete bildgebende Verfahren (Röntgen Thorax, Sonografie Abdomen
-      oder CT-Untersuchungen) … Thorax CT … Tumorkinetik und lokale Ausdehnung
     accessed: '2026-10-15'
     locator: S3 Empf. 16.1 (EK, Starker Konsens, geprüft 2026), S. 492; Empf. 16.7 (S. 498); Tab. 44 (S.
       499)
@@ -176,9 +174,13 @@ provenance:
       (engere Bedeutung von 359746009, im unveröffentlichten Sprung auf v0.2 enthalten); Prüfauftrag zu
       Clinical findings erledigt (offener Punkt gestrichen, Ergebnis in der Mapping-Notiz); offener Punkt
       und Mapping-Hinweis zum Trendcode 359746009; Beziehung zu ctThoraxScan specializes → isPartOf; Gegenrichtung
-      der Beziehung ergänzt (isPartOf diagnosticReportDocument)'
+      der Beziehung ergänzt (isPartOf diagnosticReportDocument); 2026-12-20: Lizenzprüfung der Terminologien:
+      offizielle LOINC-Namen zu 3 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt,
+      Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21
+      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22;
+      docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -233,6 +235,13 @@ provenance:
       aktiv; alle sieben SNOMED-Werte per $subsumes als Clinical findings bestätigt (tx.fhir.org, tx.fhir.de);
       Trendcode-Vorbehalt; isPartOf statt specializes; Gegenrichtung ergänzt
     report: docs/audit-log.md §21
+  - date: '2026-12-20'
+    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
+      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 3 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
 - 'Befundkategorien von ctThoraxFinding auf mCODE und oBDS abbilden. (1) mCODE CancerDiseaseStatus: value[x]
   ist preferred an das Trend-ValueSet gebunden (enthält 359746009 und 709137006); das maxValueSet erlaubt
@@ -253,10 +262,10 @@ issues:
   festschreiben.'
 - 'CT-Befund vor Durvalumab: S3-LL Lungenkarzinom 5.1, Empf. 16.6 (A, S. 497) verlangt beim NSCLC Stadium
   III nach lokal ablativer Therapie ein CT Thorax zum Ausschluss einer Progression; für eine lokale Progression
-  hat das Element keinen Befundwert (97509-4 ist der Merkmalscode). Wo wird dieser Befund geführt: (a)
-  im Entwurf responseAfterChemoradiotherapy (Phase treatment), sobald er übernommen ist, und hier nur
-  Befunde nach Abschluss der gesamten Therapie (Trigger entsprechend begrenzen; empfohlen) oder (b) hier
-  mit einem zusätzlichen Wert für Progression?'
+  hat das Element keinen Befundwert (97509-4 „Cancer disease progression“ ist der Merkmalscode). Wo wird
+  dieser Befund geführt: (a) im Entwurf responseAfterChemoradiotherapy (Phase treatment), sobald er übernommen
+  ist, und hier nur Befunde nach Abschluss der gesamten Therapie (Trigger entsprechend begrenzen; empfohlen)
+  oder (b) hier mit einem zusätzlichen Wert für Progression?'
 - 'Trendcode: 359746009 beschreibt den Patientenzustand (Patient condition finding), nicht den Bildbefund;
   brainMriFinding nutzt dazu auch 268910001 und 271299001. Gemeinsam mit dem Wertebereich von recistResponse
   entscheiden. Kandidaten: 1371415000 Malignant neoplastic disease progression (progredient); 399204005

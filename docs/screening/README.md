@@ -11,6 +11,28 @@ des Katalogs. Dieser Ordner enthält die Arbeitsgrundlage für die Erhebung 2026
 | [`entwuerfe/`](entwuerfe/) | **53 schema-valide YAML-Entwürfe** (je Kandidat ein Datenelement): Definition, Datentyp, MII-TermServ-geprüfte Codes, Profilziele über alle Standards, Quellenangaben mit wörtlichem Zitat und URL, Herkunft (`provenance.origin`), Prüfvermerke (`provenance.verification`) und offene Punkte | MI-Team, Review |
 | [`quellen.json`](quellen.json) | Maschinenlesbares Quellenverzeichnis mit Prüfvermerk und zitierenden Kandidaten (`locator` der Entwürfe verweist auf die Q-ID) | MI-Team |
 | [`pruefprotokoll.json`](pruefprotokoll.json) | Prüfprotokoll je Kandidat: Urteile der Gegenprüfung (Quelle, Dublette/Scope) mit Begründung, alle Code- und Profilvorschläge mit Skeptiker-Urteil, Änderungen bei der Zusammenführung | Review, Audit |
+| [`RadLex-License-2.1.pdf`](RadLex-License-2.1.pdf) | Kopie der RadLex License Version 2.1 (RSNA), die Entwürfe und Mappe nennen RadLex-Codes; die Lizenz verlangt die Weitergabe dieser Kopie | alle |
+
+## Lizenz und Drittinhalte
+
+Eigene Inhalte dieses Ordners stehen unter CC BY 4.0. **Nicht** davon erfasst sind die Codes und
+Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, RadLex, NCI Thesaurus,
+DICOM, KDL u. a.) und die wörtlichen Zitate aus Leitlinien, Richtlinien, Positionspapieren und
+Artikeln. Für sie gelten die Bedingungen der Rechteinhaber; Hinweise, Pflichtvermerke und
+Quellen je Herausgeber stehen in [`NOTICE.md`](../../NOTICE.md) (§ 1 und § 2).
+
+> This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief
+> Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is
+> available at no cost under the license at http://loinc.org/license. LOINC® is a registered
+> United States trademark of Regenstrief Institute, Inc.
+
+> RadLex®: Copyright 2014 – The Radiological Society of North America (RSNA), all rights reserved.
+> Licensed under RadLex License Version 2.1. You may obtain a copy of the license at:
+> http://www.rsna.org/radlexdownloads/ (Kopie: [`RadLex-License-2.1.pdf`](RadLex-License-2.1.pdf)).
+> Diese Entwürfe sind nicht RadLex und werden von der RSNA weder unterstützt noch empfohlen.
+
+> Teile der Quellenangaben zu NHS England: Contains public sector information licensed under the
+> Open Government Licence v3.0.
 
 ## Ablauf der Erhebung
 

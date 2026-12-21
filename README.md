@@ -3,7 +3,7 @@
 > **Strukturiertes, versionierbares Repository der klinischen Datenelemente entlang der Lungenkrebs-Patient Journey** im Rahmen des Medical Informatics Hub (MiHUB). Die Datenelemente operationalisieren den in [`mihub-lung-cancer-pathway`](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway) (AP3) modellierten BPMN-Patientenpfad und werden in den Use-Case-Arbeitspaketen **AP6 (Krebsfrüherkennung)**, **AP7 (Kooperative Krebsversorgung _einschließlich Palliativversorgung_)** und **AP8 (Nachsorge und Langzeitbegleitung _einschließlich Palliativversorgung_)** erhoben — in der Wortwahl der drei strategischen Use-Cases des MiHUB-Antrags.
 
 [![DOI](https://zenodo.org/badge/1229623883.svg)](https://zenodo.org/badge/latestdoi/1229623883)
-[![Lizenz Inhalte: CC BY 4.0](https://img.shields.io/badge/Lizenz%20Inhalte-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Lizenz eigene Inhalte: CC BY 4.0](https://img.shields.io/badge/Lizenz%20eigene%20Inhalte-CC%20BY%204.0-lightgrey.svg)](#lizenz-und-drittinhalte)
 [![Lizenz Skripte: Apache 2.0](https://img.shields.io/badge/Lizenz%20Skripte-Apache%202.0-lightgrey.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Projekt: MiHUB](https://img.shields.io/badge/Projekt-MiHUB-blue)](https://mihubx.de/mihub/)
 [![Projekt: MII](https://img.shields.io/badge/Projekt-MII-blue)](https://www.medizininformatik-initiative.de/)
@@ -117,7 +117,7 @@ Die Datenelemente werden als **YAML-Single-Source-of-Truth** geführt; abgeleite
 
 Eine aktuelle, autogenerierte Übersicht über alle befüllten Phasen und Datenelemente liefert [`docs/phases-overview.md`](./docs/phases-overview.md). Für Auswertungen gibt es unter [`catalog/`](./catalog/) eine flache Sicht mit einer Zeile je Datenelement ([`data-dictionary.csv`](./catalog/data-dictionary.csv), Markdown-Spiegel [`data-dictionary.md`](./catalog/data-dictionary.md)), drei Tabellen im Langformat (Codings, Mappings, Quellenangaben) und die Kennzahlen des Katalogs ([`statistics.md`](./catalog/statistics.md)). Vollständig mit wörtlichen Zitaten, Versionshistorie und offenen Punkten sind nur die YAML-Dateien.
 
-Jedes Datenelement ist eine eigene, versionierte `.yaml`-Datei (Versionsregeln: [`docs/howto-add-element.md`](./docs/howto-add-element.md) §C) mit standardisiertem Header (ISO 13972 / ISO 13606), klinischer Definition, Coding-Bindings (u. a. SNOMED CT, LOINC, ICD-10-GM, ICD-O-3, ICF, KDL — gegen den **MII TermServ** und **tx.fhir.de** geprüft; MedDRA führt keiner der beiden, die ICF nur **tx.fhir.org**; siehe `scripts/verify-terminology.py` und [`docs/reviews/`](./docs/reviews/)), parallelen Standard-Mappings (u. a. oBDS, KBV-MIO, MII-KDS, mCODE, OMOP CDM), der **Datennutzung entlang des Pfads** (`care_process.data_flows[]` — WO/System · WER/Rolle · WIE/Nutzung; z. B. erfasst der Hausarzt im PVS, liest die Onkolog:in im KIS) und Quellenbelegen aus den verwendeten Leitlinien und Fachpublikationen — je Fundstelle mit wörtlichem Kurzzitat, damit sie ohne Suchen nachgeprüft werden kann — sowie der **Herkunft** des Elements (`provenance`: Entstehung, Versionshistorie, Prüfläufe; siehe Abschnitt *Vorarbeiten und Grundlagen*).
+Jedes Datenelement ist eine eigene, versionierte `.yaml`-Datei (Versionsregeln: [`docs/howto-add-element.md`](./docs/howto-add-element.md) §C) mit standardisiertem Header (ISO 13972 / ISO 13606), klinischer Definition, Coding-Bindings (u. a. SNOMED CT, LOINC, ICD-10-GM, ICD-O-3, ICF, KDL — gegen den **MII TermServ** und **tx.fhir.de** geprüft; MedDRA führt keiner der beiden, die ICF nur **tx.fhir.org**; siehe `scripts/verify-terminology.py` und [`docs/reviews/`](./docs/reviews/)), parallelen Standard-Mappings (u. a. oBDS, KBV-MIO, MII-KDS, mCODE, OMOP CDM), der **Datennutzung entlang des Pfads** (`care_process.data_flows[]` — WO/System · WER/Rolle · WIE/Nutzung; z. B. erfasst der Hausarzt im PVS, liest die Onkolog:in im KIS) und Quellenbelegen aus den verwendeten Leitlinien und Fachpublikationen — je Quellenangabe mit genauer Fundstelle (Kapitel, Empfehlung, Tabelle), damit sie ohne Suchen nachgeprüft werden kann — sowie der **Herkunft** des Elements (`provenance`: Entstehung, Versionshistorie, Prüfläufe; siehe Abschnitt *Vorarbeiten und Grundlagen*).
 
 ### Schema und Vorlagen
 
@@ -134,14 +134,15 @@ Jedes Datenelement ist eine eigene, versionierte `.yaml`-Datei (Versionsregeln: 
 | [`catalog/data-dictionary.csv`](./catalog/data-dictionary.csv)                     | Flache Sicht, eine Zeile je Datenelement (33 Spalten, mit `uuid`, Definition und Status); Listenfelder (Codings, Mappings, Quellen) vollständig, mit ` \| ` getrennt. Semikolon-CSV in UTF-8; in Excel über „Daten → Aus Text/CSV“ öffnen |
 | [`catalog/codings.csv`](./catalog/codings.csv)                                     | Langformat: eine Zeile je Coding (System, Code, Anzeigetext) |
 | [`catalog/mappings.csv`](./catalog/mappings.csv)                                   | Langformat: eine Zeile je Standard-Mapping (Standard, Profil/URL, Ressource, Pfad, Hinweise) |
-| [`catalog/references.csv`](./catalog/references.csv)                               | Langformat: eine Zeile je Quellenangabe (Quelle, Version, Abschnitt, Fundstelle, Empfehlungsgrad, Evidenzlevel); das wörtliche Zitat steht nur im YAML |
+| [`catalog/references.csv`](./catalog/references.csv)                               | Langformat: eine Zeile je Quellenangabe (Quelle, Version, Abschnitt, Fundstelle, Empfehlungsgrad, Evidenzlevel) |
 | [`catalog/statistics.md`](./catalog/statistics.md)                                 | Kennzahlen: Elemente je Phase, Codings je Codesystem, Mappings je Standard, Quellen, Empfehlungsgrade, Herkunft, offene Punkte |
 | [`catalog/data-dictionary.md`](./catalog/data-dictionary.md)                       | 1:1-Markdown-Spiegel der CSV (für PR-Diffs, Web-Browsing) |
+| [`catalog/README.md`](./catalog/README.md) | Begleittext zu den Sichten: Lizenz, Drittinhalte und Pflichtvermerke (LOINC, SNOMED CT), gilt auch für die CSV-Dateien |
 | [`docs/phases-overview.md`](./docs/phases-overview.md)                             | Lesefreundliche Phasen-Übersicht (10 Spalten, gruppiert); Codings, Standards und Quellen je Element vollständig in Kurzform, mit Link zur YAML |
 | [`docs/methodology.md`](./docs/methodology.md)                                     | Methodik, Gap-Analyse, Designentscheidungen               |
 | [`docs/audit-log.md`](./docs/audit-log.md)                           | Audit-Trail (Quellen, Codings, Iterationen)               |
 | [`GLOSSARY.md`](./GLOSSARY.md)                                                     | Akronyme, Skalen, Frequenz-Codes, Standard-Identifier     |
-| [`NOTICE.md`](./NOTICE.md)                                                         | Hinweise zu Inhalten Dritter (Terminologien, Zitate, Messinstrumente) mit Quellen und Lesedatum |
+| [`NOTICE.md`](./NOTICE.md)                                                         | Hinweise zu Inhalten Dritter (Terminologien, Fundstellen, Messinstrumente) mit Quellen und Lesedatum |
 | [`docs/reviews/`](./docs/reviews/)                                                 | Momentaufnahmen der Leitlinien-Abgleiche, der Terminologie-Verifikation und der Zweitprüfung gegen die Primärquellen (datiert, unveränderlich) |
 | [`docs/releases/`](./docs/releases/)                                               | Fachliche Release-Notes je Version (ergänzen den automatisch erzeugten `CHANGELOG.md`) |
 
@@ -150,13 +151,14 @@ Jedes Datenelement ist eine eigene, versionierte `.yaml`-Datei (Versionsregeln: 
 | Datei                                                                                              | Funktion                                                        |
 | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | [`scripts/validate.py`](./scripts/validate.py)                                                     | YAML gegen JSON-Schema validieren; katalogweite Konsistenz (IDs, Version ↔ ID-Suffix, Ordner, Eindeutigkeit, Verweisziele) |
-| [`scripts/verify-quotes.py`](./scripts/verify-quotes.py)                                           | Zitate der Quellenangaben gegen eigene Textfassungen der Quell-PDFs prüfen (Herkunftsnachweis) |
+| [`scripts/verify-quotes.py`](./scripts/verify-quotes.py)                                           | Wortlaut der eigenen Erhebung (`quote`) gegen die Erhebungsmappen prüfen; Zitate aus fremden Quellen führt der Katalog seit 2026-12-21 nicht mehr (Herkunftsnachweis) |
 | [`scripts/build-catalog.py`](./scripts/build-catalog.py)                                           | YAML → flache CSV + Markdown-Spiegel, Langformat-Tabellen, Kennzahlen und Phasen-Übersicht; `--check` prüft nur, ob die Sichten aktuell sind |
 | [`scripts/build-fhir-logical-models.py`](./scripts/build-fhir-logical-models.py)                   | YAML → FHIR Logical Model (FSH, on-demand, projekt-agnostisch). Meta-Modell der Katalogeinträge (je Element eine Instanz), kein klinisches Datenmodell; nicht abgebildet: `data_flows`, Zitat (`quote`), Prüfdatum und Fundort der Quellen (`accessed`, `locator`) sowie `provenance.origin`, `.history`, `.verification`. Kompiliert mit SUSHI |
 | [`scripts/build-elicitation-workbook.py`](./scripts/build-elicitation-workbook.py)                 | Excel-Erhebungs-Vorlage erzeugen (schema-getrieben; benötigt `openpyxl`) |
 | [`scripts/import-elicitation-workbook.py`](./scripts/import-elicitation-workbook.py)               | Ausgefüllte Excel-Mappe → YAML-Entwürfe (`elements/_incoming/`); Spalten werden über die Kopfzeile zugeordnet |
 | [`scripts/verify-terminology.py`](./scripts/verify-terminology.py)                                 | Alle Codings per `$lookup` gegen einen FHIR-Terminologieserver prüfen (Default: MII TermServ, mTLS mit Client-Zertifikat; Querprüfung mit `--base-url https://tx.fhir.de/fhir`, ohne Zertifikat) |
 | [`scripts/check-duplicates.py`](./scripts/check-duplicates.py)                                      | Dubletten-/Ähnlichkeitsprüfung neuer Kandidaten gegen den Bestand |
+| [`scripts/check-license-privacy.py`](./scripts/check-license-privacy.py)                            | Lizenz- und Datenschutzprüfung: fremde E-Mail-Adressen, Initialen, Zitate aus fremden Quellen, MedDRA, Pflichtvermerke (Skill `license-privacy-check`) |
 
 ### Agent Skills (werkzeug-unabhängig)
 
@@ -172,6 +174,7 @@ Vendor-neutraler Katalog + Mechanik: [`AGENTS.md`](./AGENTS.md) · [`skills/SKIL
 | [`data-element-validator`](./skills/data-element-validator/SKILL.md) | YAML verifizieren (Schema, Codings, Konsistenz), Catalog + Phasen-Übersicht regenerieren. |
 | [`check-duplicate-data-element`](./skills/check-duplicate-data-element/SKILL.md) | Neue Kandidaten (Issue/Excel/YAML) vor Aufnahme auf Dubletten/Ähnlichkeit prüfen (read-only). |
 | [`ai-usage-curator`](./skills/ai-usage-curator/SKILL.md) | KI-Nutzungs-Disklosure `AI_USAGE.md` pflegen (EU AI Act Art. 50). |
+| [`license-privacy-check`](./skills/license-privacy-check/SKILL.md) | Lizenzbedingungen fremder Inhalte und personenbezogene Daten prüfen (mit `scripts/check-license-privacy.py`). |
 
 ---
 
@@ -268,8 +271,8 @@ Das Repository folgt etablierten Mustern der klinischen Modellierung:
 | Repository / Quelle | Bezug |
 | --- | --- |
 | [`mihub-lung-cancer-pathway`](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway) | BPMN-Modell der übergreifenden Patient Journey (AP3) — strukturelle Klammer dieses Repositorys |
-| [INA Arbeitskreis Fachanwender Journey Onkologie (gematik)](https://www.ina.gematik.de/community-hub/vernetzen-mitwirken/arbeitskreise/fachanwender-journey-onkologie) | Vorarbeit zu Datenflüssen und Schnittstellen entlang der onkologischen Versorgung (CC-Lizenz) |
-| [CraNE Joint Action WP6](https://crane4health.eu/wp6-organization-of-comprehensive-high-quality-cancer-care-in-comprehensive-cancer-care-networks-cccns/) | EU-Standard für Lungenkrebsversorgung in Comprehensive Cancer Care Networks (EU4Health, CC BY 4.0) |
+| [INA Arbeitskreis Fachanwender Journey Onkologie (gematik)](https://www.ina.gematik.de/community-hub/vernetzen-mitwirken/arbeitskreise/fachanwender-journey-onkologie) | Vorarbeit zu Datenflüssen und Schnittstellen entlang der onkologischen Versorgung. Nur genannt und verlinkt; dieses Repository übernimmt keine Inhalte daraus. Die BPMNs der Teiljourneys dürfen laut der verlinkten Seite unter Creative Commons mit Namensnennung („Interop Council“) und unter gleichen Bedingungen weitergegeben werden (Version dort nicht angegeben; gelesen 2026-12-21). |
+| [CraNE Joint Action WP6](https://crane4health.eu/wp6-organization-of-comprehensive-high-quality-cancer-care-in-comprehensive-cancer-care-networks-cccns/) | EU-Standard für Lungenkrebsversorgung in Comprehensive Cancer Care Networks (EU4Health). Nur genannt und verlinkt; dieses Repository übernimmt keine Inhalte daraus. Eine Lizenzangabe steht auf der verlinkten Seite nicht (gelesen 2026-12-21). |
 
 > **Attribution INA:** Interop Council / INA – Interoperabilitäts-Navigator der gematik (2023). Fachanwender Journey Onkologie.
 >
@@ -290,10 +293,13 @@ Die eigenen Inhalte dieses Repositorys stehen unter zwei abgestimmten Lizenzen. 
 | --- | --- |
 | `elements/` | CC BY 4.0 (zusätzlich je Element im Feld `iso13972_metadata.license`) |
 | `catalog/` | CC BY 4.0 |
-| `docs/` und die Markdown-Dateien im Wurzelverzeichnis (einschließlich `GLOSSARY.md`) | CC BY 4.0. Ausnahme: `CODE_OF_CONDUCT.md` ist aus dem Contributor Covenant 2.1 angepasst; die Lizenz der Vorlage ist nicht bestätigt (siehe `NOTICE.md`) |
+| `docs/` und die Markdown-Dateien im Wurzelverzeichnis (einschließlich `GLOSSARY.md`) | CC BY 4.0. Ausnahme: `CODE_OF_CONDUCT.md` ist aus dem Contributor Covenant 2.1 angepasst; die Lizenz der Vorlage ist nicht bestätigt (siehe `NOTICE.md`); `docs/screening/RadLex-License-2.1.pdf` ist der Lizenztext der RSNA, den die RadLex-Lizenz mitzugeben verlangt |
+| `schemas/` | CC BY 4.0 (Entscheidung der Maintainer:in, 2026-12-20) |
+| `templates/` (Erhebungsmappe und Anleitung) | CC BY 4.0 (Entscheidung der Maintainer:in, 2026-12-20); Beiträge, die mit der Mappe eingehen, ebenfalls unter CC BY 4.0 |
 | `scripts/` | Apache 2.0 (Kopfzeile `SPDX-License-Identifier: Apache-2.0` in jeder Datei) |
+| `skills/` (Agent Skills, `SKILL.md`) | CC BY 4.0 (Entscheidung der Maintainer:in, 2026-12-21) |
 
-Noch nicht festgelegt (Entscheidung der Maintainer:in offen): Für `schemas/`, `templates/`, `skills/`, `.github/`, `CITATION.cff`, die Konfigurationsdateien im Wurzelverzeichnis und die Ausgabe von `scripts/build-fhir-logical-models.py` (Ordner `derived/`, nicht eingecheckt) gibt es noch keine ausdrückliche Zuordnung. Das Python-Skript `.github/scripts/validate-agent-skills.py` trägt wie die Skripte unter `scripts/` die Kopfzeile `SPDX-License-Identifier: Apache-2.0`.
+Noch nicht festgelegt (Entscheidung der Maintainer:in offen): Für `.github/`, `CITATION.cff`, die Konfigurationsdateien im Wurzelverzeichnis und die Ausgabe von `scripts/build-fhir-logical-models.py` (Ordner `derived/`, nicht eingecheckt) gibt es noch keine ausdrückliche Zuordnung. Das Python-Skript `.github/scripts/validate-agent-skills.py` trägt wie die Skripte unter `scripts/` die Kopfzeile `SPDX-License-Identifier: Apache-2.0`.
 
 [![CC BY 4.0](https://licensebuttons.net/l/by/4.0/88x31.png)](https://creativecommons.org/licenses/by/4.0/)
 
@@ -301,35 +307,40 @@ Zweckbestimmung/Haftung (kein Medizinprodukt, kein klinischer Einsatz): [`DISCLA
 
 ### Drittinhalte
 
-Der Katalog nennt Codes fremder Terminologien mit ihren Anzeigetexten und belegt jede Quellenangabe mit einem wörtlichen Kurzzitat. Diese Teile gehören den jeweiligen Rechteinhabern. Die CC-BY-4.0-Lizenz dieses Repositorys räumt daran **keine** Rechte ein. Wer den Katalog weiterverwendet, muss die Bedingungen der Rechteinhaber selbst einhalten. Die vollständigen Hinweise mit Quellen stehen in [`NOTICE.md`](./NOTICE.md).
+Der Katalog nennt Codes fremder Terminologien mit ihren Anzeigetexten und belegt jede Quellenangabe mit ihrer Fundstelle; wörtliche Zitate aus fremden Quellen enthält er nicht (Regel: [`CONTRIBUTING.md`](./CONTRIBUTING.md), Abschnitt „Zitate und Fundstellen“). Diese Teile gehören den jeweiligen Rechteinhabern. Die CC-BY-4.0-Lizenz dieses Repositorys räumt daran **keine** Rechte ein. Wer den Katalog weiterverwendet, muss die Bedingungen der Rechteinhaber selbst einhalten. Die vollständigen Hinweise mit Quellen stehen in [`NOTICE.md`](./NOTICE.md).
 
 Nicht unter CC BY 4.0 stehen:
 
 - **Codes und Anzeigetexte fremder Terminologien:** Einträge in `value_set.codings[]` mit einem anderen `system` als `local-no-standard-binding`, außerdem Codes und Bezeichnungen fremder Terminologien in Hinweis-, Mapping- und Prüftexten (auch in `catalog/`, `docs/` und `GLOSSARY.md`).
-- **Wörtliche Zitate aus Leitlinien und anderen fremden Quellen:** die Texte in `evidence.guideline_references[].quote`, soweit sie aus fremden Quellen stammen, und gleichlautende Stellen in `docs/reviews/`. Das Repository führt sie als Zitate nach § 51 UrhG mit Quellenangabe; diese Einordnung ist noch nicht juristisch geprüft. Die Zitate sind **nicht** von CC BY 4.0 erfasst. Die Rechte bleiben bei den Herausgebern der Quellen. Wer die Zitate weitergibt, braucht einen eigenen Zitatzweck oder die Erlaubnis des Herausgebers. Für Zitate aus Quellen, die selbst unter CC BY 4.0 stehen, gilt die Lizenz der Quelle (in `NOTICE.md` genannt).
+- **Bezeichnungen aus fremden Quellen:** Titel, Kapitel- und Tabellenüberschriften und Namen von Feldern, Skalen und Instrumenten, die als Teil einer Fundstelle genannt sind. Wörtliche Zitate aus fremden Quellen sind seit 2026-12-21 durch Fundstellen ersetzt (ältere Fassungen in der Git-Historie enthalten sie noch). Der Wortlaut der eigenen MiHUB-Erhebungen steht unter CC BY 4.0.
 - **Namen und Marken** von Messinstrumenten und Organisationen sowie Logos.
 
 | Terminologie | Rechteinhaber | Was für die Weiterverwendung gilt |
 | --- | --- | --- |
-| SNOMED CT | SNOMED International (IHTSDO) | Nutzung nur mit SNOMED-CT-Lizenz. In Deutschland ist die Affiliate-Lizenz kostenfrei, wird beim National Release Center des BfArM beantragt und gilt nur für die Nutzung in Deutschland. Wer als Lizenznehmer Produkte mit SNOMED-CT-Inhalten an Personen in Nicht-Mitgliedsländern verteilt, muss das vorher melden; es können Gebühren anfallen. Identifier und englische Bezeichnungen stellt SNOMED International zusätzlich als Global Patient Set unter CC BY-ND 4.0 bereit. |
-| LOINC | Regenstrief Institute, Inc. und LOINC Committee | Kostenfrei nach der LOINC-Lizenz. Der Hinweis unten ist mitzugeben. Codes nur zusammen mit dem LOINC-Namen und unverändert verwenden. |
-| ICD-10-GM, OPS | BfArM (ICD-10: WHO) | Amtliche Werke (§ 5 Abs. 2 UrhG): Nutzung frei, Texte nicht ändern, Quelle angeben. |
+| SNOMED CT | SNOMED International (IHTSDO) | Der Katalog enthält nur Identifier und unveränderte englische Vorzugsbezeichnungen der International Edition. Grundlage ist das Global Patient Set unter CC BY-ND 4.0: weitergeben erlaubt, nicht verändern, nicht übersetzen, Vermerk in `NOTICE.md` mitgeben. Für weitere Inhalte (deutsche Bezeichnungen, Hierarchien, Synonyme) ist eine SNOMED-CT-Lizenz nötig; in Deutschland die kostenfreie Affiliate-Lizenz über das BfArM, gültig nur für die Nutzung in Deutschland. |
+| LOINC | Regenstrief Institute, Inc. und LOINC Committee | Kostenfrei nach der LOINC-Lizenz. Der Hinweis unten ist mitzugeben, ebenso die Hinweise Dritter zu einzelnen Codes (`NOTICE.md`). Codes nur zusammen mit dem LOINC-Namen und unverändert verwenden. |
+| ICD-10-GM, OPS | BfArM (ICD-10: WHO) | Amtliche Werke (§ 5 Abs. 2 UrhG): Nutzung frei, Texte nicht ändern, Quellenangabe des BfArM mitgeben (Wortlaut in `NOTICE.md`). |
 | ICD-O-3, ICF (deutsche Fassungen) | WHO; deutsche Ausgabe: BfArM | Wie ICD-10-GM. Nach den Vorgaben der WHO nur für die Verwendung in Deutschland bestimmt; keine Verwendung für Werbung. |
-| ATC | WHO Collaborating Centre for Drug Statistics Methodology; amtliche deutsche Fassung: WIdO (Erstellung), BfArM (Herausgabe) | Quelle angeben, nicht ändern, keine kommerzielle Weiterverbreitung. Die amtliche deutsche Fassung ist urheberrechtlich geschützt (WIdO); Nachdruck, öffentliche Wiedergabe, Vervielfältigung und Verbreitung, auch von Teilen, nur mit ausdrücklicher Genehmigung des AOK-Bundesverbandes. |
+| ATC | WHO Collaborating Centre for Drug Statistics Methodology | Quelle angeben, nicht ändern, keine kommerzielle Weiterverbreitung. Der Katalog nutzt seit 2026-12-21 die englischen Namen des WHO-Zentrums; die Namen der amtlichen deutschen Fassung (WIdO, Genehmigungsvorbehalt des AOK-Bundesverbandes) sind entfernt. |
 | KDL | DVMD e. V. | Urheberrecht beim DVMD. Veröffentlichte Nutzungsbedingungen wurden nicht gefunden (Stand 2026-11-28). |
-| MedDRA | ICH (verwaltet durch die MSSO) | Nutzung nur mit MedDRA-Subskription, keine Weitergabe an Dritte. Der Katalog nennt drei Begriffe als Beispiel. |
-| UCUM | Regenstrief Institute, Inc. | Kostenfrei nach der UCUM-Lizenz 1.1. Einheiten nicht ändern. |
+| MedDRA | ICH (verwaltet durch die MSSO) | Der Katalog enthält seit 2026-12-20 keine MedDRA-Codes mehr; `adverseEventCtcae` nennt CTCAE-Begriffe des NCI und verweist auf das MII-ValueSet `mii-vs-onko-nebenwirkung-art`. Ältere Fassungen enthalten drei Codes. |
+| UCUM | Regenstrief Institute, Inc. | Kostenfrei nach der UCUM-Lizenz 1.2 (Dezember 2026). Einheiten nicht ändern. |
+| RadLex, NCI Thesaurus, DICOM | RSNA; National Cancer Institute; NEMA | Nur in `docs/screening/` (Entwürfe, Erhebungsmappe). RadLex-Lizenz 2.1: Hinweis und Lizenz mitgeben; NCI Thesaurus: CC BY 4.0; DICOM: frei nutzbar. Einzelheiten in `NOTICE.md`. |
 | HL7 FHIR | Health Level Seven International | Der Katalog verweist nur auf Adressen und Pfade von Ressourcen, Profilen und ValueSets und übernimmt keine Inhalte. Die FHIR-Spezifikation steht unter CC0; die Nutzung von SNOMED CT deckt sie nicht ab. |
 
 LOINC-Hinweis (Wortlaut von Regenstrief vorgeschrieben):
 
 > This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
 
-Weitere Vermerke: SNOMED CT® ist urheberrechtlich geschützt, Rechteinhaber ist SNOMED International (IHTSDO); „SNOMED“ und „SNOMED CT“ sind eingetragene Marken der IHTSDO. MedDRA® trademark is registered by ICH. HL7® und FHIR® sind eingetragene Marken von Health Level Seven International.
+SNOMED-CT-Vermerk (Global Patient Set, CC BY-ND 4.0):
 
-Enthaltene Stände: SNOMED CT International Edition 2026-07-01 (zusätzlich geprüft gegen die Germany Edition 2026-11-15; die am 2026-12-20 ergänzten Codes 767659008 und 719509001 gegen die International Edition 2026-12-01), LOINC 2.83, ICD-10-GM, OPS und ATC 2026. Für KDL, ICD-O-3, ICF und MedDRA nennt der Katalog keinen Ausgabestand.
+> Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus dem SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0, https://creativecommons.org/licenses/by-nd/4.0/). Quelle: https://www.snomed.org/gps. Es gilt der Gewährleistungs- und Haftungsausschluss dieser Lizenz. SNOMED CT is © and ® SNOMED International. SNOMED CT® was originally created by the College of American Pathologists. Diese Einträge stehen nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt weitergegeben werden. SNOMED International hat diesen Katalog weder geprüft noch empfohlen.
 
-**In Klärung (Stand 2026-11-28):** Für SNOMED CT, MedDRA, ATC und KDL ist noch offen, auf welcher Grundlage die Codes mit ihren Bezeichnungen hier veröffentlicht bleiben können. Dieses Repository behauptet dafür keine Lizenz und keine Erlaubnis der Rechteinhaber. Für ICD-O-3 und ICF ist offen, ob der Hinweis auf die Verwendung in Deutschland genügt. Drei der vier ICF-Anzeigetexte weichen vom amtlichen Titel ab; die Korrektur ist vorgeschlagen. Einzelheiten je Rechteinhaber: [`NOTICE.md`](./NOTICE.md).
+Weitere Vermerke: HL7® und FHIR® sind eingetragene Marken von Health Level Seven International. RadLex® ist eine Marke der RSNA, NCI Thesaurus™ des National Cancer Institute, DICOM® der NEMA.
+
+Enthaltene Stände: SNOMED CT International Edition 2026-07-01 (zusätzlich geprüft gegen die Germany Edition 2026-11-15; die am 2026-12-20 ergänzten Codes 767659008 und 719509001 gegen die International Edition 2026-12-01, der Glossar-Beispielcode 1406968007 gegen die International Edition 2026-09-01), LOINC 2.83, ICD-10-GM, OPS und ATC 2026. KDL 2026.0.0. Für ICD-O-3 und ICF nennt der Katalog keinen Ausgabestand.
+
+**In Klärung (Stand 2026-12-21, Lizenzprüfung [`docs/reviews/2026-12-20-lizenzpruefung.md`](docs/reviews/2026-12-20-lizenzpruefung.md) §9.7, Anfragen vorbereitet in [`docs/reviews/2026-12-21-anfragen-rechteinhaber.md`](docs/reviews/2026-12-21-anfragen-rechteinhaber.md)):** Für KDL gibt es keine veröffentlichten Nutzungsbedingungen. Für ICD-O-3 und ICF ist offen, ob der Hinweis auf die Verwendung in Deutschland bei weltweitem Abruf genügt und ob akademische Einrichtungen eine Genehmigung des BfArM brauchen. Für SNOMED CT steht der Abgleich mit der GPS-Datei selbst aus. Dieses Repository behauptet für diese Punkte keine Erlaubnis der Rechteinhaber; bis zur Antwort bleiben die Einträge mit den Hinweisen in `NOTICE.md` stehen (dokumentierte Risikoabwägung). Einzelheiten je Rechteinhaber: [`NOTICE.md`](./NOTICE.md).
 
 Die Namen von Fragebögen und Skalen (z. B. EORTC QLQ-C30, HADS, PHQ-9, NCCN Distress-Thermometer, IPOS, ESAS, MIDOS, Zarit Burden Interview, BDI-II, Barthel-Index) bezeichnen nur das Instrument. Der Katalog enthält keine Fragebogentexte. Wer ein Instrument einsetzt, muss die Bedingungen des jeweiligen Rechteinhabers einhalten; viele verlangen eine Erlaubnis (z. B. EORTC, NCCN).
 

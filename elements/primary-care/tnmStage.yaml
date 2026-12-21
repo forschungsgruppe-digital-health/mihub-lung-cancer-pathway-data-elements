@@ -60,9 +60,10 @@ standard_mappings:
     M-Kategorie (mii-pr-onko-tnm-t-kategorie usw.) sowie y-, r-, a- und m-Symbol (mii-pr-onko-tnm-y-symbol,
     -r-symbol, -a-symbol, -m-symbol)'
   notes: Modul Onkologie 2026.0.3, Namensraum …/fhir/ext/modul-onko/. Die Element-Codes 399390009, 399537006
-    und 399588009 liegen im REQUIRED-ValueSet für Observation.code; die LOINC-Codes 21908-9 und 21902-2
-    sind als alleiniger Observation.code nicht zulässig, allenfalls als Zusatz-Coding neben 399537006
-    bzw. 399588009; die TNM-Version (LOINC 21917-0) gehört in Observation.method (mii-cs-onko-tnm-version).
+    und 399588009 liegen im REQUIRED-ValueSet für Observation.code; die LOINC-Codes 21908-9 „Stage group.clinical
+    Cancer“ und 21902-2 „Stage group.pathology Cancer“ sind als alleiniger Observation.code nicht zulässig,
+    allenfalls als Zusatz-Coding neben 399537006 bzw. 399588009; die TNM-Version (LOINC 21917-0 „Version
+    used [Identifier] TNM classification“) gehört in Observation.method (mii-cs-onko-tnm-version).
 care_process:
   trigger: Staging bei Erstdiagnose (cTNM) bzw. nach Resektion (pTNM); nach neoadjuvanter Therapie (yTNM);
     Re-Staging bei Rezidiv (rTNM); Übernahme in die Hausarztakte
@@ -86,8 +87,7 @@ care_process:
 evidence:
   guideline_references:
   - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Kontakt AK; Vorlage datenelement-erhebung
-      (1)-Amed.xlsx)
+    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
     section: DE-012 Staging
     recommendation_grade: n/a
     evidence_level: n/a
@@ -101,9 +101,6 @@ evidence:
       Grundregeln cTNM/pTNM/yTNM/rTNM; Tab. 26 Stadien); Kap. 6.6.6 Empf. 6.52 (pathologisches Staging)
     recommendation_grade: EK
     evidence_level: n/a
-    quote: Die Klassifikation ist gültig ab dem Januar 2025. … Die Diagnose Lungenkarzinom soll immer
-      mit einer exakten TNM-Klassifikation … begleitet werden. … Das pathologisch-anatomische Staging
-      soll nach den Definitionen der jeweils gültigen TNM-Klassifikation vorgenommen werden.
     accessed: '2026-10-15'
     locator: Kap. 6.5.1, S. 147–148; Empf. 6.45, S. 148; Kap. 6.6.6, Empf. 6.52, S. 170
   - source: OCP Lung (AU)
@@ -113,8 +110,6 @@ evidence:
       including stage)
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: Staging is a critical element in treatment planning and should be clearly documented in the
-      patient’s medical record. … • diagnosis including stage, prognostic or severity score
     accessed: '2026-10-15'
     locator: Step 3.2 Staging, S. 28; Step 5.1, S. 43
 iso13972_metadata:
@@ -150,9 +145,12 @@ provenance:
       abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
       vor); 2026-12-20 (Tiefenprüfung): Mapping oBDS und MII um y-, r-, a- und m-Symbol ergänzt (XML-Namen
       gegen oBDS-XSD 3.1.0, Profile gegen MII Onkologie 2026.0.3 geprüft); isPartOf survivorshipCarePlan
-      (Gegenrichtung zu dessen hasPart)'
+      (Gegenrichtung zu dessen hasPart); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen
+      zu 4 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21:
+      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §21
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -194,12 +192,19 @@ provenance:
     scope: standard_mappings, related_elements
     result: 2 Mapping-Pfade ergänzt; Beziehung zum Abschlussbericht ergänzt
     report: docs/audit-log.md §21
+  - date: '2026-12-20'
+    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
+      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 4 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
 - 'Das Element bündelt T/N/M-Kategorien (Präfixe c/p/y/r), UICC-Stadiengruppe und TNM-Auflage in einem
-  CodeableConcept. Die Codings sind nur Element-Codes; LOINC 21917-0 (TNM-Auflage) ist eine andere Frage.
-  Ein Wertebereich (UICC-Stadien 0–IVB nach TNM 9, S3 Tab. 26) fehlt. Empfehlung: Teilelemente (Stadiengruppe,
-  T, N, M, TNM-Auflage) oder ein Wertebereich plus TNM-Auflage als eigene Angabe. Das ist relevant, weil
-  Befunde vor 01/2025 nach TNM 8 klassifiziert sind.'
+  CodeableConcept. Die Codings sind nur Element-Codes; LOINC 21917-0 „Version used [Identifier] TNM classification“
+  (TNM-Auflage) ist eine andere Frage. Ein Wertebereich (UICC-Stadien 0–IVB nach TNM 9, S3 Tab. 26) fehlt.
+  Empfehlung: Teilelemente (Stadiengruppe, T, N, M, TNM-Auflage) oder ein Wertebereich plus TNM-Auflage
+  als eigene Angabe. Das ist relevant, weil Befunde vor 01/2025 nach TNM 8 klassifiziert sind.'
 related_elements:
 - relation: isPartOf
   target: mihub.lung.primarycare.cancerDiagnosis.v0.1

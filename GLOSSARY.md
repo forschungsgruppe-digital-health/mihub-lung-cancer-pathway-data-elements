@@ -11,6 +11,12 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 
 **Verifikations-Hinweis (siehe §18):** Alphanumerische Codes (SNOMED-IDs, LOINC-Nummern, ICD-O-3-Codes) sollten gegen Terminologie-Server validiert werden — die Codings der Datenelemente selbst sind gegen den MII TermServ geprüft (Ausnahmen und Stand in §18); Codes in diesem Glossar dienen der Erläuterung.
 
+> **Drittinhalte:** Codes und Bezeichnungen fremder Terminologien in diesem Glossar stehen nicht unter CC BY 4.0, sondern unter den Bedingungen ihrer Rechteinhaber; alle Hinweise in [`NOTICE.md`](NOTICE.md).
+>
+> This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
+>
+> Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus dem SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0, https://creativecommons.org/licenses/by-nd/4.0/). Quelle: https://www.snomed.org/gps. Es gilt der Gewährleistungs- und Haftungsausschluss dieser Lizenz. SNOMED CT is © and ® SNOMED International. SNOMED CT® was originally created by the College of American Pathologists. Diese Einträge stehen nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt weitergegeben werden. SNOMED International hat dieses Glossar weder geprüft noch empfohlen.
+
 > **Pflege-Verantwortung:** Der `data-element-analyzer`-Sub-Agent (siehe `AGENTS.md`) prüft bei jedem Lauf, ob neue Begriffe in den YAMLs auftauchen, und schlägt Erweiterungen vor.
 
 ---
@@ -34,11 +40,11 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| **ECOG** | Eastern Cooperative Oncology Group Performance Status | 0 = asymptomatisch · 1 = symptomatisch, ambulant · 2 = bettlägerig <50 % · 3 = bettlägerig >50 % · 4 = bettlägerig 100 % · 5 = Tod | Oken MM et al. Am J Clin Oncol 5:649–655 (1982); LOINC 89262-0 |
-| **KPS** | Karnofsky Performance Status | 0–100 in 10er-Schritten; höher = besser; 100 = normal, 50 = Hilfe nötig, 10 = moribund | Karnofsky DA, Burchenal JH (1949); SNOMED 761869008, LOINC 89243-0 (wie functionalStatus) |
+| **ECOG** | Eastern Cooperative Oncology Group Performance Status | 0 = asymptomatisch · 1 = symptomatisch, ambulant · 2 = bettlägerig <50 % · 3 = bettlägerig >50 % · 4 = bettlägerig 100 % · 5 = Tod | Oken MM et al. Am J Clin Oncol 5:649–655 (1982); LOINC 89262-0 „ECOG Performance Status [Interpretation]“ |
+| **KPS** | Karnofsky Performance Status | 0–100 in 10er-Schritten; höher = besser; 100 = normal, 50 = Hilfe nötig, 10 = moribund | Karnofsky DA, Burchenal JH (1949); SNOMED 761869008, LOINC 89243-0 „Karnofsky Performance Status score“ (wie functionalStatus) |
 | **AKPS** | Australian-modified Karnofsky Performance Status | Adaption an Palliativkontext (insb. häuslich); 0–100 | Abernethy AP et al. BMC Palliat Care (2005); kein LOINC-/SNOMED-CT-Code auf dem MII TermServ (2026-10) |
 | **ADL** | Activities of Daily Living | Aktivitäten des täglichen Lebens (i. d. R. Barthel, ADL-Index) | Katz S et al. JAMA 185:914 (1963) |
-| **Barthel-Index** | — | Selbstversorgungs-Skala 0–100 (10er-Schritte); höher = mehr Selbstständigkeit | Mahoney FI, Barthel DW. Md State Med J 14:61 (1965); SNOMED 725594005, LOINC 96761-2 (wie functionalStatus) |
+| **Barthel-Index** | — | Selbstversorgungs-Skala 0–100 (10er-Schritte); höher = mehr Selbstständigkeit | Mahoney FI, Barthel DW. Md State Med J 14:61 (1965); SNOMED 725594005, LOINC 96761-2 „Total score Barthel Index“ (wie functionalStatus) |
 
 ## 3 PROM / Symptomerfassungs-Instrumente
 
@@ -52,10 +58,10 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 | **EORTC QLQ-C15-Pal** | Palliativ-Modul (15 Items) | Verkürzte palliative Version von QLQ-C30 | Groenvold M et al. Eur J Cancer 42:55 (2006); S3-LL Palliativ Tab. 9 |
 | **MIDOS2** | Minimales Dokumentationssystem 2 | Symptomerfassung in der dt. Palliativversorgung; 7+ Items | Stiel S et al. Schmerz 24:596 (2010); S3-LL Palliativ Tab. 6 |
 | **ESAS-r** | Edmonton Symptom Assessment System — Revised | 0–10 für 9 Kernsymptome (Schmerz, Müdigkeit, Atemnot, …) | Watanabe SM et al. J Pain Symptom Manage 41:456 (2011); S3-LL Palliativ Tab. 6 |
-| **IPOS** | Integrated Palliative care Outcome Scale | 17 Items (Patient + Personal); mehrdimensional | Murtagh FE et al. Palliat Med 33:1045 (2019); SNOMED CT 718975008 (Patient Version, 1 week recall) — LOINC 89200-0 war ein Fehlcode |
+| **IPOS** | Integrated Palliative care Outcome Scale | 17 Items (Patient + Personal); mehrdimensional | Murtagh FE et al. Palliat Med 33:1045 (2019); SNOMED CT 718975008 (Patient Version, 1 week recall) |
 | **POS** | Palliative care Outcome Scale | Vorgänger von IPOS; 12 Items | Hearn J, Higginson IJ. Qual Health Care 8:219 (1999) |
 | **Distress-Thermometer** | NCCN Distress Thermometer + Problemliste | 0–10; Cut-off ≥ 5 = Indikation für Psychoonkologie/Sozialberatung | NCCN Guidelines for Distress Management; Mehnert A et al. (deutsche Validierung); kein LOINC-/SNOMED-CT-Code (MII TermServ, tx.fhir.de; Stand 2026-12-20) — `no-standard-found`, siehe `distressThermometerScore` |
-| **PHQ-9** | Patient Health Questionnaire (9 Items) — Depression | 0–27; Cut-off ≥ 5 mild · ≥ 10 mittelschwer · ≥ 15 schwer · ≥ 20 sehr schwer | Kroenke K et al. JGIM 16:606 (2001); LOINC 44261-6 |
+| **PHQ-9** | Patient Health Questionnaire (9 Items) — Depression | 0–27; Cut-off ≥ 5 mild · ≥ 10 mittelschwer · ≥ 15 schwer · ≥ 20 sehr schwer | Kroenke K et al. JGIM 16:606 (2001); LOINC 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“ |
 | **HADS** | Hospital Anxiety and Depression Scale | 14 Items, Subskalen Angst (HADS-A) und Depression (HADS-D), je 0–21; Cut-off je Subskala 0–7 unauffällig · 8–10 grenzwertig (fraglicher Fall) · ≥ 11 auffällig (eindeutiger Fall) | Zigmond AS, Snaith RP. Acta Psychiatr Scand 67:361 (1983); SNOMED 401319005 (HADS-A; wie anxietyHadsScore) |
 | **Zarit ZBI** | Zarit Burden Interview | Langform (ZBI-22): 22 Items × 0–4 → 0–88; in der Literatur gebräuchliche Cut-offs der Langform 0–20 (gering) / 21–40 (mild-moderat) / 41–60 (moderat-schwer) / 61–88 (schwer) — nicht Teil der S3-LL Palliativmedizin; Kurzformen (z. B. ZBI-7, ZBI-1) und die deutsche Fassung G-ZBI haben eigene Wertebereiche | Zarit SH et al. Gerontologist 20:649 (1980); kein LOINC-Code in LOINC 2.83 (MII TermServ 2026-10) — Mapping offen |
 | **CAREPAL** | Multidimensionaler CAREPAL-Fragebogen | Belastung Angehöriger pflegebedürftiger Krebspatient:innen, mehrdimensional | S3-LL Palliativ v3.0 Tab. 6 |
@@ -123,7 +129,7 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| **EGFR** | Epidermal Growth Factor Receptor | Aktivierende Mutationen v. a. Exon 19-Deletion (Del19) und Exon 21 L858R; Therapie: Osimertinib (1.-Linie), Afatinib | Onkopedia NSCLC Kap. 6.2; LOINC 21665-5 (wie molecularResistanceFinding) |
+| **EGFR** | Epidermal Growth Factor Receptor | Aktivierende Mutationen v. a. Exon 19-Deletion (Del19) und Exon 21 L858R; Therapie: Osimertinib (1.-Linie), Afatinib | Onkopedia NSCLC Kap. 6.2; LOINC 21665-5 „EGFR gene mutations found [Identifier] in Blood or Tissue by Targeted gene mutation analysis Nominal“ (wie molecularResistanceFinding) |
 | **ALK** | Anaplastic Lymphoma Kinase | EML4-ALK-Translokation; Therapie: Alectinib (1.-Linie), Brigatinib, Lorlatinib | Hendriks LE et al. Ann Oncol 34:339 (2023) |
 | **ROS1** | ROS Proto-Oncogene 1 | Translokation; Therapie: Crizotinib, Entrectinib, Repotrectinib | Drilon A et al. Lancet Oncol 21:261 (2020) |
 | **KRAS** | Kirsten Rat Sarcoma viral oncogene | Häufigste Mutation in Adeno-NSCLC; G12C-Mutation: Sotorasib, Adagrasib | Hong DS et al. NEJM 383:1207 (2020) |
@@ -136,7 +142,7 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 | **T790M** | EGFR-Resistenzmutation Exon 20 | Häufigste Resistenz gegen 1./2.-Generations-EGFR-TKI; Indikation für Osimertinib | Mok TS et al. NEJM 376:629 (2017) |
 | **C797S** | EGFR-Resistenzmutation Exon 20 | Resistenz gegen Osimertinib (3. Generation) | Thress KS et al. Nat Med 21:560 (2015) |
 | **G12C** | KRAS-Mutation Codon 12 (Glycin → Cystein) | Therapie: Sotorasib (AMG 510), Adagrasib | Hong DS et al. NEJM 383:1207 (2020) |
-| **ctDNA** | circulating tumor DNA | Liquid Biopsy aus Plasma; Resistenz-Monitoring, Mutations-Tracking | Onkopedia NSCLC Kap. 8.2; LOINC 107453-3 (wie molecularRetestingCtdna) |
+| **ctDNA** | circulating tumor DNA | Liquid Biopsy aus Plasma; Resistenz-Monitoring, Mutations-Tracking | Onkopedia NSCLC Kap. 8.2; LOINC 107453-3 „Circulating tumor DNA [Interpretation] Narrative“ (wie molecularRetestingCtdna) |
 | **HGVS** | Human Genome Variation Society Nomenclature | Standardisierte Variant-Notation (z. B. `c.2369C>T (p.Thr790Met)`) | varnomen.hgvs.org |
 | **ICD-O-3** | International Classification of Diseases for Oncology, 3rd Edition | M-Codes (Histologie, 8000–9999) und T-Codes (Topographie); BfArM publiziert deutsche Edition | WHO/IARC ICD-O-3.2 (2019); BfArM; OID `urn:oid:2.16.840.1.113883.6.43.1` |
 | **ICD-O-4** | International Classification of Diseases for Oncology, 4th Edition | Nachfolger der ICD-O-3; im oBDS ab XML-Schema 3.1.0 als `Morphologie_ICD_O_4` (Version 40 = ICD-O-4 2026; b6 = neue Codes der WHO-Klassifikationen, 6. Auflage) und als Topographie-Version 40 vorgesehen; Meldungen erst nach einer bundesweit abgestimmten deutschen Übersetzung (Termin offen) | oBDS-XML-Schema 3.1.0; Plattform § 65c |
@@ -145,16 +151,16 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| **CT** | Computertomographie | Schnittbildverfahren mit ionisierender Strahlung | LOINC 24627-2 (CT Thorax, wie ctThoraxScan); OPS 3-202 |
-| **MRT / MRI** | Magnetresonanztomographie | Schnittbildverfahren ohne ionisierende Strahlung | LOINC 24590-2 (MR Brain); OPS 3-820 |
+| **CT** | Computertomographie | Schnittbildverfahren mit ionisierender Strahlung | LOINC 24627-2 „CT Chest“ (CT Thorax, wie ctThoraxScan); OPS 3-202 |
+| **MRT / MRI** | Magnetresonanztomographie | Schnittbildverfahren ohne ionisierende Strahlung | LOINC 24590-2 „MR Brain“; OPS 3-820 |
 | **PET-CT** | Positronen-Emissions-Tomographie + CT | Hybrid-Bildgebung mit ¹⁸F-FDG; Stoffwechselaktivität + Anatomie | Onkopedia NSCLC Kap. 5 |
 | **LDCT** | Low-Dose-CT | Strahlenarmes CT; Lungenkarzinom-Screening (NLST, NELSON) | de Koning HJ et al. NEJM 382:503 (2020) |
 | **NDCT** | Niedrigdosis-Computertomographie | Begriff der KFE-RL und der LuKrFrühErkV für das LDCT-Lungenkrebs-Screening | G-BA KFE-RL Abschnitt D III; LuKrFrühErkV |
 | **DICOM** | Digital Imaging and Communications in Medicine | Standard für Bilddaten und Bildbefunde | dicomstandard.org |
 | **DICOM SR** | DICOM Structured Report | Strukturierter Bildbefund-Container | DICOM PS3.3 Annex A.35 |
-| **FEV1** | Forciertes exspiratorisches Volumen in 1 Sekunde | Spirometrie-Hauptparameter; relevant für Operabilität, COPD-Diagnose, Pneumonitis-Verlauf | LOINC 20150-9; SNOMED 59328004 |
+| **FEV1** | Forciertes exspiratorisches Volumen in 1 Sekunde | Spirometrie-Hauptparameter; relevant für Operabilität, COPD-Diagnose, Pneumonitis-Verlauf | LOINC 20150-9 „FEV1“; SNOMED 59328004 |
 | **FVC** | Forced Vital Capacity | Forcierte Vitalkapazität (Maximalvolumen forcierte Ausatmung); SNOMED 50834005 | ATS/ERS Standardisierung 2019 |
-| **DLCO / TLCO** | Diffusing Capacity for Carbon Monoxide / Transfer Factor | Lungengasaustausch; relevant bei Strahlentherapie-Folgen, Pneumonitis | LOINC 98130-8; SNOMED 36421003 (wie dlcoPercentPredicted) |
+| **DLCO / TLCO** | Diffusing Capacity for Carbon Monoxide / Transfer Factor | Lungengasaustausch; relevant bei Strahlentherapie-Folgen, Pneumonitis | LOINC 98130-8 „Diffusion capacity.carbon monoxide/Predicted“; SNOMED 36421003 (wie dlcoPercentPredicted) |
 
 ## 10 Klinische Dokumente, Pläne & Survivorship
 
@@ -238,7 +244,11 @@ Australian Palliative Care Phases — übernommen in S3-LL Palliativmedizin Kap.
 | **KBV MIO** | KBV Medizinisches Informationsobjekt | DE ePA-Module (Patientenkurzakte, Impfpass, Mutterpass, ZahnBonusheft u. a.) | mio.kbv.de |
 | **KDL** | Klinische Dokumentenklassen-Liste (DVMD) | DE-Standard-Klassifikation für klinische Dokumente; verbindlich seit 01.01.2024; System-URI `http://dvmd.de/fhir/CodeSystem/kdl` (die OID wechselt je Jahrgang, KDL 2026: `urn:oid:1.2.276.0.76.5.562`); auf tx.fhir.de als KDL 2026.0.0, auf dem MII TermServ als Jahrgang 2025 verfügbar (Stand 2026-12-20; am 2026-11-25 dort nicht abrufbar) | DVMD; gemspec.gematik.de/ig/fhir/terminology |
 | **mCODE** | minimal Common Oncology Data Elements | HL7 FHIR Onkologie IG; aktuell STU4 (~40 Profile in 6 Bereichen) | hl7.org/fhir/us/mcode/ |
-| **SNOMED CT Germany Edition** | Nationale Edition von SNOMED CT für Deutschland (Modul 11000274103) | auf dem MII TermServ als Version 20261115; enthält für einen Teil der Konzepte deutsche Bezeichnungen (z. B. 103735009 „Palliative Versorgung“). Der Katalog referenziert die International Edition 20260701; alle Codes sind auch in der Germany Edition aktiv (Prüfung 2026-11-25) | BfArM (National Release Center); MII TermServ |
+| **SNOMED CT Germany Edition** | Nationale Edition von SNOMED CT für Deutschland (Modul 11000274103) | auf dem MII TermServ als Version 20261115; enthält für einen Teil der Konzepte deutsche Bezeichnungen (nicht im Katalog verwendet; das Global Patient Set deckt deutsche Bezeichnungen nicht ab). Der Katalog referenziert die International Edition 20260701; alle Codes sind auch in der Germany Edition aktiv (Prüfung 2026-11-25) | BfArM (National Release Center); MII TermServ |
+| **GPS** | SNOMED CT Global Patient Set | Identifier, Fully Specified Names und englische Vorzugsbezeichnungen aller Konzepte der SNOMED CT International Edition (seit 2026-03-11), frei unter CC BY-ND 4.0, ohne Beziehungen, Hierarchien und Übersetzungen; Grundlage für die SNOMED-CT-Einträge des Katalogs (NOTICE.md) | snomed.org/gps |
+| **CC BY-ND 4.0** | Creative Commons Namensnennung – Keine Bearbeitungen 4.0 International | Lizenz, die Weitergabe mit Namensnennung erlaubt, die Weitergabe veränderter Fassungen aber nicht; Lizenz des GPS | creativecommons.org/licenses/by-nd/4.0 |
+| **RadLex** | Radiology Lexicon (RSNA) | Radiologie-Terminologie der Radiological Society of North America; Lizenz Version 2.1 (2025-01-06) verlangt Hinweis und Lizenztext; im Repository nur in `docs/screening/` | radlex.org |
+| **NCIt** | NCI Thesaurus | Referenzterminologie des National Cancer Institute (Enterprise Vocabulary Services), CC BY 4.0; im Repository nur in `docs/screening/` | evs.nci.nih.gov |
 | **OMOP CDM** | Observational Medical Outcomes Partnership Common Data Model | OHDSI; international Versorgungsforschung; mit Onkologie-Extension | ohdsi.github.io/CommonDataModel/ |
 | **CDISC SDTM** | Clinical Data Interchange Standards Consortium · Study Data Tabulation Model | Klinische Studien; Regulatorik (FDA, EMA) | cdisc.org/standards/foundational/sdtm |
 | **HL7 V2** | HL7 Messaging V2 | Legacy ADT, Labor, DALE-UV | hl7.org/v2 |

@@ -150,6 +150,20 @@ def _write_intro(ws) -> None:
         ("", None),
         ("Beiträge erfolgen unter CC BY 4.0. Bitte KEINE personenbezogenen / realen Patientendaten "
          "eintragen — nur die abstrakte Datenelement-Definition.", Font(italic=True)),
+        ("CC BY 4.0 gilt nicht für Codes und Bezeichnungen fremder Terminologien (z. B. SNOMED CT, LOINC, "
+         "ICD-10-GM); für sie gelten die Bedingungen der Rechteinhaber, siehe NOTICE.md. This material contains "
+         "content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical "
+         "Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license "
+         "at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.",
+         Font(italic=True)),
+        ("Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus dem "
+         "SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons "
+         "Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0, https://creativecommons.org/licenses/by-nd/4.0/). "
+         "Quelle: https://www.snomed.org/gps. Es gilt der Gewährleistungs- und Haftungsausschluss dieser Lizenz. "
+         "SNOMED CT is © and ® SNOMED International. SNOMED CT® was originally created by the College of American "
+         "Pathologists. Diese Einträge stehen nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt "
+         "weitergegeben werden. SNOMED International hat diese Mappe weder geprüft noch empfohlen.",
+         Font(italic=True)),
         ("Andere Wege: GitHub-Issue-Formular (online) oder YAML+Pull-Request (technisch) — "
          "siehe CONTRIBUTING.md. Kontakt: digital-health@tu-dresden.de", None),
     ]

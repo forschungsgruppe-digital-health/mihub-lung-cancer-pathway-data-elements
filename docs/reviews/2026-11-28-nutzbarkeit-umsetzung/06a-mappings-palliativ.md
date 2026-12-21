@@ -44,7 +44,7 @@ Jede Zeile ist ein Eintrag in `standard_mappings` eines Elements. Die Tabelle is
 | V01 | advanceCarePlanning | `register` | ACP (ja/nein) → Register-Kerndatensatz Item 1.11, Ausprägung „ACP“ (Entwurf V6, 2019; Register seit 2023 außer Betrieb) | nein | niedrig | [DGP-Broschüre zum Register, 2019 (PDF)](https://www.dgpalliativmedizin.de/images/19_10_01_Informationsbrosch%C3%BCre_NHPREGISTER_V7.pdf) |
 | V02 | advanceDirectiveDocument | `spezifisches-ziel` | Vorhandene Verfügung/Vollmacht → KBV PIO Überleitungsbogen 1.0.0, Consent_Statement (policyRule, Ablageort) | ja | hoch | [PIO Überleitungsbogen, Consent_Statement](https://simplifier.net/packages/kbv.mio.ueberleitungsbogen/1.0.0/files/805178) |
 | V03 | advanceDirectiveDocument | `formale-korrektur` | Ersetzt den unvollständigen FHIR-R4-Eintrag: Dokumentverweis → DocumentReference (type, content.attachment) | ja | hoch | [FHIR R4 DocumentReference](https://hl7.org/fhir/R4/documentreference.html) |
-| V04 | advanceDirectiveDocument | `international` | Verfügungsdokument → HL7 IPS 2.0.1, Composition-Abschnitt Advance Directives (LOINC 42348-3) | ja | mittel | [IPS 2.0.1, Composition](http://hl7.org/fhir/uv/ips/StructureDefinition-Composition-uv-ips.json) |
+| V04 | advanceDirectiveDocument | `international` | Verfügungsdokument → HL7 IPS 2.0.1, Composition-Abschnitt Advance Directives (LOINC 42348-3 „Advance Healthcare Directives“) | ja | mittel | [IPS 2.0.1, Composition](http://hl7.org/fhir/uv/ips/StructureDefinition-Composition-uv-ips.json) |
 | V05 | advanceDirectiveDocument | `register` | Verfügung/Vollmacht/Betreuung → Register-Kerndatensatz Item 1.11 (Entwurf V6, 2019; Register seit 2023 außer Betrieb) | nein | niedrig | [DGP-Broschüre zum Register, 2019 (PDF)](https://www.dgpalliativmedizin.de/images/19_10_01_Informationsbrosch%C3%BCre_NHPREGISTER_V7.pdf) |
 | V06 | anxietyHadsScore | `generisch-kein-standard` | HADS-Angstscore → MII KDS PRO 2026.7.0, generische Score-Instanz (valueQuantity {score}); kein HADS-Profil | ja | mittel | [MII PRO, Score-Instanz](https://github.com/medizininformatik-initiative/kerndatensatzmodul-proms/blob/v2026.7.0/input/fsh/profiles/mii-pr-pro-score-instance.fsh) |
 | V07 | anxietyHadsScore | `generisch-kein-standard` | HADS-Angstscore → FHIR R4 Observation (SNOMED 401319005, valueInteger 0–21, category survey) | ja | hoch | [FHIR R4 Observation](https://hl7.org/fhir/R4/observation.profile.json) |
@@ -59,21 +59,21 @@ Jede Zeile ist ein Eintrag in `standard_mappings` eines Elements. Die Tabelle is
 | V16 | functionalStatus | `spezifisches-ziel` | ECOG → MII KDS Onkologie 2026.0.3, Profil Allgemeiner Leistungszustand ECOG (valueCodeableConcept, oBDS-Codes) | ja | hoch | [MII Onkologie, Profil ECOG](https://github.com/medizininformatik-initiative/kerndatensatzmodul-onkologie/blob/v2026.0.3/fsh-generated/resources/StructureDefinition-mii-pr-onko-allgemeiner-leistungszustand-ecog.json) |
 | V17 | functionalStatus | `spezifisches-ziel` | Karnofsky-Index → MII KDS Onkologie 2026.0.3, Profil Allgemeiner Leistungszustand Karnofsky | ja | hoch | [MII Onkologie, Profil Karnofsky](https://github.com/medizininformatik-initiative/kerndatensatzmodul-onkologie/blob/v2026.0.3/fsh-generated/resources/StructureDefinition-mii-pr-onko-allgemeiner-leistungszustand-karnofsky.json) |
 | V18 | functionalStatus | `spezifisches-ziel` | Barthel-Index → KBV PIO Überleitungsbogen 1.0.0, Observation_Total_Barthel_Index (verlangt alle 10 Einzelitems) | ja | hoch | [PIO Überleitungsbogen, Total_Barthel_Index](https://simplifier.net/packages/kbv.mio.ueberleitungsbogen/1.0.0/files/805248) |
-| V19 | functionalStatus | `international` | ECOG → mCODE STU4, ECOG Performance Status (valueInteger; LOINC 89247-1 statt 89262-0 im Element) | ja | hoch | [mCODE STU4, ECOG](http://hl7.org/fhir/us/mcode/STU4/StructureDefinition-mcode-ecog-performance-status.html) |
-| V20 | functionalStatus | `international` | Karnofsky-Index → mCODE STU4, Karnofsky Performance Status (valueInteger, LOINC 89243-0) | ja | hoch | [mCODE STU4, Karnofsky](http://hl7.org/fhir/us/mcode/STU4/StructureDefinition-mcode-karnofsky-performance-status.html) |
+| V19 | functionalStatus | `international` | ECOG → mCODE STU4, ECOG Performance Status (valueInteger; LOINC 89247-1 „ECOG Performance Status score“ statt 89262-0 „ECOG Performance Status [Interpretation]“ im Element) | ja | hoch | [mCODE STU4, ECOG](http://hl7.org/fhir/us/mcode/STU4/StructureDefinition-mcode-ecog-performance-status.html) |
+| V20 | functionalStatus | `international` | Karnofsky-Index → mCODE STU4, Karnofsky Performance Status (valueInteger, LOINC 89243-0 „Karnofsky Performance Status score“) | ja | hoch | [mCODE STU4, Karnofsky](http://hl7.org/fhir/us/mcode/STU4/StructureDefinition-mcode-karnofsky-performance-status.html) |
 | V21 | functionalStatus | `register` | ECOG → Register-Kerndatensatz Item 1.8 Funktionsstatus, fünf Textkategorien (Register seit 2023 außer Betrieb) | nein | niedrig | [DGP-Broschüre zum Register, 2019 (PDF)](https://www.dgpalliativmedizin.de/images/19_10_01_Informationsbrosch%C3%BCre_NHPREGISTER_V7.pdf) |
 | V22 | functionalStatus | `generisch-kein-standard` | AKPS und ADL-Index nach Katz → FHIR R4 Observation als Auffangziel; für beide gibt es kein Profil | ja | mittel | [FHIR R4 Observation](https://hl7.org/fhir/R4/observation.profile.json) |
 | V23 | illnessPhase | `generisch-kein-standard` | Krankheitsphase → FHIR R4 Observation.valueCodeableConcept (stable … dying); kein Standard-Ziel | ja | mittel | [FHIR R4 Observation](https://hl7.org/fhir/R4/observation.profile.json) |
 | V24 | painIntensityNrs | `spezifisches-ziel` | Schmerz-NRS → KBV-Basisprofile 1.10.0, Observation_Pain_Scale_Score (SNOMED 1284857008, valueQuantity) | ja | hoch | [KBV-Basisprofile, Pain_Scale_Score](https://simplifier.net/packages/kbv.basis/1.10.0/files/3943172) |
 | V25 | painIntensityNrs | `generisch-kein-standard` | Schmerz-NRS (nur Selbsteinschätzung) → MII KDS PRO 2026.7.0, generische Score-Instanz; kein eigenes NRS-Profil | ja | mittel | [MII PRO, Score-Instanz](https://github.com/medizininformatik-initiative/kerndatensatzmodul-proms/blob/v2026.7.0/input/fsh/profiles/mii-pr-pro-score-instance.fsh) |
-| V26 | painIntensityNrs | `generisch-kein-standard` | Schmerz-NRS → FHIR R4 Observation (LOINC 72514-3, valueInteger 0–10; performer trennt Selbst und Fremd) | ja | hoch | [FHIR R4 Observation](https://hl7.org/fhir/R4/observation.profile.json) |
+| V26 | painIntensityNrs | `generisch-kein-standard` | Schmerz-NRS → FHIR R4 Observation (LOINC 72514-3 „Pain severity - 0-10 verbal numeric rating [Score] - Reported“, valueInteger 0–10; performer trennt Selbst und Fremd) | ja | hoch | [FHIR R4 Observation](https://hl7.org/fhir/R4/observation.profile.json) |
 | V27 | painIntensityNrs | `register` | Schmerz-NRS → Register-Kerndatensatz Item 1.12 „Schmerzen“, vierstufig (Register seit 2023 außer Betrieb) | nein | niedrig | [DGP-Broschüre zum Register, 2019 (PDF)](https://www.dgpalliativmedizin.de/images/19_10_01_Informationsbrosch%C3%BCre_NHPREGISTER_V7.pdf) |
 | V28 | painType | `generisch-kein-standard` | Schmerztyp → MII KDS Diagnose 2026.0.1, SNOMED-Slice (247398009 bzw. 735644008); kein eigenes Profil | ja | mittel | [MII Diagnose, Profil](https://github.com/medizininformatik-initiative/kerndatensatz-basis/blob/v2026.0.1/input/fsh/profiles/MII_PR_Diagnose_Condition.fsh) |
 | V29 | painType | `generisch-kein-standard` | Schmerztyp → FHIR R4 Condition.code; kein spezifisches Profil oder Feld | ja | mittel | [FHIR R4 Condition](https://hl7.org/fhir/R4/condition.html) |
 | V30 | palliativeCareTier | `generisch-kein-standard` | Versorgungsstufe → FHIR R4 Observation.valueCodeableConcept (PBP/APV/SPV); kein Standard-Ziel | ja | mittel | [FHIR R4 Observation](https://hl7.org/fhir/R4/observation.profile.json) |
 | V31 | palliativeCareTier | `naeherung` | Versorgungsstufe → OPS 8-98e, 8-98h, 8-982 über MII KDS Prozedur 2026.0.1; nur Näherung, kein Wert-Mapping | nein | niedrig | [OPS 2027, 8-97 bis 8-98](https://klassifikationen.bfarm.de/ops/kode-suche/htmlops2027/block-8-97...8-98.htm) |
-| V32 | phq9DepressionScore | `spezifisches-ziel` | PHQ-9-Summenscore → MII KDS PRO 2026.7.0, Profil mii-pr-pro-observation-phq-9 (LOINC 44261-6, valueQuantity) | ja | hoch | [MII PRO, Profil PHQ-9](https://github.com/medizininformatik-initiative/kerndatensatzmodul-proms/blob/v2026.7.0/input/fsh/definitions/phq-9/mii-pr-pro-observation-phq-9.fsh) |
-| V33 | phq9DepressionScore | `generisch-kein-standard` | PHQ-9-Summenscore → FHIR R4 Observation (LOINC 44261-6, valueInteger 0–27, category survey) | ja | hoch | [FHIR R4 Observation](https://hl7.org/fhir/R4/observation.profile.json) |
+| V32 | phq9DepressionScore | `spezifisches-ziel` | PHQ-9-Summenscore → MII KDS PRO 2026.7.0, Profil mii-pr-pro-observation-phq-9 (LOINC 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“, valueQuantity) | ja | hoch | [MII PRO, Profil PHQ-9](https://github.com/medizininformatik-initiative/kerndatensatzmodul-proms/blob/v2026.7.0/input/fsh/definitions/phq-9/mii-pr-pro-observation-phq-9.fsh) |
+| V33 | phq9DepressionScore | `generisch-kein-standard` | PHQ-9-Summenscore → FHIR R4 Observation (LOINC 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“, valueInteger 0–27, category survey) | ja | hoch | [FHIR R4 Observation](https://hl7.org/fhir/R4/observation.profile.json) |
 | V34 | qualityOfLifeScore | `formale-korrektur` | Ersetzt den überholten FHIR-R4-Eintrag: Lebensqualitätsscore → Observation.valueQuantity statt valueInteger | ja | hoch | [FHIR R4 Observation](https://hl7.org/fhir/R4/observation.profile.json) |
 | V35 | spiritualNeedsAssessment | `generisch-kein-standard` | Spirituelles Assessment → MII KDS Prozedur 2026.0.1, SNOMED-Slice (105408001); kein eigenes Profil | ja | mittel | [MII Prozedur, Profil](https://github.com/medizininformatik-initiative/kerndatensatz-basis/blob/v2026.0.1/input/fsh/profiles/MII_PR_Prozedur_Procedure.fsh) |
 | V36 | spiritualNeedsAssessment | `generisch-kein-standard` | Spirituelles Assessment → FHIR R4 Procedure (code, status, performed[x]); kein spezifisches Profil | ja | mittel | [FHIR R4 Procedure](https://hl7.org/fhir/R4/procedure.html) |
@@ -135,7 +135,7 @@ Nicht systematisch geprüft: openEHR CKM, OMOP CDM, CDISC, DICOM, HL7 v2 und die
 | --- | --- | --- | --- |
 | advanceCarePlanning | `fhir-mii-kds` Prozedur (`advanceCarePlanning.yaml:22–32`) | **Stimmt.** Canonical, `performed[x] 1..` und REQUIRED-Bindung des SNOMED-Slice an `procedures-sct` (Nachfahren von 71388002) stehen so im Profil. 713603004 ist laut `tx.fhir.org` „Advance care planning (procedure)“ und wird von 71388002 subsumiert. Die Version (Basismodul 2026.0.1) ist genannt und aktuell. | https://github.com/medizininformatik-initiative/kerndatensatz-basis/blob/v2026.0.1/input/fsh/profiles/MII_PR_Prozedur_Procedure.fsh |
 | advanceCarePlanning | offener Punkt „Mapping fhir-r4-base: Consent.scope=…“ (`advanceCarePlanning.yaml:152`) | **Veraltet.** Der Punkt kritisiert einen `fhir-r4-base`-Eintrag, den es in `standard_mappings` nicht mehr gibt. Text kürzen oder schließen. | `elements/palliative/advanceCarePlanning.yaml:21–32`, `:152` |
-| advanceDirectiveDocument | `kbv-mio` DPE Consent (`advanceDirectiveDocument.yaml:31–44`) | **Stimmt.** scope `adr`, category LOINC 59284-0, `policyRule` REQUIRED an `KBV_VS_MIO_DPE_Declaration_Type` (371538006, 186065003, 772790007), `sourceReference.reference` max 0, Extension Ablageort: alles so in 1.0.0. | https://simplifier.net/packages/kbv.mio.patientenkurzakte/1.0.0/files/611133 · https://simplifier.net/packages/kbv.mio.patientenkurzakte/1.0.0/files/611098 |
+| advanceDirectiveDocument | `kbv-mio` DPE Consent (`advanceDirectiveDocument.yaml:31–44`) | **Stimmt.** scope `adr`, category LOINC 59284-0 „Consent Document“, `policyRule` REQUIRED an `KBV_VS_MIO_DPE_Declaration_Type` (371538006, 186065003, 772790007), `sourceReference.reference` max 0, Extension Ablageort: alles so in 1.0.0. | https://simplifier.net/packages/kbv.mio.patientenkurzakte/1.0.0/files/611133 · https://simplifier.net/packages/kbv.mio.patientenkurzakte/1.0.0/files/611098 |
 | advanceDirectiveDocument | `fhir-mii-kds` Dokument (`:45–57`) | **Stimmt.** Slices KDL/LNC/SCT/XDS je 0..1 mit REQUIRED-Bindung; 2026.0.1 ist das aktuelle stabile Paket. | https://simplifier.net/packages/de.medizininformatikinitiative.kerndatensatz.dokument/2026.0.1/files/3347649 |
 | advanceDirectiveDocument | `fhir-r4-base` (`:58–60`) | **Unvollständig.** Ohne `profile_or_url`, ohne `notes`, ohne FHIR-Version. Ersatz: V03. | — |
 | opioidDailyOmme | `fhir-r4-base` Observation (`opioidDailyOmme.yaml:23–36`) | **Stimmt.** Die Extension `workflow-supportingInfo` hat in R4 den Kontext Observation; `derivedFrom` erlaubt keine Medikationsressourcen. Kein Änderungsvorschlag. | https://hl7.org/fhir/R4/extension-workflow-supportinginfo.html · https://hl7.org/fhir/R4/observation.profile.json |
@@ -184,7 +184,7 @@ Belege: [DGP-Broschüre zum Register, 2019 (PDF)](https://www.dgpalliativmedizin
 - **Heute:** 3 Einträge. `kbv-mio` DPE und `fhir-mii-kds` Dokument stimmen und bleiben. Der `fhir-r4-base`-Eintrag (`:58–60`) ist unvollständig.
 - **V02:** Der PIO Überleitungsbogen führt die Erklärung nach demselben Muster wie die Patientenkurzakte, mit denselben drei SNOMED-Codes. Das Ziel ist für die Pflege-Überleitung relevant.
 - **V03:** nur Vervollständigung (URL, Version, Pfad zum Anhang).
-- **V04:** Der Abschnittscode im IPS ist LOINC 42348-3, also der LOINC-Code des Elements. Das erklärt nicht, warum 42348-3 in `c80-doc-typecodes` fehlt (offener Punkt `:167`): LOINC führt den Code selbst als Dokument-Code (Scale Doc, Klasse DOC.ONTOLOGY).
+- **V04:** Der Abschnittscode im IPS ist LOINC 42348-3 „Advance Healthcare Directives“, also der LOINC-Code des Elements. Das erklärt nicht, warum 42348-3 in `c80-doc-typecodes` fehlt (offener Punkt `:167`): LOINC führt den Code selbst als Dokument-Code (Scale Doc, Klasse DOC.ONTOLOGY).
 - **V05 (zurückgestellt):** Register-Item 1.11 mit den Kategorien Patientenverfügung, Vollmacht, Betreuung, ACP.
 - **Zielreihenfolge:** `kbv-mio` DPE (besteht), `kbv-mio` PIO (V02), `fhir-mii-kds` (besteht), `fhir-r4-base` (V03), `other` IPS (V04).
 
@@ -199,7 +199,7 @@ Belege: [PIO Überleitungsbogen, Consent_Statement](https://simplifier.net/packa
   path: Consent.policyRule (Art der Erklärung); Consent.source[x]:sourceReference.display + Extension ablageort;
     Consent.provision.actor (bevollmächtigte Person)
   notes: 'KBV PIO Überleitungsbogen 1.0.0 (kbv.mio.ueberleitungsbogen). Gleiches Muster wie in der Patientenkurzakte:
-    scope Pattern adr, category Pattern LOINC 59284-0, policyRule REQUIRED an https://fhir.kbv.de/ValueSet/KBV_VS_MIO_ULB_Health_Care_Proxy_Type
+    scope Pattern adr, category Pattern LOINC 59284-0 „Consent Document“, policyRule REQUIRED an https://fhir.kbv.de/ValueSet/KBV_VS_MIO_ULB_Health_Care_Proxy_Type
     (SNOMED 371538006 Advance directive report, 186065003 Power of attorney medical report, 772790007 Organ
     donor card). Einen Dokumentverweis gibt es nicht: sourceReference.reference ist verboten (max 0); vorgesehen
     ist der Ablageort über https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_ULB_Consent_File_Location (valueAddress).
@@ -221,7 +221,7 @@ Belege: [FHIR R4 DocumentReference](https://hl7.org/fhir/R4/documentreference.ht
 
 **V04 · anhängen** · Gruppe `international` · Empfehlung: ja · Sicherheit: mittel · Entscheidung: E2
 
-Belege: [IPS 2.0.1, Composition](http://hl7.org/fhir/uv/ips/StructureDefinition-Composition-uv-ips.json) · [LOINC 42348-3 (tx.fhir.org)](https://tx.fhir.org/r4/CodeSystem/$lookup?system=http://loinc.org&code=42348-3)
+Belege: [IPS 2.0.1, Composition](http://hl7.org/fhir/uv/ips/StructureDefinition-Composition-uv-ips.json) · [LOINC 42348-3 „Advance Healthcare Directives“ (tx.fhir.org)](https://tx.fhir.org/r4/CodeSystem/$lookup?system=http://loinc.org&code=42348-3)
 
 ```yaml
 - standard: other
@@ -230,7 +230,7 @@ Belege: [IPS 2.0.1, Composition](http://hl7.org/fhir/uv/ips/StructureDefinition-
   path: Composition.section:sectionAdvanceDirectives.entry (Consent | DocumentReference)
   notes: 'HL7 International Patient Summary 2.0.1 (STU 2, 19.06.2026). Abschnitt 0..1 mit section.code Pattern
     LOINC 42348-3 (Advance Healthcare Directives), dem LOINC-Code des Elements; entry verweist auf Consent
-    oder DocumentReference. IPS nutzt 42348-3 als Abschnittscode; LOINC selbst führt den Code als Dokument-Code
+    oder DocumentReference. IPS nutzt 42348-3 „Advance Healthcare Directives“ als Abschnittscode; LOINC selbst führt den Code als Dokument-Code
     (Scale Doc, Klasse DOC.ONTOLOGY).'
 ```
 
@@ -444,9 +444,9 @@ Belege: [DGP-Broschüre zum Register, 2019 (PDF)](https://www.dgpalliativmedizin
 - **Heute:** kein Mapping.
 - **Die Mappings gelten je Instrument.** V15 deckt ECOG und Karnofsky ab, V16 und V19 nur ECOG, V17 und V20 nur Karnofsky, V18 nur den Barthel-Index, V22 fängt AKPS und den ADL-Index nach Katz auf.
 - **V15:** oBDS-Feld 12.1 mit ECOG 0–4, U oder Karnofsky 10 %–100 %. Pflichtfeld in Diagnose- und Verlaufsmeldung.
-- **V16, V17:** Die Code-Muster der MII-Profile (ECOG: SNOMED 423740007 und LOINC 89262-0; Karnofsky: SNOMED 761869008 und LOINC 89243-0) sind die Codings des Elements. V17 nicht für AKPS verwenden.
-- **V18:** Code-Muster SNOMED 725594005 und LOINC 96761-2 wie im Element. Das Profil verlangt alle 10 Einzelitems.
-- **V19:** mCODE verlangt LOINC 89247-1 und `valueInteger`. Das Element führt LOINC 89262-0.
+- **V16, V17:** Die Code-Muster der MII-Profile (ECOG: SNOMED 423740007 und LOINC 89262-0 „ECOG Performance Status [Interpretation]“; Karnofsky: SNOMED 761869008 und LOINC 89243-0 „Karnofsky Performance Status score“) sind die Codings des Elements. V17 nicht für AKPS verwenden.
+- **V18:** Code-Muster SNOMED 725594005 und LOINC 96761-2 „Total score Barthel Index“ wie im Element. Das Profil verlangt alle 10 Einzelitems.
+- **V19:** mCODE verlangt LOINC 89247-1 „ECOG Performance Status score“ und `valueInteger`. Das Element führt LOINC 89262-0 „ECOG Performance Status [Interpretation]“.
 - **V21 (zurückgestellt):** Register-Item 1.8, fünf Textkategorien ohne Ziffern.
 - **V22:** Für AKPS gibt es kein Profil. Die SNOMED-Textsuche nach „Australia-modified Karnofsky“ blieb ohne Treffer.
 - **Offener Punkt des Elements bleibt:** ein Sammelelement oder instrumentspezifische Elemente (`functionalStatus.yaml:150–160`). Er wird dringlicher: V15–V17 verlangen kodierte Werte (0–4/U bzw. Prozentstufen), das Element hat keinen Wertebereich.
@@ -479,7 +479,7 @@ Belege: [MII Onkologie, Profil ECOG](https://github.com/medizininformatik-initia
   path: 'Observation.valueCodeableConcept.coding:obds (CodeSystem https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-allgemeiner-leistungszustand-ecog:
     0, 1, 2, 3, 4, U)'
   notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Allgemeiner_Leistungszustand_ECOG); nur für das Instrument
-    ECOG. Observation.code: coding:snomed 1..1 Pattern 423740007 und coding:loinc Pattern 89262-0, also
+    ECOG. Observation.code: coding:snomed 1..1 Pattern 423740007 und coding:loinc Pattern 89262-0 „ECOG Performance Status [Interpretation]“, also
     zwei Codings des Elements. value[x] 1..1 nur CodeableConcept; coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-ecog,
     optional coding:loinc (ConceptMap mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc).'
 ```
@@ -495,7 +495,7 @@ Belege: [MII Onkologie, Profil Karnofsky](https://github.com/medizininformatik-i
   path: 'Observation.valueCodeableConcept.coding:obds (CodeSystem https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-allgemeiner-leistungszustand-karnofsky:
     100% bis 0% in Zehnerschritten)'
   notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Allgemeiner_Leistungszustand_Karnofsky); nur für den
-    Karnofsky-Index. Observation.code: coding:snomed 1..1 Pattern 761869008 und coding:loinc Pattern 89243-0,
+    Karnofsky-Index. Observation.code: coding:snomed 1..1 Pattern 761869008 und coding:loinc Pattern 89243-0 „Karnofsky Performance Status score“,
     also zwei Codings des Elements. value[x] 1..1 nur CodeableConcept; coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-karnofsky,
     optional coding:loinc (ConceptMap mii-cm-onko-allgemeiner-leistungszustand-karnofsky-loinc). Das CodeSystem
     enthält auch 0%, das oBDS-XSD 3.1.0 nur 10% bis 100%. Nicht für AKPS-Werte verwenden (siehe value_set.notes).'
@@ -511,7 +511,7 @@ Belege: [PIO Überleitungsbogen, Total_Barthel_Index](https://simplifier.net/pac
   resource: Observation
   path: Observation.valueQuantity.value (0..100); Observation.hasMember -> 10 Barthel-Einzelitems
   notes: 'KBV PIO Überleitungsbogen 1.0.0 (kbv.mio.ueberleitungsbogen); nur für den Barthel-Index. Observation.code
-    mit genau zwei Codings: SNOMED 725594005 und LOINC 96761-2, beide im Element vorhanden. valueQuantity
+    mit genau zwei Codings: SNOMED 725594005 und LOINC 96761-2 „Total score Barthel Index“, beide im Element vorhanden. valueQuantity
     1..1 mit Wert 0 bis 100; unit, system und code sind verboten (max 0). hasMember 10..10: Das Profil verlangt
     alle zehn Einzelitems (Mobilität, Transfer, Toilettenbenutzung, Harn- und Stuhlkontrolle, Treppensteigen,
     An-/Auskleiden, Essen, Baden, Körperpflege); ein Gesamtwert allein erfüllt es nicht.'
@@ -526,9 +526,9 @@ Belege: [mCODE STU4, ECOG](http://hl7.org/fhir/us/mcode/STU4/StructureDefinition
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-ecog-performance-status
   resource: Observation
   path: Observation.valueInteger
-  notes: 'mCODE STU4 (4.0.0); nur für das Instrument ECOG. Observation.code Pattern LOINC 89247-1 (ECOG
+  notes: 'mCODE STU4 (4.0.0); nur für das Instrument ECOG. Observation.code Pattern LOINC 89247-1 „ECOG Performance Status score“ (ECOG
     Performance Status score), nicht das im Element geführte 89262-0 (ECOG Performance Status [Interpretation]).
-    Wert als valueInteger; Observation.interpretation ist REQUIRED an die LOINC-Antwortliste LL529-9 gebunden.'
+    Wert als valueInteger; Observation.interpretation ist REQUIRED an die LOINC-Antwortliste LL529-9 „ECOG_Performance status“ gebunden.'
 ```
 
 **V20 · anhängen** · Gruppe `international` · Empfehlung: ja · Sicherheit: hoch · Entscheidung: E10
@@ -540,7 +540,7 @@ Belege: [mCODE STU4, Karnofsky](http://hl7.org/fhir/us/mcode/STU4/StructureDefin
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-karnofsky-performance-status
   resource: Observation
   path: Observation.valueInteger
-  notes: mCODE STU4 (4.0.0); nur für den Karnofsky-Index. Observation.code Pattern LOINC 89243-0, im Element
+  notes: mCODE STU4 (4.0.0); nur für den Karnofsky-Index. Observation.code Pattern LOINC 89243-0 „Karnofsky Performance Status score“, im Element
     vorhanden. Wert als valueInteger (0 bis 100 in Zehnerschritten).
 ```
 
@@ -574,7 +574,7 @@ Belege: [FHIR R4 Observation](https://hl7.org/fhir/R4/observation.profile.json)
   notes: 'FHIR R4 (4.0.1). Auffangziel für die Instrumente ohne Profil: AKPS (kein Profil und kein LOINC-/SNOMED-Code;
     Suche „Australia-modified Karnofsky“ in SNOMED CT International 20260701 ohne Treffer) und ADL-Index
     nach Katz. Im HL7 International Patient Summary 2.0.1 gehört der Funktionsstatus in Composition.section:sectionFunctionalStatus
-    (LOINC 47420-5; entry Condition, ClinicalImpression oder DocumentReference).'
+    (LOINC 47420-5 „Functional Status Assessment Note“; entry Condition, ClinicalImpression oder DocumentReference).'
 ```
 
 ### 3.10 illnessPhase
@@ -606,7 +606,7 @@ Belege: [FHIR R4 Observation](https://hl7.org/fhir/R4/observation.profile.json)
 ### 3.12 painIntensityNrs
 
 - **Heute:** kein Mapping.
-- **V24:** `KBV_PR_Base_Observation_Pain_Scale_Score` ist das einzige Profil für Schmerzskalen-Scores in den geprüften nationalen Paketen. Es steht mindestens seit `kbv.basis` 1.6.0 im Paket. Der Slice für SNOMED 1284857008 ist `0..*`, also nicht Pflicht. Das Element führt als Messgrößen-Code bisher nur LOINC 72514-3. Das Schema hat keinen `standard`-Wert für KBV-Basisprofile; `other` ist im Katalog schon für ein KBV-Profil in Gebrauch (`elements/primary-care/workIncapacityCertificate.yaml:24–25`).
+- **V24:** `KBV_PR_Base_Observation_Pain_Scale_Score` ist das einzige Profil für Schmerzskalen-Scores in den geprüften nationalen Paketen. Es steht mindestens seit `kbv.basis` 1.6.0 im Paket. Der Slice für SNOMED 1284857008 ist `0..*`, also nicht Pflicht. Das Element führt als Messgrößen-Code bisher nur LOINC 72514-3 „Pain severity - 0-10 verbal numeric rating [Score] - Reported“. Das Schema hat keinen `standard`-Wert für KBV-Basisprofile; `other` ist im Katalog schon für ein KBV-Profil in Gebrauch (`elements/primary-care/workIncapacityCertificate.yaml:24–25`).
 - **V25:** Das MII-Modul PRO hat kein eigenes NRS-Profil. Vorbild ist das PROMIS-29-Einzelitem „Pain Intensity“, das als Score-Instanz modelliert ist (anderes Item: Durchschnitt der letzten 7 Tage). Gilt nur für die Selbsteinschätzung.
 - **V26:** `performer` trennt Selbst- und Fremdeinschätzung (offener Punkt des Elements).
 - **V27 (zurückgestellt):** Register-Item 1.12 „Schmerzen“, vierstufig mit dokumentierten NRS-Schwellen. Umrechnung nur von der NRS zur Kategorie.
@@ -625,7 +625,7 @@ Belege: [KBV-Basisprofile, Pain_Scale_Score](https://simplifier.net/packages/kbv
     category:survey 1..1. code.coding:snomed (0..*; system, version, code und display darin Pflicht) ist EXTENSIBLE
     an https://fhir.kbv.de/ValueSet/KBV_VS_Base_Pain_Scale_SNOMED_CT gebunden: 1284857008 Numeric Pain Rating
     Scale score, 443394008 Visual analogue scale pain score, 1144798005 Verbal Rating Scale pain intensity
-    score. Das Slicing von code.coding ist offen, LOINC 72514-3 kann als weiteres Coding mitgeführt werden.
+    score. Das Slicing von code.coding ist offen, LOINC 72514-3 „Pain severity - 0-10 verbal numeric rating [Score] - Reported“ kann als weiteres Coding mitgeführt werden.
     value[x] nur Quantity oder CodeableConcept; valueQuantity mit system http://unitsofmeasure.org und code
     1, nicht {score}. Der Integerwert des Elements wird zu valueQuantity.value. Das Schema hat keinen eigenen
     standard-Wert für KBV-Basisprofile, daher other.'
@@ -639,11 +639,11 @@ Belege: [MII PRO, Score-Instanz](https://github.com/medizininformatik-initiative
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-score-instance
   resource: Observation
-  path: Observation.code = LOINC 72514-3; Observation.valueQuantity (UCUM {score}); Observation.performer
+  path: Observation.code = LOINC 72514-3 „Pain severity - 0-10 verbal numeric rating [Score] - Reported“; Observation.valueQuantity (UCUM {score}); Observation.performer
   notes: 'MII KDS PRO 2026.7.0 (stabil), generische Score-Instanz; ein eigenes NRS-Schmerzprofil gibt es
     in MII KDS nicht. value[x] erlaubt nur Quantity, CodeableConcept oder string, kein integer. Vorbild
     im selben Modul: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-promis-29-pain-intensity
-    bildet ein Einzelitem 0–10 als Score-Instanz ab (LOINC 75261-8, durchschnittlicher Schmerz der letzten
+    bildet ein Einzelitem 0–10 als Score-Instanz ab (LOINC 75261-8 „How intense was your average pain in the past 7 days [PROMIS]“, durchschnittlicher Schmerz der letzten
     7 Tage; anderes Item, nicht verwenden). Gilt nur für die Selbsteinschätzung; Fremdeinschätzungen sind
     keine patientenberichteten Daten.'
 ```
@@ -656,7 +656,7 @@ Belege: [FHIR R4 Observation](https://hl7.org/fhir/R4/observation.profile.json)
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
   resource: Observation
-  path: Observation.code = LOINC 72514-3; Observation.valueInteger (0..10); Observation.performer (Patient
+  path: Observation.code = LOINC 72514-3 „Pain severity - 0-10 verbal numeric rating [Score] - Reported“; Observation.valueInteger (0..10); Observation.performer (Patient
     | RelatedPerson | Practitioner)
   notes: 'FHIR R4 (4.0.1). Observation.performer unterscheidet Selbsteinschätzung (Patient) von Fremdeinschätzung
     (RelatedPerson, Practitioner); siehe offenen Punkt zum Erfassungsmodus. Kein Schmerzprofil in ISiK 6.0.0,
@@ -767,7 +767,7 @@ Belege: [OPS 2027, 8-97 bis 8-98](https://klassifikationen.bfarm.de/ops/kode-suc
 ### 3.15 phq9DepressionScore
 
 - **Heute:** kein Mapping. Das Element erwähnt die Abbildung im MII-Modul PRO nur in einem offenen Punkt.
-- **V32:** Das Profil legt `Observation.code` auf LOINC 44261-6 fest, den Code des Elements. Es ist `active`, aber als `experimental` markiert. Der Wert ist nur als Quantity zulässig.
+- **V32:** Das Profil legt `Observation.code` auf LOINC 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“ fest, den Code des Elements. Es ist `active`, aber als `experimental` markiert. Der Wert ist nur als Quantity zulässig.
 - **V33:** `valueInteger` ist in FHIR R4 zulässig, im MII-Profil nicht.
 - **Kein Ziel** in oBDS, ISiK, mCODE und den KBV-Basisprofilen.
 
@@ -779,10 +779,10 @@ Belege: [MII PRO, Profil PHQ-9](https://github.com/medizininformatik-initiative/
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-observation-phq-9
   resource: Observation
-  path: Observation.code = LOINC 44261-6; Observation.valueQuantity (UCUM {score}); Observation.method =
-    LOINC 44249-1; Observation.derivedFrom -> QuestionnaireResponse
+  path: Observation.code = LOINC 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“; Observation.valueQuantity (UCUM {score}); Observation.method =
+    LOINC 44249-1 „PHQ-9 quick depression assessment panel [Reported.PHQ]“; Observation.derivedFrom -> QuestionnaireResponse
   notes: 'MII KDS PRO 2026.7.0 (stabil; Profil status active, experimental true), Basis mii-pr-pro-score-instance.
-    Observation.code ist auf LOINC 44261-6 festgelegt, den Code des Elements. value[x] nur Quantity: Score
+    Observation.code ist auf LOINC 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“ festgelegt, den Code des Elements. value[x] nur Quantity: Score
     als valueQuantity mit system http://unitsofmeasure.org und code {score} statt integer. Verweis auf https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/ObservationDefinition/mii-obsdef-pro-score-phq-9
     (Wertebereich 0–27, 0 Nachkommastellen). Einzelantworten über den Fragebogen https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/Questionnaire/mii-qst-pro-phq-9
     als QuestionnaireResponse nach mii-pr-pro-questionnaire-response, verknüpft über derivedFrom.'
@@ -796,7 +796,7 @@ Belege: [FHIR R4 Observation](https://hl7.org/fhir/R4/observation.profile.json)
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
   resource: Observation
-  path: Observation.code = LOINC 44261-6; Observation.valueInteger (0..27); Observation.category survey
+  path: Observation.code = LOINC 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“; Observation.valueInteger (0..27); Observation.category survey
   notes: FHIR R4 (4.0.1). valueInteger ist in R4 zulässig, im MII-Profil nicht.
 ```
 
@@ -1026,7 +1026,7 @@ Gesucht wurde in: MII KDS Onkologie 2026.0.3 (Profilliste), MII KDS PRO 2026.7.0
 | E2 | Wie werden Ziele geführt, für die das Schema keinen `standard`-Wert hat (KBV-Basisprofile, IPS)? | (a) vorerst `other`; (b) Enum erweitern, z. B. `kbv-basis`, `ips` (Schemaänderung) | (a) jetzt; das entspricht dem Bestand (`workIncapacityCertificate` führt ein KBV-Profil als `other`). (b) zusammen mit den Schemaänderungen aus Paket 5 und 6 entscheiden, mindestens `kbv-basis`. Ein Wert für das Register ist nicht nötig (E4). | V04, V24 |
 | E3 | Sollen Näherungen aus Routinedaten (OPS 8-98e/8-98h/8-982, 1-774, Fachabteilungsschlüssel 3752) als Mapping-Einträge geführt werden? | (a) nein, nur als Satz in `notes` des generischen Eintrags; (b) ja, mit Kennzeichnung „NÄHERUNG“; (c) später in `data_flows` | (a). Ein eigener Eintrag wird leicht als Wert-Mapping gelesen. | V31 |
 | E4 | Register-Einträge aufnehmen? | (a) jetzt, mit Vermerk „Register seit 2023 außer Betrieb“; (b) erst, wenn das neue Register der DGP einen Datensatz veröffentlicht hat; (c) nicht aufnehmen | (c), mit Wiedervorlage nach (b). Das Register nimmt seit 2023-09-30 keine Daten mehr an, und die Quelle ist ein Entwurf von 2019. Ob Dokumentationssysteme den Kerndatensatz weiter erfassen, gehört in die Erhebung der `data_flows` (Paket 6), nicht in `standard_mappings`. | V01, V05, V14, V21, V27 |
-| E5 | `painIntensityNrs`: SNOMED 1284857008 zusätzlich zu LOINC 72514-3 als Coding aufnehmen? | (a) ja, nach `$lookup` am MII TermServ; (b) nein, nur im Mapping nennen | (a). Es ist der Code des einzigen gefundenen nationalen Profils. Voraussetzung für V24 ist er nicht: Der SNOMED-Slice des Profils ist `0..*`. | kein Mapping-Eintrag (Coding) |
+| E5 | `painIntensityNrs`: SNOMED 1284857008 zusätzlich zu LOINC 72514-3 „Pain severity - 0-10 verbal numeric rating [Score] - Reported“ als Coding aufnehmen? | (a) ja, nach `$lookup` am MII TermServ; (b) nein, nur im Mapping nennen | (a). Es ist der Code des einzigen gefundenen nationalen Profils. Voraussetzung für V24 ist er nicht: Der SNOMED-Slice des Profils ist `0..*`. | kein Mapping-Eintrag (Coding) |
 | E6 | `symptomAssessmentInstrument`: MII-Katalogcode `midos-midos2` neben dem lokalen Platzhalter `MIDOS2` aufnehmen? | (a) ergänzen; (b) Platzhalter ersetzen; (c) nur im Mapping nennen | (a). Ersetzen erst, wenn die Rolle der Codings (Paket 5) geklärt ist. | kein Mapping-Eintrag (Coding) |
 | E7 | Die drei unvollständigen `fhir-r4-base`-Einträge ersetzen und den veralteten offenen Punkt in `advanceCarePlanning` bereinigen? | (a) ja; (b) nur V34 und den offenen Punkt; (c) nein | (a). V34 beseitigt einen Widerspruch im Element. V03 und V40 sind Stilkorrekturen; katalogweit haben 28 von 38 `fhir-r4-base`-Einträgen keine URL. Wer das einheitlich halten will, wählt (b) und entscheidet die URL-Frage für den ganzen Katalog. | V03, V34, V40a, V40b; dazu der offene Punkt `advanceCarePlanning.yaml:152` |
 | E8 | `wishToDie`: Diagnose-Mapping aufnehmen? | (a) nein, nur V41; (b) ja, mit Datenschutzvermerk | (a), bis das Zugriffskonzept steht. | V42 |
@@ -1059,7 +1059,7 @@ Gesucht wurde in: MII KDS Onkologie 2026.0.3 (Profilliste), MII KDS PRO 2026.7.0
 - **HOPE:** Die Bögen wurden nicht geprüft. Die Adresse `hope-clara.de` lieferte am 2026-11-28 nur eine Weiterleitungsseite ohne Inhalt. Belegt ist nur die Aussage der DGP, der HOPE-Basisbogen enthalte den gesamten Kerndatensatz (bezogen auf die Fassung von 2011).
 - **SAPV-Verordnung (Muster 63) als FHIR-Profil:** bei der Websuche nicht gefunden. Nicht bestätigt, dass es keines gibt.
 - **Terminologie:** Die SNOMED- und LOINC-Prüfungen liefen am öffentlichen Server `tx.fhir.org`, nicht am MII TermServ. Für die Übernahme neuer Codes als Coding (z. B. 1284857008) gilt die übliche Prüfung am MII TermServ.
-- **Codes außerhalb der Element-Codings:** Vier Einträge verlangen oder nennen als Code bzw. Methode einen Code, der kein Coding des Elements ist: SNOMED 1284857008 (V24), LOINC 89247-1 (V19), LOINC 44249-1 (V32, als `method`) und SNOMED 273524006 (V06, als `method`; im Element nur in `value_set.notes` genannt).
+- **Codes außerhalb der Element-Codings:** Vier Einträge verlangen oder nennen als Code bzw. Methode einen Code, der kein Coding des Elements ist: SNOMED 1284857008 (V24), LOINC 89247-1 „ECOG Performance Status score“ (V19), LOINC 44249-1 „PHQ-9 quick depression assessment panel [Reported.PHQ]“ (V32, als `method`) und SNOMED 273524006 (V06, als `method`; im Element nur in `value_set.notes` genannt).
 - **LOINC-Suche nach Zarit, HADS, IPOS, oMME und Atemnot-NRS:** Die Textsuche am öffentlichen Server ist unscharf und lieferte nichts Verwertbares. Die Aussagen „kein Code“ stützen sich auf die `value_set.notes` der Elemente (MII TermServ, 2026-10-13/14), nicht auf eine neue Prüfung.
 - **ICD-10-GM-Entsprechungen** (z. B. für `painType`) wurden nicht geprüft.
 - **Zuordnung „ePA 3.1.3“** im bestehenden MHD-Eintrag wurde nicht geprüft.
@@ -1121,7 +1121,7 @@ Ein zweiter KI-Agent hat am 2026-11-28 alle externen Angaben erneut an den Quell
 | 1 | V01, V05, V14, V21, V27; E4 | Register als möglicher Routine-Datensatz; Stand „nicht bestätigt“; Empfehlung „bei der DGP nachfragen“ | Das Register ist außer Betrieb (Betrieb im Juli 2023 eingestellt, Datenlieferung bis 2023-09-30, neues Register in Entwicklung). Die fünf Vorschläge sind zurückgestellt; Empfehlung E4 jetzt (c). | https://www.dgpalliativmedizin.de/projekte/hospiz-und-palliativregister |
 | 2 | Einträge der betroffenen Elemente | Register-Einträge standen zwischen den Einträgen zur Übernahme; Satz „die Daten gehen anonymisiert an das Register“ | Getrennt ausgewiesen; der Satz ist gestrichen (das Register nimmt keine Daten mehr an). | wie Nr. 1 |
 | 3 | `notes` von V11, V12, V23, V30, V36, V41 | Aufzählung „… und im Kerndatensatz des Nationalen Hospiz- und Palliativregisters (Entwurf V6, 2019)“ | Gestrichen. Die Aussage stimmt, aber dauerhafte Element-Notizen sollen kein eingestelltes Register als geprüften Standard nennen. | wie Nr. 1 |
-| 4 | V04 | IPS-Abschnittscode „erklärt, warum 42348-3 nicht in `c80-doc-typecodes` steht“; „kein Dokumenttyp“ | Gestrichen. LOINC führt 42348-3 selbst als Dokument-Code. Warum der Code in `c80-doc-typecodes` fehlt, ist nicht geklärt. | https://tx.fhir.org/r4/CodeSystem/$lookup?system=http://loinc.org&code=42348-3 |
+| 4 | V04 | IPS-Abschnittscode „erklärt, warum 42348-3 „Advance Healthcare Directives“ nicht in `c80-doc-typecodes` steht“; „kein Dokumenttyp“ | Gestrichen. LOINC führt 42348-3 selbst als Dokument-Code. Warum der Code in `c80-doc-typecodes` fehlt, ist nicht geklärt. | https://tx.fhir.org/r4/CodeSystem/$lookup?system=http://loinc.org&code=42348-3 |
 | 5 | V24, E5 | „Seit welcher Version … nicht geprüft“; SNOMED 1284857008 als „Voraussetzung für V24“ | Das Profil steht mindestens seit `kbv.basis` 1.6.0 im Paket. Der SNOMED-Slice ist `0..*`, also keine Voraussetzung. | https://simplifier.net/packages/kbv.basis/1.6.0/~files?category=Profile&text=Pain · https://simplifier.net/packages/kbv.basis/1.10.0/files/3943172 |
 | 6 | symptomAssessmentInstrument (PBA) | PBA laut DGP: zwei verpflichtende Bestandteile | Drei: Kerndatensatz, Selbsterfassungsinstrument, Analyse der sozialen Situation. Die Übersicht nennt den Kerndatensatz in der Fassung „Version 18.7.2011“. | https://www.dgpalliativmedizin.de/images/DGP_Palliativmedizinisches_Basisassessment_2016_%C3%84nd_2022.pdf (S. 2–3) |
 | 7 | `notes` von V39 | OPS 1-773 „(Kurzform)“ | Amtlicher Titel „Multidimensionales palliativmedizinisches Screening und Minimalassessment“; „Kurzform des Basisassessments“ steht nur im Hinweis des OPS. | https://klassifikationen.bfarm.de/ops/kode-suche/htmlops2027/block-1-70...1-79.htm |

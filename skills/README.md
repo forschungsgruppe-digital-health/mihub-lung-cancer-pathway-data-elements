@@ -13,6 +13,7 @@ Markdown-Anweisungen. Werkzeuge entscheiden anhand der `description`, wann ein S
 | [`data-element-validator`](data-element-validator/SKILL.md) | nach Analyzer-Lauf oder manueller Element-Änderung | Schema-/Codings-/Konsistenz-Prüfung, regeneriert Catalog |
 | [`check-duplicate-data-element`](check-duplicate-data-element/SKILL.md) | neues Issue / ausgefüllte Excel-Mappe / neue YAMLs | Dubletten-/Ähnlichkeits-Prüfung vor Aufnahme (read-only) |
 | [`ai-usage-curator`](ai-usage-curator/SKILL.md) | neues Modell/Werkzeug/Sub-Agent, Governance-Trigger | pflegt `AI_USAGE.md` (EU AI Act Art. 50) |
+| [`license-privacy-check`](license-privacy-check/SKILL.md) | neue Elemente/Entwürfe, neue Terminologie oder Quelle, Release/Zenodo | Lizenz-, Zitat- und Datenschutzprüfung (read-only-Default) |
 
 ## Wie jedes Werkzeug diese Skills konsumiert
 

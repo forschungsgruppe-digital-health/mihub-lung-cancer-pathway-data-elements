@@ -22,11 +22,17 @@ value_set:
     code: '423740007'
     display: ECOG performance status
   notes: 'Die Codings bezeichnen das Merkmal (Observation.code; Pattern im MII-Profil: SNOMED 423740007
-    und LOINC 89262-0), nicht den Wert. mCODE STU4 verlangt Observation.code = LOINC 89247-1 ECOG Performance
-    Status score. Wert: Ganzzahl 0–4 nach S3-LL Lungenkarzinom Tab. 19. Für MII-Profil und oBDS wird der
-    Wert n zum Code „n“ (CodeSystem mii-cs-onko-allgemeiner-leistungszustand-ecog: 0–4, U); „U“ (unbekannt)
-    hat kein Integer-Pendant. LOINC-Antwortcodes der Antwortliste LL529-9: 0 = LA9622-7, 1 = LA9623-5,
-    2 = LA9624-3, 3 = LA9625-0, 4 = LA9626-8 (am MII TermServ geprüft); die MII-ConceptMap mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc
+    und LOINC 89262-0 „ECOG Performance Status [Interpretation]“), nicht den Wert. mCODE STU4 verlangt
+    Observation.code = LOINC 89247-1 ECOG Performance Status score. Wert: Ganzzahl 0–4 nach S3-LL Lungenkarzinom
+    Tab. 19. Für MII-Profil und oBDS wird der Wert n zum Code „n“ (CodeSystem mii-cs-onko-allgemeiner-leistungszustand-ecog:
+    0–4, U); „U“ (unbekannt) hat kein Integer-Pendant. LOINC-Antwortcodes der Antwortliste LL529-9 „ECOG_Performance
+    status“: 0 = LA9622-7 „Fully active, able to carry on all pre-disease performance without restriction“,
+    1 = LA9623-5 „Restricted in physically strenuous activity but ambulatory and able to carry out work
+    of a light or sedentary nature, e.g., light house work, office work“, 2 = LA9624-3 „Ambulatory and
+    capable of all selfcare but unable to carry out any work activities. Up and about more than 50% of
+    waking hours“, 3 = LA9625-0 „Capable of only limited selfcare, confined to bed or chair more than
+    50% of waking hours“, 4 = LA9626-8 „Completely disabled. Cannot carry on any selfcare. Totally confined
+    to bed or chair“ (am MII TermServ geprüft); die MII-ConceptMap mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc
     (2026.0.3) nennt LA9622-2, LA9623-0, LA9624-8, LA9625-5 und LA9626-3, die es in LOINC 2.83 nicht gibt
     (abweichende Prüfziffern). Antwortcodes nicht als Coding; Entscheidung zusammen mit ecogPerformanceStatus.
     SNOMED CT International 20260701, LOINC 2.83 (MII TermServ, 2026-12-04).'
@@ -42,22 +48,26 @@ standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-allgemeiner-leistungszustand-ecog
   resource: Observation
-  path: 'Observation.code.coding:snomed (Pattern 423740007), coding:loinc (Pattern 89262-0); Observation.valueCodeableConcept.coding:obds
-    (1..1, required mii-vs-onko-allgemeiner-leistungszustand-ecog: 0, 1, 2, 3, 4, U); Observation.effective[x]'
+  path: 'Observation.code.coding:snomed (Pattern 423740007), coding:loinc (Pattern 89262-0 „ECOG Performance
+    Status [Interpretation]“); Observation.valueCodeableConcept.coding:obds (1..1, required mii-vs-onko-allgemeiner-leistungszustand-ecog:
+    0, 1, 2, 3, 4, U); Observation.effective[x]'
   notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Allgemeiner_Leistungszustand_ECOG). value[x] nur CodeableConcept;
     valueInteger ist unzulässig, deshalb Integerwert n → Code „n“. Der Zeitpunkt Erstdiagnose ergibt sich
     aus Observation.effective[x] bzw. dem Bezug zur Diagnose.
 - standard: mcode
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-ecog-performance-status
   resource: Observation (ECOGPerformanceStatus)
-  path: Observation.valueInteger; Observation.code = LOINC 89247-1
+  path: Observation.valueInteger; Observation.code = LOINC 89247-1 „ECOG Performance Status score“
   notes: mCODE STU4 (4.0.0). value[x] ist valueInteger und passt zum Datentyp; Observation.code ist LOINC
-    89247-1 statt 89262-0, beim Export umsetzen. Observation.interpretation ist REQUIRED an die Antwortliste
-    LL529-9 gebunden (LA9622-7 bis LA9626-8).
+    89247-1 „ECOG Performance Status score“ statt 89262-0 „ECOG Performance Status [Interpretation]“,
+    beim Export umsetzen. Observation.interpretation ist REQUIRED an die Antwortliste LL529-9 „ECOG_Performance
+    status“ gebunden (LA9622-7 „Fully active, able to carry on all pre-disease performance without restriction“
+    bis LA9626-8 „Completely disabled. Cannot carry on any selfcare. Totally confined to bed or chair“).
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
   resource: Observation
-  path: Observation.code (89262-0, 423740007); Observation.valueInteger; Observation.effectiveDateTime
+  path: Observation.code (89262-0 „ECOG Performance Status [Interpretation]“, 423740007); Observation.valueInteger;
+    Observation.effectiveDateTime
   notes: FHIR R4 (4.0.1), ohne Profil.
 instruction_de: 'Bei Erstdiagnose bzw. vor Beginn der Ersttherapie den ECOG Performance Status (0–4, S3-LL
   Lungenkarzinom Tab. 19) erheben und mit Datum erfassen. Der Wert ist Pflichtangabe der Diagnosemeldung
@@ -95,8 +105,6 @@ evidence:
     recommendation_grade: A
     evidence_level: 1a
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
-    quote: Alle Patienten mit Erstdiagnose eines NSCLC Stadium IV, typischer aktivierender EGFR-Mutation
-      (del 19, L858R) und ECOG 0-2
     accessed: '2026-12-03'
   - source: andere
     version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste, Basisdatensatz
@@ -107,7 +115,6 @@ evidence:
     recommendation_grade: n/a
     evidence_level: n/a
     url: https://www.basisdatensatz.de/basisdatensatz
-    quote: ECOG oder Karnofsky
     accessed: '2026-12-04'
   - source: andere
     version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
@@ -117,7 +124,6 @@ evidence:
     recommendation_grade: n/a
     evidence_level: n/a
     url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
-    quote: 'Primärfälle mit SCLC Stadium IIB[T3] – IIIC [TNM: cT1/2 N2-3 M0, cT3/4 N0-3 M0] und ECOG 0/1'
     accessed: '2026-12-04'
   - source: S3-LL Lungenkarzinom
     version: 5.1 (Juli 2026, AWMF 020-007OL)
@@ -126,7 +132,6 @@ evidence:
     recommendation_grade: EK
     evidence_level: n/a
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
-    quote: Alle Patienten mit Erstdiagnose NSCLC Stadium IIIA4, IIIB oder IIIC und ECOG 0/1
     accessed: '2026-12-03'
   - source: S3-LL Lungenkarzinom
     version: 5.1 (Juli 2026, AWMF 020-007OL)
@@ -135,8 +140,6 @@ evidence:
     recommendation_grade: Statement
     evidence_level: '2'
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
-    quote: Aufgrund besonderer prognostischer Bedeutung beim SCLC sollen ECOG Performance Status, Geschlecht
-      und LDH erhoben werden.
     accessed: '2026-12-03'
   - source: S3-LL Lungenkarzinom
     version: 5.1 (Juli 2026, AWMF 020-007OL)
@@ -145,8 +148,6 @@ evidence:
     recommendation_grade: EK
     evidence_level: n/a
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
-    quote: Relevante Prognosefaktoren, wie z.B. Gewichtsverlust, ECOG, LDH, sollen besonders bei Patienten
-      mit NSCLC im Stadium III erfasst und bei der Therapieentscheidung berücksichtigt werden.
     accessed: '2026-12-03'
   - source: S3-LL Lungenkarzinom
     version: 5.1 (Juli 2026, AWMF 020-007OL)
@@ -164,8 +165,6 @@ evidence:
     recommendation_grade: n/a
     evidence_level: n/a
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
-    quote: Der Allgemeinzustand eines Patienten und seine Leistungsfähigkeit kann anhand des Karnofsky-Index
-      und des ECOG/WHO Performance Status quantifiziert werden
     accessed: '2026-12-03'
 iso13972_metadata:
   type: observation
@@ -232,11 +231,16 @@ issues:
   Zusammen mit dem offenen Punkt zum Datentyp in ecogPerformanceStatus entscheiden.
 - 'LOINC-Antwortcodes: Die MII-ConceptMap mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc (MII KDS
   Onkologie 2026.0.3) bildet 0–4 auf LA9622-2, LA9623-0, LA9624-8, LA9625-5, LA9626-3 ab; diese Codes
-  gibt es in LOINC 2.83 nicht (MII TermServ, 2026-12-04). Richtig wären LA9622-7, LA9623-5, LA9624-3,
-  LA9625-0, LA9626-8 (Antwortliste LL529-9). Die Mapping-Hinweise von ecogPerformanceStatus und ecogPerformanceStatusSurveillance
-  und ein offener Punkt von ecogPerformanceStatus übernehmen die Codes der ConceptMap; in den Kopien unter
-  entwuerfe/ergaenzungen berichtigt (Hinweis mit den richtigen Codes). Den Fehler der ConceptMap der MII
-  melden.'
+  gibt es in LOINC 2.83 nicht (MII TermServ, 2026-12-04). Richtig wären LA9622-7 „Fully active, able to
+  carry on all pre-disease performance without restriction“, LA9623-5 „Restricted in physically strenuous
+  activity but ambulatory and able to carry out work of a light or sedentary nature, e.g., light house
+  work, office work“, LA9624-3 „Ambulatory and capable of all selfcare but unable to carry out any work
+  activities. Up and about more than 50% of waking hours“, LA9625-0 „Capable of only limited selfcare,
+  confined to bed or chair more than 50% of waking hours“, LA9626-8 „Completely disabled. Cannot carry
+  on any selfcare. Totally confined to bed or chair“ (Antwortliste LL529-9 „ECOG_Performance status“).
+  Die Mapping-Hinweise von ecogPerformanceStatus und ecogPerformanceStatusSurveillance und ein offener
+  Punkt von ecogPerformanceStatus übernehmen die Codes der ConceptMap; in den Kopien unter entwuerfe/ergaenzungen
+  berichtigt (Hinweis mit den richtigen Codes). Den Fehler der ConceptMap der MII melden.'
 - 'Karnofsky-Index: oBDS 12.1 lässt ihn statt ECOG zu, die S3-LL (Kap. 6.2, Tab. 19) nennt beide; MII
   (mii-pr-onko-allgemeiner-leistungszustand-karnofsky) und mCODE (KarnofskyPerformanceStatus) haben eigene
   Profile. Der Kandidat karnofskyPerformanceStatus (Priorität C, verwandt functionalStatus) ist nicht
@@ -254,9 +258,9 @@ issues:
 - 'ICHOM Lung Cancer Set (Teil 08): ECOG bei Diagnose; internationale Quelle, nach Entscheidung 16 keine
   Pflichtgrundlage, nicht übernommen.'
 - 'Verwandt: functionalStatus (palliative, Bestand; ECOG neben AKPS, Barthel und Karnofsky in der Palliativversorgung,
-  gleiche Codings 89262-0 und 423740007) und die Entwürfe geriatricAssessment (diagnostics; Allgemeinzustand
-  bei Älteren), baselineLaboratoryPanel (diagnostics; Statement 9.2: LDH), pretherapeuticWeightLoss (diagnostics;
-  Empf. 8.34), platinumEligibility (treatment; ECOG 2/3 als Kriterium).'
+  gleiche Codings 89262-0 „ECOG Performance Status [Interpretation]“ und 423740007) und die Entwürfe geriatricAssessment
+  (diagnostics; Allgemeinzustand bei Älteren), baselineLaboratoryPanel (diagnostics; Statement 9.2: LDH),
+  pretherapeuticWeightLoss (diagnostics; Empf. 8.34), platinumEligibility (treatment; ECOG 2/3 als Kriterium).'
 related_elements:
 - relation: specializes
   target: mihub.lung.followup.ecogPerformanceStatus.v0.1

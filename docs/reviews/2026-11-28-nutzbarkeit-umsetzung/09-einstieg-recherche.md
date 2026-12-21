@@ -290,7 +290,7 @@ Zwei weitere Wörter sind doppelt belegt:
 - **„palliativ“** meint im Katalog einmal die Therapieintention („palliative Systemtherapie“, Phase `surveillance`) und einmal die Palliativversorgung (Phase `palliative`). Beides kann gleichzeitig laufen.
 - **„Follow-up“**: Die S3-Leitlinie nennt auch den Plan im Stadium IV „Verlaufsplan/Follow-up-Plan“ (Empf. 16.2, zitiert in `elements/surveillance/structuredSurveillancePlan.yaml`). Und im Nachsorge-Modell des Pfad-Repos heißt eine Gruppe „Verlaufsbeobachtung“, obwohl sie Teil der Nachsorge ist.
 
-Die S3-Leitlinie selbst zieht die Grenze sauber, und der Katalog folgt ihr: Empf. 16.1 gilt „nach Abschluss einer multimodalen Therapie (Stadium I–IIIC, OMD)“ mit lokal ablativem Verfahren, Empf. 16.2 „im Verlauf einer systemischen Therapie (Stadium IVA, IVB)“ (Zitate in `structuredFollowUpPlan.yaml` und `structuredSurveillancePlan.yaml`). Diese Grenze steht bisher nirgends in der Doku.
+Die S3-Leitlinie selbst zieht die Grenze sauber, und der Katalog folgt ihr: Empf. 16.1 gilt „[Zitat entfernt, siehe Fundstelle]“ mit lokal ablativem Verfahren, Empf. 16.2 „[Zitat entfernt, siehe Fundstelle]“ (Zitate in `structuredFollowUpPlan.yaml` und `structuredSurveillancePlan.yaml`). Diese Grenze steht bisher nirgends in der Doku.
 
 ### 3.2 Entwurf für `GLOSSARY.md`
 
@@ -374,7 +374,7 @@ Der Prüfbericht nennt ECOG (dreifach, ohne Verweis von `functionalStatus`). Die
 
 - 293 verschiedene Standardcodes (ohne KDL und lokale Codes). 40 davon stehen in Elementen aus mindestens zwei Phasen.
 - Bei 24 dieser 40 gibt es mindestens ein Elementpaar ohne direkten Eintrag in `related_elements`. Das ist eine Kandidatenliste, keine Fehlerliste: Geteilte Antwortwerte wie „Patient's condition stable“ brauchen keinen Verweis.
-- Klare Kandidaten für einen Verweis: `functionalStatus` ↔ `ecogPerformanceStatus` / `ecogPerformanceStatusSurveillance` (LOINC 89262-0, SNOMED CT 423740007); `brainMriHighRisk` ↔ `brainMriUnderTherapy` (LOINC 24590-2, OPS 3-800, 3-820); `laboratoryTestFollowUp` ↔ `laboratoryPanelSurveillance` (SNOMED CT 15220000); `ctThoraxScan` ↔ `restagingImagingDate` (SNOMED CT 169069000, OPS 3-222).
+- Klare Kandidaten für einen Verweis: `functionalStatus` ↔ `ecogPerformanceStatus` / `ecogPerformanceStatusSurveillance` (LOINC 89262-0 „ECOG Performance Status [Interpretation]“, SNOMED CT 423740007); `brainMriHighRisk` ↔ `brainMriUnderTherapy` (LOINC 24590-2 „MR Brain“, OPS 3-800, 3-820); `laboratoryTestFollowUp` ↔ `laboratoryPanelSurveillance` (SNOMED CT 15220000); `ctThoraxScan` ↔ `restagingImagingDate` (SNOMED CT 169069000, OPS 3-222).
 - Von 145 Einträgen in `related_elements` zeigen 55 in eine andere Phase. Die Verknüpfung über Phasen ist also üblich; sie ist nur unvollständig.
 
 Vorschlag: Das Stichwortverzeichnis aus Teil (c) bekommt einen generierten Abschnitt „Gleiche Codes in mehreren Phasen“ (aus `value_set.codings`, etwa 25 Zeilen Code). Fehlende Verweise ergänzt die Maintainer:in je Element.

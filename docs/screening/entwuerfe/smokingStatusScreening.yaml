@@ -12,11 +12,13 @@ value_set:
   binding_strength: required
   standard_binding_status: mapped
   notes: 'MII TermServ, LOINC 2.83, SNOMED CT 20260701; Stand 2026-10-15. Elementcode (Observation.code)
-    ist LOINC 72166-2 (Pflicht-Pattern in ISiKRaucherStatus); SNOMED 77176002 ist dort nur optionales
-    Zusatz-Coding (Slice 0..*, mustSupport) und wird nicht als Wert verwendet. Antwortwerte sind required
-    an https://gematik.de/fhir/isik/ValueSet/current-smoking-status-uv-ips 1.1.0 gebunden (8 LOINC-LA-Codes,
-    inhaltsgleich mit LL2201-3): LA18976-3 täglich, LA18977-1 gelegentlich, LA15920-4 ehemals, LA18978-9
-    nie, LA18980-5 unbekannt, ob je geraucht, LA18979-7 Raucher:in mit unbekannter Häufigkeit. LA18981-3
+    ist LOINC 72166-2 „Tobacco smoking status“ (Pflicht-Pattern in ISiKRaucherStatus); SNOMED 77176002
+    ist dort nur optionales Zusatz-Coding (Slice 0..*, mustSupport) und wird nicht als Wert verwendet.
+    Antwortwerte sind required an https://gematik.de/fhir/isik/ValueSet/current-smoking-status-uv-ips
+    1.1.0 gebunden (8 LOINC-LA-Codes, inhaltsgleich mit LL2201-3 „Smoking Status - HL7 Value Set“): LA18976-3
+    „Current every day smoker“ täglich, LA18977-1 „Current some day smoker“ gelegentlich, LA15920-4 „Former
+    smoker“ ehemals, LA18978-9 „Never smoker“ nie, LA18980-5 „Unknown if ever smoked“ unbekannt, ob je
+    geraucht, LA18979-7 „Smoker, current status unknown“ Raucher:in mit unbekannter Häufigkeit. LA18981-3
     ''Heavy tobacco smoker'' und LA18982-1 ''Light tobacco smoker'' sind Intensitäts- statt Häufigkeitsangaben
     und werden per lokaler Profilregel ausgeschlossen. Die SNOMED-Werte sind nur Mapping (z. B. für IPS):
     449868002 täglich, 428041000124106 gelegentlich, 8517006 ehemals, 266919005 nie, 77176002 zu LA18979-7,
@@ -87,11 +89,12 @@ standard_mappings:
   path: Observation.valueCodeableConcept
   notes: 'de.gematik.isik#6.0.0, stabil (gleiche Canonical und Bindung in de.gematik.isik-basismodul#4.0.3).
     Primäres nationales Ziel; Basis ISiKLebensZustand. category Pattern social-history; code.coding:loinc
-    Pattern 72166-2 (Pflicht), code.coding:snomed-ct Pattern 77176002 (optional); valueCodeableConcept
-    1..1 required an ISiK current-smoking-status-uv-ips 1.1.0 (nur LOINC-LA-Codes); effective[x] 1..1,
-    subject.reference 1..1. Grenze: Status bezieht sich auf Tabakrauchen allgemein, nicht auf Zigaretten;
-    der Zigarettenbezug steht in constraints_de bzw. instruction_de und optional im SNOMED-Zusatz-Coding.
-    ISiK ist für Krankenhäuser verpflichtend und wird im ambulanten Screening nur nachgenutzt.'
+    Pattern 72166-2 „Tobacco smoking status“ (Pflicht), code.coding:snomed-ct Pattern 77176002 (optional);
+    valueCodeableConcept 1..1 required an ISiK current-smoking-status-uv-ips 1.1.0 (nur LOINC-LA-Codes);
+    effective[x] 1..1, subject.reference 1..1. Grenze: Status bezieht sich auf Tabakrauchen allgemein,
+    nicht auf Zigaretten; der Zigarettenbezug steht in constraints_de bzw. instruction_de und optional
+    im SNOMED-Zusatz-Coding. ISiK ist für Krankenhäuser verpflichtend und wird im ambulanten Screening
+    nur nachgenutzt.'
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-kardio/StructureDefinition/mii-pr-kardio-observation-rauchen
   resource: Observation
@@ -104,8 +107,8 @@ standard_mappings:
   profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-tobaccouse-uv-ips
   resource: Observation
   path: Observation.valueCodeableConcept
-  notes: HL7 IPS hl7.fhir.uv.ips#2.0.1, stabil; internationales Ziel. code Pattern 72166-2, effective[x]
-    nur dateTime 1..1, valueCodeableConcept preferred an das SNOMED-ValueSet http://hl7.org/fhir/uv/ips/ValueSet/current-smoking-status-uv-ips;
+  notes: HL7 IPS hl7.fhir.uv.ips#2.0.1, stabil; internationales Ziel. code Pattern 72166-2 „Tobacco smoking
+    status“, effective[x] nur dateTime 1..1, valueCodeableConcept preferred an das SNOMED-ValueSet http://hl7.org/fhir/uv/ips/ValueSet/current-smoking-status-uv-ips;
     component 0..0. Übertragung von ISiK nach IPS braucht eine ConceptMap LOINC-LA nach SNOMED; die SNOMED-Mapping-Werte
     des Elements decken diese ab.
 - standard: openehr-archetype
@@ -122,8 +125,8 @@ standard_mappings:
   resource: Observation
   path: Observation.valueCodeableConcept
   notes: hl7.fhir.us.core#9.0.0, stabil; nur US-Referenzmuster, kein Zielprofil. code und valueCodeableConcept
-    extensible an VSAC-ValueSets (Inhalt nicht im Paket); Invariante us-core-24 verlangt für 72166-2 ein
-    valueCodeableConcept.
+    extensible an VSAC-ValueSets (Inhalt nicht im Paket); Invariante us-core-24 verlangt für 72166-2 „Tobacco
+    smoking status“ ein valueCodeableConcept.
 care_process:
   trigger: jede Anspruchsprüfung (vor jeder Runde) und Folgekontakte; steuert Unterbrechungsregel und
     Entwöhnungsangebot
@@ -136,7 +139,6 @@ evidence:
     section: § 37 Abs. 1
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: Personen mit erhöhtem Lungenkrebsrisiko aufgrund von derzeitigem oder ehemaligem starken Zigarettenkonsum
     accessed: '2026-10-14'
     locator: docs/screening/quellen.json#Q02
   - source: G-BA KFE-RL
@@ -145,8 +147,6 @@ evidence:
     section: § 37 Abs. 1 (Zielbestimmung)
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: Ziel der Früherkennungsuntersuchung auf Lungenkrebs ist die frühzeitige Entdeckung von Lungenkarzinomen
-      bei Personen mit erhöhtem Lungenkrebsrisiko aufgrund von derzeitigem oder ehemaligem starken Zigarettenkonsum
     accessed: '2026-10-14'
     locator: docs/screening/quellen.json#Q02
   - source: andere
@@ -156,7 +156,6 @@ evidence:
     section: Abschn. 2.1, S. 3
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: wobei der Zigarettenkonsum noch andauert oder vor weniger als 10 Jahren beendet wurde
     accessed: '2026-10-14'
     locator: docs/screening/quellen.json#Q03
   - source: G-BA KFE-RL
@@ -165,7 +164,6 @@ evidence:
     section: S. 4
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: Sie rauchen aktuell oder haben früher stark geraucht
     accessed: '2026-10-14'
     locator: docs/screening/quellen.json#Q04
 iso13972_metadata:
@@ -232,21 +230,23 @@ issues:
   Operative Norm: KFE-RL § 38 Abs. 1 i. V. m. LuKrFrühErkV § 2 Abs. 1 Nr. 3 Buchst. a und § 1 Abs. 2;
   KFE-RL § 37 Abs. 1 ist Zielbestimmung.'
 - 'Umsetzung: Spezialisierung von smokingStatus (followup). Als Phasen-Pendant mit specializes mihub.lung.followup.smokingStatus.v0.1
-  anlegen (Präzedenz ecogPerformanceStatusSurveillance). Werte an die LOINC-Antwortliste LL2201-3 binden
-  (ISiKRaucherStatus: required), SNOMED CT nur als Mapping. E-Zigarette und Passivrauch nicht im Status
-  führen, sondern in otherTobaccoNicotineProductUse bzw. einem Expositionselement. Klarstellen, dass für
-  Anspruch und Unterbrechungsregel der Zigarettenstatus zählt (nur Zigaretten, TrG S. 17). Das nicht existierende
-  MII-Mapping (…/modul-person/StructureDefinition/Raucher) nicht übernehmen und in smokingStatus korrigieren.'
+  anlegen (Präzedenz ecogPerformanceStatusSurveillance). Werte an die LOINC-Antwortliste LL2201-3 „Smoking
+  Status - HL7 Value Set“ binden (ISiKRaucherStatus: required), SNOMED CT nur als Mapping. E-Zigarette
+  und Passivrauch nicht im Status führen, sondern in otherTobaccoNicotineProductUse bzw. einem Expositionselement.
+  Klarstellen, dass für Anspruch und Unterbrechungsregel der Zigarettenstatus zählt (nur Zigaretten, TrG
+  S. 17). Das nicht existierende MII-Mapping (…/modul-person/StructureDefinition/Raucher) nicht übernehmen
+  und in smokingStatus korrigieren.'
 - Vor der Aufnahme ist mit check-duplicate-data-element gegen follow-up/smokingStatus zu prüfen, ob das
   Element als Phasen-Pendant (related_elements specializes) oder durch Wiederverwendung des Bestands abgebildet
   wird.
-- LOINC 72166-2 und das ISiK-ValueSet beschreiben Tabakrauchen allgemein; für Anspruchsprüfung und Unterbrechungsregel
-  zählt nach KFE-RL und Tragenden Gründen nur der Zigarettenkonsum. Zu entscheiden ist, ob der Zigarettenbezug
-  über SNOMED-Zusatz-Codings (65568007, 281018007, 230059006) oder über eine eigene Teilangabe dokumentiert
-  wird.
-- Der Ausschluss von LA18981-3 und LA18982-1 aus dem required-ValueSet erfordert eine lokale Profilregel
-  oder Erfassungsanweisung.
-- Für 'unbekannt, ob je geraucht' (LA18980-5) gibt es in SNOMED CT nur das ungefähre Mapping 266927001.
+- LOINC 72166-2 „Tobacco smoking status“ und das ISiK-ValueSet beschreiben Tabakrauchen allgemein; für
+  Anspruchsprüfung und Unterbrechungsregel zählt nach KFE-RL und Tragenden Gründen nur der Zigarettenkonsum.
+  Zu entscheiden ist, ob der Zigarettenbezug über SNOMED-Zusatz-Codings (65568007, 281018007, 230059006)
+  oder über eine eigene Teilangabe dokumentiert wird.
+- Der Ausschluss von LA18981-3 „Heavy tobacco smoker“ und LA18982-1 „Light tobacco smoker“ aus dem required-ValueSet
+  erfordert eine lokale Profilregel oder Erfassungsanweisung.
+- Für 'unbekannt, ob je geraucht' (LA18980-5 „Unknown if ever smoked“) gibt es in SNOMED CT nur das ungefähre
+  Mapping 266927001.
 - Ein stabiles MII-KDS-Profil zum Rauchen gibt es nicht, nur das Kardiologie-Ballot 2027; KBV-Basis, KBV
   MIO, gematik ePA und MII Soziodemographie haben kein Raucherprofil.
 related_elements:

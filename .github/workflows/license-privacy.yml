@@ -1,0 +1,21 @@
+name: License and privacy check
+
+# Fails on errors (third-party e-mail addresses, third-party quotes, MedDRA, missing notices).
+# Warnings are printed; reviewed ones are listed in .github/license-privacy-baseline.json.
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  license-privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install --quiet pyyaml openpyxl
+      - name: Check licences, quotes and personal data
+        run: python scripts/check-license-privacy.py

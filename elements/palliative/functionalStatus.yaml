@@ -35,20 +35,21 @@ value_set:
     display: Barthel Index of Activities of Daily Living score
   - system: icf
     code: d4
-    display: Mobilität (Aktivität & Partizipation)
+    display: Mobilität
   - system: icf
     code: d5
-    display: Selbstversorgung (Aktivität & Partizipation)
+    display: Selbstversorgung
   - system: loinc
     code: 96761-2
     display: Total score Barthel Index
   notes: 'AKPS (Australia-modified Karnofsky Performance Status; Abernethy et al. 2005, revidierte Skala
     für die Palliativversorgung, S3-LL Palliativmedizin 3.0, Tab. 6): kein LOINC-/SNOMED-CT-Code auf dem
-    MII TermServ (Stand 2026-10-14). AKPS-Werte nicht mit den KPS-Codes (SNOMED CT 761869008, LOINC 89243-0)
-    kodieren – diese bezeichnen die Original-Karnofsky-Skala (S3-LL Lungenkarzinom 5.1, Kap. 6.2/Tab.
-    19; OCP Lung Step 3.3). ADL-Index nach Katz: Instrumentkonzept SNOMED CT 273547007. ICF am MII TermServ
-    vorhanden (BfArM-ICF 2005, Code per $lookup bestätigt, ohne Anzeigetext; Stand 2026-12-20), nicht
-    auf tx.fhir.de; an tx.fhir.org ICF 2017a (nur englisch); deutsche Bezeichnung gemäß ICF-Browser.'
+    MII TermServ (Stand 2026-10-14). AKPS-Werte nicht mit den KPS-Codes (SNOMED CT 761869008, LOINC 89243-0
+    „Karnofsky Performance Status score“) kodieren – diese bezeichnen die Original-Karnofsky-Skala (S3-LL
+    Lungenkarzinom 5.1, Kap. 6.2/Tab. 19; OCP Lung Step 3.3). ADL-Index nach Katz: Instrumentkonzept SNOMED
+    CT 273547007. ICF am MII TermServ vorhanden (BfArM-ICF 2005, Code per $lookup bestätigt, ohne Anzeigetext;
+    Stand 2026-12-20), nicht auf tx.fhir.de; an tx.fhir.org ICF 2017a (nur englisch); deutsche Bezeichnung
+    gemäß ICF-Browser.'
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -66,41 +67,45 @@ standard_mappings:
   path: 'Observation.valueCodeableConcept.coding:obds (CodeSystem https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-allgemeiner-leistungszustand-ecog:
     0, 1, 2, 3, 4, U)'
   notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Allgemeiner_Leistungszustand_ECOG); nur für das Instrument
-    ECOG. Observation.code: coding:snomed 1..1 Pattern 423740007 und coding:loinc Pattern 89262-0, also
-    zwei Codings des Elements. value[x] 1..1 nur CodeableConcept; coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-ecog,
-    optional coding:loinc (ConceptMap mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc).'
+    ECOG. Observation.code: coding:snomed 1..1 Pattern 423740007 und coding:loinc Pattern 89262-0 „ECOG
+    Performance Status [Interpretation]“, also zwei Codings des Elements. value[x] 1..1 nur CodeableConcept;
+    coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-ecog, optional coding:loinc (ConceptMap
+    mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc).'
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-allgemeiner-leistungszustand-karnofsky
   resource: Observation
   path: 'Observation.valueCodeableConcept.coding:obds (CodeSystem https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/CodeSystem/mii-cs-onko-allgemeiner-leistungszustand-karnofsky:
     100% bis 0% in Zehnerschritten)'
   notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Allgemeiner_Leistungszustand_Karnofsky); nur für den
-    Karnofsky-Index. Observation.code: coding:snomed 1..1 Pattern 761869008 und coding:loinc Pattern 89243-0,
-    also zwei Codings des Elements. value[x] 1..1 nur CodeableConcept; coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-karnofsky,
-    optional coding:loinc (ConceptMap mii-cm-onko-allgemeiner-leistungszustand-karnofsky-loinc). Das CodeSystem
-    enthält auch 0%, das oBDS-XSD 3.1.0 nur 10% bis 100%. Nicht für AKPS-Werte verwenden (siehe value_set.notes).'
+    Karnofsky-Index. Observation.code: coding:snomed 1..1 Pattern 761869008 und coding:loinc Pattern 89243-0
+    „Karnofsky Performance Status score“, also zwei Codings des Elements. value[x] 1..1 nur CodeableConcept;
+    coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-karnofsky, optional coding:loinc
+    (ConceptMap mii-cm-onko-allgemeiner-leistungszustand-karnofsky-loinc). Das CodeSystem enthält auch
+    0%, das oBDS-XSD 3.1.0 nur 10% bis 100%. Nicht für AKPS-Werte verwenden (siehe value_set.notes).'
 - standard: kbv-mio
   profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ULB_Observation_Total_Barthel_Index
   resource: Observation
   path: Observation.valueQuantity.value (0..100); Observation.hasMember -> 10 Barthel-Einzelitems
   notes: 'KBV PIO Überleitungsbogen 1.0.0 (kbv.mio.ueberleitungsbogen); nur für den Barthel-Index. Observation.code
-    mit genau zwei Codings: SNOMED 725594005 und LOINC 96761-2, beide im Element vorhanden. valueQuantity
-    1..1 mit Wert 0 bis 100; unit, system und code sind verboten (max 0). hasMember 10..10: Das Profil
-    verlangt alle zehn Einzelitems (Mobilität, Transfer, Toilettenbenutzung, Harn- und Stuhlkontrolle,
-    Treppensteigen, An-/Auskleiden, Essen, Baden, Körperpflege); ein Gesamtwert allein erfüllt es nicht.'
+    mit genau zwei Codings: SNOMED 725594005 und LOINC 96761-2 „Total score Barthel Index“, beide im Element
+    vorhanden. valueQuantity 1..1 mit Wert 0 bis 100; unit, system und code sind verboten (max 0). hasMember
+    10..10: Das Profil verlangt alle zehn Einzelitems (Mobilität, Transfer, Toilettenbenutzung, Harn-
+    und Stuhlkontrolle, Treppensteigen, An-/Auskleiden, Essen, Baden, Körperpflege); ein Gesamtwert allein
+    erfüllt es nicht.'
 - standard: mcode
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-ecog-performance-status
   resource: Observation
   path: Observation.valueInteger
   notes: mCODE STU4 (4.0.0); nur für das Instrument ECOG. Observation.code Pattern LOINC 89247-1 (ECOG
     Performance Status score), nicht das im Element geführte 89262-0 (ECOG Performance Status [Interpretation]).
-    Wert als valueInteger; Observation.interpretation ist REQUIRED an die LOINC-Antwortliste LL529-9 gebunden.
+    Wert als valueInteger; Observation.interpretation ist REQUIRED an die LOINC-Antwortliste LL529-9 „ECOG_Performance
+    status“ gebunden.
 - standard: mcode
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-karnofsky-performance-status
   resource: Observation
   path: Observation.valueInteger
-  notes: mCODE STU4 (4.0.0); nur für den Karnofsky-Index. Observation.code Pattern LOINC 89243-0, im Element
-    vorhanden. Wert als valueInteger (0 bis 100 in Zehnerschritten).
+  notes: mCODE STU4 (4.0.0); nur für den Karnofsky-Index. Observation.code Pattern LOINC 89243-0 „Karnofsky
+    Performance Status score“, im Element vorhanden. Wert als valueInteger (0 bis 100 in Zehnerschritten).
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
   resource: Observation
@@ -108,7 +113,7 @@ standard_mappings:
   notes: 'FHIR R4 (4.0.1). Auffangziel für die Instrumente ohne Profil: AKPS (kein Profil und kein LOINC-/SNOMED-Code;
     Suche „Australia-modified Karnofsky“ in SNOMED CT International 20260701 ohne Treffer) und ADL-Index
     nach Katz. Im HL7 International Patient Summary 2.0.1 gehört der Funktionsstatus in Composition.section:sectionFunctionalStatus
-    (LOINC 47420-5; entry Condition, ClinicalImpression oder DocumentReference).'
+    (LOINC 47420-5 „Functional Status Assessment Note“; entry Condition, ClinicalImpression oder DocumentReference).'
 care_process:
   trigger: bei jeder Visite
   frequency_pattern: per-encounter
@@ -122,9 +127,6 @@ evidence:
       Tab. 6 Zeile 3 Funktionsstatus (AKPS, ECOG, ADL, Barthel-Index)'
     recommendation_grade: EK
     evidence_level: n/a
-    quote: Bei Patient:innen mit einer nicht-heilbaren Krebserkrankung soll die Komplexität … der Situation
-      durch die Patienten- und Angehörigenbedürfnisse, den Funktionsstatus d. Patient:in und die Krankheitsphase
-      eingeschätzt werden. … z.B. Australian-modified Karnofsky-Performance Status (AKPS)
     accessed: '2026-10-15'
     locator: Kap. 5.3, Empf. 5.4 (S. 55); Tab. 6 Zeile 3 (S. 56)
   - source: S3-LL Lungenkarzinom
@@ -135,9 +137,6 @@ evidence:
       als Auswahlkriterium)'
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: Der Allgemeinzustand eines Patienten und seine Leistungsfähigkeit kann anhand des Karnofsky-Index
-      und des ECOG/WHO Performance Status quantifiziert werden … sowie Alter, Ko-Morbiditäten und der
-      Allgemeinzustand (nach Karnofsky oder ECOG).
     accessed: '2026-10-15'
     locator: Kap. 6.2 (S. 113) mit Verweis auf Tab. 19 (S. 114); Kap. 8.6.3.1 (S. 311)
 iso13972_metadata:
@@ -179,9 +178,15 @@ provenance:
       Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
       (Tiefenprüfung): generalizes ecogPerformanceStatus und ecogPerformanceStatusSurveillance ergänzt;
       Beleg im offenen Punkt auf MII KDS Onkologie 2026.0.3; ICF-Hinweis auf tx.fhir.org aktualisiert;
-      ICF-Hinweis berichtigt (ICF liegt am MII TermServ vor, Validierung gegen Primärquellen)'
+      ICF-Hinweis berichtigt (ICF liegt am MII TermServ vor, Validierung gegen Primärquellen); 2026-12-20:
+      Lizenzprüfung der Terminologien: ICF d4/d5: Anzeigetexte auf die amtlichen Titel „Mobilität“ und
+      „Selbstversorgung“ gesetzt (Zusatz „(Aktivität & Partizipation)“ entfernt); offizielle LOINC-Namen
+      zu 9 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); Antworttexte
+      zu den LOINC-Antwortcodes bzw. -listen LL529-9 ergänzt (docs/audit-log.md §22.9).; 2026-12-21: wörtliche
+      Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und
+      Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -223,15 +228,24 @@ provenance:
     scope: related_elements, issues, value_set.notes
     result: 2 Beziehungen ergänzt, offener Punkt und ICF-Hinweis aktualisiert; ICF-Hinweis berichtigt
     report: docs/audit-log.md §21
+  - date: '2026-12-20'
+    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
+      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+    scope: value_set.codings; Hinweis-, Mapping- und Prüftexte
+    result: 'ICF d4/d5: Anzeigetexte auf die amtlichen Titel „Mobilität“ und „Selbstversorgung“ gesetzt
+      (Zusatz „(Aktivität & Partizipation)“ entfernt); offizielle LOINC-Namen zu 9 LOINC-Code(s) in Hinweis-,
+      Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
 - 'ICF d4 ''Mobilität'' und d5 ''Selbstversorgung'' (Kapitelebene) sind Funktionsdomänen der ICF, keine
   Messgrößen des Funktionsstatus (AKPS/ECOG/Barthel). Rolle klären (z. B. nur als Domänenhinweis in notes;
   S3-LL Palliativmedizin 3.0, Tab. 6 nennt ''Selbstversorgung'' als Aspekt des Funktionsstatus) oder die
   Codes entfernen. Zugleich Datentyp und Wertebereich klären: Die übrigen Codings sind Beobachtungscodes
   (Observation.code-Kandidaten), ein Wertebereich fehlt. MII KDS Onkologie 2026.0.3 modelliert ECOG (SNOMED
-  CT 423740007, LOINC 89262-0) und Karnofsky (SNOMED CT 761869008, LOINC 89243-0) mit Observation.value[x]
-  CodeableConcept (oBDS-Codes 0–4/U bzw. 100 %–0 %, zusätzlich LOINC-Antwortcodes); der Barthel-Index
-  (LOINC 96761-2, Skalentyp Qn) ist ein numerischer Score, für AKPS gibt es keinen Code. Optionen: instrumentspezifische
+  CT 423740007, LOINC 89262-0 „ECOG Performance Status [Interpretation]“) und Karnofsky (SNOMED CT 761869008,
+  LOINC 89243-0 „Karnofsky Performance Status score“) mit Observation.value[x] CodeableConcept (oBDS-Codes
+  0–4/U bzw. 100 %–0 %, zusätzlich LOINC-Antwortcodes); der Barthel-Index (LOINC 96761-2 „Total score
+  Barthel Index“, Skalentyp Qn) ist ein numerischer Score, für AKPS gibt es keinen Code. Optionen: instrumentspezifische
   Elemente oder ein Instrument-/Score-Paar (analog caregiverBurden/caregiverBurdenScore); gemeinsam mit
   ecogPerformanceStatus und ecogPerformanceStatusSurveillance (integer + LOINC 89262-0, ordinal) zentral
   entscheiden.'

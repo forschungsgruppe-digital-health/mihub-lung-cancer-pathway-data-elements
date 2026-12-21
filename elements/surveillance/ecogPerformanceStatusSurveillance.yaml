@@ -39,23 +39,26 @@ standard_mappings:
   notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Allgemeiner_Leistungszustand_ECOG). value[x] 1..1 nur
     CodeableConcept, valueInteger ist unzulässig; coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-ecog;
     optional coding:loinc (MII-ConceptMap mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc, dort mit
-    falschen Prüfziffern: LA9622-2 bis LA9626-3 statt LA9622-7 bis LA9626-8; U ohne Entsprechung). Observation.code:
-    coding:snomed 1..1 Pattern 423740007 und coding:loinc Pattern 89262-0, also die beiden Codings des
-    Elements. Transformation: Integerwert n → Code ''n''. Gleiches Ziel wie das generalisierende Element
-    ecogPerformanceStatus; der Erhebungszeitpunkt (vor jedem Zyklus) steht in Observation.effective[x].'
+    falschen Prüfziffern: LA9622-2 bis LA9626-3 statt LA9622-7 „Fully active, able to carry on all pre-disease
+    performance without restriction“ bis LA9626-8 „Completely disabled. Cannot carry on any selfcare.
+    Totally confined to bed or chair“; U ohne Entsprechung). Observation.code: coding:snomed 1..1 Pattern
+    423740007 und coding:loinc Pattern 89262-0 „ECOG Performance Status [Interpretation]“, also die beiden
+    Codings des Elements. Transformation: Integerwert n → Code ''n''. Gleiches Ziel wie das generalisierende
+    Element ecogPerformanceStatus; der Erhebungszeitpunkt (vor jedem Zyklus) steht in Observation.effective[x].'
 - standard: mcode
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-ecog-performance-status
   resource: Observation (ECOGPerformanceStatus)
   path: Observation.valueInteger
-  notes: mCODE STU4 (4.0.0). Observation.code = LOINC 89247-1 (Pattern), nicht 89262-0 wie im Element;
-    value[x] ist valueInteger und passt zum datatype integer. Observation.interpretation ist REQUIRED
-    an die LOINC-Antwortliste LL529-9 gebunden.
+  notes: mCODE STU4 (4.0.0). Observation.code = LOINC 89247-1 „ECOG Performance Status score“ (Pattern),
+    nicht 89262-0 „ECOG Performance Status [Interpretation]“ wie im Element; value[x] ist valueInteger
+    und passt zum datatype integer. Observation.interpretation ist REQUIRED an die LOINC-Antwortliste
+    LL529-9 „ECOG_Performance status“ gebunden.
 instruction_de: 0 = uneingeschränkt aktiv; 1 = mäßig eingeschränkt, nicht bettlägerig; 2 = arbeitsunfähig,
   meist selbstständig, weniger als 50 % bettlägerig; 3 = weitgehend unfähig, sich selbst zu versorgen,
   mehr als 50 % bettlägerig; 4 = völlig pflegebedürftig, 100 % bettlägerig. Höher = schlechter (S3-LL
   Lungenkarzinom 5.1, Tab. 19, S. 114).
 constraints_de: Wertebereich 0–4 (ECOG/WHO-Grad, S3-LL Lungenkarzinom 5.1, Tab. 19). Grad 5 (Tod; LOINC-Antwort
-  LA9627-6 „Dead“ in der Antwortliste LL529-9) wird nicht als Messwert erfasst.
+  LA9627-6 „Dead“ in der Antwortliste LL529-9 „ECOG_Performance status“) wird nicht als Messwert erfasst.
 care_process:
   trigger: vor jedem Therapiezyklus
   frequency_pattern: per-cycle
@@ -69,8 +72,6 @@ evidence:
       genannt)
     recommendation_grade: EK
     evidence_level: n/a
-    quote: Als Basis sind dabei Anamnese, körperliche Untersuchung, CT-Thorax/Abdomen/Becken und je nach
-      Beschwerdebild geeignete bildgebende Verfahren
     accessed: '2026-10-15'
     locator: Kap. 16.4, Empf. 16.9 (EK, geprüft 2026), S. 499
   - source: S3-LL Lungenkarzinom
@@ -82,7 +83,6 @@ evidence:
       nicht abgedeckt)'
     recommendation_grade: EK
     evidence_level: n/a
-    quote: Vor Einleitung der Therapie soll der ECOG Performance Status erhoben werden.
     accessed: '2026-10-15'
     locator: Kap. 8.6.1 Allgemeine Prinzipien (inkl. molek. Testung und Erhebung des Performance Status),
       Empf. 8.80 (EK, geprüft 2026, Starker Konsens), S. 288
@@ -90,14 +90,10 @@ evidence:
     version: 2nd ed. 2021 (Update 07/2025)
     url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
     section: 'Step 3.3 Performance status (Dokumentation mit etablierter Skala, z. B. ECOG/Karnofsky);
-      Step 3.6.1 Prehabilitation („performance status … should be frequently assessed“) — Step 3 Diagnosis,
-      staging and treatment planning: prätherapeutischer Kontext, allgemeiner und nicht surveillance-spezifischer
-      Grundsatz'
+      Step 3.6.1 Prehabilitation (Leistungsstatus häufig erheben) — Step 3 Diagnosis, staging and treatment
+      planning: prätherapeutischer Kontext, allgemeiner und nicht surveillance-spezifischer Grundsatz'
     recommendation_grade: n/a
     evidence_level: n/a
-    quote: Performance status should be measured and recorded using an established scale such as the Karnofsky
-      scale or the Eastern Cooperative Oncology Group (ECOG) scale. … Patient performance status is a
-      central factor in cancer care and should be frequently assessed.
     accessed: '2026-10-15'
     locator: Step 3.3 Performance status; Step 3.6.1 Prehabilitation
 iso13972_metadata:
@@ -141,9 +137,15 @@ provenance:
       DKG); 2026-12-20 (Tiefenprüfung): Definition um den Wertebereich (0–4) ergänzt; Ausfüllhilfe mit
       den Graden 0–4 nach S3 Tab. 19; Gegenrichtung der Beziehung ergänzt (specializes functionalStatus);
       Rollenbezeichnung vereinheitlicht (geschlechtsneutrale Form); standard_binding_status mapped erstmals
-      angegeben'
+      angegeben; 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 3 LOINC-Code(s)
+      in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); Antworttexte zu den LOINC-Antwortcodes
+      LA9622-7 „Fully active, able to carry on all pre-disease performance without restriction“ bis LA9626-8
+      „Completely disabled. Cannot carry on any selfcare. Totally confined to bed or chair“ und zur Antwortliste
+      LL529-9 ergänzt (docs/audit-log.md §22.8).; 2026-12-21: wörtliche Zitate aus fremden Quellen durch
+      die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche
+      Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19; docs/audit-log.md §21
+      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -191,6 +193,13 @@ provenance:
     result: Definition ergänzt, Ausfüllhilfe ergänzt; Gegenrichtung ergänzt; Rollenname vereinheitlicht;
       Bindungsstatus angegeben
     report: docs/audit-log.md §21
+  - date: '2026-12-20'
+    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
+      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 3 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 related_elements:
 - relation: specializes
   target: mihub.lung.followup.ecogPerformanceStatus.v0.1
