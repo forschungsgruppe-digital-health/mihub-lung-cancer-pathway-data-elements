@@ -1,25 +1,28 @@
 id: mihub.lung.primarycare.workIncapacityCertificate.v0.1
 uuid: 951e785b-2c72-54dc-8e14-3b93f587e601
+schema_version: '2.0'
 name: workIncapacityCertificate
 label_de: Arbeitsunfähigkeit (AU)
 definition_de: Zeitraum einer bescheinigten Arbeitsunfähigkeit (AU-Bescheinigung / eAU) im Zusammenhang
   mit der Tumorerkrankung oder -therapie.
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: administrativ
 datatype: Period
 cardinality: 0..*
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '160910001'
     display: Unfit for work
+    role: concept
   - system: kdl
     code: AD020101
-    display: Arbeitsunfähigkeitsbescheinigung
+    role: document-class
 standard_mappings:
 - standard: other
   profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_EAU_Condition_AU
@@ -30,38 +33,35 @@ standard_mappings:
     Die eAU ist kein MIO, daher standard other.
 care_process:
   trigger: bei Ausstellung / Verlängerung
-  frequency_pattern: ad-hoc
-  responsible_role: Hausärzt:in
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - gp
   data_flows:
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: capture
     sector: ambulant
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: read
     sector: stationaer
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-031 Arbeitsunfähigkeit (AU)
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-031
     quote: Arbeitsunfähigkeit (AU)
     accessed: '2026-10-15'
-  - source: AG LONKO / Survivorship
-    version: Empfehlungspapiere UAG Daten (17.06.2021) und UAG Versorgungsmodelle (18.06.2021), Nationaler
-      Krebsplan
-    url: https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/N/Nationaler_Krebsplan/Empfehlungspapier_UAG_Versorgungsmodelle_AG_LONKO_bf.pdf
+  - source: ag-lonko-uag-versorgungsmodelle-2021
     section: 'UAG Daten Kap. 4 Grundsätzlicher Datenbedarf (Wissenslücke (5) nachhaltige Wiederaufnahme
       der Erwerbstätigkeit; fehlende Angaben zur Wiederaufnahme der Erwerbstätigkeit) und Anhang Tab.
       A1 (Soziale Aspekte: „Rückkehr ins Erwerbsleben“, „Arbeitsausfall“, relevant u. a. für die Versorgung);
       UAG Versorgungsmodelle Kap. 2.2 Soziale und berufliche Situation und Kap. 2.3 Finanzielle Auswirkungen
       (langandauernde Arbeitsunfähigkeit, kein Krankengeld mehr nach 78 Wochen)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: UAG Daten Kap. 4, S. 8, und Anhang Tab. A1; UAG Versorgungsmodelle Kap. 2.3, S. 9
 iso13972_metadata:
@@ -80,9 +80,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-031; Wortlaut
@@ -92,53 +90,53 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung): überholten Hinweis „eAU lokal nicht verifiziert“
-      im offenen Punkt ersetzt; 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
-      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: überholten Hinweis „eAU lokal nicht verifiziert“ im offenen Punkt ersetzt'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32; docs/audit-log.md §33
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 3 Änderungen übernommen, 1 Vorschlag verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 1 Mapping-Operation
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 2 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: issues
     result: offener Punkt aktualisiert
-    report: docs/audit-log.md §21
 issues:
-- Der in definition_de geforderte Zusammenhang mit Tumorerkrankung bzw. -therapie ist mit datatype Period
-  nicht abbildbar. Die AU-begründende Diagnose (ICD-10-GM, z. B. C34.-) und die Unterscheidung Erst-/Folgebescheinigung
-  sollten als zugehörige Angaben modelliert werden. Zeitraum und Feststellungsdatum sind auf kbv.ita.eau
-  1.2.1 abgebildet (Mapping-Prüfung 2026-10-15); Diagnose und Erst-/Folgebescheinigung sind noch zuzuordnen.
+- id: I1
+  type: mapping
+  status: open
+  text: Der in definition_de geforderte Zusammenhang mit Tumorerkrankung bzw. -therapie ist mit datatype
+    Period nicht abbildbar. Die AU-begründende Diagnose (ICD-10-GM, z. B. C34.-) und die Unterscheidung
+    Erst-/Folgebescheinigung sollten als zugehörige Angaben modelliert werden. Zeitraum und Feststellungsdatum
+    sind auf kbv.ita.eau 1.2.1 abgebildet (Mapping-Prüfung 2026-10-15); Diagnose und Erst-/Folgebescheinigung
+    sind noch zuzuordnen.
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.rehabilitationMeasure.v0.1

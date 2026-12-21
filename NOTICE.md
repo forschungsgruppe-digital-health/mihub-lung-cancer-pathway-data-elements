@@ -242,8 +242,11 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
   > Medizinprodukte (BfArM) im Auftrag des Bundesministeriums für Gesundheit (BMG). Die Erstellung
   > bzw. der Druck erfolgt unter Verwendung der maschinenlesbaren Fassung des Bundesinstituts für
   > Arzneimittel und Medizinprodukte (BfArM).
-- **Im Katalog:** 11 Codes mit deutschen Begriffen, wortgleich mit der Online-Fassung des BfArM
+- **Im Katalog:** 11 Codes. Die deutschen Begriffe waren wortgleich mit der Online-Fassung des BfArM
   (geprüft 2026-12-20). Einen Ausgabestand nennt der Katalog nicht.
+  **Seit 2026-12-21 ohne Anzeigetexte:** Bis zur Antwort des BfArM stehen im Repository nur die Codes, in den
+  Elementen, Entwürfen, Excel-Mappen, Sichten und Berichten (Audit-Log §33; `scripts/check-license-privacy.py`
+  meldet einen Anzeigetext als Fehler). Die Bezeichnungen stehen in der Online-Fassung des BfArM und am MII TermServ.
 - **Bedingungen für die Weiterverwendung:** amtliches Werk nach § 5 Abs. 2 UrhG. Codes,
   Begriffe und Texte nicht ändern, Quelle angeben. Nach den Vorgaben der WHO ist die deutsche
   Ausgabe nur für den Einsatz innerhalb Deutschlands bestimmt. Keine Verwendung für Marketing
@@ -251,7 +254,7 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
 - **In Klärung:** Dieses Repository ist weltweit abrufbar. Ob der Hinweis auf die Verwendung in
   Deutschland genügt, ist offen. Offen ist auch, ob Teil V § 1 Nr. 4 d der Downloadbedingungen
   eine eigene Genehmigung verlangt; die Bestimmung knüpft Anwendungen akademischer Einrichtungen
-  an eine Genehmigung des BfArM. Bis zur Antwort bleiben die Einträge mit diesen Hinweisen stehen (Risikoabwägung: `docs/reviews/2026-12-20-lizenzpruefung.md` §9.7; Anfrage vorbereitet: `docs/reviews/2026-12-21-anfragen-rechteinhaber.md`).
+  an eine Genehmigung des BfArM. Bis zur Antwort stehen nur die Codes im Repository (Risikoabwägung: `docs/reviews/2026-12-20-lizenzpruefung.md` §9.7; Anfrage vorbereitet: `docs/reviews/2026-12-21-anfragen-rechteinhaber.md`).
 - **Quelle (gelesen 2026-11-28):** BfArM, Downloadbedingungen, Stand 2025-08-01, Teil V mit
   Anhang (Adresse wie bei ICD-10-GM).
 
@@ -272,14 +275,16 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
   > herausgegeben durch die Weltgesundheitsorganisation (WHO). Herausgegeben vom Bundesinstitut für
   > Arzneimittel und Medizinprodukte (BfArM). Die Erstellung bzw. der Druck erfolgt unter Verwendung
   > der maschinenlesbaren Fassung des Bundesinstituts für Arzneimittel und Medizinprodukte (BfArM).
-- **Im Katalog:** vier Codes mit amtlichem Titel: b280 „Schmerz“, b440 „Atmungsfunktionen“,
-  d4 „Mobilität“, d5 „Selbstversorgung“. Einen Ausgabestand nennt der Katalog nicht; die
+- **Im Katalog:** vier Codes (b280, b440, d4, d5). Einen Ausgabestand nennt der Katalog nicht; die
   Online-Fassung des BfArM ist die Version 2005.
+  **Seit 2026-12-21 ohne Anzeigetexte:** Bis zur Antwort des BfArM stehen im Repository nur die Codes, in den
+  Elementen, Entwürfen, Excel-Mappen, Sichten und Berichten (Audit-Log §33; `scripts/check-license-privacy.py`
+  meldet einen Anzeigetext als Fehler). Die Bezeichnungen stehen in der Online-Fassung des BfArM (Link unten).
 - **Bedingungen für die Weiterverwendung:** wie ICD-O-3. Zusätzlich ist die ICF so zu nutzen,
   wie die Klassifikation es beschreibt.
 - **In Klärung:** die weltweite Abrufbarkeit und die Frage der Genehmigung nach Teil VI § 1 Nr. 4 d
   (beides wie bei ICD-O-3). Drei Anzeigetexte, die vom amtlichen Titel abwichen, sind seit
-  2026-12-20 berichtigt (`dyspneaIntensityNrs`, `functionalStatus`; Audit-Log §22). Bis zur Antwort bleiben die Einträge mit diesen Hinweisen stehen (Risikoabwägung: `docs/reviews/2026-12-20-lizenzpruefung.md` §9.7; Anfrage vorbereitet: `docs/reviews/2026-12-21-anfragen-rechteinhaber.md`).
+  2026-12-20 berichtigt (`dyspneaIntensityNrs`, `functionalStatus`; Audit-Log §22). Bis zur Antwort stehen nur die Codes im Repository (Risikoabwägung: `docs/reviews/2026-12-20-lizenzpruefung.md` §9.7; Anfrage vorbereitet: `docs/reviews/2026-12-21-anfragen-rechteinhaber.md`).
 - **Quellen (gelesen 2026-11-28):**
   - BfArM, Downloadbedingungen, Stand 2025-08-01, Teil VI mit Anhang (Adresse wie bei
     ICD-10-GM)
@@ -313,11 +318,14 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
 
 - **Rechteinhaber:** DVMD e. V.
 - **Vermerk:** Klinische Dokumentenklassen-Liste (KDL) © DVMD e. V.
-- **Im Katalog:** KDL-Codes mit deutschen Bezeichnungen, wortgleich mit KDL 2026.0.0 (geprüft an
+- **Im Katalog:** KDL-Codes. Die deutschen Bezeichnungen waren wortgleich mit KDL 2026.0.0 (geprüft an
   tx.fhir.de, 2026-12-20; Vermerk dort: „2026 DVMD e.V.“).
+  **Seit 2026-12-21 ohne Anzeigetexte:** Bis zur Antwort des DVMD stehen im Repository nur die Codes, in den
+  Elementen, Entwürfen, Excel-Mappen, Sichten und Berichten (Audit-Log §33; `scripts/check-license-privacy.py`
+  meldet einen Anzeigetext als Fehler). Die Bezeichnungen stehen in der KDL des DVMD (Simplifier, Paket `dvmd.kdl.r4`) und an tx.fhir.de.
 - **In Klärung:** Veröffentlichte Lizenz- oder Nutzungsbedingungen wurden nicht gefunden (erneut
   gesucht am 2026-12-20: DVMD-Seite, Simplifier, Paket `dvmd.kdl.r4`, tx.fhir.de). Die Bedingungen
-  sind beim DVMD zu erfragen. Bis zur Antwort bleiben die Einträge mit diesen Hinweisen stehen (Risikoabwägung: `docs/reviews/2026-12-20-lizenzpruefung.md` §9.7; Anfrage vorbereitet: `docs/reviews/2026-12-21-anfragen-rechteinhaber.md`).
+  sind beim DVMD zu erfragen. Bis zur Antwort stehen nur die Codes im Repository (Risikoabwägung: `docs/reviews/2026-12-20-lizenzpruefung.md` §9.7; Anfrage vorbereitet: `docs/reviews/2026-12-21-anfragen-rechteinhaber.md`).
 - **Quelle (gelesen 2026-11-28):** KDL auf Simplifier: https://simplifier.net/kdl
 
 ### MedDRA
@@ -354,7 +362,7 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
 - **Rechteinhaber:** Regenstrief Institute, Inc.
 - **Vermerk:** Einheiten nach The Unified Code for Units of Measure (UCUM), Copyright ©
   Regenstrief Institute, Inc. All rights reserved. Licensed under the UCUM License.
-- **Im Katalog:** einzelne Einheiten im Feld `unit` (zum Beispiel `%`, `mg/d`, `kg/m2`,
+- **Im Katalog:** einzelne Einheiten im Feld `units` (zum Beispiel `%`, `mg/d`, `kg/m2`,
   `{score}`), nicht das vollständige Werk.
 - **Bedingungen für die Weiterverwendung:** kostenfrei nach der UCUM-Lizenz, Version 1.2 (Dezember
   2026). Keine Änderung, kein abgeleitetes Werk (Abschnitt 3(a)). Die Hinweispflicht der Lizenz gilt
@@ -444,7 +452,7 @@ Geblieben sind:
   Pflichtvermerke der Rechteinhaber (§ 1);
 - Zeitpläne aus Tabellen (z. B. Onkopedia NSCLC Tab. 12, SCLC Tab. 9) als eigene Darstellung der
   Termine, ohne Wortlaut der Tabelle;
-- der Wortlaut der eigenen MiHUB-Erhebungen (`quote` bei `source: Expert:innen-Erhebung MiHUB`,
+- der Wortlaut der eigenen MiHUB-Erhebungen (`quote` bei den Quellen `mihub-erhebung-…`,
   `docs/reviews/2026-10-13-erhebungen.md`); er steht unter CC BY 4.0.
 
 Die Regel für neue Beiträge steht in [`CONTRIBUTING.md`](CONTRIBUTING.md), Abschnitt „Zitate und

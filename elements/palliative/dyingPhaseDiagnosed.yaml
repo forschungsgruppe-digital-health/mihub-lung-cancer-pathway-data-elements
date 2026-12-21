@@ -1,5 +1,6 @@
 id: mihub.lung.palliative.dyingPhaseDiagnosed.v0.1
 uuid: 745ccd2c-b07e-5444-9993-522d9888ce68
+schema_version: '2.0'
 name: dyingPhaseDiagnosed
 label_de: Sterbephase diagnostiziert
 definition_de: Klinische Feststellung, dass die Sterbephase begonnen hat (letzte drei bis sieben Lebenstage;
@@ -13,12 +14,13 @@ category: versorgungskontext
 datatype: boolean
 cardinality: 0..*
 value_set:
-  binding_strength: preferred
+  concept_binding_strength: preferred
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '399069006'
     display: Dying process
+    role: concept
 standard_mappings:
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
@@ -33,36 +35,46 @@ standard_mappings:
     mCODE STU4. Die Re-Evaluation nach spätestens 72 h ergibt je Feststellung eine neue Observation.'
 care_process:
   trigger: klinisches Sterbephasen-Assessment
-  frequency_pattern: Re-Evaluation der Feststellung spätestens nach 72 h im multiprofessionellen Team
-    (S3-LL Palliativmedizin 3.0, Kap. 21.2)
-  responsible_role: Ärzt:in und Pflegefachperson unter Einbeziehung des multiprofessionellen Teams (Palliativ-Team
-    / Lead-Clinician); Dokumentation durch die verantwortliche Fachperson
+  frequency:
+    patterns:
+    - per-event
+    - scheduled
+    schedules:
+    - source: s3-palliativmedizin-3.0
+      section: Kap. 21.2
+      anchor: Feststellung der Sterbephase
+      at:
+      - PT72H
+      notes: Re-Evaluation im multiprofessionellen Team, spätestens nach 72 h
+  responsible_roles:
+  - physician
+  - nurse
+  - palliative-team
+  - lead-clinician
+  role_notes: Ärzt:in und Pflegefachperson unter Einbeziehung des multiprofessionellen Teams; Dokumentation
+    durch die verantwortliche Fachperson
 evidence:
   guideline_references:
-  - source: S3-LL Palliativmedizin
-    version: 3.0 (Juli 2026, AWMF 128-001OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+  - source: s3-palliativmedizin-3.0
     section: Kap. 21.2 Das Sterben diagnostizieren; Empf. 21.1 (Kriterien zur Einschätzung des Beginns
       der Sterbephase nach Ausschluss akut reversibler Ursachen)
     recommendation_grade: '0'
-    evidence_level: '4'
+    evidence_level:
+      value: '4'
+      scale: sign
     accessed: '2026-10-15'
     locator: Kap. 21.2, Empf. 21.1 (0, LoE 4, geprüft 2026), S. 536
-  - source: S3-LL Palliativmedizin
-    version: 3.0 (Juli 2026, AWMF 128-001OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+  - source: s3-palliativmedizin-3.0
     section: Kap. 21.2 Das Sterben diagnostizieren; Empf. 21.2 (Einschätzung durch Ärzt:innen und Pflegefachpersonen
       unter Einbeziehung eines multiprofessionellen Teams)
     recommendation_grade: B
-    evidence_level: '4'
+    evidence_level:
+      value: '4'
+      scale: sign
     accessed: '2026-10-15'
     locator: Kap. 21.2, Empf. 21.2 (B, LoE 4, modifiziert 2026), S. 536
-  - source: S3-LL Palliativmedizin
-    version: 3.0 (Juli 2026, AWMF 128-001OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+  - source: s3-palliativmedizin-3.0
     section: Kap. 5.3, Tab. 6 (Krankheitsphase d) sterbend (terminal))
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 5.3, Tab. 6, Krankheitsphase d), S. 56
 iso13972_metadata:
@@ -81,9 +93,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
   origin:
     type: erstbefuellung-leitlinien
     description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
@@ -94,84 +104,87 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-05-04'
-    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
     reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
   - version: 0.1.1
     date: '2026-10-15'
-    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      Abgleich 2026-11-25: offener Punkt aus Reviewer-Kommentar der Nachsorge-WG (2026-06-12) ergänzt;
-      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
-      (Tiefenprüfung): Kardinalität 0..1 → 0..* (wiederholte Erhebung); als schutzbedürftig markiert (erster
-      offener Punkt); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben
-      ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-25'
+      change: 'Abgleich: offener Punkt aus Reviewer-Kommentar der Nachsorge-WG (2026-06-12) ergänzt'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Kardinalität 0..1 → 0..* (wiederholte Erhebung); als schutzbedürftig markiert
+        (erster offener Punkt)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 9 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: keine Änderung nötig
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 1 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-25'
-    method: 'Abgleich der Erhebungsunterlagen (TU-Datashare): Reviewer-Kommentare der Nachsorge-WG (Word-Fassung)
-      abgeglichen, Texte von Entwurf und zwei Prüfern abgestimmt'
+  - run: 2026-11-25-audit-log-16-7
     scope: issues
     result: 1 Änderung(en) übernommen
-    report: docs/audit-log.md §16.7
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06a-mappings-palliativ
     scope: standard_mappings
     result: 1 ergänzt
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: cardinality, issues
     result: Kardinalität an die wiederholte Erhebung angeglichen; Schutzbedarf markiert
-    report: docs/audit-log.md §21
 issues:
-- Schutzbedürftige Information — restriktive Zugriffsrechte / Consent-Behandlung erforderlich. Die Zugriffsregeln
-  dürfen die Dokumentation für das interdisziplinäre Behandlungsteam nicht behindern (wie bei wishToDie).
-- 'Konsistenzregel mit illnessPhase festlegen: dyingPhaseDiagnosed = true ⇔ illnessPhase = ''dying'' (Tab.
-  6 d). Zu klären ist die führende Quelle bzw. Ableitungsrichtung: kriteriengestützte Feststellung nach
-  Kap. 21.2 vs. Phasen-Assessment nach Kap. 5.3.'
-- 'Reviewer-Kommentar der Nachsorge-WG (Word-Fassung der Phasen-Übersicht, 2026-06-12; von der WG in die
-  Erhebungsmappe übernommen, docs/reviews/2026-10-13-erhebungen.md#wg-de-047; docs/audit-log.md §16.7)
-  zur Phase Palliativversorgung: „Wie letztens diskutiert. Datenerhebung vs. Respekt vor dem Sterbenden“.
-  Ergebnis der erwähnten Diskussion und Reichweite (Sterbephase oder ganze Phase) sind nicht dokumentiert.
-  Offen ist, was nach Feststellung der Sterbephase noch erhoben wird: Viele Palliativ-Elemente sind per-encounter,
-  Hinweise zur Sterbephase gibt es nur vereinzelt (z. B. anxietyHadsScore, caregiverBurden); docs/methodology.md
-  §4.2 regelt sensible Elemente nur über Zugriff/Consent. Zu entscheiden: (a) Minimaldatensatz ab Feststellung
-  (z. B. dieses Element, illnessPhase, treatmentDecisionDocumentation, Symptome ggf. fremdeingeschätzt),
-  übrige Elemente aussetzen oder als „nicht erhoben“ kennzeichnen; (b) Grundsatz: nur dokumentieren, was
-  der Versorgung dient, keine Befragung Sterbender oder Angehöriger allein zu Dokumentationszwecken; (c)
-  Regel phasenweit in der Methodik festhalten. Gegen S3-LL Palliativmedizin 3.0 Kap. 21 zu prüfen.'
+- id: I1
+  type: privacy
+  status: open
+  text: Schutzbedürftige Information — restriktive Zugriffsrechte / Consent-Behandlung erforderlich. Die
+    Zugriffsregeln dürfen die Dokumentation für das interdisziplinäre Behandlungsteam nicht behindern
+    (wie bei wishToDie).
+- id: I2
+  type: scope
+  status: open
+  text: 'Konsistenzregel mit illnessPhase festlegen: dyingPhaseDiagnosed = true ⇔ illnessPhase = ''dying''
+    (Tab. 6 d). Zu klären ist die führende Quelle bzw. Ableitungsrichtung: kriteriengestützte Feststellung
+    nach Kap. 21.2 vs. Phasen-Assessment nach Kap. 5.3.'
+- id: I3
+  type: privacy
+  status: open
+  text: 'Reviewer-Kommentar der Nachsorge-WG (Word-Fassung der Phasen-Übersicht, 2026-06-12; von der WG
+    in die Erhebungsmappe übernommen, docs/reviews/2026-10-13-erhebungen.md#wg-de-047; docs/audit-log.md
+    §16.7) zur Phase Palliativversorgung: „Wie letztens diskutiert. Datenerhebung vs. Respekt vor dem
+    Sterbenden“. Ergebnis der erwähnten Diskussion und Reichweite (Sterbephase oder ganze Phase) sind
+    nicht dokumentiert. Offen ist, was nach Feststellung der Sterbephase noch erhoben wird: Viele Palliativ-Elemente
+    sind per-encounter, Hinweise zur Sterbephase gibt es nur vereinzelt (z. B. anxietyHadsScore, caregiverBurden);
+    docs/methodology.md §4.2 regelt sensible Elemente nur über Zugriff/Consent. Zu entscheiden: (a) Minimaldatensatz
+    ab Feststellung (z. B. dieses Element, illnessPhase, treatmentDecisionDocumentation, Symptome ggf.
+    fremdeingeschätzt), übrige Elemente aussetzen oder als „nicht erhoben“ kennzeichnen; (b) Grundsatz:
+    nur dokumentieren, was der Versorgung dient, keine Befragung Sterbender oder Angehöriger allein zu
+    Dokumentationszwecken; (c) Regel phasenweit in der Methodik festhalten. Gegen S3-LL Palliativmedizin
+    3.0 Kap. 21 zu prüfen.'
 related_elements:
 - relation: specializes
   target: mihub.lung.palliative.illnessPhase.v0.1

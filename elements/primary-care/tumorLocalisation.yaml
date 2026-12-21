@@ -1,11 +1,13 @@
 id: mihub.lung.primarycare.tumorLocalisation.v0.1
 uuid: f13a89ec-d5f2-5de8-b7cb-8af67c18beda
+schema_version: '2.0'
 name: tumorLocalisation
 label_de: Tumorlokalisation
 definition_de: Sitz des Primärtumors in der Lunge (Lappen/Bronchus; ICD-O-3-Topographie C34.0–C34.9).
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: diagnose
 datatype: CodeableConcept
 cardinality: 0..*
@@ -16,27 +18,29 @@ value_set:
   - system: snomed-ct
     code: '399687005'
     display: Anatomic location of primary malignant neoplasm
+    role: concept
   - system: icd-o-3
     code: C34.1
-    display: Lungenoberlappen
+    role: value
   - system: icd-o-3
     code: C34.2
-    display: Lungenmittellappen
+    role: value
   - system: icd-o-3
     code: C34.3
-    display: Lungenunterlappen
+    role: value
   - system: icd-o-3
     code: C34.0
-    display: Hauptbronchus
+    role: value
   - system: icd-o-3
     code: C34.8
-    display: Lunge, mehrere Teilbereiche überlappend
+    role: value
   - system: icd-o-3
     code: C34.9
-    display: Lunge o.n.A.
+    role: value
   - system: loinc
     code: 21855-2
     display: Primary site Cancer
+    role: concept
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -57,40 +61,41 @@ standard_mappings:
     SNOMED 399687005 und LOINC 21855-2 „Primary site Cancer“ werden nicht übertragen.
 care_process:
   trigger: Diagnosestellung (Radiologie/Pathologie); Übernahme in die Hausarztakte
-  frequency_pattern: once je Primärtumor (neue Angabe bei Zweittumor)
-  responsible_role: Radiolog:in / Patholog:in
+  frequency:
+    patterns:
+    - once
+    notes: je Primärtumor; neue Angabe bei Zweittumor
+  responsible_roles:
+  - radiologist
+  - pathologist
   data_flows:
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: capture
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
   - system: epa
-    actor_role: Patient:in
+    actor_roles:
+    - patient
     usage_type: read
     sector: sektorenuebergreifend
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-003 Lokalisation
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-003
     quote: Lokalisation … wo genau der Tumor in der Lunge liegt
     accessed: '2026-10-15'
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Kap. 19.2 Template Pathologiebefund-Resektionspräparat, Tab. 47 (Stand 03/2025), Makroskopie:
       Tumorlokalisation – anatomische Lokalisation im Resektat (z. B. zentral oder subpleural, Lungensegment);
       ergänzend Kap. 19.1 Template Pathologiebefund-Biopsie, Tab. 46 (Stand 03/2025), Makroskopie: Lokalisation
       der Bioptate (Angabe der einsendenden Stelle)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 19.2, Tab. 47 (Stand 03/2025), S. 515; Kap. 19.1, Tab. 46, S. 514
 iso13972_metadata:
@@ -109,9 +114,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-003; Wortlaut
@@ -121,74 +124,70 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026)
-      abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
-      vor); 2026-12-20 (Tiefenprüfung): frequency_pattern „once je Primärtumor (neue Angabe bei Zweittumor)“;
-      2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-,
-      Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden
-      Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne
-      inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-25'
+      change: 'Abgleich: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: frequency_pattern „once je Primärtumor (neue Angabe bei Zweittumor)“'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
+      docs/audit-log.md §32; docs/audit-log.md §33
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 3 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 2 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 8 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-25'
-    method: Aktualitätsprüfung der Primärquellen und Standards (Leitlinienprogramm Onkologie, Onkopedia,
-      AWMF/G-BA/RKI, basisdatensatz.de) und Abgleich mit neuen bzw. aktualisierten Quellen
+  - run: 2026-11-25-audit-log-16
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
-    report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: care_process.frequency_pattern
     result: Häufigkeit an Kardinalität 0..* angeglichen
-    report: docs/audit-log.md §21
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- 'Seitenlokalisation des Primärtumors (rechts/links; ggf. beidseitig/unbekannt) als eigene Teilangabe
-  bzw. Qualifier ergänzen: Die ICD-O-3-Topographie C34.x kodiert keine Seite, ‚Lungenoberlappen‘ allein
-  ist daher mehrdeutig. National wird die Seite getrennt geführt (oBDS-Seitenlokalisation; MII KDS Onkologie:
-  Condition.bodySite.coding:primaertumorSeitenlokalisation, CodeSystem mii-cs-onko-seitenlokalisation
-  L/R/B/M/U/T; SNOMED CT laut MII-ConceptMap L = 7771000 Left, R = 24028007 Right, B = 51440002 Right
-  and left). Nicht in die Topographie-Werteliste mischen. Klinische Zusatzrelevanz: Die Seite ist Bezugsgröße
-  für die Zuordnung weiterer Herde (getrennter Herd in einem anderen Lappen derselben Seite = T4, in einem
-  kontralateralen Lungenlappen = M1a; S3-LL Lungenkarzinom 5.1, Kap. 6.5.1.1.1 Tab. 21 und Kap. 6.5.1.1.4
-  Tab. 25).'
+- id: I1
+  type: mapping
+  status: open
+  text: 'Seitenlokalisation des Primärtumors (rechts/links; ggf. beidseitig/unbekannt) als eigene Teilangabe
+    bzw. Qualifier ergänzen: Die ICD-O-3-Topographie C34.x kodiert keine Seite, ‚Lungenoberlappen‘ allein
+    ist daher mehrdeutig. National wird die Seite getrennt geführt (oBDS-Seitenlokalisation; MII KDS Onkologie:
+    Condition.bodySite.coding:primaertumorSeitenlokalisation, CodeSystem mii-cs-onko-seitenlokalisation
+    L/R/B/M/U/T; SNOMED CT laut MII-ConceptMap L = 7771000 Left, R = 24028007 Right, B = 51440002 Right
+    and left). Nicht in die Topographie-Werteliste mischen. Klinische Zusatzrelevanz: Die Seite ist Bezugsgröße
+    für die Zuordnung weiterer Herde (getrennter Herd in einem anderen Lappen derselben Seite = T4, in
+    einem kontralateralen Lungenlappen = M1a; S3-LL Lungenkarzinom 5.1, Kap. 6.5.1.1.1 Tab. 21 und Kap.
+    6.5.1.1.4 Tab. 25).'
 related_elements:
 - relation: isPartOf
   target: mihub.lung.primarycare.cancerDiagnosis.v0.1

@@ -18,6 +18,9 @@ Zusätzlich zur Schema-Prüfung (Konsistenz über Dateien hinweg):
   - `related_elements[].target` ist die vollständige `id` eines existierenden Datenelements (keine Selbstreferenz)
   - Formate laut Schema (`date`, `uuid`) werden geprüft
   - `iso13972_metadata.language` enthält `en` nur, wenn die englischen Inhalte gepflegt sind
+  - Verweise auf die Verzeichnisse existieren (Schema 2.0): `guideline_references[].source` und
+    `care_process.frequency.schedules[].source` in registry/sources.yaml, `provenance.verification[].run` in
+    registry/verification-runs.yaml; `issues[].id` ist im Element eindeutig
   - Teil-Ganzes (`hasPart`/`isPartOf`) und Ober-/Unterbegriff (`generalizes`/`specializes`) stehen in
     beiden Elementen (docs/methodology.md §3.2); eine fehlende Gegenrichtung ist ein Fehler, außer bei den
     in RECIPROCITY_PENDING genannten, offen dokumentierten Fällen (dort nur ein Hinweis)
@@ -107,6 +110,36 @@ def load_doc(path: Path) -> dict | None:
     except (OSError, UnicodeDecodeError, yaml.YAMLError):
         return None
     return doc if isinstance(doc, dict) else None
+
+
+def registry_ids(name: str, key: str) -> set[str]:
+    """ids eines Verzeichnisses unter registry/ (leer, wenn die Datei fehlt)."""
+    fp = ROOT / "registry" / name
+    if not fp.exists():
+        return set()
+    return {str(x["id"]) for x in (yaml.safe_load(fp.read_text(encoding="utf-8")) or {}).get(key) or []}
+
+
+SOURCE_IDS = registry_ids("sources.yaml", "sources")
+RUN_IDS = registry_ids("verification-runs.yaml", "runs")
+
+
+def registry_errors(doc: dict) -> list[str]:
+    """Verweise auf registry/ und eindeutige issue-ids."""
+    errs: list[str] = []
+    for i, r in enumerate((doc.get("evidence") or {}).get("guideline_references") or []):
+        if r.get("source") not in SOURCE_IDS:
+            errs.append(f"evidence.guideline_references.{i}.source: '{r.get('source')}' fehlt in registry/sources.yaml")
+    for i, sc in enumerate(((doc.get("care_process") or {}).get("frequency") or {}).get("schedules") or []):
+        if sc.get("source") and sc["source"] not in SOURCE_IDS:
+            errs.append(f"care_process.frequency.schedules.{i}.source: '{sc['source']}' fehlt in registry/sources.yaml")
+    for i, v in enumerate((doc.get("provenance") or {}).get("verification") or []):
+        if v.get("run") not in RUN_IDS:
+            errs.append(f"provenance.verification.{i}.run: '{v.get('run')}' fehlt in registry/verification-runs.yaml")
+    ids = [x.get("id") for x in doc.get("issues") or [] if isinstance(x, dict)]
+    for d in sorted({x for x in ids if ids.count(x) > 1}):
+        errs.append(f"issues: id {d} mehrfach vergeben")
+    return errs
 
 
 def catalog_index() -> dict[str, dict]:
@@ -225,6 +258,7 @@ def _consistency_errors(path: Path, doc: dict | None, known_ids: set[str], en_fi
             errs.append(f"Dateiname '{path.name}' entspricht nicht name '{name}'")
         if phase and inside.parts[0] != PHASE_DIRS.get(phase, phase):
             errs.append(f"Ordner '{inside.parts[0]}' passt nicht zu phase '{phase}' (erwartet '{PHASE_DIRS.get(phase, phase)}')")
+    errs.extend(registry_errors(doc))
     for i, r in enumerate(doc.get("related_elements") or []):
         t = str((r or {}).get("target", ""))
         if t == eid:

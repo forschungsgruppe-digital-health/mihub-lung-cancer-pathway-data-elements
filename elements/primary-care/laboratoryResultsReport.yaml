@@ -1,28 +1,34 @@
 id: mihub.lung.primarycare.laboratoryResultsReport.v0.1
 uuid: d199bb2b-c0a8-5054-b7e3-08144768b721
+schema_version: '2.0'
 name: laboratoryResultsReport
 label_de: Laborbefund (inkl. Auffälligkeiten)
 definition_de: Laborwerte aus hausärztlicher Diagnostik bei Symptomen oder aus Kontrollen in der Nachsorge,
   inkl. markierter Auffälligkeiten; Tumormarker nur, wenn onkologisch veranlasst.
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: laborbefund
 datatype: Reference
 cardinality: 0..*
+reference_targets:
+- DiagnosticReport
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: loinc
     code: 11502-2
     display: Laboratory report
+    role: document-class
   - system: snomed-ct
     code: '4241000179101'
     display: Laboratory report
+    role: document-class
   - system: kdl
     code: LB120107
-    display: Laborbefund
+    role: document-class
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/DiagnosticReportLab
@@ -38,60 +44,52 @@ constraints_de: 'Keine routinemäßige Bestimmung von Serum-Tumormarkern in der 
   (Kap. 6.2, S. 113, Hintergrundtext ohne Empfehlungsgrad). Tumormarker nur bei onkologischer Veranlassung.'
 care_process:
   trigger: bei Symptomen; Kontrollen nach Maßgabe der Onkologie
-  frequency_pattern: ad-hoc
-  responsible_role: Hausärzt:in / Onkolog:in
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - gp
+  - oncologist
   data_flows:
   - system: lis-patho
-    actor_role: Labor
+    actor_roles:
+    - laboratory
     usage_type: capture
     sector: ambulant
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: read
     sector: stationaer
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-014 Laborwerte / DE-015 Auffälligkeiten der Werte
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: 'docs/reviews/2026-10-13-erhebungen.md#amed-de-014 (weitere Zeilen: DE-015)'
     quote: Laborwerte … Hausarzt bei Symptomen, Kontrollen in Nachsorge; Tumormarker … Auffälligkeiten
       der Werte
     accessed: '2026-10-15'
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Tab. 44 (Laborparameter: „Nach Maßgabe des Behandlers“); Kap. 16.3.4 (Hintergrundtext ohne
       Empfehlungsbox: routinemäßige Bestimmung von Serummarkern in der Nachsorge nicht empfohlen; „Evidenzgrad
       1a“ bezieht sich auf Lit. [1878], kontroverse Bedeutung der Serummarker)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: S3-LL Lungenkarzinom 5.1, Tabelle 44 (S. 499); Kap. 16.3.4 Hintergrundtext (S. 496)
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Kap. 6.2 Anamnese, klinische Untersuchung, Laboruntersuchungen (Hintergrundtext, ohne Empfehlungsgrad):
       routinemäßige Bestimmung von Tumormarkern auch in der Rezidivdiagnostik nicht empfohlen'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-12-20'
     locator: Kap. 6.2 (Hintergrundtext), S. 113
-  - source: andere
-    version: Klein A-A et al. 2026, Die Onkologie 32(1):91–99 (online 02.12.2025), doi:10.1007/s00761-025-01867-1
-    url: https://doi.org/10.1007/s00761-025-01867-1
+  - source: klein-2026
     section: 'Klein et al. 2026 (LoTeCaS-GP, qualitative Studie; ungraduierte Empfehlungsliste zu onkologischen
       Abschlussberichten an Hausarztpraxen): Ergebnisse „Anamnese, Abschlussstatus und Epikrise“ (S. 95:
       Laborwerte tabellarisch inkl. Normwerten) und Abb. 2 (S. 95) bzw. Anhang 2, Dos – Relevante Informationen:
       aktuelle Diagnostik als Anhang, Laborwerte mit Normwerten'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Klein et al. 2026, Ergebnisse „Anamnese, Abschlussstatus und Epikrise“, S. 95; Anhang 2 (=
       Abb. 2), Dos › Relevante Informationen
@@ -111,9 +109,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-014, DE-015;
@@ -123,71 +119,69 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-20: constraints_de um Tumormarker in der Rezidivdiagnostik
-      ergänzt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung): specializes
-      laboratoryTestFollowUp durch hasPart ersetzt (Bericht umfasst die Einzeluntersuchung); Fundstelle
-      S3-LL Kap. 6.2, S. 113 aus laboratoryTestFollowUp übernommen; 2026-12-20: Lizenzprüfung der Terminologien:
-      offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
-      der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt,
-      Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: constraints_de um Tumormarker in der Rezidivdiagnostik ergänzt (Nachprüfung gegen S3, Onkopedia,
+        S3 Tabak und DKG)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: specializes laboratoryTestFollowUp durch hasPart ersetzt (Bericht umfasst
+        die Einzeluntersuchung); Fundstelle S3-LL Kap. 6.2, S. 113 aus laboratoryTestFollowUp übernommen'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
+      docs/audit-log.md §32; docs/audit-log.md §33
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 5 Änderungen übernommen, 1 Vorschlag verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 1 Mapping-Operation
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 3 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-12-20'
-    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+  - run: 2026-12-20-nachsorge-nachpruefung
     scope: constraints_de
     result: 1 Hinweis ergänzt
-    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: related_elements, evidence.guideline_references
     result: Beziehung berichtigt; Fundstelle für Kap. 6.2 ergänzt
-    report: docs/audit-log.md §21
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- 'DE-015 „Auffälligkeiten der Werte“ wurde als eigenes Freitext-Element der Hausärzt:in erhoben und ist
-  im Reference-Element nicht eigenständig abbildbar. Festzulegen ist: Laborflags über Observation.interpretation
-  und Referenzbereiche über Observation.referenceRange der referenzierten Laborwerte; die hausärztliche
-  Freitext-Bewertung über DiagnosticReport.conclusion bzw. Observation.note – oder als eigenes Text-/Annotation-Element.
-  Zielressource laut Mapping (Stand 2026-10-14): MII DiagnosticReportLab für den Befund, Einzelwerte als
-  ObservationLab.'
+- id: I1
+  type: mapping
+  status: open
+  text: 'DE-015 „Auffälligkeiten der Werte“ wurde als eigenes Freitext-Element der Hausärzt:in erhoben
+    und ist im Reference-Element nicht eigenständig abbildbar. Festzulegen ist: Laborflags über Observation.interpretation
+    und Referenzbereiche über Observation.referenceRange der referenzierten Laborwerte; die hausärztliche
+    Freitext-Bewertung über DiagnosticReport.conclusion bzw. Observation.note – oder als eigenes Text-/Annotation-Element.
+    Zielressource laut Mapping (Stand 2026-10-14): MII DiagnosticReportLab für den Befund, Einzelwerte
+    als ObservationLab.'
 related_elements:
 - relation: hasPart
   target: mihub.lung.followup.laboratoryTestFollowUp.v0.1

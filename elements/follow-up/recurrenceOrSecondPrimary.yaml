@@ -1,5 +1,6 @@
 id: mihub.lung.followup.recurrenceOrSecondPrimary.v0.1
 uuid: ee807a16-d683-55eb-af59-e08706857098
+schema_version: '2.0'
 name: recurrenceOrSecondPrimary
 label_de: Rezidiv oder Zweittumor
 definition_de: Detektion eines Lokalrezidivs, regionalen Rezidivs, einer Fernmetastasierung oder eines
@@ -19,18 +20,22 @@ value_set:
   - system: snomed-ct
     code: '1259237005'
     display: Recurrent malignant neoplasm
+    role: value
   - system: snomed-ct
     code: '314954002'
     display: Local recurrence of malignant neoplasm of lung
+    role: value
   - system: snomed-ct
     code: '399409002'
     display: Distant metastasis present
+    role: value
   - system: snomed-ct
     code: '878806005'
     display: Second primary cancer
+    role: value
   - system: kdl
     code: SD150103
-    display: Tumorkonferenzprotokoll
+    role: document-class
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-diagnose-primaertumor
@@ -84,79 +89,61 @@ instruction_de: 'Gleichzeitiges Lokalrezidiv und Fernmetastasierung als zwei Ein
   (DKG-Erhebungsbogen 10.6.1). Entität und Lokalisation eines Zweitkarzinoms erfasst cancerDiagnosis (primarycare).'
 care_process:
   trigger: Detektion in Nachsorge
-  frequency_pattern: ad-hoc
-  responsible_role: MDT (Tumorboard)
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - tumor-board
   data_flows:
   - system: kis
-    actor_role: Onkolog:in / Pneumolog:in
+    actor_roles:
+    - oncologist
+    - pulmonologist
     usage_type: capture
     sector: stationaer
   - system: tumordokumentation
-    actor_role: Tumordokumentar:in
+    actor_roles:
+    - tumor-documentalist
     usage_type: store
     sector: sektorenuebergreifend
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 16.1 (EK, geprüft 2026: Nachsorgeplan nach multimodaler Therapie Stadium I–IIIC/OMD);
       Empf. 16.2 (EK, geprüft 2026: Verlaufsplan bei systemischer Therapie Stadium IVA/IVB)'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-12-20'
     locator: Empf. 16.1 und 16.2 (EK, Starker Konsens, geprüft 2026), S. 492
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Kap. 16.1 (Hintergrund: Nachsorgeziel frühzeitige Diagnose von Rezidiv- oder Zweittumoren;
       Rezidivrisiko in den ersten 2 Jahren am höchsten, Anteil Zweitkarzinome steigt mit Abstand zur OP);
       Kap. 16.3.4 (IFCT: vermehrte Detektion von Zweittumoren nach 4–5 Jahren)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-12-20'
     locator: Kap. 16.1, S. 491; Kap. 16.3.4, S. 496
-  - source: Onkopedia NSCLC
-    version: Stand April 2025
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc
+  - source: onkopedia-nsclc-2025-04
     section: 'Kap. 8.1 (Nachsorgeziele: frühzeitige Diagnose eines Rezidivs und eines Zweittumors)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 8.1
-  - source: Onkopedia SCLC
-    version: Stand August 2026
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
+  - source: onkopedia-sclc-2026-08
     section: 'Kap. 10.2 (Nachsorgeziele: Rezidiv, Zweitneoplasie; Text nach Tab. 9: bei V. a. lokalisiertes
       oder lokal behandelbares Rezidiv weitere Bildgebung ggf. inkl. PET-CT und/oder histologische Sicherung);
       Kap. 6.1.2.1 (intrapulmonaler Zweittumor nach Resektion: auch andere Histologie bedenken, PET-CT
       und ggf. mediastinales Staging vor erneuter Resektion; Persistenz oder erneute lokale Progression
       des Primärtumors nach Chemo-Strahlentherapie: PET-CT, ggf. mediastinales Staging und MRT Schädel
       vor Resektion)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 6.1.2.1; Kap. 10.2 mit Text unter Tab. 9
-  - source: andere
-    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version K1, Stand 11.12.2026
-      (Auditjahr 2027)
-    url: https://www.onkozert.de/organ/lunge/
+  - source: dkg-eb-lunge-k1
     section: EB 10.6.1 Follow-up Status – Angaben (für alle Zentrumspatient:innen zu erheben)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-12-20'
     locator: EB 10.6.1
-  - source: andere
-    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version K1, Stand 11.12.2026
-      (Auditjahr 2027)
-    url: https://www.onkozert.de/organ/lunge/
+  - source: dkg-eb-lunge-k1
     section: EB 10.3.2 Selektionsmöglichkeiten des Tumordokumentationssystems (Fallliste)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-12-20'
     locator: EB 10.3.2
 iso13972_metadata:
@@ -175,9 +162,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
   origin:
     type: erstbefuellung-leitlinien
     description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
@@ -188,96 +173,94 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-05-04'
-    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
     reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
   - version: 0.1.1
     date: '2026-10-15'
-    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen; 2026-11-28: Sprachangabe
-      korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-20: Kardinalität von 0..1
-      auf 0..* gelockert (ein Eintrag je Ereignis mit Datum), Zweitkarzinom jeder Entität mit Verweis
-      auf cancerDiagnosis, S3-Fundstelle in Empfehlung und Hintergrund getrennt, DKG EB 10.6.1 und 10.3.2
-      ergänzt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung): ICD-10-GM
-      C34.9 aus value_set.codings entfernt (trennt Rezidiv und Zweitkarzinom nicht; bleibt Beispiel im
-      Mapping, ICD-Code aus cancerDiagnosis), offener Punkt angepasst; data_flows ergänzt (KIS capture,
-      Tumordokumentation store, PVS read; DKG EB 10.3.2); offener Punkt um Verweis auf den Reviewer-Kommentar
-      der Nachsorge-WG ergänzt (Issue #31); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen
-      zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21:
-      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
-      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-25'
+      change: 'Abgleich: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: Kardinalität von 0..1 auf 0..* gelockert (ein Eintrag je Ereignis mit Datum), Zweitkarzinom
+        jeder Entität mit Verweis auf cancerDiagnosis, S3-Fundstelle in Empfehlung und Hintergrund getrennt,
+        DKG EB 10.6.1 und 10.3.2 ergänzt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: ICD-10-GM C34.9 aus value_set.codings entfernt (trennt Rezidiv und Zweitkarzinom
+        nicht; bleibt Beispiel im Mapping, ICD-Code aus cancerDiagnosis), offener Punkt angepasst; data_flows
+        ergänzt (KIS capture, Tumordokumentation store, PVS read; DKG EB 10.3.2); offener Punkt um Verweis
+        auf den Reviewer-Kommentar der Nachsorge-WG ergänzt (Issue #31)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22;
-      docs/audit-log.md §25
+      docs/audit-log.md §25; docs/audit-log.md §32; docs/audit-log.md §33
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 12 Änderungen übernommen, 2 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 5 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 6 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-25'
-    method: Aktualitätsprüfung der Primärquellen und Standards (Leitlinienprogramm Onkologie, Onkopedia,
-      AWMF/G-BA/RKI, basisdatensatz.de) und Abgleich mit neuen bzw. aktualisierten Quellen
+  - run: 2026-11-25-audit-log-16
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
-    report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
-  - date: '2026-12-20'
-    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+  - run: 2026-12-20-nachsorge-nachpruefung
     scope: definition_de, cardinality, instruction_de, evidence.guideline_references, related_elements
     result: Kardinalität gelockert, Definition präzisiert, 1 Fundstelle aufgeteilt, 2 DKG-Fundstellen
       ergänzt
-    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: value_set.codings, issues, care_process.data_flows
     result: C34.9 entfernt (nicht brechend, extensible), Datenflüsse ergänzt
-    report: docs/audit-log.md §21
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- 'recurrenceOrSecondPrimary vereint zwei Sachverhalte, die MII und oBDS getrennt modellieren: Rezidiv
-  und Metastasierung als Verlaufsbeurteilung (mii-pr-onko-verlauf; oBDS 17.2 bis 17.5), das metachrone
-  Zweitkarzinom als neue Primärtumor-Diagnose (mii-pr-onko-diagnose-primaertumor; oBDS eigene Diagnosemeldung).
-  Vorschlag: 314954002 → Tumor_Verlauf bzw. 17.3 = R; 399409002 → Fernmetastasen_Verlauf bzw. 17.5 = R
-  (Lokalisation unter 11); 1259237005 → Gesamtbeurteilung bzw. 17.2 = Y (Lokalisation offen). Bei 314954002
-  und 399409002 zusätzlich Gesamtbeurteilung 17.2 = Y (im MII-Verlauf Observation.valueCodeableConcept
-  = Y): 17.2 ist Pflichtfeld der Verlaufsmeldung, und Y umfasst laut oBDS-XSD Lokalrezidiv und/oder Metastasierung
-  nach vorheriger kompletter Tumorfreiheit. 878806005 → neue Condition (ICD-10-GM-Code aus cancerDiagnosis)
-  bzw. Diagnosemeldung. Für ein regionäres Lymphknotenrezidiv (17.4 = R) hat das Element keinen eigenen
-  Code. KDL SD150103 ''Tumorkonferenzprotokoll'' ist eine Dokumentklasse, kein Befundwert. Zu entscheiden:
-  Element aufteilen oder Transformationsregeln festschreiben (Reviewer-Kommentar der Nachsorge-WG: getrennt
-  auflisten, Lokalisation relevant; docs/reviews/2026-10-13-erhebungen.md#wg-de-014; GitHub-Issue #31);
-  außerdem, ob das kbv-mio-Mapping (Patientenkurzakte = Notfalldaten, kein Onko-Übergabeformat) beibehalten
-  wird.'
+- id: I1
+  type: mapping
+  status: open
+  text: 'recurrenceOrSecondPrimary vereint zwei Sachverhalte, die MII und oBDS getrennt modellieren: Rezidiv
+    und Metastasierung als Verlaufsbeurteilung (mii-pr-onko-verlauf; oBDS 17.2 bis 17.5), das metachrone
+    Zweitkarzinom als neue Primärtumor-Diagnose (mii-pr-onko-diagnose-primaertumor; oBDS eigene Diagnosemeldung).
+    Vorschlag: 314954002 → Tumor_Verlauf bzw. 17.3 = R; 399409002 → Fernmetastasen_Verlauf bzw. 17.5 =
+    R (Lokalisation unter 11); 1259237005 → Gesamtbeurteilung bzw. 17.2 = Y (Lokalisation offen). Bei
+    314954002 und 399409002 zusätzlich Gesamtbeurteilung 17.2 = Y (im MII-Verlauf Observation.valueCodeableConcept
+    = Y): 17.2 ist Pflichtfeld der Verlaufsmeldung, und Y umfasst laut oBDS-XSD Lokalrezidiv und/oder
+    Metastasierung nach vorheriger kompletter Tumorfreiheit. 878806005 → neue Condition (ICD-10-GM-Code
+    aus cancerDiagnosis) bzw. Diagnosemeldung. Für ein regionäres Lymphknotenrezidiv (17.4 = R) hat das
+    Element keinen eigenen Code. KDL SD150103 ist eine Dokumentklasse, kein Befundwert. Zu entscheiden:
+    Element aufteilen oder Transformationsregeln festschreiben (Reviewer-Kommentar der Nachsorge-WG: getrennt
+    auflisten, Lokalisation relevant; docs/reviews/2026-10-13-erhebungen.md#wg-de-014; GitHub-Issue #31);
+    außerdem, ob das kbv-mio-Mapping (Patientenkurzakte = Notfalldaten, kein Onko-Übergabeformat) beibehalten
+    wird.'
+  ref: '#31'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.bronchoscopyFollowUp.v0.1

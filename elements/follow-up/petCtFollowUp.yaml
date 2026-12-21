@@ -1,5 +1,6 @@
 id: mihub.lung.followup.petCtFollowUp.v0.1
 uuid: f754adb0-ab88-5b64-a404-0669c0e6b938
+schema_version: '2.0'
 name: petCtFollowUp
 label_de: PET-CT in der Nachsorge
 definition_de: Datum eines FDG-PET-CT in der Nachsorge; indikationsbezogen zum Ausschluss von Metastasen
@@ -18,21 +19,24 @@ category: bildgebung
 datatype: dateTime
 cardinality: 0..*
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '450436003'
     display: Positron emission tomography with computed tomography
+    role: concept
   - system: ops
     code: 3-752
     display: Positronenemissionstomographie mit Computertomographie [PET/CT] des gesamten Körperstammes
+    role: concept
   - system: kdl
     code: DG020109
-    display: PET-Befund
+    role: document-class
   - system: snomed-ct
     code: '1373815000'
     display: PET-CT using fluorodeoxyglucose (18-F)
+    role: concept
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
@@ -59,53 +63,51 @@ care_process:
     LD vor einer im Einzelfall erwogenen Resektion des nach Chemo-Strahlentherapie persistierenden oder
     wieder progredienten Primärtumors bei kompletter Remission der Lymphknoten, zum Ausschluss eines N2-/N3-Befalls
     (Onkopedia SCLC Kap. 6.1.2.1)
-  frequency_pattern: ad-hoc
-  responsible_role: Nuklearmedizin / Radiolog:in / Thoraxchirurg:in
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - nuclear-medicine-physician
+  - radiologist
+  - thoracic-surgeon
   data_flows:
   - system: ris-pacs
-    actor_role: Nuklearmedizin / Radiolog:in
+    actor_roles:
+    - nuclear-medicine-physician
+    - radiologist
     usage_type: capture
     sector: sektorenuebergreifend
   - system: kis
-    actor_role: Onkolog:in / Pneumolog:in
+    actor_roles:
+    - oncologist
+    - pulmonologist
     usage_type: read
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Tab. 44 (PET-CT: Ausschluss von Metastasen vor erneutem thoraxchirurgischem Eingriff); Kap.
       6.3.2.1 (Hintergrundtext: monozentrische Studie, n = 98, nach kurativ intendierter NSCLC-Behandlung
       – kein Vorteil der PET/CT in der Nachsorge gegenüber CT mit Kontrastmittel [349]); Kap. 6.3.1 (nur
       Methodik: F-18-FDG als in der Praxis fast ausschließlich eingesetzter Tracer)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 6.3.2.1, S. 123; Kap. 16.4, Tab. 44, S. 499
-  - source: Onkopedia SCLC
-    version: Stand August 2026
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
+  - source: onkopedia-sclc-2026-08
     section: Kap. 10.2, Text nach Tab. 9 (weitere Bildgebung, ggf. mit PET-CT); Kap. 6.1.2.1 (PET-CT,
       ggf. mediastinales Staging, vor erneuter Resektion bei neuem Rundherd; PET-CT vor Chemo-Strahlentherapie
       des lokoregionären Rezidivs nach Operation; PET-CT, ggf. mediastinales Staging, und MRT Schädel
       vor Resektion des persistierenden oder progredienten Primärtumors nach Chemo-Strahlentherapie bei
       LD)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-12-20'
     locator: Kap. 6.1.2.1; Kap. 10.2, Text unter Tab. 9
-  - source: Expert:innen-Erhebung MiHUB
-    version: 'Excel-Erhebung Nachsorge-WG, Stand 2026-07-30 (Lungenkrebszentrum; Vorlage: Erhebungsmappe
-      der Nachsorge-WG)'
+  - source: mihub-erhebung-nachsorge-wg-2026-07
     section: 'DE-024 PET CT (Onkologische Nachsorge; Trigger lt. Erhebung: Ausschluss von Metastasen vor
       erneutem thoraxchirurgischem Eingriff)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#wg-de-024
     quote: PET CT … Ausschluss von Metastasen vor erneutem thoraxchirurgischem Eingriff … S3-LL Lungenkarzinom
       … Apr 2026 Tab 44
@@ -127,9 +129,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
@@ -139,63 +139,58 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03); 2026-12-20: Fundstelle „Text nach Tab. 9“ berichtigt, Wiedergabe von Onkopedia
-      SCLC Kap. 6.1.2.1 korrigiert, Anlass „persistierender oder progredienter Primärtumor nach Chemo-Strahlentherapie
-      (SCLC LD)“ ergänzt, Verweis auf `curativeRecurrencePotential` entfernt (Nachprüfung gegen S3, Onkopedia,
-      S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung): data_flows: erfassende Rolle im RIS/PACS ''Nuklearmedizin
-      / Radiolog:in''; 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt,
-      Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: Fundstelle „Text nach Tab. 9“ berichtigt, Wiedergabe von Onkopedia SCLC Kap. 6.1.2.1 korrigiert,
+        Anlass „persistierender oder progredienter Primärtumor nach Chemo-Strahlentherapie (SCLC LD)“
+        ergänzt, Verweis auf `curativeRecurrencePotential` entfernt (Nachprüfung gegen S3, Onkopedia,
+        S3 Tabak und DKG)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: data_flows: erfassende Rolle im RIS/PACS ''Nuklearmedizin / Radiolog:in'''
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32;
+      docs/audit-log.md §33
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 4 Änderungen übernommen, 1 Vorschlag verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 1 Mapping-Operation
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 4 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06c-mappings-nachsorge
     scope: standard_mappings
     result: 1 ergänzt, 1 korrigiert
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
-  - date: '2026-12-20'
-    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+  - run: 2026-12-20-nachsorge-nachpruefung
     scope: definition_de, care_process.trigger, evidence, related_elements
     result: 2 Befunde und 1 Zusatzhinweis eingearbeitet
-    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: care_process.data_flows
     result: Nuklearmedizin als erfassende Rolle ergänzt
-    report: docs/audit-log.md §21
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.recurrenceOrSecondPrimary.v0.1

@@ -1,5 +1,6 @@
 id: mihub.lung.primarycare.socialSituation.v0.1
 uuid: 2ac96f01-41e6-50a7-8612-494937568053
+schema_version: '2.0'
 name: socialSituation
 label_de: Soziale Situation
 definition_de: Wohnsituation, aktueller Aufenthalt (zu Hause, Kurzzeitpflege, Heim, Krankenhaus), Familie
@@ -7,7 +8,8 @@ definition_de: Wohnsituation, aktueller Aufenthalt (zu Hause, Kurzzeitpflege, He
   („wer kümmert sich“), Vorliegen einer Patientenverfügung.
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: sozialanamnese
 datatype: CodeableConcept
 cardinality: 0..*
@@ -18,36 +20,47 @@ value_set:
   - system: snomed-ct
     code: '160476009'
     display: Social / personal history observable
+    role: concept
   - system: snomed-ct
     code: '224130005'
     display: Household composition
+    role: concept
   - system: snomed-ct
     code: '160734000'
     display: Lives in nursing home
+    role: value
   - system: snomed-ct
     code: '224362002'
     display: Employment status
+    role: concept
   - system: snomed-ct
     code: '301887005'
     display: Needs assistance at home
+    role: value
   - system: snomed-ct
     code: '184156005'
     display: Has a caregiver
+    role: value
   - system: loinc
     code: 29762-2
     display: Social history note
+    role: document-class
   - system: icd-10-gm
     code: Z74.9
     display: Problem mit Bezug auf Pflegebedürftigkeit, nicht näher bezeichnet
+    role: value
   - system: icd-10-gm
     code: Z60
     display: Kontaktanlässe mit Bezug auf die soziale Umgebung
+    role: value
   - system: icd-10-gm
     code: Z63
     display: Andere Kontaktanlässe mit Bezug auf den engeren Familienkreis
+    role: value
   - system: icd-10-gm
     code: Z56
     display: Kontaktanlässe mit Bezug auf das Berufsleben
+    role: value
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-soziodemographie/StructureDefinition/mii-pr-sdd-betreuungssituation
@@ -71,64 +84,52 @@ standard_mappings:
   path: Observation.category = social-history; Observation.code; Observation.valueCodeableConcept
 care_process:
   trigger: Anamnese; bei Änderung der Lebenssituation
-  frequency_pattern: per-encounter
-  responsible_role: Hausärzt:in / Sozialdienst
+  frequency:
+    patterns:
+    - per-encounter
+  responsible_roles:
+  - gp
+  - social-worker
   data_flows:
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: capture
     sector: ambulant
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: read
     sector: stationaer
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-022 soziale Situation
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-022
     quote: soziale Situation … Wohnsituation, aktueler Aufenthalt (Kurzzeitpflege, Heim, Krankenhaus,
       ambulant/stationär, zu Hause…), Familie, soziales Umfeldd, berufl. Situation, Pflege/Unterstütungsbedarf
       bzw. vorhandene Unterstützung, Patientenverfügung, "wer kümmert sich"
     accessed: '2026-10-15'
-  - source: S3-LL Palliativmedizin
-    version: 3.0 (Juli 2026, AWMF 128-001OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+  - source: s3-palliativmedizin-3.0
     section: 'Kap. 5.2 Empf. 5.1 (geprüft 2026, Starker Konsens: physische, psychische, soziale und spirituelle
       Bedürfnisse wiederholt und bei Änderung der klinischen Situation erfassen) – Geltungsbereich: nicht
       heilbare Krebserkrankung'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 5.2, Empf. 5.1, S. 52
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 16.1 und 16.2 (EK, geprüft 2026, Starker Konsens: strukturierter Nachsorge- bzw. Verlaufsplan
       sollte geeignet sein, den Bedarf an Sozialberatung zu erkennen)'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 16.1, Empf. 16.1 und 16.2, S. 492
-  - source: OCP Lung (AU)
-    version: 2nd ed. 2021 (Update 07/2025)
-    url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
+  - source: ocp-lung-2
     section: Appendix A Supportive care domains (social domain); Principle 4 Supportive care (Bedarfserhebung
       bei Patient:innen und Familien)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Appendix A Supportive care domains, S. 57; Principle 4, S. 13
-  - source: AG LONKO / Survivorship
-    version: Empfehlungspapiere UAG Daten (17.06.2021) und UAG Versorgungsmodelle (18.06.2021), Nationaler
-      Krebsplan
-    url: https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/N/Nationaler_Krebsplan/Empfehlungspapier_UAG_Versorgungsmodelle_AG_LONKO_bf.pdf
+  - source: ag-lonko-uag-versorgungsmodelle-2021
     section: UAG Versorgungsmodelle Kap. 2.2 Soziale und berufliche Situation der Langzeitüberlebenden
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: UAG Versorgungsmodelle, Kap. 2.2, S. 8
 iso13972_metadata:
@@ -147,9 +148,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-022; Wortlaut
@@ -159,77 +158,79 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung): offener Punkt um fehlende Werte zum aktuellen
-      Aufenthalt ergänzt; Pfad im FHIR-R4-Mapping ergänzt; offener Punkt zum Pflegegrad nach § 15 SGB
-      XI ergänzt (Issue #32); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 2
-      LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21:
-      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
-      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: offener Punkt um fehlende Werte zum aktuellen Aufenthalt ergänzt; Pfad im
+        FHIR-R4-Mapping ergänzt; offener Punkt zum Pflegegrad nach § 15 SGB XI ergänzt (Issue #32)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 8 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 3 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 11 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 5/5 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: issues, standard_mappings
     result: offener Punkt erweitert; Mapping-Pfad ergänzt
-    report: docs/audit-log.md §21
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- 'Value Set nach Rolle gliedern: Element-Codes (SNOMED CT 160476009, 224130005, 224362002; LOINC 29762-2
-  „Social history note“) vs. Antwortwerte (SNOMED-CT-Befunde 160734000, 301887005, 184156005; ICD-10-GM-Problemkodes
-  Z56, Z60, Z63, Z74.x). Umgang mit „Vorliegen einer Patientenverfügung“ (ausdrücklich Teil von DE-022
-  der Expert:innen-Erhebung) mit der Erhebungsquelle klären: Ja/Nein-Hinweis in diesem Element vs. Dokumentverweis
-  über advanceDirectiveDocument (Beziehung dependsOn besteht bereits; dort Phase palliative, Entitäten
-  NSCLC/SCLC). Abgrenzung von „vorhandene Unterstützung“ (informell, „wer kümmert sich“) zu ongoingSupportiveServices
-  (professionelle Dienste, z. B. Pflegedienst) festlegen.'
-- 'Die nationalen Soziodemographie-Profile (nur Ballot) binden die Werte REQUIRED an MII-eigene Codesysteme
-  (z. B. Betreuungssituation 1–5, Beschäftigungsstatus 1–7). Die SNOMED- und ICD-10-GM-Antwortwerte des
-  Elements (z. B. 160734000, 301887005, 184156005, Z74.9, Z60) sind dort als Wert nicht zulässig, und
-  das Element bündelt mehrere Teilaspekte. Zu entscheiden: das Element in Teil-Elemente (Wohn- und Betreuungssituation,
-  Beschäftigung, Bezugspersonen) aufteilen und die MII-Codes übernehmen, sobald das Modul stabil ist,
-  oder bei der generischen social-history-Observation bleiben. Für den aktuellen Aufenthalt ist nur das
-  Heim (160734000) kodiert; Werte für zu Hause, Kurzzeitpflege und Krankenhaus fehlen.'
-- 'Pflegegrad nach § 15 SGB XI (1–5) bzw. ein gestellter Antrag ist nicht strukturiert erfassbar; der
-  Pflege-/Unterstützungsbedarf ist nur unspezifisch kodiert (301887005, Z74.9). Nationaler Standard: HL7-DE-Basisprofil
-  observation-de-pflegegrad (de.basisprofil.r4). Eigenes Element oder Teilaspekt: Entscheidung offen (docs/audit-log.md
-  §16.7; GitHub-Issue #32).'
+- id: I1
+  type: terminology
+  status: open
+  text: 'Value Set nach Rolle gliedern: Element-Codes (SNOMED CT 160476009, 224130005, 224362002; LOINC
+    29762-2 „Social history note“) vs. Antwortwerte (SNOMED-CT-Befunde 160734000, 301887005, 184156005;
+    ICD-10-GM-Problemkodes Z56, Z60, Z63, Z74.x). Umgang mit „Vorliegen einer Patientenverfügung“ (ausdrücklich
+    Teil von DE-022 der Expert:innen-Erhebung) mit der Erhebungsquelle klären: Ja/Nein-Hinweis in diesem
+    Element vs. Dokumentverweis über advanceDirectiveDocument (Beziehung dependsOn besteht bereits; dort
+    Phase palliative, Entitäten NSCLC/SCLC). Abgrenzung von „vorhandene Unterstützung“ (informell, „wer
+    kümmert sich“) zu ongoingSupportiveServices (professionelle Dienste, z. B. Pflegedienst) festlegen.'
+- id: I2
+  type: mapping
+  status: open
+  text: 'Die nationalen Soziodemographie-Profile (nur Ballot) binden die Werte REQUIRED an MII-eigene
+    Codesysteme (z. B. Betreuungssituation 1–5, Beschäftigungsstatus 1–7). Die SNOMED- und ICD-10-GM-Antwortwerte
+    des Elements (z. B. 160734000, 301887005, 184156005, Z74.9, Z60) sind dort als Wert nicht zulässig,
+    und das Element bündelt mehrere Teilaspekte. Zu entscheiden: das Element in Teil-Elemente (Wohn- und
+    Betreuungssituation, Beschäftigung, Bezugspersonen) aufteilen und die MII-Codes übernehmen, sobald
+    das Modul stabil ist, oder bei der generischen social-history-Observation bleiben. Für den aktuellen
+    Aufenthalt ist nur das Heim (160734000) kodiert; Werte für zu Hause, Kurzzeitpflege und Krankenhaus
+    fehlen.'
+- id: I3
+  type: clinical
+  status: open
+  text: 'Pflegegrad nach § 15 SGB XI (1–5) bzw. ein gestellter Antrag ist nicht strukturiert erfassbar;
+    der Pflege-/Unterstützungsbedarf ist nur unspezifisch kodiert (301887005, Z74.9). Nationaler Standard:
+    HL7-DE-Basisprofil observation-de-pflegegrad (de.basisprofil.r4). Eigenes Element oder Teilaspekt:
+    Entscheidung offen (docs/audit-log.md §16.7; GitHub-Issue #32).'
+  ref: '#32'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.palliative.caregiverBurden.v0.1

@@ -1,5 +1,6 @@
 id: mihub.lung.followup.rehabilitationAndSocialCounselling.v0.1
 uuid: a39d89a0-6c3c-5e31-897d-bea6b942c0fe
+schema_version: '2.0'
 name: rehabilitationAndSocialCounselling
 label_de: Information/Beratung zu Rehabilitation und sozialrechtlichen Ansprüchen
 definition_de: Dokumentation, dass die Patient:in frühzeitig über ambulante und stationäre Rehabilitationsmaßnahmen
@@ -20,21 +21,26 @@ value_set:
   - system: snomed-ct
     code: '171001002'
     display: Benefits counseling
+    role: value
   - system: snomed-ct
     code: '410606002'
     display: Social service procedure
+    role: value
   - system: kdl
     code: AM190203
-    display: Einschätzung Sozialdienst
+    role: document-class
   - system: snomed-ct
     code: '308440001'
     display: Referral to social worker
+    role: value
   - system: snomed-ct
     code: '410082002'
     display: Rehabilitation therapy education
+    role: value
   - system: snomed-ct
     code: '223433009'
     display: Benefits education
+    role: value
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -58,60 +64,54 @@ standard_mappings:
 care_process:
   trigger: Therapieabschluss; spätestens bei der Erstvorstellung in der Nachsorge (firstFollowUpVisitDate);
     bei erkanntem Bedarf im Nachsorge-/Verlaufsplan
-  frequency_pattern: once-per-treatment-completion (Aktualisierung ad-hoc)
-  responsible_role: Onkolog:in / Sozialdienst
+  frequency:
+    patterns:
+    - once-per-treatment-completion
+    notes: Aktualisierung bei Bedarf
+  responsible_roles:
+  - oncologist
+  - social-worker
   data_flows:
   - system: kis
-    actor_role: Onkolog:in / Pneumolog:in
+    actor_roles:
+    - oncologist
+    - pulmonologist
     usage_type: capture
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
   - system: tumordokumentation
-    actor_role: Tumordokumentar:in
+    actor_roles:
+    - tumor-documentalist
     usage_type: store
     sector: sektorenuebergreifend
 evidence:
   guideline_references:
-  - source: Onkopedia NSCLC
-    version: Stand April 2025
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc
+  - source: onkopedia-nsclc-2025-04
     section: Kap. 7 Rehabilitation (frühzeitige Information über Rehabilitationsmöglichkeiten; Empfehlung
       einer Klinik mit onkologischem Schwerpunkt)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 7 Rehabilitation
-  - source: Onkopedia SCLC
-    version: Stand August 2026
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
+  - source: onkopedia-sclc-2026-08
     section: Kap. 9 Rehabilitation
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 9 Rehabilitation
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 16.1 (EK, geprüft 2026; nach multimodaler Therapie Stadium I–IIIC/OMD) und Empf. 16.2
       (EK, geprüft 2026; unter systemischer Therapie Stadium IVA/IVB): ein strukturierter Nachsorge-/Verlaufsplan
       sollte erstellt werden und geeignet sein, u. a. den Bedarf an Psychoonkologie und Sozialberatung
       zu erkennen; Empf. 8.77 (EK, geprüft 2026; Kap. 8.6 Stadium IV): Möglichkeiten zur Rehabilitation,
       psychoonkologischen Unterstützung, Sozialberatung bzw. Selbsthilfe sollten angesprochen werden'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Empf. 8.77 (EK, geprüft 2026), Kap. 8.6, S. 287; Empf. 16.1/16.2 (EK, geprüft 2026), S. 492
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Kap. 7.3.2 Aufklärung über Behandlungsmaßnahmen (Hintergrundtext, ohne Empfehlungsgrad):
       Rehabilitation nach abgeschlossener Behandlung sowie Angebote sozialrechtlicher (und psychoonkologischer)
       Unterstützung ansprechen; bei Bedarf Kontakte vermitteln'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 7.3.2 (Hintergrundtext), S. 196
 iso13972_metadata:
@@ -130,9 +130,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
   reviewers: []
-  git_commit: ''
   origin:
     type: leitlinien-abgleich
     description: Ergänzt, um eine Abdeckungslücke aus dem Leitlinien-Abgleich (S3-LL Lungenkarzinom 5.1,
@@ -142,75 +140,75 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03); 2026-12-20: offener Punkt zur Abgrenzung gegenüber der Phase treatment (Nachprüfung
-      gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung): 410082002 Rehabilitation therapy
-      education und 223433009 Benefits education in value_set.codings ergänzt; offener Punkt 1 auf KDL
-      AM190203 und 410606002 gekürzt; 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
-      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: offener Punkt zur Abgrenzung gegenüber der Phase treatment (Nachprüfung gegen S3, Onkopedia,
+        S3 Tabak und DKG)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: 410082002 Rehabilitation therapy education und 223433009 Benefits education
+        in value_set.codings ergänzt; offener Punkt 1 auf KDL AM190203 und 410606002 gekürzt'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32;
+      docs/audit-log.md §33
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 6 Änderungen übernommen, 1 Vorschlag verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: keine Änderung nötig
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 4 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 4/4 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06c-mappings-nachsorge
     scope: standard_mappings
     result: 1 ergänzt, 1 korrigiert
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
-  - date: '2026-12-20'
-    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+  - run: 2026-12-20-nachsorge-nachpruefung
     scope: care_process.trigger, evidence.guideline_references (S3 Kap. 7.3.2, Empf. 8.77), DKG-Kennzahl
       6
     result: 2 Befunde teilweise bestätigt; 1 offener Punkt ergänzt
-    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: value_set.codings, issues
     result: 2 SNOMED-Codes ergänzt (an MII TermServ und tx.fhir.de geprüft)
-    report: docs/audit-log.md §21
 issues:
-- 'Codierung prüfen: KDL AM190203 ''Einschätzung Sozialdienst'' ist eine Dokumentenklasse der Klinischen
-  Dokumentenklassen-Liste (AM ''Administration'' › AM1902 ''Sozialdienst'') und keine Leistung; statt
-  als Procedure.code gegebenenfalls als DocumentReference.type des Sozialdienst-Dokuments führen (eigenes
-  Mapping). 410606002 ''Social service procedure'' ist ein sehr breites Gruppierungskonzept (direktes
-  Kind von ''Procedure'').'
-- 'Abgrenzung zur Phase treatment: (1) Die Information über Rehabilitation bei der Therapieaufklärung
-  (S3 Kap. 7.3.2) und begleitend zur Behandlung des NSCLC im Stadium IV (Empf. 8.77) erfasst in treatment
-  weder ein Element noch ein Entwurf; hier miterfassen (Trigger erweitern) oder ein eigenes Element in
-  treatment anlegen? (2) Welches Element führt die Beratung durch den Sozialdienst bei neu aufgetretenem
-  Rezidiv oder Fernmetastasen (DKG-Kennzahl 6, Datenblatt K1-1 vom 15.12.2026): dieses oder der noch nicht
-  freigegebene Entwurf socialServiceCounselling (treatment)?'
+- id: I1
+  type: mapping
+  status: open
+  text: 'Codierung prüfen: KDL AM190203 ist eine Dokumentenklasse der Klinischen Dokumentenklassen-Liste
+    (AM ''Administration'' › AM1902) und keine Leistung; statt als Procedure.code gegebenenfalls als DocumentReference.type
+    des Sozialdienst-Dokuments führen (eigenes Mapping). 410606002 ''Social service procedure'' ist ein
+    sehr breites Gruppierungskonzept (direktes Kind von ''Procedure'').'
+- id: I2
+  type: modelling
+  status: open
+  text: 'Abgrenzung zur Phase treatment: (1) Die Information über Rehabilitation bei der Therapieaufklärung
+    (S3 Kap. 7.3.2) und begleitend zur Behandlung des NSCLC im Stadium IV (Empf. 8.77) erfasst in treatment
+    weder ein Element noch ein Entwurf; hier miterfassen (Trigger erweitern) oder ein eigenes Element
+    in treatment anlegen? (2) Welches Element führt die Beratung durch den Sozialdienst bei neu aufgetretenem
+    Rezidiv oder Fernmetastasen (DKG-Kennzahl 6, Datenblatt K1-1 vom 15.12.2026): dieses oder der noch
+    nicht freigegebene Entwurf socialServiceCounselling (treatment)?'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.structuredFollowUpPlan.v0.2

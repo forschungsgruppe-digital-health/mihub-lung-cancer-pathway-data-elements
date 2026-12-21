@@ -1,28 +1,33 @@
 id: mihub.lung.primarycare.reasonForEncounter.v0.1
 uuid: bf587030-2a6e-5fdb-a4d1-aebdd5e30e87
+schema_version: '2.0'
 name: reasonForEncounter
 label_de: Beratungsanlass / Symptome
 definition_de: Anlass der hausärztlichen Konsultation und aktuelle Symptome — mit Prüfung, ob ein Zusammenhang
   mit der zurückliegenden Tumorerkrankung oder Behandlung besteht.
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: befund
 datatype: CodeableConcept
 cardinality: 1..*
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '1269489004'
     display: Chief complaint
+    role: concept
   - system: loinc
     code: 29298-7
     display: Reason for visit
+    role: concept
   - system: loinc
     code: 46239-0
     display: Chief complaint+Reason for visit Narrative
+    role: concept
   notes: 'Die Codings sind Element-/Fragecodes (SNOMED CT 1269489004 |Chief complaint| [observable entity];
     LOINC 29298-7 „Reason for visit“ [Nom], 46239-0 „Chief complaint+Reason for visit Narrative“ [Nar])
     und keine Antwortwerte. Antwortwerte in Encounter.reasonCode (FHIR-R4-ValueSet encounter-reason, Binding
@@ -45,37 +50,35 @@ instruction_de: Bei jedem Symptom prüfen und dokumentieren, ob es mit der Tumor
   (Spätfolgen, Nebenwirkungen) zusammenhängen kann.
 care_process:
   trigger: bei jeder Konsultation
-  frequency_pattern: per-encounter
-  responsible_role: Hausärzt:in
+  frequency:
+    patterns:
+    - per-encounter
+  responsible_roles:
+  - gp
   data_flows:
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: capture
     sector: ambulant
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: read
     sector: stationaer
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-019 Symptome, Beratungsanlass
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-019
     quote: Symptome, Beratungsanlass … prüfen, ob mit zurückliegender Erkrankung/Behandlung im Zusammenhang
     accessed: '2026-10-15'
-  - source: andere
-    version: Klein A-A et al. 2026, Die Onkologie 32(1):91–99 (online 02.12.2025), doi:10.1007/s00761-025-01867-1
-    url: https://doi.org/10.1007/s00761-025-01867-1
+  - source: klein-2026
     section: 'Klein et al. 2026 (LoTeCaS-GP, qualitative Studie ohne Empfehlungsgrade; Population: Langzeitüberlebende
       nach abgeschlossener onkologischer Nachsorge): Hintergrund S. 91 (Sekundärzitat Lit. [18]: Hausarztkontakte
       nach Krebserkrankung meist wegen akuter Beschwerden wie Infektionen oder anderer Symptome); Ergebnisse
       „Anamnese, Abschlussstatus und Epikrise“ S. 95 (Komplikationen bzw. (Langzeit-)Folgen listen, damit
       Symptome und Befinden der Patient:innen besser eingeordnet werden können)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Hintergrund, S. 91 (Lit. [18])
 iso13972_metadata:
@@ -94,9 +97,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-019; Wortlaut
@@ -106,57 +107,48 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s)
-      in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate
-      aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz,
-      ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 3 Änderungen übernommen, 2 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: keine Änderung nötig
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 3 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06c-mappings-nachsorge
     scope: standard_mappings
     result: 1 Versionsangabe ergänzt, 1 Hinweis zum Profil ergänzt (derselbe Eintrag)
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 related_elements:
 - relation: dependsOn
   target: mihub.lung.primarycare.treatmentSideEffectOrComplication.v0.1

@@ -187,8 +187,8 @@ im Datei-Header dokumentiert, sofern das Dateiformat es erlaubt:
 ```
 
 > **Aktueller Stand:** Auf Datei-Ebene wird die KI-Nutzung in den YAML-Datenelementen
-> indirekt über `iso13972_metadata.publication_status: AuthorDraft` und
-> `provenance.created_by` markiert. Eine zusätzliche, für Nicht-YAML-Dateien einheitliche
+> indirekt über `iso13972_metadata.publication_status: AuthorDraft` markiert (bis Schema 1.x
+> zusätzlich über `provenance.created_by`, seit Schema 2.0 über `iso13972_metadata.authors`). Eine zusätzliche, für Nicht-YAML-Dateien einheitliche
 > Header-Konvention ist in §11 als Verbesserungspunkt aufgeführt.
 
 ### 5.3 Repository-Topic

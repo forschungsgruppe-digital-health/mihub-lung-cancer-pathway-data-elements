@@ -97,16 +97,16 @@
 | OCP Lung (AU) | 34 | 34 |
 | Onkopedia NSCLC | 34 | 33 |
 | Onkopedia SCLC | 26 | 26 |
-| Klein A-A et al. 2026 | 15 | 15 |
-| S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 | 9 | 6 |
+| Klein et al. 2026 | 15 | 15 |
+| S3-LL Supportive Therapie | 9 | 6 |
 | AG LONKO / Survivorship | 4 | 4 |
-| DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten | 4 | 3 |
+| DKG-Erhebungsbogen Lunge | 4 | 3 |
 | S3-LL Tabakentwöhnung | 3 | 2 |
 | EORTC QLQ-C30 Scoring Manual | 1 | 1 |
 | G-BA KFE-RL | 1 | 1 |
-| Onkopedia-Leitlinie „Impfungen bei malignen Erkrankungen und Immunsuppression“ | 1 | 1 |
-| S3-LL Psychoonkologie 2.1 | 1 | 1 |
-| STIKO-Empfehlungen 2026 | 1 | 1 |
+| Onkopedia Impfungen | 1 | 1 |
+| S3-LL Psychoonkologie | 1 | 1 |
+| STIKO 2026 | 1 | 1 |
 
 Die Sammelquelle `andere` ist hier nach dem Kurztitel aus `version` aufgeteilt.
 
@@ -120,22 +120,22 @@ Die Sammelquelle `andere` ist hier nach dem Kurztitel aus `version` aufgeteilt.
 | OCP Lung (AU) | 0 | 0 | 0 | 4 | 7 | 1 | 22 | 34 |
 | Onkopedia NSCLC | 0 | 0 | 0 | 17 | 13 | 0 | 3 | 33 |
 | Onkopedia SCLC | 0 | 0 | 0 | 17 | 7 | 0 | 2 | 26 |
-| Klein A-A et al. 2026 | 0 | 0 | 0 | 1 | 0 | 0 | 14 | 15 |
-| S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 | 0 | 0 | 0 | 1 | 4 | 0 | 1 | 6 |
+| Klein et al. 2026 | 0 | 0 | 0 | 1 | 0 | 0 | 14 | 15 |
+| S3-LL Supportive Therapie | 0 | 0 | 0 | 1 | 4 | 0 | 1 | 6 |
 | AG LONKO / Survivorship | 0 | 0 | 0 | 1 | 0 | 0 | 3 | 4 |
-| DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
+| DKG-Erhebungsbogen Lunge | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
 | S3-LL Tabakentwöhnung | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
 | EORTC QLQ-C30 Scoring Manual | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
 | G-BA KFE-RL | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| Onkopedia-Leitlinie „Impfungen bei malignen Erkrankungen und Immunsuppression“ | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
-| S3-LL Psychoonkologie 2.1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| STIKO-Empfehlungen 2026 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| Onkopedia Impfungen | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| S3-LL Psychoonkologie | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| STIKO 2026 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 
 ## Empfehlungsgrade
 
 | Empfehlungsgrad | Quellenangaben | Elemente |
 | --- | --- | --- |
-| n/a | 214 | 94 |
+| ohne | 214 | 94 |
 | EK | 93 | 68 |
 | A | 32 | 20 |
 | B | 15 | 13 |
@@ -146,20 +146,23 @@ Die Sammelquelle `andere` ist hier nach dem Kurztitel aus `version` aufgeteilt.
 
 | Evidenzlevel (Notation der jeweiligen Quelle) | Quellenangaben | Elemente |
 | --- | --- | --- |
-| n/a | 307 | 110 |
-| 3 | 15 | 12 |
-| 2 | 10 | 8 |
-| 1 | 8 | 6 |
-| 4 | 6 | 5 |
-| 1+ | 3 | 3 |
-| 1a | 3 | 2 |
-| 1- | 2 | 1 |
-| ⊕⊕⊕⊕ | 2 | 1 |
-| 1b | 1 | 1 |
-| 5 | 1 | 1 |
-| I–IIu (AGIHO/ESCMID-Skala, nicht AWMF) | 1 | 1 |
-| ⊕⊕⊕⊕ bis ⊕⊕⊕⊝ | 1 | 1 |
-| ⊕⊕⊕⊕ bis ⊕⊕⊕⊝ (gilt für Empf. 8.49) | 1 | 1 |
+| ohne | 307 | 110 |
+| 2 (oxford-2011) | 9 | 8 |
+| 3 (oxford-2011) | 8 | 7 |
+| 1 (oxford-2011) | 7 | 5 |
+| 3 (sign) | 7 | 7 |
+| 4 (sign) | 4 | 3 |
+| 1+ (sign) | 3 | 3 |
+| 1a (oxford-2009) | 3 | 2 |
+| 1- (sign) | 2 | 1 |
+| 4 (oxford-2011) | 2 | 2 |
+| ⊕⊕⊕⊕ (grade) | 2 | 1 |
+| ⊕⊕⊕⊕ bis ⊕⊕⊕⊝ (grade) | 2 | 1 |
+| 1 (sign) | 1 | 1 |
+| 1b (oxford-2009) | 1 | 1 |
+| 2 (sign) | 1 | 1 |
+| 5 (oxford-2011) | 1 | 1 |
+| I–IIu (agiho-escmid) | 1 | 1 |
 
 Die Evidenzlevel stammen aus verschiedenen Skalen (u. a. Oxford 2009/2011, SIGN, GRADE); siehe `GLOSSARY.md` und die Quelle je Zeile in `catalog/references.csv`.
 
@@ -195,9 +198,8 @@ Die Evidenzlevel stammen aus verschiedenen Skalen (u. a. Oxford 2009/2011, SIGN,
 | Reference | 10 |
 | code | 10 |
 | boolean | 9 |
+| string | 6 |
 | decimal | 5 |
-| text | 4 |
-| string | 2 |
 | Period | 1 |
 | Quantity | 1 |
 | date | 1 |

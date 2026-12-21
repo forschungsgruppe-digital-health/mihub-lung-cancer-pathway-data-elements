@@ -1,5 +1,6 @@
 id: mihub.lung.palliative.advanceDirectiveDocument.v0.1
 uuid: 0b05e1d0-3899-5f6e-ac84-af21a2dd0010
+schema_version: '2.0'
 name: advanceDirectiveDocument
 label_de: Patientenverfügung / Vorsorgevollmacht
 definition_de: Vorhandensein einer wirksamen Patientenverfügung und/oder Vorsorgevollmacht inkl. Verweis
@@ -11,22 +12,27 @@ tumor_entity:
 category: dokument
 datatype: Reference
 cardinality: 0..*
+reference_targets:
+- DocumentReference
+- Consent
 value_set:
-  binding_strength: preferred
+  concept_binding_strength: preferred
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '371538006'
     display: Advance directive report
+    role: document-class
   - system: loinc
     code: 42348-3
     display: Advance Healthcare Directives
+    role: document-class
   - system: kdl
     code: AM160104
-    display: Patientenverfügung
+    role: document-class
   - system: kdl
     code: AM160103
-    display: Vorsorgevollmacht
+    role: document-class
 standard_mappings:
 - standard: kbv-mio
   profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DPE_Consent_Personal_Consent
@@ -58,10 +64,9 @@ standard_mappings:
   resource: DocumentReference
   path: DocumentReference.type.coding (Slices KDL/LNC/SCT/XDS); DocumentReference.content.attachment
   notes: 'MII KDS Dokument 2026.0.1 (stabil). type.coding ist nach system gesliced (KDL/LNC/SCT/XDS, je
-    0..1, jeweils REQUIRED gebunden). KDL (http://dvmd.de/fhir/ValueSet/kdl): AM160104 Patientenverfügung,
-    AM160103 Vorsorgevollmacht. LNC an http://hl7.org/fhir/ValueSet/c80-doc-typecodes: LOINC 42348-3 „Advance
-    Healthcare Directives“ fehlt in der R4-Fassung 4.0.1, enthalten ist 64298-3 Power of attorney (siehe
-    Issue). SCT an https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-sct-dokument-typ
+    0..1, jeweils REQUIRED gebunden). KDL (http://dvmd.de/fhir/ValueSet/kdl): AM160104, AM160103. LNC
+    an http://hl7.org/fhir/ValueSet/c80-doc-typecodes: LOINC 42348-3 „Advance Healthcare Directives“ fehlt
+    in der R4-Fassung 4.0.1, enthalten ist 64298-3 Power of attorney (siehe Issue). SCT an https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-sct-dokument-typ
     (Nachfahren von 229059009 |Report|): 371538006 Advance directive report (record artifact), Parent
     423876004 Clinical document, darüber 371524004 Clinical report; Zugehörigkeit über die Oberbegriffe
     bestätigt (MII TermServ und tx.fhir.de, 2026-12-20). Für die Vorsorgevollmacht führt das Element keinen
@@ -85,27 +90,28 @@ standard_mappings:
     als Dokument-Code (Scale Doc, Klasse DOC.ONTOLOGY).
 care_process:
   trigger: ACP-Prozess
-  frequency_pattern: per-update
-  responsible_role: Lead-Clinician / Palliativ-Team
+  frequency:
+    patterns:
+    - per-update
+  responsible_roles:
+  - lead-clinician
+  - palliative-team
 evidence:
   guideline_references:
-  - source: S3-LL Palliativmedizin
-    version: 3.0 (Juli 2026, AWMF 128-001OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+  - source: s3-palliativmedizin-3.0
     section: 'Kap. 6.5 Vorausschauende Versorgungsplanung; Empf. 6.12 (Gesprächsinhalte inkl. Benennung
       Vorsorgebevollmächtigte:r / Vorschlag Betreuer:in) und Hintergrund (schriftliche Vorausplanung:
       Vorsorgevollmacht, Patient:innenverfügung, Notfallanweisung; Aktualisierung)'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 6.5, Empf. 6.12 (EK, geprüft 2026), S. 113; Hintergrund S. 117
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: Kap. 7.3.4 Vorausschauende Versorgungsplanung (Advance Care Planning, ACP); Empf. 7.8 (Gesprächsinhalte
       inkl. Benennung eines Vorsorgebevollmächtigten oder Vorschlag eines Betreuers)
     recommendation_grade: A
-    evidence_level: '4'
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
     accessed: '2026-10-15'
     locator: Kap. 7.3.4, Empf. 7.8 (A, LoE 4, geprüft 2026), S. 197
 iso13972_metadata:
@@ -124,9 +130,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
   origin:
     type: erstbefuellung-leitlinien
     description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
@@ -137,89 +141,92 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-05-04'
-    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
     reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
   - version: 0.1.1
     date: '2026-10-15'
-    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
-      (Tiefenprüfung): Zugehörigkeit von 371538006 zum SCT-Slice (Nachfahre von 229059009) über die Oberbegriffe
-      bestätigt; 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 4 LOINC-Code(s)
-      in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate
-      aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz,
-      ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Zugehörigkeit von 371538006 zum SCT-Slice (Nachfahre von 229059009) über
+        die Oberbegriffe bestätigt'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 4 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32;
+      docs/audit-log.md §33
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 6 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 3 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 4 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06a-mappings-palliativ
     scope: standard_mappings
     result: 2 ergänzt, 1 korrigiert
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: standard_mappings
     result: Mapping-Notiz aktualisiert
-    report: docs/audit-log.md §21
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 4 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- 'Abgrenzung der Dokumenttypen: Als schriftliche Vorausplanung nennt die S3-LL Palliativmedizin 3.0 (Kap.
-  6.5, Hintergrund) Vorsorgevollmacht, individuelle Patient:innenverfügung und Anweisung für Notfallsituationen
-  (Notfallbogen). Empf. 6.12 nennt zudem als Gesprächsinhalt, eine Betreuer:in vorzuschlagen (rechtlich
-  in der Regel über eine Betreuungsverfügung; der Begriff selbst steht nicht in der Leitlinie). Zu entscheiden
-  ist, ob Notfallbogen und Betreuungsverfügung hier (Definition/Value Set) oder als eigenes Element erfasst
-  werden. Zudem setzt „wirksam“ in der Definition eine rechtliche Prüfung voraus (Verbindlichkeit laut
-  Leitlinie im Betreuungsrecht geregelt), die bei der Datenerfassung meist nicht leistbar ist. Stattdessen
-  Vorliegen und Datum der letzten Aktualisierung erfassen (Aktualisierung laut Leitlinie regelmäßig und
-  insbesondere bei wesentlichen gesundheitlichen Veränderungen sinnvoll)?'
-- 'Codes und Dokumentverweis für advanceDirectiveDocument festlegen. (1) LOINC 42348-3 „Advance Healthcare
-  Directives“ steht nicht in c80-doc-typecodes (R4 4.0.1) und ist damit im LOINC-Slice von MII Dokument
-  unzulässig. Für die Patientenverfügung enthält das ValueSet keinen passenden Code, für die Vollmacht
-  z. B. 64298-3 Power of attorney. Den LOINC-Slice weglassen oder für die Vollmacht 64298-3 ergänzen?
-  (2) Vorsorgevollmacht: Das Element führt dafür nur KDL AM160103. Für den SNOMED-Slice von MII Dokument
-  (Nachfahren von 229059009 Report) und für KBV_VS_MIO_DPE_Declaration_Type (policyRule, REQUIRED) fehlt
-  ein SNOMED-Dokumenttyp. Kandidat: 186065003 Power of attorney medical report (record artifact), Parent
-  229059009, im KBV-ValueSet enthalten. Ergänzen? (3) Die KBV-DPE kennt keinen Verweis auf das Dokument,
-  nur Ablageort-Text und Adresse (sourceReference.reference max 0). Genügt das für „inkl. Verweis auf
-  das Dokument“ in der Definition, oder wird parallel eine DocumentReference nach MII Dokument geführt?'
+- id: I1
+  type: modelling
+  status: open
+  text: 'Abgrenzung der Dokumenttypen: Als schriftliche Vorausplanung nennt die S3-LL Palliativmedizin
+    3.0 (Kap. 6.5, Hintergrund) Vorsorgevollmacht, individuelle Patient:innenverfügung und Anweisung für
+    Notfallsituationen (Notfallbogen). Empf. 6.12 nennt zudem als Gesprächsinhalt, eine Betreuer:in vorzuschlagen
+    (rechtlich in der Regel über eine Betreuungsverfügung; der Begriff selbst steht nicht in der Leitlinie).
+    Zu entscheiden ist, ob Notfallbogen und Betreuungsverfügung hier (Definition/Value Set) oder als eigenes
+    Element erfasst werden. Zudem setzt „wirksam“ in der Definition eine rechtliche Prüfung voraus (Verbindlichkeit
+    laut Leitlinie im Betreuungsrecht geregelt), die bei der Datenerfassung meist nicht leistbar ist.
+    Stattdessen Vorliegen und Datum der letzten Aktualisierung erfassen (Aktualisierung laut Leitlinie
+    regelmäßig und insbesondere bei wesentlichen gesundheitlichen Veränderungen sinnvoll)?'
+- id: I2
+  type: mapping
+  status: open
+  text: 'Codes und Dokumentverweis für advanceDirectiveDocument festlegen. (1) LOINC 42348-3 „Advance
+    Healthcare Directives“ steht nicht in c80-doc-typecodes (R4 4.0.1) und ist damit im LOINC-Slice von
+    MII Dokument unzulässig. Für die Patientenverfügung enthält das ValueSet keinen passenden Code, für
+    die Vollmacht z. B. 64298-3 Power of attorney. Den LOINC-Slice weglassen oder für die Vollmacht 64298-3
+    ergänzen? (2) Vorsorgevollmacht: Das Element führt dafür nur KDL AM160103. Für den SNOMED-Slice von
+    MII Dokument (Nachfahren von 229059009 Report) und für KBV_VS_MIO_DPE_Declaration_Type (policyRule,
+    REQUIRED) fehlt ein SNOMED-Dokumenttyp. Kandidat: 186065003 Power of attorney medical report (record
+    artifact), Parent 229059009, im KBV-ValueSet enthalten. Ergänzen? (3) Die KBV-DPE kennt keinen Verweis
+    auf das Dokument, nur Ablageort-Text und Adresse (sourceReference.reference max 0). Genügt das für
+    „inkl. Verweis auf das Dokument“ in der Definition, oder wird parallel eine DocumentReference nach
+    MII Dokument geführt?'
 related_elements:
 - relation: isPartOf
   target: mihub.lung.palliative.advanceCarePlanning.v0.1

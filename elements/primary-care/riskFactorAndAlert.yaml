@@ -1,12 +1,14 @@
 id: mihub.lung.primarycare.riskFactorAndAlert.v0.1
 uuid: 792d5313-7bd8-5c33-99aa-e489f4415a9c
+schema_version: '2.0'
 name: riskFactorAndAlert
 label_de: Risikofaktoren / Warnhinweise
 definition_de: 'Behandlungsrelevante Risikofaktoren und Warnhinweise: schwere Allergien, Gerinnungsstörung,
   Vorliegen einer Patientenverfügung, besondere Konstellationen (z. B. junge Patient:innen nach Krebserkrankung).'
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: diagnose
 datatype: CodeableConcept
 cardinality: 0..*
@@ -17,26 +19,33 @@ value_set:
   - system: snomed-ct
     code: '80943009'
     display: Risk factor
+    role: concept
   - system: snomed-ct
     code: '609328004'
     display: Allergic disposition
+    role: value
   - system: snomed-ct
     code: '64779008'
     display: Blood coagulation disorder
+    role: value
   - system: loinc
     code: 8658-7
     display: History of Allergies
+    role: concept
   - system: icd-10-gm
     code: Z88.9
     display: Allergie gegenüber nicht näher bezeichneten Arzneimitteln, Drogen oder biologisch aktiven
       Substanzen in der Eigenanamnese
+    role: value
   - system: icd-10-gm
     code: Z91.0
     display: Allergie, ausgenommen Allergie gegenüber Arzneimitteln, Drogen oder biologisch aktiven Substanzen,
       in der Eigenanamnese
+    role: value
   - system: icd-10-gm
     code: D68.9
     display: Koagulopathie, nicht näher bezeichnet
+    role: value
   notes: SNOMED CT 80943009 und LOINC 8658-7 „History of Allergies“ sind Elementcodes. Der Schweregrad
     einer Allergie und besondere Konstellationen (z. B. junge Patient:innen nach Krebserkrankung) sind
     mit den Codes nicht abbildbar, Angabe als Freitext.
@@ -63,36 +72,34 @@ standard_mappings:
   notes: Für Warnhinweise.
 care_process:
   trigger: Anamnese; bei Bekanntwerden
-  frequency_pattern: ad-hoc
-  responsible_role: Hausärzt:in
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - gp
   data_flows:
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: capture
     sector: ambulant
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: read
     sector: stationaer
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-036 Risikofaktoren
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-036
     quote: Risikofaktoren … schwere Allergien, Gerinnungsstörung, Patientenverfügung, junge Pat. z.n.
       Krebserkrankung
     accessed: '2026-10-15'
-  - source: OCP Lung (AU)
-    version: 2nd ed. 2021 (Update 07/2025)
-    url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
+  - source: ocp-lung-2
     section: 'Step 2.3 Initial referral (S. 24: Medikation und Allergien als wesentliche Angaben der Überweisung);
       Step 4.5.4 Communication with the general practitioner (S. 41: Zwei-Wege-Kommunikation zwischen
       Lead clinician und Hausärzt:in u. a. über eine Patientenverfügung oder eine bevollmächtigte Vertretung)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Step 2.3 Initial referral, S. 24; Step 4.5.4, S. 41
 iso13972_metadata:
@@ -111,9 +118,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-036; Wortlaut
@@ -123,69 +128,67 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung): value_set.notes zu Elementcodes und nicht
-      abbildbaren Angaben; offener Punkt zum Allergieauslöser um Schweregrad und junge Krebsüberlebende
-      erweitert; FHIR-R4-Mapping in drei Einträge mit Pfad aufgeteilt; 2026-12-20: Lizenzprüfung der Terminologien:
-      offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
-      der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt,
-      Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: value_set.notes zu Elementcodes und nicht abbildbaren Angaben; offener Punkt
+        zum Allergieauslöser um Schweregrad und junge Krebsüberlebende erweitert; FHIR-R4-Mapping in drei
+        Einträge mit Pfad aufgeteilt'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 3 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 2 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 7 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: value_set.notes, issues, standard_mappings
     result: Werteliste erläutert; offener Punkt erweitert; Mapping-Pfade ergänzt
-    report: docs/audit-log.md §21
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- 'Redundanz ''Vorliegen einer Patientenverfügung'': wird in riskFactorAndAlert (DE-036), socialSituation
-  (DE-022) und advanceDirectiveDocument erfasst. Führendes Element festlegen (Vorschlag: advanceDirectiveDocument);
-  hier nur als Warnhinweis bzw. Verweis führen.'
-- 'Für Allergien verlangt KBV_PR_MIO_NFD_Allergy_Intolerance den Auslöser als Substanzcode in AllergyIntolerance.reaction.substance
-  (SNOMED aus KBV_VS_MIO_NFD_Allergy_Substance, ATC oder ASK); AllergyIntolerance.code ist ausgeschlossen.
-  Die Element-Codes (609328004, 8658-7 „History of Allergies“, Z88.9, Z91.0) sind Kategorie- bzw. Anamnesecodes
-  und keine Substanzcodes. Zu entscheiden: den Allergieauslöser als eigenes Unterelement mit Substanzkodierung
-  aufnehmen oder Allergien nur als Hinweis (Condition bzw. Flag) führen. Ebenso festlegen, wie der Schweregrad
-  der Allergie („schwere Allergien“ laut Definition) erfasst wird, und ob ein Wert für junge Krebsüberlebende
-  (besondere Konstellation laut Definition) nötig ist.'
+- id: I1
+  type: clinical
+  status: open
+  text: 'Redundanz ''Vorliegen einer Patientenverfügung'': wird in riskFactorAndAlert (DE-036), socialSituation
+    (DE-022) und advanceDirectiveDocument erfasst. Führendes Element festlegen (Vorschlag: advanceDirectiveDocument);
+    hier nur als Warnhinweis bzw. Verweis führen.'
+- id: I2
+  type: mapping
+  status: open
+  text: 'Für Allergien verlangt KBV_PR_MIO_NFD_Allergy_Intolerance den Auslöser als Substanzcode in AllergyIntolerance.reaction.substance
+    (SNOMED aus KBV_VS_MIO_NFD_Allergy_Substance, ATC oder ASK); AllergyIntolerance.code ist ausgeschlossen.
+    Die Element-Codes (609328004, 8658-7 „History of Allergies“, Z88.9, Z91.0) sind Kategorie- bzw. Anamnesecodes
+    und keine Substanzcodes. Zu entscheiden: den Allergieauslöser als eigenes Unterelement mit Substanzkodierung
+    aufnehmen oder Allergien nur als Hinweis (Condition bzw. Flag) führen. Ebenso festlegen, wie der Schweregrad
+    der Allergie („schwere Allergien“ laut Definition) erfasst wird, und ob ein Wert für junge Krebsüberlebende
+    (besondere Konstellation laut Definition) nötig ist.'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.palliative.advanceDirectiveDocument.v0.1

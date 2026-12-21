@@ -32,15 +32,15 @@ Die Norm beschreibt **klinische Informationsmodelle (CIM)** als Bausteine semant
 | --- | --- |
 | §6.6.3 Data Element Name & Identifier | `name`, `id`, `uuid` |
 | §6.6.4 Data Element descriptions | `definition_de`, `instruction_de` |
-| §6.6.5 Semantic coding | `value_set.codings[]` |
+| §6.6.5 Semantic coding | `value_set.codings[]` mit `role` (concept, value, encounter-type, document-class, reason) |
 | §6.6.6 Datatype | `datatype` (mappt auf ISO 21090 / FHIR-Typen) |
-| §6.6.7 Value & §6.6.8 Value set expression | `value_set.uri`, `value_set.binding_strength` |
+| §6.6.7 Value & §6.6.8 Value set expression | `value_set.uri`, `value_set.binding_strength` (Wertebereich), `value_set.concept_binding_strength` (Code des Elements), `units[]` |
 | §6.6.9 Relationships | `related_elements[]` |
 | §6.9 Constraints | `constraints_de` |
 | §6.10 Instructions for use | `instruction_de` |
-| §6.11 Care process / dependence | `care_process.trigger`, `frequency_pattern`, `responsible_role` |
-| §6.12 Issues | `issues[]` |
-| §6.14 References & §6.5 Evidence base | `evidence.guideline_references[]` |
+| §6.11 Care process / dependence | `care_process.trigger`, `frequency` (Muster und Zeitpläne in ISO-8601-Dauern), `responsible_roles[]` (ids aus `registry/roles.yaml`), `pathway_refs[]` |
+| §6.12 Issues | `issues[]` (id, type, status, text, ref) |
+| §6.14 References & §6.5 Evidence base | `evidence.guideline_references[]` (source = id aus `registry/sources.yaml`, `evidence_level` mit Skala) |
 | Tab. 2 #1 Name | `label_de`, `label_en` |
 | Tab. 2 #2 Type | `iso13972_metadata.type` |
 | Tab. 2 #4 Keywords | `iso13972_metadata.keywords[]` |
@@ -58,7 +58,7 @@ Die Norm liefert die Anforderungen an Archetypen — insbesondere Versionsmanage
 
 - **Publikationsstatus-Lebenszyklus** (§6.2.6.1: *Test → In development → Release candidate → Definitive → Deprecated → Rejected*) als `iso13972_metadata.publication_status`.
 - **Identifikation** (§6.2.1.1: globally unique identifier) als `uuid`.
-- **Provenance** (§6.2.6.3–.6: Person + Behörde + Review-Datum) als `provenance.created_by` + `reviewers[]`.
+- **Provenance** (§6.2.6.3–.6: Person + Behörde + Review-Datum) als `iso13972_metadata.authors[]` + `provenance.reviewers[]`, `provenance.history[]` (je Version die Änderungen) und `provenance.verification[]` (Prüfläufe aus `registry/verification-runs.yaml`).
 - **Beziehungen** als `related_elements[]` mit den Relationen `isPartOf`, `hasPart`, `specializes`, `generalizes`, `dependsOn`, `supersedes`, `supersededBy` (Regeln unten; Bedeutung von `dependsOn` offen, Issue #21).
 
 **Regel für Beziehungen** (seit 2026-12-20, Tiefenprüfung, `docs/audit-log.md` §21; löst die Festlegung in `audit-log.md` §4 ab, nach der Ergebnis-Elemente mit `specializes` an das prozedurale Element angebunden wurden):
@@ -219,7 +219,7 @@ Statuswechsel werden je Element einzeln im YAML gepflegt (`publication_status`) 
 | v0.1 Standardlücken explizit | `value_set.standard_binding_status` und `value_set.notes` ergänzt | Pseudo-System `mihub` durch `local-no-standard-binding` + Begründung ersetzt (6 Elemente) |
 | v0.1 CSV-Marker | CSV-Header mit Pflicht-Markern `*` (mandatory) / `+` (recommended) | — |
 | v0.1 Ergebnisartefakte | unverändert | +7 Result-Datenelemente (Bildbefunde, Lungenfunktion, Mutation, CTCAE-Grad, Zarit-Score) → 51 |
-| v0.1 KDL-Mapping | unverändert | +20 KDL-Codings (DG020103 CT-Befund, DG020107 MRT-Befund, DG060108 Lungenfunktion, PT130102 Molekularpathologiebefund, AD060106 Tumorkonferenzprotokoll, SD150101 Follow up-Bogen, AM160104 Patientenverfügung, SD110105 Palliativmed. Komplexbeh., VL010103 Schmerzerhebungsbogen) |
+| v0.1 KDL-Mapping | unverändert | +20 KDL-Codings (DG020103, DG020107, DG060108 Lungenfunktion, PT130102, AD060106 Tumorkonferenzprotokoll, SD150101, AM160104, SD110105 Palliativmed. Komplexbeh., VL010103) |
 | v0.1 ICD-O-3 + ICF | `SYSTEM_URL` erweitert (`icd-o-3`, `icf`) | Codings ergänzt: ICD-O-3 M-/T-Codes für Lungenkarzinom-Histologie auf `recurrenceOrSecondPrimary`; ICF b440/b280/d4/d5 auf Atemnot/Schmerz/Funktion; ICD-10-GM Z51.5/Z71.6 auf Palliativ-/Tabakberatung-Elementen |
 | v0.1 LL-v5.01-Sync (Analyzer + Validator) | unverändert | Quellen-Pin S3-LL Lungenkarzinom v4.0→v5.01 in 25 Elementen; recommendation_grade EK→B in 7 Nachsorge-/Surveillance-Elementen (Empf. 16.1, 16.4, 16.7, 16.8, 16.9 in v5.01 aufgewertet); smokingStatus erweitert (E-Zigarette + Passivrauch); tobaccoCessationCounselling erweitert (ABC-Schema + DiGA); earlyPalliativeReferral erweitert (standardisiertes Symptomassessment + dependsOn → symptomAssessmentInstrument). Audit-Trail in `audit-log.md` §8. |
 | v0.1 FSH-Generator agnostisch | unverändert | `scripts/build-fhir-logical-models.py` projekt-agnostisch refaktoriert: CodeSystem/ValueSet-Namen ohne `MiHUB`-Präfix (PhasesCS/VS, StandardsCS/VS, …); CLI-Parameter `--namespace-base` für FHIR-URL-Basis (Default damals `https://mihub.de/fhir`, seit 2026-11-28 `https://mihub.digital/fhir`) und `--title` für Logical-Model-Titel. Strukturen damit in anderen Projekten direkt wiederverwendbar; nur `--title` und ggf. die Codes in den CodeSystems sind projekt-spezifisch zu konfigurieren. |
@@ -232,8 +232,9 @@ Statuswechsel werden je Element einzeln im YAML gepflegt (`publication_status`) 
 | v0.2 Nachprüfung der Nachsorge (2026-12-20) | unverändert | 34 Nachsorge-Elemente gegen S3-LL Lungenkarzinom 5.1, Onkopedia, S3-LL Rauchen und Tabakabhängigkeit 3.1 und den DKG-Erhebungsbogen K1 geprüft; 24 Elemente nach Freigabe je Element geändert, nicht brechend; neue Quelle DKG-Erhebungsbogen K1 (3 Elemente), 3 Codings ergänzt, 4 Kardinalitäten gelockert; tx.fhir.de als zweite Terminologiequelle, alle Codings an beiden Servern geprüft — `audit-log.md` §19, `docs/reviews/2026-12-20-nachsorge-nachpruefung.md` |
 | v0.2 Tiefenprüfung aller Elemente (2026-12-20) | Schema-Texte zu `standard_binding_status` (KDL, MedDRA, ICD-O-3, ICF); `validate.py` prüft Gegenrichtungen von Teil-Ganzes- und Ober-/Unterbegriff-Beziehungen | 112 Elemente geprüft (173 Befunde, KI-Gegenprüfung); 23 mittlere und 117 niedrige Befunde je Befund bzw. Themenrunde entschieden und umgesetzt, 1 abgelehnt; Validierungslauf gegen die Primärquellen; dritter Terminologieserver tx.fhir.org für die Code-Suche; 443 Codings, 157 offene Punkte, nach der Prüfung der offenen GitHub-Issues 160 (`audit-log.md` §21, §21.6); `validate.py` meldet dependsOn-Zyklen und lokale Codes bei gemischtem Bindungsstatus als Hinweis |
 | v0.2 Lizenzprüfung der Terminologien (2026-12-20) | Beschreibung von `license` (eigene Inhalte, Drittinhalte ausgenommen) | Bedingungen aller Terminologien gegen den Repo-Inhalt geprüft; 3 MedDRA-Codings entfernt (437 → 434), 3 ICF-Titel auf den amtlichen Wortlaut gesetzt, LOINC-Namen in Hinweistexten und erzeugten Sichten ergänzt, `NOTICE.md` (SNOMED CT über das Global Patient Set, BfArM-Quellenangaben wörtlich, LOINC-Dritthinweise, UCUM 1.2, RadLex/NCIt/DICOM), README, DISCLAIMER; danach unabhängige Nachprüfung, Antworttexte zu LOINC-Antwortcodes, `catalog/README.md`, RadLex-Lizenz, Zitatquellen der Screening-Entwürfe, `.zenodo.json` und Release-Schritte für Zenodo, Glossar-Codes korrigiert, `AI_USAGE.md` nachgetragen — `audit-log.md` §22, §23, `docs/reviews/2026-12-20-lizenzpruefung.md` |
-| v0.2 Zitate und Personenbezug (2026-12-21) | `guideline_references[].quote` nur bei `source: Expert:innen-Erhebung MiHUB` (if/then-Regel) | 982 Zitate aus fremden Quellen in Elementen, Entwürfen und Prüfprotokollen durch die Fundstelle ersetzt, 508 Zitate in Berichten ersetzt, Initialen und Dritt-E-Mail-Adressen entfernt; Regel in `CONTRIBUTING.md` („Zitate und Fundstellen“); `audit-log.md` §25 |
+| v0.2 Zitate und Personenbezug (2026-12-21) | `guideline_references[].quote` nur bei `source: Expert:innen-Erhebung MiHUB` (if/then-Regel; seit Schema 2.0 Quellen `mihub-erhebung-…`) | 982 Zitate aus fremden Quellen in Elementen, Entwürfen und Prüfprotokollen durch die Fundstelle ersetzt, 508 Zitate in Berichten ersetzt, Initialen und Dritt-E-Mail-Adressen entfernt; Regel in `CONTRIBUTING.md` („Zitate und Fundstellen“); `audit-log.md` §25 |
 | v0.2 Lizenz-Optionen und Prüf-Skill (2026-12-21) | unverändert | ATC-Anzeigetexte auf die Namen des WHO-Zentrums umgestellt (11 im Katalog, 39 Codes in Entwürfen); Anfragen an WIdO, BfArM, DVMD vorbereitet; Skill `license-privacy-check` mit `scripts/check-license-privacy.py` und CI-Workflow; `audit-log.md` §26 |
+| v0.2 Schema 2.0 (2026-12-21) | `schema_version: "2.0"` Pflicht; `codings[].role`, `concept_binding_strength`; `care_process.frequency` (Muster + Zeitpläne in ISO-8601-Dauern), `responsible_roles[]`/`actor_roles[]`, `pathway_refs[]`; `guideline_references[].source` als id aus `registry/sources.yaml` (Version und URL dort), `evidence_level` mit Skala, `recommendation_grade` ohne `n/a`; `provenance.history[].changes[]`, `verification[].run` aus `registry/verification-runs.yaml`; `issues[]` als Objekte; `units[]`, `reference_targets`, `cardinality_context`; `tumor_entity` nur NSCLC/SCLC; entfernt: `datatype text`, `provenance.created_by`/`git_commit` | alle 112 Elemente mit `scripts/migrations/schema_2_0.py` migriert, ohne inhaltliche Änderung (Abgleich mit dem Vorstand: keine Texte verloren); Katalog, FHIR Logical Model, Excel-Vorlage und Import angepasst; Entwürfe unter `docs/` bleiben bei 1.x ([`schema-2.0-migration.md`](schema-2.0-migration.md), `audit-log.md` §32) |
 
 Detaillierter Audit-Trail je Element: `audit-log.md`.
 

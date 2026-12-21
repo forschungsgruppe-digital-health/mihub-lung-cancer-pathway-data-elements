@@ -1,5 +1,6 @@
 id: mihub.lung.followup.ctThoraxScan.v0.1
 uuid: b96e8fbc-9e63-5b85-aaa1-83b5f60a087c
+schema_version: '2.0'
 name: ctThoraxScan
 label_de: CT Thorax in der Nachsorge
 definition_de: Datum eines CT Thorax als Verlaufsdiagnostik in der Nachsorge (Beurteilung von Lokalrezidiv,
@@ -12,24 +13,28 @@ category: bildgebung
 datatype: dateTime
 cardinality: 0..*
 value_set:
-  binding_strength: preferred
+  concept_binding_strength: preferred
   standard_binding_status: mapped
   codings:
   - system: loinc
     code: 24627-2
     display: CT Chest
+    role: concept
   - system: snomed-ct
     code: '169069000'
     display: CT of chest
+    role: concept
   - system: ops
     code: 3-202
     display: Native Computertomographie des Thorax
+    role: concept
   - system: ops
     code: 3-222
     display: Computertomographie des Thorax mit Kontrastmittel
+    role: concept
   - system: kdl
     code: DG020103
-    display: CT-Befund
+    role: document-class
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
@@ -55,45 +60,77 @@ care_process:
     Onkopedia NSCLC Tab. 12 (jährlich Mo 12–60 für alle, zusätzlich Mo 3/6/18 nur nach Strahlentherapie
     — siehe curativeTreatmentModality); Onkopedia SCLC Tab. 9 (alle 9 Zeitpunkte); nach lokal ablativer
     Therapie des NSCLC im Stadium III zum Ausschluss einer Progression vor Durvalumab (S3 Empf. 16.6)'
-  frequency_pattern: 'S3 (Visitenrhythmus Empf. 16.7; CT dort nur eine der bildgebenden Optionen, kein
-    CT-spezifisches Intervall): Q3M-Y1-Y2;Q6M-Y3-Y5 · Onkopedia NSCLC: M12;M24;M36;M48;M60 (+M3;M6;M18
-    nach RT/RCT) · Onkopedia SCLC: Q3M-Y1;Q6M-Y2;Q12M-Y3-Y5'
-  responsible_role: Radiologie
+  frequency:
+    patterns:
+    - scheduled
+    schedules:
+    - source: s3-lungenkarzinom-5.1
+      section: Empf. 16.7
+      intervals:
+      - every: P3M
+        from: P0M
+        to: P2Y
+      - every: P6M
+        from: P2Y
+        to: P5Y
+      notes: Visitenrhythmus; CT dort nur eine der bildgebenden Optionen, kein CT-spezifisches Intervall
+    - applies_to:
+      - NSCLC
+      source: onkopedia-nsclc-2025-04
+      at:
+      - P12M
+      - P24M
+      - P36M
+      - P48M
+      - P60M
+    - applies_to:
+      - NSCLC
+      condition: nach Radio- bzw. Radiochemotherapie
+      source: onkopedia-nsclc-2025-04
+      at:
+      - P3M
+      - P6M
+      - P18M
+      notes: zusätzlich zu den übrigen Zeitpunkten
+    - applies_to:
+      - SCLC
+      source: onkopedia-sclc-2026-08
+      intervals:
+      - every: P3M
+        from: P0M
+        to: P1Y
+      - every: P6M
+        from: P1Y
+        to: P2Y
+      - every: P12M
+        from: P2Y
+        to: P5Y
+  responsible_roles:
+  - radiologist
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Tab. 44 (Thorax CT: Tumorkinetik und lokale Ausdehnung); Empf. 16.7 (EK, geprüft 2026)'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: S3 Empf. 16.7 (EK, geprüft 2026), S. 498; Tab. 44, S. 499
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: Empf. 16.6 (A, LoE 2, geprüft 2026) — CT Thorax nach lokal ablativer Therapie des NSCLC im
       Stadium III zum Ausschluss einer Progression vor Durvalumab
     recommendation_grade: A
-    evidence_level: '2'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
     accessed: '2026-12-20'
     locator: S3 Empf. 16.6 (A, LoE 2, Starker Konsens, geprüft 2026), S. 497
-  - source: Onkopedia NSCLC
-    version: Stand April 2025
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc
+  - source: onkopedia-nsclc-2025-04
     section: 'Kap. 8.1, Tab. 12 (CT Thorax: X Mo 12/24/36/48/60; X* Mo 3/6/18 nur nach Strahlentherapie);
       Kap. 6.2.2.1 (Strahlenpneumonitis, oft Übergang in pulmonale Fibrose; Auftreten innerhalb von 6–24
       Monaten nach Ende der Bestrahlung; Thorax-CT zur Diagnostik der Strahlenpneumonitis geeignet)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Onkopedia NSCLC Kap. 6.2.2.1; Kap. 8.1, Tab. 12
-  - source: Onkopedia SCLC
-    version: Stand August 2026
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
+  - source: onkopedia-sclc-2026-08
     section: Kap. 10.2, Tab. 9 (CT Thorax an allen 9 Zeitpunkten Mo 3–60)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Onkopedia SCLC Kap. 10.2, Tab. 9
 iso13972_metadata:
@@ -112,9 +149,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
   origin:
     type: erstbefuellung-leitlinien
     description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
@@ -125,67 +160,64 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-05-04'
-    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
     reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
   - version: 0.1.1
     date: '2026-10-15'
-    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20:
-      Trigger und Fundstellentext zu S3 Empf. 16.6 an den Wortlaut der Leitlinie angeglichen (Nachprüfung
-      gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung): Definition nennt das Datum und
-      Metastasen; hasPart ctThoraxFinding (Gegenrichtung zu isPartOf); 2026-12-21: wörtliche Zitate aus
-      fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz,
-      ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: Trigger und Fundstellentext zu S3 Empf. 16.6 an den Wortlaut der Leitlinie angeglichen (Nachprüfung
+        gegen S3, Onkopedia, S3 Tabak und DKG)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Definition nennt das Datum und Metastasen; hasPart ctThoraxFinding (Gegenrichtung
+        zu isPartOf)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32;
+      docs/audit-log.md §33
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 2 Änderungen übernommen, 4 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 1 Mapping-Operation
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 5 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 4/4 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06c-mappings-nachsorge
     scope: standard_mappings
     result: 1 ergänzt, 1 korrigiert
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
-  - date: '2026-12-20'
-    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+  - run: 2026-12-20-nachsorge-nachpruefung
     scope: care_process.trigger, evidence
     result: 1 Befund eingearbeitet
-    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: definition_de, related_elements
     result: Definition präzisiert (Datum, Metastasen), hasPart ctThoraxFinding
-    report: docs/audit-log.md §21
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.curativeTreatmentModality.v0.1

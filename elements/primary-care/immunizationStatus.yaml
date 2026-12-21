@@ -1,34 +1,40 @@
 id: mihub.lung.primarycare.immunizationStatus.v0.1
 uuid: 24fe6203-fd48-526c-80ca-822d37016d78
+schema_version: '2.0'
 name: immunizationStatus
 label_de: Impfstatus
 definition_de: Impfstatus der Patient:in (Impfausweis/Impfhistorie), insbesondere Influenza-, Pneumokokken-,
   COVID-19-, Herpes-zoster- und RSV-Impfung bei onkologischen Patient:innen.
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: medikation
 datatype: CodeableConcept
 cardinality: 0..*
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '304250009'
     display: Immunization status
+    role: concept
   - system: snomed-ct
     code: '425457005'
     display: History of vaccination
+    role: concept
   - system: loinc
     code: 87273-9
     display: Immunization Note
+    role: document-class
   - system: loinc
     code: 105580-5
     display: Immunization Certificate
+    role: document-class
   - system: kdl
     code: AM160102
-    display: Impfausweis
+    role: document-class
 standard_mappings:
 - standard: kbv-mio
   profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Record_Prime
@@ -48,63 +54,55 @@ standard_mappings:
 care_process:
   trigger: Anamnese; vor Beginn der Tumortherapie (sofern der Therapiebeginn nicht dringlich ist); bei
     jeder Impfung; Übergabe (onkologischer Abschlussbericht)
-  frequency_pattern: per-event
-  responsible_role: Hausärzt:in
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - gp
   data_flows:
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: capture
     sector: ambulant
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: read
     sector: stationaer
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: 'Excel-Erhebung Nachsorge-WG, Stand 2026-07-30 (Lungenkrebszentrum; Vorlage: Erhebungsmappe
-      der Nachsorge-WG)'
+  - source: mihub-erhebung-nachsorge-wg-2026-07
     section: DE-076 Impfstatus (Übergreifende Datenelemente, Projekt LoTeCaS-GP)
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#wg-de-076
     quote: Impfstatus
     accessed: '2026-10-15'
-  - source: andere
-    version: Klein A-A et al. 2026, Die Onkologie 32(1):91–99 (online 02.12.2025), doi:10.1007/s00761-025-01867-1
-    url: https://doi.org/10.1007/s00761-025-01867-1
+  - source: klein-2026
     section: 'Klein A-A et al. (LoTeCaS-GP): Empfehlungsliste Anhang 2 = Abb. 2, Dos › Relevante Informationen
       › Weiteres: Impfhinweise und Impfstatus, wenn die Therapie künftige Impfungen beeinflusst; Ergebnisse
       S. 96'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Klein et al. 2026, Anhang 2 (= Abb. 2), Dos › Relevante Informationen › Weiteres; Ergebnisse
       S. 96
-  - source: andere
-    version: Onkopedia-Leitlinie „Impfungen bei malignen Erkrankungen und Immunsuppression“ (DGHO/AGIHO),
-      Stand Mai 2026
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/impfungen-bei-malignen-erkrankungen-und-immunsuppression
+  - source: onkopedia-impfungen-2026-05
     section: 'Kap. 6.1 Solide Tumore, Tab. 5 (SoR/QoE nach AGIHO/ESCMID, Tab. 1–3: COVID-19 A/IIu; Influenza
       A/IIu,r,h; Pneumokokken-Konjugatimpfstoff A/I; RSV A/IIu; adjuvantierte rekombinante gE-VZV-Vakzine
       A/I); ergänzend ohne Graduierung: Kap. 2.1.1 Lebendimpfung, Kap. 2.1.3 Zeitpunkt der Impfung mit
       Tab. 4'
     recommendation_grade: A
-    evidence_level: I–IIu (AGIHO/ESCMID-Skala, nicht AWMF)
+    evidence_level:
+      value: I–IIu
+      scale: agiho-escmid
     accessed: '2026-10-15'
     locator: Onkopedia „Impfungen bei malignen Erkrankungen und Immunsuppression“ (Mai 2026), Kap. 6.1
       Solide Tumore, Tabelle 5
-  - source: andere
-    version: STIKO-Empfehlungen 2026, Epidemiologisches Bulletin 4/2026 (22.01.2026), Robert Koch-Institut
-    url: https://www.rki.de/DE/Aktuelles/Publikationen/Epidemiologisches-Bulletin/2026/04_26.pdf
+  - source: stiko-2026
     section: 'Tab. 2 Indikationsimpfungen (I): Pneumokokken (PCV20) u. a. bei malignen neoplastischen
       Krankheiten; COVID-19 u. a. bei maligner aktiver neoplastischer Krankheit; Herpes zoster (adjuvantierter
       Totimpfstoff) ab 18 Jahren bei Immundefizienz, u. a. bei malignen neoplastischen Krankheiten und
       zytostatischer Chemotherapie; RSV einmalig für 60- bis 74-Jährige mit schwerer Grunderkrankung (u.
       a. hämato-onkologisch); Kap. 4.9 Impfen bei Immundefizienz (Anwendungshinweise Papier III: hämatologische
       und onkologische Erkrankungen)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-11-25'
     locator: Epid Bull 4/2026, Tab. 2 (COVID-19 S. 10, Herpes zoster S. 14, Pneumokokken S. 17); RSV S.
       33; Kap. 4.9, S. 46
@@ -124,9 +122,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
@@ -136,83 +132,84 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: Definition: RSV-Impfung ergänzt (STIKO
-      2026, Onkopedia Impfungen Tab. 5); Quelle ergänzt: STIKO-Empfehlungen 2026, Epidemiologisches Bulletin
-      4/2026 – Epid Bull 4/2026, Tab. 2 (COVID-19 S. 10, Herpes zoster S. 14, Pneumokokken S. 17); RSV
-      S. 33; Kap. 4.9, S. 46; offene Punkte: STIKO-Abgleich erledigt, Rest zusammengeführt; 2026-11-28:
-      Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung):
-      isPartOf survivorshipCarePlan (Gegenrichtung zu dessen hasPart); Pfad im FHIR-R4-Mapping ergänzt;
-      2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-,
-      Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden
-      Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne
-      inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-25'
+      change: 'Abgleich: Definition: RSV-Impfung ergänzt (STIKO 2026, Onkopedia Impfungen Tab. 5); Quelle
+        ergänzt: STIKO-Empfehlungen 2026, Epidemiologisches Bulletin 4/2026 – Epid Bull 4/2026, Tab. 2
+        (COVID-19 S. 10, Herpes zoster S. 14, Pneumokokken S. 17); RSV S. 33; Kap. 4.9, S. 46; offene
+        Punkte: STIKO-Abgleich erledigt, Rest zusammengeführt'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: isPartOf survivorshipCarePlan (Gegenrichtung zu dessen hasPart); Pfad im
+        FHIR-R4-Mapping ergänzt'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
+      docs/audit-log.md §32; docs/audit-log.md §33
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 4 Änderungen übernommen, 3 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 2 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 5 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-25'
-    method: Aktualitätsprüfung der Primärquellen und Standards (Leitlinienprogramm Onkologie, Onkopedia,
-      AWMF/G-BA/RKI, basisdatensatz.de) und Abgleich mit neuen bzw. aktualisierten Quellen; neue Zitate
-      maschinell gegen die Quelltexte geprüft (scripts/verify-quotes.py)
+  - run: 2026-11-25-audit-log-16
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 3 Änderung(en) übernommen
-    report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+    notes: neue Zitate maschinell gegen die Quelltexte geprüft (scripts/verify-quotes.py)
+  - run: 2026-12-20-audit-log-21
     scope: related_elements, standard_mappings
     result: Beziehung zum Abschlussbericht und Mapping-Pfad ergänzt
-    report: docs/audit-log.md §21
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- 'Stand 2026-11-25 zu den Impfempfehlungen: Abgeglichen sind die Onkopedia-Leitlinie „Impfungen bei malignen
-  Erkrankungen und Immunsuppression“ (DGHO/AGIHO, Mai 2026, Tab. 5) und die STIKO-Empfehlungen 2026 (Epid
-  Bull 4/2026, Tab. 2 und Kap. 4.9; GKV-Umsetzung über die Schutzimpfungs-Richtlinie, zuletzt geändert
-  03.09.2026, in Kraft 29.10.2026). Die S3-LL Lungenkarzinom 5.1 enthält keine eigene Impfempfehlung (Kap.
-  12 verweist auf die S3-LL Supportive Therapie). RSV wurde in definition_de aufgenommen. Offen: Therapiebedingte
-  Besonderheiten (keine Lebendimpfungen im Kontext der Tumortherapie, Onkopedia Kap. 2.1.1; Impfzeitpunkt
-  rechtzeitig vor geplanter iatrogener Immunsuppression, STIKO Kap. 4.9; Abweichungen von den allgemeinen
-  Impfempfehlungen zusammen mit dem Impfstatus darstellen, Klein et al. 2026, S. 96) im Impfstatus oder
-  als Hinweis in recommendationsForPrimaryCare bzw. riskFactorAndAlert führen?'
-- 'Das Element ist als Impfstatus modelliert (CodeableConcept mit 304250009, 425457005, 87273-9 „Immunization
-  Note“, 105580-5 „Immunization Certificate“, AM160102); das Impfpass-MIO dokumentiert dagegen einzelne
-  Impfungen mit Impfstoffcode (SNOMED/ATC), Zielerkrankung und Datum. Zu entscheiden: den Impfstatus als
-  aus Immunization-Einträgen abgeleitete Zusammenfassung definieren oder das Element um Impfstoff, Zielerkrankung
-  (z. B. Influenza, Pneumokokken, COVID-19, Herpes zoster) und Impfdatum ergänzen.'
+- id: I1
+  type: source
+  status: open
+  text: 'Stand 2026-11-25 zu den Impfempfehlungen: Abgeglichen sind die Onkopedia-Leitlinie „Impfungen
+    bei malignen Erkrankungen und Immunsuppression“ (DGHO/AGIHO, Mai 2026, Tab. 5) und die STIKO-Empfehlungen
+    2026 (Epid Bull 4/2026, Tab. 2 und Kap. 4.9; GKV-Umsetzung über die Schutzimpfungs-Richtlinie, zuletzt
+    geändert 03.09.2026, in Kraft 29.10.2026). Die S3-LL Lungenkarzinom 5.1 enthält keine eigene Impfempfehlung
+    (Kap. 12 verweist auf die S3-LL Supportive Therapie). RSV wurde in definition_de aufgenommen. Offen:
+    Therapiebedingte Besonderheiten (keine Lebendimpfungen im Kontext der Tumortherapie, Onkopedia Kap.
+    2.1.1; Impfzeitpunkt rechtzeitig vor geplanter iatrogener Immunsuppression, STIKO Kap. 4.9; Abweichungen
+    von den allgemeinen Impfempfehlungen zusammen mit dem Impfstatus darstellen, Klein et al. 2026, S.
+    96) im Impfstatus oder als Hinweis in recommendationsForPrimaryCare bzw. riskFactorAndAlert führen?'
+- id: I2
+  type: terminology
+  status: open
+  text: 'Das Element ist als Impfstatus modelliert (CodeableConcept mit 304250009, 425457005, 87273-9
+    „Immunization Note“, 105580-5 „Immunization Certificate“, AM160102); das Impfpass-MIO dokumentiert
+    dagegen einzelne Impfungen mit Impfstoffcode (SNOMED/ATC), Zielerkrankung und Datum. Zu entscheiden:
+    den Impfstatus als aus Immunization-Einträgen abgeleitete Zusammenfassung definieren oder das Element
+    um Impfstoff, Zielerkrankung (z. B. Influenza, Pneumokokken, COVID-19, Herpes zoster) und Impfdatum
+    ergänzen.'
 related_elements:
 - relation: isPartOf
   target: mihub.lung.followup.survivorshipCarePlan.v0.1

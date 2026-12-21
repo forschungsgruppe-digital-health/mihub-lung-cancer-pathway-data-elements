@@ -1,76 +1,76 @@
 id: mihub.lung.primarycare.plannedFollowUpAppointment.v0.1
 uuid: d9c61d28-73ca-50b4-9505-05e1096a7654
+schema_version: '2.0'
 name: plannedFollowUpAppointment
 label_de: Geplante Wiedervorstellung / Verlaufskontrolle
 definition_de: Nächste eigene Termine (Wiedervorstellung, Verlaufskontrolle) bzw. vorgemerkte Überweisungen
   — damit die Hausarztpraxis Termine planen und Lücken erkennen kann.
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: kontakt-visite
 datatype: dateTime
 cardinality: 0..*
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '1156892006'
     display: Scheduling of follow up appointment
+    role: concept
 standard_mappings:
 - standard: fhir-r4-base
   resource: Appointment
   path: Appointment.start
 care_process:
   trigger: bei jeder Visite (Onkologie und Hausarztpraxis)
-  frequency_pattern: per-encounter
-  responsible_role: Onkolog:in / Hausärzt:in
+  frequency:
+    patterns:
+    - per-encounter
+  responsible_roles:
+  - oncologist
+  - gp
   data_flows:
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: capture
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
   - system: epa
-    actor_role: Patient:in
+    actor_roles:
+    - patient
     usage_type: read
     sector: sektorenuebergreifend
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-016 Wiedervorstellungen, Verlaufskontrollen
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-016
     quote: Wiedervorstellungen, Verlaufkontrollen … nächsten eigenen Termine vergeben/planen oder Überweisungen
       vormerken
     accessed: '2026-10-15'
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 16.7 (EK, geprüft 2026: nach abgeschlossener multimodaler Therapie Nachsorgetermine
       in den ersten 2 Jahren alle 3 Monate, ab dem 3. Jahr halbjährlich, beginnend mit der Erstvorstellung
       innerhalb von 8 Wochen nach Therapieabschluss); Empf. 16.9 (EK, geprüft 2026: unter Systemtherapie
       im Stadium IVA/B festgelegte Wiedervorstellungen bei laufender Erhaltungstherapie mindestens alle
       3–6 Wochen)'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: S3-LL Lungenkarzinom 5.1, Empf. 16.7 (EK, geprüft 2026, S. 498); Empf. 16.9 (EK, geprüft
       2026, S. 499)
-  - source: OCP Lung (AU)
-    version: 2nd ed. 2021 (Update 07/2025)
-    url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
+  - source: ocp-lung-2
     section: 'Step 2.3 Initial referral (Kontext Erstüberweisung: Fachärzt:in benachrichtigt die Hausärzt:in
       bei nicht wahrgenommenen Terminen); Step 5.1 Transitioning from active treatment (shared care plan
       bzw. treatment summary inkl. follow-up schedule); Step 5.4.4 Communication with the general practitioner
       (follow-up care plan)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: OCP Lung 2nd ed., Step 2.3 Initial referral (S. 25); Step 5.1 (S. 43); Step 5.4.4 (S. 47)
 iso13972_metadata:
@@ -89,9 +89,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-016; Wortlaut
@@ -101,57 +99,54 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung): dependsOn structuredSurveillancePlan ergänzt
-      (Termine unter Systemtherapie, S3 Empf. 16.9); 2026-12-21: wörtliche Zitate aus fremden Quellen
-      durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche
-      Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: dependsOn structuredSurveillancePlan ergänzt (Termine unter Systemtherapie,
+        S3 Empf. 16.9)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 3 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: keine Änderung nötig
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 1 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: related_elements
     result: Beziehung zum Verlaufsplan ergänzt
-    report: docs/audit-log.md §21
 issues:
-- 'Der Datentyp dateTime deckt die Definition nur teilweise ab. „Vorgemerkte Überweisungen“ sind kein
-  Datum; sie sind inhaltlich über dependsOn referralOrder verknüpft. Auch ein ggf. für „Lücken erkennen“
-  benötigter Terminstatus (booked / fulfilled / noshow) lässt sich nicht abbilden. Prüfen: Reference(Appointment)
-  mit Appointment.start, Appointment.basedOn (ServiceRequest) und optional Appointment.status (z. B. noshow;
-  alternativ Lückenerkennung durch Abgleich mit dokumentierten Kontakten) oder definition_de auf das Termindatum
-  einschränken. Außerdem beziehen trigger und responsible_role die Hausarztpraxis bzw. Hausärzt:in ein,
-  die data_flows sehen für das PVS aber nur read vor und keinen capture für hausärztliche Wiedervorstellungen.'
+- id: I1
+  type: modelling
+  status: open
+  text: 'Der Datentyp dateTime deckt die Definition nur teilweise ab. „Vorgemerkte Überweisungen“ sind
+    kein Datum; sie sind inhaltlich über dependsOn referralOrder verknüpft. Auch ein ggf. für „Lücken
+    erkennen“ benötigter Terminstatus (booked / fulfilled / noshow) lässt sich nicht abbilden. Prüfen:
+    Reference(Appointment) mit Appointment.start, Appointment.basedOn (ServiceRequest) und optional Appointment.status
+    (z. B. noshow; alternativ Lückenerkennung durch Abgleich mit dokumentierten Kontakten) oder definition_de
+    auf das Termindatum einschränken. Außerdem beziehen trigger und responsible_role die Hausarztpraxis
+    bzw. Hausärzt:in ein, die data_flows sehen für das PVS aber nur read vor und keinen capture für hausärztliche
+    Wiedervorstellungen.'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.followUpInterval.v0.1

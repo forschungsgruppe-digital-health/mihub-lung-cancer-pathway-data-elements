@@ -9,6 +9,8 @@ erzeugt wird, und ohne `CHANGELOG.md`):
   FEHLER   E-Mail-Adresse, die nicht auf der Positivliste steht (ALLOWED_EMAILS)
   FEHLER   `quote` in einer Quellenangabe, deren `source` nicht die eigene Erhebung ist
   FEHLER   MedDRA-Codings (System `meddra`), die das Repository nicht mehr führt
+  FEHLER   Anzeigetext bei KDL, ICD-O-3 oder ICF (vorläufig entfernt, bis die Rechteinhaber geantwortet haben;
+           NOTICE.md, Audit-Log §33)
   FEHLER   fehlender LOINC- oder SNOMED-GPS-Pflichtvermerk in `NOTICE.md` bzw. den Markdown-Sichten
   WARNUNG  Telefonnummern, Initialen-Muster („Kontakt AB“, Dateinamen mit `_ab.xlsx`)
   WARNUNG  lange Passagen in Anführungszeichen in Markdown (mögliches Zitat, von Hand prüfen)
@@ -42,7 +44,15 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-SURVEY = "Expert:innen-Erhebung MiHUB"
+SURVEY = "Expert:innen-Erhebung MiHUB"  # Schema 1.x (Entwürfe)
+SURVEY_PREFIX = "mihub-erhebung-"      # Schema 2.0: ids der eigenen Erhebungen in registry/sources.yaml
+# Anzeigetexte vorläufig nicht veröffentlichen (Klärung mit DVMD und BfArM offen, Audit-Log §33)
+WITHHELD = {"kdl", "icd-o-3", "icf", "http://dvmd.de/fhir/codesystem/kdl", "http://terminology.hl7.org/codesystem/icd-o-3",
+            "http://hl7.org/fhir/sid/icf"}
+
+
+def own_survey(source) -> bool:
+    return source == SURVEY or str(source or "").startswith(SURVEY_PREFIX)
 ALLOWED_EMAILS = {
     "digital-health@tu-dresden.de",   # Team-Adresse (CITATION.cff)
     "marcel.susky@tu-dresden.de",     # Maintainer:in
@@ -238,7 +248,7 @@ def main() -> int:
             except Exception:
                 continue
             for path, r in walk_refs(doc):
-                if r.get("source") != SURVEY and r.get("quote"):
+                if not own_survey(r.get("source")) and r.get("quote"):
                     add("FEHLER", f, path, "Zitat aus fremder Quelle", str(r.get("quote")))
             seen = set()
             for k, v in ([] if f.startswith(".github/") else keyed_strings(doc)):
@@ -253,6 +263,8 @@ def main() -> int:
                 disp = str(c.get("display") or "")
                 if "meddra" in sys_:
                     add("FEHLER", f, c.get("code"), "MedDRA", disp)
+                elif sys_ in WITHHELD and disp:
+                    add("FEHLER", f, c.get("code"), "Anzeigetext vorläufig gesperrt", disp)
                 elif sys_ in ("snomed-ct", "http://snomed.info/sct") and re.search(r"[äöüÄÖÜß]", disp):
                     add("WARNUNG", f, c.get("code"), "SNOMED-Anzeigetext deutsch?", disp)
                 elif sys_ in ("atc", "http://www.whocc.no/atc") and disp and (

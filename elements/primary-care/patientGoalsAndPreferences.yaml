@@ -1,28 +1,33 @@
 id: mihub.lung.primarycare.patientGoalsAndPreferences.v0.1
 uuid: 60efee65-a641-5f95-abf3-f25ed8459f17
+schema_version: '2.0'
 name: patientGoalsAndPreferences
 label_de: Zielsetzungen und Wünsche der Patient:in
 definition_de: Individuelle Ziele, Wünsche und Präferenzen der Patient:in zur Behandlung und Versorgung
   (Shared Decision Making); meist nicht in Berichten vermerkt, wird hausärztlich individuell besprochen.
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: versorgungsplanung
-datatype: text
+datatype: string
 cardinality: 0..*
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '1186606009'
     display: Patient request observable
+    role: concept
   - system: loinc
     code: 61146-7
     display: Goals Narrative
+    role: concept
   - system: loinc
     code: 75773-2
     display: Goals, preferences, and priorities for medical treatment Narrative - Reported
+    role: document-class
 standard_mappings:
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Goal
@@ -39,41 +44,39 @@ standard_mappings:
     „Goals Narrative“ allenfalls als Abschnittscode.
 care_process:
   trigger: bei jedem Gespräch über Therapieziele; bei Verschlechterung erneut
-  frequency_pattern: ad-hoc
-  responsible_role: Hausärzt:in / Onkolog:in
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - gp
+  - oncologist
   data_flows:
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: capture
     sector: ambulant
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: read
     sector: stationaer
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-006 Zielsetzungen/Wunsch des Pat.
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-006
     quote: Zielsetzungen/Wunsch des Pat. … meist nicht in den Berichten vermerkt, bespricht HA individuell
     accessed: '2026-10-15'
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: Kap. 7.2 Empf. 7.1 (patientenzentrierte Kommunikation, die eine partizipative Entscheidungsfindung
       ermöglicht) und Kap. 7.3.1 Empf. 7.4 (Vorstellungen, Hoffnungen und Befürchtungen erfragen); jeweils
       EK, geprüft 2026
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: S3-LL Lungenkarzinom 5.1, Kap. 7.2, Empf. 7.1 (EK, geprüft 2026, S. 191); Kap. 7.3.1, Empf.
       7.4 (EK, geprüft 2026, S. 193)
-  - source: S3-LL Palliativmedizin
-    version: 3.0 (Juli 2026, AWMF 128-001OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+  - source: s3-palliativmedizin-3.0
     section: 'Kap. 5.4.1 Empf. 5.5 (EK, neu 2026, Starker Konsens: Aufgabenfeld der palliativmedizinischen
       Basisversorgung durch Primärbehandelnde bei niedriger Komplexität gemeinsame Festlegung individueller
       Therapieziele); Kap. 6.2 Empf. 6.1 (EK, modifiziert 2026, Starker Konsens: Informationen ausgerichtet
@@ -82,7 +85,6 @@ evidence:
       wesentlichen Veränderungen von Befinden und Prognose anbieten – ACP-spezifisch, nur analog für den
       Trigger „bei Verschlechterung erneut“) – Geltungsbereich: nicht heilbare Krebserkrankung'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: S3-LL Palliativmedizin 3.0, Kap. 5.4.1, Empf. 5.5 (S. 58); Kap. 6.2, Empf. 6.1 (S. 104);
       Kap. 6.5, Empf. 6.13 (S. 114); jeweils EK
@@ -102,9 +104,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-006; Wortlaut
@@ -114,50 +114,43 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung): zweites Mapping auf Observation (LOINC
-      75773-2 „Goals, preferences, and priorities for medical treatment Narrative - Reported“) für den
-      berichteten Freitext; Goal-Mapping um Profil und Notiz ergänzt; 2026-12-21: wörtliche Zitate aus
-      fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz,
-      ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: zweites Mapping auf Observation (LOINC 75773-2 „Goals, preferences, and
+        priorities for medical treatment Narrative - Reported“) für den berichteten Freitext; Goal-Mapping
+        um Profil und Notiz ergänzt'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 5 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: keine Änderung nötig
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 3 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: standard_mappings
     result: Mapping-Ziel für die Codes ergänzt
-    report: docs/audit-log.md §21
 related_elements:
 - relation: dependsOn
   target: mihub.lung.palliative.advanceCarePlanning.v0.1

@@ -202,11 +202,11 @@ Außerdem enthält `docs/screening/datenelement-erhebung-screening.xlsx` (Blatt 
 
 | Datei | Heute | Amtlich |
 | --- | --- | --- |
-| `elements/palliative/dyspneaIntensityNrs.yaml:26` (b440) | Funktionen der Atmung | Atmungsfunktionen |
-| `elements/palliative/functionalStatus.yaml:38` (d4) | Mobilität (Aktivität & Partizipation) | Mobilität |
-| `elements/palliative/functionalStatus.yaml:41` (d5) | Selbstversorgung (Aktivität & Partizipation) | Selbstversorgung |
+| `elements/palliative/dyspneaIntensityNrs.yaml:26` (b440) | abweichender Text | [Titel entfernt] |
+| `elements/palliative/functionalStatus.yaml:38` (d4) | amtlicher Titel mit Zusatz „(Aktivität & Partizipation)“ | [Titel entfernt] |
+| `elements/palliative/functionalStatus.yaml:41` (d5) | amtlicher Titel mit Zusatz „(Aktivität & Partizipation)“ | [Titel entfernt] |
 
-b280 „Schmerz“ ist richtig. Die falschen Texte stehen auch in `catalog/codings.csv:161`, `:167`, `:168` (erzeugt), im Text von `elements/palliative/dyspneaIntensityNrs.yaml:154` und im Entwurf `docs/reviews/2026-12-03-quellen-extraktion/entwuerfe/ergaenzungen/palliative/dyspneaIntensityNrs.yaml:26`.
+b280 ist richtig. Die falschen Texte stehen auch in `catalog/codings.csv:161`, `:167`, `:168` (erzeugt), im Text von `elements/palliative/dyspneaIntensityNrs.yaml:154` und im Entwurf `docs/reviews/2026-12-03-quellen-extraktion/entwuerfe/ergaenzungen/palliative/dyspneaIntensityNrs.yaml:26`.
 
 **Einstufung: VERSTOSS** gegen das Änderungsverbot. Der Fehler ist seit 2026-11-28 bekannt (`NOTICE.md:156-158`), aber nicht behoben.
 
@@ -370,8 +370,8 @@ Vor dem Einsetzen prüfen, ob die RadLex-Namen unverändert sind. Das wurde hier
 | `scripts/build-catalog.py:205` | `f"{c.get('system', '')}:{c.get('code', '')}"` | `f"{c.get('system', '')}:{c.get('code', '')} ({c.get('display', '')})"`; die Klammer nur, wenn `display` gefüllt ist |
 | `scripts/build-catalog.py:334` | wie oben | wie oben; danach Katalog neu erzeugen. Im Repository liest kein anderes Skript diese Spalte. |
 | Kopf der erzeugten Markdown-Dateien | kein Hinweis | „Codes und Anzeigetexte fremder Terminologien stehen nicht unter CC BY 4.0, siehe `NOTICE.md`.“ |
-| `elements/palliative/dyspneaIntensityNrs.yaml:26` | `Funktionen der Atmung` | `Atmungsfunktionen` (ebenso Zeile 154 und der Entwurf) |
-| `elements/palliative/functionalStatus.yaml:38`, `:41` | mit Zusatz „(Aktivität & Partizipation)“ | `Mobilität`, `Selbstversorgung`; Zusatz bei Bedarf in `notes` |
+| `elements/palliative/dyspneaIntensityNrs.yaml:26` | abweichender Text | amtlicher Titel (ebenso Zeile 154 und der Entwurf) |
+| `elements/palliative/functionalStatus.yaml:38`, `:41` | mit Zusatz „(Aktivität & Partizipation)“ | amtliche Titel; Zusatz bei Bedarf in `notes` |
 | `elements/palliative/palliativeCareTier.yaml:25` und Entwurf | „Bezeichnung in der SNOMED CT Germany Edition 20261115: ‚Palliative Versorgung‘“ | streichen oder: „In der Germany Edition gibt es eine deutsche Bezeichnung.“ |
 | `GLOSSARY.md:240` | „(z. B. 103735009 ‚Palliative Versorgung‘)“ | Beispiel streichen |
 | `GLOSSARY.md:74`, `:87`, `:100`, `:157` | nicht gefundene SNOMED-CT-Codes | fachlich prüfen und ersetzen oder streichen |

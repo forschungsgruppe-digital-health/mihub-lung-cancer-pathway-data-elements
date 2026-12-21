@@ -1,5 +1,6 @@
 id: mihub.lung.followup.followUpVisitDate.v0.1
 uuid: 49c79717-1ab6-5eea-9bf2-323a6999954c
+schema_version: '2.0'
 name: followUpVisitDate
 label_de: Nachsorgetermin — Datum (Anamnese und körperliche Untersuchung)
 definition_de: Datum jedes strukturierten Nachsorgetermins nach Abschluss einer Therapie mit lokal ablativem
@@ -16,21 +17,24 @@ category: kontakt-visite
 datatype: dateTime
 cardinality: 0..*
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '185389009'
     display: Follow-up visit
+    role: encounter-type
   - system: snomed-ct
     code: '390906007'
     display: Follow-up encounter
+    role: encounter-type
   - system: icd-10-gm
     code: Z08
     display: Nachuntersuchung nach Behandlung wegen bösartiger Neubildung
+    role: reason
   - system: kdl
     code: SD150101
-    display: Follow up-Bogen
+    role: document-class
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-fall/StructureDefinition/KontaktGesundheitseinrichtung
@@ -48,55 +52,84 @@ standard_mappings:
 care_process:
   trigger: jeder Nachsorgetermin gemäß Nachsorgeplan, beginnend mit der Erstvorstellung innerhalb von
     8 Wochen nach Therapieabschluss
-  frequency_pattern: 'S3: Q3M-Y1-Y2;Q6M-Y3-Y5 · Onkopedia NSCLC: M3;M6;M12;M18;M24;M36;M48;M60 · Onkopedia
-    SCLC: Q3M-Y1;Q6M-Y2;Q12M-Y3-Y5'
-  responsible_role: Onkolog:in / Pneumolog:in / Thoraxchirurg:in (Pflege supportiv)
+  frequency:
+    patterns:
+    - scheduled
+    schedules:
+    - source: s3-lungenkarzinom-5.1
+      intervals:
+      - every: P3M
+        from: P0M
+        to: P2Y
+      - every: P6M
+        from: P2Y
+        to: P5Y
+    - applies_to:
+      - NSCLC
+      source: onkopedia-nsclc-2025-04
+      at:
+      - P3M
+      - P6M
+      - P12M
+      - P18M
+      - P24M
+      - P36M
+      - P48M
+      - P60M
+    - applies_to:
+      - SCLC
+      source: onkopedia-sclc-2026-08
+      intervals:
+      - every: P3M
+        from: P0M
+        to: P1Y
+      - every: P6M
+        from: P1Y
+        to: P2Y
+      - every: P12M
+        from: P2Y
+        to: P5Y
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - thoracic-surgeon
+  - nurse
+  role_notes: Pflege supportiv
   data_flows:
   - system: kis
-    actor_role: Onkolog:in / Pneumolog:in
+    actor_roles:
+    - oncologist
+    - pulmonologist
     usage_type: capture
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
   - system: tumordokumentation
-    actor_role: Tumordokumentar:in
+    actor_roles:
+    - tumor-documentalist
     usage_type: store
     sector: sektorenuebergreifend
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 16.7 (EK, geprüft 2026): an jedem Nachsorgetermin dezidierte Anamnese, körperliche
       Untersuchung und geeignete Bildgebung; Kap. 16.5 (pflegegeleitetes Follow-up supportiv)'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Empf. 16.7 (EK, geprüft 2026), S. 498; Kap. 16.5, S. 500
-  - source: Onkopedia NSCLC
-    version: Stand April 2025
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc
+  - source: onkopedia-nsclc-2025-04
     section: 'Kap. 8.1, Tab. 12 (Zeile „Anamnese, körperliche Untersuchung“: X an allen 8 Zeitpunkten)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 8.1, Tab. 12
-  - source: Onkopedia SCLC
-    version: Stand August 2026
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
+  - source: onkopedia-sclc-2026-08
     section: 'Kap. 10.2, Tab. 9 (Zeile „Anamnese, körperliche Untersuchung“: X an allen 9 Zeitpunkten)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 10.2, Tab. 9
-  - source: Expert:innen-Erhebung MiHUB
-    version: 'Excel-Erhebung Nachsorge-WG, Stand 2026-07-30 (Lungenkrebszentrum; Vorlage: Erhebungsmappe
-      der Nachsorge-WG)'
+  - source: mihub-erhebung-nachsorge-wg-2026-07
     section: DE-019 Anamnese / DE-020 körperliche Untersuchung (Onkologische Nachsorge)
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: 'docs/reviews/2026-10-13-erhebungen.md#wg-de-019 (weitere Zeilen: DE-020)'
     quote: Anamnese … Erstvorstellung innerhalb von 8 Wochen nach Abschluss der multimodalen Therapie
       (inklusive OP oder CTx/RTx … S3-LL Lungenkarzinom … 16.7 Apr. 2026 … körperliche Untersuchung …
@@ -120,9 +153,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
@@ -132,65 +163,63 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): Definition an S3 Empf. 16.1 angeglichen: Nachsorge
-      nach lokal ablativer Therapie einschließlich OMD statt „kurativ intendiert“ (Entscheidung der Maintainer:in:
-      OMD gehört zur Phase Nachsorge); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
-      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Definition an S3 Empf. 16.1 angeglichen: Nachsorge nach lokal ablativer
+        Therapie einschließlich OMD statt „kurativ intendiert“ (Entscheidung der Maintainer:in: OMD gehört
+        zur Phase Nachsorge)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32; docs/audit-log.md §33
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 2 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: keine Änderung nötig
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 4 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 4/4 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06c-mappings-nachsorge
     scope: standard_mappings
     result: 2 korrigiert
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: definition_de
     result: Geltungsbereich wie structuredFollowUpPlan (Stadium I–IIIC, OMD)
-    report: docs/audit-log.md §21
 issues:
-- 'value_set followUpVisitDate: (a) Elementspezifisch: ICD-10-GM Z08 ist nicht endständig und damit nicht
-  kodierfähig; stattdessen die endständigen Codes Z08.0/Z08.1/Z08.2/Z08.7 (ggf. Z08.8/Z08.9) je Therapiemodalität
-  verwenden, und zwar nur in der Rolle Behandlungsanlass (Encounter.reasonCode bzw. Encounter.diagnosis
-  → Condition). (b) Katalogweit entscheiden, wie Codings unterschiedlicher Rollen getrennt werden: SNOMED
-  185389009/390906007 sind Kontakttypen (Encounter.type), KDL SD150101 ist eine Dokumentklasse (DocumentReference.type
-  des Nachsorgebogens) und steht auch in structuredFollowUpPlan, survivorshipCarePlan und structuredSurveillancePlan.
-  Denkbar ist eine Schema-Erweiterung codings[].role (concept/encounter-type/document-class/answer), statt
-  die Rollen nur in diesem Element zu trennen.'
+- id: I1
+  type: mapping
+  status: open
+  text: 'value_set followUpVisitDate: (a) Elementspezifisch: ICD-10-GM Z08 ist nicht endständig und damit
+    nicht kodierfähig; stattdessen die endständigen Codes Z08.0/Z08.1/Z08.2/Z08.7 (ggf. Z08.8/Z08.9) je
+    Therapiemodalität verwenden, und zwar nur in der Rolle Behandlungsanlass (Encounter.reasonCode bzw.
+    Encounter.diagnosis → Condition). (b) Katalogweit entscheiden, wie Codings unterschiedlicher Rollen
+    getrennt werden: SNOMED 185389009/390906007 sind Kontakttypen (Encounter.type), KDL SD150101 ist eine
+    Dokumentklasse (DocumentReference.type des Nachsorgebogens) und steht auch in structuredFollowUpPlan,
+    survivorshipCarePlan und structuredSurveillancePlan. Denkbar ist eine Schema-Erweiterung codings[].role
+    (concept/encounter-type/document-class/answer), statt die Rollen nur in diesem Element zu trennen.'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.firstFollowUpVisitDate.v0.1

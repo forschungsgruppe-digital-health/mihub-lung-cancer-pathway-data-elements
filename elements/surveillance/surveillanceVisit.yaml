@@ -1,5 +1,6 @@
 id: mihub.lung.surveillance.surveillanceVisit.v0.1
 uuid: e64c5a59-e6ab-5c86-b29c-19b0d013406b
+schema_version: '2.0'
 name: surveillanceVisit
 label_de: Verlaufskontroll-Visite unter Systemtherapie (Anamnese und körperliche Untersuchung)
 definition_de: Datum der festgelegten Wiedervorstellung unter bzw. nach Systemtherapie im Stadium IV,
@@ -16,18 +17,21 @@ category: kontakt-visite
 datatype: dateTime
 cardinality: 0..*
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '390906007'
     display: Follow-up encounter
+    role: encounter-type
   - system: snomed-ct
     code: '84100007'
     display: History taking
+    role: concept
   - system: snomed-ct
     code: '5880005'
     display: Physical examination
+    role: concept
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-fall/StructureDefinition/KontaktGesundheitseinrichtung
@@ -47,54 +51,66 @@ care_process:
   trigger: festgelegte Wiedervorstellung gemäß strukturiertem Verlaufsplan (S3 Empf. 16.2) unter laufender
     Erhaltungstherapie (NSCLC, SCLC; S3 Empf. 16.9) bzw. laufender Systemtherapie sowie in der therapiefreien
     Beobachtung nach Erstlinientherapie (Onkopedia NSCLC Kap. 8.2)
-  frequency_pattern: 'Q3-6W unter laufender Erhaltungstherapie (S3 Empf. 16.9: „mindestens alle 3-6 Wochen“)
-    · Q6-9W unter laufender Systemtherapie, gekoppelt an das CT-Restaging (Intervall lt. Expert:innen-Erhebung
-    DE-042/043; S3 Empf. 16.9 nennt 6–9 Wochen für CT-Kontrollen) · Q6-8W in der therapiefreien Beobachtung
-    nach Erstlinientherapie, NSCLC (Onkopedia NSCLC Kap. 8.2)'
-  responsible_role: Onkolog:in (Pflege supportiv)
+  frequency:
+    patterns:
+    - scheduled
+    schedules:
+    - condition: unter laufender Erhaltungstherapie
+      source: s3-lungenkarzinom-5.1
+      section: Empf. 16.9
+      intervals:
+      - every: P3W
+        every_max: P6W
+      notes: mindestens in diesem Abstand
+    - condition: unter laufender Systemtherapie, gekoppelt an das CT-Restaging
+      source: mihub-erhebung-nachsorge-wg-2026-07
+      section: DE-042, DE-043
+      intervals:
+      - every: P6W
+        every_max: P9W
+      notes: S3 Empf. 16.9 nennt 6–9 Wochen für CT-Kontrollen
+    - applies_to:
+      - NSCLC
+      condition: therapiefreie Beobachtung nach Erstlinientherapie
+      source: onkopedia-nsclc-2025-04
+      section: Kap. 8.2
+      intervals:
+      - every: P6W
+        every_max: P8W
+  responsible_roles:
+  - oncologist
+  - nurse
+  role_notes: Pflege supportiv
   data_flows:
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: capture
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 16.9 (EK, geprüft 2026): Anamnese, körperliche Untersuchung; Wiedervorstellungen mindestens
       alle 3–6 Wochen bei laufender Erhaltungstherapie'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 16.4, Empf. 16.9 (EK, Starker Konsens, geprüft 2026), S. 499
-  - source: Onkopedia NSCLC
-    version: Stand April 2025
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc
+  - source: onkopedia-nsclc-2025-04
     section: Kap. 8.2 (6–8-wöchige Kontrollintervalle nach Erstlinientherapie)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 8.2 Nicht-kurativ intendierte Therapie
-  - source: Onkopedia NSCLC
-    version: Stand April 2025
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc
+  - source: onkopedia-nsclc-2025-04
     section: Kap. 6.1.6.2.2.1.2.1 (engmaschige Kontrolle, z. B. alle 6–8 Wochen, als Alternative zur Erhaltungstherapie)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-12-20'
     locator: Kap. 6.1.6.2.2.1.2.1 Nicht-Plattenepithelkarzinom
-  - source: Expert:innen-Erhebung MiHUB
-    version: 'Excel-Erhebung Nachsorge-WG, Stand 2026-07-30 (Lungenkrebszentrum; Vorlage: Erhebungsmappe
-      der Nachsorge-WG)'
+  - source: mihub-erhebung-nachsorge-wg-2026-07
     section: 'DE-042 Anamnese / DE-043 körperliche Untersuchung (Surveillance; Frequenz lt. Erhebung:
       alle 3–6 Wochen bei Erhaltungstherapie, 6–9 Wochen bei Systemtherapie)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: 'docs/reviews/2026-10-13-erhebungen.md#wg-de-042 (weitere Zeilen: DE-043)'
     quote: Anamnese … 1 Monat nach Abschluss der Behandlung … alle 3-6 Wochen bei laufender Erhaltungstherapie
       oder 6-9 Wochen bei laufender Systemtherapie … S3-LL Lungenkarzinom … Empf. 16.9 … körperliche Untersuchung
@@ -118,9 +134,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
@@ -130,71 +144,68 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): Regel zur Erfassung der Evaluation einen Monat
-      nach Induktion ergänzt; Onkopedia NSCLC Kap. 6.1.6.2.2.1.2.1 als zweite Fundstelle zum Intervall
-      Q6-8W; offener Punkt zum Intervall Q6-8W; 2026-12-21: wörtliche Zitate aus fremden Quellen durch
-      die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche
-      Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Regel zur Erfassung der Evaluation einen Monat nach Induktion ergänzt; Onkopedia
+        NSCLC Kap. 6.1.6.2.2.1.2.1 als zweite Fundstelle zum Intervall Q6-8W; offener Punkt zum Intervall
+        Q6-8W'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 5 Änderungen übernommen, 2 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: keine Änderung nötig
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 3 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06b-mappings-surveillance
     scope: standard_mappings
     result: 1 ergänzt, 1 korrigiert
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: definition_de, evidence.guideline_references, issues
     result: Definition präzisiert; 1 Fundstelle mit wörtlichem Zitat, 1 offener Punkt
-    report: docs/audit-log.md §21
 issues:
-- 'Anamnese-Komponente der Verlaufskontroll-Visite fehlt: S3-LL Lungenkarzinom 5.1, Empf. 16.9 nennt Anamnese
-  und körperliche Untersuchung als Basis der Evaluation, die Expert:innen-Erhebung führt die Anamnese
-  als Surveillance-Datenelement (DE-042); surveillanceVisit (dateTime) trägt selbst keinen Befund. Die
-  körperliche Untersuchung ist über physicalExaminationFinding angebunden (Trigger und isPartOf surveillanceVisit),
-  die Anamnese nicht: followUpHistoryFinding ist nur an followUpVisitDate gekoppelt (siehe dort den offenen
-  Punkt „Surveillance-Asymmetrie“). Zu entscheiden: followUpHistoryFinding um Trigger und isPartOf surveillanceVisit
-  erweitern (analog physicalExaminationFinding) oder ein eigenes Surveillance-Anamnese-Element anlegen;
-  in beiden Fällen hier per hasPart verknüpfen und gegen patientReportedSymptomWeb (PROM) und adverseEventCtcae
-  abgrenzen. Erst danach entscheiden, ob die Codings 84100007 ''History taking'' und 5880005 ''Physical
-  examination'' im Visiten-Wertebereich bleiben.'
-- 'Q6-8W ist nur durch Onkopedia NSCLC Kap. 8.2 (April 2025) belegt. Onkopedia verweist dafür auf die
-  S3-LL [117]; die S3-LL 5.1 enthält das Intervall nicht (Empf. 16.9: Wiedervorstellung mindestens alle
-  3–6 Wochen, CT alle 6–9 Wochen).'
+- id: I1
+  type: terminology
+  status: open
+  text: 'Anamnese-Komponente der Verlaufskontroll-Visite fehlt: S3-LL Lungenkarzinom 5.1, Empf. 16.9 nennt
+    Anamnese und körperliche Untersuchung als Basis der Evaluation, die Expert:innen-Erhebung führt die
+    Anamnese als Surveillance-Datenelement (DE-042); surveillanceVisit (dateTime) trägt selbst keinen
+    Befund. Die körperliche Untersuchung ist über physicalExaminationFinding angebunden (Trigger und isPartOf
+    surveillanceVisit), die Anamnese nicht: followUpHistoryFinding ist nur an followUpVisitDate gekoppelt
+    (siehe dort den offenen Punkt „Surveillance-Asymmetrie“). Zu entscheiden: followUpHistoryFinding um
+    Trigger und isPartOf surveillanceVisit erweitern (analog physicalExaminationFinding) oder ein eigenes
+    Surveillance-Anamnese-Element anlegen; in beiden Fällen hier per hasPart verknüpfen und gegen patientReportedSymptomWeb
+    (PROM) und adverseEventCtcae abgrenzen. Erst danach entscheiden, ob die Codings 84100007 ''History
+    taking'' und 5880005 ''Physical examination'' im Visiten-Wertebereich bleiben.'
+- id: I2
+  type: source
+  status: open
+  text: 'Q6-8W ist nur durch Onkopedia NSCLC Kap. 8.2 (April 2025) belegt. Onkopedia verweist dafür auf
+    die S3-LL [117]; die S3-LL 5.1 enthält das Intervall nicht (Empf. 16.9: Wiedervorstellung mindestens
+    alle 3–6 Wochen, CT alle 6–9 Wochen).'
 related_elements:
 - relation: hasPart
   target: mihub.lung.followup.physicalExaminationFinding.v0.1
