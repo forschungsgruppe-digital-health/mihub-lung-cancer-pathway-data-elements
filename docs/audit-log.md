@@ -1616,3 +1616,16 @@ Auftrag der Maintainer:in (Chat, 2026-12-21: „Ja, ersetzen“), Maßnahme aus 
 | `docs/screening/pruefprotokoll.json` (6 Prüfvermerke) | dieselben Textstellen | eigene Umschreibung |
 
 Bezeichnungen von Archetyp-Elementen (z. B. „Comparison study details“) bleiben als Namen stehen. Neben den 5 Stellen aus #43 fand sich eine Textstelle aus ACR Lung-RADS. Die Erweiterung von `scripts/check-license-privacy.py` um wörtliche Textstellen in Mapping-Notizen bleibt offen (#43).
+
+### 30.2 Prüfskript: Zitate in YAML- und JSON-Texten (2026-12-21)
+
+Auftrag der Maintainer:in (Chat, 2026-12-21: „Ja, erweitern“), Maßnahme aus Issue #43.
+
+| Änderungstyp | Ort | Begründung |
+| --- | --- | --- |
+| Prüfung neu | `scripts/check-license-privacy.py`: Warnung „Zitat? (Text in YAML/JSON)“ für Passagen ab sechs Wörtern in Anführungszeichen; ausgenommen Anzeigetexte von Codings, `quote`, Namensfelder, LOINC-Langnamen, SNOMED-FSN, `.github/` | wörtliche Textstellen in Notizen wurden bisher nicht erkannt; Gegenprobe: alle 6 Stellen aus §30.1 in der alten Fassung erkannt |
+| Doku | `skills/license-privacy-check/SKILL.md` (Ablauf Nr. 1; openEHR, RadElement, EBM in Nr. 2) | Skill beschreibt die neue Warnung |
+| Zitate ersetzt | `docs/screening/pruefprotokoll.json`: 6 weitere Stellen aus openEHR-Archetypen (`tobacco_smoking_summary.v2` at0023, at0017, at0074; `substance_use_screening.v1` purpose; Rest der Zweckangabe von `health_education.v1`) | vom neuen Check gefunden; gleicher Auftrag wie §30.1 |
+| Bestandsaufnahme | `docs/reviews/2026-12-21-zitatpruefung-yaml-json.md` | 252 Treffer in 76 Dateien, gruppenweise eingeordnet; nicht in die Baseline übernommen |
+
+Offen (Zustimmung nötig, im Katalog datenelementweise): Sätze aus Onkopedia in der Quellen-Extraktion, aus Gesetzen, Richtlinien und Spezifikationen sowie aus ACR, NCIt, DICOM und FHIR in Screening-Entwürfen und Prüfprotokoll durch Fundstellen ersetzen; danach Namen und eigene Texte als geprüft speichern.
