@@ -66,19 +66,25 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
   etwa die deutschen Bezeichnungen der Germany Edition, ist eine SNOMED-CT-Lizenz nötig
   (Affiliate-Lizenz, Fassung April 2023). In Deutschland ist sie kostenfrei, wird über das National
   Release Center beim BfArM beantragt und gilt nur für die Nutzung in Deutschland.
-- **Offen:** Der Abgleich mit der GPS-Datei selbst steht aus, weil der Download eine persönliche
-  Registrierung verlangt. Ersatzweise sind alle 175 Codes am 2026-12-20 gegen die International
-  Edition 2026-07-01 geprüft (tx.fhir.org, tx.fhir.de): alle aktiv, jede Bezeichnung gleich der
-  englischen Vorzugsbezeichnung. Laut SNOMED International umfasst das GPS alle Konzepte der
-  International Edition. Ob der Katalog nach CC BY-ND 4.0 eine Sammlung unveränderter Auszüge ist
-  oder abgeleitetes Material, ist juristisch nicht geprüft. In `docs/screening/` und in
-  Entwürfen unter `docs/reviews/` stehen weitere Codes; auch sie sind gegen die International Edition
-  geprüft (Bericht vom 2026-12-20, Abschnitt 3.1).
+- **Abgleich (2026-12-21):** Alle 175 Codes der Elemente sind aktiv und tragen die englische
+  Vorzugsbezeichnung der International Edition 2026-07-01 (tx.fhir.org, tx.fhir.de); ebenso die
+  Codes in `docs/screening/` und den Entwürfen unter `docs/reviews/`, außer verworfenen Kandidaten
+  im Screening-Prüfprotokoll. Seit 2026-03-11 umfasst das GPS laut SNOMED International alle
+  Inhalte der International Edition. Die zuletzt als RF2-Paket verteilte GPS-Fassung (Oktober
+  2025, auf Basis der International Edition 2025-07-01) hatte den alten, engeren Umfang: Von den
+  175 Codes der Elemente stehen 80 darin, 95 erst im erweiterten GPS. Das Paket enthält nur die
+  Mitgliederliste, keine Bezeichnungen.
+- **Offen:** Ob der Katalog nach CC BY-ND 4.0 eine Sammlung unveränderter Auszüge ist oder
+  abgeleitetes Material, ist juristisch nicht geprüft.
 - **Quellen (gelesen 2026-11-28):**
   - Affiliate License Agreement, Fassung April 2023:
     https://www.snomed.org/_files/ugd/b17a0e_eb9ad064a1774ccaa7e53000b108afd5.pdf
   - Get SNOMED CT: https://www.snomed.org/get-snomed
-  - Global Patient Set: https://www.snomed.org/gps (erneut gelesen 2026-12-20)
+  - Global Patient Set: https://www.snomed.org/gps (erneut gelesen 2026-12-21)
+  - SNOMED International, „SNOMED International significantly expands the scope of the Global
+    Patient Set“, 2026-03-11:
+    https://www.snomed.org/news/snomed-international-significantly-expands-the-scope-of-the-global-patient-set
+    (gelesen 2026-12-21)
   - Lizenztext CC BY-ND 4.0: https://creativecommons.org/licenses/by-nd/4.0/legalcode
   - Meldung vom 2026-03-11:
     https://www.snomed.org/news/snomed-international-significantly-expands-the-scope-of-the-global-patient-set
@@ -355,9 +361,9 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
   für die Weitergabe des vollständigen Werks (Abschnitt 3(b)).
 - **Quelle (gelesen 2026-12-20):** https://ucum.org/license
 
-### RadLex, NCI Thesaurus und DICOM (nur `docs/screening/`)
+### RadLex, NCI Thesaurus, DICOM, openEHR, RadElement und EBM (nur `docs/screening/`)
 
-Diese drei Systeme kommen bisher nur in den Entwürfen und der Erhebungsmappe der Phase `screening`
+Diese Systeme kommen bisher nur in den Entwürfen und der Erhebungsmappe der Phase `screening`
 vor, nicht in `elements/`. Die Anzeigetexte sind am 2026-12-21 verglichen und stimmen: 13 RadLex-RIDs
 (12 mit tx.fhir.org, RadLex 4.1.0; RID50142 „incidental imaging finding“ mit dem RadLex Term
 Browser, Version 4.4, Name seit 4.0 so), 2 NCIt-Codes mit den NCI EVS und 23 DICOM-Codes mit
@@ -381,8 +387,20 @@ tx.fhir.org.
   Nutzung ist laut NEMA keine Lizenzgebühr und keine Erlaubnis nötig
   (https://www.dicomstandard.org/participate). DICOM® ist eine eingetragene Marke der NEMA.
 
-Nicht geprüft: die im Screening-Dossier genannten Systeme EBM (KBV), RadElement (RSNA/ACR) und
-openEHR-Archetypen.
+- **openEHR-Archetypen:** Die Screening-Entwürfe verweisen auf Archetypen des openEHR Clinical
+  Knowledge Manager (https://ckm.openehr.org) mit Archetyp-ID, Revision, Pfad und at-Code.
+  Copyright openEHR Foundation; Lizenz der klinischen Modelle: Creative Commons
+  Attribution-ShareAlike (https://openehr.org/governance/#licensing, gelesen 2026-12-21). Der
+  Katalog enthält keine Archetypen und keine bearbeiteten Fassungen.
+- **RadElement:** Element-IDs und Namen der ACR-RSNA RadElement Common Data Elements
+  (https://radelement.org), unverändert, nur im Screening-Dossier. Lizenz: CC BY-ND 4.0
+  (https://creativecommons.org/licenses/by-nd/4.0/; https://radelement.org/about/license, gelesen
+  2026-12-21). Dieser Katalog wird von ACR und RSNA weder unterstützt noch empfohlen.
+- **EBM:** Gebührenordnungspositionen des Einheitlichen Bewertungsmaßstabs, Quelle:
+  Kassenärztliche Bundesvereinigung, https://www.kbv.de/html/ebm.php; GOP 01871 bis 01881 nach dem Beschluss
+  des Erweiterten Bewertungsausschusses, 87. Sitzung, wirksam ab 2026-04-01. Nur Nummern als
+  Abrechnungsbezug. Die KBV erlaubt das Zitieren ihrer Dokumente mit Quellenangabe
+  (https://www.kbv.de/impressum, gelesen 2026-12-21).
 
 ### Terminologieserver
 

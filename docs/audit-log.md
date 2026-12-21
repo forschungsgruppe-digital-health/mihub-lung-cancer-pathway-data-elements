@@ -1589,3 +1589,16 @@ Auftrag der Maintainer:in (Chat, 2026-12-21) zu den offenen Punkten der Lizenzpr
 Die Prüfung der SNOMED-CT-Affiliate-Lizenz der Maintainer:in ist nur im Chat berichtet; Lizenznummer und Kontaktdaten gehören nicht in das Repository.
 
 **Prüfungen:** `validate.py` 112/112 OK; `build-catalog.py --check` 8/8 aktuell; `check-license-privacy.py` ohne Fehler; JSON des Prüfprotokolls lesbar.
+
+## 30 GPS-Abgleich mit der RF2-Datei, Vermerke openEHR/RadElement/EBM, Rückzug der alten Releases vorbereitet (2026-12-21)
+
+Auftrag der Maintainer:in (Chat, 2026-12-21): Abgleich mit der heruntergeladenen GPS-Datei, Vermerke aus Issue #43 umsetzen, Schritte zum Rückzug der älteren Releases vorbereiten.
+
+| Änderungstyp | Ort | Quelle | Begründung |
+| --- | --- | --- | --- |
+| Abgleich SNOMED CT GPS | — (Ergebnis in `NOTICE.md`, SNOMED CT) | GPS RF2 Refset package, Oktober 2025 (International Edition 2025-07-01), aus dem MLDS; SNOMED International, Meldung vom 2026-03-11 | Das Paket enthält nur die Mitgliederliste (29 577 aktive Konzepte), keine Bezeichnungen. 80 der 175 Codes der Elemente stehen darin, 95 erst im erweiterten GPS, das seit 2026-03-11 alle Inhalte der International Edition umfasst. Die Bezeichnungen waren schon gegen die International Edition 2026-07-01 geprüft (§29). Die Datei bleibt außerhalb des Repositorys. |
+| Vermerke ergänzt | `NOTICE.md` (openEHR-Archetypen, RadElement, EBM; Satz „Nicht geprüft …“ gestrichen; Überschrift erweitert), `DISCLAIMER.md` (EN/DE), `.zenodo.json` (Beschreibung) | Issue #43; openehr.org/governance, radelement.org/about/license, kbv.de/impressum; EBA 87. Sitzung | Pflicht zur Namensnennung bei CC BY-SA und CC BY-ND, Quellenangabe EBM |
+| Anleitung neu | `docs/releases/v0.1-zurueckziehen.md`; Verweise in `docs/releases/v0.2.0-rc.1.md` (Checkliste Nr. 7, Abschnitt „Drittinhalte“) | Zenodo-Hilfe (manage records, files, versions) | Reihenfolge, Texte für Zenodo, Befehle für GitHub; Ausführung durch die Maintainer:in |
+| Release-Notes berichtigt | `docs/releases/v0.2.0-rc.1.md`, Zeile „Herkunft“ | §25, §27 | sprach noch von wörtlichen Zitaten je Quellenangabe |
+
+Die alten Stände enthalten keine personenbezogenen Daten Dritter (geprüft an den Tags: nur Adressen der Gruppe und von Autor:innen). Offen aus #43: 5 wörtliche Textstellen aus Archetypen in 4 Screening-Entwürfen.
