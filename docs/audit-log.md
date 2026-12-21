@@ -1602,3 +1602,17 @@ Auftrag der Maintainer:in (Chat, 2026-12-21): Abgleich mit der heruntergeladenen
 | Release-Notes berichtigt | `docs/releases/v0.2.0-rc.1.md`, Zeile „Herkunft“ | §25, §27 | sprach noch von wörtlichen Zitaten je Quellenangabe |
 
 Die alten Stände enthalten keine personenbezogenen Daten Dritter (geprüft an den Tags: nur Adressen der Gruppe und von Autor:innen). Offen aus #43: 5 wörtliche Textstellen aus Archetypen in 4 Screening-Entwürfen.
+
+### 30.1 Zitate aus openEHR-Archetypen und Lung-RADS ersetzt (2026-12-21)
+
+Auftrag der Maintainer:in (Chat, 2026-12-21: „Ja, ersetzen“), Maßnahme aus Issue #43, Zitat-Regel in `CONTRIBUTING.md`.
+
+| Ort | Ersetzt | Neu |
+| --- | --- | --- |
+| `docs/screening/entwuerfe/creditableSmokingDurationYears.yaml` (openEHR `tobacco_smoking_summary.v2`, at0093) | Elementbeschreibung (en) | Fundstelle at0093 und eigene Umschreibung |
+| `docs/screening/entwuerfe/otherTobaccoNicotineProductUse.yaml` (`tobacco_smoking_summary.v2` misuse; `smokeless_tobacco_summary.v1` purpose/use) | 2 Textstellen (en) | Fundstelle und eigene Umschreibung |
+| `docs/screening/entwuerfe/priorScreeningImagesAvailability.yaml` (`imaging_exam_result.v1` at0093; ACR Lung-RADS v2022 Note 9) | 2 Textstellen (en) | Fundstelle und eigene Umschreibung; Kategoriename bleibt als Bezeichnung |
+| `docs/screening/entwuerfe/tobaccoCessationOfferScreening.yaml` (`health_education.v1` purpose, de) | Zweckangabe | Fundstelle und eigene Umschreibung |
+| `docs/screening/pruefprotokoll.json` (6 Prüfvermerke) | dieselben Textstellen | eigene Umschreibung |
+
+Bezeichnungen von Archetyp-Elementen (z. B. „Comparison study details“) bleiben als Namen stehen. Neben den 5 Stellen aus #43 fand sich eine Textstelle aus ACR Lung-RADS. Die Erweiterung von `scripts/check-license-privacy.py` um wörtliche Textstellen in Mapping-Notizen bleibt offen (#43).
