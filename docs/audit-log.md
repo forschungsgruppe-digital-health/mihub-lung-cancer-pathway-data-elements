@@ -126,15 +126,15 @@ KDL ist seit 01.01.2024 verbindlich für die einheitliche Klassifikation klinisc
 
 | KDL-Code | Bezeichnung | Anzahl Elemente | Beispiel-Element |
 | --- | --- | --- | --- |
-| `DG020103` | CT-Befund | 3 | `ctThoraxFinding` |
-| `DG020107` | MRT-Befund | 3 | `brainMriFinding` |
-| `DG060108` | Dokumentationsbogen Lungenfunktionsprüfung | 3 | `fev1PercentPredicted` |
-| `PT130102` | Molekularpathologiebefund | 2 | `molecularResistanceFinding` |
+| `DG020103` | — | 3 | `ctThoraxFinding` |
+| `DG020107` | — | 3 | `brainMriFinding` |
+| `DG060108` | — | 3 | `fev1PercentPredicted` |
+| `PT130102` | — | 2 | `molecularResistanceFinding` |
 | `AD060106` | Tumorkonferenzprotokoll | 2 | `recistResponse` |
-| `SD150101` | Follow up-Bogen | 2 | `survivorshipCarePlan` |
-| `AM160104` | Patientenverfügung | 1 | `advanceDirectiveDocument` |
-| `SD110105` | Palliativmedizinische Komplexbehandlungsdokumentation | 3 | `palliativeCareTier` |
-| `VL010103` | Schmerzerhebungsbogen | 1 | `painIntensityNrs` |
+| `SD150101` | — | 2 | `survivorshipCarePlan` |
+| `AM160104` | — | 1 | `advanceDirectiveDocument` |
+| `SD110105` | — | 3 | `palliativeCareTier` |
+| `VL010103` | — | 1 | `painIntensityNrs` |
 
 **Quellen:**
 
@@ -164,9 +164,9 @@ Auf explizite Nachfrage zur Klassifikations-Abdeckung wurden zwei zusätzliche C
 | Element | Phase | Neu ergänzte Codings |
 | --- | --- | --- |
 | `recurrenceOrSecondPrimary` | followup | ICD-O-3 M-Codes 8140/3 (Adeno), 8070/3 (Plattenepithel), 8041/3 (Kleinzeller), 8012/3 (Großzelliges); ICD-O-3 T-Code C34.9 (Topographie) |
-| `functionalStatus` | palliative | ICF d4 (Mobilität), d5 (Selbstversorgung) |
-| `dyspneaIntensityNrs` | palliative | ICF b440 (Funktionen der Atmung) |
-| `painIntensityNrs` | palliative | ICF b280 (Schmerz) |
+| `functionalStatus` | palliative | ICF d4, d5 |
+| `dyspneaIntensityNrs` | palliative | ICF b440 |
+| `painIntensityNrs` | palliative | ICF b280 |
 | `dyingPhaseDiagnosed` | palliative | ICD-10-GM Z51.5 (Palliativbehandlung) |
 | `palliativeCareTier` | palliative | ICD-10-GM Z51.5 (Palliativbehandlung) |
 | `tobaccoCessationCounselling` | followup | ICD-10-GM Z71.6 (Beratung bei Tabakkonsum) |
@@ -1243,8 +1243,8 @@ Freigabe der Maintainer:in je Element bzw. Gruppe am 2026-12-20. Keine Änderung
 | Element | Änderung |
 | --- | --- |
 | `adverseEventCtcae` | 3 MedDRA-Codings entfernt, MedDRA-Codes aus Hinweisen, Mapping-Notizen und offenem Punkt entfernt; CTCAE-Begriffe mit Quelle NCI; `standard_binding_status` mapped → pending-mapping |
-| `dyspneaIntensityNrs` | ICF b440 „Atmungsfunktionen“ (statt „Funktionen der Atmung“), auch im offenen Punkt |
-| `functionalStatus` | ICF d4 „Mobilität“, d5 „Selbstversorgung“ (Zusatz „(Aktivität & Partizipation)“ entfernt) |
+| `dyspneaIntensityNrs` | ICF b440 (statt „Funktionen der Atmung“), auch im offenen Punkt |
+| `functionalStatus` | ICF d4, d5 (Zusatz „(Aktivität & Partizipation)“ entfernt) |
 | `palliativeCareTier` | deutsche Bezeichnung der SNOMED CT Germany Edition aus dem Hinweis entfernt |
 | 44 Elemente | offizieller LOINC-Name (Long Common Name, LOINC 2.83, tx.fhir.de) hinter 131 LOINC-Codes in Hinweis-, Mapping- und Prüftexten ergänzt; Versionsgeschichte unverändert |
 
@@ -1680,3 +1680,21 @@ Element; eigener PR auf Basis von PR #37). Glossar-Ergänzungen freigegeben (Ask
 
 Nicht migriert: die Entwürfe unter `docs/` (Schema 1.x, nicht CI-validiert; Umwandlung bei Übernahme mit dem
 Skript). Im Review zu prüfen: Rolle je Coding und Art der offenen Punkte (maschinell vergeben).
+
+## 33 Offene Punkte vor dem Release geklärt (2026-12-21)
+
+Entscheidungen der Maintainer:in (AskUserQuestion, 2026-12-21): Release als RC ohne vorherige klinische Review;
+Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig überall entfernen; `.zenodo.json` lokal gegen das Zenodo-Schema
+prüfen statt im Sandbox; Prüftabelle für die 16 neuen IDs und die Rolle je Coding.
+
+| Bereich | Änderungstyp | Datei | Quelle / Begründung |
+| --- | --- | --- | --- |
+| Anzeigetexte | 133 `display`-Felder entfernt (73 in 46 Elementen: 58 KDL, 11 ICD-O-3, 4 ICF; 42 in Entwürfen; 18 im Screening-Prüfprotokoll); Bezeichnungen neben Codes in Hinweis-, Mapping- und Prüftexten entfernt bzw. umschrieben (Elemente, Entwürfe, Prüfberichte, Dossier, Methodik, NOTICE, dieses Audit-Log); 19 Zellen der Screening-Mappe geleert; Codes unverändert; je Element ein Eintrag in `provenance.history` | `elements/`, `docs/`, `NOTICE.md` | Restrisiko §22.5 Nr. 2: weltweite Abrufbarkeit und Genehmigung (BfArM), fehlende Nutzungsbedingungen (DVMD). Strukturierte Änderung mit Abgleich je Datei (geparster Inhalt nur um diese Felder verringert) |
+| Sperre | `check-license-privacy.py` meldet einen Anzeigetext bei KDL, ICD-O-3 oder ICF als FEHLER; der Excel-Import übernimmt keine | `scripts/check-license-privacy.py`, `scripts/import-elicitation-workbook.py` | damit die Texte nicht wieder hineinkommen |
+| Nicht geändert | ICD-10-GM-Titel (auch C34.x im Glossar), eigene Formulierungen wie „Dokumentklasse des Laborbefunds“; ATC (englische Namen des WHO-Zentrums seit §30) | — | nicht von der Klärung betroffen |
+| Zenodo | `.zenodo.json` gegen die Vokabulare der Zenodo-API geprüft (`dataset`, `cc-by-4.0`, `deu`, `isSupplementTo`, ORCID-Prüfziffern): gültig; Typ des verknüpften BPMN-Eintrags `software` → `dataset` (Zenodo führt ihn als Dataset), in `CITATION.cff` `software` → `data` (cffconvert: gültig nach Schema 1.2.0); Beschreibung um den Hinweis auf die fehlenden Anzeigetexte ergänzt | `.zenodo.json`, `CITATION.cff` | Release-Checkliste Schritt 4 |
+| Prüftabelle | 16 neue IDs mit früherer ID und Grund; Rolle je Coding mit 32 auffälligen Elementen und 36 auffälligen Codings zum Gegenlesen | `docs/reviews/2026-12-21-pruefung-ids-und-coding-rollen.md` | Release-Checkliste Schritt 0; Schema 2.0 |
+| Release-Notes | Checkliste Schritte 0, 1, 4 und 8 mit den Entscheidungen; Abschnitt „Drittinhalte“ | `docs/releases/v0.2.0-rc.1.md` | — |
+
+Offen: Freigabe der Prüftabelle durch die Maintainer:in; Antworten von BfArM und DVMD (danach Anzeigetexte wieder
+aufnehmen); Einordnung des SNOMED-CT-Auszugs (Justiziariat).

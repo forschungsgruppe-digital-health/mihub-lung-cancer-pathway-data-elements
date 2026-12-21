@@ -134,11 +134,11 @@ Nicht auffindbare Codes waren teils veraltete/fehlerhafte Codes, teils **semanti
 | `postTherapyComplication` | icd-10-gm | J70.1 | Chronische pulmonale Manifestation Strahlentherapie | Chronische und sonstige Lungenbeteiligung bei Strahleneinwirkung |
 | `pulmonaryFunctionTest` | snomed-ct | 23426006 | Pulmonary function test (procedure) | Measurement of respiratory function |
 | `recurrenceOrSecondPrimary` | icd-10-gm | C34.9 | Bösartige Neubildung der Bronchien und der Lunge, n.n.b. | Bösartige Neubildung: Bronchus oder Lunge, nicht näher bezeichnet |
-| `recurrenceOrSecondPrimary` | icd-o-3 | 8140/3 | Adenokarzinom (M-Code) | Adenokarzinom o.n.A. |
-| `recurrenceOrSecondPrimary` | icd-o-3 | 8070/3 | Plattenepithelkarzinom (M-Code) | Plattenepithelkarzinom o.n.A. |
-| `recurrenceOrSecondPrimary` | icd-o-3 | 8041/3 | Kleinzelliges Karzinom (M-Code) | Kleinzelliges Karzinom o.n.A. |
-| `recurrenceOrSecondPrimary` | icd-o-3 | 8012/3 | Großzelliges Karzinom (M-Code) | Großzelliges Karzinom o.n.A. |
-| `recurrenceOrSecondPrimary` | icd-o-3 | C34.9 | Lunge, n.n.b. (T-Code, Topographie) | Lunge o.n.A. |
+| `recurrenceOrSecondPrimary` | icd-o-3 | 8140/3 | Adenokarzinom (M-Code) | — |
+| `recurrenceOrSecondPrimary` | icd-o-3 | 8070/3 | Plattenepithelkarzinom (M-Code) | — |
+| `recurrenceOrSecondPrimary` | icd-o-3 | 8041/3 | Kleinzelliges Karzinom (M-Code) | — |
+| `recurrenceOrSecondPrimary` | icd-o-3 | 8012/3 | Großzelliges Karzinom (M-Code) | — |
+| `recurrenceOrSecondPrimary` | icd-o-3 | C34.9 | Lunge, n.n.b. (T-Code, Topographie) | — |
 | `smokingStatus` | snomed-ct | 43381005 | Passive smoker (finding) | Passive smoker |
 | `tobaccoCessationCounselling` | atc | N07BA01 | Nikotinersatz | Nicotin |
 | `advanceDirectiveDocument` | snomed-ct | 371538006 | Advance directive | Advance directive report |

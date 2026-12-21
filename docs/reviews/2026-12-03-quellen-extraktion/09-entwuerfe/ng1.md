@@ -39,7 +39,7 @@ Angewandte Regeln (Grundsatzregeln der Gesamtprüfung):
 | Datei | `docs/reviews/2026-12-03-quellen-extraktion/entwuerfe/neu/treatment/resectionPathologyReport.yaml` |
 | ID | `mihub.lung.treatment.resectionPathologyReport.v0.1` |
 | Phase · Datentyp · Kardinalität | treatment · Reference · 0..* (Kategorie `dokument`, per-specimen) |
-| Codings (system \| code \| display) | `loinc\|60568-3\|Pathology synoptic report`<br>`loinc\|11529-5\|Surgical pathology study`<br>`loinc\|22034-3\|Pathology report Cancer Narrative`<br>`snomed-ct\|371528001\|Pathology report`<br>`kdl\|PT080102\|Histologiebefund` |
+| Codings (system \| code \| display) | `loinc\|60568-3\|Pathology synoptic report`<br>`loinc\|11529-5\|Surgical pathology study`<br>`loinc\|22034-3\|Pathology report Cancer Narrative`<br>`snomed-ct\|371528001\|Pathology report`<br>`kdl\|PT080102` |
 | Bindung | extensible · mapped |
 | Mappings | fhir-mii-kds: DiagnosticReport mii-pr-patho-report (code 60568-3 „Pathology synoptic report“, issued, specimen, result-Grouper)<br>fhir-mii-kds: DiagnosticReport mii-pr-onko-befund (22034-3 „Pathology report Cancer Narrative“, conclusion)<br>obds: Pathologie_Typ (Befundtext, Histologie mit Feld 6.1, Histologie_EinsendeNr, Grading, LK_untersucht/LK_befallen; pTNM; Lokale_Beurteilung_Residualstatus)<br>fhir-r4-base: DiagnosticReport |
 | Fundstellen / Zitate | 3 / 3<br>S3-LL Lungenkarzinom 5.1: Kap. 6.6.2, Empf. 6.46 (EK; S. 162) – Zitat<br>S3-LL Lungenkarzinom 5.1: Kap. 19.1, Einleitung zu Tab. 46 und 47 (S. 514) – Zitat<br>S3-LL Lungenkarzinom 5.1: Kap. 6.6.2, Hintergrund zu Empf. 6.46/6.47 (S. 164) – Zitat |

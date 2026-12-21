@@ -117,7 +117,8 @@ def build_codings(code_rows: list[dict], local_id: str) -> list[dict]:
         if not (system and code):
             continue
         c = {"system": system, "code": code}
-        if cr.get("display"):
+        # Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig nicht übernehmen (NOTICE.md, Audit-Log §33)
+        if cr.get("display") and system not in ("kdl", "icd-o-3", "icf"):
             c["display"] = cr["display"]
         codings.append(c)
     return codings
