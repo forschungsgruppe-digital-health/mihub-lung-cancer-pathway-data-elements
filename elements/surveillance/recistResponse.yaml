@@ -32,10 +32,9 @@ value_set:
   - system: kdl
     code: SD150103
     display: Tumorkonferenzprotokoll
-  notes: 'RECIST-1.1-Kategorien auf das mCODE-ValueSet ConditionStatusTrendVS (SNOMED CT) abgebildet:
-    CR = 260415000 Not detected, PR = 268910001 Patient''s condition improved, SD = 359746009 Patient''s
-    condition stable, PD = 271299001 Patient''s condition worsened, NE = 709137006 Patient condition undetermined;
-    oBDS ''Gesamtbeurteilung Tumorstatus'' analog.'
+  notes: PR = 268910001, SD = 359746009, PD = 271299001 und NE = 709137006 nach dem mCODE-ValueSet ConditionStatusTrendVS
+    (SNOMED CT) abgebildet; CR = 260415000 Not detected ist eine Festlegung des Projekts und liegt nicht
+    in diesem ValueSet; oBDS 'Gesamtbeurteilung Tumorstatus' analog.
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -101,13 +100,14 @@ care_process:
     3 Zyklen Erstlinientherapie (S3 Empf. 8.84/8.100), danach alle 6–9 Wochen unter laufender System-/Erhaltungstherapie
     (S3 Empf. 16.9) bzw. alle 6–8 Wochen in der therapiefreien Beobachtung nach Erstlinientherapie (Onkopedia
     NSCLC Kap. 8.2); SCLC nach frühestens 2, i. d. R. 3–4 Zyklen Chemo-Immuntherapie (Onkopedia SCLC Kap.
-    6.1.1.4.1.7), danach alle 6–9 Wochen unter laufender Immunerhaltung (S3 Empf. 16.9, Kap. 16.4)'
+    6.1.1.4.1.7), danach alle 6–9 Wochen unter laufender Immunerhaltung (S3 Empf. 16.9, Kap. 16.4); Basisevaluation
+    1 Monat nach Abschluss der Induktionsbehandlung (S3 Empf. 16.9, siehe postInductionEvaluationDate)'
   frequency_pattern: 'per-imaging-event (gekoppelt an restagingImagingDate): NSCLC-Erstlinie erstmals
     nach 2, spätestens 3 Zyklen (6–9 W; S3 Empf. 8.84/8.100) · Q6-9W unter laufender System-/Erhaltungstherapie,
     NSCLC und SCLC (S3 Empf. 16.9, Kap. 16.4) · Q6-8W in der therapiefreien Beobachtung nach Erstlinientherapie,
     NSCLC (Onkopedia NSCLC Kap. 8.2) · SCLC-Induktion: nach frühestens 2, i. d. R. 3–4 Zyklen (Onkopedia
-    SCLC Kap. 6.1.1.4.1.7)'
-  responsible_role: Onkologe / Radiologie
+    SCLC Kap. 6.1.1.4.1.7) · 1 Monat nach Abschluss der Induktionsbehandlung (S3 Empf. 16.9)'
+  responsible_role: Onkolog:in / Radiologie
 evidence:
   guideline_references:
   - source: S3-LL Lungenkarzinom
@@ -123,8 +123,9 @@ evidence:
   - source: Onkopedia NSCLC
     version: Stand April 2025
     url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc
-    section: Kap. 8.2 (Kontrollintervall 6–8 Wochen nach Erstlinientherapie — S3-Expertenkonsens); Kap.
-      6.1.6.2.2.1.2.1 (engmaschige Kontrolle alle 6–8 Wochen als Alternative zur Erhaltungstherapie)
+    section: Kap. 8.2 (Kontrollintervall 6–8 Wochen nach Erstlinientherapie — laut Onkopedia S3-Expertenkonsens,
+      in S3-LL 5.1 nicht enthalten); Kap. 6.1.6.2.2.1.2.1 (engmaschige Kontrolle alle 6–8 Wochen als Alternative
+      zur Erhaltungstherapie)
     recommendation_grade: n/a
     evidence_level: n/a
     quote: Die S3 Leitlinie empfiehlt im Expertenkonsens die Verkürzung der dreimonatigen auf kürzere,
@@ -194,9 +195,13 @@ provenance:
       Leitlinien-Resync, Terminologie- und Mapping-Korrekturen; Abgleich 2026-11-25: oBDS-Mapping auf
       XSD 3.1.0 (14.10.2026) abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
       liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03)'
+      Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): value_set.notes berichtigt (CR = 260415000 nicht
+      im mCODE-ValueSet); Trigger und Häufigkeit um die Basisevaluation 1 Monat nach Induktionsende ergänzt;
+      Onkopedia-Fundstelle: Q6-8W in S3-LL 5.1 nicht enthalten; offener Punkt zum Intervall Q6-8W; Gegenrichtung
+      der Beziehung ergänzt (specializes currentTumorStatus, isPartOf postInductionEvaluationDate); Rollenbezeichnung
+      vereinheitlicht (geschlechtsneutrale Form)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17
+      §16; docs/audit-log.md §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -238,6 +243,14 @@ provenance:
     scope: standard_mappings
     result: 1 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.notes, care_process.trigger, care_process.frequency_pattern, evidence.guideline_references,
+      issues, care_process.responsible_role, related_elements
+    result: Notiz berichtigt, Trigger/Häufigkeit ergänzt, 1 Fundstelle präzisiert, 1 offener Punkt; Gegenrichtung
+      ergänzt; Rollenname vereinheitlicht
+    report: docs/audit-log.md §21
 issues:
 - 'Wertebereich vs. Definition klären: recistResponse ist als RECIST-1.1-Kategorie definiert (CR/PR/SD/PD/NE),
   required gebunden ist aber der Wertebereich des mCODE-ValueSets ConditionStatusTrend (bewusste Umstellung,
@@ -259,6 +272,13 @@ issues:
   399056007 Complete therapeutic response, 399204005 Partial therapeutic response, 399178002 Static therapeutic
   response, 1371415000 Malignant neoplastic disease progression) als Abbildung; ein projekt-lokales CodeSystem
   ist damit entbehrlich. Bindungsstärke (bisher required) und Datentyp (bisher code) mit entscheiden.'
+- 'Q6-8W ist nur durch Onkopedia NSCLC Kap. 8.2 (April 2025) belegt. Onkopedia verweist dafür auf die
+  S3-LL [117]; die S3-LL 5.1 enthält das Intervall nicht (Empf. 16.9: Wiedervorstellung mindestens alle
+  3–6 Wochen, CT alle 6–9 Wochen).'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.surveillance.restagingImagingDate.v0.1
+- relation: specializes
+  target: mihub.lung.primarycare.currentTumorStatus.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.postInductionEvaluationDate.v0.1

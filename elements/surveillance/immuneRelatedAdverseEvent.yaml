@@ -43,6 +43,8 @@ value_set:
     code: '439990003'
     display: Drug-induced tubulointerstitial nephritis
   standard_binding_status: mapped
+  notes: Die Codes sind Beispiele. Für neurologische, rheumatische und weitere endokrine irAE ist noch
+    kein Code gelistet; bis dahin CodeableConcept.text angeben.
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -71,13 +73,14 @@ standard_mappings:
     MII_PR_Diagnose_Condition), falls die irAE als Diagnose dokumentiert ist; gleiches Ziel wie das Element
     treatmentSideEffectOrComplication, das adverseEventCtcae generalisiert. code.coding:sct REQUIRED an
     SNOMED-CT-Konzepte unter 404684003 Clinical finding, 272379006 Event und 243796009 Situation with
-    explicit context; daneben code.coding:icd10-gm (Version Pflicht). recordedDate 1..1. Ob alle SNOMED-Codes
-    des Elements in diesem ValueSet liegen, ist nicht am Terminologieserver geprüft.
+    explicit context; daneben code.coding:icd10-gm (Version Pflicht). recordedDate 1..1. Alle neun SNOMED-Codes
+    sind laut Serverabfrage vom 2026-12-20 Störungen (disorder) und damit Konzepte unter 404684003; eine
+    Prüfung gegen das ValueSet selbst ($validate-code) steht aus.
 care_process:
   trigger: Verdachtsfall unter oder nach Checkpoint-Inhibitor-Therapie (irAE können auch nach Therapieende
     auftreten)
-  frequency_pattern: per-encounter
-  responsible_role: Onkologe
+  frequency_pattern: per-event
+  responsible_role: Onkolog:in
 evidence:
   guideline_references:
   - source: S3-LL Lungenkarzinom
@@ -223,9 +226,14 @@ provenance:
       2.1 – Kap. 13.1.2 Verdacht auf irAE, Empf. 13.11 (B, LoE 4, neu 2025), S. 636; Quelle ergänzt: S3-LL
       Supportive Therapie bei onkologischen PatientInnen 2.1 – Kap. 13.1.2.2, Hintergrundtext, S. 637;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
+      (Tiefenprüfung): value_set.notes ergänzt (Codes sind Beispiele, Freitext für fehlende irAE); Vermerk
+      zur SNOMED-Prüfung im Diagnose-Mapping aktualisiert; frequency_pattern per-encounter → per-event
+      (Abweichung von der Erhebung DE-032, Trigger ist ein Verdachtsfall; Nachsorge-WG informieren); hasPart
+      adverseEventCtcaeGrade; offene Punkte zu weiteren irAE-Codes und zur Kategorie; Rollenbezeichnung
+      vereinheitlicht (geschlechtsneutrale Form)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §16.8; docs/audit-log.md §17
+      §16; docs/audit-log.md §16.8; docs/audit-log.md §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -268,6 +276,27 @@ provenance:
     scope: standard_mappings
     result: 3 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.notes, standard_mappings, care_process.frequency_pattern, related_elements, issues,
+      care_process.responsible_role
+    result: Notiz ergänzt, Mapping-Notiz aktualisiert, Häufigkeit angeglichen, 1 Beziehung, 2 offene Punkte;
+      Rollenname vereinheitlicht
+    report: docs/audit-log.md §21
+issues:
+- 'Codes für weitere irAE ergänzen: Für neurologische, rheumatische und weitere endokrine irAE passende
+  Codes an beiden Terminologieservern suchen und SNOMED CT 109954009 „Effects of immunotherapy“ (an MII
+  TermServ und tx.fhir.de geprüft, 2026-12-20) als Sammelwert fachlich prüfen (Status, Semantik). 62014003
+  „Adverse reaction to drug“ zeigt keine immunvermittelte Ursache, bleibt aber vorerst. Zusätzliche Codes
+  sind nicht brechend.'
+- 'Kategorie mit der Nachsorge-WG klären: Komplikationen und Nebenwirkungen stehen im Katalog teils unter
+  „befund“ (postTherapyComplication, adverseEventCtcae, immuneRelatedAdverseEvent), teils unter „diagnose“
+  (treatmentSideEffectOrComplication); alle vier haben den ISO-Typ condition, und das Glossar zählt „Komplikation“
+  zu „diagnose“. Die Kategorien stammen aus der Erhebung der Nachsorge-WG (für die irAE, DE-032, ausdrücklich
+  „Befund“) und bleiben bis zur Klärung unverändert.'
 related_elements:
 - relation: specializes
   target: mihub.lung.surveillance.adverseEventCtcae.v0.1
+- relation: hasPart
+  target: mihub.lung.surveillance.adverseEventCtcaeGrade.v0.2

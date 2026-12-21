@@ -41,7 +41,9 @@ value_set:
 standard_mappings:
 - standard: fhir-r4-base
   resource: Observation
-  path: Observation.code = LOINC 59557-9; Observation.valueCodeableConcept
+  path: Observation.code; Observation.valueCodeableConcept
+  notes: Observation.code als projekt-lokaler Code oder code.text; LOINC 59557-9 ist nur bedingt geeignet
+    (siehe value_set.notes). Werte sind die lokalen Codes des Elements.
 care_process:
   trigger: bei jeder Übergabe / Visite
   frequency_pattern: per-encounter
@@ -125,9 +127,10 @@ provenance:
     date: '2026-10-13'
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor)'
+      liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung): offener Punkt um fehlende Werte erweitert;
+      Mapping-Pfad ohne festen LOINC 59557-9, Hinweis in notes'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -157,6 +160,12 @@ provenance:
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: issues, standard_mappings
+    result: 1 offener Punkt erweitert; Mapping an value_set.notes angeglichen
+    report: docs/audit-log.md §21
 issues:
 - 'Die Werte von treatmentStatus sind nicht disjunkt: „maintenance“ ist ein Unterfall von „ongoing“, „completed“
   und „treatment-free“ überlappen nach Therapieende. Für code 1..1 mit dem Erhebungskontakt (DE-037 nennt
@@ -166,7 +175,10 @@ issues:
   oder (b) ein therapiefreies Intervall nach einer Vortherapie (z. B. Therapiepause nach Induktion ohne
   Erhaltung) gemeint ist; die Leitlinien verwenden „therapiefrei“ für das Intervall nach einer Vortherapie
   (S3-LL Lungenkarzinom 5.1, Kap. 9.6.2; Onkopedia SCLC, Stand August 2026, Kap. 6.1.2). Bei (b) die Abgrenzung
-  zu completed festlegen.'
+  zu completed festlegen. Außerdem fehlen Werte für Lagen, in denen keiner der vier passt: geplant bzw.
+  noch nicht begonnen, unterbrochen, vorzeitig beendet und unbekannt (Vorschlag: planned, on-hold, stopped,
+  unknown). Abgrenzung festlegen: stopped gegenüber completed und treatment-free. Erst danach lokale Werte
+  und definition_de gemeinsam anpassen.'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1

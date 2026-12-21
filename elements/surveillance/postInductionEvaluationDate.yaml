@@ -4,14 +4,15 @@ name: postInductionEvaluationDate
 label_de: Basisevaluation nach Abschluss der Induktionsbehandlung
 definition_de: Datum der Evaluation von Ansprechen, Nebenwirkungen und Beschwerdebild einen Monat nach
   Abschluss der (Induktions-)Behandlung im Stadium IVA/B — mit Anamnese, körperlicher Untersuchung und
-  CT Thorax/Abdomen/Becken (MRT Schädel bei Verdacht).
+  CT Thorax/Abdomen/Becken (MRT Schädel bei Verdacht). Dieselbe Evaluation wird zugleich als Verlaufskontroll-Visite
+  (surveillanceVisit) mit gleichem Datum erfasst.
 phase: surveillance
 tumor_entity:
 - NSCLC
 - SCLC
 category: kontakt-visite
 datatype: dateTime
-cardinality: 0..1
+cardinality: 0..*
 value_set:
   binding_strength: extensible
   standard_binding_status: mapped
@@ -34,6 +35,7 @@ standard_mappings:
   resource: Encounter
   path: Encounter.period.start
   notes: FHIR R4 (4.0.1), ohne Profil.
+constraints_de: Höchstens ein Datum je Therapielinie; Zuordnung zur Linie über systemicTherapyRegimen.
 care_process:
   trigger: 1 Monat nach Abschluss der Induktionsbehandlung unter Systemtherapie im Stadium IV (S3 Empf.
     16.9; NSCLC und SCLC) – abzugrenzen von der Zwischen-Verlaufskontrolle während der Induktion (NSCLC
@@ -57,7 +59,8 @@ evidence:
   - source: Onkopedia SCLC
     version: Stand August 2026
     url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
-    section: Kap. 6.1.1.4.1.7 (Ansprechensbeurteilung nach 2–4 Zyklen Chemo-Immuntherapie)
+    section: 'Kap. 6.1.1.4.1.7 (nur zur Abgrenzung: Zwischenkontrolle während der Induktion, frühestens
+      nach 2, i. d. R. nach 3–4 Zyklen)'
     recommendation_grade: n/a
     evidence_level: n/a
     quote: Das Ansprechen auf die Chemo- und Immuntherapie kann nach frühestens 2 Therapiezyklen, in der
@@ -95,9 +98,12 @@ provenance:
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
       liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03)'
+      Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): Hinweis auf surveillanceVisit; Beziehung hasPart
+      → adverseEventCtcae; Kardinalität 0..1 → 0..* (gelockert, nicht brechend; höchstens ein Datum je
+      Therapielinie, mit der katalogweiten Entscheidung zum Bezugsrahmen der Kardinalität abzugleichen);
+      Onkopedia-SCLC-Fundstelle als Abgrenzung gekennzeichnet'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -133,6 +139,13 @@ provenance:
     scope: standard_mappings
     result: 1 ergänzt, 1 korrigiert
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: definition_de, related_elements, cardinality, constraints_de, evidence.guideline_references
+    result: Definition präzisiert, 1 Beziehung; Kardinalität gelockert, Hinweis ergänzt, 1 Fundstelle
+      als Abgrenzung gekennzeichnet
+    report: docs/audit-log.md §21
 related_elements:
 - relation: dependsOn
   target: mihub.lung.surveillance.systemicTherapyRegimen.v0.1
@@ -144,3 +157,5 @@ related_elements:
   target: mihub.lung.followup.physicalExaminationFinding.v0.1
 - relation: hasPart
   target: mihub.lung.surveillance.brainMriUnderTherapy.v0.2
+- relation: hasPart
+  target: mihub.lung.surveillance.adverseEventCtcae.v0.1

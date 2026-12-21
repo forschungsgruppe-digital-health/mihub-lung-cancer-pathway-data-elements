@@ -134,8 +134,9 @@ provenance:
   git_commit: ''
   origin:
     type: expert-erhebung
-    description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
-      DE-077, DE-029; Wortlaut der Mappe in evidence (quote/locator)
+    description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile DE-077,
+      und der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile DE-029; Wortlaut der Mappen
+      in evidence (quote/locator)
     date: '2026-10-13'
     reference: docs/audit-log.md §13.4; docs/reviews/2026-10-13-erhebungen.md
   history:
@@ -143,9 +144,12 @@ provenance:
     date: '2026-10-13'
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor)'
+      liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung): Herkunft nach Erhebungsmappen getrennt
+      (DE-077 Nachsorge-WG, DE-029 Allgemeinmedizin); dependsOn opioidDailyOmme entfernt (die oMME wird
+      aus der Medikation berechnet, Gegenrichtung in opioidDailyOmme); isPartOf survivorshipCarePlan (Gegenrichtung
+      zu dessen hasPart); offener Punkt zur Rolle der Apotheke'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -175,8 +179,17 @@ provenance:
     scope: evidence.guideline_references
     result: 4/4 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: provenance.origin, related_elements, issues
+    result: Herkunft korrigiert; Beziehungen berichtigt; 1 offener Punkt
+    report: docs/audit-log.md §21
+issues:
+- 'Apotheke steht in responsible_role, fehlt aber in data_flows: Datenfluss ergänzen (System, Zugriffsart)
+  oder Rolle streichen. Außerdem festlegen, wer den Plan erstmals anlegt (usage_type capture).'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.surveillance.systemicTherapyRegimen.v0.1
-- relation: dependsOn
-  target: mihub.lung.palliative.opioidDailyOmme.v0.1
+- relation: isPartOf
+  target: mihub.lung.followup.survivorshipCarePlan.v0.1

@@ -12,7 +12,7 @@ tumor_entity:
 - SCLC
 category: versorgungskontext
 datatype: code
-cardinality: 1..1
+cardinality: 1..*
 value_set:
   binding_strength: example
   standard_binding_status: no-standard-found
@@ -49,6 +49,12 @@ standard_mappings:
     KBV-Basisprofilen 1.10.0, KBV PIO Überleitungsbogen 1.0.0 oder mCODE STU4 vor. SNOMED CT International
     20260701 enthält kein Konzept „phase of illness“ bzw. „palliative care phase“ (Textsuche ohne Treffer).
     Code und Wertebereich bleiben projekt-lokal.'
+instruction_de: 'Phasen nach S3-LL Palliativmedizin 3.0, Kap. 5.3, Tab. 6: stabil = Probleme sind durch
+  den Behandlungsplan kontrolliert, keine neuen Probleme, Angehörige relativ stabil; instabil = der Plan
+  muss dringend geändert oder eine Notfallmaßnahme ergriffen werden, weil ein neues, unerwartetes Problem
+  auftritt oder ein bestehendes unerwartet rasch zunimmt; verschlechternd = zu erwartende, zunehmende
+  Probleme sind im Plan berücksichtigt und werden regelmäßig überprüft; sterbend = der Tod ist innerhalb
+  der nächsten Tage wahrscheinlich. Je Erhebung ein Eintrag mit Zeitpunkt.'
 care_process:
   trigger: bei jeder Visite
   frequency_pattern: per-encounter (täglich in Sterbephase)
@@ -104,9 +110,11 @@ provenance:
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
       Abgleich 2026-11-25: offener Punkt aus Reviewer-Kommentar der Nachsorge-WG (2026-06-12) ergänzt;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
+      (Tiefenprüfung): Kardinalität 1..1 → 1..* (wiederholte Erhebung); Beschreibung der Phasen als Ausfüllhilfe;
+      Gegenrichtung der Beziehung ergänzt (generalizes dyingPhaseDiagnosed)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17
+      §16; docs/audit-log.md §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -148,9 +156,16 @@ provenance:
     scope: standard_mappings
     result: 1 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: cardinality, instruction_de, issues, related_elements
+    result: Kardinalität an die wiederholte Erhebung angeglichen, Beschreibung der Phasen als Ausfüllhilfe;
+      Gegenrichtung ergänzt
+    report: docs/audit-log.md §21
 issues:
 - 'KDL SD110105 (Dokumentklasse ''Palliativmedizinische Komplexbehandlungsdokumentation'') ist kein Phasenwert
-  (datatype code 1..1: stable/unstable/deteriorating/dying), steht aber als valueSet.coding im Wertebereich.
+  (datatype code 1..*: stable/unstable/deteriorating/dying), steht aber als valueSet.coding im Wertebereich.
   Katalogweite Entscheidung zur Rolle der KDL-Codings bei code-Elementen nötig (siehe complexityLevel).'
 - 'Reviewer-Kommentar der Nachsorge-WG (Word-Fassung der Phasen-Übersicht, 2026-06-12; von der WG in die
   Erhebungsmappe übernommen, docs/reviews/2026-10-13-erhebungen.md#wg-de-047; docs/audit-log.md §16.7)
@@ -162,3 +177,6 @@ issues:
   beibehalten oder ab dyingPhaseDiagnosed = true nur Phasenänderungen dokumentieren (dyingPhaseDiagnosed:
   Re-Evaluation spätestens nach 72 h); gemeinsam mit dem Minimaldatensatz Sterbephase (offener Punkt in
   dyingPhaseDiagnosed) entscheiden.'
+related_elements:
+- relation: generalizes
+  target: mihub.lung.palliative.dyingPhaseDiagnosed.v0.1

@@ -27,6 +27,7 @@ läuft: Krebsfrüherkennung / LDCT-Screening (`screening`; Quellen-Dossier und v
   · **FHIR (optional):** `python scripts/build-fhir-logical-models.py` · **Terminologie (optional), immer als
   Querprüfung an zwei Servern:** `python scripts/verify-terminology.py --cert <crt> --key <key>` (MII TermServ, mTLS)
   und `python scripts/verify-terminology.py --base-url https://tx.fhir.de/fhir` (HL7 Deutschland, ohne Zertifikat).
+  **Code-Suche:** an beiden Servern und zusätzlich an tx.fhir.org (`https://tx.fhir.org/r4`, HL7 International, öffentlich).
 - **Branching:** Beiträge per Pull Request gegen **`dev`** (Integrations-/Review-Branch);
   **`main`** ist die Release-Branch. Nicht direkt auf `main` pushen, nicht selbst mergen.
 - **Drei Beitrags-Spuren** (siehe [`CONTRIBUTING.md`](CONTRIBUTING.md)): GitHub-Issue-Formular ·

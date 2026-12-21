@@ -18,6 +18,7 @@ value_set:
   - system: snomed-ct
     code: '713603004'
     display: Advance care planning
+  standard_binding_status: mapped
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
@@ -113,9 +114,11 @@ provenance:
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-20
+      (Tiefenprüfung): überholten offenen Punkt zum Consent.scope-Mapping gestrichen; als schutzbedürftig
+      markiert (erster offener Punkt); standard_binding_status mapped erstmals angegeben'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -145,15 +148,19 @@ provenance:
     scope: evidence.guideline_references
     result: 4/4 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: issues, value_set.standard_binding_status
+    result: 1 offener Punkt gestrichen, Schutzbedarf markiert; Bindungsstatus angegeben
+    report: docs/audit-log.md §21
 issues:
+- Schutzbedürftige Information — restriktive Zugriffsrechte / Consent-Behandlung erforderlich. Die Zugriffsregeln
+  dürfen die Dokumentation für das interdisziplinäre Behandlungsteam nicht behindern (wie bei wishToDie).
 - 'ACP-Status: Der boolean (1..1) bildet nicht ab, ob ACP nicht angeboten, angeboten und abgelehnt oder
   durchgeführt wurde. Die Leitlinie fordert das Angebot (Empf. 6.11, A) und verlangt, eine Ablehnung zu
   respektieren. Kodierten Status prüfen. Verifizierte Kandidaten (MII TermServ 2026-10-14): SNOMED 713603004
   „Advance care planning (procedure)“, 713615000 „Advance care planning declined (situation)“.'
-- 'Mapping fhir-r4-base: „Consent.scope=''advance-directive''“ ist kein gültiger Code der FHIR-ConsentScope-Codes;
-  gültig ist ''adr'' (Advanced Care Directive). Zudem wäre der ACP-Prozess (SNOMED 713603004, procedure)
-  eher als Procedure abzubilden. Consent (scope=adr) bzw. DocumentReference gehört zum Ergebnisdokument
-  (advanceDirectiveDocument).'
 - 'Repräsentation von advanceCarePlanning im Mapping auf MII Prozedur klären. Das Element ist boolean
   (ACP durchgeführt ja/nein, 1..1). Im Mapping wird ACP als Procedure mit code.coding:sct 713603004 abgebildet;
   das Profil verlangt status 1..1 und performed[x] 1..1, auch bei status not-done. Festzulegen ist: true

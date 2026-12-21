@@ -34,6 +34,15 @@ value_set:
   - system: ops
     code: 3-226
     display: Computertomographie des Beckens mit Kontrastmittel
+  - system: ops
+    code: 3-202
+    display: Native Computertomographie des Thorax
+  - system: ops
+    code: 3-207
+    display: Native Computertomographie des Abdomens
+  - system: ops
+    code: 3-206
+    display: Native Computertomographie des Beckens
   - system: kdl
     code: DG020103
     display: CT-Befund
@@ -50,15 +59,19 @@ standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
   resource: Procedure
-  path: Procedure.performed[x]; Procedure.code.coding:ops (3-222, 3-225, 3-226) bzw. Procedure.code.coding:sct
+  path: Procedure.performed[x]; Procedure.code.coding:ops (3-222, 3-225, 3-226; nativ 3-202, 3-207, 3-206)
+    bzw. Procedure.code.coding:sct
   notes: MII KDS Basismodul Prozedur (Paket de.medizininformatikinitiative.kerndatensatz.base 2026.0.1,
     MII_PR_Prozedur_Procedure). performed[x] 1..1 (dateTime oder Period); code.coding:ops REQUIRED mii-vs-prozedur-ops
     (System http://fhir.de/CodeSystem/bfarm/ops), code.coding:sct REQUIRED an Nachfahren von SNOMED CT
     71388002 Procedure. Bei OPS-Kodierung verlangt die Invariante proc-mii-1 zusätzlich eine SNOMED-CT-kodierte
     Procedure.category (bevorzugt aus dem ValueSet procedures-category-sct, hier 363679005 Imaging). Je
-    Körperregion eine Procedure. Das ist der Weg über die OPS-Kodierung; die OPS-Codes des Elements (3-222,
-    3-225, 3-226) sind in OPS 2027 unverändert vorhanden. Ob die SNOMED-Codes des Elements im ValueSet
-    liegen, ist nicht am Terminologieserver geprüft.
+    Körperregion eine Procedure. Das ist der Weg über die OPS-Kodierung; die OPS-Codes mit Kontrastmittel
+    (3-222, 3-225, 3-226) sind in OPS 2027 unverändert vorhanden; die nativen Codes 3-202, 3-207 und 3-206
+    sind an beiden Terminologieservern geprüft (Stand 2026-12-20), ihr Stand in OPS 2027 ist noch nicht
+    geprüft. Die SNOMED-Codes des Elements sind an beiden Terminologieservern aktive Prozedur-Konzepte
+    (Stand 2026-12-20) und erfüllen damit die Bedingung „Nachfahren von 71388002“; eine Abfrage gegen
+    das ValueSet selbst steht aus.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
   resource: ImagingStudy
@@ -80,7 +93,8 @@ care_process:
   frequency_pattern: 'NSCLC-Erstlinie: erste Kontrolle nach 2, spätestens 3 Zyklen (6–9 W; S3 Empf. 8.84/8.100)
     · Q6-9W unter laufender System-/Erhaltungstherapie, NSCLC und SCLC (S3 Empf. 16.9, Kap. 16.4) · Q6-8W
     in der therapiefreien Beobachtung nach Erstlinientherapie, NSCLC (Onkopedia NSCLC Kap. 8.2) · SCLC-Induktion:
-    Ansprechensbeurteilung nach frühestens 2, i. d. R. 3–4 Zyklen (Onkopedia SCLC Kap. 6.1.1.4.1.7)'
+    Ansprechensbeurteilung nach frühestens 2, i. d. R. 3–4 Zyklen (Onkopedia SCLC Kap. 6.1.1.4.1.7) ·
+    1 Monat nach Abschluss der Induktionsbehandlung (S3 Empf. 16.9)'
   responsible_role: Radiologie
 evidence:
   guideline_references:
@@ -109,8 +123,8 @@ evidence:
   - source: Onkopedia SCLC
     version: Stand August 2026
     url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
-    section: Kap. 6.1.1.4.1.7 (Ansprechensbeurteilung nach 2–4 Zyklen); Modalität/Intervall unter Erhaltung
-      nicht spezifiziert
+    section: Kap. 6.1.1.4.1.7 (Ansprechensbeurteilung frühestens nach 2, i. d. R. nach 3–4 Zyklen); Modalität/Intervall
+      unter Erhaltung nicht spezifiziert
     recommendation_grade: n/a
     evidence_level: n/a
     quote: Das Ansprechen auf die Chemo- und Immuntherapie kann nach frühestens 2 Therapiezyklen, in der
@@ -166,9 +180,13 @@ provenance:
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
+      (Tiefenprüfung): native OPS-Codes 3-202, 3-207, 3-206 ergänzt (Pfad und Notiz des Prozedur-Mappings
+      angepasst); Vermerk zur SNOMED-Prüfung aktualisiert; Häufigkeit um die Basisevaluation 1 Monat nach
+      Induktionsende ergänzt; Onkopedia-SCLC-Fundstelle präzisiert; offener Punkt zum Intervall Q6-8W;
+      Gegenrichtung der Beziehung ergänzt (isPartOf postInductionEvaluationDate)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -204,6 +222,20 @@ provenance:
     scope: standard_mappings
     result: 3 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.codings, standard_mappings, care_process.frequency_pattern, evidence.guideline_references,
+      issues, related_elements
+    result: 3 OPS-Codes ergänzt (an MII TermServ und tx.fhir.de geprüft), Mapping-Notiz aktualisiert,
+      Häufigkeit ergänzt, 1 Fundstelle präzisiert, 1 offener Punkt; Gegenrichtung ergänzt
+    report: docs/audit-log.md §21
 issues:
 - Excel-Erhebung Nachsorge-WG 2026-07 (DE-044 CT-Thorax, DE-045 CT-Abdomen, DE-046 CT Becken, Surveillance)
   hier zusammengeführt (Dubletten; Frequenz „alle 3–6 Wochen bei Erhaltungstherapie“ → surveillanceVisit).
+- 'Q6-8W ist nur durch Onkopedia NSCLC Kap. 8.2 (April 2025) belegt. Onkopedia verweist dafür auf die
+  S3-LL [117]; die S3-LL 5.1 enthält das Intervall nicht (Empf. 16.9: Wiedervorstellung mindestens alle
+  3–6 Wochen, CT alle 6–9 Wochen).'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.surveillance.postInductionEvaluationDate.v0.1

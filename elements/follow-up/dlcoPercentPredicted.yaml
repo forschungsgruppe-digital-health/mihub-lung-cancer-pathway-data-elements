@@ -45,7 +45,9 @@ standard_mappings:
   path: Observation.valueQuantity (UCUM %) mit Observation.code = LOINC 98130-8
   notes: Stabiles Übergangs-Mapping, bis das MII-Modul Lungenfunktion als stabiles Release vorliegt. Alternativ
     wie im MII-Ballot als Komponente einer DLCO-Observation (Observation.code LOINC 19911-7).
-constraints_de: Wertebereich realistisch 0..150. UCUM-Einheit '%'. Bei Strahlentherapie verlaufsentscheidend.
+instruction_de: Nach alleiniger Strahlentherapie oder Radiochemotherapie die Überprüfung der Lungenfunktion
+  bis zum Ende des Pneumonitis-Risikos fortführen (Onkopedia NSCLC, Kap. 8.1).
+constraints_de: Wertebereich realistisch 0..150. UCUM-Einheit '%'.
 care_process:
   trigger: bei jeder Lungenfunktionsprüfung mit DLCO-Bestimmung
   frequency_pattern: per-procedure
@@ -116,9 +118,11 @@ provenance:
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-20:
       Fundstelle Onkopedia NSCLC Kap. 6.2.2.1 neutral gefasst (Nachprüfung gegen S3, Onkopedia, S3 Tabak
-      und DKG)'
+      und DKG); 2026-12-20 (Tiefenprüfung): constraints_de: unbelegte Wertung „Bei Strahlentherapie verlaufsentscheidend“
+      gestrichen, belegter Inhalt (Onkopedia NSCLC Kap. 8.1) nach instruction_de; Beziehung zu pulmonaryFunctionTest
+      specializes → isPartOf'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19
+      §17; docs/audit-log.md §19; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -154,6 +158,12 @@ provenance:
     result: 1 Befund bestätigt; Bezug der 6–24 Monate in Kap. 6.2.2.1 nicht eindeutig, section neutral
       gefasst
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: constraints_de, instruction_de, related_elements
+    result: Wertung durch belegten Hinweis ersetzt, isPartOf statt specializes
+    report: docs/audit-log.md §21
 issues:
 - 'Struktur von dlcoPercentPredicted gegenüber dem MII-Lungenfunktion-Ballot klären. Dort ist ''Prozent
   vom Soll'' kein eigener Observation-Wert, sondern component:percentPredicted (valueQuantity %, LOINC
@@ -165,5 +175,5 @@ issues:
   eigenständige Observation (code 98130-8) führen und die Rolle von 36421003 klären (z. B. als Prozedurcode
   bei pulmonaryFunctionTest).'
 related_elements:
-- relation: specializes
+- relation: isPartOf
   target: mihub.lung.followup.pulmonaryFunctionTest.v0.1

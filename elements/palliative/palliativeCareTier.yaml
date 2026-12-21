@@ -11,7 +11,7 @@ tumor_entity:
 - SCLC
 category: versorgungskontext
 datatype: code
-cardinality: 1..1
+cardinality: 1..*
 value_set:
   binding_strength: example
   standard_binding_status: no-standard-found
@@ -53,8 +53,8 @@ instruction_de: 'Zuordnung nach Komplexität (S3-LL Palliativmedizin 3.0, Empf. 
   → APV (Empf. 5.6), hoch → SPV (Empf. 5.7, Grad A). Indikation regelmäßig re-evaluieren; spezialisierte
   Angebote können auch nur vorübergehend erforderlich sein.'
 care_process:
-  trigger: nach Komplexitätsbewertung
-  frequency_pattern: ad-hoc / re-evaluierbar
+  trigger: nach jeder Komplexitätsbewertung (complexityLevel)
+  frequency_pattern: per-encounter
   responsible_role: Primärbehandelnde (Onkolog:in, Hausärzt:in; Indikationsstellung und Einbeziehung von
     APV/SPV) bzw. Palliativ-Team / MDT
 evidence:
@@ -120,9 +120,11 @@ provenance:
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
       Abgleich 2026-11-25: Hinweis: SNOMED-Teilentsprechungen für SPV/SAPV; 2026-11-28: Sprachangabe korrigiert
       (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw.
-      korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+      korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): Kardinalität 1..1
+      → 1..* (wiederholte Erhebung); Erfassungstakt ad-hoc → per-encounter, Auslöser nach jeder Komplexitätsbewertung
+      (complexityLevel; S3-LL Palliativmedizin 3.0, Empf. 5.3); offener Punkt zu Z51.5 berichtigt'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17
+      §16; docs/audit-log.md §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -164,16 +166,23 @@ provenance:
     scope: standard_mappings
     result: 1 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: cardinality, issues, care_process.trigger, care_process.frequency_pattern
+    result: Kardinalität an die wiederholte Erhebung angeglichen; Erfassungstakt angeglichen, offener
+      Punkt berichtigt
+    report: docs/audit-log.md §21
 issues:
 - ICD-10-GM Z51.5 'Palliativbehandlung' (Z51 'Sonstige medizinische Behandlung', Gruppe Z40–Z54) ist ein
   stufenunabhängiger Behandlungsanlass-Code und weder das Elementkonzept 'Versorgungsstufe' noch einer
   der Werte PBP/APV/SPV (S3-LL Palliativmedizin 3.0, Kap. 5.4); als value_set.coding erscheint er im generierten
   Logical Model neben den drei Stufenwerten. Der Code wurde in v0.1.4 bewusst ergänzt (audit-log §7),
-  ebenso auf dyingPhaseDiagnosed. Zusammen mit der KDL-Frage (SD110105) katalogweit entscheiden, wohin
-  solche Kontext-Codings bei code- und boolean-Elementen gehören (entfernen, in notes oder in ein eigenes
-  Feld).
+  ebenso auf dyingPhaseDiagnosed (dort am 2026-10-14 wieder entfernt). Zusammen mit der KDL-Frage (SD110105)
+  katalogweit entscheiden, wohin solche Kontext-Codings bei code- und boolean-Elementen gehören (entfernen,
+  in notes oder in ein eigenes Feld).
 - 'KDL SD110105 (Dokumentklasse ''Palliativmedizinische Komplexbehandlungsdokumentation'') ist kein Stufenwert
-  (datatype code 1..1: PBP/APV/SPV), steht aber als valueSet.coding im Wertebereich. Katalogweite Entscheidung
+  (datatype code 1..*: PBP/APV/SPV), steht aber als valueSet.coding im Wertebereich. Katalogweite Entscheidung
   zur Rolle der KDL-Codings bei code-Elementen nötig (siehe complexityLevel).'
 related_elements:
 - relation: dependsOn

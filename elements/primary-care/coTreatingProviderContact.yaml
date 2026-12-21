@@ -27,6 +27,7 @@ standard_mappings:
 - standard: fhir-r4-base
   resource: CareTeam / PractitionerRole
   path: CareTeam.participant.member; PractitionerRole.telecom
+instruction_de: Welche Hausarztpraxis zuständig ist, legt responsiblePrimaryCarePhysician fest.
 care_process:
   trigger: Aufnahme in die Mitbehandlung; Änderung
   frequency_pattern: ad-hoc
@@ -39,6 +40,10 @@ care_process:
   - system: pvs
     actor_role: Hausärzt:in
     usage_type: read
+    sector: ambulant
+  - system: pvs
+    actor_role: MFA / Hausärzt:in
+    usage_type: capture
     sector: ambulant
   - system: epa
     actor_role: Patient:in
@@ -112,8 +117,9 @@ provenance:
   git_commit: ''
   origin:
     type: expert-erhebung
-    description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
-      DE-078, DE-034; Wortlaut der Mappe in evidence (quote/locator)
+    description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile DE-078,
+      und der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile DE-034; Wortlaut der Mappen
+      in evidence (quote/locator)
     date: '2026-10-13'
     reference: docs/audit-log.md §13.4; docs/reviews/2026-10-13-erhebungen.md
   history:
@@ -121,9 +127,11 @@ provenance:
     date: '2026-10-13'
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor)'
+      liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung): Hinweis zur zuständigen Hausarztpraxis
+      (instruction_de); Herkunft nach Erhebungsmappen getrennt (DE-078 Nachsorge-WG, DE-034 Allgemeinmedizin);
+      Datenfluss PVS/MFA / Hausärzt:in (capture) ergänzt'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -153,6 +161,12 @@ provenance:
     scope: evidence.guideline_references
     result: 4/4 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: instruction_de, provenance.origin, care_process.data_flows
+    result: Führungsregel, Herkunftsangabe und Datenfluss korrigiert
+    report: docs/audit-log.md §21
 related_elements:
 - relation: isPartOf
   target: mihub.lung.followup.survivorshipCarePlan.v0.1

@@ -100,16 +100,17 @@ standard_mappings:
     (Slice treatmentIntent). Für Verordnungen analog http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-related-medication-request.
     Ein Profil für das Regime als Ganzes hat mCODE STU4 nicht.
 care_process:
-  trigger: Therapieinitiierung / Linienwechsel
-  frequency_pattern: per-line
-  responsible_role: Onkologe
+  trigger: Therapieinitiierung, Linienwechsel sowie jede Änderung der Substanzen innerhalb der Linie (z.
+    B. Wechsel auf Erhaltungs- oder Konsolidierungstherapie)
+  frequency_pattern: per-line; zusätzlich bei Regimewechsel innerhalb der Linie
+  responsible_role: Onkolog:in
 evidence:
   guideline_references:
   - source: S3-LL Lungenkarzinom
     version: 5.1 (Juli 2026, AWMF 020-007OL)
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
-    section: Kap. 16.4 / Empf. 16.9
-    recommendation_grade: EK
+    section: Kap. 16.4 (Hintergrundtext, ohne Empfehlungsgrad)
+    recommendation_grade: n/a
     evidence_level: n/a
     quote: So ist die Standardtherapie für diese Patienten mittlerweile die primäre Induktionschemotherapie
       mit Chemoimmuntherapie für 4-5 Chemotherapiekurse und danach die Erhaltungstherapie mit entweder
@@ -117,6 +118,16 @@ evidence:
       SCLC).
     accessed: '2026-10-15'
     locator: Kap. 16.4 Verlaufsuntersuchungen/Follow-up unter laufender Systemtherapie, S. 498
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: 'Empf. 16.9 (EK, geprüft 2026): festgelegte Wiedervorstellungen bei laufender Erhaltungstherapie'
+    recommendation_grade: EK
+    evidence_level: n/a
+    quote: Danach sollten festgelegte Wiedervorstellungen bei laufender Erhaltungstherapie (NSCLC, SCLC)
+      mindestens alle 3-6 Wochen erfolgen.
+    accessed: '2026-12-20'
+    locator: Kap. 16.4, Empf. 16.9 (EK, Starker Konsens, geprüft 2026), S. 499
   - source: Onkopedia NSCLC
     version: Stand April 2025
     url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc
@@ -197,9 +208,13 @@ provenance:
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
+      (Tiefenprüfung): Trigger und Häufigkeit um den Regimewechsel innerhalb der Linie ergänzt; Fundstelle
+      S. 498 als Hintergrundtext ohne Empfehlungsgrad gekennzeichnet; Empf. 16.9 als eigene Fundstelle
+      (S. 499); Gegenrichtung der Beziehung ergänzt (specializes cancerTreatmentHistory); Rollenbezeichnung
+      vereinheitlicht (geschlechtsneutrale Form)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -235,6 +250,13 @@ provenance:
     scope: standard_mappings
     result: 2 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: care_process, evidence.guideline_references, care_process.responsible_role, related_elements
+    result: Trigger und Häufigkeit ergänzt; 1 Fundstelle berichtigt, 1 Fundstelle mit wörtlichem Zitat;
+      Gegenrichtung ergänzt; Rollenname vereinheitlicht
+    report: docs/audit-log.md §21
 issues:
 - 'Repräsentation Regime: Im MII-Onko-Modell ist das Regime eine Procedure (mii-pr-onko-systemische-therapie)
   mit Therapieart (code.coding:systemische_therapie_art, MS, REQUIRED mii-vs-onko-systemische-therapie-art,
@@ -246,3 +268,6 @@ issues:
   Freitext) und Substanz (16.6, ATC oder Bezeichnung). Zu entscheiden: ob Therapieart und Protokoll als
   eigene Kodierung im Element (oder in eigenen Elementen) geführt bzw. aus den ATC-Codes abgeleitet werden,
   und ob die Intention über das Element treatmentIntent (Phase primarycare) verknüpft wird.'
+related_elements:
+- relation: specializes
+  target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1

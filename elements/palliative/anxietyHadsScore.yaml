@@ -40,8 +40,10 @@ standard_mappings:
   resource: Observation
   path: Observation.code = SNOMED 401319005; Observation.valueInteger (0..21); Observation.category survey
   notes: FHIR R4 (4.0.1). valueInteger ist in R4 zulässig, im MII-Profil nicht.
-constraints_de: Wertebereich 0..21 (HADS-A). In der Sterbephase sind differenzierte Erfassungsinstrumente
-  wie die HADS i. d. R. nicht mehr einsetzbar (S3-LL Palliativmedizin 3.0, Kap. 21.4.5).
+constraints_de: 'Wertebereich 0..21 (HADS-A). In der Sterbephase sind differenzierte Erfassungsinstrumente
+  wie die HADS i. d. R. nicht mehr einsetzbar (S3-LL Palliativmedizin 3.0, Kap. 21.4.5). Übliche Schwellen:
+  je Subskala 0–7 unauffällig, 8–10 grenzwertig (fraglicher Fall), ≥ 11 auffällig (eindeutiger Fall) (Zigmond
+  und Snaith 1983); ersetzt keine Diagnose.'
 care_process:
   trigger: Aufnahme + Verlauf
   frequency_pattern: per-encounter
@@ -108,9 +110,11 @@ provenance:
     change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): Codes aus der required-Bindung
       entfernt bzw. ersetzt: [''loinc|62106-6'']. Zudem Leitlinien-Resync, Terminologie- und Mapping-Korrekturen;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
+      (Tiefenprüfung): übliche HADS-A-Schwellen ergänzt (Zigmond und Snaith 1983); Gegenrichtung der Beziehung
+      ergänzt (specializes standardizedAssessmentScore); HADS-Schwellen nach der Originalarbeit präzisiert'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -146,6 +150,12 @@ provenance:
     scope: standard_mappings
     result: 2 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: constraints_de, related_elements
+    result: Schwellenwerte ergänzt; Gegenrichtung ergänzt
+    report: docs/audit-log.md §21
 issues:
 - 'Instrumentenwahl prüfen: Zum Erfassungsinstrument für Angst gibt die S3-LL Palliativmedizin 3.0 nur
   eine Kann-Empfehlung für ein validiertes und standardisiertes Screeninginstrument ohne Instrumentnennung
@@ -157,3 +167,6 @@ issues:
   abgedeckt. Ergänzung eines GAD-2-Elements erwägen (SNOMED CT 1365837005 „Generalized Anxiety Disorder
   2 item score“, observable entity, aktiv – MII TermServ 2026-10-14) bzw. anxietyHadsScore als eines von
   mehreren zulässigen Angst-Screenings führen.'
+related_elements:
+- relation: specializes
+  target: mihub.lung.primarycare.standardizedAssessmentScore.v0.1

@@ -5,12 +5,15 @@
 Default-Ziel ist der MII TermServ (Ontoserver, mTLS mit Client-Zertifikat). Für jedes Coding wird
 `CodeSystem/$lookup` aufgerufen; das Ergebnis (gefunden / nicht gefunden / inaktiv, Anzeigetext des
 Servers vs. Anzeigetext im Repo) wird als Tabelle ausgegeben und optional als JSON gespeichert.
-Codesysteme, die der Server nicht führt (z. B. ICF, MedDRA), werden als UNVERIFIZIERBAR gelistet.
+Codesysteme, die der Server bekanntermaßen nicht führt (MedDRA; ICF auf tx.fhir.de), werden als UNVERIFIZIERBAR
+gelistet. Fehlt ein sonst geführtes System ganz (alle Codes NOT-FOUND), meldet das Skript SYSTEM-MISSING mit
+Exit-Code 1. Ein nur teilweise vorhandenes System (z. B. ICD-O-3 auf tx.fhir.de) bleibt bei NOT-FOUND.
 
 Projektregel: Codes immer an zwei Servern prüfen (Querprüfung), am MII TermServ und an tx.fhir.de
 (HL7 Deutschland, öffentlich, ohne Zertifikat; für Validierung gedacht, nicht für Massenabrufe).
 ICD-O-3 ist auf tx.fhir.de unvollständig, NOT-FOUND ist dort kein Fehler; die aktuelle KDL führt nur
-tx.fhir.de, der MII TermServ den Jahrgang 2025 (Stand 2026-12-20).
+tx.fhir.de, der MII TermServ den Jahrgang 2025 (Stand 2026-12-20). Für die Code-Suche dient zusätzlich
+tx.fhir.org (https://tx.fhir.org/r4, HL7 International).
 
 Aufruf (Zertifikat + Schlüssel liegen NICHT im Repo; Pfade als Argumente übergeben):
   python scripts/verify-terminology.py --cert client.crt --key client.key
@@ -82,6 +85,8 @@ def main() -> int:
     ap.add_argument("--json", help="Ergebnis zusätzlich als JSON speichern")
     ap.add_argument("--timeout", type=int, default=40)
     args = ap.parse_args()
+    # Systeme, die der Server bekanntermaßen nicht führt (Stand 2026-12-20, Issue #19)
+    expected = {"meddra", "icf"} if "tx.fhir.de" in args.base_url else {"meddra"}
 
     ctx = ssl.create_default_context()
     if args.cert:
@@ -102,12 +107,12 @@ def main() -> int:
                 row.update(lookup(args.base_url, ctx, SYSTEM_URL.get(system, system), code, args.timeout))
             rows.append(row)
 
-    # Codesysteme, die der Server gar nicht kennt → alle Codes darin als UNVERIFIZIERBAR markieren
+    # Codesysteme, die der Server gar nicht kennt → erwartet fehlend: UNVERIFIZIERBAR, sonst SYSTEM-MISSING
     for system in {r["system"] for r in rows if r.get("status") == "NOT-FOUND"}:
         sys_rows = [r for r in rows if r["system"] == system]
         if sys_rows and all(r.get("status") == "NOT-FOUND" for r in sys_rows):
             for r in sys_rows:
-                r["status"] = "UNVERIFIABLE"
+                r["status"] = "UNVERIFIABLE" if system in expected else "SYSTEM-MISSING"
 
     counts: dict[str, int] = {}
     for r in rows:
@@ -116,13 +121,13 @@ def main() -> int:
     for r in rows:
         if r["status"] in ("OK", "LOCAL"):
             continue
-        print(f"{r['status']:13} {r['element']:{width}} {r['system']:10} {r['code']:18} "
+        print(f"{r['status']:14} {r['element']:{width}} {r['system']:10} {r['code']:18} "
               f"repo='{r.get('display_repo')}' server='{r.get('display')}'")
     print("\nZusammenfassung:", ", ".join(f"{k}={v}" for k, v in sorted(counts.items())))
     if args.json:
         Path(args.json).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"JSON: {args.json}")
-    return 1 if counts.get("NOT-FOUND") or counts.get("INACTIVE") or counts.get("ERROR") else 0
+    return 1 if counts.get("NOT-FOUND") or counts.get("INACTIVE") or counts.get("ERROR") or counts.get("SYSTEM-MISSING") else 0
 
 
 if __name__ == "__main__":

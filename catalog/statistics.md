@@ -7,16 +7,16 @@
 | Kennzahl | Wert |
 | --- | --- |
 | Datenelemente | 112 |
-| Codings | 437 |
-| Standard-Mappings | 235 |
-| verschiedene Mapping-Ziele mit Profil/URL (Standard + Profil/URL) | 78 |
-| Mappings ohne Profil/URL (nur Ressource angegeben) | 17 |
+| Codings | 443 |
+| Standard-Mappings | 241 |
+| verschiedene Mapping-Ziele mit Profil/URL (Standard + Profil/URL) | 79 |
+| Mappings ohne Profil/URL (nur Ressource angegeben) | 21 |
 | Elemente mit mindestens einem Standard-Mapping | 112 |
 | davon nur mit generischem FHIR-R4-Ziel (alle Einträge `fhir-r4-base`) | 28 |
 | Elemente ohne Standard-Mapping | 0 |
-| Quellenangaben | 352 |
-| offene Punkte (`issues`) | 135 |
-| Elemente mit offenen Punkten | 86 |
+| Quellenangaben | 361 |
+| offene Punkte (`issues`) | 160 |
+| Elemente mit offenen Punkten | 91 |
 
 ## Datenelemente je Phase
 
@@ -25,11 +25,11 @@
 | screening | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | diagnostics | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | treatment | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| followup | 34 | 34 | 6 | 0 | 144 | 120 | 55 |
-| surveillance | 20 | 20 | 3 | 0 | 72 | 71 | 18 |
-| palliative | 20 | 20 | 9 | 0 | 52 | 50 | 29 |
-| primarycare | 38 | 38 | 10 | 0 | 169 | 111 | 33 |
-| gesamt | 112 | 112 | 28 | 0 | 437 | 352 | 135 |
+| followup | 34 | 34 | 6 | 0 | 149 | 121 | 60 |
+| surveillance | 20 | 20 | 3 | 0 | 74 | 78 | 26 |
+| palliative | 20 | 20 | 9 | 0 | 52 | 50 | 31 |
+| primarycare | 38 | 38 | 10 | 0 | 168 | 112 | 43 |
+| gesamt | 112 | 112 | 28 | 0 | 443 | 361 | 160 |
 
 „Nur generisch“ heißt: Alle Mapping-Einträge des Elements haben den Standard `fhir-r4-base`. Ob es ein spezifisches Profil oder Feld gibt, wurde am 2026-11-28 für Nachsorge, Surveillance und Palliativ geprüft (in den geprüften Standards keines gefunden; Berichte: `docs/audit-log.md` §17.6), für die Hausarzt-Phase nicht.
 
@@ -37,12 +37,12 @@
 
 | Codesystem | Codings | Elemente |
 | --- | --- | --- |
-| snomed-ct | 211 | 91 |
-| loinc | 62 | 46 |
+| snomed-ct | 213 | 92 |
+| loinc | 64 | 47 |
 | kdl | 58 | 43 |
-| local-no-standard-binding | 31 | 9 |
-| icd-10-gm | 28 | 12 |
-| ops | 18 | 9 |
+| local-no-standard-binding | 30 | 9 |
+| icd-10-gm | 26 | 10 |
+| ops | 23 | 9 |
 | atc | 11 | 2 |
 | icd-o-3 | 11 | 2 |
 | icf | 4 | 3 |
@@ -53,7 +53,7 @@
 | Standard | Mappings | Elemente |
 | --- | --- | --- |
 | fhir-mii-kds | 107 | 76 |
-| fhir-r4-base | 63 | 62 |
+| fhir-r4-base | 69 | 62 |
 | obds | 28 | 28 |
 | mcode | 10 | 9 |
 | kbv-mio | 9 | 8 |
@@ -86,19 +86,19 @@
 
 | Quelle | Quellenangaben | Elemente |
 | --- | --- | --- |
-| S3-LL Lungenkarzinom | 116 | 76 |
-| Expert:innen-Erhebung MiHUB | 56 | 50 |
+| S3-LL Lungenkarzinom | 124 | 76 |
+| Expert:innen-Erhebung MiHUB | 55 | 50 |
 | S3-LL Palliativmedizin | 48 | 29 |
 | OCP Lung (AU) | 34 | 34 |
-| Onkopedia NSCLC | 33 | 33 |
-| Onkopedia SCLC | 25 | 25 |
+| Onkopedia NSCLC | 34 | 33 |
+| Onkopedia SCLC | 26 | 26 |
 | Klein A-A et al. 2026 | 15 | 15 |
 | S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 | 9 | 6 |
 | AG LONKO / Survivorship | 4 | 4 |
 | DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten | 4 | 3 |
 | S3-LL Tabakentwöhnung | 3 | 2 |
 | EORTC QLQ-C30 Scoring Manual | 1 | 1 |
-| G-BA Krebsfrüherkennungs-Richtlinie | 1 | 1 |
+| G-BA KFE-RL | 1 | 1 |
 | Onkopedia-Leitlinie „Impfungen bei malignen Erkrankungen und Immunsuppression“ | 1 | 1 |
 | S3-LL Psychoonkologie 2.1 | 1 | 1 |
 | STIKO-Empfehlungen 2026 | 1 | 1 |
@@ -114,14 +114,14 @@ Die Sammelquelle `andere` ist hier nach dem Kurztitel aus `version` aufgeteilt.
 | S3-LL Palliativmedizin | 0 | 0 | 0 | 2 | 2 | 20 | 5 | 29 |
 | OCP Lung (AU) | 0 | 0 | 0 | 4 | 7 | 1 | 22 | 34 |
 | Onkopedia NSCLC | 0 | 0 | 0 | 17 | 13 | 0 | 3 | 33 |
-| Onkopedia SCLC | 0 | 0 | 0 | 17 | 6 | 0 | 2 | 25 |
+| Onkopedia SCLC | 0 | 0 | 0 | 17 | 7 | 0 | 2 | 26 |
 | Klein A-A et al. 2026 | 0 | 0 | 0 | 1 | 0 | 0 | 14 | 15 |
 | S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 | 0 | 0 | 0 | 1 | 4 | 0 | 1 | 6 |
 | AG LONKO / Survivorship | 0 | 0 | 0 | 1 | 0 | 0 | 3 | 4 |
 | DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
 | S3-LL Tabakentwöhnung | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
 | EORTC QLQ-C30 Scoring Manual | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
-| G-BA Krebsfrüherkennungs-Richtlinie | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| G-BA KFE-RL | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
 | Onkopedia-Leitlinie „Impfungen bei malignen Erkrankungen und Immunsuppression“ | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | S3-LL Psychoonkologie 2.1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
 | STIKO-Empfehlungen 2026 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
@@ -130,9 +130,9 @@ Die Sammelquelle `andere` ist hier nach dem Kurztitel aus `version` aufgeteilt.
 
 | Empfehlungsgrad | Quellenangaben | Elemente |
 | --- | --- | --- |
-| n/a | 210 | 94 |
-| EK | 89 | 68 |
-| A | 31 | 20 |
+| n/a | 214 | 94 |
+| EK | 93 | 68 |
+| A | 32 | 20 |
 | B | 15 | 13 |
 | 0 | 5 | 5 |
 | Statement | 2 | 2 |
@@ -141,7 +141,7 @@ Die Sammelquelle `andere` ist hier nach dem Kurztitel aus `version` aufgeteilt.
 
 | Evidenzlevel (Notation der jeweiligen Quelle) | Quellenangaben | Elemente |
 | --- | --- | --- |
-| n/a | 297 | 110 |
+| n/a | 307 | 110 |
 | 3 | 15 | 12 |
 | 2 | 10 | 8 |
 | 1 | 8 | 6 |
@@ -151,11 +151,10 @@ Die Sammelquelle `andere` ist hier nach dem Kurztitel aus `version` aufgeteilt.
 | 1- | 2 | 1 |
 | ⊕⊕⊕⊕ | 2 | 1 |
 | 1b | 1 | 1 |
-| 2a | 1 | 1 |
-| 2b | 1 | 1 |
 | 5 | 1 | 1 |
 | I–IIu (AGIHO/ESCMID-Skala, nicht AWMF) | 1 | 1 |
 | ⊕⊕⊕⊕ bis ⊕⊕⊕⊝ | 1 | 1 |
+| ⊕⊕⊕⊕ bis ⊕⊕⊕⊝ (gilt für Empf. 8.49) | 1 | 1 |
 
 Die Evidenzlevel stammen aus verschiedenen Skalen (u. a. Oxford 2009/2011, SIGN, GRADE); siehe `GLOSSARY.md` und die Quelle je Zeile in `catalog/references.csv`.
 
@@ -166,16 +165,16 @@ Die Evidenzlevel stammen aus verschiedenen Skalen (u. a. Oxford 2009/2011, SIGN,
 | assessment | 17 |
 | befund | 13 |
 | versorgungsplanung | 10 |
+| prozedur | 9 |
 | bildgebung | 8 |
-| prozedur | 8 |
 | diagnose | 7 |
 | kontakt-visite | 7 |
 | dokument | 5 |
-| laborbefund | 5 |
 | medikation | 5 |
 | mitbetreuung | 5 |
 | versorgungskontext | 5 |
 | administrativ | 4 |
+| laborbefund | 4 |
 | messwert | 4 |
 | stammdaten | 4 |
 | prom | 3 |

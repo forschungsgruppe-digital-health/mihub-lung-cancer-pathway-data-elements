@@ -13,9 +13,9 @@ datatype: integer
 cardinality: 0..*
 unit: '{score}'
 value_set:
-  binding_strength: required
+  binding_strength: example
   codings: []
-  standard_binding_status: pending-mapping
+  standard_binding_status: no-standard-found
   notes: 'Kein LOINC- und kein SNOMED-CT-Konzept für das NCCN Distress-Thermometer auf dem MII TermServ
     (LOINC 2.83, SNOMED CT 20260701; Stand 2026-10-14): $expand ‚distress thermometer‘ ergibt in beiden
     Systemen 0 Treffer; ‚distress‘, ‚NCCN‘ und ‚thermometer‘ liefern nur andere Konzepte (z. B. FACIT-NCCN-Symptomindizes,
@@ -47,16 +47,16 @@ care_process:
     5.1 Empf. 16.7; kein Leitlinienintervall für das Belastungsscreening); zusätzlich bei Therapieende,
     Rezidiv/Progress oder Änderung des Erkrankungsstatus
   frequency_pattern: Q3M-Y1-Y2;Q6M-Y3-Y5
-  responsible_role: Onkologe / Psychoonkologie
+  responsible_role: Onkolog:in / Psychoonkologie
 evidence:
   guideline_references:
   - source: S3-LL Palliativmedizin
     version: 3.0 (Juli 2026, AWMF 128-001OL)
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
-    section: 'Tab. 6 (Kap. 5.3, Faktor 1 ‚Probleme und Bedürfnisse d. Patient:in'': Distress-Thermometer
-      mit Problemliste [39 = Mehnert 2006, deutsche Version des NCCN-DT]); Kontext Empf. 5.2 (EK: validierte
-      multidimensionale Erfassungsinstrumente)'
-    recommendation_grade: n/a
+    section: 'Kap. 5.2, Empf. 5.2 (EK, Konsens, geprüft 2026: validierte multidimensionale Erfassungsinstrumente);
+      Tab. 6 (Kap. 5.3, Faktor 1 ‚Probleme und Bedürfnisse d. Patient:in'': Distress-Thermometer mit Problemliste
+      [39 = Mehnert 2006, deutsche Version des NCCN-DT])'
+    recommendation_grade: EK
     evidence_level: n/a
     quote: 'sollte die Erfassung der Bedürfnisse … mit Hilfe von validierten multidimensionalen Erfassungsinstrumenten
       erfolgen. … Tabelle 6: Beeinflussende Faktoren für die Komplexität und mögliche Messinstrumente
@@ -144,9 +144,13 @@ provenance:
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
       Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20:
       Kardinalität 0..1 → 0..* (wiederholte Erhebung), Visitenraster als Festlegung des Projekts gekennzeichnet
-      (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG)'
+      (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung): value_set: binding_strength
+      required → example, standard_binding_status pending-mapping → no-standard-found (kein Konzept in
+      LOINC und SNOMED CT); Palliativ-Referenz beginnt mit Empf. 5.2, recommendation_grade EK; Gegenrichtung
+      der Beziehung ergänzt (specializes standardizedAssessmentScore); Rollenbezeichnung vereinheitlicht
+      (geschlechtsneutrale Form)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19
+      §17; docs/audit-log.md §19; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -187,3 +191,13 @@ provenance:
     scope: cardinality, care_process.trigger
     result: Kardinalität gelockert, Auslöser präzisiert; keine Änderung an Fundstellen
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.binding_strength, value_set.standard_binding_status, evidence.guideline_references,
+      care_process.responsible_role, related_elements
+    result: Bindung example / no-standard-found, Empf. 5.2 als EK; Gegenrichtung ergänzt; Rollenname vereinheitlicht
+    report: docs/audit-log.md §21
+related_elements:
+- relation: specializes
+  target: mihub.lung.primarycare.standardizedAssessmentScore.v0.1

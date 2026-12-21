@@ -39,6 +39,9 @@ standard_mappings:
     LDH, Gerinnung) über DiagnosticReport.result (1..*) als ObservationLab (https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ObservationLab)
     mit Analyt-LOINC in Observation.code; die Anforderung über DiagnosticReport.basedOn (1..*) als ServiceRequestLab
     (https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ServiceRequestLab).'
+constraints_de: Beim SCLC ist die Zusammensetzung aus Onkopedia NSCLC Tab. 2 übertragen; Onkopedia SCLC
+  nennt kein eigenes Verlaufslabor. Harnsäure und NSE ± CEA aus Onkopedia SCLC Tab. 2 gehören zur Erstdiagnostik
+  (Entwurf baselineLaboratoryPanel); Tumormarker sind kein Routinelabor (S3 Kap. 6.2, S. 113).
 care_process:
   trigger: symptom-/therapieorientiert, vor jedem Therapiezyklus bzw. bei jeder Verlaufskontrolle
   frequency_pattern: per-cycle
@@ -66,6 +69,17 @@ evidence:
       LDH, Gerinnung'
     accessed: '2026-10-15'
     locator: Kap. 6.1.6.2 Stadium IVB mit multiplen Metastasen; Tab. 2 (Kap. 5.2.1 Erstdiagnose)
+  - source: Onkopedia SCLC
+    version: Stand August 2026
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
+    section: 'Kap. 5.2.1, Tab. 2 (Diagnostik bei Lungentumorverdacht; nur Erstdiagnostik, kein Verlaufslabor):
+      Labor zusätzlich mit Harnsäure und NSE ± CEA'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    quote: 'Tabelle 2: Diagnostik bei Lungentumorverdacht … Labor … Blutbild, Elektrolyte, Harnsäure,
+      Nierenparameter, Leberparameter, LDH, Gerinnung, NSE ± CEA'
+    accessed: '2026-12-20'
+    locator: Kap. 5.2.1 Erstdiagnose, Tab. 2
   - source: S3-LL Lungenkarzinom
     version: 5.1 (Juli 2026, AWMF 020-007OL)
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
@@ -90,6 +104,17 @@ evidence:
       um weiterführende diagnostische Maßnahmen ergänzt werden … Labordiagnostik vor jeder Verabreichung
     accessed: '2026-11-25'
     locator: Kap. 13.1.1.2, Empf. 13.3 (B, LoE 5, neu 2025), S. 629; Tab. 99, S. 630
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: 'Kap. 6.2 Anamnese, klinische Untersuchung, Laboruntersuchungen (Hintergrundtext, ohne Empfehlungsgrad):
+      routinemäßige Bestimmung von Tumormarkern auch in der Rezidivdiagnostik nicht empfohlen'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    quote: routinemäßige Bestimmung von Tumormarkern … in der Primärdiagnostik wie auch in der Rezidivdiagnostik
+      des Lungenkarzinoms nicht empfohlen wird
+    accessed: '2026-12-20'
+    locator: Kap. 6.2 (Hintergrundtext), S. 113
 iso13972_metadata:
   type: observation
   keywords:
@@ -122,9 +147,12 @@ provenance:
       Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: Quelle ergänzt: S3-LL Supportive Therapie
       bei onkologischen PatientInnen 2.1 – Kap. 13.1.1.2, Empf. 13.3 (B, LoE 5, neu 2025), S. 629; Tab.
       99, S. 630; offener Punkt: ICI-Labormonitoring nach S3-LL Supportive Therapie Tab. 99; 2026-11-28:
-      Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+      Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung):
+      offener Punkt zu den Codings neu gefasst (Mapping auf DiagnosticReport ist umgesetzt); constraints_de
+      zur Übertragung auf das SCLC; Fundstelle Onkopedia SCLC Tab. 2 (Erstdiagnostik); Fundstelle S3 Kap.
+      6.2 ergänzt (Beleg für constraints_de)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17
+      §16; docs/audit-log.md §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -161,15 +189,20 @@ provenance:
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 2 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: issues, constraints_de, evidence.guideline_references
+    result: 1 offener Punkt neu gefasst, Einschränkung ergänzt, 1 Fundstelle mit wörtlichem Zitat; Fundstelle
+      ergänzt
+    report: docs/audit-log.md §21
 issues:
 - Onkopedia nennt unter Therapie keine Laborfrequenz; „per-cycle“ ist eine Praxisableitung (UNSICHER).
-- 'Codings mit gemischten Achsen: 15220000 (Prozedur), LOINC 11502-2 (CLASS DOC.MISC = Berichts-/Dokumenttyp)
-  und KDL LB120107 (Dokumentklasse). Für den Mapping-Pfad Observation.code (ObservationLab) sind 11502-2/LB120107
-  ungeeignet. Zu prüfen: panel- bzw. analytspezifische LOINC-Codes (TermServ 2026-10-14 aktiv: 58410-2
-  ''CBC panel - Blood by Automated count'', 24326-1 ''Electrolytes 1998 panel - Serum or Plasma'', 34714-6
-  ''INR in Blood by Coagulation assay'', 3173-2 ''aPTT in Blood by Coagulation assay''; LDH 2532-0 ist
-  DISCOURAGED) oder ein Mapping auf einen Laborbefund-Bericht (DiagnosticReport) statt Observation. Die
-  US-Panels ''… 2000 panel'' (Renal/Hepatic) decken sich nicht 1:1 mit ''Nieren-/Leberparameter''.'
+- 'Codings mit gemischten Achsen: 15220000 (Prozedur), LOINC 11502-2 (Berichtstyp, passt zu DiagnosticReport.code)
+  und KDL LB120107 (Dokumentklasse, siehe Issue #20). Zu prüfen: panel- bzw. analytspezifische LOINC-Codes
+  für die Einzelwerte in DiagnosticReport.result (58410-2, 24326-1; 34714-6 und 3173-2 bezeichnen Vollblut,
+  Plasma-Codes prüfen; LDH 2532-0 ist DISCOURAGED). Die US-Panels ''… 2000 panel'' (Renal/Hepatic) decken
+  sich nicht 1:1 mit ''Nieren-/Leberparameter''.'
 - 'Stand 2026-11-25: Für die Systemtherapie mit Immuncheckpoint-Inhibitoren legt die S3-LL Supportive
   Therapie 2.1 (Empf. 13.3, B/LoE 5, Tab. 99) Zeitpunkt und Umfang fest: vor jeder Verabreichung Blutbild,
   Elektrolyte und Blutglukose, Kreatinin/GFR, Bilirubin, AST, ALT, γGT, AP, CRP, CK und hochsensitives

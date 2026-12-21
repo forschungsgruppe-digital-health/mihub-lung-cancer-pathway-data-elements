@@ -2,8 +2,8 @@ id: mihub.lung.primarycare.treatmentSideEffectOrComplication.v0.1
 uuid: 6d7496bd-764d-5750-af0b-b3174340c7b9
 name: treatmentSideEffectOrComplication
 label_de: Nebenwirkung / Komplikation der Tumortherapie (als Diagnose)
-definition_de: Unerwünschte Beschwerden, Reaktionen oder Komplikationen nach einer Tumorbehandlung, als
-  Diagnose in der Hausarztakte notiert (z. B. Übelkeit nach Chemotherapie, Pneumonitis).
+definition_de: Unerwünschte Beschwerden, Reaktionen oder Komplikationen während oder nach einer Tumorbehandlung,
+  als Diagnose in der Hausarztakte notiert (z. B. Übelkeit nach Chemotherapie, Pneumonitis).
 phase: primarycare
 tumor_entity:
 - lung_cancer_any
@@ -42,6 +42,7 @@ standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
   resource: Condition
+  path: Condition.code
   notes: MII KDS Diagnose, seit 2026 im Paket de.medizininformatikinitiative.kerndatensatz.base (2026.0.1;
     letzte Einzelversion diagnose 2025.0.1).
 care_process:
@@ -141,9 +142,12 @@ provenance:
       bei onkologischen PatientInnen 2.1 – Kap. 13.1.1.2 Monitoring im Verlauf einer ICI-Behandlung, Empf.
       13.2 (EK, neu 2025), S. 629; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen
       nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03)'
+      Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): Definition auf Ereignisse während der Therapie
+      erweitert (bewusste Abweichung vom Wortlaut der Erhebung DE-028 „nach“); Pfad Condition.code im
+      MII-Diagnose-Mapping; isPartOf survivorshipCarePlan (Gegenrichtung zu dessen hasPart); offener Punkt
+      zur Kategorie; offener Punkt zur nicht erfassbaren auslösenden Therapie ergänzt (Issue #29)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17
+      §16; docs/audit-log.md §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -186,10 +190,23 @@ provenance:
     scope: standard_mappings
     result: 1 Versionsangabe(n) ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: definition_de, standard_mappings, related_elements, issues
+    result: Definition präzisiert; Mapping-Pfad und Beziehung ergänzt; 1 offener Punkt
+    report: docs/audit-log.md §21
 issues:
 - 'Laut Erhebung (DE-018, DE-028) ist die Onkolog:in verantwortlich, in den data_flows ist sie aber nur
   lesend (kis/read) eingetragen. Klären und ggf. ergänzen: Erfassung durch die Onkolog:in (KIS, Übermittlung
   per Arztbrief) und Übernahme als ICD-kodierte Diagnose im PVS durch die Hausärzt:in.'
+- 'Kategorie klären: Komplikationen und Nebenwirkungen stehen teils unter diagnose (dieses Element), teils
+  unter befund (postTherapyComplication, adverseEventCtcae, immuneRelatedAdverseEvent), obwohl alle vier
+  den ISO-Typ condition haben. Die Kategorien stammen aus der Erhebung der Nachsorge-WG; mit ihr klären,
+  welche Kategorie gilt. Bis dahin bleiben die Kategorien unverändert.'
+- 'Die auslösende Therapie (OP, Strahlentherapie, systemische Therapie) ist je Eintrag nicht erfassbar;
+  das Mapping auf MII KDS Diagnose bildet sie nicht ab. Entscheidung gemeinsam mit postTherapyComplication
+  (dort 2. offener Punkt; GitHub-Issue #29).'
 related_elements:
 - relation: generalizes
   target: mihub.lung.followup.postTherapyComplication.v0.1
@@ -197,3 +214,5 @@ related_elements:
   target: mihub.lung.surveillance.adverseEventCtcae.v0.1
 - relation: dependsOn
   target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
+- relation: isPartOf
+  target: mihub.lung.followup.survivorshipCarePlan.v0.1

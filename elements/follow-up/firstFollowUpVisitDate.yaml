@@ -14,10 +14,12 @@ category: kontakt-visite
 datatype: dateTime
 cardinality: 1..1
 value_set:
+  binding_strength: extensible
   codings:
   - system: snomed-ct
     code: '390906007'
     display: Follow-up encounter
+  standard_binding_status: mapped
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-fall/StructureDefinition/KontaktGesundheitseinrichtung
@@ -33,11 +35,12 @@ standard_mappings:
   resource: Encounter
   path: Encounter.period.start
   notes: FHIR R4 (4.0.1), ohne Profil. Kontakttyp SNOMED 390906007 in Encounter.type (example-gebunden).
-constraints_de: Verzögerung > 8 Wochen ist als Abweichung zu dokumentieren.
+constraints_de: Liegt das Datum mehr als 8 Wochen nach Therapieende, ist die Frist überschritten; das
+  wird aus den Daten berechnet, sobald das Bezugsdatum vorliegt (siehe offener Punkt).
 care_process:
   trigger: Innerhalb 8 Wochen nach Therapieende
   frequency_pattern: once
-  responsible_role: Onkologe / Pneumologe
+  responsible_role: Onkolog:in / Pneumolog:in
 evidence:
   guideline_references:
   - source: S3-LL Lungenkarzinom
@@ -112,9 +115,11 @@ provenance:
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
       Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20:
       offener Punkt zum Bezugsdatum der 8-Wochen-Frist (Nachprüfung gegen S3, Onkopedia, S3 Tabak und
-      DKG)'
+      DKG); 2026-12-20 (Tiefenprüfung): constraints_de: Fristüberschreitung wird berechnet statt gesondert
+      dokumentiert; value_set.binding_strength extensible ergänzt; Rollenbezeichnung vereinheitlicht (geschlechtsneutrale
+      Form); standard_binding_status mapped erstmals angegeben'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19
+      §17; docs/audit-log.md §19; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -155,6 +160,13 @@ provenance:
     scope: definition_de, evidence.guideline_references (Empf. 16.4, 16.5, 16.7)
     result: 1 Befund bestätigt; 1 offener Punkt ergänzt
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: constraints_de, value_set.binding_strength, care_process.responsible_role, value_set.standard_binding_status
+    result: Frist-Regel ohne Dokumentationsziel ersetzt; Bindung extensible; Rollenname vereinheitlicht;
+      Bindungsstatus angegeben
+    report: docs/audit-log.md §21
 issues:
 - 'Ab welchem Datum läuft die 8-Wochen-Frist bei multimodaler Therapie: (a) ab dem Ende der lokalen Therapie
   (so die Definition; S3 Empf. 16.4, bei NSCLC Stadium III nach RT/RCT Ende der Strahlentherapie, Empf.

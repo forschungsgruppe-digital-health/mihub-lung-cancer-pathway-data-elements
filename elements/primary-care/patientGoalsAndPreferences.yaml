@@ -25,8 +25,17 @@ value_set:
     display: Goals, preferences, and priorities for medical treatment Narrative - Reported
 standard_mappings:
 - standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Goal
   resource: Goal
   path: Goal.description
+  notes: Goal.description nur für vereinbarte Ziele; den berichteten Freitext (Wünsche, Ziele, Präferenzen
+    der Patient:in) siehe Observation-Mapping.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code = LOINC 75773-2; Observation.valueString; Observation.performer
+  notes: Observation für den berichteten Freitext, Goal.description nur für vereinbarte Ziele; LOINC 61146-7
+    allenfalls als Abschnittscode.
 care_process:
   trigger: bei jedem Gespräch über Therapieziele; bei Verschlechterung erneut
   frequency_pattern: ad-hoc
@@ -113,9 +122,10 @@ provenance:
     date: '2026-10-13'
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor)'
+      liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung): zweites Mapping auf Observation (LOINC
+      75773-2) für den berichteten Freitext; Goal-Mapping um Profil und Notiz ergänzt'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -145,6 +155,12 @@ provenance:
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: standard_mappings
+    result: Mapping-Ziel für die Codes ergänzt
+    report: docs/audit-log.md §21
 related_elements:
 - relation: dependsOn
   target: mihub.lung.palliative.advanceCarePlanning.v0.1

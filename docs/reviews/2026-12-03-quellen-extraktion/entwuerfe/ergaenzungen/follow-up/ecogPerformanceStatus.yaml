@@ -50,6 +50,10 @@ standard_mappings:
   notes: mCODE STU4 (4.0.0). value[x] ist auf integer eingeschränkt und passt damit zum Datentyp des Elements.
     Observation.code ist fest LOINC 89247-1; das Element führt LOINC 89262-0 (wie das MII-Profil). Bei
     einem Export nach mCODE ist der Code umzusetzen.
+instruction_de: 0 = uneingeschränkt aktiv; 1 = mäßig eingeschränkt, nicht bettlägerig; 2 = arbeitsunfähig,
+  meist selbstständig, weniger als 50 % bettlägerig; 3 = weitgehend unfähig, sich selbst zu versorgen,
+  mehr als 50 % bettlägerig; 4 = völlig pflegebedürftig, 100 % bettlägerig. Höher = schlechter (S3-LL
+  Lungenkarzinom 5.1, Tab. 19, S. 114).
 constraints_de: Wertebereich 0..4. Bei Sterbephase ggf. nicht erfassbar.
 care_process:
   trigger: bei jeder Visite
@@ -71,9 +75,9 @@ evidence:
   - source: S3-LL Palliativmedizin
     version: 3.0 (Juli 2026, AWMF 128-001OL)
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
-    section: Tab. 6 (Funktionsstatus — ECOG neben AKPS, ADL, Barthel; Kontext Empf. 5.4, EK, modifiziert
-      2026)
-    recommendation_grade: n/a
+    section: Kap. 5.3, Empf. 5.4 (EK, Starker Konsens, modifiziert 2026); Tab. 6 (Funktionsstatus — ECOG
+      neben AKPS, ADL, Barthel)
+    recommendation_grade: EK
     evidence_level: n/a
     quote: Bei Patient:innen mit einer nicht-heilbaren Krebserkrankung soll die Komplexität … der Situation
       durch die Patienten- und Angehörigenbedürfnisse, den Funktionsstatus d. Patient:in und die Krankheitsphase
@@ -153,9 +157,11 @@ provenance:
       (Fundstellen Kap. 6.2 Tab. 19, oBDS Feld 12.1; offene Punkte); Gesamtprüfung 2026-12-04 (ECOG bei
       Erstdiagnose auf den Entwurf ecogPerformanceStatusDiagnostics verwiesen, G1, ergaenzungen-26); Folgerungen
       aus der Gesamtprüfung (Mapping-Notiz fhir-mii-kds und offener Punkt: LOINC-Antwortcodes der MII-ConceptMap
-      gibt es in LOINC 2.83 nicht, richtige Codes genannt)'
+      gibt es in LOINC 2.83 nicht, richtige Codes genannt); 2026-12-20 (Tiefenprüfung): instruction_de
+      mit den Gradtexten 0–4 nach S3 Tab. 19 ergänzt; erledigte Mapping-Korrektur aus offenem Punkt 1
+      gestrichen; Palliativ-Referenz beginnt mit Empf. 5.4, recommendation_grade EK'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §18
+      §16; docs/audit-log.md §17; docs/audit-log.md §18; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -205,12 +211,17 @@ provenance:
       der MII-ConceptMap in Mapping-Notiz und offenem Punkt (am MII TermServ geprüft; Folgerung aus der
       Gesamtprüfung)
     report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/e2.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: instruction_de, issues, evidence.guideline_references
+    result: Gradtexte ECOG, Empf. 5.4 als EK
+    report: docs/audit-log.md §21
 issues:
 - 'Abweichung vom MII-Profil mii-pr-onko-allgemeiner-leistungszustand-ecog (MII KDS Onkologie 2025.0.4,
   2026.0.3, 2027.0.0-ballot.1): Observation.value[x] ist dort CodeableConcept 1..1 mit required-Bindung
   an mii-vs-onko-allgemeiner-leistungszustand-ecog (Codes 0–4 und U „Unbekannt“; ab 2026.0.3 als Slice
-  coding:obds). Der Mapping-Pfad muss daher Observation.valueCodeableConcept.coding:obds.code statt Observation.valueInteger
-  lauten. Zu klären: datatype integer (0..4) beibehalten und beim Mapping in die Profil-Codes übersetzen
+  coding:obds). Zu klären: datatype integer (0..4) beibehalten und beim Mapping in die Profil-Codes übersetzen
   oder auf CodeableConcept umstellen und „U“ (unbekannt) zulassen.'
 - 'Trigger „bei jeder Visite“ / per-encounter ist nicht wörtlich leitlinienbelegt: S3-LL Lungenkarzinom
   5.1, Empf. 8.80 „Vor Einleitung der Therapie“ (NSCLC Stadium IV) und Statement 9.2 (SCLC, ohne Zeitpunkt);

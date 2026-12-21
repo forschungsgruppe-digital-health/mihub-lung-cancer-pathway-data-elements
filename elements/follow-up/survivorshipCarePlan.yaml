@@ -42,7 +42,7 @@ standard_mappings:
 care_process:
   trigger: Abschluss strukturierte Nachsorge / Übergang Hausarzt
   frequency_pattern: once-per-transition
-  responsible_role: Onkologe + Hausarzt
+  responsible_role: Onkolog:in + Hausärzt:in
 evidence:
   guideline_references:
   - source: AG LONKO / Survivorship
@@ -126,9 +126,15 @@ provenance:
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)'
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
+      (Tiefenprüfung): offener Punkt zum KBV-MIO-Mapping (kein passendes MIO); related_elements: hasPart
+      zu den Inhalten des Berichts (cancerDiagnosis, tnmStage, cancerTreatmentHistory, currentMedicationPlan,
+      treatmentSideEffectOrComplication, immunizationStatus, followUpInterval); Hinweis im offenen Punkt
+      zum Zeitpunkt; Gegenrichtung der Beziehung ergänzt (hasPart coTreatingProviderContact, specializes
+      dischargeOrVisitReport, hasPart recommendationsForPrimaryCare); Rollenbezeichnung vereinheitlicht
+      (geschlechtsneutrale Form)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17
+      §17; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -164,6 +170,13 @@ provenance:
     scope: standard_mappings
     result: 1 korrigiert
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in; Recherche der KBV-MIO-Pakete (Simplifier, mio.kbv.de)
+    scope: issues, related_elements, care_process.responsible_role
+    result: kein passendes KBV-MIO; 1 offener Punkt; 7 hasPart-Beziehungen ergänzt (Auswahl fachlich zu
+      bestätigen); Gegenrichtung ergänzt; Rollenname vereinheitlicht
+    report: docs/audit-log.md §21
 issues:
 - S3-LL Lungenkarzinom 5.1 enthält keine Empfehlung zu Survivorship Care Plan / Abschlussbericht (Survivorship
   nur als Forschungsbedarf Kap. 16.3) — Fremdquellen (AG LONKO, Klein 2026, OCP) beibehalten.
@@ -175,7 +188,10 @@ issues:
   Kap. 2) betrifft Survivorship-Programme, nicht den Zeitpunkt des Dokuments. Trigger „Abschluss strukturierte
   Nachsorge / Übergang Hausarzt“ und frequency „once-per-transition“ bilden nur den Zeitpunkt nach Klein
   2026 ab. Entscheiden, ob das Element beide Dokumente umfasst (dann z. B. „bei Therapieende und bei Übergang
-  in die hausärztliche Versorgung; Aktualisierung bei Änderungen“) oder getrennt wird.'
+  in die hausärztliche Versorgung; Aktualisierung bei Änderungen“) oder getrennt wird. Die Inhalte (Diagnose,
+  Stadium, Therapien, Medikationsplan, Komplikationen, Impfstatus, Kontrollintervalle) sind seit 2026-12-20
+  über hasPart verknüpft; die Auswahl ist fachlich zu bestätigen und bei einer Trennung in zwei Dokumente
+  aufzuteilen.'
 - 'Dokumentklasse prüfen: KDL SD150101 „Follow up-Bogen“ (Definition: Angaben im Rahmen der Nachsorge
   zur Erfassung der Verlaufskontrolle nach Abschluss der Behandlung) beschreibt ein Verlaufsformular,
   keinen Abschlussbericht oder Survivorship Care Plan an die Hausarztpraxis. Da das Element selbst ein
@@ -183,3 +199,31 @@ issues:
   Unterklasse AD0101 „Arztberichte“ (alle aktiv, MII TermServ): AD010110 „Ärztlicher Verlaufsbericht“
   (wie im übergeordneten Element dischargeOrVisitReport), AD010111 „Ambulanzbrief“ (Zusammenfassung einer
   ambulanten Behandlung in Briefform) und AD010199 „Sonstiger Arztbericht“. LOINC 74156-1 bleibt passend.'
+- 'KBV-MIO-Mapping (Prüfung 2026-12-20): Für den Survivorship Care Plan gibt es derzeit kein passendes
+  MIO. Die Patientenkurzakte 1.0.0 enthält nur Notfalldaten und persönliche Erklärungen (kein Plan, keine
+  Behandlungszusammenfassung, kein Dokumentanhang). Der KH-Entlassbrief 1.0.0 (Paket kbv.mio.kh-entlassbrief
+  1.0.0-update) ist ein Entwurf, auf die Krankenhausentlassung festgelegt (Composition.title „Krankenhausentlassbrief“)
+  und könnte den Plan nur als Anhang tragen; Telemedizinisches Monitoring 1.0.0 ist auf Herzinsuffizienz
+  zugeschnitten. Erneut prüfen, sobald der KH-Entlassbrief festgelegt ist oder ein Onkologie- bzw. Nachsorge-MIO
+  erscheint. Bis dahin trägt das Mapping auf MII KDS Dokument.'
+related_elements:
+- relation: hasPart
+  target: mihub.lung.primarycare.cancerDiagnosis.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.tnmStage.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.currentMedicationPlan.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.treatmentSideEffectOrComplication.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.immunizationStatus.v0.1
+- relation: hasPart
+  target: mihub.lung.followup.followUpInterval.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.coTreatingProviderContact.v0.1
+- relation: specializes
+  target: mihub.lung.primarycare.dischargeOrVisitReport.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.recommendationsForPrimaryCare.v0.1

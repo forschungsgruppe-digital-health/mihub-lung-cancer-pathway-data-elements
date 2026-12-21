@@ -28,8 +28,8 @@ value_set:
     code: '260415000'
     display: Not detected
   - system: snomed-ct
-    code: '419984006'
-    display: Inconclusive
+    code: '709137006'
+    display: Patient condition undetermined
   - system: kdl
     code: DG020107
     display: MRT-Befund
@@ -50,7 +50,9 @@ standard_mappings:
     1..* ist Pflicht (Referenz auf mii-pr-bildgebung-bildgebungsstudie der Untersuchung brainMriHighRisk
     bzw. brainMriUnderTherapy); DiagnosticReport.code mit LOINC-Slice REQUIRED mii-vs-bildgebung-diagnostic-report-code-lnc
     (Dokument-LOINC der Radiologie). Anzahl und Größe der Herde optional als Observation https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
-    über DiagnosticReport.result. Werte, die keine Clinical findings sind, siehe offener Punkt.
+    über DiagnosticReport.result. Werte, die keine Clinical findings sind, siehe offener Punkt. Bei den
+    Trendcodes 359746009, 268910001 und 271299001 den Befund zusätzlich in DiagnosticReport.conclusion
+    als Text angeben (siehe offener Punkt zu den Trendcodes).
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
   resource: 17 Verlauf; 11 Fernmetastasen
@@ -89,9 +91,9 @@ instruction_de: 'Ein Eintrag je Schädel-MRT (Cardinality 0..*). Code-Semantik: 
   neu nachgewiesen (Erstnachweis bzw. Rezidiv nach metastasenfreiem Intervall); bei bestehenden Hirnmetastasen
   Verlaufswerte gemäß der Trend-Konvention von recistResponse/currentTumorStatus (mCODE ConditionStatusTrendVS):
   359746009 stabil/persistierend, 268910001 regredient, 271299001 progredient (zusätzliche und/oder größenprogrediente
-  Herde); 260415000 = kein Nachweis von Hirnmetastasen; 419984006 = unklarer Befund. KDL DG020107 „MRT-Befund“
-  ist die Dokumentklasse des Befundberichts (Dokumenttyp, z. B. DocumentReference.type), kein Befundwert.
-  Anzahl/Größe der Herde und Freitext gehören in den Befundbericht (DiagnosticReport).'
+  Herde); 260415000 = kein Nachweis von Hirnmetastasen; 709137006 = unklarer Befund (wie in ctThoraxFinding).
+  KDL DG020107 „MRT-Befund“ ist die Dokumentklasse des Befundberichts (Dokumenttyp, z. B. DocumentReference.type),
+  kein Befundwert. Anzahl/Größe der Herde und Freitext gehören in den Befundbericht (DiagnosticReport).'
 care_process:
   trigger: nach jeder Schädel-MRT
   frequency_pattern: per-imaging-event
@@ -166,9 +168,12 @@ provenance:
       abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
       vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03);
       2026-12-20: S3-Referenz aufgeteilt (Empf. 9.26 mit Grad A, LoE 2 als eigene Referenz; Empf. 16.8
-      mit Zitat und Fundort belegt) (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG)'
+      mit Zitat und Fundort belegt) (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung):
+      unklar wie in ctThoraxFinding mit 709137006 kodiert (419984006 entfernt, offener Punkt angepasst);
+      offener Punkt und Mapping-Hinweis zu den Trendcodes ergänzt; Beziehungen zu brainMriHighRisk und
+      brainMriUnderTherapy specializes → isPartOf; Gegenrichtung der Beziehung ergänzt (isPartOf diagnosticReportDocument)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §19
+      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -215,6 +220,13 @@ provenance:
     scope: evidence.guideline_references
     result: 1 Befund eingearbeitet
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.codings, instruction_de, standard_mappings, issues, related_elements
+    result: 709137006 statt 419984006 (an MII TermServ und tx.fhir.de geprüft), Trendcode-Vorbehalt ergänzt,
+      isPartOf statt specializes; Gegenrichtung ergänzt
+    report: docs/audit-log.md §21
 issues:
 - 'Zusätzliches nationales Ziel prüfen: Neben dem radiologischen Befund (MII Bildgebung, DiagnosticReport.conclusionCode)
   bildet MII KDS Onkologie den Fernmetastasen-Verlauf in mii-pr-onko-verlauf (component:Fernmetastasen_Verlauf,
@@ -223,17 +235,26 @@ issues:
   für „regredient“ keinen eigenen Wert (Abbildungsregel siehe folgender Punkt).'
 - 'Befundkategorien von brainMriFinding auf die Zielstandards abbilden. (1) MII Bildgebung: DiagnosticReport.conclusionCode.coding:sct
   ist REQUIRED an Clinical findings (< 404684003) gebunden. 260415000 ''Not detected'' (Elternkonzept
-  272519000 Absence findings) und 419984006 ''Inconclusive'' sind Qualifier-Werte und in diesem Slice
-  unzulässig. Für ''unklar'' kommen Clinical findings wie 442754001 ''Inconclusive evaluation finding''
-  oder 408379005 ''Imaging result equivocal'' in Frage. Für ''kein Nachweis'' ist ein Ersatz zu bestimmen
-  oder die Kategorie nur oBDS-seitig abzubilden. (2) oBDS 17.5 (gilt für alle Fernmetastasen): 94225005
-  → R nur bei zuvor bestehender bzw. durch Therapie erreichter Fernmetastasenfreiheit, bei bereits bestehenden
-  Fernmetastasen P (Hinweis im oBDS-XSD); jeweils mit 11.1 Lokalisation BRA und 11.2 Datum. 359746009
-  → N; 271299001 → P; 260415000 → K, nur wenn auch andernorts keine Fernmetastasen bestehen; 419984006
-  → F. Für 268910001 ''regredient'' gibt es keinen eigenen Wert (allenfalls T Residuen). Zu entscheiden:
-  Ersatzcodes für ''kein Nachweis'' und ''unklar'' sowie die verbindliche Abbildungsregel für oBDS 17.5.'
+  272519000 Absence findings) ist ein Qualifier-Wert und in diesem Slice unzulässig. Für ''kein Nachweis''
+  ist ein Ersatz zu bestimmen oder die Kategorie nur oBDS-seitig abzubilden. ''Unklar'' ist seit 2026-12-20
+  wie in ctThoraxFinding mit 709137006 ''Patient condition undetermined'' kodiert (Clinical finding, im
+  MII-Slice zulässig); der frühere Qualifier-Wert 419984006 ''Inconclusive'' ist entfallen. (2) oBDS 17.5
+  (gilt für alle Fernmetastasen): 94225005 → R nur bei zuvor bestehender bzw. durch Therapie erreichter
+  Fernmetastasenfreiheit, bei bereits bestehenden Fernmetastasen P (Hinweis im oBDS-XSD); jeweils mit
+  11.1 Lokalisation BRA und 11.2 Datum. 359746009 → N; 271299001 → P; 260415000 → K, nur wenn auch andernorts
+  keine Fernmetastasen bestehen; 709137006 → F. Für 268910001 ''regredient'' gibt es keinen eigenen Wert
+  (allenfalls T Residuen). Zu entscheiden: Ersatzcode für ''kein Nachweis'' und die verbindliche Abbildungsregel
+  für oBDS 17.5.'
+- 'Trendcodes: 359746009, 268910001 und 271299001 beschreiben den Patientenzustand (Patient condition
+  finding), nicht den Bildbefund; ein empfangendes System liest ''Patientenzustand verschlechtert'' statt
+  ''Hirnmetastasen progredient''. Gemeinsam mit dem Wertebereich von recistResponse entscheiden (dort
+  derselbe Vorbehalt). Kandidaten: 1371415000 Malignant neoplastic disease progression (progredient);
+  399204005 und 399178002 nur unter Therapie. Bis zur Entscheidung den Befund im MII-Bildgebungs-Mapping
+  zusätzlich als Text in DiagnosticReport.conclusion angeben.'
 related_elements:
-- relation: specializes
+- relation: isPartOf
   target: mihub.lung.followup.brainMriHighRisk.v0.1
-- relation: specializes
+- relation: isPartOf
   target: mihub.lung.surveillance.brainMriUnderTherapy.v0.2
+- relation: isPartOf
+  target: mihub.lung.primarycare.diagnosticReportDocument.v0.1
