@@ -1,5 +1,6 @@
 id: mihub.lung.palliative.complexityLevel.v0.1
 uuid: 3d3d3296-edb9-574a-bc4f-f0b236341d76
+schema_version: '2.0'
 name: complexityLevel
 label_de: Komplexität der Versorgungssituation
 definition_de: Einstufung der Komplexität der Situation von Patient:in und Angehörigen (niedrig, mittel,
@@ -26,15 +27,19 @@ value_set:
   - system: local-no-standard-binding
     code: low
     display: niedrig
+    role: value
   - system: local-no-standard-binding
     code: medium
     display: mittel
+    role: value
   - system: local-no-standard-binding
     code: high
     display: hoch
+    role: value
   - system: kdl
     code: SD110105
     display: Palliativmedizinische Komplexbehandlungsdokumentation
+    role: document-class
 standard_mappings:
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
@@ -57,27 +62,30 @@ instruction_de: 'Hohe Komplexität → SPV-Indikation. Bewertung anhand Bedürfn
 care_process:
   trigger: ab Diagnose einer nicht-heilbaren Krebserkrankung, danach regelmäßig sowie bei Änderung der
     klinischen Situation (z. B. Phasenwechsel)
-  frequency_pattern: per-encounter
-  responsible_role: Primärbehandelnde (Onkolog:in, Hausärzt:in) bzw. APV-Behandelnde mit palliativmedizinischer
-    Zusatzqualifikation / SPV-Palliativ-Team
+  frequency:
+    patterns:
+    - per-encounter
+  responsible_roles:
+  - primary-treating
+  - apv-physician
+  - palliative-team
+  role_notes: 'Primärbehandelnde: Onkolog:in, Hausärzt:in; APV-Behandelnde mit palliativmedizinischer
+    Zusatzqualifikation; in der SPV das Palliativ-Team'
 evidence:
   guideline_references:
-  - source: S3-LL Palliativmedizin
-    version: 3.0 (Juli 2026, AWMF 128-001OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+  - source: s3-palliativmedizin-3.0
     section: 'Kap. 5.3, Empf. 5.3 (neu 2026: Komplexität niedrig/mittel/hoch regelmäßig evaluieren, Versorgungsstufe
       indizieren) und Empf. 5.4 (modifiziert 2026: Einschätzung über Patient:innen-/Angehörigenbedürfnisse,
       Funktionsstatus, Krankheitsphase); Tab. 6'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 5.3, Empf. 5.3 (EK, neu 2026) und 5.4 (EK, modifiziert 2026), S. 55; Tab. 6, S. 56
-  - source: S3-LL Palliativmedizin
-    version: 3.0 (Juli 2026, AWMF 128-001OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+  - source: s3-palliativmedizin-3.0
     section: 'Kap. 5.4.3, Empf. 5.7 (geprüft 2026): hohe Komplexität → spezialisierte Palliativversorgung'
     recommendation_grade: A
-    evidence_level: '3'
+    evidence_level:
+      value: '3'
+      scale: sign
     accessed: '2026-10-15'
     locator: Kap. 5.4.3, Empf. 5.7 (A, LoE 3, geprüft 2026), S. 60
 iso13972_metadata:
@@ -96,9 +104,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
   origin:
     type: erstbefuellung-leitlinien
     description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
@@ -109,66 +115,63 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-05-04'
-    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
     reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
   - version: 0.1.1
     date: '2026-10-15'
-    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
-      (Tiefenprüfung): Kardinalität 1..1 → 1..* (wiederholte Erhebung); Kriterien der Stufen als Ausfüllhilfe;
-      2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne
-      Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Kardinalität 1..1 → 1..* (wiederholte Erhebung); Kriterien der Stufen als
+        Ausfüllhilfe'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 8 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: keine Änderung nötig
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 3 LOCAL, 1 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06a-mappings-palliativ
     scope: standard_mappings
     result: 1 ergänzt
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: cardinality, instruction_de, issues
     result: Kardinalität an die wiederholte Erhebung angeglichen, Kriterien der Stufen als Ausfüllhilfe
-    report: docs/audit-log.md §21
 issues:
-- 'KDL SD110105 (''Palliativmedizinische Komplexbehandlungsdokumentation'', KDL 2025) ist eine Dokumentklasse:
-  weder Elementkonzept noch zulässiger Wert (datatype code 1..*: low/medium/high). scripts/build-fhir-logical-models.py
-  übernimmt sie trotzdem als valueSet.coding neben die Werte. Katalogweit entscheiden, ob KDL-Dokumentkontext-Codes
-  bei code-Elementen aus value_set.codings in notes oder ein eigenes Feld wandern (betrifft auch illnessPhase,
-  palliativeCareTier und recistResponse).'
+- id: I1
+  type: terminology
+  status: open
+  text: 'KDL SD110105 (''Palliativmedizinische Komplexbehandlungsdokumentation'', KDL 2025) ist eine Dokumentklasse:
+    weder Elementkonzept noch zulässiger Wert (datatype code 1..*: low/medium/high). scripts/build-fhir-logical-models.py
+    übernimmt sie trotzdem als valueSet.coding neben die Werte. Katalogweit entscheiden, ob KDL-Dokumentkontext-Codes
+    bei code-Elementen aus value_set.codings in notes oder ein eigenes Feld wandern (betrifft auch illnessPhase,
+    palliativeCareTier und recistResponse).'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.palliative.illnessPhase.v0.1

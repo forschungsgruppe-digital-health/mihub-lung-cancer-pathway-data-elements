@@ -48,7 +48,7 @@ ein Justiziariat oder der Rechteinhaber klären kann, benennst du als offene Fra
 3. **Zitate:** Keine wörtlichen Zitate aus fremden Quellen (auch nicht aus Gesetzen), weder in
    YAML/JSON noch in Berichten, Mappen, Issues. Erlaubt: Titel, Überschriften, Instrument- und
    Feldnamen, vorgeschriebene Anzeigetexte, Pflichtvermerke, Wortlaut der eigenen Erhebung
-   (`source: Expert:innen-Erhebung MiHUB`). Ersatz: Fundstelle plus eigene Worte, in Berichten der
+   (Quellen `mihub-erhebung-…` aus `registry/sources.yaml`). Ersatz: Fundstelle plus eigene Worte, in Berichten der
    Vermerk „[Zitat entfernt, siehe Fundstelle]“.
 4. **Personenbezogene Daten:** Erlaubt sind die Team-Adresse, die Maintainer:in, die
    Autor:innen nach `CITATION.cff`, der Commit-Trailer und bibliografische Autorennamen

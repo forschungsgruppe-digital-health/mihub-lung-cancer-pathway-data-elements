@@ -18,6 +18,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = ROOT / "schemas" / "data-element.schema.json"
 
@@ -47,7 +49,7 @@ def load_schema_enums(schema_path: Path = SCHEMA_PATH) -> dict[str, list[str]]:
         "standard_binding_status": p["value_set"]["properties"]["standard_binding_status"]["enum"],
         "standard": p["standard_mappings"]["items"]["properties"]["standard"]["enum"],
         "iso_type": p["iso13972_metadata"]["properties"]["type"]["enum"],
-        "guideline_source": gref["source"]["enum"],
+        "guideline_source": guideline_source_labels(),
         "recommendation_grade": gref["recommendation_grade"]["enum"],
         "df_system": cp["system"]["enum"],
         "df_usage_type": cp["usage_type"]["enum"],
@@ -99,7 +101,7 @@ DATATYPE_LAYMEN: dict[str, str] = {
     "Zeitraum (von–bis)": "Period",
     "Codierter Begriff aus Liste (SNOMED/ICD/LOINC)": "CodeableConcept",
     "Freitext (kurz)": "string",
-    "Freitext (lang)": "text",
+    "Freitext (lang)": "string",
     "Dosis/Menge mit Einheit (z. B. mg)": "Quantity",
     "Verweis auf Dokument/Befund": "Reference",
 }
@@ -159,15 +161,28 @@ UNIT_SUGGESTIONS: list[str] = [
     "mmHg", "µmol/L", "U/L", "Gy", "ng/mL",
 ]
 FREQUENCY_SUGGESTIONS: list[str] = [
-    "per-encounter", "ad-hoc", "einmalig", "weekly", "monthly",
-    "Q3M", "Q6M", "Q12M", "Q3M-Y1-Y2;Q6M-Y3-Y5",
+    "per-encounter", "ad-hoc", "once", "per-event", "ongoing",
+    "Q3M-Y1-Y2;Q6M-Y3-Y5",
 ]
-ROLE_SUGGESTIONS: list[str] = [
-    "Onkolog:in", "Hausärzt:in", "Pflegefachperson", "Palliativteam",
-    "Tumorboard / MDT", "Tumordokumentar:in", "Radiolog:in", "Patholog:in",
-    "Patient:in (Selbsteinschätzung)",
-]
-EVIDENCE_LEVELS: list[str] = ["1", "2", "3", "4", "5", "1a", "1b", "2a", "2b", "n/a"]
+
+
+def _registry(name: str, key: str) -> list[dict]:
+    fp = ROOT / "registry" / name
+    return (yaml.safe_load(fp.read_text(encoding="utf-8")) or {}).get(key) or [] if fp.exists() else []
+
+
+def guideline_source_labels() -> list[str]:
+    """Kurznamen der Quellen aus registry/sources.yaml (ohne Dubletten) plus „andere“."""
+    labels: list[str] = []
+    for src in _registry("sources.yaml", "sources"):
+        if src.get("label") and src["label"] not in labels:
+            labels.append(src["label"])
+    return labels + ["andere"]
+
+
+# Rollen aus registry/roles.yaml (Schema 2.0); mehrere Rollen mit „ / “ trennen
+ROLE_SUGGESTIONS: list[str] = [r["label_de"] for r in _registry("roles.yaml", "roles")]
+EVIDENCE_LEVELS: list[str] = ["1", "2", "3", "4", "5", "1a", "1b", "2a", "2b"]
 
 # Dropdowns, die zusätzlich Freitext erlauben (Vorschlag statt Zwang).
 SUGGESTION_LISTS: set[str] = {
@@ -250,20 +265,20 @@ HELP: dict[str, str] = {
     "category": "Optionale klinische Kategorie (Befund, Bildgebung, Assessment, …) — Sortier-/Review-Hilfe. "
                 "Aus der Liste wählen oder leer lassen.",
     "phase": "Versorgungsphase — aus der Liste wählen. 'Andere' → Spalte »Phase_falls_andere« nutzen.",
-    "tumor_entity": "NSCLC, SCLC, lung_cancer_any oder 'NSCLC,SCLC'. Vorschlag — Freitext erlaubt.",
+    "tumor_entity": "NSCLC, SCLC oder 'NSCLC,SCLC' (beide). Vorschlag — Freitext erlaubt.",
     "datatype": "Welcher Werttyp wird erfasst? Laienverständliche Auswahl; das MI-Team mappt auf FHIR-Typen.",
     "cardinality": "Wie oft pro Patient:in? Aus der Liste wählen.",
     "unit": "UCUM-Einheit, falls Zahl/Dosis (z. B. mg, mm, %). Vorschlag — Freitext erlaubt; sonst leer.",
     "trigger": "Wann/durch welches Ereignis wird erfasst? (z. B. 'bei jeder Vorstellung').",
-    "frequency_pattern": "Erhebungsfrequenz. Vorschlag — Freitext erlaubt (z. B. per-encounter, Q3M).",
-    "responsible_role": "Primär verantwortliche Rolle. Vorschlag — Freitext erlaubt. Mehrere Rollen/Systeme: Blatt »Datennutzung«.",
+    "frequency_pattern": "Erhebungsfrequenz. Vorschlag — Freitext erlaubt (z. B. per-encounter, Q3M-Y1-Y2;Q6M-Y3-Y5); das MI-Team strukturiert Zeitpläne.",
+    "responsible_role": "Verantwortliche Rolle(n), mehrere mit » / « trennen, primär verantwortliche zuerst. Vorschlag — Freitext erlaubt. Rollen je System: Blatt »Datennutzung«.",
     "binding_strength": "Nur falls codierter Begriff: Verbindlichkeit der Codeliste. Im Zweifel leer (MI-Team).",
     "standard_binding_status": "Status der Standard-Codierung. Im Zweifel leer lassen (MI-Team).",
     "standard_primary": "Primäres Ziel-Standard-Mapping (z. B. fhir-mii-kds, obds, kbv-mio). Optional; MI-Team ergänzt.",
     "guideline_source": "Belegende Leitlinie/Quelle — aus der Liste wählen (Pflicht).",
     "guideline_section": "Kapitel / Empfehlungs-Nr. / Tabelle in der Quelle (Pflicht).",
-    "recommendation_grade": "Empfehlungsgrad lt. Leitlinie (A/B/0/EK/Statement/n/a). Optional.",
-    "evidence_level": "Evidenzlevel wie in der Quelle (z. B. 1–5 oder 1a…2b; n/a). Vorschlag — Freitext erlaubt. Optional.",
+    "recommendation_grade": "Empfehlungsgrad lt. Leitlinie (A/B/0/EK/Statement). Leer, wenn die Quelle keinen vergibt.",
+    "evidence_level": "Evidenzlevel wie in der Quelle (z. B. 1–5 oder 1a…2b). Vorschlag — Freitext erlaubt. Leer, wenn keines vergeben ist.",
     "notes": "Beziehungen zu anderen Elementen, Sensitivitäts-Hinweise, offene Fragen.",
     "contact": "Name + Klinik/Fachgesellschaft für Rückfragen. Optional.",
     "system": "WO wird das Datenelement genutzt (Systemklasse)? Aus der Liste wählen.",

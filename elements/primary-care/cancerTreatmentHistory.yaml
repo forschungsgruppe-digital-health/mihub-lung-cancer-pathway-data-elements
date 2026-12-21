@@ -1,12 +1,14 @@
 id: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
 uuid: 6538983e-79df-57d1-8cdf-1763c68714b4
+schema_version: '2.0'
 name: cancerTreatmentHistory
 label_de: Erfolgte Tumortherapie
 definition_de: Durchgeführte tumorspezifische Behandlungen (Operation, Strahlentherapie, Chemotherapie,
   Immuntherapie, zielgerichtete Therapie, Erhaltungstherapie) inkl. Schema, Zeitraum, Port.
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: prozedur
 datatype: CodeableConcept
 cardinality: 0..*
@@ -17,36 +19,47 @@ value_set:
   - system: snomed-ct
     code: '173171007'
     display: Lobectomy of lung
+    role: value
   - system: snomed-ct
     code: '1287742003'
     display: Radiotherapy
+    role: value
   - system: snomed-ct
     code: '367336001'
     display: Chemotherapy
+    role: value
   - system: snomed-ct
     code: '870387009'
     display: Immune checkpoint inhibitor therapy
+    role: value
   - system: snomed-ct
     code: '1345242003'
     display: Maintenance antineoplastic therapy
+    role: value
   - system: snomed-ct
     code: '703423002'
     display: Combined chemotherapy and radiation therapy
+    role: value
   - system: icd-10-gm
     code: Z92.3
     display: Bestrahlung in der Eigenanamnese
+    role: value
   - system: icd-10-gm
     code: Z92.4
     display: Größerer operativer Eingriff in der Eigenanamnese, anderenorts nicht klassifiziert
+    role: value
   - system: snomed-ct
     code: '119746007'
     display: Lung excision
+    role: value
   - system: snomed-ct
     code: '1255831008'
     display: Targeted chemotherapy for cancer
+    role: value
   - system: icd-10-gm
     code: Z92.6
     display: Zytostatische Chemotherapie wegen bösartiger Neubildung in der Eigenanamnese
+    role: value
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -95,61 +108,52 @@ standard_mappings:
   notes: Medikationsanteil der Systemtherapie (Basis MII MedicationStatement), Modul Onkologie 2026.0.3.
 care_process:
   trigger: Therapieabschluss je Modalität; Übergabe an die Hausarztpraxis
-  frequency_pattern: once-per-treatment-completion
-  responsible_role: Onkolog:in
+  frequency:
+    patterns:
+    - once-per-treatment-completion
+  responsible_roles:
+  - oncologist
   data_flows:
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: capture
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
   - system: epa
-    actor_role: Patient:in
+    actor_roles:
+    - patient
     usage_type: read
     sector: sektorenuebergreifend
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: 'Excel-Erhebung Nachsorge-WG, Stand 2026-07-30 (Lungenkrebszentrum; Vorlage: Erhebungsmappe
-      der Nachsorge-WG)'
+  - source: mihub-erhebung-nachsorge-wg-2026-07
     section: DE-075 Erfolgte Behandlung (Übergreifende Datenelemente, Projekt LoTeCaS-GP)
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#wg-de-075
     quote: Erfolgte Behandlung (Strahlentherapie, Chemo, Op, Immuntherapie, zielgerichtete Therapie, Erhaltungstherpaie,
       systemische Therapie..)
     accessed: '2026-10-15'
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-017 Tumortherapie
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-017
     quote: Tumortherapie … Chemo, Bestrahlung, OP, Immuntherapie + Schema, Medikation, Port
     accessed: '2026-10-15'
-  - source: andere
-    version: Klein A-A et al. 2026, Die Onkologie 32(1):91–99 (online 02.12.2025), doi:10.1007/s00761-025-01867-1
-    url: https://doi.org/10.1007/s00761-025-01867-1
+  - source: klein-2026
     section: 'Klein A-A et al. 2026, Projekt LoTeCaS-GP (qualitative Studie, keine Empfehlungsgrade) –
       Empfehlungsliste Abb. 2 (S. 95) bzw. Anhang 2: Dos – Relevante Informationen – Therapie(n): erfolgte
       Therapien mit möglichen Spätfolgen und deren Wahrscheinlichkeit; Ergebnisse (Synthese – Empfehlungsliste,
       S. 95 f.): tabellarische Gegenüberstellung der erhaltenen Medikamente und ggf. Bestrahlung(en) inkl.
       Dauer der Einnahme/Anwendung mit den möglichen Spätfolgen'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Klein et al. 2026, Anhang 2 (= Abb. 2), Dos › Relevante Informationen › Therapie(n), Seite
       1
-  - source: OCP Lung (AU)
-    version: 2nd ed. 2021 (Update 07/2025)
-    url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
+  - source: ocp-lung-2
     section: Step 5.1 Transitioning from active treatment – treatment summary (erhaltene Therapien mit
       Art und Datum)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: OCP Lung 2nd ed., Step 5.1 Transitioning from active treatment (Treatment summary), S. 43
 iso13972_metadata:
@@ -169,9 +173,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile DE-075,
@@ -182,70 +184,68 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026)
-      abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
-      vor); 2026-12-20 (Tiefenprüfung): Herkunft nach Erhebungsmappen getrennt (DE-075 Nachsorge-WG, DE-017
-      Allgemeinmedizin); isPartOf survivorshipCarePlan (Gegenrichtung zu dessen hasPart); 2026-12-21:
-      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
-      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-25'
+      change: 'Abgleich: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Herkunft nach Erhebungsmappen getrennt (DE-075 Nachsorge-WG, DE-017 Allgemeinmedizin);
+        isPartOf survivorshipCarePlan (Gegenrichtung zu dessen hasPart)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 9 Änderungen übernommen, 1 Vorschlag verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 7 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 11 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 4/4 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-25'
-    method: Aktualitätsprüfung der Primärquellen und Standards (Leitlinienprogramm Onkologie, Onkopedia,
-      AWMF/G-BA/RKI, basisdatensatz.de) und Abgleich mit neuen bzw. aktualisierten Quellen
+  - run: 2026-11-25-audit-log-16
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
-    report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: provenance.origin, related_elements
     result: Herkunftsangabe korrigiert; Beziehung zum Abschlussbericht ergänzt
-    report: docs/audit-log.md §21
 issues:
-- 'definition_de verlangt ''Schema, Zeitraum, Port'', mit datatype CodeableConcept ist aber nur die Modalität
-  abbildbar. Vorschlag: Zeitraum über Procedure.performed[x] bzw. MedicationStatement.effective[x], Schema
-  über MedicationStatement/Regime (vgl. systemicTherapyRegimen). Der Port ist keine Tumortherapie (Device/Portimplantation);
-  ein eigenes Element erwägen oder den Port aus der Definition nehmen. Außerdem die Rolle der ICD-10-GM-Z-Codes
-  (Eigenanamnese, Condition im PVS) gegenüber den SNOMED-Prozedurcodes in value_set.notes festhalten.'
-- 'Die Element-Codes passen nur teilweise zu den nationalen Onko-Profilen: Diese verlangen die Therapieintention
-  als Pflicht-Extension mit oBDS-Codes (Quelle wäre das Element treatmentIntent), und die Art der Systemtherapie
-  wird mit oBDS-Codes (z. B. CH, IM, ZS, CI) in Procedure.code.coding:systemische_therapie_art geführt
-  (REQUIRED). Laut MII-ConceptMap mii-cm-onko-therapie-typ-sct entsprechen 367336001 = CH, 1255831008
-  = ZS bzw. CZ und 1287742003 = ST; für 870387009 (Checkpoint-Inhibitor), 1345242003 (Erhaltungstherapie)
-  und 703423002 (Radiochemotherapie) gibt es dort kein direktes Ziel. Zu entscheiden: eine Abbildungstabelle
-  Element-Code → Onko-Profil (Operation, Strahlentherapie, Systemische Therapie) und oBDS-Therapieart
-  festlegen, insbesondere für Checkpoint-Inhibitor-, Erhaltungs- und Radiochemotherapie.'
+- id: I1
+  type: terminology
+  status: open
+  text: 'definition_de verlangt ''Schema, Zeitraum, Port'', mit datatype CodeableConcept ist aber nur
+    die Modalität abbildbar. Vorschlag: Zeitraum über Procedure.performed[x] bzw. MedicationStatement.effective[x],
+    Schema über MedicationStatement/Regime (vgl. systemicTherapyRegimen). Der Port ist keine Tumortherapie
+    (Device/Portimplantation); ein eigenes Element erwägen oder den Port aus der Definition nehmen. Außerdem
+    die Rolle der ICD-10-GM-Z-Codes (Eigenanamnese, Condition im PVS) gegenüber den SNOMED-Prozedurcodes
+    in value_set.notes festhalten.'
+- id: I2
+  type: mapping
+  status: open
+  text: 'Die Element-Codes passen nur teilweise zu den nationalen Onko-Profilen: Diese verlangen die Therapieintention
+    als Pflicht-Extension mit oBDS-Codes (Quelle wäre das Element treatmentIntent), und die Art der Systemtherapie
+    wird mit oBDS-Codes (z. B. CH, IM, ZS, CI) in Procedure.code.coding:systemische_therapie_art geführt
+    (REQUIRED). Laut MII-ConceptMap mii-cm-onko-therapie-typ-sct entsprechen 367336001 = CH, 1255831008
+    = ZS bzw. CZ und 1287742003 = ST; für 870387009 (Checkpoint-Inhibitor), 1345242003 (Erhaltungstherapie)
+    und 703423002 (Radiochemotherapie) gibt es dort kein direktes Ziel. Zu entscheiden: eine Abbildungstabelle
+    Element-Code → Onko-Profil (Operation, Strahlentherapie, Systemische Therapie) und oBDS-Therapieart
+    festlegen, insbesondere für Checkpoint-Inhibitor-, Erhaltungs- und Radiochemotherapie.'
 related_elements:
 - relation: generalizes
   target: mihub.lung.followup.curativeTreatmentModality.v0.1

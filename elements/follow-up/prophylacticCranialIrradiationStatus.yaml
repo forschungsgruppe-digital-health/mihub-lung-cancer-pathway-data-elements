@@ -1,5 +1,6 @@
 id: mihub.lung.followup.prophylacticCranialIrradiationStatus.v0.1
 uuid: fc877f9f-2c14-51b2-ab7d-4bf9c47e34f2
+schema_version: '2.0'
 name: prophylacticCranialIrradiationStatus
 label_de: Prophylaktische Schädelbestrahlung (PCI) — Status
 definition_de: Dokumentiert, ob nach Abschluss der Erstlinientherapie beim SCLC eine prophylaktische Schädelbestrahlung
@@ -25,12 +26,15 @@ value_set:
   - system: local-no-standard-binding
     code: performed
     display: PCI durchgeführt
+    role: value
   - system: local-no-standard-binding
     code: not-performed-mri-surveillance
     display: PCI nicht durchgeführt — MRT-Überwachung (Watch-and-Wait)
+    role: value
   - system: local-no-standard-binding
     code: not-performed-no-surveillance
     display: PCI nicht durchgeführt — keine strukturierte MRT-Überwachung
+    role: value
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -69,92 +73,89 @@ care_process:
     (ED). Einteilung nach S3 Kap. 9.4/9.5 und Onkopedia SCLC Tab. 6: VLD = T1–2 N0–1 M0 (S3: „Stadium
     I und II“), LD = T3–4 und/oder N2–3 M0 (S3: „Stadium III“). Ein PCI-Angebot setzt Remission (S3 Empf.
     9.11, 9.17) bzw. Ansprechen (S3 Empf. 9.26) voraus.'
-  frequency_pattern: once-per-treatment-completion
-  responsible_role: Strahlentherapeut:in / Onkolog:in
+  frequency:
+    patterns:
+    - once-per-treatment-completion
+  responsible_roles:
+  - radiation-oncologist
+  - oncologist
   data_flows:
   - system: kis
-    actor_role: Onkolog:in / Pneumolog:in
+    actor_roles:
+    - oncologist
+    - pulmonologist
     usage_type: capture
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
   - system: tumordokumentation
-    actor_role: Tumordokumentar:in
+    actor_roles:
+    - tumor-documentalist
     usage_type: store
     sector: sektorenuebergreifend
 evidence:
   guideline_references:
-  - source: Onkopedia SCLC
-    version: Stand August 2026
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
+  - source: onkopedia-sclc-2026-08
     section: 'Kap. 6.1.1.1 (VLD: Wert der PCI in N0-1 nicht gesichert, Einsatz im Einzelfall); Kap. 6.1.1.3
       (PCI bei LD: etablierter Therapiebestandteil nach simultaner CT-RT); Kap. 6.1.1.5 + 8.2.2 (ED: PCI
       als Alternative zur Überwachung mit MR-Verlaufskontrollen, individuell zu erörtern); Kap. 8.1 (nach
       Operation sollte bei LD eine PCI erfolgen); Tab. 6 (VLD = T1–2 N0–1, LD = T3–4 und/oder N2–3); Tab.
       9 (Bedingung „LD ohne PCI“)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-12-20'
     locator: Kap. 5.3.2, Tab. 6; Kap. 6.1.1.1; 6.1.1.3; 6.1.1.5; Kap. 8.1; Kap. 10.2, Tab. 9
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Hintergrundtexte, keine Empfehlungsbox: Kap. 16.3.4 (bei gewählter Observation statt PCI
       beim ED-SCLC MRT Schädel alle drei Monate); Kap. 9.6.3.1 (ED-SCLC: nach PCI keine weitere regelmäßige
       Schädel-MRT nötig, ohne PCI sollte sie alle 3 Monate erfolgen; nach Empf. 9.26 ab dem 2. Jahr alle
       6 Monate)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-12-20'
     locator: Kap. 16.3.4 (Hintergrundtext), S. 496; Kap. 9.6.3.1 (Hintergrundtext), S. 443
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 9.17 (evidenzbasiert, geprüft 2026, Konsens: SCLC Stadium III/LD mit Remission nach
       Chemo-Strahlentherapie – PCI soll angeboten werden; Referenz-Empfehlung für QI 15, Tab. 45)'
     recommendation_grade: A
-    evidence_level: '1'
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
     accessed: '2026-10-15'
     locator: Empf. 9.17 (evidenzbasiert, geprüft 2026, Konsens), Kap. 9.5.2.4, S. 427; QI 15 (Tab. 45)
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 9.26 (evidenzbasiert, geprüft 2026, Konsens: SCLC Stadium IV/ED mit Ansprechen auf
       Erstlinientherapie – PCI oder active surveillance mit MRT Schädel 3-monatlich im 1. Jahr, danach
       6-monatlich)'
     recommendation_grade: A
-    evidence_level: '2'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
     accessed: '2026-12-20'
     locator: Empf. 9.26 (evidenzbasiert, geprüft 2026, Konsens), Kap. 9.6.3.1, S. 443
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 9.7 (konsensbasiert, geprüft 2026, Starker Konsens: nach kurativer Therapie des SCLC
       im Stadium I/II neben adjuvanter Chemotherapie PCI anbieten)'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Empf. 9.7 (EK, geprüft 2026, Starker Konsens), Kap. 9.4.3, S. 416
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 9.11 (evidenzbasiert, geprüft 2026, Starker Konsens; gedruckter Grad A/0: SCLC Stadium
       I/II – primäre definitive Chemo-Strahlentherapie „kann“, bei Remission PCI „soll“)'
     recommendation_grade: A
-    evidence_level: '2'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
     accessed: '2026-12-20'
     locator: Empf. 9.11 (evidenzbasiert, geprüft 2026, Starker Konsens), Kap. 9.4.5, S. 418
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 9.37 (evidenzbasiert, modifiziert 2026, Starker Konsens: ältere Patient:innen mit
       SCLC-LD – PCI-Indikation wie bei Jüngeren; bei schlechtem Allgemeinzustand oder kognitiven Einschränkungen
       PCI nicht empfohlen; bei > 70 J. oder Komorbidität partizipative Entscheidung, engmaschige ZNS-MRT
       als sinnvolle Alternative zur PCI)'
     recommendation_grade: '0'
-    evidence_level: '3'
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
     accessed: '2026-10-15'
     locator: Empf. 9.37 (evidenzbasiert, modifiziert 2026, Starker Konsens), Kap. 9.7.2, S. 450
 iso13972_metadata:
@@ -173,9 +174,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
   reviewers: []
-  git_commit: ''
   origin:
     type: leitlinien-abgleich
     description: Ergänzt, um eine Abdeckungslücke aus dem Leitlinien-Abgleich (S3-LL Lungenkarzinom 5.1,
@@ -185,94 +184,97 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026)
-      abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
-      vor); 2026-12-20: Trigger mit VLD-/LD-Definition und PCI nach operierter LD, Referenz S3 Empf. 9.11,
-      Seite zu Empf. 9.26 korrigiert, S3-Aussage zur MRT nach PCI, offener Punkt zu N1/Stadium IIB (Nachprüfung
-      gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung): Wert declined entfernt, Ablehnung
-      als Grund der Nicht-Durchführung (Procedure.statusReason); Definition, Ausfüllhilfe und offener
-      Punkt angepasst; QI-15-Nenner im offenen Punkt auf das Ansprechen nach Chemo-Strahlentherapie umgestellt
-      (recistResponse deckt den Anlass nicht ab); Fundort Empf. 9.37 Kap. 9.7 → Kap. 9.7.2; 2026-12-21:
-      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
-      (Lizenz und Datenschutz, ohne inhaltliche Änderung); 2026-12-21: Satz aus der oBDS-XSD-Annotation
-      im Mapping-Hinweis durch Fundstelle und eigene Umschreibung ersetzt (ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-25'
+      change: 'Abgleich: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: Trigger mit VLD-/LD-Definition und PCI nach operierter LD, Referenz S3 Empf. 9.11, Seite
+        zu Empf. 9.26 korrigiert, S3-Aussage zur MRT nach PCI, offener Punkt zu N1/Stadium IIB (Nachprüfung
+        gegen S3, Onkopedia, S3 Tabak und DKG)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Wert declined entfernt, Ablehnung als Grund der Nicht-Durchführung (Procedure.statusReason);
+        Definition, Ausfüllhilfe und offener Punkt angepasst; QI-15-Nenner im offenen Punkt auf das Ansprechen
+        nach Chemo-Strahlentherapie umgestellt (recistResponse deckt den Anlass nicht ab); Fundort Empf.
+        9.37 Kap. 9.7 → Kap. 9.7.2'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: Satz aus der oBDS-XSD-Annotation im Mapping-Hinweis durch Fundstelle und eigene Umschreibung
+        ersetzt (ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25,
-      §30.4
+      §30.4; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 9 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 3 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 4 LOCAL
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 6/6 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-25'
-    method: Aktualitätsprüfung der Primärquellen und Standards (Leitlinienprogramm Onkologie, Onkopedia,
-      AWMF/G-BA/RKI, basisdatensatz.de) und Abgleich mit neuen bzw. aktualisierten Quellen
+  - run: 2026-11-25-audit-log-16
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
-    report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
-  - date: '2026-12-20'
-    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+  - run: 2026-12-20-nachsorge-nachpruefung
     scope: care_process.trigger, evidence, issues
     result: 3 Befunde und 1 Zusatzhinweis eingearbeitet, dabei 1 offener Punkt aufgenommen
-    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: definition_de, value_set, instruction_de, issues, evidence.guideline_references.locator
     result: 1 lokaler Wert entfernt, Regel zur Ablehnung festgelegt; QI-15-Nenner präzisiert; Fundort
       9.37 präzisiert
-    report: docs/audit-log.md §21
 issues:
-- 'Wertebereich/Kardinalität: Bei cardinality 1..1 fehlt ein Status „PCI nicht indiziert“. Er betrifft
-  (a) fehlende Remission bzw. fehlendes Ansprechen oder Progress nach der Erstlinientherapie (S3-LL Lungenkarzinom
-  5.1, Empf. 9.11, 9.17 und 9.26 setzen Remission bzw. Ansprechen voraus) und (b) ältere Patient:innen
-  mit SCLC-LD mit schlechtem Allgemeinzustand oder kognitiven Einschränkungen (Empf. 9.37: PCI nicht empfohlen).
-  Solche Fälle würden sonst als leitlinienabweichendes „not-performed-no-surveillance“ fehlklassifiziert;
-  die Bedingung „LD ohne PCI“ (Onkopedia SCLC Tab. 9) bleibt zwar ableitbar, die Bewertung der Leitlinienadhärenz
-  aber nicht. Lokalen Code ergänzen oder Kardinalität 0..1 mit Anwendbarkeitsbedingung (SCLC nach kurativer
-  Resektion oder mit Remission/Ansprechen nach Erstlinientherapie) festlegen und mit care_process.trigger
-  abstimmen. Den Nenner von QI 15 (S3 Kap. 18, Tab. 45: LD mit Remission nach Chemo-Strahlentherapie)
-  über das Ansprechen nach Chemo-Strahlentherapie ableiten, nicht über diesen Status; recistResponse deckt
-  diesen Anlass nicht ab (Entwurf responseAfterChemoradiotherapy, Phase treatment, noch nicht freigegeben;
-  dependsOn erst nach dessen Freigabe ergänzen). Der Bezug zu recistResponse bleibt für das ED-SCLC.'
-- 'Lokale Statuscodes von prophylacticCranialIrradiationStatus auf MII und oBDS abbilden. MII mii-pr-onko-strahlentherapie:
-  performed → Procedure.status completed; not-performed-mri-surveillance und not-performed-no-surveillance
-  → status not-done mit statusReason (z. B. Ablehnung durch die Patient:in; example-gebunden, lokale Gründe
-  möglich). Das Profil verlangt aber auch bei not-done performed[x] (Period) 1..1 und eine Intention (K,
-  P, S, X, O). oBDS: Meldbar ist nur die durchgeführte PCI (14.3 Zielgebiet 1.1, 14.1 Intention K oder
-  P); eine Ablehnung nur über 19.2 bei vorliegender Therapieempfehlung; für die MRT-Überwachung käme allenfalls
-  19.1 Therapieempfehlung AS (Active Surveillance) in Frage. Zu entscheiden: Nicht-Durchführung, Ablehnung
-  und MRT-Überwachung als Procedure not-done oder als eigene Observation führen und die Intention der
-  PCI (K oder P) festlegen.'
-- 'T1–2 N1 M0 (Stadium IIB) ist nicht eindeutig zugeordnet: S3 und Onkopedia SCLC Tab. 6 zählen N0–1 zur
-  VLD, Onkopedia SCLC Kap. 6.1.1.2 zählt Stadium IIB und N1 zur LD. Welche Gruppe erhält ohne PCI das
-  MRT-Raster „LD ohne PCI“ (Onkopedia SCLC Tab. 9): (a) nur LD nach Tab. 6, (b) zusätzlich N1 bzw. Stadium
-  IIB oder (c) auch VLD mit N0? Die Entscheidung gilt auch für brainMriHighRisk.'
+- id: I1
+  type: terminology
+  status: open
+  text: 'Wertebereich/Kardinalität: Bei cardinality 1..1 fehlt ein Status „PCI nicht indiziert“. Er betrifft
+    (a) fehlende Remission bzw. fehlendes Ansprechen oder Progress nach der Erstlinientherapie (S3-LL
+    Lungenkarzinom 5.1, Empf. 9.11, 9.17 und 9.26 setzen Remission bzw. Ansprechen voraus) und (b) ältere
+    Patient:innen mit SCLC-LD mit schlechtem Allgemeinzustand oder kognitiven Einschränkungen (Empf. 9.37:
+    PCI nicht empfohlen). Solche Fälle würden sonst als leitlinienabweichendes „not-performed-no-surveillance“
+    fehlklassifiziert; die Bedingung „LD ohne PCI“ (Onkopedia SCLC Tab. 9) bleibt zwar ableitbar, die
+    Bewertung der Leitlinienadhärenz aber nicht. Lokalen Code ergänzen oder Kardinalität 0..1 mit Anwendbarkeitsbedingung
+    (SCLC nach kurativer Resektion oder mit Remission/Ansprechen nach Erstlinientherapie) festlegen und
+    mit care_process.trigger abstimmen. Den Nenner von QI 15 (S3 Kap. 18, Tab. 45: LD mit Remission nach
+    Chemo-Strahlentherapie) über das Ansprechen nach Chemo-Strahlentherapie ableiten, nicht über diesen
+    Status; recistResponse deckt diesen Anlass nicht ab (Entwurf responseAfterChemoradiotherapy, Phase
+    treatment, noch nicht freigegeben; dependsOn erst nach dessen Freigabe ergänzen). Der Bezug zu recistResponse
+    bleibt für das ED-SCLC.'
+- id: I2
+  type: mapping
+  status: open
+  text: 'Lokale Statuscodes von prophylacticCranialIrradiationStatus auf MII und oBDS abbilden. MII mii-pr-onko-strahlentherapie:
+    performed → Procedure.status completed; not-performed-mri-surveillance und not-performed-no-surveillance
+    → status not-done mit statusReason (z. B. Ablehnung durch die Patient:in; example-gebunden, lokale
+    Gründe möglich). Das Profil verlangt aber auch bei not-done performed[x] (Period) 1..1 und eine Intention
+    (K, P, S, X, O). oBDS: Meldbar ist nur die durchgeführte PCI (14.3 Zielgebiet 1.1, 14.1 Intention
+    K oder P); eine Ablehnung nur über 19.2 bei vorliegender Therapieempfehlung; für die MRT-Überwachung
+    käme allenfalls 19.1 Therapieempfehlung AS (Active Surveillance) in Frage. Zu entscheiden: Nicht-Durchführung,
+    Ablehnung und MRT-Überwachung als Procedure not-done oder als eigene Observation führen und die Intention
+    der PCI (K oder P) festlegen.'
+- id: I3
+  type: source
+  status: open
+  text: 'T1–2 N1 M0 (Stadium IIB) ist nicht eindeutig zugeordnet: S3 und Onkopedia SCLC Tab. 6 zählen
+    N0–1 zur VLD, Onkopedia SCLC Kap. 6.1.1.2 zählt Stadium IIB und N1 zur LD. Welche Gruppe erhält ohne
+    PCI das MRT-Raster „LD ohne PCI“ (Onkopedia SCLC Tab. 9): (a) nur LD nach Tab. 6, (b) zusätzlich N1
+    bzw. Stadium IIB oder (c) auch VLD mit N0? Die Entscheidung gilt auch für brainMriHighRisk.'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.curativeTreatmentModality.v0.1

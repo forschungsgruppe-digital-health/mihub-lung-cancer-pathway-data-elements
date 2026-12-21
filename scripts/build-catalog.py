@@ -36,6 +36,15 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 SEP = " | "  # Trenner für Listenfelder innerhalb einer CSV-Zelle
 
+
+def _registry(name: str, key: str) -> dict[str, dict]:
+    fp = ROOT / "registry" / name
+    return {str(x["id"]): x for x in (yaml.safe_load(fp.read_text(encoding="utf-8")) or {}).get(key) or []}
+
+
+SOURCES = _registry("sources.yaml", "sources")
+ROLES = _registry("roles.yaml", "roles")
+
 # Phasen in fester Reihenfolge: (Ordner, phase-Wert im YAML, Titel, Beschreibung)
 PHASES = [
     ("screening", "screening", "Krebsfrüherkennung (Lungenkrebs-Früherkennung mittels Niedrigdosis-CT)",
@@ -77,8 +86,9 @@ COLUMNS = [
     ("definition_de*", "definition_de"),
     ("datatype*", "datatype"),
     ("cardinality*", "cardinality"),
-    ("unit", "unit"),
+    ("units", "units"),
     ("binding_strength+", "binding_strength"),
+    ("concept_binding_strength", "concept_binding_strength"),
     ("standard_binding_status", "standard_binding_status"),
     ("value_set_systems+", "value_set_systems"),
     ("value_set_codings+", "value_set_codings"),
@@ -88,8 +98,8 @@ COLUMNS = [
     ("standard_mapping_resources+", "standard_mapping_resources"),
     ("n_mappings", "n_mappings"),
     ("trigger+", "trigger"),
-    ("frequency_pattern+", "frequency_pattern"),
-    ("responsible_role+", "responsible_role"),
+    ("frequency+", "frequency"),
+    ("responsible_roles+", "responsible_roles"),
     ("care_process_data_flows", "care_process_data_flows"),
     ("guideline_sources+", "guideline_sources"),
     ("guideline_refs+", "guideline_refs"),
@@ -104,7 +114,7 @@ COLUMNS = [
 HEADER = [c[0] for c in COLUMNS]
 KEYS = [c[1] for c in COLUMNS]
 
-CODING_COLUMNS = ["id", "name", "phase", "position", "system", "code", "display"]
+CODING_COLUMNS = ["id", "name", "phase", "position", "system", "code", "display", "role"]
 MAPPING_COLUMNS = ["id", "name", "phase", "position", "standard", "profile_or_url", "resource", "path", "notes"]
 REFERENCE_COLUMNS = ["id", "name", "phase", "position", "source", "source_title", "version", "section", "locator",
                      "recommendation_grade", "evidence_level", "url", "accessed"]
@@ -174,12 +184,94 @@ def unique(values: list[str]) -> list[str]:
 
 
 def source_title(ref: dict) -> str:
-    """Lesbarer Name der Quelle. Bei der Sammelquelle 'andere' der Kurztitel aus `version`."""
+    """Kurzname der Quelle aus registry/sources.yaml (Schema 2.0: `source` ist die id)."""
     src = str(ref.get("source", "") or "")
-    if src == "andere":
-        short = re.split(r"\s\(|,\s", str(ref.get("version", "") or ""), maxsplit=1)[0].strip()
-        return short or src
-    return src
+    return str((SOURCES.get(src) or {}).get("label") or src)
+
+
+def source_field(ref: dict, key: str) -> str:
+    """Feld der Quelle aus dem Verzeichnis; `url` der Fundstelle geht der URL der Quelle vor."""
+    if key == "url" and ref.get("url"):
+        return str(ref["url"])
+    return str((SOURCES.get(str(ref.get("source", ""))) or {}).get(key, "") or "")
+
+
+def evidence_text(ref: dict) -> str:
+    """Evidenzlevel als Text (Schema 2.0: Objekt mit value und scale)."""
+    ev = ref.get("evidence_level")
+    if isinstance(ev, dict):
+        return str(ev.get("value", ""))
+    return str(ev or "")
+
+
+def role_labels(roles: list) -> str:
+    return " / ".join(str((ROLES.get(r) or {}).get("label_de", r)) for r in roles or [])
+
+
+_UNIT = {"Y": ("Jahr", "Jahre", "Jahren"), "M": ("Monat", "Monate", "Monaten"), "W": ("Woche", "Wochen", "Wochen"),
+         "D": ("Tag", "Tage", "Tagen")}
+
+
+def dur(d: str, dative: bool = False) -> str:
+    """ISO-8601-Dauer lesbar: P3M → 3 Monate, PT72H → 72 h."""
+    m = re.fullmatch(r"PT(\d+)H", str(d))
+    if m:
+        return f"{m.group(1)} h"
+    parts = []
+    for n, u in re.findall(r"(\d+)([YMWD])", str(d)):
+        parts.append(f"{n} {_UNIT[u][0 if n == '1' else (2 if dative else 1)]}")
+    return " ".join(parts) or str(d)
+
+
+def schedule_text(sc: dict) -> str:
+    head = []
+    if sc.get("source"):
+        head.append(source_title({"source": sc["source"]}) + (f" {sc['section']}" if sc.get("section") else ""))
+    if sc.get("applies_to"):
+        head.append("/".join(sc["applies_to"]))
+    if sc.get("condition"):
+        head.append(sc["condition"])
+    body = []
+    for iv in sc.get("intervals") or []:
+        if iv.get("every_max"):
+            lo, hi = dur(iv["every"]).split(" "), dur(iv["every_max"]).split(" ")
+            every = f"{lo[0]}–{hi[0]} {hi[1]}" if lo[1][:4] == hi[1][:4] else f"{dur(iv['every'])} bis {dur(iv['every_max'])}"
+        else:
+            every = dur(iv["every"])
+        span = ""
+        if iv.get("to"):
+            lo = dur(iv["from"]) if iv.get("from") not in (None, "P0M") else "0"
+            hi = dur(iv["to"])
+            if lo != "0" and lo.split(" ")[1][:4] == hi.split(" ")[1][:4]:
+                lo = lo.split(" ")[0]
+            span = f" ({lo} bis {hi})"
+        elif iv.get("from") and iv["from"] != "P0M":
+            span = f" (ab {dur(iv['from'])})"
+        body.append(f"alle {every}{span}")
+    if sc.get("at"):
+        body.append("nach " + ", ".join(dur(x, True) for x in sc["at"]))
+    if sc.get("at_optional"):
+        body.append("fakultativ nach " + ", ".join(dur(x, True) for x in sc["at_optional"]))
+    if sc.get("anchor"):
+        body.append(f"ab {sc['anchor']}")
+    if sc.get("notes"):
+        body.append(sc["notes"])
+    text = "; ".join(body)
+    return f"{', '.join(head)}: {text}" if head else text
+
+
+def frequency_text(cp: dict) -> str:
+    """care_process.frequency in einer Zeile: Muster · Zeitpläne · Hinweis."""
+    fr = cp.get("frequency") or {}
+    parts = [", ".join(fr.get("patterns") or [])]
+    parts += [schedule_text(sc) for sc in fr.get("schedules") or []]
+    if fr.get("notes"):
+        parts.append(fr["notes"])
+    return " · ".join(p for p in parts if p)
+
+
+def open_issues(doc: dict) -> list:
+    return [i for i in doc.get("issues") or [] if not isinstance(i, dict) or i.get("status", "open") == "open"]
 
 
 def is_set(value: Any) -> bool:
@@ -195,8 +287,8 @@ def ref_summary(ref: dict) -> str:
     grading = []
     if is_set(ref.get("recommendation_grade")):
         grading.append(str(ref["recommendation_grade"]))
-    if is_set(ref.get("evidence_level")):
-        grading.append(f"LoE {ref['evidence_level']}")
+    if evidence_text(ref):
+        grading.append(f"LoE {evidence_text(ref)}")
     if grading:
         text += f" [{'; '.join(grading)}]"
     return text
@@ -207,8 +299,8 @@ def data_flows_summary(cp: dict[str, Any]) -> str:
     parts: list[str] = []
     for fl in cp.get("data_flows") or []:
         seg = fl.get("system_label") or fl.get("system", "")
-        if fl.get("actor_role"):
-            seg += f"/{fl['actor_role']}"
+        if fl.get("actor_roles"):
+            seg += "/" + "+".join(str((ROLES.get(r) or {}).get("label_de", r)) for r in fl["actor_roles"])
         if fl.get("usage_type"):
             seg += f":{fl['usage_type']}"
         if seg:
@@ -234,8 +326,9 @@ def row(doc: dict[str, Any]) -> dict[str, str]:
         "definition_de": " ".join(str(doc.get("definition_de", "") or "").split()),
         "datatype": doc.get("datatype", ""),
         "cardinality": doc.get("cardinality", ""),
-        "unit": doc.get("unit", ""),
+        "units": SEP.join(doc.get("units") or []),
         "binding_strength": vs.get("binding_strength", ""),
+        "concept_binding_strength": vs.get("concept_binding_strength", ""),
         "standard_binding_status": vs.get("standard_binding_status", ""),
         "value_set_systems": SEP.join(unique([str(c.get("system", "")) for c in cods])),
         "value_set_codings": SEP.join(coding_label(c) for c in cods),
@@ -246,17 +339,16 @@ def row(doc: dict[str, Any]) -> dict[str, str]:
         "standard_mapping_resources": SEP.join(unique([str(m.get("resource", "")) for m in maps])),
         "n_mappings": str(len(maps)),
         "trigger": cp.get("trigger", ""),
-        "frequency_pattern": cp.get("frequency_pattern", ""),
-        "responsible_role": cp.get("responsible_role", ""),
+        "frequency": frequency_text(cp),
+        "responsible_roles": role_labels(cp.get("responsible_roles")),
         "care_process_data_flows": data_flows_summary(cp),
         "guideline_sources": SEP.join(unique([source_title(r) for r in refs])),
         "guideline_refs": SEP.join(ref_summary(r) for r in refs),
         "recommendation_grades": SEP.join(
             unique([str(r.get("recommendation_grade", "")) for r in refs if is_set(r.get("recommendation_grade"))])),
-        "evidence_levels": SEP.join(
-            unique([str(r.get("evidence_level", "")) for r in refs if is_set(r.get("evidence_level"))])),
+        "evidence_levels": SEP.join(unique([evidence_text(r) for r in refs if evidence_text(r)])),
         "n_guideline_refs": str(len(refs)),
-        "n_open_issues": str(len(doc.get("issues") or [])),
+        "n_open_issues": str(len(open_issues(doc))),
         "publication_status": md.get("publication_status", ""),
         "iso13972_type": md.get("type", ""),
         "version": md.get("version_number", ""),
@@ -277,15 +369,15 @@ def long_rows(docs: list[dict]) -> tuple[list[list], list[list], list[list]]:
     for d in docs:
         key = [d.get("id", ""), d.get("name", ""), d.get("phase", "")]
         for i, c in enumerate(codings_of(d), 1):
-            cod_rows.append(key + [i, c.get("system", ""), c.get("code", ""), c.get("display", "")])
+            cod_rows.append(key + [i, c.get("system", ""), c.get("code", ""), c.get("display", ""), c.get("role", "")])
         for i, m in enumerate(mappings_of(d), 1):
             map_rows.append(key + [i, m.get("standard", ""), m.get("profile_or_url", ""), m.get("resource", ""),
                                    m.get("path", ""), " ".join(str(m.get("notes", "") or "").split())])
         for i, r in enumerate(references_of(d), 1):
-            ref_rows.append(key + [i, r.get("source", ""), source_title(r), r.get("version", ""),
+            ref_rows.append(key + [i, r.get("source", ""), source_title(r), source_field(r, "version"),
                                    " ".join(str(r.get("section", "") or "").split()), r.get("locator", ""),
-                                   r.get("recommendation_grade", ""), r.get("evidence_level", ""),
-                                   r.get("url", ""), r.get("accessed", "")])
+                                   r.get("recommendation_grade", ""), evidence_text(r),
+                                   source_field(r, "url"), r.get("accessed", "")])
     return cod_rows, map_rows, ref_rows
 
 
@@ -382,8 +474,8 @@ def render_overview(docs_by_dir: dict[str, list[dict]], total: int) -> str:
                 ", ".join(coding_label(c) for c in codings_of(d)) or "—",
                 ", ".join(unique([str(m.get("standard", "")) for m in mappings_of(d)])) or "—",
                 cp.get("trigger", "") or "—",
-                cp.get("frequency_pattern", "") or "—",
-                cp.get("responsible_role", "") or "—",
+                frequency_text(cp) or "—",
+                role_labels(cp.get("responsible_roles")) or "—",
                 "; ".join(ref_summary(r) for r in references_of(d)) or "—",
             ])
         out.extend(md_table(header, rows))
@@ -432,7 +524,7 @@ def render_statistics(docs: list[dict]) -> str:
     n_cod = sum(len(codings_of(d)) for d in docs)
     n_map = sum(len(mappings_of(d)) for d in docs)
     n_ref = sum(len(references_of(d)) for d in docs)
-    n_iss = sum(len(d.get("issues") or []) for d in docs)
+    n_iss = sum(len(open_issues(d)) for d in docs)
     all_maps = [m for d in docs for m in mappings_of(d)]
     targets = {(m.get("standard", ""), m["profile_or_url"]) for m in all_maps if m.get("profile_or_url")}
     n_without_url = sum(1 for m in all_maps if not m.get("profile_or_url"))
@@ -462,7 +554,7 @@ def render_statistics(docs: list[dict]) -> str:
         ["Elemente ohne Standard-Mapping", sum(1 for d in docs if not mappings_of(d))],
         ["Quellenangaben", n_ref],
         ["offene Punkte (`issues`)", n_iss],
-        ["Elemente mit offenen Punkten", sum(1 for d in docs if d.get("issues"))],
+        ["Elemente mit offenen Punkten", sum(1 for d in docs if open_issues(d))],
     ]))
     lines.append("")
 
@@ -474,7 +566,7 @@ def render_statistics(docs: list[dict]) -> str:
         rows.append([p, len(ds), sum(1 for d in ds if mappings_of(d)), sum(1 for d in ds if generic_only(d)),
                      sum(1 for d in ds if not mappings_of(d)),
                      sum(len(codings_of(d)) for d in ds), sum(len(references_of(d)) for d in ds),
-                     sum(len(d.get("issues") or []) for d in ds)])
+                     sum(len(open_issues(d)) for d in ds)])
     rows.append(["gesamt", total, sum(r[2] for r in rows), sum(r[3] for r in rows), sum(r[4] for r in rows),
                  n_cod, n_ref, n_iss])
     lines.extend(md_table(["Phase", "Elemente", "mit Mapping", "davon nur generisch", "ohne Mapping", "Codings",
@@ -504,10 +596,11 @@ def render_statistics(docs: list[dict]) -> str:
     lines.append("")
     lines.extend(count_table(
         "Empfehlungsgrade", "Empfehlungsgrad",
-        tally(docs, lambda d: [r.get("recommendation_grade", "") for r in references_of(d)]), "Quellenangaben"))
+        tally(docs, lambda d: [r.get("recommendation_grade") or "ohne" for r in references_of(d)]), "Quellenangaben"))
     lines.extend(count_table(
         "Evidenzlevel", "Evidenzlevel (Notation der jeweiligen Quelle)",
-        tally(docs, lambda d: [r.get("evidence_level", "") for r in references_of(d)]), "Quellenangaben"))
+        tally(docs, lambda d: [(f"{evidence_text(r)} ({r['evidence_level']['scale']})" if evidence_text(r) else "ohne")
+                               for r in references_of(d)]), "Quellenangaben"))
     lines.append("Die Evidenzlevel stammen aus verschiedenen Skalen (u. a. Oxford 2009/2011, SIGN, GRADE); "
                  "siehe `GLOSSARY.md` und die Quelle je Zeile in `catalog/references.csv`.")
     lines.append("")

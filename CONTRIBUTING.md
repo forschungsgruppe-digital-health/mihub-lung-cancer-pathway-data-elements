@@ -104,7 +104,7 @@ Stattdessen gilt:
    Anzeigetext, den die Lizenz der Terminologie vorschreibt (z. B. LOINC-Name), und
    Pflichtvermerke der Rechteinhaber (siehe [`NOTICE.md`](NOTICE.md)).
 4. **Eigene Erhebungen:** Der Wortlaut aus den MiHUB-Erhebungsmappen darf im Feld `quote` stehen
-   (nur bei `source: Expert:innen-Erhebung MiHUB`). Namen, Initialen und Kontaktdaten der
+   (nur bei den Quellen `mihub-erhebung-…` aus `registry/sources.yaml`). Namen, Initialen und Kontaktdaten der
    Teilnehmenden werden nicht übernommen.
 
 `python scripts/validate.py` weist ein `quote` bei jeder anderen Quelle als Fehler aus.

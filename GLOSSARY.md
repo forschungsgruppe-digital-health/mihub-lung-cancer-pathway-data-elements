@@ -174,6 +174,14 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 
 ## 11 Frequenz- und Zeitmuster (projekt-eigenes Vokabular)
 
+> **Seit Schema 2.0 (2026-12-21):** `care_process.frequency` trennt das **Muster** (`patterns`, Werte siehe die Zeilen
+> `per-…`, `once…`, `ad-hoc`, `ongoing` unten und `scheduled`) vom **Zeitplan** (`schedules`). `scheduled` = fester
+> Zeitplan; je Zeitplan stehen Quelle, ggf. Entität (`applies_to`) und entweder Intervalle (`every` von `from` bis `to`)
+> oder feste Zeitpunkte (`at`). Dauern werden nach **ISO 8601** angegeben: `P3M` = 3 Monate, `P6W` = 6 Wochen,
+> `P2Y` = 2 Jahre, `P0M` = Anker (z. B. Therapieabschluss). `Q3M-Y1-Y2` entspricht also `{every: P3M, from: P0M, to: P2Y}`.
+> Die `Q…`-Codes der Tabelle sind die **Lesart aus Schema 1.x** (Feld `frequency_pattern`); sie stehen noch in
+> Prüfberichten, Entwürfen und der Excel-Vorlage und werden beim Import in die Struktur übersetzt.
+
 Diese Codes sind als `local-no-standard-binding` markiert (kein etabliertes ValueSet); siehe `value_set.standard_binding_status` im Schema (`schemas/data-element.schema.json`) und `docs/methodology.md` (Versionshistorie, „Standardlücken explizit“).
 
 > **Lese-Hilfe `Q…`:** Das vorangestellte `Q` ist die medizinisch-lateinische Abkürzung **`q` / *quaque* = „alle" / „jede(r/s)"** (analog zur Verordnungs-Notation `q4h` = alle 4 Stunden). Es bedeutet **nicht** „Quartal". Die nachfolgende Einheit ergibt sich aus dem Suffix: `W` = Wochen, `M` = Monate. `Q3M` ist somit nur dann „quartalsweise", wenn `n=3` zufällig genau einem Quartal entspricht — die Notation selbst ist einheiten-neutral.
@@ -216,6 +224,7 @@ Diese Codes sind als `local-no-standard-binding` markiert (kein etabliertes Valu
 | `Re-Evaluation ≤ 72 h` | Re-Evaluation der Feststellung der Sterbephase spätestens nach 72 h im multiprofessionellen Team | Sterbephase (`dyingPhaseDiagnosed`) | S3-LL Palliativ v3.0 Kap. 21.2 (Hintergrund zu Empf. 21.2) |
 | `täglich in Sterbephase` | i. d. R. tägliche Überprüfung des Betreuungsplans | Krankheitsphase „sterbend“ (`illnessPhase`) | S3-LL Palliativ v3.0 Tab. 6, Zeile d |
 | `ongoing` | fortlaufend | ACP über Erkrankungsverlauf | S3-LL Palliativ v3.0 Kap. 6.5 |
+| `scheduled` | fester Zeitplan | Muster für Elemente mit Nachsorge- oder Verlaufsraster; Zeitplan in `frequency.schedules` (ISO-8601-Dauern) | Schema 2.0 |
 
 ## 12 Krankheitsphasen (Palliativ)
 
@@ -302,6 +311,20 @@ Australian Palliative Care Phases — übernommen in S3-LL Palliativmedizin Kap.
 | **5** | Expert Opinion | Expertenmeinung | Oxford CEBM |
 
 **Weitere Skalen im Katalog:** Neuere S3-Leitlinien (Lungenkarzinom 5.x, Supportive Therapie 2.x) graduieren nach Oxford CEBM 2011 mit Ziffern **1–5** ohne a/b. Einzelne Quellen nutzen andere Skalen: SIGN (**1++/1+/1−** … **4**), GRADE (**⊕⊕⊕⊕** hoch … **⊕◯◯◯** sehr niedrig) und die AGIHO/ESCMID-Skala (**I, II** mit Zusätzen wie u, r, h, t; **III**). `n/a` bedeutet: Die Quelle graduiert nicht (z. B. Onkopedia, OCP, Erhebungen) oder es handelt sich um eine Konsensempfehlung (EK) ohne Evidenzlevel. Im Katalog steht immer die Angabe der Quelle.
+
+**Skalen-IDs (seit Schema 2.0):** `evidence_level` ist ein Objekt aus `value` (Angabe der Quelle) und `scale`; die Skala
+je Quelle steht in [`registry/sources.yaml`](registry/sources.yaml) (`evidence_scale`).
+
+| Akronym | Bedeutung | Beschreibung | Quelle |
+| --- | --- | --- | --- |
+| `oxford-2011` | Oxford CEBM Levels of Evidence 2011 | Ziffern 1–5 ohne a/b (S3-LL Lungenkarzinom 5.x, Supportive Therapie 2.x) | OCEBM Levels of Evidence Working Group 2011 |
+| `oxford-2009` | Oxford CEBM Levels of Evidence 2009 | 1a … 5 mit a/b/c (S3-LL Tabakentwöhnung, Psychoonkologie) | Oxford CEBM 2009 |
+| `sign` | SIGN-Evidenzgrade | 1++, 1+, 1−, 2++, 2+, 2−, 3, 4 (S3-LL Palliativmedizin) | Scottish Intercollegiate Guidelines Network |
+| `grade` | GRADE-Qualität der Evidenz | hoch, moderat, niedrig, sehr niedrig (⊕-Symbole) | GRADE Working Group |
+| `agiho-escmid` | AGIHO/ESCMID-Skala | I, II mit Zusätzen (u, r, h, t), III (Onkopedia Impfungen) | AGIHO der DGHO; ESCMID |
+| `none` | keine Skala | Die Quelle vergibt kein Evidenzlevel (z. B. Onkopedia, OCP, Erhebungen); dann fehlt `evidence_level` | Schema 2.0 |
+
+Seit Schema 2.0 entfällt `n/a`: Vergibt die Quelle keinen Empfehlungsgrad oder kein Evidenzlevel, fehlt das Feld.
 
 ## 17 ePA / DSF / DiGA / Versorgungs-Akronyme (DE)
 
@@ -419,6 +442,10 @@ Optionale Sortier-/Review-Hilfe je Datenelement (Taxonomie der Nachsorge-WG, Exc
 
 **`binding_strength`** (wie streng die Codes gelten; FHIR-Semantik): `required` = nur diese Codes · `extensible` = diese Codes, andere nur, wenn keiner passt · `preferred` = empfohlen · `example` = nur Beispiele.
 
+**`concept_binding_strength`** (seit Schema 2.0): Bindungsstärke für den Code, der das Element selbst bezeichnet oder einordnet (z. B. `Observation.code`, `Encounter.type`, `DocumentReference.type`); `binding_strength` gilt dann nur noch für den **Wertebereich** (Codings der Rolle `value` oder `value_set.uri`).
+
+**`role`** eines Codings (seit Schema 2.0): `concept` = bezeichnet das Element (z. B. LOINC-Code einer Skala) · `value` = möglicher Wert · `encounter-type` = Art des Kontakts · `document-class` = Dokumentklasse (KDL, LOINC-Dokumentcodes) · `reason` = Anlass (z. B. ICD-10-GM Z08 als Behandlungsanlass).
+
 **`standard_binding_status`**: `mapped` = Standardcodes vorhanden · `no-standard-found` = kein passender Standard, projekt-lokale Codes · `pending-mapping` = Standard vorhanden, Zuordnung offen · `n/a` = Element braucht keinen Code (z. B. Datum, Ja/Nein).
 
 **`cardinality`**: `1..1` genau einmal · `0..1` höchstens einmal · `0..*` beliebig oft (auch keinmal) · `1..*` mindestens einmal.
@@ -447,6 +474,24 @@ Begriffe der Screening-Episode (Erhebung 2026-10; Quellen-Dossier unter [`docs/s
 | **VDT** | Volumenverdopplungszeit | Wachstumsmaß eines Rundherds aus volumetrischen Messungen; geht in die Kategorisierung ein (S3 Tab. 17, Kategorie 4A: VDT < 600 Tage) | S3-LL Lungenkarzinom 5.1 Tab. 17; ESTI (Prokop et al., Eur Radiol 2026) |
 | **CTDIvol** | Volumen-CT-Dosisindex | Dosisgröße in mGy; Grenzwert der NDCT 1,3 mGy | LuKrFrühErkV § 1 Abs. 1 |
 | NELSON-Kriterien | — | ≥ 15 Zigaretten/Tag über ≥ 25 Jahre oder ≥ 10 Zigaretten/Tag über ≥ 30 Jahre (Statement zur Risikopopulation; die Verordnung verlangt ≥ 25 Jahre und ≥ 15 PJ) | S3-LL Lungenkarzinom 5.1 Statement 5.2 |
+
+## 23 Rollen und offene Punkte (Schema 2.0)
+
+**Rollen:** `care_process.responsible_roles[]` und `data_flows[].actor_roles[]` enthalten ids aus
+[`registry/roles.yaml`](registry/roles.yaml) (dort mit deutscher Bezeichnung), z. B. `oncologist` Onkolog:in,
+`gp` Hausärzt:in, `mfa` Medizinische Fachangestellte, `palliative-team` Palliativteam, `apv-physician` Ärzt:in der
+allgemeinen Palliativversorgung, `tumor-board` Tumorkonferenz, `tumor-documentalist` Tumordokumentar:in, `patient`
+Patient:in. Die primär verantwortliche Rolle steht zuerst; Erläuterungen in `role_notes`.
+
+**Offene Punkte** (`issues[]`): je Punkt `id` (I1, I2 …), `type`, `status`, `text`, optional `ref` und `resolution`.
+
+| Akronym | Bedeutung | Beschreibung | Quelle |
+| --- | --- | --- | --- |
+| `clinical` / `terminology` / `mapping` / `modelling` | Art des Punkts | klinischer Inhalt · Codes · Standard-Mappings · Modellierung des Elements | Schema 2.0 |
+| `scope` / `source` / `privacy` / `other` | Art des Punkts | Abgrenzung und Geltungsbereich · Quellenlage · Datenschutz und Zugriff · Sonstiges | Schema 2.0 |
+| `open` / `decided` / `wontfix` | Status | offen · entschieden (mit `resolution`) · bewusst nicht umgesetzt (mit `resolution`) | Schema 2.0 |
+
+Die Art wurde bei der Migration maschinell vorbelegt und ist im Review zu prüfen.
 
 ## Pflege
 

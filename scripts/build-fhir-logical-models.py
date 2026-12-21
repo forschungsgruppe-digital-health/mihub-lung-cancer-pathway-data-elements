@@ -58,6 +58,11 @@ from pathlib import Path
 import yaml
 
 from _codesystems import SYSTEM_URL as _SYSTEM_URL
+import importlib.util as _ilu
+
+_spec = _ilu.spec_from_file_location("_catalog", Path(__file__).with_name("build-catalog.py"))
+_catalog = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_catalog)  # Quellenverzeichnis und Lesetexte aus build-catalog.py
 
 ROOT = Path(__file__).resolve().parent.parent
 ELEMS = ROOT / "elements"
@@ -111,17 +116,22 @@ Characteristics: #can-be-target
 * dataType 1..1 code "Datentyp gemäß ISO 21090 / FHIR R4"
 * dataType from DataTypesVS (required)
 * cardinality 1..1 string "FHIR-Kardinalität (Pattern: [01*]..[1*])"
-* unit 0..1 code "UCUM-Einheit (nur bei Quantity-/numerischen Datentypen)"
+* unit 0..* code "UCUM-Einheit(en) (nur bei numerischen Datentypen; 1 = einheitenlos)"
+* referenceTarget 0..* code "Ziel-Ressourcentyp(en) bei dataType Reference"
 
 // --- Wertebereich / Binding ----------------------------------------
 * valueSet 0..1 BackboneElement "Wertebereich / Binding"
-* valueSet.bindingStrength 1..1 code "FHIR-Binding-Strength"
+* valueSet.bindingStrength 0..1 code "Bindungsstärke des Wertebereichs (Codes mit Rolle value)"
 * valueSet.bindingStrength from http://hl7.org/fhir/ValueSet/binding-strength (required)
+* valueSet.conceptBindingStrength 0..1 code "Bindungsstärke für den Code des Elements (Rolle concept)"
+* valueSet.conceptBindingStrength from http://hl7.org/fhir/ValueSet/binding-strength (required)
 * valueSet.standardBindingStatus 1..1 code "Status der semantischen Standardbindung"
 * valueSet.standardBindingStatus from BindingStatusVS (required)
 * valueSet.uri 0..1 uri "ValueSet-URL"
 * valueSet.notes 0..1 markdown "Begründung bei standardBindingStatus=no-standard-found"
-* valueSet.coding 0..* Coding "Beispielhafte Codings"
+* valueSet.code 0..* BackboneElement "Coding mit Rolle"
+* valueSet.code.coding 1..1 Coding "Coding"
+* valueSet.code.role 1..1 code "Rolle: concept, value, encounter-type, document-class, reason"
 
 // --- Multi-Standard-Mappings ---------------------------------------
 * standardMapping 0..* BackboneElement "Mappings auf etablierte Standards"
@@ -139,8 +149,11 @@ Characteristics: #can-be-target
 // --- Versorgungsprozess --------------------------------------------
 * careProcess 0..1 BackboneElement "Bezug zum Versorgungsprozess"
 * careProcess.trigger 0..1 string "Auslöser der Erhebung"
-* careProcess.frequencyPattern 0..1 string "Erhebungsfrequenz (Muster laut Glossar)"
-* careProcess.responsibleRole 0..1 string "Verantwortliche Rolle"
+* careProcess.frequencyPattern 1..* code "Erhebungsmuster (z. B. per-encounter, scheduled)"
+* careProcess.frequencySchedule 0..* string "Zeitplan (lesbare Form von frequency.schedules)"
+* careProcess.frequencyNotes 0..1 string "Hinweis zur Frequenz"
+* careProcess.responsibleRole 0..* code "Verantwortliche Rolle (registry/roles.yaml)"
+* careProcess.roleNotes 0..1 string "Erläuterung zu den Rollen"
 
 // --- Evidenz -------------------------------------------------------
 * evidence 0..1 BackboneElement "Evidenzbasis"
@@ -152,6 +165,7 @@ Characteristics: #can-be-target
 * evidence.guidelineReference.recommendationGrade 0..1 code "Empfehlungsgrad"
 * evidence.guidelineReference.recommendationGrade from RecommendationGradeVS (extensible)
 * evidence.guidelineReference.evidenceLevel 0..1 string "Evidenzlevel in der Notation der Quelle"
+* evidence.guidelineReference.evidenceScale 0..1 code "Skala des Evidenzlevels (z. B. oxford-2011, sign, grade)"
 * evidence.guidelineReference.url 0..1 uri "URL der Quelle"
 
 // --- ISO 13972 Metadaten ------------------------------------------
@@ -173,13 +187,16 @@ Characteristics: #can-be-target
 * metadata.license 0..1 string "Lizenz (SPDX-Kennung)"
 
 // --- Provenance ----------------------------------------------------
-* provenance 1..1 BackboneElement "Bearbeitungs-Audit"
-* provenance.createdBy 1..1 string "Erstellt von"
+* provenance 0..1 BackboneElement "Bearbeitungs-Audit (Reviewer:innen; Herkunft und Historie nur im YAML)"
 * provenance.reviewer 0..* string "Reviewer:in"
-* provenance.gitCommit 0..1 string "Git-Commit der Fassung"
 
 // --- Issues + Beziehungen ------------------------------------------
-* issue 0..* markdown "Offene Diskussions-/Reviewpunkte"
+* issue 0..* BackboneElement "Offene Diskussions-/Reviewpunkte"
+* issue.id 1..1 string "Nummer im Element (I1, I2 …)"
+* issue.type 0..1 code "Art des Punkts"
+* issue.status 1..1 code "open, decided, wontfix"
+* issue.text 1..1 markdown "Text"
+* issue.ref 0..1 string "Verweis (GitHub-Issue, Audit-Log)"
 * relatedElement 0..* BackboneElement "Beziehung zu anderen Datenelementen"
 * relatedElement.relation 1..1 code "Art der Beziehung"
 * relatedElement.relation from RelationVS (required)
@@ -225,7 +242,6 @@ Title: "Tumor Entities"
 * ^content = #complete
 * #NSCLC "Nicht-kleinzelliges Lungenkarzinom"
 * #SCLC "Kleinzelliges Lungenkarzinom"
-* #lung_cancer_any "Lungenkarzinom unspezifisch / beide"
 
 ValueSet: TumorEntityVS
 Id: tumor-entity-vs
@@ -276,7 +292,6 @@ Id: datatypes
 * #integer "integer"
 * #decimal "decimal"
 * #string "string"
-* #text "text"
 * #date "date"
 * #dateTime "dateTime"
 * #Period "Period"
@@ -375,18 +390,7 @@ CodeSystem: GuidelineSourceCS
 Id: guideline-source
 * ^url = "{NAMESPACE_BASE}/CodeSystem/guideline-source"
 * ^content = #complete
-* #s3-ll-lungenkarzinom "S3-LL Lungenkarzinom"
-* #s3-ll-palliativ "S3-LL Palliativmedizin"
-* #s3-ll-tabakentwoehnung "S3-LL Tabakentwöhnung (AWMF 076-006l)"
-* #onkopedia-nsclc "Onkopedia NSCLC"
-* #onkopedia-sclc "Onkopedia SCLC"
-* #ocp-lung "Optimal Care Pathway (AU)"
-* #ag-lonko "AG LONKO / Survivorship"
-* #esmo "ESMO Clinical Practice Guidelines"
-* #asco "ASCO Guidelines"
-* #lukrfruherkv "Lungenkrebs-Früherkennungs-Verordnung (LuKrFrühErkV)"
-* #gba-kfe-rl "G-BA Krebsfrüherkennungs-Richtlinie (KFE-RL)"
-* #other "Sonstige Quelle"
+{GUIDELINE_SOURCE_CODES}
 
 ValueSet: GuidelineSourceVS
 Id: guideline-source-vs
@@ -441,19 +445,6 @@ SYSTEM_URL["local-no-standard-binding"] = "{NAMESPACE_BASE}/CodeSystem/local-no-
 # Werte, die in den generierten CodeSystems (BindingStatusCS, RecommendationGradeCS) anders heißen
 ENUM_CODES = {"n/a": "n-a"}
 
-GUIDELINE_SOURCE_CODES = {
-    "S3-LL Lungenkarzinom": "s3-ll-lungenkarzinom",
-    "S3-LL Palliativmedizin": "s3-ll-palliativ",
-    "S3-LL Tabakentwöhnung": "s3-ll-tabakentwoehnung",
-    "Onkopedia NSCLC": "onkopedia-nsclc",
-    "Onkopedia SCLC": "onkopedia-sclc",
-    "OCP Lung (AU)": "ocp-lung",
-    "AG LONKO / Survivorship": "ag-lonko",
-    "ESMO": "esmo",
-    "ASCO": "asco",
-    "LuKrFrühErkV": "lukrfruherkv",
-    "G-BA KFE-RL": "gba-kfe-rl",
-}
 
 
 # ============================================================================
@@ -530,14 +521,19 @@ def render_instance(doc: dict) -> str:
         out.append(f"* category = {fsh_code(doc['category'])}")
     out.append(f"* dataType = {fsh_code(doc['datatype'])}")
     out.append(f"* cardinality = {fsh_str(doc['cardinality'])}")
-    if doc.get("unit"):
-        out.append(f"* unit = {fsh_code(doc['unit'])}")
+    for i, u in enumerate(doc.get("units") or []):
+        out.append(f"* unit[{i}] = {fsh_code(u)}")
+    for i, t in enumerate(doc.get("reference_targets") or []):
+        out.append(f"* referenceTarget[{i}] = {fsh_code(t)}")
 
     vs = doc.get("value_set") or {}
     if vs:
         out.append("")
         out.append("// --- ValueSet binding ---")
-        out.append(f"* valueSet.bindingStrength = {fsh_code(vs.get('binding_strength', 'example'))}")
+        if vs.get("binding_strength"):
+            out.append(f"* valueSet.bindingStrength = {fsh_code(vs['binding_strength'])}")
+        if vs.get("concept_binding_strength"):
+            out.append(f"* valueSet.conceptBindingStrength = {fsh_code(vs['concept_binding_strength'])}")
         sb = vs.get("standard_binding_status", "mapped")
         out.append(f"* valueSet.standardBindingStatus = {fsh_enum(sb)}")
         if vs.get("uri"):
@@ -546,10 +542,11 @@ def render_instance(doc: dict) -> str:
             out.append(f"* valueSet.notes = {fsh_str(vs['notes'])}")
         for i, c in enumerate(vs.get("codings", []) or []):
             sys_url = SYSTEM_URL.get(c.get("system", ""), c.get("system", ""))
-            out.append(f"* valueSet.coding[{i}].system = {fsh_str(sys_url)}")
-            out.append(f"* valueSet.coding[{i}].code = {fsh_code(c.get('code', ''))}")
+            out.append(f"* valueSet.code[{i}].coding.system = {fsh_str(sys_url)}")
+            out.append(f"* valueSet.code[{i}].coding.code = {fsh_code(c.get('code', ''))}")
             if c.get("display"):
-                out.append(f"* valueSet.coding[{i}].display = {fsh_str(c['display'])}")
+                out.append(f"* valueSet.code[{i}].coding.display = {fsh_str(c['display'])}")
+            out.append(f"* valueSet.code[{i}].role = {fsh_code(c.get('role', 'value'))}")
 
     sm_list = doc.get("standard_mappings") or []
     if sm_list:
@@ -578,28 +575,38 @@ def render_instance(doc: dict) -> str:
         out.append("// --- Care process ---")
         if cp.get("trigger"):
             out.append(f"* careProcess.trigger = {fsh_str(cp['trigger'])}")
-        if cp.get("frequency_pattern"):
-            out.append(f"* careProcess.frequencyPattern = {fsh_str(cp['frequency_pattern'])}")
-        if cp.get("responsible_role"):
-            out.append(f"* careProcess.responsibleRole = {fsh_str(cp['responsible_role'])}")
+        fr = cp.get("frequency") or {}
+        for i, pat in enumerate(fr.get("patterns") or []):
+            out.append(f"* careProcess.frequencyPattern[{i}] = {fsh_code(pat)}")
+        for i, sc in enumerate(fr.get("schedules") or []):
+            out.append(f"* careProcess.frequencySchedule[{i}] = {fsh_str(_catalog.schedule_text(sc))}")
+        if fr.get("notes"):
+            out.append(f"* careProcess.frequencyNotes = {fsh_str(fr['notes'])}")
+        for i, r in enumerate(cp.get("responsible_roles") or []):
+            out.append(f"* careProcess.responsibleRole[{i}] = {fsh_code(r)}")
+        if cp.get("role_notes"):
+            out.append(f"* careProcess.roleNotes = {fsh_str(cp['role_notes'])}")
 
     refs = (doc.get("evidence") or {}).get("guideline_references") or []
     if refs:
         out.append("")
         out.append("// --- Evidence ---")
         for i, ref in enumerate(refs):
-            src_code = GUIDELINE_SOURCE_CODES.get(ref.get("source", ""), "other")
-            out.append(f"* evidence.guidelineReference[{i}].source = {fsh_code(src_code)}")
-            if ref.get("version"):
-                out.append(f"* evidence.guidelineReference[{i}].version = {fsh_str(ref['version'])}")
+            out.append(f"* evidence.guidelineReference[{i}].source = {fsh_code(ref.get('source', ''))}")
+            version = _catalog.source_field(ref, "version")
+            if version:
+                out.append(f"* evidence.guidelineReference[{i}].version = {fsh_str(version)}")
             if ref.get("section"):
                 out.append(f"* evidence.guidelineReference[{i}].section = {fsh_str(ref['section'])}")
             if ref.get("recommendation_grade"):
                 out.append(f"* evidence.guidelineReference[{i}].recommendationGrade = {fsh_enum(ref['recommendation_grade'])}")
-            if ref.get("evidence_level"):
-                out.append(f"* evidence.guidelineReference[{i}].evidenceLevel = {fsh_str(ref['evidence_level'])}")
-            if ref.get("url"):
-                out.append(f"* evidence.guidelineReference[{i}].url = {fsh_str(ref['url'])}")
+            ev = ref.get("evidence_level") or {}
+            if ev:
+                out.append(f"* evidence.guidelineReference[{i}].evidenceLevel = {fsh_str(ev['value'])}")
+                out.append(f"* evidence.guidelineReference[{i}].evidenceScale = {fsh_code(ev['scale'])}")
+            url = _catalog.source_field(ref, "url")
+            if url:
+                out.append(f"* evidence.guidelineReference[{i}].url = {fsh_str(url)}")
 
     out.append("")
     out.append("// --- ISO 13972 metadata ---")
@@ -630,14 +637,17 @@ def render_instance(doc: dict) -> str:
     pr = doc.get("provenance") or {}
     out.append("")
     out.append("// --- Provenance ---")
-    out.append(f"* provenance.createdBy = {fsh_str(pr.get('created_by', ''))}")
     for i, rv in enumerate(pr.get("reviewers", []) or []):
         out.append(f"* provenance.reviewer[{i}] = {fsh_str(rv)}")
-    if pr.get("git_commit"):
-        out.append(f"* provenance.gitCommit = {fsh_str(pr['git_commit'])}")
 
     for i, issue in enumerate(doc.get("issues", []) or []):
-        out.append(f"* issue[{i}] = {fsh_str(issue)}")
+        out.append(f"* issue[{i}].id = {fsh_str(issue['id'])}")
+        if issue.get("type"):
+            out.append(f"* issue[{i}].type = {fsh_code(issue['type'])}")
+        out.append(f"* issue[{i}].status = {fsh_code(issue['status'])}")
+        out.append(f"* issue[{i}].text = {fsh_str(issue['text'])}")
+        if issue.get("ref"):
+            out.append(f"* issue[{i}].ref = {fsh_str(issue['ref'])}")
     for i, rel in enumerate(doc.get("related_elements", []) or []):
         out.append(f"* relatedElement[{i}].relation = {fsh_code(rel['relation'])}")
         out.append(f"* relatedElement[{i}].target = {fsh_str(rel['target'])}")
@@ -737,15 +747,15 @@ def check_codes_preserved(doc: dict, fsh: str) -> list[str]:
 
     for i, c in enumerate((doc.get("value_set") or {}).get("codings") or []):
         want = c.get("code")
-        got = written(f"* valueSet.coding[{i}].code = ")
+        got = written(f"* valueSet.code[{i}].coding.code = ")
         if want is None or str(want) == "" or str(want) != str(want).strip():
             problems.append(f"coding[{i}]: Code fehlt, ist leer oder hat Leerraum am Rand ({want!r})")
         elif got != str(want):
             problems.append(f"coding[{i}]: YAML {str(want)!r} -> FSH {got!r}")
-    if doc.get("unit"):
-        want, got = str(doc["unit"]), written("* unit = ")
+    for i, u in enumerate(doc.get("units") or []):
+        want, got = str(u), written(f"* unit[{i}] = ")
         if want != want.strip() or got != want:
-            problems.append(f"unit: YAML {want!r} -> FSH {got!r}")
+            problems.append(f"unit[{i}]: YAML {want!r} -> FSH {got!r}")
     return problems
 
 
@@ -783,7 +793,9 @@ def main() -> int:
         'Title: "MiHUB Patientenpfad — Datenelement-Spezifikation"',
         f'Title: "{args.title}"',
     )
-    valuesets_fsh = VALUESETS_FSH.replace("{NAMESPACE_BASE}", namespace_base)
+    valuesets_fsh = VALUESETS_FSH.replace("{NAMESPACE_BASE}", namespace_base).replace(
+        "{GUIDELINE_SOURCE_CODES}",
+        "\n".join(f"* #{sid} {fsh_str(src.get('title') or src.get('label') or sid)}" for sid, src in _catalog.SOURCES.items()))
     # Auch SYSTEM_URL local-no-standard-binding-Mapping aktualisieren (für Instances)
     SYSTEM_URL["local-no-standard-binding"] = (
         f"{namespace_base}/CodeSystem/local-no-standard-binding"

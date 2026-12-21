@@ -444,7 +444,7 @@ Geblieben sind:
   Pflichtvermerke der Rechteinhaber (§ 1);
 - Zeitpläne aus Tabellen (z. B. Onkopedia NSCLC Tab. 12, SCLC Tab. 9) als eigene Darstellung der
   Termine, ohne Wortlaut der Tabelle;
-- der Wortlaut der eigenen MiHUB-Erhebungen (`quote` bei `source: Expert:innen-Erhebung MiHUB`,
+- der Wortlaut der eigenen MiHUB-Erhebungen (`quote` bei den Quellen `mihub-erhebung-…`,
   `docs/reviews/2026-10-13-erhebungen.md`); er steht unter CC BY 4.0.
 
 Die Regel für neue Beiträge steht in [`CONTRIBUTING.md`](CONTRIBUTING.md), Abschnitt „Zitate und

@@ -1,43 +1,56 @@
 id: mihub.lung.primarycare.dischargeOrVisitReport.v0.1
 uuid: d230cfc6-8bfd-592d-9628-7b2bbfb6c22e
+schema_version: '2.0'
 name: dischargeOrVisitReport
 label_de: Entlassbrief / Arztbrief
 definition_de: Entlassungsbericht bzw. Arztbrief nach stationärer oder ambulanter Vorstellung (inkl. Epikrise,
   Prozedere) als Übergabedokument an die Hausarztpraxis.
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: dokument
 datatype: Reference
 cardinality: 1..*
+reference_targets:
+- DocumentReference
+- Composition
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: kdl
     code: ED110112
     display: KH-Entlassbrief
+    role: document-class
   - system: kdl
     code: AD010115
     display: Entlassungsbericht
+    role: document-class
   - system: kdl
     code: AD010109
     display: Ärztlicher Befundbericht
+    role: document-class
   - system: kdl
     code: AD010110
     display: Ärztlicher Verlaufsbericht
+    role: document-class
   - system: loinc
     code: 18842-5
     display: Discharge Summary
+    role: document-class
   - system: loinc
     code: 11488-4
     display: Consult Note
+    role: document-class
   - system: snomed-ct
     code: '373942005'
     display: Discharge summary
+    role: document-class
   - system: kdl
     code: AD010111
     display: Ambulanzbrief
+    role: document-class
 standard_mappings:
 - standard: gematik-epa-fhir
   profile_or_url: https://gematik.de/fhir/epa-mhd/StructureDefinition/epa-mhd-document-reference
@@ -63,49 +76,45 @@ standard_mappings:
   notes: IHE-D-Value-Sets aus de.ihe-d.terminology 3.0.1; die KDL ist über die eventCodeList eingebunden.
 care_process:
   trigger: nach jeder stationären oder ambulanten Vorstellung
-  frequency_pattern: per-encounter
-  responsible_role: Onkolog:in / Krankenhaus
+  frequency:
+    patterns:
+    - per-encounter
+  responsible_roles:
+  - oncologist
+  - hospital
   data_flows:
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: capture
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
   - system: epa
-    actor_role: Patient:in
+    actor_roles:
+    - patient
     usage_type: read
     sector: sektorenuebergreifend
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-002 Entlassbrief, Bericht
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-002
     quote: Entlassbrief, Bericht … nach stationärer oder ambulanter Vorstellung
     accessed: '2026-10-15'
-  - source: andere
-    version: Klein A-A et al. 2026, Die Onkologie 32(1):91–99 (online 02.12.2025), doi:10.1007/s00761-025-01867-1
-    url: https://doi.org/10.1007/s00761-025-01867-1
+  - source: klein-2026
     section: 'Empfehlungsliste (Abb. 2 / Anhang 2) zum onkologischen Abschlussbericht nach Abschluss der
       Nachsorge: Dos › Relevante Informationen (Anamnese, Abschlussstatus und Epikrise · Therapie(n) ·
       Weiteres) und Format (Generelle Formathinweise · Weiteres Prozedere · Diagnostik); Don''ts › Format
       und Inhalte'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Klein et al. 2026, Anhang 2 (= Abb. 2), Titel und Dos › Relevante Informationen, Seite 1
-  - source: OCP Lung (AU)
-    version: 2nd ed. 2021 (Update 07/2025)
-    url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
+  - source: ocp-lung-2
     section: Step 2.3 Initial referral (Rückmeldung der Fachärzt:in an die Hausärzt:in nach der Konsultation);
       Step 3.6.5 Communication with the general practitioner
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: OCP Lung 2nd ed., Step 2.3 Initial referral (S. 25); Step 3.6.5 Communication with the general
       practitioner (S. 33/34)
@@ -125,9 +134,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-002; Wortlaut
@@ -137,57 +144,54 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen
-      zu 5 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21:
-      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
-      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 5 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 4 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 4 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 8 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 5 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- 'Das Element führt KDL-, LOINC- und SNOMED-Dokumentcodes (ED110112, AD010115, AD010109, AD010110, AD010111,
-  18842-5 „Discharge Summary“, 11488-4 „Consult Note“, 373942005). Die Zielformate verlangen andere Codes:
-  XDS und ePA IHE-D classCode BRI und typeCode BERI (KDL nur in eventCodeList bzw. context.event), CDA
-  Arztbrief Plus fest LOINC 11490-0 „Physician Discharge Summary“. Zu entscheiden: IHE-D-Codes und LOINC
-  11490-0 in den value_set aufnehmen oder nur als Mapping-Regel führen; außerdem, ob MII Dokument (https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument,
-  type.coding:KDL) als nationales FHIR-Ziel ergänzt werden soll.'
+- id: I1
+  type: mapping
+  status: open
+  text: 'Das Element führt KDL-, LOINC- und SNOMED-Dokumentcodes (ED110112, AD010115, AD010109, AD010110,
+    AD010111, 18842-5 „Discharge Summary“, 11488-4 „Consult Note“, 373942005). Die Zielformate verlangen
+    andere Codes: XDS und ePA IHE-D classCode BRI und typeCode BERI (KDL nur in eventCodeList bzw. context.event),
+    CDA Arztbrief Plus fest LOINC 11490-0 „Physician Discharge Summary“. Zu entscheiden: IHE-D-Codes und
+    LOINC 11490-0 in den value_set aufnehmen oder nur als Mapping-Regel führen; außerdem, ob MII Dokument
+    (https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument,
+    type.coding:KDL) als nationales FHIR-Ziel ergänzt werden soll.'
 related_elements:
 - relation: generalizes
   target: mihub.lung.followup.survivorshipCarePlan.v0.1

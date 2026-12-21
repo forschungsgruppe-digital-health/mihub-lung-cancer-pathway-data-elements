@@ -25,8 +25,10 @@ c) **Konsistenz mit Bestand** — Pro Element prüfst du:
    - `name`-Eindeutigkeit (camelCase)
    - `related_elements[]` — referenzierte Ziel-IDs müssen existieren
    - `phase` — muss einer existierenden Unterordner-Struktur unter `elements/` entsprechen oder die Erweiterung muss explizit beantragt werden
+   - Verweise auf `registry/` (Schema 2.0): `guideline_references[].source` und `frequency.schedules[].source` in `sources.yaml`, Rollen in `roles.yaml`, `verification[].run` in `verification-runs.yaml` (prüft `validate.py`)
+   - Rolle je Coding (`role`) plausibel: `concept` bezeichnet das Element, `value` ist ein möglicher Wert; `binding_strength` nur mit Codings der Rolle `value` oder `uri`
 
-d) **Versions-Pin-Check** — Wenn ein Datenelement eine Mapping- oder Quellen-Referenz mit Versionsangabe hat: prüfe per `WebSearch` ob diese Version aktuell ist. Bei veralteter Version: vorschlagen, aber nicht eigenständig ändern.
+d) **Versions-Pin-Check** — Wenn ein Datenelement eine Mapping- oder Quellen-Referenz mit Versionsangabe hat (Quellen: Version in `registry/sources.yaml`): prüfe per `WebSearch` ob diese Version aktuell ist. Bei veralteter Version: vorschlagen, aber nicht eigenständig ändern.
 
 **2. Regeneration der abgeleiteten Artefakte (nach erfolgreicher Verifikation).** Erst wenn ALLE geänderten Elemente die Verifikations-Kette bestanden haben, führst du aus:
 

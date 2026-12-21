@@ -1,5 +1,6 @@
 id: mihub.lung.followup.abdominalUltrasoundFollowUp.v0.1
 uuid: 400d524d-d8d4-5c50-8763-07775a31a37d
+schema_version: '2.0'
 name: abdominalUltrasoundFollowUp
 label_de: Sonografie Abdomen in der Nachsorge
 definition_de: 'Datum einer Abdomensonographie als bildgebende Option des Nachsorgetermins (Indikation
@@ -13,7 +14,7 @@ category: bildgebung
 datatype: dateTime
 cardinality: 0..*
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   notes: Die abdominelle Sonographie ohne Spezialverfahren hat im OPS 2026 keinen eigenen Kode (nur 3-03x
     komplexe differenzialdiagnostische Sonographie) — bewusst kein OPS-Coding.
@@ -21,9 +22,11 @@ value_set:
   - system: snomed-ct
     code: '45036003'
     display: Ultrasonography of abdomen
+    role: concept
   - system: kdl
     code: DG020111
     display: Sonographiebefund
+    role: document-class
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
@@ -37,46 +40,50 @@ standard_mappings:
     coding:ops und coding:loinc; Procedure.basedOn 1..* → mii-pr-bildgebung-anforderung-bildgebung).
 care_process:
   trigger: 'Nachsorgetermin gemäß Nachsorgeplan (S3 Empf. 16.7: Option „Sonografie Abdomen“)'
-  frequency_pattern: per-imaging-event
-  responsible_role: Radiolog:in / Pneumolog:in / Hausärzt:in
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - radiologist
+  - pulmonologist
+  - gp
   data_flows:
   - system: ris-pacs
-    actor_role: Radiolog:in
+    actor_roles:
+    - radiologist
     usage_type: capture
     sector: sektorenuebergreifend
   - system: kis
-    actor_role: Pneumolog:in
+    actor_roles:
+    - pulmonologist
     usage_type: capture
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: capture
     sector: ambulant
   - system: kis
-    actor_role: Onkolog:in / Pneumolog:in
+    actor_roles:
+    - oncologist
+    - pulmonologist
     usage_type: read
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 16.7 (EK, geprüft 2026: bildgebende Option); Tab. 44 (Abdomensonographie: Leber- und
       Nebennierenmetastasen, paraaortale Lymphome)'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: S3 Kap. 16.3, Empf. 16.7 (EK, Starker Konsens, geprüft 2026), S. 498; Tab. 44, S. 499
-  - source: Expert:innen-Erhebung MiHUB
-    version: 'Excel-Erhebung Nachsorge-WG, Stand 2026-07-30 (Lungenkrebszentrum; Vorlage: Erhebungsmappe
-      der Nachsorge-WG)'
+  - source: mihub-erhebung-nachsorge-wg-2026-07
     section: DE-022 Sonografie Abdomen (Onkologische Nachsorge)
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#wg-de-022
     quote: Sonografie Abdomen … Erstvorstellung innerhalb von 8 Wochen nach Abschluss der multimodalen
       Therapie (inklusive OP oder CTx/RTx … S3-LL Lungenkarzinom … 16.7 Apr. 2026
@@ -98,9 +105,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
@@ -110,62 +115,59 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): data_flows: Erfassung durch Pneumolog:in (KIS)
-      und Hausärzt:in (PVS) ergänzt, passend zu responsible_role; offener Punkt zur fachlichen Bestätigung
-      des Datenflusses; 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt,
-      Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: data_flows: Erfassung durch Pneumolog:in (KIS) und Hausärzt:in (PVS) ergänzt,
+        passend zu responsible_role; offener Punkt zur fachlichen Bestätigung des Datenflusses'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 1 Änderung übernommen, 2 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 1 Mapping-Operation
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 2 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06c-mappings-nachsorge
     scope: standard_mappings
     result: 1 korrigiert
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: care_process.data_flows
     result: erfassende Datenflüsse für Pneumolog:in und Hausärzt:in ergänzt
-    report: docs/audit-log.md §21
 issues:
-- Onkopedia NSCLC/SCLC sehen die Abdomensonographie in der Nachsorge nicht vor (nur im Staging) — Aufnahme
-  auf Wunsch der Nachsorge-WG mit S3-Beleg (Option).
-- 'Erfassende Datenflüsse KIS/Pneumolog:in und PVS/Hausärzt:in am 2026-12-20 ohne fachliche Klärung ergänzt:
-  zu bestätigen, ob die Sonografie auch pneumologisch bzw. hausärztlich erbracht wird; sonst beide Einträge
-  entfernen und responsible_role auf Radiolog:in beschränken.'
+- id: I1
+  type: source
+  status: open
+  text: Onkopedia NSCLC/SCLC sehen die Abdomensonographie in der Nachsorge nicht vor (nur im Staging)
+    — Aufnahme auf Wunsch der Nachsorge-WG mit S3-Beleg (Option).
+- id: I2
+  type: clinical
+  status: open
+  text: 'Erfassende Datenflüsse KIS/Pneumolog:in und PVS/Hausärzt:in am 2026-12-20 ohne fachliche Klärung
+    ergänzt: zu bestätigen, ob die Sonografie auch pneumologisch bzw. hausärztlich erbracht wird; sonst
+    beide Einträge entfernen und responsible_role auf Radiolog:in beschränken.'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.followUpVisitDate.v0.1

@@ -1,5 +1,6 @@
 id: mihub.lung.followup.firstFollowUpVisitDate.v0.1
 uuid: 3948c905-5fd2-5899-85b7-d2de5114bc4c
+schema_version: '2.0'
 name: firstFollowUpVisitDate
 label_de: Datum Erstvorstellung in der Nachsorge
 definition_de: Datum der ersten klinischen Vorstellung in der Nachsorge nach Abschluss der lokal-ablativen
@@ -14,11 +15,12 @@ category: kontakt-visite
 datatype: dateTime
 cardinality: 1..1
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   codings:
   - system: snomed-ct
     code: '390906007'
     display: Follow-up encounter
+    role: encounter-type
   standard_binding_status: mapped
 standard_mappings:
 - standard: fhir-mii-kds
@@ -39,35 +41,33 @@ constraints_de: Liegt das Datum mehr als 8 Wochen nach Therapieende, ist die Fri
   wird aus den Daten berechnet, sobald das Bezugsdatum vorliegt (siehe offener Punkt).
 care_process:
   trigger: Innerhalb 8 Wochen nach Therapieende
-  frequency_pattern: once
-  responsible_role: Onkolog:in / Pneumolog:in
+  frequency:
+    patterns:
+    - once
+  responsible_roles:
+  - oncologist
+  - pulmonologist
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 16.4 (EK, geprüft 2026): Erfassung posttherapeutischer Komplikationen typischerweise
       bei Vorstellung innerhalb von 8 Wochen nach Abschluss der lokalen Therapie'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Empf. 16.4 (EK, geprüft 2026, Starker Konsens), Kap. 16.3, S. 497
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 16.5 (A/B, LoE 2, geprüft 2026): NSCLC Stadium III nach RT/RCT — erste klinische Vorstellung
       soll innerhalb von 8 Wochen erfolgen'
     recommendation_grade: A
-    evidence_level: '2'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
     accessed: '2026-10-15'
     locator: Empf. 16.5 (evidenzbasiert, geprüft 2026), Kap. 16.3, S. 497
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 16.7 (EK, geprüft 2026): Nachsorgeintervalle beginnen mit der Erstvorstellung innerhalb
       von 8 Wochen'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Empf. 16.7 (EK, geprüft 2026, Starker Konsens), Kap. 16.3, S. 498
 iso13972_metadata:
@@ -86,9 +86,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
   origin:
     type: erstbefuellung-leitlinien
     description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
@@ -99,76 +97,72 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-05-04'
-    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
     reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
   - version: 0.1.1
     date: '2026-10-15'
-    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20:
-      offener Punkt zum Bezugsdatum der 8-Wochen-Frist (Nachprüfung gegen S3, Onkopedia, S3 Tabak und
-      DKG); 2026-12-20 (Tiefenprüfung): constraints_de: Fristüberschreitung wird berechnet statt gesondert
-      dokumentiert; value_set.binding_strength extensible ergänzt; Rollenbezeichnung vereinheitlicht (geschlechtsneutrale
-      Form); standard_binding_status mapped erstmals angegeben; 2026-12-21: wörtliche Zitate aus fremden
-      Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne
-      inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: offener Punkt zum Bezugsdatum der 8-Wochen-Frist (Nachprüfung gegen S3, Onkopedia, S3 Tabak
+        und DKG)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: constraints_de: Fristüberschreitung wird berechnet statt gesondert dokumentiert;
+        value_set.binding_strength extensible ergänzt; Rollenbezeichnung vereinheitlicht (geschlechtsneutrale
+        Form); standard_binding_status mapped erstmals angegeben'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 3 Änderungen übernommen, 1 Vorschlag verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 1 Mapping-Operation
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 1 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06c-mappings-nachsorge
     scope: standard_mappings
     result: 1 korrigiert
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
-  - date: '2026-12-20'
-    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+  - run: 2026-12-20-nachsorge-nachpruefung
     scope: definition_de, evidence.guideline_references (Empf. 16.4, 16.5, 16.7)
     result: 1 Befund bestätigt; 1 offener Punkt ergänzt
-    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: constraints_de, value_set.binding_strength, care_process.responsible_role, value_set.standard_binding_status
     result: Frist-Regel ohne Dokumentationsziel ersetzt; Bindung extensible; Rollenname vereinheitlicht;
       Bindungsstatus angegeben
-    report: docs/audit-log.md §21
 issues:
-- 'Ab welchem Datum läuft die 8-Wochen-Frist bei multimodaler Therapie: (a) ab dem Ende der lokalen Therapie
-  (so die Definition; S3 Empf. 16.4, bei NSCLC Stadium III nach RT/RCT Ende der Strahlentherapie, Empf.
-  16.5) oder (b) ab dem Ende der gesamten Therapie einschließlich adjuvanter bzw. konsolidierender Systemtherapie
-  (mögliche Lesart von „Abschluss der Therapie“, Empf. 16.7)? Das Bezugsdatum fehlt im Katalog, die Frist
-  ist daher nicht prüfbar. Dafür liegt der Entwurf localTherapyCompletionDate (Phase treatment, noch nicht
-  freigegeben) vor; nach der Freigabe hier als dependsOn verknüpfen.'
+- id: I1
+  type: scope
+  status: open
+  text: 'Ab welchem Datum läuft die 8-Wochen-Frist bei multimodaler Therapie: (a) ab dem Ende der lokalen
+    Therapie (so die Definition; S3 Empf. 16.4, bei NSCLC Stadium III nach RT/RCT Ende der Strahlentherapie,
+    Empf. 16.5) oder (b) ab dem Ende der gesamten Therapie einschließlich adjuvanter bzw. konsolidierender
+    Systemtherapie (mögliche Lesart von „Abschluss der Therapie“, Empf. 16.7)? Das Bezugsdatum fehlt im
+    Katalog, die Frist ist daher nicht prüfbar. Dafür liegt der Entwurf localTherapyCompletionDate (Phase
+    treatment, noch nicht freigegeben) vor; nach der Freigabe hier als dependsOn verknüpfen.'
 related_elements:
 - relation: hasPart
   target: mihub.lung.followup.postTherapyComplication.v0.1

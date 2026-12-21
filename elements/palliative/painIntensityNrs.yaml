@@ -1,5 +1,6 @@
 id: mihub.lung.palliative.painIntensityNrs.v0.1
 uuid: 34a3074b-8624-59be-8569-cb76da132b12
+schema_version: '2.0'
 name: painIntensityNrs
 label_de: Tumorschmerz-Intensität (NRS 0–10)
 definition_de: Selbsteingeschätzte Schmerzintensität auf NRS 0–10; bei kognitiver oder körperlicher Einschränkung
@@ -11,23 +12,28 @@ tumor_entity:
 category: assessment
 datatype: integer
 cardinality: 0..*
-unit: '{score}'
+units:
+- '{score}'
 value_set:
-  binding_strength: required
+  concept_binding_strength: required
   standard_binding_status: mapped
   codings:
   - system: loinc
     code: 72514-3
     display: Pain severity - 0-10 verbal numeric rating [Score] - Reported
+    role: concept
   - system: kdl
     code: VL010103
     display: Schmerzerhebungsbogen
+    role: document-class
   - system: icf
     code: b280
     display: Schmerz
+    role: concept
   - system: snomed-ct
     code: '1284857008'
     display: Numeric Pain Rating Scale score
+    role: concept
   notes: ICF am MII TermServ vorhanden (BfArM-ICF 2005, Code per $lookup bestätigt, ohne Anzeigetext;
     Stand 2026-12-20), nicht auf tx.fhir.de; an tx.fhir.org ICF 2017a (nur englisch); deutsche Bezeichnung
     gemäß ICF-Browser.
@@ -68,36 +74,30 @@ standard_mappings:
     nicht die Intensität.
 care_process:
   trigger: bei jeder Visite + bei jeder schmerztherapeutischen Maßnahme
-  frequency_pattern: per-encounter
-  responsible_role: Palliativ-Team / Pflege
+  frequency:
+    patterns:
+    - per-encounter
+  responsible_roles:
+  - palliative-team
+  - nurse
 evidence:
   guideline_references:
-  - source: S3-LL Palliativmedizin
-    version: 3.0 (Juli 2026, AWMF 128-001OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+  - source: s3-palliativmedizin-3.0
     section: 'Kap. 10.2 Schmerzerfassung, Empf. 10.1 (geprüft 2026, Konsens) — Selbsteinschätzung der
       Schmerzintensität mit einfachen eindimensionalen Skalen (Hintergrund: VRS 4-stufig oder NRS 0–10)'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 10.2, Empf. 10.1 (S. 185); Hintergrund Schmerzdiagnostik (S. 186)
-  - source: S3-LL Palliativmedizin
-    version: 3.0 (Juli 2026, AWMF 128-001OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+  - source: s3-palliativmedizin-3.0
     section: Kap. 10.2 Schmerzerfassung, Empf. 10.2 (geprüft 2026, Starker Konsens) — Fremdeinschätzung
       durch Angehörige oder Personal bei deutlicher kognitiver oder körperlicher Einschränkung
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 10.2, Empf. 10.2 (S. 185)
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Kap. 14.3.2 Schmerzerfassung (Hintergrundtext ohne Empfehlungskasten, zitiert S3-LL Palliativmedizin:
       Erfassung zu Beginn und im Verlauf; Intensität per VRS 4-stufig oder NRS 0–10) — Wortlaut verifiziert
       2026-10-14'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 14.3.2 Schmerzerfassung (S. 481–482)
 iso13972_metadata:
@@ -116,9 +116,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
   origin:
     type: erstbefuellung-leitlinien
     description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
@@ -129,77 +127,73 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-05-04'
-    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
     reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
   - version: 0.1.1
     date: '2026-10-15'
-    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
-      (Tiefenprüfung): SNOMED CT 1284857008 Numeric Pain Rating Scale score ergänzt (MII TermServ und
-      tx.fhir.de; Bindung required bleibt); ICF-Hinweis auf tx.fhir.org aktualisiert; ICF-Hinweis berichtigt
-      (ICF liegt am MII TermServ vor, Validierung gegen Primärquellen); 2026-12-20: Lizenzprüfung der
-      Terminologien: offizielle LOINC-Namen zu 5 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt
-      (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
-      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: SNOMED CT 1284857008 Numeric Pain Rating Scale score ergänzt (MII TermServ
+        und tx.fhir.de; Bindung required bleibt); ICF-Hinweis auf tx.fhir.org aktualisiert; ICF-Hinweis
+        berichtigt (ICF liegt am MII TermServ vor, Validierung gegen Primärquellen)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 5 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 4 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: keine Änderung nötig
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 2 OK, 1 UNVERIFIABLE
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06a-mappings-palliativ
     scope: standard_mappings
     result: 3 ergänzt
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: value_set.codings, value_set.notes
     result: 1 Code ergänzt, ICF-Hinweis aktualisiert; ICF-Hinweis berichtigt
-    report: docs/audit-log.md §21
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 5 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- 'Erfassungsmodus kennzeichnen: Selbsteinschätzung (S3-LL Palliativmedizin 3.0, Kap. 10.2, Empf. 10.1,
-  EK) vs. Fremdeinschätzung durch Angehörige oder Personal (Empf. 10.2, EK), z. B. über Observation.performer
-  (Patient vs. RelatedPerson/Practitioner). In dieses Element nur NRS-0–10-Werte übernehmen: Die von der
-  Leitlinie gleichrangig genannte 4-stufige VRS (eine Zuordnung zur NRS nimmt die Leitlinie bewusst nicht
-  vor) und Werte strukturierter Beobachtungsbögen der Fremdeinschätzung (BISAD, BeSD) gehören in eigene
-  Codes bzw. Elemente (analog RDOS bei dyspneaIntensityNrs). Optional den Bezug mitführen (aktuelle, maximale
-  oder minimale Schmerzstärke; Ruhe/Belastung; letzte 24 h). LOINC 72514-3 „Pain severity - 0-10 verbal
-  numeric rating [Score] - Reported“ bezeichnet eine berichtete verbale numerische Einschätzung (Methode
-  „Reported“); klären, ob vom Personal beobachtete Fremdeinschätzungen damit kodiert werden dürfen.'
+- id: I1
+  type: terminology
+  status: open
+  text: 'Erfassungsmodus kennzeichnen: Selbsteinschätzung (S3-LL Palliativmedizin 3.0, Kap. 10.2, Empf.
+    10.1, EK) vs. Fremdeinschätzung durch Angehörige oder Personal (Empf. 10.2, EK), z. B. über Observation.performer
+    (Patient vs. RelatedPerson/Practitioner). In dieses Element nur NRS-0–10-Werte übernehmen: Die von
+    der Leitlinie gleichrangig genannte 4-stufige VRS (eine Zuordnung zur NRS nimmt die Leitlinie bewusst
+    nicht vor) und Werte strukturierter Beobachtungsbögen der Fremdeinschätzung (BISAD, BeSD) gehören
+    in eigene Codes bzw. Elemente (analog RDOS bei dyspneaIntensityNrs). Optional den Bezug mitführen
+    (aktuelle, maximale oder minimale Schmerzstärke; Ruhe/Belastung; letzte 24 h). LOINC 72514-3 „Pain
+    severity - 0-10 verbal numeric rating [Score] - Reported“ bezeichnet eine berichtete verbale numerische
+    Einschätzung (Methode „Reported“); klären, ob vom Personal beobachtete Fremdeinschätzungen damit kodiert
+    werden dürfen.'

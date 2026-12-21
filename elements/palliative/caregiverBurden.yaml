@@ -1,5 +1,6 @@
 id: mihub.lung.palliative.caregiverBurden.v0.1
 uuid: b6662975-5d43-57e0-9e6a-1bf2564ba684
+schema_version: '2.0'
 name: caregiverBurden
 label_de: Belastungserfassung Angehörige (Instrument)
 definition_de: 'Erfassung der subjektiven Belastungen und Unterstützungsbedürfnisse von Angehörigen mit
@@ -26,12 +27,15 @@ value_set:
   - system: local-no-standard-binding
     code: CAREPAL
     display: Multidimensionaler CAREPAL-Fragebogen
+    role: value
   - system: local-no-standard-binding
     code: HPS-DEGAM
     display: Häusliche Pflegeskala (HPS)
+    role: value
   - system: local-no-standard-binding
     code: ZBI
     display: Zarit Burden Interview (dt. Version G-ZBI; Kurzformen ZBI-1/ZBI-7)
+    role: value
 standard_mappings:
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
@@ -46,28 +50,34 @@ standard_mappings:
     und subject -> Patient.'
 care_process:
   trigger: bei Aufnahme sowie proaktiv und wiederholt im Verlauf, insbesondere bei Veränderungen der Situation
-  frequency_pattern: weekly (Beispiel der S3-LL Palliativmedizin 3.0, Kap. 7.4.1; evidenzbasierte Zeitpunkte
-    fehlen)
-  responsible_role: Palliativ-Team / Sozialdienst
+  frequency:
+    patterns:
+    - scheduled
+    schedules:
+    - source: s3-palliativmedizin-3.0
+      section: Kap. 7.4.1
+      intervals:
+      - every: P1W
+      notes: Beispiel der Leitlinie; evidenzbasierte Zeitpunkte fehlen
+  responsible_roles:
+  - palliative-team
+  - social-worker
 evidence:
   guideline_references:
-  - source: S3-LL Palliativmedizin
-    version: 3.0 (Juli 2026, AWMF 128-001OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+  - source: s3-palliativmedizin-3.0
     section: 'Kap. 7.4.2 Standardisierte Instrumente der Bedarfserfassung, Empf. 7.6 (Belastungen/Bedürfnisse
       proaktiv und wiederholt ermitteln) und Empf. 7.7 (validierte multidimensionale Erfassungsinstrumente);
       Instrumente: Tab. 6 (Kap. 5.3), Zeile 2 „Belastungen der Angehörigen“'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 7.4.2, Empf. 7.7 (EK, neu 2026), S. 125; Tab. 6 Zeile 2, S. 56
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: Kap. 8.2 Konzept der frühzeitigen Integration palliativmedizinischer Versorgung, Empf. 8.5
       (u. a. Wahrnehmung von Belastungen in der Familie und bei Freunden mit Angebot der Unterstützung)
     recommendation_grade: B
-    evidence_level: '3'
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
     accessed: '2026-10-15'
     locator: Kap. 8.2, Empf. 8.5 (B, LoE 3, geprüft 2026), S. 203
 iso13972_metadata:
@@ -86,9 +96,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
   origin:
     type: erstbefuellung-leitlinien
     description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
@@ -99,64 +107,61 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-05-04'
-    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
     reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
   - version: 0.1.1
     date: '2026-10-15'
-    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
-      (Tiefenprüfung): Gegenrichtung der Beziehung ergänzt (generalizes caregiverBurdenScore); 2026-12-21:
-      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
-      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Gegenrichtung der Beziehung ergänzt (generalizes caregiverBurdenScore)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 9 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: keine Änderung nötig
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 3 LOCAL
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06a-mappings-palliativ
     scope: standard_mappings
     result: 1 ergänzt
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: related_elements
     result: Gegenrichtung ergänzt
-    report: docs/audit-log.md §21
 issues:
-- 'Wertemenge unvollständig: Die S3-LL Palliativmedizin 3.0 nennt für das Angehörigen-Screening vier Instrumente,
-  darunter das Distress-Thermometer (Kap. 7.4.2); es fehlt hier (vgl. Element distressThermometerScore).
-  Das kategoriale CAREPAL-Ergebnis (4 Risikogruppen) ist im Katalog nicht abbildbar, siehe Issue bei caregiverBurdenScore.'
+- id: I1
+  type: source
+  status: open
+  text: 'Wertemenge unvollständig: Die S3-LL Palliativmedizin 3.0 nennt für das Angehörigen-Screening
+    vier Instrumente, darunter das Distress-Thermometer (Kap. 7.4.2); es fehlt hier (vgl. Element distressThermometerScore).
+    Das kategoriale CAREPAL-Ergebnis (4 Risikogruppen) ist im Katalog nicht abbildbar, siehe Issue bei
+    caregiverBurdenScore.'
 related_elements:
 - relation: generalizes
   target: mihub.lung.palliative.caregiverBurdenScore.v0.2

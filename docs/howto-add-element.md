@@ -140,16 +140,17 @@ Pflichtfelder (Schema `required`, im CSV mit `*` markiert):
 | `iso13972_metadata.publication_status` | `AuthorDraft` für Erstanlage |
 | `iso13972_metadata.publisher` | `MiHUB Konsortium AP8` |
 | `iso13972_metadata.language` | `[de]` — Sprache der Inhalte. `en` erst ergänzen, wenn die englischen Inhalte gepflegt sind (derzeit `label_en`; `validate.py` prüft das) |
-| `provenance.created_by` | Ihr Name |
+| `schema_version` | `"2.0"` |
+| `iso13972_metadata.authors` | Ihr Name bzw. die Arbeitsgruppe (bis Schema 1.x `provenance.created_by`) |
 
 Empfohlene Felder (im CSV mit `+` markiert):
 
-- `tumor_entity` (NSCLC, SCLC oder lung_cancer_any)
-- `value_set` mit mind. einem Beispiel-Coding (SNOMED CT bevorzugt; LOINC für Skalen; ICD-10-GM für Diagnosen)
+- `tumor_entity` (NSCLC und/oder SCLC; beide, wenn das Element nicht entitätsspezifisch ist)
+- `value_set` mit mind. einem Beispiel-Coding (SNOMED CT bevorzugt; LOINC für Skalen; ICD-10-GM für Diagnosen); je Coding `role`: `concept` für den Code, der das Element bezeichnet, `value` für einen möglichen Wert (außerdem `encounter-type`, `document-class`, `reason`). `binding_strength` gilt für den Wertebereich (nur mit `uri` oder Codings der Rolle `value`), `concept_binding_strength` für den Code des Elements
 - `standard_mappings` — mind. ein Eintrag (`fhir-mii-kds`, `fhir-r4-base`, `obds`, `kbv-mio`, `openehr-archetype`, …)
-- `care_process` (`trigger`, `frequency_pattern`, `responsible_role`)
-- `care_process.data_flows[]` — **WO/WER/WIE**: je Eintrag `system` (PVS/KIS/…), `actor_role`, `usage_type` (capture/read/…), optional `sector`/`mandatory`. Mehrere Einträge je Element (z. B. Hausarzt erfasst im PVS, Onkolog:in liest im KIS). Beispiel: `elements/follow-up/smokingStatus.yaml`.
-- `evidence.guideline_references` mit mind. einer LL-Quelle + Kapitel/Empfehlungs-Nr.
+- `care_process`: `trigger`, `frequency` (`patterns`, bei `scheduled` zusätzlich `schedules` mit Quelle und Intervallen bzw. Zeitpunkten als ISO-8601-Dauer, z. B. `P3M`), `responsible_roles` (ids aus [`registry/roles.yaml`](../registry/roles.yaml)), optional `pathway_refs` (Schritt im BPMN-Modell)
+- `care_process.data_flows[]` — **WO/WER/WIE**: je Eintrag `system` (PVS/KIS/…), `actor_roles` (ids aus `registry/roles.yaml`), `usage_type` (capture/read/…), optional `sector`/`mandatory`. Mehrere Einträge je Element (z. B. Hausarzt erfasst im PVS, Onkolog:in liest im KIS). Beispiel: `elements/follow-up/smokingStatus.yaml`.
+- `evidence.guideline_references` mit mind. einer Quelle + Kapitel/Empfehlungs-Nr.; `source` ist die id aus [`registry/sources.yaml`](../registry/sources.yaml) (Titel, Version, URL und Evidenzskala stehen dort; eine neue Quelle wird zuerst dort eingetragen), `evidence_level` als `{value, scale}`
 - `iso13972_metadata.type` (`observation`, `procedure`, `evaluation`, `plan`, `condition`, `medication`, `social`)
 
 ### Schritt B5 — Lokal validieren
@@ -250,8 +251,9 @@ Fassung die `id`. Die flache CSV führt beide. Ausnahme ist der Major-Sprung ab 
 mit eigener `uuid` und eigenem `name` (beide sind katalogweit eindeutig); die Verbindung läuft über
 `related_elements` (`supersedes` / `supersededBy`).
 
-Jeder Sprung wird in `provenance.history[]` festgehalten (Version, Datum, Änderung, Verweis auf Audit-Log/PR); Prüfläufe
-stehen in `provenance.verification[]`. Beispiel: [`elements/surveillance/adverseEventCtcaeGrade.yaml`](../elements/surveillance/adverseEventCtcaeGrade.yaml).
+Jeder Sprung wird in `provenance.history[]` festgehalten (Version, Datum, `changes[]` mit Datum und Änderung, Verweis auf
+Audit-Log/PR); nicht brechende Änderungen innerhalb einer Version kommen als weiterer Eintrag in `changes[]`. Prüfläufe
+stehen in `provenance.verification[]` (`run` = id aus [`registry/verification-runs.yaml`](../registry/verification-runs.yaml)). Beispiel: [`elements/surveillance/adverseEventCtcaeGrade.yaml`](../elements/surveillance/adverseEventCtcaeGrade.yaml).
 
 ---
 

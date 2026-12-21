@@ -1,5 +1,6 @@
 id: mihub.lung.primarycare.tumorHistology.v0.1
 uuid: c13a775c-29c6-5c92-891c-b59b0d358f77
+schema_version: '2.0'
 name: tumorHistology
 label_de: Histologie
 definition_de: 'Histologischer Tumortyp nach der jeweils gültigen WHO-Klassifikation (laut S3-LL Lungenkarzinom
@@ -7,7 +8,8 @@ definition_de: 'Histologischer Tumortyp nach der jeweils gültigen WHO-Klassifik
   an einer Biopsie oder an einem zytologischen Präparat.'
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: befund
 datatype: CodeableConcept
 cardinality: 0..*
@@ -18,27 +20,35 @@ value_set:
   - system: icd-o-3
     code: 8140/3
     display: Adenokarzinom o.n.A.
+    role: value
   - system: icd-o-3
     code: 8070/3
     display: Plattenepithelkarzinom o.n.A.
+    role: value
   - system: icd-o-3
     code: 8046/3
     display: Nichtkleinzelliges Karzinom
+    role: value
   - system: icd-o-3
     code: 8041/3
     display: Kleinzelliges Karzinom o.n.A.
+    role: value
   - system: icd-o-3
     code: 8012/3
     display: Großzelliges Karzinom o.n.A.
+    role: value
   - system: snomed-ct
     code: '911750741000004104'
     display: Histologic type of primary malignant neoplasm of lung
+    role: concept
   - system: loinc
     code: 59847-4
     display: Histology and Behavior ICD-O-3 Cancer
+    role: concept
   - system: kdl
     code: PT080102
     display: Histologiebefund
+    role: document-class
   notes: Die ICD-O-3-Codes sind Beispiele; jede ICD-O-3-Morphologie laut Pathologiebefund ist zulässig.
     SNOMED CT 911750741000004104, LOINC 59847-4 „Histology and Behavior ICD-O-3 Cancer“ und KDL PT080102
     sind Element- bzw. Dokumentcodes.
@@ -70,39 +80,40 @@ instruction_de: Typisierung nach der jeweils gültigen WHO-Klassifikation (S3-LL
   36) den neuen Befund ergänzen, da eine histologische Transformation (z. B. zu SCLC) möglich ist.
 care_process:
   trigger: Histologiebefund; Übernahme in die Hausarztakte
-  frequency_pattern: once (Update bei Re-Biopsie)
-  responsible_role: Patholog:in
+  frequency:
+    patterns:
+    - once
+    notes: Aktualisierung bei Re-Biopsie
+  responsible_roles:
+  - pathologist
   data_flows:
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: capture
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
   - system: epa
-    actor_role: Patient:in
+    actor_roles:
+    - patient
     usage_type: read
     sector: sektorenuebergreifend
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-026 Histologie
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-026
     quote: Histologie … mikroskopische Untersuchung von entnommenem Gewebe
     accessed: '2026-10-15'
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Kap. 6.6.4 Histopathologische Typisierung, Empf. 6.50 (Tab. 27 WHO-Klassifikation der Thorakalen
       Tumoren, 5. Aufl. 2021); Kap. 19.1/19.2 Tab. 46/47 (Histologische Typisierung: WHO-Klassifikation;
       ICD-O-3)'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 6.6.4, Empf. 6.50, S. 165; Tab. 27; Kap. 19, Tab. 46/47 (S. 514–515)
 iso13972_metadata:
@@ -121,9 +132,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-026; Wortlaut
@@ -133,71 +142,65 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026)
-      abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
-      vor); 2026-12-20 (Tiefenprüfung): value_set.notes (ICD-O-3-Codes als Beispiele, Element-/Dokumentcodes)
-      ergänzt; dependsOn molecularResistanceFinding entfernt (Rebiopsie mit Transformation steht in instruction_de);
-      Gegenrichtung der Beziehung ergänzt (isPartOf diagnosticReportDocument); 2026-12-20: Lizenzprüfung
-      der Terminologien: offizielle LOINC-Namen zu 3 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten
-      ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
-      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-25'
+      change: 'Abgleich: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: value_set.notes (ICD-O-3-Codes als Beispiele, Element-/Dokumentcodes) ergänzt;
+        dependsOn molecularResistanceFinding entfernt (Rebiopsie mit Transformation steht in instruction_de);
+        Gegenrichtung der Beziehung ergänzt (isPartOf diagnosticReportDocument)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 3 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
+      docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 5 Änderungen übernommen, 3 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 3 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 8 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-25'
-    method: Aktualitätsprüfung der Primärquellen und Standards (Leitlinienprogramm Onkologie, Onkopedia,
-      AWMF/G-BA/RKI, basisdatensatz.de) und Abgleich mit neuen bzw. aktualisierten Quellen
+  - run: 2026-11-25-audit-log-16
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
-    report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: value_set.notes, related_elements
     result: Werteliste erläutert; Beziehung berichtigt; Gegenrichtung ergänzt
-    report: docs/audit-log.md §21
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 3 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- 'Das Profil mii-pr-onko-histologie-icdo3 verlangt eine Probenreferenz (Observation.specimen 1..1 auf
-  mii-pr-onko-specimen), die in der Hausarztpraxis meist fehlt; Observation.code lässt nur LOINC 59847-4
-  „Histology and Behavior ICD-O-3 Cancer“ zu. Zu entscheiden: ob die Histologie hausärztlich als strukturierte
-  Observation (mit Probenreferenz) oder nur als übernommener Befund (Dokument, KDL PT080102 Histologiebefund)
-  geführt wird.'
+- id: I1
+  type: mapping
+  status: open
+  text: 'Das Profil mii-pr-onko-histologie-icdo3 verlangt eine Probenreferenz (Observation.specimen 1..1
+    auf mii-pr-onko-specimen), die in der Hausarztpraxis meist fehlt; Observation.code lässt nur LOINC
+    59847-4 „Histology and Behavior ICD-O-3 Cancer“ zu. Zu entscheiden: ob die Histologie hausärztlich
+    als strukturierte Observation (mit Probenreferenz) oder nur als übernommener Befund (Dokument, KDL
+    PT080102 Histologiebefund) geführt wird.'
 related_elements:
 - relation: isPartOf
   target: mihub.lung.primarycare.cancerDiagnosis.v0.1

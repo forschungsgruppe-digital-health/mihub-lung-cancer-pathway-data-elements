@@ -3,14 +3,14 @@
 """Prüft die Zitate (`evidence.guideline_references[].quote`) der Datenelemente gegen Textfassungen der Quellen.
 
 Seit 2026-12-21 enthält der Katalog keine wörtlichen Zitate aus fremden Quellen mehr (CONTRIBUTING.md, Abschnitt
-„Zitate und Fundstellen"; das Schema lässt `quote` nur bei `source: Expert:innen-Erhebung MiHUB` zu). Das Skript
+„Zitate und Fundstellen"; das Schema lässt `quote` nur bei den eigenen Erhebungen zu, ids `mihub-erhebung-…`). Das Skript
 prüft daher praktisch nur noch den Wortlaut der eigenen Erhebung; ein `quote` bei einer anderen Quelle meldet es
 als UNZULAESSIG. Für ältere Fassungen aus der Git-Historie funktioniert es wie bisher.
 
 Die Quellen selbst liegen nicht im Repo (Urheberrecht). Wer prüfen will, erzeugt Textfassungen der Quell-PDFs
 (z. B. `pdftotext -layout S3_LL_Lungenkarzinom_Langversion_5.1.pdf s3-lunge.txt`) und übergibt eine Zuordnung
-Quelle → Textdatei als JSON. Schlüssel ist der `source`-Wert; für `andere` ein Teilstring der `version`
-(z. B. "Klein", "Psychoonkologie"). Mehrere Dateien je Quelle sind möglich (Liste).
+Quelle → Textdatei als JSON. Schlüssel ist der `source`-Wert (Schema 2.0: die id aus registry/sources.yaml, z. B.
+"s3-lungenkarzinom-5.1"); bei älteren Fassungen für `andere` ein Teilstring der `version` (z. B. "Klein"). Mehrere Dateien je Quelle sind möglich (Liste).
 
   python scripts/verify-quotes.py --sources quellen-texte.json
   python scripts/verify-quotes.py --sources quellen-texte.json --json bericht.json elements/follow-up/
@@ -132,7 +132,7 @@ def main() -> int:
         doc = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
         for i, r in enumerate(((doc.get("evidence") or {}).get("guideline_references")) or []):
             q = r.get("quote")
-            own = r.get("source") == "Expert:innen-Erhebung MiHUB"
+            own = r.get("source") == "Expert:innen-Erhebung MiHUB" or str(r.get("source", "")).startswith("mihub-erhebung-")
             if not q:
                 rows.append({"element": doc.get("name"), "index": i, "source": r.get("source"), "status": "OHNE-ZITAT" if own else "FUNDSTELLE"})
                 continue

@@ -1,5 +1,6 @@
 id: mihub.lung.followup.chestXRayFollowUp.v0.1
 uuid: 72337d28-7331-52c9-8537-931984bd9bc0
+schema_version: '2.0'
 name: chestXRayFollowUp
 label_de: Röntgen Thorax in der Nachsorge
 definition_de: 'Datum einer Röntgen-Thorax-Aufnahme als bildgebende Option des Nachsorgetermins (Tumorkinetik),
@@ -14,18 +15,21 @@ category: bildgebung
 datatype: dateTime
 cardinality: 0..*
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '399208008'
     display: Plain X-ray of chest
+    role: concept
   - system: loinc
     code: 30745-4
     display: XR Chest Views
+    role: concept
   - system: kdl
     code: DG020110
     display: Röntgenbefund
+    role: document-class
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
@@ -42,38 +46,38 @@ constraints_de: Als Alternative zum CT modelliert, nicht als Standard (S3 Kap. 1
 care_process:
   trigger: 'Nachsorgetermin ohne CT, gemäß Nachsorgeplan (S3 Empf. 16.7: Röntgen-Thorax, Abdomen-Sonografie
     oder CT als Bildgebungsoptionen)'
-  frequency_pattern: per-imaging-event
-  responsible_role: Radiolog:in
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - radiologist
   data_flows:
   - system: ris-pacs
-    actor_role: Radiolog:in
+    actor_roles:
+    - radiologist
     usage_type: capture
     sector: sektorenuebergreifend
   - system: kis
-    actor_role: Onkolog:in / Pneumolog:in
+    actor_roles:
+    - oncologist
+    - pulmonologist
     usage_type: read
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 16.7 (EK, geprüft 2026: bildgebende Option); Tab. 44 (Röntgen Thorax: Tumorkinetik);
       Kap. 16.3.3'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: S3 Kap. 16.3.3 (S. 495); Empf. 16.7 (EK, S. 498); Tab. 44 (S. 499)
-  - source: Expert:innen-Erhebung MiHUB
-    version: 'Excel-Erhebung Nachsorge-WG, Stand 2026-07-30 (Lungenkrebszentrum; Vorlage: Erhebungsmappe
-      der Nachsorge-WG)'
+  - source: mihub-erhebung-nachsorge-wg-2026-07
     section: 'DE-021 Röntgen Thorax (Onkologische Nachsorge; Quelle lt. Erhebung: S3-LL 16.7)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#wg-de-021
     quote: Röntgen Thorax … Erstvorstellung innerhalb von 8 Wochen nach Abschluss der multimodalen Therapie
       (inklusive OP oder CTx/RTx … S3-LL Lungenkarzinom … 16.7 Apr. 2026
@@ -95,9 +99,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
@@ -107,59 +109,53 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): ''(2 Ebenen)'' aus der Definition gestrichen (in
-      den Nachsorge-Fundstellen nicht belegt); 2026-12-21: wörtliche Zitate aus fremden Quellen durch
-      die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche
-      Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: ''(2 Ebenen)'' aus der Definition gestrichen (in den Nachsorge-Fundstellen
+        nicht belegt)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 1 Änderung übernommen, 3 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 1 Mapping-Operation
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 3 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06c-mappings-nachsorge
     scope: standard_mappings
     result: 1 korrigiert
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: definition_de
     result: '''(2 Ebenen)'' gestrichen'
-    report: docs/audit-log.md §21
 issues:
-- Onkopedia NSCLC (April 2025) und SCLC (August 2026) sehen Röntgen Thorax in der Nachsorge nicht vor
-  — Aufnahme auf Wunsch der Nachsorge-WG mit S3-Beleg (Option).
+- id: I1
+  type: source
+  status: open
+  text: Onkopedia NSCLC (April 2025) und SCLC (August 2026) sehen Röntgen Thorax in der Nachsorge nicht
+    vor — Aufnahme auf Wunsch der Nachsorge-WG mit S3-Beleg (Option).
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.followUpVisitDate.v0.1

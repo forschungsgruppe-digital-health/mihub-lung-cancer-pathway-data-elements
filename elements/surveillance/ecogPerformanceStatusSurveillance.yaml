@@ -1,5 +1,6 @@
 id: mihub.lung.surveillance.ecogPerformanceStatusSurveillance.v0.1
 uuid: cb09f206-ca6b-5904-a684-4a722069fb88
+schema_version: '2.0'
 name: ecogPerformanceStatusSurveillance
 label_de: ECOG Performance Status (Surveillance)
 definition_de: Funktionsstatus nach ECOG (0–4) während der laufenden Systemtherapie.
@@ -10,15 +11,19 @@ tumor_entity:
 category: assessment
 datatype: integer
 cardinality: 0..*
+units:
+- '{score}'
 value_set:
-  binding_strength: required
+  concept_binding_strength: required
   codings:
   - system: loinc
     code: 89262-0
     display: ECOG Performance Status [Interpretation]
+    role: concept
   - system: snomed-ct
     code: '423740007'
     display: ECOG performance status
+    role: concept
   standard_binding_status: mapped
 standard_mappings:
 - standard: obds
@@ -61,39 +66,32 @@ constraints_de: Wertebereich 0–4 (ECOG/WHO-Grad, S3-LL Lungenkarzinom 5.1, Tab
   LA9627-6 „Dead“ in der Antwortliste LL529-9 „ECOG_Performance status“) wird nicht als Messwert erfasst.
 care_process:
   trigger: vor jedem Therapiezyklus
-  frequency_pattern: per-cycle
-  responsible_role: Onkolog:in
+  frequency:
+    patterns:
+    - per-cycle
+  responsible_roles:
+  - oncologist
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: Empf. 16.9 (EK, geprüft 2026; Beschwerdebild/körperliche Untersuchung — ECOG nicht explizit
       genannt)
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 16.4, Empf. 16.9 (EK, geprüft 2026), S. 499
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Kap. 8.6 Stadium IV (ohne Indikation zur definitiven Lokaltherapie), 8.6.1 Allgemeine Prinzipien
       (inkl. molek. Testung und Erhebung des Performance Status), Empf. 8.80 (konsensbasiert, geprüft
       2026, Starker Konsens: ECOG PS vor Einleitung der Therapie erheben; NSCLC-Kapitel; Erhebung je Therapiezyklus
       nicht abgedeckt)'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 8.6.1 Allgemeine Prinzipien (inkl. molek. Testung und Erhebung des Performance Status),
       Empf. 8.80 (EK, geprüft 2026, Starker Konsens), S. 288
-  - source: OCP Lung (AU)
-    version: 2nd ed. 2021 (Update 07/2025)
-    url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
+  - source: ocp-lung-2
     section: 'Step 3.3 Performance status (Dokumentation mit etablierter Skala, z. B. ECOG/Karnofsky);
       Step 3.6.1 Prehabilitation (Leistungsstatus häufig erheben) — Step 3 Diagnosis, staging and treatment
       planning: prätherapeutischer Kontext, allgemeiner und nicht surveillance-spezifischer Grundsatz'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Step 3.3 Performance status; Step 3.6.1 Prehabilitation
 iso13972_metadata:
@@ -112,9 +110,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
   origin:
     type: erstbefuellung-leitlinien
     description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
@@ -125,81 +121,73 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-05-04'
-    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
     reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
   - version: 0.1.1
     date: '2026-10-15'
-    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20:
-      LOINC-Antwortcodes in der Mapping-Notiz berichtigt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und
-      DKG); 2026-12-20 (Tiefenprüfung): Definition um den Wertebereich (0–4) ergänzt; Ausfüllhilfe mit
-      den Graden 0–4 nach S3 Tab. 19; Gegenrichtung der Beziehung ergänzt (specializes functionalStatus);
-      Rollenbezeichnung vereinheitlicht (geschlechtsneutrale Form); standard_binding_status mapped erstmals
-      angegeben; 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 3 LOINC-Code(s)
-      in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); Antworttexte zu den LOINC-Antwortcodes
-      LA9622-7 „Fully active, able to carry on all pre-disease performance without restriction“ bis LA9626-8
-      „Completely disabled. Cannot carry on any selfcare. Totally confined to bed or chair“ und zur Antwortliste
-      LL529-9 ergänzt (docs/audit-log.md §22.8).; 2026-12-21: wörtliche Zitate aus fremden Quellen durch
-      die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche
-      Änderung)'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: LOINC-Antwortcodes in der Mapping-Notiz berichtigt (Nachprüfung gegen S3, Onkopedia, S3
+        Tabak und DKG)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Definition um den Wertebereich (0–4) ergänzt; Ausfüllhilfe mit den Graden
+        0–4 nach S3 Tab. 19; Gegenrichtung der Beziehung ergänzt (specializes functionalStatus); Rollenbezeichnung
+        vereinheitlicht (geschlechtsneutrale Form); standard_binding_status mapped erstmals angegeben'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 3 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); Antworttexte zu den LOINC-Antwortcodes
+        LA9622-7 „Fully active, able to carry on all pre-disease performance without restriction“ bis
+        LA9626-8 „Completely disabled. Cannot carry on any selfcare. Totally confined to bed or chair“
+        und zur Antwortliste LL529-9 ergänzt (docs/audit-log.md §22.8).'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
+      docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 4 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: keine Änderung nötig
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 2 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06b-mappings-surveillance
     scope: standard_mappings
     result: 3 ergänzt
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
-  - date: '2026-12-20'
-    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+  - run: 2026-12-20-nachsorge-nachpruefung
     scope: standard_mappings
     result: falsche Prüfziffern der MII-ConceptMap gekennzeichnet, richtige Codes ergänzt
-    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: definition_de, instruction_de, care_process.responsible_role, related_elements, value_set.standard_binding_status
     result: Definition ergänzt, Ausfüllhilfe ergänzt; Gegenrichtung ergänzt; Rollenname vereinheitlicht;
       Bindungsstatus angegeben
-    report: docs/audit-log.md §21
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 3 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 related_elements:
 - relation: specializes
   target: mihub.lung.followup.ecogPerformanceStatus.v0.1

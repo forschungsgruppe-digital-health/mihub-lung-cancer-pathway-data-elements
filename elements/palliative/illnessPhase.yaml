@@ -1,5 +1,6 @@
 id: mihub.lung.palliative.illnessPhase.v0.1
 uuid: 0df5c457-d366-5c12-b0f4-73d61c24393b
+schema_version: '2.0'
 name: illnessPhase
 label_de: Krankheitsphase
 definition_de: 'Krankheitsphase im Sinne des australischen, für Deutschland adaptierten Palliative-Care-Phasen-Konzepts
@@ -27,18 +28,23 @@ value_set:
   - system: local-no-standard-binding
     code: stable
     display: stabil
+    role: value
   - system: local-no-standard-binding
     code: unstable
     display: instabil
+    role: value
   - system: local-no-standard-binding
     code: deteriorating
     display: verschlechternd
+    role: value
   - system: local-no-standard-binding
     code: dying
     display: sterbend (terminal)
+    role: value
   - system: kdl
     code: SD110105
     display: Palliativmedizinische Komplexbehandlungsdokumentation
+    role: document-class
 standard_mappings:
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
@@ -57,17 +63,22 @@ instruction_de: 'Phasen nach S3-LL Palliativmedizin 3.0, Kap. 5.3, Tab. 6: stabi
   der nächsten Tage wahrscheinlich. Je Erhebung ein Eintrag mit Zeitpunkt.'
 care_process:
   trigger: bei jeder Visite
-  frequency_pattern: per-encounter (täglich in Sterbephase)
-  responsible_role: Palliativ-Team
+  frequency:
+    patterns:
+    - per-encounter
+    - scheduled
+    schedules:
+    - condition: Sterbephase
+      intervals:
+      - every: P1D
+  responsible_roles:
+  - palliative-team
 evidence:
   guideline_references:
-  - source: S3-LL Palliativmedizin
-    version: 3.0 (Juli 2026, AWMF 128-001OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+  - source: s3-palliativmedizin-3.0
     section: 'Kap. 5.3, Empf. 5.4 (modifiziert 2026: Krankheitsphase als Faktor der Komplexitätseinschätzung);
       Tab. 6 Zeile 4 Krankheitsphase a) stabil – d) sterbend (terminal)'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 5.3, Empf. 5.4 (S. 55) und Hintergrund; Tab. 6 Zeile 4 (S. 56)
 iso13972_metadata:
@@ -86,9 +97,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
   origin:
     type: erstbefuellung-leitlinien
     description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
@@ -99,83 +108,81 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-05-04'
-    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
     reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
   - version: 0.1.1
     date: '2026-10-15'
-    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
-      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      Abgleich 2026-11-25: offener Punkt aus Reviewer-Kommentar der Nachsorge-WG (2026-06-12) ergänzt;
-      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
-      (Tiefenprüfung): Kardinalität 1..1 → 1..* (wiederholte Erhebung); Beschreibung der Phasen als Ausfüllhilfe;
-      Gegenrichtung der Beziehung ergänzt (generalizes dyingPhaseDiagnosed); 2026-12-21: wörtliche Zitate
-      aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz,
-      ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-25'
+      change: 'Abgleich: offener Punkt aus Reviewer-Kommentar der Nachsorge-WG (2026-06-12) ergänzt'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Kardinalität 1..1 → 1..* (wiederholte Erhebung); Beschreibung der Phasen
+        als Ausfüllhilfe; Gegenrichtung der Beziehung ergänzt (generalizes dyingPhaseDiagnosed)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 4 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: keine Änderung nötig
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 4 LOCAL, 1 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 1/1 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-25'
-    method: 'Abgleich der Erhebungsunterlagen (TU-Datashare): Reviewer-Kommentare der Nachsorge-WG (Word-Fassung)
-      abgeglichen, Texte von Entwurf und zwei Prüfern abgestimmt'
+  - run: 2026-11-25-audit-log-16-7
     scope: issues
     result: 1 Änderung(en) übernommen
-    report: docs/audit-log.md §16.7
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06a-mappings-palliativ
     scope: standard_mappings
     result: 1 ergänzt
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: cardinality, instruction_de, issues, related_elements
     result: Kardinalität an die wiederholte Erhebung angeglichen, Beschreibung der Phasen als Ausfüllhilfe;
       Gegenrichtung ergänzt
-    report: docs/audit-log.md §21
 issues:
-- 'KDL SD110105 (Dokumentklasse ''Palliativmedizinische Komplexbehandlungsdokumentation'') ist kein Phasenwert
-  (datatype code 1..*: stable/unstable/deteriorating/dying), steht aber als valueSet.coding im Wertebereich.
-  Katalogweite Entscheidung zur Rolle der KDL-Codings bei code-Elementen nötig (siehe complexityLevel).'
-- 'Reviewer-Kommentar der Nachsorge-WG (Word-Fassung der Phasen-Übersicht, 2026-06-12; von der WG in die
-  Erhebungsmappe übernommen, docs/reviews/2026-10-13-erhebungen.md#wg-de-047; docs/audit-log.md §16.7)
-  zur Phase Palliativversorgung („Datenerhebung vs. Respekt vor dem Sterbenden“) betrifft auch dieses
-  Element: frequency_pattern sieht in der Sterbephase eine tägliche Erfassung vor. „Täglich in Sterbephase“
-  meint laut GLOSSARY.md §11 die i. d. R. tägliche Überprüfung des Betreuungsplans (S3-LL Palliativmedizin
-  3.0, Tab. 6 d; Zitat in dyingPhaseDiagnosed), nicht die tägliche Dokumentation des Phasenwerts; das
-  Zitat dieses Elements (Kap. 5.3, Tab. 6) nennt keine Frequenz. Zu entscheiden: tägliche Dokumentation
-  beibehalten oder ab dyingPhaseDiagnosed = true nur Phasenänderungen dokumentieren (dyingPhaseDiagnosed:
-  Re-Evaluation spätestens nach 72 h); gemeinsam mit dem Minimaldatensatz Sterbephase (offener Punkt in
-  dyingPhaseDiagnosed) entscheiden.'
+- id: I1
+  type: terminology
+  status: open
+  text: 'KDL SD110105 (Dokumentklasse ''Palliativmedizinische Komplexbehandlungsdokumentation'') ist kein
+    Phasenwert (datatype code 1..*: stable/unstable/deteriorating/dying), steht aber als valueSet.coding
+    im Wertebereich. Katalogweite Entscheidung zur Rolle der KDL-Codings bei code-Elementen nötig (siehe
+    complexityLevel).'
+- id: I2
+  type: scope
+  status: open
+  text: 'Reviewer-Kommentar der Nachsorge-WG (Word-Fassung der Phasen-Übersicht, 2026-06-12; von der WG
+    in die Erhebungsmappe übernommen, docs/reviews/2026-10-13-erhebungen.md#wg-de-047; docs/audit-log.md
+    §16.7) zur Phase Palliativversorgung („Datenerhebung vs. Respekt vor dem Sterbenden“) betrifft auch
+    dieses Element: frequency_pattern sieht in der Sterbephase eine tägliche Erfassung vor. „Täglich in
+    Sterbephase“ meint laut GLOSSARY.md §11 die i. d. R. tägliche Überprüfung des Betreuungsplans (S3-LL
+    Palliativmedizin 3.0, Tab. 6 d; Zitat in dyingPhaseDiagnosed), nicht die tägliche Dokumentation des
+    Phasenwerts; das Zitat dieses Elements (Kap. 5.3, Tab. 6) nennt keine Frequenz. Zu entscheiden: tägliche
+    Dokumentation beibehalten oder ab dyingPhaseDiagnosed = true nur Phasenänderungen dokumentieren (dyingPhaseDiagnosed:
+    Re-Evaluation spätestens nach 72 h); gemeinsam mit dem Minimaldatensatz Sterbephase (offener Punkt
+    in dyingPhaseDiagnosed) entscheiden.'
 related_elements:
 - relation: generalizes
   target: mihub.lung.palliative.dyingPhaseDiagnosed.v0.1

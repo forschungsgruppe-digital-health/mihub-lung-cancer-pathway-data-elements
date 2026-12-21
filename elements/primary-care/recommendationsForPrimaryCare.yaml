@@ -1,25 +1,29 @@
 id: mihub.lung.primarycare.recommendationsForPrimaryCare.v0.1
 uuid: 908bb32f-5a34-5af0-9a00-bcfbb8432890
+schema_version: '2.0'
 name: recommendationsForPrimaryCare
 label_de: Empfehlungen / weiteres Prozedere für die Hausarztpraxis
 definition_de: Vorschläge, was als Nächstes gemacht werden soll (weiteres Prozedere, hausärztliche Aufgaben,
   Kontrollen, Warnzeichen) — strukturierter Bestandteil von Arztbrief und Abschlussbericht.
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: versorgungsplanung
-datatype: text
+datatype: string
 cardinality: 0..*
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '427272008'
     display: Recommendation to physician
+    role: concept
   - system: loinc
     code: 18776-5
     display: Plan of Care Note
+    role: document-class
 standard_mappings:
 - standard: hl7-cda
   profile_or_url: https://download.hl7.de/documents/cdar2-arztbrief/ArztbriefPlus-v312.pdf
@@ -34,54 +38,49 @@ standard_mappings:
   notes: CarePlan.activity ist ein Element, keine Ressource.
 care_process:
   trigger: bei jeder Übergabe (Arztbrief, Abschlussbericht, Tumorboard)
-  frequency_pattern: per-encounter
-  responsible_role: Onkolog:in
+  frequency:
+    patterns:
+    - per-encounter
+  responsible_roles:
+  - oncologist
   data_flows:
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: capture
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
   - system: epa
-    actor_role: Patient:in
+    actor_roles:
+    - patient
     usage_type: read
     sector: sektorenuebergreifend
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-032 Empfehlungen / DE-027 Therapieplanung
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: 'docs/reviews/2026-10-13-erhebungen.md#amed-de-032 (weitere Zeilen: DE-027)'
     quote: Empfehlungen … Vorschläge, was als Nächstes gemacht werden soll. … Therapieplanung … Festlegung
       der geeigneten Behandlung, was sind nächsten Schritte, was muss HÄ tun, was machen andere Ärzte
     accessed: '2026-10-15'
-  - source: andere
-    version: Klein A-A et al. 2026, Die Onkologie 32(1):91–99 (online 02.12.2025), doi:10.1007/s00761-025-01867-1
-    url: https://doi.org/10.1007/s00761-025-01867-1
+  - source: klein-2026
     section: 'Empfehlungsliste (Abb. 2 / Anhang 2): Dos › Relevante Informationen › Weiteres (weiteres
       Prozedere zur hausärztlichen Versorgung inkl. zeitl. Bewertung sowie besprochene, von Patient:innen
       selbst umzusetzende Maßnahmen) und Dos › Format › Weiteres Prozedere (zur hausärztlichen Versorgung);
       Ergebnisteil (Synthese – Empfehlungsliste): „Weiteres“ (künftige Kontrolluntersuchungen, Risikoverlauf)
       und „Weiteres Prozedere (zur hausärztlichen Versorgung)“ (chronologische Sortierung, Risikoklassifizierung,
       Checklistenformat inkl. Zeitplan, „red flags“)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: 'Anhang 2 (= Abb. 2, S. 95): Dos › Relevante Informationen › Weiteres; Dos › Format › Weiteres
       Prozedere'
-  - source: OCP Lung (AU)
-    version: 2nd ed. 2021 (Update 07/2025)
-    url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
+  - source: ocp-lung-2
     section: Step 3.6.5 Communication with the general practitioner (Behandlungsplan, MDM-Empfehlungen);
       Step 5.4.4 Communication with the general practitioner (follow-up care plan, late effects, rapid
       re-entry)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Step 3.6.5, S. 33; Step 5.4.4, S. 47
 iso13972_metadata:
@@ -100,9 +99,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-032, DE-027;
@@ -112,50 +109,43 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen
-      zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21:
-      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
-      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 6 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 2 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 2 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 related_elements:
 - relation: isPartOf
   target: mihub.lung.followup.survivorshipCarePlan.v0.1

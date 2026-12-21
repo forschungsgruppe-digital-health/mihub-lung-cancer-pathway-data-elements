@@ -42,7 +42,12 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-SURVEY = "Expert:innen-Erhebung MiHUB"
+SURVEY = "Expert:innen-Erhebung MiHUB"  # Schema 1.x (Entwürfe)
+SURVEY_PREFIX = "mihub-erhebung-"      # Schema 2.0: ids der eigenen Erhebungen in registry/sources.yaml
+
+
+def own_survey(source) -> bool:
+    return source == SURVEY or str(source or "").startswith(SURVEY_PREFIX)
 ALLOWED_EMAILS = {
     "digital-health@tu-dresden.de",   # Team-Adresse (CITATION.cff)
     "marcel.susky@tu-dresden.de",     # Maintainer:in
@@ -238,7 +243,7 @@ def main() -> int:
             except Exception:
                 continue
             for path, r in walk_refs(doc):
-                if r.get("source") != SURVEY and r.get("quote"):
+                if not own_survey(r.get("source")) and r.get("quote"):
                     add("FEHLER", f, path, "Zitat aus fremder Quelle", str(r.get("quote")))
             seen = set()
             for k, v in ([] if f.startswith(".github/") else keyed_strings(doc)):

@@ -1,5 +1,6 @@
 id: mihub.lung.followup.curativeTreatmentModality.v0.1
 uuid: 4cc40010-ff86-505f-bc6d-604b70406e27
+schema_version: '2.0'
 name: curativeTreatmentModality
 label_de: Kurative Therapiemodalität (Eingangsgröße des Nachsorgeplans)
 definition_de: 'Modalität der abgeschlossenen kurativ intendierten Therapie (Operation, alleinige Strahlentherapie,
@@ -22,45 +23,59 @@ value_set:
   - system: snomed-ct
     code: '119746007'
     display: Lung excision
+    role: value
   - system: snomed-ct
     code: '1287742003'
     display: Radiotherapy
+    role: value
   - system: snomed-ct
     code: '703423002'
     display: Combined chemotherapy and radiation therapy
+    role: value
   - system: snomed-ct
     code: '367336001'
     display: Chemotherapy
+    role: value
   - system: snomed-ct
     code: '870387009'
     display: Immune checkpoint inhibitor therapy
+    role: value
   - system: snomed-ct
     code: '1255831008'
     display: Targeted chemotherapy for cancer
+    role: value
   - system: ops
     code: 5-324
     display: Einfache Lobektomie und Bilobektomie der Lunge
+    role: value
   - system: ops
     code: 5-325
     display: Erweiterte Lobektomie und Bilobektomie der Lunge
+    role: value
   - system: icd-10-gm
     code: Z92.4
     display: Größerer operativer Eingriff in der Eigenanamnese, anderenorts nicht klassifiziert
+    role: value
   - system: icd-10-gm
     code: Z92.3
     display: Bestrahlung in der Eigenanamnese
+    role: value
   - system: ops
     code: 5-323
     display: Segmentresektion der Lunge
+    role: value
   - system: ops
     code: 5-327
     display: Einfache (Pleuro-)Pneum(on)ektomie
+    role: value
   - system: ops
     code: 5-328
     display: Erweiterte (Pleuro-)Pneum(on)ektomie
+    role: value
   - system: icd-10-gm
     code: Z92.6
     display: Zytostatische Chemotherapie wegen bösartiger Neubildung in der Eigenanamnese
+    role: value
   notes: 'Codings sind Therapiekomponenten (mehrere Werte je Patient:in möglich). Steuerung beim NSCLC
     (Onkopedia NSCLC Kap. 8.1, Tab. 12): CT Thorax Mo 3/6/18 („* nach Strahlentherapie“) bei jeder Therapie
     mit Strahlentherapieanteil, erkennbar an 1287742003 Radiotherapy oder 703423002 Combined chemotherapy
@@ -118,92 +133,87 @@ standard_mappings:
     (MedicationStatement).
 care_process:
   trigger: Therapieabschluss / Erstellung des Nachsorgeplans
-  frequency_pattern: once-per-treatment-completion
-  responsible_role: Lead-Clinician (Onkolog:in / Pneumolog:in / Thoraxchirurg:in / Strahlentherapeut:in)
+  frequency:
+    patterns:
+    - once-per-treatment-completion
+  responsible_roles:
+  - lead-clinician
+  role_notes: 'Lead-Clinician: Onkolog:in, Pneumolog:in, Thoraxchirurg:in oder Strahlentherapeut:in'
   data_flows:
   - system: kis
-    actor_role: Onkolog:in / Pneumolog:in
+    actor_roles:
+    - oncologist
+    - pulmonologist
     usage_type: capture
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
   - system: tumordokumentation
-    actor_role: Tumordokumentar:in
+    actor_roles:
+    - tumor-documentalist
     usage_type: store
     sector: sektorenuebergreifend
 evidence:
   guideline_references:
-  - source: Onkopedia NSCLC
-    version: Stand April 2025
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc
+  - source: onkopedia-nsclc-2025-04
     section: Kap. 8.1, Tab. 12 (Zeilen „CT Thorax“ und „Lungenfunktion“, Fußnote „nach Strahlentherapie“);
       Kap. 8.1 Text (Lungenfunktion nach RT/RCT)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Onkopedia NSCLC Kap. 8.1, Tab. 12 inkl. Fußnote und Text nach Tab. 12
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: Empf. 16.1 (strukturierter Nachsorgeplan nach multimodaler Therapie Stadium I–IIIC/OMD mit
       lokal ablativem Verfahren OP, RTx, CTx/RTx); Empf. 16.4 (Population nach OP Stadium I–III bzw. RT/RCT
       Stadium I–II); Empf. 16.7 (nach multimodaler Therapie inkl. OP oder CTx/RTx) — alle EK, Starker
       Konsens, geprüft 2026
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: S3 Empf. 16.1 (S. 492), Empf. 16.4 (S. 497), Empf. 16.7 (S. 498) – jeweils EK, Starker Konsens,
       geprüft 2026
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 16.5 (A/B, LoE 2, Konsens, geprüft 2026) — Population NSCLC Stadium III nach RT/RCT:
       posttherapeutische Komplikationen erfassen (sollte); erste klinische Vorstellung soll innerhalb
       von 8 Wochen nach Abschluss der Strahlentherapie erfolgen'
     recommendation_grade: A
-    evidence_level: '2'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
     accessed: '2026-10-15'
     locator: S3 Empf. 16.5 (Empfehlungsgrad A/B, Evidenzlevel 2, Konsens, geprüft 2026), S. 497
-  - source: Onkopedia SCLC
-    version: Stand August 2026
-    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc
+  - source: onkopedia-sclc-2026-08
     section: 'Kap. 10.2, Tab. 9 (Strukturierte Nachsorge nach kurativer Therapie; lokalisierte Stadien,
       Orientierung an den NSCLC-Empfehlungen): CT Thorax an allen 9 Zeitpunkten ohne Modalitätsabhängigkeit;
       Lungenfunktion X Mo 3/6/9, (X) Mo 12/18/24, ohne Einschränkung auf Bestrahlte; modalitätsabhängig
       nur das Schädel-MRT bei LD ohne PCI'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Onkopedia SCLC Kap. 10.2, Tab. 9
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 8.46 und 8.47 (A): adjuvant Osimertinib, Stadium II/III, EGFR-Mutation; Empf. 8.21
       (B): adjuvant Osimertinib, Stadium IB, EGFR-Mutation; Empf. 8.48 (B, LoE ⊕⊕⊕⊝ bis ⊕⊕⊝⊝): adjuvant
       Alectinib, Stadium II/III, ALK-Translokation; alle nach R0-Resektion, modifiziert 2026'
     recommendation_grade: A
-    evidence_level: ⊕⊕⊕⊕ bis ⊕⊕⊕⊝
+    evidence_level:
+      value: ⊕⊕⊕⊕ bis ⊕⊕⊕⊝
+      scale: grade
     accessed: '2026-12-20'
     locator: Empf. 8.21, S. 223; Empf. 8.46 und 8.47, S. 253; Empf. 8.48, S. 254
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 8.69 (EK, geprüft 2026): Osimertinib-Konsolidierung nach definitiver Radiochemotherapie
       ohne Progress, NSCLC Stadium III mit EGFR-Mutation'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-12-20'
     locator: Empf. 8.69 (EK, Starker Konsens, geprüft 2026), S. 274
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Kap. 8.5.2, Empf. 8.49 (A, modifiziert 2026): adjuvant Atezolizumab, NSCLC Stadium II/III,
       PD-L1 ≥ 50 % ohne EGFR-/ALK-Alteration, nach R0-Resektion und adjuvanter Chemotherapie; Empf. 8.50
       (B, Evidenzlevel 1): adjuvant Pembrolizumab unabhängig vom PD-L1-Status'
     recommendation_grade: A
-    evidence_level: ⊕⊕⊕⊕ bis ⊕⊕⊕⊝ (gilt für Empf. 8.49)
+    evidence_level:
+      value: ⊕⊕⊕⊕ bis ⊕⊕⊕⊝
+      scale: grade
+      notes: gilt für Empf. 8.49
     accessed: '2026-12-20'
     locator: S3 Kap. 8.5.2, Empf. 8.49 (Empfehlungsgrad A, Starker Konsens, modifiziert 2026) und Empf.
       8.50 (Empfehlungsgrad B), S. 254
@@ -223,9 +233,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
   reviewers: []
-  git_commit: ''
   origin:
     type: leitlinien-abgleich
     description: Ergänzt, um eine Abdeckungslücke aus dem Leitlinien-Abgleich (S3-LL Lungenkarzinom 5.1,
@@ -235,89 +243,87 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026)
-      abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
-      vor); 2026-12-20: Wert 1255831008 (zielgerichtete Therapie) als Komponente neben einer lokalen Therapie
-      ergänzt, value_set.notes angepasst, S3 Empf. 8.21, 8.46 bis 8.48 und 8.69 als Fundstellen, offener
-      Punkt zu laufender Systemtherapie (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20
-      (Tiefenprüfung): OPS 5-325 und 5-328 ergänzt (Mapping-Pfad und offener Punkt angepasst); S3-Fundstelle
-      Empf. 8.49/8.50 für die adjuvante Immuntherapie ergänzt; Gegenrichtung der Beziehung ergänzt (specializes
-      cancerTreatmentHistory); 2026-12-21: Onkopedia-Zitat aus Tab. 12 auf den Satz aus dem Text gekürzt,
-      Tabellenzeilen nur als Fundstelle (Lizenzprüfung, ohne inhaltliche Änderung); 2026-12-21: wörtliche
-      Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und
-      Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-25'
+      change: 'Abgleich: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: Wert 1255831008 (zielgerichtete Therapie) als Komponente neben einer lokalen Therapie ergänzt,
+        value_set.notes angepasst, S3 Empf. 8.21, 8.46 bis 8.48 und 8.69 als Fundstellen, offener Punkt
+        zu laufender Systemtherapie (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: OPS 5-325 und 5-328 ergänzt (Mapping-Pfad und offener Punkt angepasst);
+        S3-Fundstelle Empf. 8.49/8.50 für die adjuvante Immuntherapie ergänzt; Gegenrichtung der Beziehung
+        ergänzt (specializes cancerTreatmentHistory)'
+    - date: '2026-12-21'
+      change: Onkopedia-Zitat aus Tab. 12 auf den Satz aus dem Text gekürzt, Tabellenzeilen nur als Fundstelle
+        (Lizenzprüfung, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §24;
-      docs/audit-log.md §25
+      docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 11 Änderungen übernommen, 1 Vorschlag verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 5 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 11 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 4/4 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-25'
-    method: Aktualitätsprüfung der Primärquellen und Standards (Leitlinienprogramm Onkologie, Onkopedia,
-      AWMF/G-BA/RKI, basisdatensatz.de) und Abgleich mit neuen bzw. aktualisierten Quellen
+  - run: 2026-11-25-audit-log-16
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
-    report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
-  - date: '2026-12-20'
-    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+  - run: 2026-12-20-nachsorge-nachpruefung
     scope: value_set, evidence.guideline_references, issues
     result: 1 Code (1255831008, wie in cancerTreatmentHistory) und 2 Fundstellen ergänzt, 1 offener Punkt
       neu, 1 erweitert
-    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: value_set.codings, standard_mappings, issues, evidence.guideline_references, related_elements
     result: 2 OPS-Codes ergänzt (an MII TermServ und tx.fhir.de geprüft); Fundstelle Immuntherapie an
       der S3-Langversion geprüft; Gegenrichtung ergänzt
-    report: docs/audit-log.md §21
 issues:
-- 'Modalitätscodes von curativeTreatmentModality auf die Onko-Profile und oBDS abbilden. Für die durchgeführte
-  Therapie führen MII Onkologie und oBDS keinen eigenen Modalitätscode: Je Therapie wird eine Prozedur
-  (Operation, Strahlentherapie, systemische Therapie) mit Pflicht-Intention geführt (kurativ = K, bei
-  lokal ablativer Strahlentherapie einer Oligometastasierung O); die Modalität ergibt sich aus Profil
-  bzw. Meldungsart. Eine Therapieart-Codierung gibt es nur für Therapieempfehlungen (oBDS 19.1 Typ_Therapieempfehlung
-  = MII mii-cs-onko-therapie-typ: OP, ST, CH, IM, CI …) und für die Art der systemischen Therapie (16.3);
-  sie käme als Wertebereich des Elements in Frage (Radiochemotherapie = ST + CH). Vorschlag: 119746007
-  und OPS 5-323, 5-324, 5-325, 5-327, 5-328 → Operation; 1287742003 → Strahlentherapie; 703423002 → Strahlentherapie
-  (oBDS Radiochemo = RCJ) plus systemische Therapie; 367336001 → systemische Therapie, Therapieart CH
-  (MII-ConceptMap mii-cm-onko-therapie-typ-sct: CH = 367336001); 870387009 → systemische Therapie, Therapieart
-  IM bzw. CI (kein direkter ConceptMap-Eintrag); 1255831008 → systemische Therapie, Therapieart ZS bzw.
-  CZ (laut derselben ConceptMap). ICD-10-GM Z92.3, Z92.4 und Z92.6 sind Eigenanamnese-Diagnosen, keine
-  Prozedurcodes, und haben in Procedure.code keinen Platz. Zu entscheiden: Abbildungstabelle festschreiben,
-  die Rolle der Z92-Codes klären (Anamnese-Kodierung oder streichen) und entscheiden, ob mii-cs-onko-therapie-typ
-  als Wertebereich übernommen wird.'
-- 'Zählt eine noch laufende zielgerichtete oder Immuntherapie schon als Teil der „abgeschlossenen“ kurativen
-  Therapie (z. B. adjuvant Osimertinib über 3 Jahre, S3 Empf. 8.46, oder Konsolidierung bis zur Krankheitsprogression,
-  Empf. 8.69)? Optionen: (a) ja, ab Abschluss der lokalen Therapie erfassen; (b) erst nach Ende der Systemtherapie,
-  bis dahin nur systemicTherapyRegimen (surveillance).'
+- id: I1
+  type: mapping
+  status: open
+  text: 'Modalitätscodes von curativeTreatmentModality auf die Onko-Profile und oBDS abbilden. Für die
+    durchgeführte Therapie führen MII Onkologie und oBDS keinen eigenen Modalitätscode: Je Therapie wird
+    eine Prozedur (Operation, Strahlentherapie, systemische Therapie) mit Pflicht-Intention geführt (kurativ
+    = K, bei lokal ablativer Strahlentherapie einer Oligometastasierung O); die Modalität ergibt sich
+    aus Profil bzw. Meldungsart. Eine Therapieart-Codierung gibt es nur für Therapieempfehlungen (oBDS
+    19.1 Typ_Therapieempfehlung = MII mii-cs-onko-therapie-typ: OP, ST, CH, IM, CI …) und für die Art
+    der systemischen Therapie (16.3); sie käme als Wertebereich des Elements in Frage (Radiochemotherapie
+    = ST + CH). Vorschlag: 119746007 und OPS 5-323, 5-324, 5-325, 5-327, 5-328 → Operation; 1287742003
+    → Strahlentherapie; 703423002 → Strahlentherapie (oBDS Radiochemo = RCJ) plus systemische Therapie;
+    367336001 → systemische Therapie, Therapieart CH (MII-ConceptMap mii-cm-onko-therapie-typ-sct: CH
+    = 367336001); 870387009 → systemische Therapie, Therapieart IM bzw. CI (kein direkter ConceptMap-Eintrag);
+    1255831008 → systemische Therapie, Therapieart ZS bzw. CZ (laut derselben ConceptMap). ICD-10-GM Z92.3,
+    Z92.4 und Z92.6 sind Eigenanamnese-Diagnosen, keine Prozedurcodes, und haben in Procedure.code keinen
+    Platz. Zu entscheiden: Abbildungstabelle festschreiben, die Rolle der Z92-Codes klären (Anamnese-Kodierung
+    oder streichen) und entscheiden, ob mii-cs-onko-therapie-typ als Wertebereich übernommen wird.'
+- id: I2
+  type: source
+  status: open
+  text: 'Zählt eine noch laufende zielgerichtete oder Immuntherapie schon als Teil der „abgeschlossenen“
+    kurativen Therapie (z. B. adjuvant Osimertinib über 3 Jahre, S3 Empf. 8.46, oder Konsolidierung bis
+    zur Krankheitsprogression, Empf. 8.69)? Optionen: (a) ja, ab Abschluss der lokalen Therapie erfassen;
+    (b) erst nach Ende der Systemtherapie, bis dahin nur systemicTherapyRegimen (surveillance).'
 related_elements:
 - relation: specializes
   target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1

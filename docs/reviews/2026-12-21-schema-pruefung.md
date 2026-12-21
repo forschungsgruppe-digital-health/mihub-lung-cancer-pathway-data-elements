@@ -4,7 +4,7 @@
 > Frage: Welche Felder braucht der Katalog wirklich, und welche Defizite des Schemas zeigen die
 > Einträge? Read-only; **keine Änderung** an Schema oder Elementen. Jede Umsetzung braucht die
 > Zustimmung der Maintainer:in (AGENTS.md, Regel 1). Zahlen: Auswertung der YAML-Dateien am
-> 2026-12-21.
+> 2026-12-21. **Umsetzung:** Schema 2.0, siehe Abschnitt 5.
 
 ## 1 Überblick
 
@@ -222,3 +222,26 @@ Brechende Änderungen betreffen auch `scripts/build-catalog.py`, `scripts/build-
 `scripts/validate.py`, die Excel-Vorlage und das Issue-Formular. Sinnvoll ist ein gebündelter
 Schemasprung (Version 2.0) mit Migrationsskript nach dem Release `v0.2.0-rc.1`, damit das Release
 auf dem geprüften Stand bleibt.
+
+## 5 Umsetzung (Nachtrag 2026-12-21)
+
+Die Maintainer:in hat alle Befunde zur Umsetzung freigegeben, abweichend von Abschnitt 4 vor dem Release
+`v0.2.0-rc.1` (Chat, 2026-12-21). Entscheidungen: `tumor_entity` nur `[NSCLC, SCLC]`; `publisher`,
+`endorsing_authority`, `license` und `language` bleiben im Element, nur die Beschreibung von `license` wird
+präzisiert. Umsetzung in Schema 2.0, Details und Zahlen in
+[`docs/schema-2.0-migration.md`](../schema-2.0-migration.md), Audit-Trail in `docs/audit-log.md` §32.
+
+| Befund | Stand |
+| --- | --- |
+| 2.1 Konzeptcode und Werte | umgesetzt: `role` je Coding, `concept_binding_strength` |
+| 2.2 Frequenz | umgesetzt: `frequency.patterns` und `schedules` (ISO-8601-Dauern) |
+| 2.3 Rollen | umgesetzt: `responsible_roles[]`, `actor_roles[]`, `registry/roles.yaml` |
+| 2.4 BPMN-Verweis | Feld `pathway_refs[]` angelegt; Befüllung erst nach Abstimmung mit AP3 |
+| 2.5 Versionshistorie | umgesetzt: `history[].changes[]` |
+| 2.6 `issues` | umgesetzt: Objekte mit id, Typ, Status; Typ maschinell vorbelegt |
+| 2.7 Quellen | umgesetzt: `registry/sources.yaml`, `evidence_level` mit Skala, ohne `n/a` |
+| 2.8 Ballast | `created_by`, `git_commit` entfernt; feste Felder bleiben (Entscheidung oben) |
+| 2.9 Typen, Kardinalität, Einheit | umgesetzt: ohne `text`, `units[]`, `reference_targets`, `cardinality_context` |
+| 2.10 `tumor_entity` | umgesetzt |
+| 2.11 Regeln | umgesetzt: bedingte Regeln für Bindung, Zeitplan, Status, Referenzziel, Zitat |
+| 2.12 `verification` | umgesetzt: Verweis auf `registry/verification-runs.yaml` |

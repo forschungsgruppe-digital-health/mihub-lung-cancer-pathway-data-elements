@@ -1,5 +1,6 @@
 id: mihub.lung.followup.brainMriFinding.v0.2
 uuid: 380a4f95-544d-5848-9438-cdc316b0763c
+schema_version: '2.0'
 name: brainMriFinding
 label_de: Schädel-MRT — Befund
 definition_de: 'Befund-Kategorisierung der Schädel-MRT hinsichtlich Hirnmetastasen. Ergebnisartefakt zur
@@ -21,24 +22,31 @@ value_set:
   - system: snomed-ct
     code: '94225005'
     display: Metastatic malignant neoplasm to brain
+    role: value
   - system: snomed-ct
     code: '359746009'
     display: Patient's condition stable
+    role: value
   - system: snomed-ct
     code: '260415000'
     display: Not detected
+    role: value
   - system: snomed-ct
     code: '709137006'
     display: Patient condition undetermined
+    role: value
   - system: kdl
     code: DG020107
     display: MRT-Befund
+    role: document-class
   - system: snomed-ct
     code: '268910001'
     display: Patient's condition improved
+    role: value
   - system: snomed-ct
     code: '271299001'
     display: Patient's condition worsened
+    role: value
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
@@ -96,30 +104,31 @@ instruction_de: 'Ein Eintrag je Schädel-MRT (Cardinality 0..*). Code-Semantik: 
   kein Befundwert. Anzahl/Größe der Herde und Freitext gehören in den Befundbericht (DiagnosticReport).'
 care_process:
   trigger: nach jeder Schädel-MRT
-  frequency_pattern: per-imaging-event
-  responsible_role: Radiologie / Onkologie
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - radiologist
+  - oncologist
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Empf. 16.8 (EK, Starker Konsens, geprüft 2026: regelmäßiges Schädel-MRT bei Hochrisiko);
       Tab. 44 (MRT: Hirn- und Knochenmetastasen); Kap. 16.3.4 Hintergrund (kein Hirnmetastasen-Screening
       ohne Risikoindikation; ED-SCLC bei Observation statt PCI MRT Schädel alle drei Monate, „Watch and
       Wait“; graduierte Empfehlung dazu: Empf. 9.26, siehe eigene Referenz); Empf. 16.9 (EK, Starker Konsens:
       unter Systemtherapie im Stadium IVA/B MRT Schädel bei Verdacht auf Hirnmetastasen)'
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-12-20'
     locator: S3 Kap. 16.3.4 (S. 496); Empf. 16.8 (EK, S. 498); Empf. 16.9 (EK, S. 499); Tab. 44 (S. 499)
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: 'Kap. 9.6.3.1, Empf. 9.26 (evidenzbasiert, Konsens, geprüft 2026): SCLC mit Ansprechen auf
       die Erstlinienchemotherapie – PCI oder active surveillance mit 3-monatiger MRT-Kontrolle des Gehirns
       im 1. Jahr, anschließend alle 6 Monate'
     recommendation_grade: A
-    evidence_level: '2'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
     accessed: '2026-12-20'
     locator: Kap. 9.6.3.1, Empf. 9.26 (Empfehlungsgrad A, Evidenzlevel 2, Konsens, geprüft 2026), S. 443
 iso13972_metadata:
@@ -139,9 +148,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
   origin:
     type: erstbefuellung-leitlinien
     description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
@@ -153,101 +160,102 @@ provenance:
   - version: 0.1.0
     id: mihub.lung.followup.brainMriFinding.v0.1
     date: '2026-05-04'
-    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
     reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
   - version: 0.2.0
     date: '2026-10-15'
-    change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): Befundkategorien neu geschnitten
-      („progredient“ ergänzt, „neu“ auf Erstnachweis bzw. Rezidiv eingeengt). Zudem Leitlinien-Resync,
-      Terminologie- und Mapping-Korrekturen; Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026)
-      abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
-      vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03);
-      2026-12-20: S3-Referenz aufgeteilt (Empf. 9.26 mit Grad A, LoE 2 als eigene Referenz; Empf. 16.8
-      mit Zitat und Fundort belegt) (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung):
-      unklar wie in ctThoraxFinding mit 709137006 kodiert (419984006 entfernt, offener Punkt angepasst);
-      offener Punkt und Mapping-Hinweis zu den Trendcodes ergänzt; Beziehungen zu brainMriHighRisk und
-      brainMriUnderTherapy specializes → isPartOf; Gegenrichtung der Beziehung ergänzt (isPartOf diagnosticReportDocument);
-      2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne
-      Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-15'
+      change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): Befundkategorien neu geschnitten
+        („progredient“ ergänzt, „neu“ auf Erstnachweis bzw. Rezidiv eingeengt). Zudem Leitlinien-Resync,
+        Terminologie- und Mapping-Korrekturen'
+    - date: '2026-11-25'
+      change: 'Abgleich: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: S3-Referenz aufgeteilt (Empf. 9.26 mit Grad A, LoE 2 als eigene Referenz; Empf. 16.8 mit
+        Zitat und Fundort belegt) (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: unklar wie in ctThoraxFinding mit 709137006 kodiert (419984006 entfernt,
+        offener Punkt angepasst); offener Punkt und Mapping-Hinweis zu den Trendcodes ergänzt; Beziehungen
+        zu brainMriHighRisk und brainMriUnderTherapy specializes → isPartOf; Gegenrichtung der Beziehung
+        ergänzt (isPartOf diagnosticReportDocument)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25;
+      docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 7 Änderungen übernommen, 3 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 3 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 7 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 1/1 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-25'
-    method: Aktualitätsprüfung der Primärquellen und Standards (Leitlinienprogramm Onkologie, Onkopedia,
-      AWMF/G-BA/RKI, basisdatensatz.de) und Abgleich mit neuen bzw. aktualisierten Quellen
+  - run: 2026-11-25-audit-log-16
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
-    report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06c-mappings-nachsorge
     scope: standard_mappings
     result: 2 ergänzt
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
-  - date: '2026-12-20'
-    method: Nachprüfung gegen die Leitlinien- und DKG-Texte (KI-Agent mit KI-Gegenprüfung)
+  - run: 2026-12-20-nachsorge-nachpruefung
     scope: evidence.guideline_references
     result: 1 Befund eingearbeitet
-    report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: value_set.codings, instruction_de, standard_mappings, issues, related_elements
     result: 709137006 statt 419984006 (an MII TermServ und tx.fhir.de geprüft), Trendcode-Vorbehalt ergänzt,
       isPartOf statt specializes; Gegenrichtung ergänzt
-    report: docs/audit-log.md §21
 issues:
-- 'Zusätzliches nationales Ziel prüfen: Neben dem radiologischen Befund (MII Bildgebung, DiagnosticReport.conclusionCode)
-  bildet MII KDS Onkologie den Fernmetastasen-Verlauf in mii-pr-onko-verlauf (component:Fernmetastasen_Verlauf,
-  ValueSet mii-vs-onko-verlauf-fernmetastasen) und die Metastase selbst in mii-pr-onko-fernmetastasen
-  ab. Der oBDS-Tumorstatus 17.5 bezieht sich auf alle Fernmetastasen, nicht nur auf das ZNS, und führt
-  für „regredient“ keinen eigenen Wert (Abbildungsregel siehe folgender Punkt).'
-- 'Befundkategorien von brainMriFinding auf die Zielstandards abbilden. (1) MII Bildgebung: DiagnosticReport.conclusionCode.coding:sct
-  ist REQUIRED an Clinical findings (< 404684003) gebunden. 260415000 ''Not detected'' (Elternkonzept
-  272519000 Absence findings) ist ein Qualifier-Wert und in diesem Slice unzulässig. Für ''kein Nachweis''
-  ist ein Ersatz zu bestimmen oder die Kategorie nur oBDS-seitig abzubilden. ''Unklar'' ist seit 2026-12-20
-  wie in ctThoraxFinding mit 709137006 ''Patient condition undetermined'' kodiert (Clinical finding, im
-  MII-Slice zulässig); der frühere Qualifier-Wert 419984006 ''Inconclusive'' ist entfallen. (2) oBDS 17.5
-  (gilt für alle Fernmetastasen): 94225005 → R nur bei zuvor bestehender bzw. durch Therapie erreichter
-  Fernmetastasenfreiheit, bei bereits bestehenden Fernmetastasen P (Hinweis im oBDS-XSD); jeweils mit
-  11.1 Lokalisation BRA und 11.2 Datum. 359746009 → N; 271299001 → P; 260415000 → K, nur wenn auch andernorts
-  keine Fernmetastasen bestehen; 709137006 → F. Für 268910001 ''regredient'' gibt es keinen eigenen Wert
-  (allenfalls T Residuen). Zu entscheiden: Ersatzcode für ''kein Nachweis'' und die verbindliche Abbildungsregel
-  für oBDS 17.5.'
-- 'Trendcodes: 359746009, 268910001 und 271299001 beschreiben den Patientenzustand (Patient condition
-  finding), nicht den Bildbefund; ein empfangendes System liest ''Patientenzustand verschlechtert'' statt
-  ''Hirnmetastasen progredient''. Gemeinsam mit dem Wertebereich von recistResponse entscheiden (dort
-  derselbe Vorbehalt). Kandidaten: 1371415000 Malignant neoplastic disease progression (progredient);
-  399204005 und 399178002 nur unter Therapie. Bis zur Entscheidung den Befund im MII-Bildgebungs-Mapping
-  zusätzlich als Text in DiagnosticReport.conclusion angeben.'
+- id: I1
+  type: mapping
+  status: open
+  text: 'Zusätzliches nationales Ziel prüfen: Neben dem radiologischen Befund (MII Bildgebung, DiagnosticReport.conclusionCode)
+    bildet MII KDS Onkologie den Fernmetastasen-Verlauf in mii-pr-onko-verlauf (component:Fernmetastasen_Verlauf,
+    ValueSet mii-vs-onko-verlauf-fernmetastasen) und die Metastase selbst in mii-pr-onko-fernmetastasen
+    ab. Der oBDS-Tumorstatus 17.5 bezieht sich auf alle Fernmetastasen, nicht nur auf das ZNS, und führt
+    für „regredient“ keinen eigenen Wert (Abbildungsregel siehe folgender Punkt).'
+- id: I2
+  type: mapping
+  status: open
+  text: 'Befundkategorien von brainMriFinding auf die Zielstandards abbilden. (1) MII Bildgebung: DiagnosticReport.conclusionCode.coding:sct
+    ist REQUIRED an Clinical findings (< 404684003) gebunden. 260415000 ''Not detected'' (Elternkonzept
+    272519000 Absence findings) ist ein Qualifier-Wert und in diesem Slice unzulässig. Für ''kein Nachweis''
+    ist ein Ersatz zu bestimmen oder die Kategorie nur oBDS-seitig abzubilden. ''Unklar'' ist seit 2026-12-20
+    wie in ctThoraxFinding mit 709137006 ''Patient condition undetermined'' kodiert (Clinical finding,
+    im MII-Slice zulässig); der frühere Qualifier-Wert 419984006 ''Inconclusive'' ist entfallen. (2) oBDS
+    17.5 (gilt für alle Fernmetastasen): 94225005 → R nur bei zuvor bestehender bzw. durch Therapie erreichter
+    Fernmetastasenfreiheit, bei bereits bestehenden Fernmetastasen P (Hinweis im oBDS-XSD); jeweils mit
+    11.1 Lokalisation BRA und 11.2 Datum. 359746009 → N; 271299001 → P; 260415000 → K, nur wenn auch andernorts
+    keine Fernmetastasen bestehen; 709137006 → F. Für 268910001 ''regredient'' gibt es keinen eigenen
+    Wert (allenfalls T Residuen). Zu entscheiden: Ersatzcode für ''kein Nachweis'' und die verbindliche
+    Abbildungsregel für oBDS 17.5.'
+- id: I3
+  type: mapping
+  status: open
+  text: 'Trendcodes: 359746009, 268910001 und 271299001 beschreiben den Patientenzustand (Patient condition
+    finding), nicht den Bildbefund; ein empfangendes System liest ''Patientenzustand verschlechtert''
+    statt ''Hirnmetastasen progredient''. Gemeinsam mit dem Wertebereich von recistResponse entscheiden
+    (dort derselbe Vorbehalt). Kandidaten: 1371415000 Malignant neoplastic disease progression (progredient);
+    399204005 und 399178002 nur unter Therapie. Bis zur Entscheidung den Befund im MII-Bildgebungs-Mapping
+    zusätzlich als Text in DiagnosticReport.conclusion angeben.'
 related_elements:
 - relation: isPartOf
   target: mihub.lung.followup.brainMriHighRisk.v0.1

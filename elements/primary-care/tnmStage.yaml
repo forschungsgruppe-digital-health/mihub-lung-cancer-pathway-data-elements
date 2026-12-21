@@ -1,37 +1,45 @@
 id: mihub.lung.primarycare.tnmStage.v0.1
 uuid: 4d044a25-2ac3-5647-b2fd-3bcc5f3d8132
+schema_version: '2.0'
 name: tnmStage
 label_de: TNM-Stadium / UICC-Stadiengruppe
 definition_de: 'Ausmaß und Ausbreitung des Tumors (Staging): klinische bzw. pathologische TNM-Klassifikation
   inkl. UICC-Stadiengruppe und TNM-Version.'
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: befund
 datatype: CodeableConcept
 cardinality: 0..*
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '399537006'
     display: Clinical TNM stage grouping
+    role: concept
   - system: snomed-ct
     code: '399588009'
     display: Pathologic TNM stage grouping
+    role: concept
   - system: snomed-ct
     code: '399390009'
     display: TNM stage grouping
+    role: concept
   - system: loinc
     code: 21908-9
     display: Stage group.clinical Cancer
+    role: concept
   - system: loinc
     code: 21902-2
     display: Stage group.pathology Cancer
+    role: concept
   - system: loinc
     code: 21917-0
     display: Version used [Identifier] TNM classification
+    role: concept
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -67,49 +75,49 @@ standard_mappings:
 care_process:
   trigger: Staging bei Erstdiagnose (cTNM) bzw. nach Resektion (pTNM); nach neoadjuvanter Therapie (yTNM);
     Re-Staging bei Rezidiv (rTNM); Übernahme in die Hausarztakte
-  frequency_pattern: once je Staging-Ereignis (cTNM vor Therapiebeginn, pTNM nach Resektion, ycTNM/ypTNM
-    nach neoadjuvanter Therapie, rTNM bei Rezidiv); eine festgesetzte Klassifikation bleibt unverändert
-    – Folgeereignisse als eigene Klassifikation mit Präfix erfassen, nicht überschreiben
-  responsible_role: Radiolog:in / Patholog:in / Onkolog:in / Tumorboard
+  frequency:
+    patterns:
+    - per-event
+    notes: je Staging-Ereignis (cTNM vor Therapiebeginn, pTNM nach Resektion, ycTNM/ypTNM nach neoadjuvanter
+      Therapie, rTNM bei Rezidiv); eine festgesetzte Klassifikation bleibt unverändert – Folgeereignisse
+      als eigene Klassifikation mit Präfix erfassen, nicht überschreiben
+  responsible_roles:
+  - radiologist
+  - pathologist
+  - oncologist
+  - tumor-board
   data_flows:
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: capture
     sector: stationaer
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: read
     sector: ambulant
   - system: epa
-    actor_role: Patient:in
+    actor_roles:
+    - patient
     usage_type: read
     sector: sektorenuebergreifend
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-012 Staging
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-012
     quote: Staging … Ausmaß und der Ausbreitung des Tumors im Körper
     accessed: '2026-10-15'
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: Kap. 6.5/6.5.1 Stadieneinteilung, Empf. 6.45 (TNM-Klassifikation 9. Ausgabe, gültig ab 01/2025;
       Grundregeln cTNM/pTNM/yTNM/rTNM; Tab. 26 Stadien); Kap. 6.6.6 Empf. 6.52 (pathologisches Staging)
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 6.5.1, S. 147–148; Empf. 6.45, S. 148; Kap. 6.6.6, Empf. 6.52, S. 170
-  - source: OCP Lung (AU)
-    version: 2nd ed. 2021 (Update 07/2025)
-    url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
+  - source: ocp-lung-2
     section: Step 3.2 Staging; Step 5.1 Transitioning from active treatment – treatment summary (diagnosis
       including stage)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Step 3.2 Staging, S. 28; Step 5.1, S. 43
 iso13972_metadata:
@@ -128,9 +136,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-012; Wortlaut
@@ -140,71 +146,66 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026)
-      abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
-      vor); 2026-12-20 (Tiefenprüfung): Mapping oBDS und MII um y-, r-, a- und m-Symbol ergänzt (XML-Namen
-      gegen oBDS-XSD 3.1.0, Profile gegen MII Onkologie 2026.0.3 geprüft); isPartOf survivorshipCarePlan
-      (Gegenrichtung zu dessen hasPart); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen
-      zu 4 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21:
-      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
-      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-25'
+      change: 'Abgleich: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Mapping oBDS und MII um y-, r-, a- und m-Symbol ergänzt (XML-Namen gegen
+        oBDS-XSD 3.1.0, Profile gegen MII Onkologie 2026.0.3 geprüft); isPartOf survivorshipCarePlan (Gegenrichtung
+        zu dessen hasPart)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 4 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
+      docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 7 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 3 Mapping-Operationen
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 6 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 3/3 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-25'
-    method: Aktualitätsprüfung der Primärquellen und Standards (Leitlinienprogramm Onkologie, Onkopedia,
-      AWMF/G-BA/RKI, basisdatensatz.de) und Abgleich mit neuen bzw. aktualisierten Quellen
+  - run: 2026-11-25-audit-log-16
     scope: evidence, value_set, standard_mappings, issues (soweit geändert)
     result: 1 Änderung(en) übernommen
-    report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: standard_mappings, related_elements
     result: 2 Mapping-Pfade ergänzt; Beziehung zum Abschlussbericht ergänzt
-    report: docs/audit-log.md §21
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 4 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- 'Das Element bündelt T/N/M-Kategorien (Präfixe c/p/y/r), UICC-Stadiengruppe und TNM-Auflage in einem
-  CodeableConcept. Die Codings sind nur Element-Codes; LOINC 21917-0 „Version used [Identifier] TNM classification“
-  (TNM-Auflage) ist eine andere Frage. Ein Wertebereich (UICC-Stadien 0–IVB nach TNM 9, S3 Tab. 26) fehlt.
-  Empfehlung: Teilelemente (Stadiengruppe, T, N, M, TNM-Auflage) oder ein Wertebereich plus TNM-Auflage
-  als eigene Angabe. Das ist relevant, weil Befunde vor 01/2025 nach TNM 8 klassifiziert sind.'
+- id: I1
+  type: terminology
+  status: open
+  text: 'Das Element bündelt T/N/M-Kategorien (Präfixe c/p/y/r), UICC-Stadiengruppe und TNM-Auflage in
+    einem CodeableConcept. Die Codings sind nur Element-Codes; LOINC 21917-0 „Version used [Identifier]
+    TNM classification“ (TNM-Auflage) ist eine andere Frage. Ein Wertebereich (UICC-Stadien 0–IVB nach
+    TNM 9, S3 Tab. 26) fehlt. Empfehlung: Teilelemente (Stadiengruppe, T, N, M, TNM-Auflage) oder ein
+    Wertebereich plus TNM-Auflage als eigene Angabe. Das ist relevant, weil Befunde vor 01/2025 nach TNM
+    8 klassifiziert sind.'
 related_elements:
 - relation: isPartOf
   target: mihub.lung.primarycare.cancerDiagnosis.v0.1

@@ -1,28 +1,33 @@
 id: mihub.lung.primarycare.comorbidity.v0.1
 uuid: 86a66291-9bfe-5d29-9715-6810fe7546da
+schema_version: '2.0'
 name: comorbidity
 label_de: Komorbiditäten / weitere Diagnosen
 definition_de: Weitere (chronische) Erkrankungen und Risiken der Patient:in inkl. Einschreibung in Disease-Management-Programme;
   codiert nach ICD-10-GM.
 phase: primarycare
 tumor_entity:
-- lung_cancer_any
+- NSCLC
+- SCLC
 category: diagnose
 datatype: CodeableConcept
 cardinality: 0..*
 value_set:
-  binding_strength: extensible
+  concept_binding_strength: extensible
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '398192003'
     display: Co-morbid conditions
+    role: concept
   - system: loinc
     code: 75618-9
     display: Comorbid condition
+    role: concept
   - system: loinc
     code: 11450-4
     display: Problem list - Reported
+    role: document-class
   notes: 'Antwortwerte: ICD-10-GM-Diagnosen (CodeSystem http://fhir.de/CodeSystem/bfarm/icd-10-gm) gemäß
     MII-KDS Diagnose (Modul Diagnose 2025.0.1; KDS-Basismodule 2026.0.1): Condition.code.coding:icd10-gm,
     Binding required an https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/ValueSet/mii-vs-diagnose-icd10gm.
@@ -44,76 +49,58 @@ standard_mappings:
     besteht aus Notfalldaten (NFD) und persönlichen Erklärungen (DPE).
 care_process:
   trigger: Anamnese; fortlaufend
-  frequency_pattern: per-encounter
-  responsible_role: Hausärzt:in
+  frequency:
+    patterns:
+    - per-encounter
+  responsible_roles:
+  - gp
   data_flows:
   - system: pvs
-    actor_role: Hausärzt:in
+    actor_roles:
+    - gp
     usage_type: capture
     sector: ambulant
   - system: kis
-    actor_role: Onkolog:in
+    actor_roles:
+    - oncologist
     usage_type: read
     sector: stationaer
 evidence:
   guideline_references:
-  - source: Expert:innen-Erhebung MiHUB
-    version: 'Excel-Erhebung Nachsorge-WG, Stand 2026-07-30 (Lungenkrebszentrum; Vorlage: Erhebungsmappe
-      der Nachsorge-WG)'
+  - source: mihub-erhebung-nachsorge-wg-2026-07
     section: DE-074 Weitere Diagnosen (Übergreifende Datenelemente, Projekt LoTeCaS-GP)
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#wg-de-074
     quote: Weitere Diagnosen
     accessed: '2026-10-15'
-  - source: Expert:innen-Erhebung MiHUB
-    version: Excel-Erhebung Allgemeinmedizin, Stand 2026-10-13 (Vorlage datenelement-erhebung (1)-Amed.xlsx)
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
     section: DE-021 Komorbiditäten
-    recommendation_grade: n/a
-    evidence_level: n/a
     locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-021
     quote: Komorbiditäten … oft weitere Erkrankungen oder Risiken; Anbindung in Disease-Management-Programm(en)
     accessed: '2026-10-15'
-  - source: andere
-    version: Klein A-A et al. 2026, Die Onkologie 32(1):91–99 (online 02.12.2025), doi:10.1007/s00761-025-01867-1
-    url: https://doi.org/10.1007/s00761-025-01867-1
+  - source: klein-2026
     section: 'Klein A-A et al. (LoTeCaS-GP): Empfehlungsliste Anhang 2 = Abb. 2, Dos › Relevante Informationen
       › Anamnese, Abschlussstatus und Epikrise: ''weitere Diagnosen ohne Details''; Ergebnisse S. 94'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Klein et al. 2026, Anhang 2 (= Abb. 2), Dos › Relevante Informationen › Anamnese, Abschlussstatus
       und Epikrise; Ergebnisse S. 94
-  - source: OCP Lung (AU)
-    version: 2nd ed. 2021 (Update 07/2025)
-    url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
+  - source: ocp-lung-2
     section: 'Step 5.2 Follow-up care (S. 45: Hausärzt:innen betreuen die Komorbiditäten); Step 5.2.1
       Preventing recurrence (S. 45: die laufende Abstimmung zwischen den Versorgenden schließt Komorbiditäten
       ein)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: OCP Lung 2nd ed., Step 5.2 Follow-up care and Step 5.2.1 Preventing recurrence, S. 45
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: Kap. 8 Therapie des nicht-kleinzelligen Lungenkarzinoms, 8.1 Bedeutung von Alter, Komorbidität,
       prognostischer Einschätzung und Symptomlast als Selektionskriterium für Therapiemaßnahmen – Empf.
       8.1 (konsensbasiert, Starker Konsens, geprüft 2026; S. 200; Geltungsbereich NSCLC)
     recommendation_grade: EK
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: S3-LL Lungenkarzinom 5.1, Kap. 8.1, Empf. 8.1 (EK, geprüft 2026, Starker Konsens), S. 200
-  - source: AG LONKO / Survivorship
-    version: Empfehlungspapiere UAG Daten (17.06.2021) und UAG Versorgungsmodelle (18.06.2021), Nationaler
-      Krebsplan
-    url: https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/N/Nationaler_Krebsplan/Empfehlungspapier_UAG_Daten_AG_LONKO_bf.pdf
+  - source: ag-lonko-uag-daten-2021
     section: 'UAG Daten, Kap. 4 Grundsätzlicher Datenbedarf (S. 9): Nachsorgepässe sollten neben den Nachsorgeempfehlungen
       Tumordiagnose und -therapie inkl. Komplikationen sowie bestehende Komorbiditäten zusammenfassen
       (Kontext: Transition nach Krebserkrankung im Kindes- oder Jugendalter in die Allgemeinmedizin oder
       Innere Medizin; Nutzen ausdrücklich nicht auf jüngere Krebspatient:innen beschränkt)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: AG LONKO, Empfehlungspapier UAG „Daten“ (17.06.2021), Kap. 4 Grundsätzlicher Datenbedarf,
       S. 9
@@ -134,9 +121,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
   reviewers: []
-  git_commit: ''
   origin:
     type: expert-erhebung
     description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile DE-074,
@@ -147,66 +132,59 @@ provenance:
   history:
   - version: 0.1.0
     date: '2026-10-13'
-    change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
-      Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): Herkunft nach Erhebungsmappen getrennt (DE-074
-      Nachsorge-WG, DE-021 Allgemeinmedizin); Dateiname aus dem Fundort der AG-LONKO-Quelle entfernt;
-      Hinweis zur Bindung extensible ergänzt; 2026-12-20: Lizenzprüfung der Terminologien: offizielle
-      LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz);
-      2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne
-      Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Herkunft nach Erhebungsmappen getrennt (DE-074 Nachsorge-WG, DE-021 Allgemeinmedizin);
+        Dateiname aus dem Fundort der AG-LONKO-Quelle entfernt; Hinweis zur Bindung extensible ergänzt'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 6 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: 1 Mapping-Operation
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 3 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 6/6 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06c-mappings-nachsorge
     scope: standard_mappings
     result: 1 Versionsangabe(n) ergänzt
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: provenance.origin, evidence.guideline_references, value_set.notes
     result: Herkunft und Fundort korrigiert; Bindungshinweis ergänzt
-    report: docs/audit-log.md §21
-  - date: '2026-12-20'
-    method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
-      an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
+  - run: 2026-12-20-audit-log-22
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
-    report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- 'DMP-Einschreibung (DE-021: ''Anbindung in Disease-Management-Programm(en)'') ist keine Diagnose und
-  nicht nach ICD-10-GM codierbar. Entweder als eigenes Attribut bzw. Element (Programmteilnahme) modellieren
-  oder ongoingSupportiveServices zuordnen. ''Risiken'' gegen riskFactorAndAlert (DE-036) abgrenzen.'
+- id: I1
+  type: terminology
+  status: open
+  text: 'DMP-Einschreibung (DE-021: ''Anbindung in Disease-Management-Programm(en)'') ist keine Diagnose
+    und nicht nach ICD-10-GM codierbar. Entweder als eigenes Attribut bzw. Element (Programmteilnahme)
+    modellieren oder ongoingSupportiveServices zuordnen. ''Risiken'' gegen riskFactorAndAlert (DE-036)
+    abgrenzen.'

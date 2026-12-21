@@ -1,5 +1,6 @@
 id: mihub.lung.surveillance.qolEortcQlqC30.v0.2
 uuid: 76bc24d6-e661-50f2-a5f5-0621de7071de
+schema_version: '2.0'
 name: qolEortcQlqC30
 label_de: EORTC QLQ-C30 Globalskala
 definition_de: 'Score der Skala ''Global health status/QoL'' (QL2) des EORTC QLQ-C30 (Version 3.0): Mittelwert
@@ -12,13 +13,15 @@ tumor_entity:
 category: prom
 datatype: decimal
 cardinality: 0..*
-unit: '{score}'
+units:
+- '{score}'
 value_set:
-  binding_strength: preferred
+  concept_binding_strength: preferred
   codings:
   - system: snomed-ct
     code: '709503007'
     display: Assessment of quality of life
+    role: concept
   standard_binding_status: mapped
   notes: 'Kein LOINC- oder SNOMED-CT-Code für den Score der QLQ-C30-Globalskala (QL2): LOINC 2.83 enthält
     keine EORTC-QLQ-C30-Inhalte (TermServ-Expand ''QLQ-C30'' ohne Treffer, 2026-10-14); SNOMED CT bietet
@@ -51,47 +54,41 @@ standard_mappings:
   notes: FHIR R4 (4.0.1), ohne Profil.
 care_process:
   trigger: in jeder Linie, bei Restaging
-  frequency_pattern: Q6-9W oder Q3M
-  responsible_role: Onkologie / PROM-Plattform
+  frequency:
+    patterns:
+    - scheduled
+    schedules:
+    - intervals:
+      - every: P6W
+        every_max: P9W
+    - intervals:
+      - every: P3M
+    notes: 'zwei Alternativen: alle 6–9 Wochen oder alle 3 Monate'
+  responsible_roles:
+  - oncologist
+  role_notes: Erfassung über eine PROM-Plattform
 evidence:
   guideline_references:
-  - source: OCP Lung (AU)
-    version: 2nd ed. 2021 (Update 07/2025)
-    url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
+  - source: ocp-lung-2
     section: 'Principle 2: Safe and quality care — Patient-reported experience and outcome measures (PROMs
       in die Routineversorgung); Step 5 Checkliste ''Patient-reported outcome measures recorded'' (EORTC
       QLQ-C30 in der OCP nicht genannt)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: 'Principle 2: Safe and quality care – ''Patient-reported experience and outcome measures'',
       S. 12'
-  - source: S3-LL Lungenkarzinom
-    version: 5.1 (Juli 2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+  - source: s3-lungenkarzinom-5.1
     section: Kap. 16.6 Forschungsbedarf, Punkt d. 'Lebensqualität bei verschiedenen Nachsorgestrategien'
       (Forschungsfrage, keine Empfehlung)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 16.6 Forschungsbedarf, Punkt d., S. 500
-  - source: S3-LL Palliativmedizin
-    version: 3.0 (Juli 2026, AWMF 128-001OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+  - source: s3-palliativmedizin-3.0
     section: Tab. 9 Dimensionen und Outcomes von Atemnot und ihre Erfassungsinstrumente (EORTC-QLQ-C15-Pal
       für Lebensqualität bei Beeinträchtigung durch Atemnot; nicht QLQ-C30)
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Kap. 9.2 Erfassung, Tab. 9, S. 161
-  - source: andere
-    version: EORTC QLQ-C30 Scoring Manual, Third edition, 2001 (Fayers PM et al., EORTC Quality of Life
-      Group, Brussels)
-    url: https://www.eortc.org/app/uploads/sites/2/2018/02/SCmanual.pdf
+  - source: eortc-qlq-c30-manual-3
     section: 'Technical Summary; Table 1 Scoring the QLQ-C30 version 3.0 (Global health status/QoL QL2:
       Items 29, 30; Item-Spannweite 6)'
-    recommendation_grade: n/a
-    evidence_level: n/a
     accessed: '2026-10-15'
     locator: Table 1 Scoring the QLQ-C30 version 3.0, S. 7 (Technical Summary S. 6)
 iso13972_metadata:
@@ -110,9 +107,7 @@ iso13972_metadata:
   - de
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
   origin:
     type: erstbefuellung-leitlinien
     description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
@@ -124,68 +119,64 @@ provenance:
   - version: 0.1.0
     id: mihub.lung.surveillance.qolEortcQlqC30.v0.1
     date: '2026-05-04'
-    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
     reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
   - version: 0.2.0
     date: '2026-10-15'
-    change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): datatype integer → decimal. Zudem
-      Leitlinien-Resync, Terminologie- und Mapping-Korrekturen; 2026-11-28: Sprachangabe korrigiert (language:
-      [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert
-      (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): Instrument-Code 273446001
-      aus value_set.codings entfernt und im MII-PRO-Mapping als Observation.method geführt (preferred,
-      nicht brechend); Beziehung specializes qualityOfLifeScore (Gegenrichtung zu generalizes); 2026-12-21:
-      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
-      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+    changes:
+    - date: '2026-10-15'
+      change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): datatype integer → decimal.
+        Zudem Leitlinien-Resync, Terminologie- und Mapping-Korrekturen'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Instrument-Code 273446001 aus value_set.codings entfernt und im MII-PRO-Mapping
+        als Observation.method geführt (preferred, nicht brechend); Beziehung specializes qualityOfLifeScore
+        (Gegenrichtung zu generalizes)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §21; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
   verification:
-  - date: '2026-10-13'
-    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+  - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
     result: Codes geprüft, Anzeigetexte vom Server übernommen
-    report: docs/reviews/2026-10-13-terminologie-verifikation.md
-  - date: '2026-10-14'
-    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
-      Terminologie/Semantik)'
+  - run: 2026-10-14-zweitpruefung
     scope: Referenzen, Codings, Definition, Prozessangaben
     result: 8 Änderungen übernommen, 0 Vorschläge verworfen
-    report: docs/reviews/2026-10-14-zweitpruefung.md
-  - date: '2026-10-15'
-    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
-      maschinell geprüft)
+  - run: 2026-10-15-zweitpruefung
     scope: standard_mappings
     result: keine Änderung nötig
-    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
-  - date: '2026-10-15'
-    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+  - run: 2026-10-15-audit-log-14-5
     scope: value_set.codings
     result: 2 OK
-    report: docs/audit-log.md §14.5
-  - date: '2026-10-15'
-    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
-      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+  - run: 2026-10-15-audit-log-14-8
     scope: evidence.guideline_references
     result: 4/4 Zitate gefunden
-    report: docs/audit-log.md §14.8
-  - date: '2026-11-28'
-    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
-      Freigabe der Maintainer:in 2026-12-03
+  - run: 2026-11-28-06b-mappings-surveillance
     scope: standard_mappings
     result: 2 ergänzt
-    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
-  - date: '2026-12-20'
-    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
-      Maintainer:in
+  - run: 2026-12-20-audit-log-21
     scope: value_set.codings, value_set.notes, standard_mappings, related_elements
     result: 1 Coding ins Mapping verschoben, Notiz angepasst, 1 Beziehung
-    report: docs/audit-log.md §21
 issues:
-- 'Instrumentenwahl, Trigger und Frequenz sind nicht leitliniengestützt: Keine eingeschlossene Leitlinie
-  empfiehlt den EORTC QLQ-C30 (Globalskala) für die Routine-Verlaufskontrolle. ''In jeder Linie, bei Restaging''
-  und ''Q6-9W oder Q3M'' sind durch die zitierten Stellen nicht belegt (allenfalls an das CT-Restaging
-  alle 6–9 Wochen nach S3 Empf. 16.9 koppelbar) und sollten als MiHUB-Festlegung gekennzeichnet werden.
-  Zusätzlich die Lizenz klären: Laut Scoring Manual (2001) darf der QLQ-C30 nur mit vorheriger schriftlicher
-  Zustimmung des EORTC Data Center genutzt werden (aktuelle Lizenzbedingungen UNSICHER).'
+- id: I1
+  type: source
+  status: open
+  text: 'Instrumentenwahl, Trigger und Frequenz sind nicht leitliniengestützt: Keine eingeschlossene Leitlinie
+    empfiehlt den EORTC QLQ-C30 (Globalskala) für die Routine-Verlaufskontrolle. ''In jeder Linie, bei
+    Restaging'' und ''Q6-9W oder Q3M'' sind durch die zitierten Stellen nicht belegt (allenfalls an das
+    CT-Restaging alle 6–9 Wochen nach S3 Empf. 16.9 koppelbar) und sollten als MiHUB-Festlegung gekennzeichnet
+    werden. Zusätzlich die Lizenz klären: Laut Scoring Manual (2001) darf der QLQ-C30 nur mit vorheriger
+    schriftlicher Zustimmung des EORTC Data Center genutzt werden (aktuelle Lizenzbedingungen UNSICHER).'
 related_elements:
 - relation: specializes
   target: mihub.lung.palliative.qualityOfLifeScore.v0.1
