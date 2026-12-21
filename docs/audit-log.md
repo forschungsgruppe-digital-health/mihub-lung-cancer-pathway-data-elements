@@ -1640,3 +1640,13 @@ Auftrag der Maintainer:in (Chat, 2026-12-21: „Ja, ersetzen“) zur Bestandsauf
 | Baseline | `.github/license-privacy-baseline.json` (178 neue Einträge, 1 nicht mehr auftretender entfernt) | — | verbleibende Treffer sind Namen, Titel, Werte, eigene Texte und Aussagen der eigenen Erhebung |
 
 YAML und JSON wurden geparst, geändert und mit unveränderter Formatierung zurückgeschrieben (Round-Trip vorher geprüft). Die Screening-Erhebungsmappe enthält keine der Stellen. Offen: `mihub.lung.followup.prophylacticCranialIrradiationStatus`, `notes` (oBDS-XSD-Annotation), Zustimmung für das Element ausstehend.
+
+### 30.4 oBDS-Satz im Element ersetzt (2026-12-21)
+
+Zustimmung der Maintainer:in für dieses Element (Chat, 2026-12-21: „Ja, ersetzen“).
+
+| Element-ID | Änderungstyp | Quelle | Begründung |
+| --- | --- | --- | --- |
+| `mihub.lung.followup.prophylacticCranialIrradiationStatus.v0.1` | `standard_mappings[oBDS].notes`: Satz aus der XSD-Annotation zur Intention der Strahlentherapie durch eigene Umschreibung mit Fundstelle ersetzt; Eintrag in `provenance.history` (Version 0.1.0 unverändert, keine inhaltliche Änderung) | oBDS 3.1.0, XSD | Zitat-Regel in `CONTRIBUTING.md`; letzte Meldung der Prüfung „Zitat? (Text in YAML/JSON)“ |
+
+`catalog/` neu erzeugt (`mappings.csv`). Damit meldet `check-license-privacy.py` keine Warnung mehr.

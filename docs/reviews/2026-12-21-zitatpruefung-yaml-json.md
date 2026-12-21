@@ -121,5 +121,5 @@ Nach Zustimmung der Maintainer:in („Ja, ersetzen“) außerhalb des Katalogs u
   übrigen 178 Treffer, also Namen von Codes, Fragen, Antworten und Datenfeldern, Titel von
   Abschnitten und Dokumenten, Werte von Wertelisten, eigene Formulierungen und Aussagen der eigenen
   Erhebung.
-- **Offen, im Katalog** (Zustimmung je Element): `prophylacticCranialIrradiationStatus`, `notes`,
-  Satz aus der oBDS-XSD-Annotation. Bleibt als Warnung sichtbar.
+- **Im Katalog** (Zustimmung für das Element): `prophylacticCranialIrradiationStatus`, `notes`,
+  Satz aus der oBDS-XSD-Annotation ersetzt (Audit-Log §30.4).
