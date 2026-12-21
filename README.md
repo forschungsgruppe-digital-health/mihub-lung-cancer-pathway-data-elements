@@ -158,6 +158,7 @@ Jedes Datenelement ist eine eigene, versionierte `.yaml`-Datei (Versionsregeln: 
 | [`scripts/import-elicitation-workbook.py`](./scripts/import-elicitation-workbook.py)               | Ausgefüllte Excel-Mappe → YAML-Entwürfe (`elements/_incoming/`); Spalten werden über die Kopfzeile zugeordnet |
 | [`scripts/verify-terminology.py`](./scripts/verify-terminology.py)                                 | Alle Codings per `$lookup` gegen einen FHIR-Terminologieserver prüfen (Default: MII TermServ, mTLS mit Client-Zertifikat; Querprüfung mit `--base-url https://tx.fhir.de/fhir`, ohne Zertifikat) |
 | [`scripts/check-duplicates.py`](./scripts/check-duplicates.py)                                      | Dubletten-/Ähnlichkeitsprüfung neuer Kandidaten gegen den Bestand |
+| [`scripts/check-license-privacy.py`](./scripts/check-license-privacy.py)                            | Lizenz- und Datenschutzprüfung: fremde E-Mail-Adressen, Initialen, Zitate aus fremden Quellen, MedDRA, Pflichtvermerke (Skill `license-privacy-check`) |
 
 ### Agent Skills (werkzeug-unabhängig)
 
@@ -173,6 +174,7 @@ Vendor-neutraler Katalog + Mechanik: [`AGENTS.md`](./AGENTS.md) · [`skills/SKIL
 | [`data-element-validator`](./skills/data-element-validator/SKILL.md) | YAML verifizieren (Schema, Codings, Konsistenz), Catalog + Phasen-Übersicht regenerieren. |
 | [`check-duplicate-data-element`](./skills/check-duplicate-data-element/SKILL.md) | Neue Kandidaten (Issue/Excel/YAML) vor Aufnahme auf Dubletten/Ähnlichkeit prüfen (read-only). |
 | [`ai-usage-curator`](./skills/ai-usage-curator/SKILL.md) | KI-Nutzungs-Disklosure `AI_USAGE.md` pflegen (EU AI Act Art. 50). |
+| [`license-privacy-check`](./skills/license-privacy-check/SKILL.md) | Lizenzbedingungen fremder Inhalte und personenbezogene Daten prüfen (mit `scripts/check-license-privacy.py`). |
 
 ---
 
@@ -318,7 +320,7 @@ Nicht unter CC BY 4.0 stehen:
 | LOINC | Regenstrief Institute, Inc. und LOINC Committee | Kostenfrei nach der LOINC-Lizenz. Der Hinweis unten ist mitzugeben, ebenso die Hinweise Dritter zu einzelnen Codes (`NOTICE.md`). Codes nur zusammen mit dem LOINC-Namen und unverändert verwenden. |
 | ICD-10-GM, OPS | BfArM (ICD-10: WHO) | Amtliche Werke (§ 5 Abs. 2 UrhG): Nutzung frei, Texte nicht ändern, Quellenangabe des BfArM mitgeben (Wortlaut in `NOTICE.md`). |
 | ICD-O-3, ICF (deutsche Fassungen) | WHO; deutsche Ausgabe: BfArM | Wie ICD-10-GM. Nach den Vorgaben der WHO nur für die Verwendung in Deutschland bestimmt; keine Verwendung für Werbung. |
-| ATC | WHO Collaborating Centre for Drug Statistics Methodology; amtliche deutsche Fassung: WIdO (Erstellung), BfArM (Herausgabe) | Quelle angeben, nicht ändern, keine kommerzielle Weiterverbreitung. Die amtliche deutsche Fassung ist urheberrechtlich geschützt (WIdO); Nachdruck, öffentliche Wiedergabe, Vervielfältigung und Verbreitung, auch von Teilen, nur mit ausdrücklicher Genehmigung des AOK-Bundesverbandes. |
+| ATC | WHO Collaborating Centre for Drug Statistics Methodology | Quelle angeben, nicht ändern, keine kommerzielle Weiterverbreitung. Der Katalog nutzt seit 2026-12-21 die englischen Namen des WHO-Zentrums; die Namen der amtlichen deutschen Fassung (WIdO, Genehmigungsvorbehalt des AOK-Bundesverbandes) sind entfernt. |
 | KDL | DVMD e. V. | Urheberrecht beim DVMD. Veröffentlichte Nutzungsbedingungen wurden nicht gefunden (Stand 2026-11-28). |
 | MedDRA | ICH (verwaltet durch die MSSO) | Der Katalog enthält seit 2026-12-20 keine MedDRA-Codes mehr; `adverseEventCtcae` nennt CTCAE-Begriffe des NCI und verweist auf das MII-ValueSet `mii-vs-onko-nebenwirkung-art`. Ältere Fassungen enthalten drei Codes. |
 | UCUM | Regenstrief Institute, Inc. | Kostenfrei nach der UCUM-Lizenz 1.2 (Dezember 2026). Einheiten nicht ändern. |
@@ -337,7 +339,7 @@ Weitere Vermerke: HL7® und FHIR® sind eingetragene Marken von Health Level Sev
 
 Enthaltene Stände: SNOMED CT International Edition 2026-07-01 (zusätzlich geprüft gegen die Germany Edition 2026-11-15; die am 2026-12-20 ergänzten Codes 767659008 und 719509001 gegen die International Edition 2026-12-01, der Glossar-Beispielcode 1406968007 gegen die International Edition 2026-09-01), LOINC 2.83, ICD-10-GM, OPS und ATC 2026. KDL 2026.0.0. Für ICD-O-3 und ICF nennt der Katalog keinen Ausgabestand.
 
-**In Klärung (Stand 2026-12-20, Lizenzprüfung [`docs/reviews/2026-12-20-lizenzpruefung.md`](docs/reviews/2026-12-20-lizenzpruefung.md)):** Für ATC ist offen, ob die Genehmigungspflicht der amtlichen deutschen Fassung auch einzelne Codes mit Wirkstoffnamen erfasst; für KDL gibt es keine veröffentlichten Nutzungsbedingungen. Für ICD-O-3 und ICF ist offen, ob der Hinweis auf die Verwendung in Deutschland bei weltweitem Abruf genügt und ob akademische Einrichtungen eine Genehmigung des BfArM brauchen. Für SNOMED CT steht der Abgleich mit der GPS-Datei selbst aus. Dieses Repository behauptet für diese Punkte keine Erlaubnis der Rechteinhaber. Einzelheiten je Rechteinhaber: [`NOTICE.md`](./NOTICE.md).
+**In Klärung (Stand 2026-12-21, Lizenzprüfung [`docs/reviews/2026-12-20-lizenzpruefung.md`](docs/reviews/2026-12-20-lizenzpruefung.md) §9.7, Anfragen vorbereitet in [`docs/reviews/2026-12-21-anfragen-rechteinhaber.md`](docs/reviews/2026-12-21-anfragen-rechteinhaber.md)):** Für KDL gibt es keine veröffentlichten Nutzungsbedingungen. Für ICD-O-3 und ICF ist offen, ob der Hinweis auf die Verwendung in Deutschland bei weltweitem Abruf genügt und ob akademische Einrichtungen eine Genehmigung des BfArM brauchen. Für SNOMED CT steht der Abgleich mit der GPS-Datei selbst aus. Dieses Repository behauptet für diese Punkte keine Erlaubnis der Rechteinhaber; bis zur Antwort bleiben die Einträge mit den Hinweisen in `NOTICE.md` stehen (dokumentierte Risikoabwägung). Einzelheiten je Rechteinhaber: [`NOTICE.md`](./NOTICE.md).
 
 Die Namen von Fragebögen und Skalen (z. B. EORTC QLQ-C30, HADS, PHQ-9, NCCN Distress-Thermometer, IPOS, ESAS, MIDOS, Zarit Burden Interview, BDI-II, Barthel-Index) bezeichnen nur das Instrument. Der Katalog enthält keine Fragebogentexte. Wer ein Instrument einsetzt, muss die Bedingungen des jeweiligen Rechteinhabers einhalten; viele verlangen eine Erlaubnis (z. B. EORTC, NCCN).
 

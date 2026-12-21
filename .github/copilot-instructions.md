@@ -41,6 +41,7 @@ passt. Vollständiger vendor-neutraler Katalog: **`AGENTS.md` → „Agent capab
 - **`data-element-validator`** — YAML-/Codings-/Konsistenz-Prüfung, Catalog-Regeneration.
 - **`check-duplicate-data-element`** — Dubletten-/Ähnlichkeitsprüfung neuer Kandidaten (read-only).
 - **`ai-usage-curator`** — pflegt `AI_USAGE.md` (EU AI Act Art. 50).
+- **`license-privacy-check`** — prüft Lizenzbedingungen, Zitatverbot und personenbezogene Daten (`scripts/check-license-privacy.py`).
 
 ## Zuerst nachschlagen
 [`README.md`](../README.md) · [`docs/howto-add-element.md`](../docs/howto-add-element.md) ·

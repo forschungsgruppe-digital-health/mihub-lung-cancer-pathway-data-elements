@@ -65,6 +65,7 @@ Primitive nicht hat (z. B. Copilot kann keinen Sub-Agenten aufrufen), die **Roll
 | [`data-element-validator`](skills/data-element-validator/SKILL.md) | YAML verifizieren (Schema, Codings, Konsistenz), Catalog + FHIR-Modell regenerieren | nach Analyzer-Lauf oder manueller Element-Änderung | schreibt nach Zustimmung |
 | [`check-duplicate-data-element`](skills/check-duplicate-data-element/SKILL.md) | neue Kandidaten (Issue / Excel / YAML) auf Dubletten/Ähnlichkeit prüfen — vor Aufnahme | neues Issue, ausgefüllte Excel-Mappe, neue YAMLs | read-only, Konsultation vor Merge |
 | [`ai-usage-curator`](skills/ai-usage-curator/SKILL.md) | KI-Nutzungs-Disklosure `AI_USAGE.md` pflegen (EU AI Act Art. 50, COPE) | neues Modell/Werkzeug/Sub-Agent, Governance-Trigger | read-only-Default, Konsultation |
+| [`license-privacy-check`](skills/license-privacy-check/SKILL.md) | Lizenzbedingungen fremder Inhalte (Terminologien, Quellen, Zitatverbot) und personenbezogene Daten prüfen | neue Elemente/Entwürfe, neue Terminologie oder Quelle, Excel-Mappe, Release/Zenodo, geänderte Lizenz | read-only-Default, Konsultation |
 
 ### Wie jedes Werkzeug die Capabilities konsumiert
 
@@ -88,6 +89,7 @@ Brücke): `python3 .github/scripts/validate-agent-skills.py` (CI: `.github/workf
 | `data-element-validator` | technische Konsistenz (valide, Codings, Sichten) | `elements/`, `catalog/`, `derived/`, `audit-log.md` |
 | `check-duplicate-data-element` | Eingangskontrolle (Dubletten vor Aufnahme) | `elements/_incoming/`, `audit-log.md` (read-only) |
 | `ai-usage-curator` | Werkzeug/Governance (KI-Disklosure) | `AI_USAGE.md`, `audit-log.md`, README-Badge |
+| `license-privacy-check` | Rechte Dritter und Datenschutz (Lizenzen, Zitate, Personenbezug) | `NOTICE.md`, `audit-log.md`, betroffene Dateien nach Zustimmung |
 
 Die Skills rufen sich **nicht** gegenseitig auf; sie geben am Ende höchstens einen Hinweis aus
 (z. B. „Curator-Lauf empfehlenswert"). Die Entscheidung über Folgeläufe bleibt bei der Nutzer:in.

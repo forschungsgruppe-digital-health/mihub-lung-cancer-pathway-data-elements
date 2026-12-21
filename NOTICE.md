@@ -244,8 +244,8 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
   oder Werbung.
 - **In Klärung:** Dieses Repository ist weltweit abrufbar. Ob der Hinweis auf die Verwendung in
   Deutschland genügt, ist offen. Offen ist auch, ob Teil V § 1 Nr. 4 d der Downloadbedingungen
-  eine eigene Genehmigung verlangt: Danach erfolgen Anwendungen akademischer Einrichtungen „mit
-  Genehmigung des BfArM“.
+  eine eigene Genehmigung verlangt; die Bestimmung knüpft Anwendungen akademischer Einrichtungen
+  an eine Genehmigung des BfArM. Bis zur Antwort bleiben die Einträge mit diesen Hinweisen stehen (Risikoabwägung: `docs/reviews/2026-12-20-lizenzpruefung.md` §9.7; Anfrage vorbereitet: `docs/reviews/2026-12-21-anfragen-rechteinhaber.md`).
 - **Quelle (gelesen 2026-11-28):** BfArM, Downloadbedingungen, Stand 2025-08-01, Teil V mit
   Anhang (Adresse wie bei ICD-10-GM).
 
@@ -273,7 +273,7 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
   wie die Klassifikation es beschreibt.
 - **In Klärung:** die weltweite Abrufbarkeit und die Frage der Genehmigung nach Teil VI § 1 Nr. 4 d
   (beides wie bei ICD-O-3). Drei Anzeigetexte, die vom amtlichen Titel abwichen, sind seit
-  2026-12-20 berichtigt (`dyspneaIntensityNrs`, `functionalStatus`; Audit-Log §21).
+  2026-12-20 berichtigt (`dyspneaIntensityNrs`, `functionalStatus`; Audit-Log §21). Bis zur Antwort bleiben die Einträge mit diesen Hinweisen stehen (Risikoabwägung: `docs/reviews/2026-12-20-lizenzpruefung.md` §9.7; Anfrage vorbereitet: `docs/reviews/2026-12-21-anfragen-rechteinhaber.md`).
 - **Quellen (gelesen 2026-11-28):**
   - BfArM, Downloadbedingungen, Stand 2025-08-01, Teil VI mit Anhang (Adresse wie bei
     ICD-10-GM)
@@ -283,26 +283,25 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
 ### ATC
 
 - **Rechteinhaber:** WHO Collaborating Centre for Drug Statistics Methodology, Oslo
-  (ATC/DDD-System); amtliche deutsche Fassung: Wissenschaftliches Institut der AOK (WIdO).
-- **Quellenangabe:** Anatomisch-therapeutisch-chemische Klassifikation mit Tagesdosen. Amtliche
-  Fassung des ATC-Index mit DDD-Angaben für Deutschland im Jahr 2026. Erstellt vom
-  GKV-Arzneimittelindex im Wissenschaftlichen Institut der AOK (WIdO), herausgegeben vom
-  Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) im Auftrag des Bundesministeriums
-  für Gesundheit. Grundlage: ATC/DDD-System des WHO Collaborating Centre for Drug Statistics
-  Methodology, Oslo.
-- **Im Katalog:** elf Codes mit Bezeichnung (zehn Wirkstoffnamen, ein Gruppenname).
-- **Bedingungen für die Weiterverwendung:** WHO-Zentrum: Quelle angeben, nicht ändern, keine
-  kommerzielle Verbreitung. Amtliche deutsche Fassung (Impressum 2026): urheberrechtlich
-  geschützt (WIdO); jede Änderung ist untersagt; Nachdruck, öffentliche Wiedergabe,
-  Vervielfältigung und Verbreitung, auch von Teilen, brauchen die ausdrückliche Genehmigung des
-  AOK-Bundesverbandes.
-- **In Klärung:** Ob die Genehmigungspflicht auch einzelne Codes mit Wirkstoffnamen erfasst.
-  Dieses Repository beruft sich auf keine Genehmigung.
+  (ATC/DDD-System).
+- **Quellenangabe:** © WHO Collaborating Centre for Drug Statistics Methodology, Oslo, Norway.
+  ATC/DDD Index, https://atcddd.fhi.no/atc_ddd_index/ (Namen abgerufen 2026-12-21).
+- **Im Katalog:** elf Codes mit Bezeichnung (zehn Wirkstoffnamen, ein Gruppenname), in den
+  Entwürfen 39 verschiedene. Seit 2026-12-21 stehen dort die **englischen Namen des
+  WHO-Zentrums**, unverändert in dessen Schreibweise (Wirkstoffe klein, Gruppen wie im Index).
+  Die Namen der amtlichen deutschen Fassung (WIdO) sind entfernt.
+- **Bedingungen für die Weiterverwendung:** Quelle (das WHO-Zentrum) angeben, nicht ändern,
+  keine Vervielfältigung und Verbreitung zu kommerziellen Zwecken. Dieses Verbot gilt auch für
+  Nutzer:innen des Katalogs; CC BY 4.0 erfasst die ATC-Inhalte nicht.
+- **Amtliche deutsche Fassung:** Sie ist urheberrechtlich geschützt (WIdO); Nachdruck und
+  öffentliche Wiedergabe auch von Teilen brauchen die Genehmigung des AOK-Bundesverbandes. Der
+  Katalog nutzt sie nicht mehr. Eine Anfrage, ob die deutschen Namen genutzt werden dürfen, ist
+  vorbereitet (`docs/reviews/2026-12-21-anfragen-rechteinhaber.md`).
 - **Quellen (gelesen 2026-11-28):**
   - BfArM, ATC: https://www.bfarm.de/DE/Kodiersysteme/Klassifikationen/ATC/_node.html
   - Amtliche Fassung 2026, Deckblatt und Impressum:
     https://www.bfarm.de/SharedDocs/Downloads/DE/Kodiersysteme/ATC/atc-ddd-amtlich-2026.pdf?__blob=publicationFile
-  - WHO Collaborating Centre, Copyright Disclaimer: https://atcddd.fhi.no/copyright_disclaimer/
+  - WHO Collaborating Centre, Copyright Disclaimer (gelesen 2026-12-21): https://atcddd.fhi.no/copyright_disclaimer/
 
 ### KDL
 
@@ -312,7 +311,7 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
   tx.fhir.de, 2026-12-20; Vermerk dort: „2026 DVMD e.V.“).
 - **In Klärung:** Veröffentlichte Lizenz- oder Nutzungsbedingungen wurden nicht gefunden (erneut
   gesucht am 2026-12-20: DVMD-Seite, Simplifier, Paket `dvmd.kdl.r4`, tx.fhir.de). Die Bedingungen
-  sind beim DVMD zu erfragen.
+  sind beim DVMD zu erfragen. Bis zur Antwort bleiben die Einträge mit diesen Hinweisen stehen (Risikoabwägung: `docs/reviews/2026-12-20-lizenzpruefung.md` §9.7; Anfrage vorbereitet: `docs/reviews/2026-12-21-anfragen-rechteinhaber.md`).
 - **Quelle (gelesen 2026-11-28):** KDL auf Simplifier: https://simplifier.net/kdl
 
 ### MedDRA

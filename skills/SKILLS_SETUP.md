@@ -8,7 +8,8 @@ Claude-spezifische Erweiterungsfelder, die andere Agenten gefahrlos ignorieren).
 Drei Skills sind aus den ursprünglichen Claude-Code-Sub-Agenten dieses Repos hervorgegangen:
 `data-element-analyzer`, `data-element-validator`, `ai-usage-curator`. Ein viertes,
 `check-duplicate-data-element`, ist neu hinzugekommen (Dubletten-/Ähnlichkeitsprüfung
-neuer Kandidaten vor Aufnahme).
+neuer Kandidaten vor Aufnahme), ein fünftes, `license-privacy-check`, am 2026-12-21
+(Lizenzbedingungen, Zitatverbot, personenbezogene Daten).
 
 ## Kompatibilität
 

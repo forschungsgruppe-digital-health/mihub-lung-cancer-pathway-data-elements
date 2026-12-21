@@ -58,6 +58,7 @@ pip install -r requirements.txt                       # pyyaml + jsonschema (+ o
 python scripts/validate.py                            # YAML gegen das JSON-Schema prüfen
 python scripts/build-catalog.py                       # CSV + Markdown + Phasen-Übersicht regenerieren
 python scripts/check-duplicates.py --candidates <neu.yaml>   # vor Aufnahme: Dubletten prüfen
+python scripts/check-license-privacy.py   # Lizenzen, Zitate, personenbezogene Daten
 python scripts/verify-terminology.py --base-url https://tx.fhir.de/fhir <neu.yaml>   # optional: Codings gegen tx.fhir.de prüfen (ohne Zertifikat)
 python scripts/verify-terminology.py --cert <crt> --key <key> <neu.yaml>   # optional: Querprüfung gegen den MII TermServ (mTLS)
 ```

@@ -10,4 +10,4 @@
 > Skills live in `skills/` and are exposed to Claude Code via the `.claude/skills` symlinks
 > (→ `../../skills/<name>`) and as subagents via `.claude/agents/<name>.md` (symlinks to the same
 > `SKILL.md`): `data-element-analyzer`, `data-element-validator`, `check-duplicate-data-element`,
-> `ai-usage-curator`. See [`skills/SKILLS_SETUP.md`](skills/SKILLS_SETUP.md).
+> `ai-usage-curator`, `license-privacy-check`. See [`skills/SKILLS_SETUP.md`](skills/SKILLS_SETUP.md).

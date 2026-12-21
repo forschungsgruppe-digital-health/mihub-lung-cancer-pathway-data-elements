@@ -543,5 +543,16 @@ gleichwertige SNOMED-CT-Entsprechung ohnehin fachlich sinnvoll ist. Für die ber
 veröffentlichten Stände gilt Abschnitt 5 unverändert: neues Release, Hinweise in den
 Zenodo-Beschreibungen, keine Umschreibung der Git-Historie.
 
-**Nicht umgesetzt.** Die Entscheidung liegt bei der Maintainer:in; jede Änderung an Elementen
-braucht die Zustimmung je Element.
+**Entscheidung und Umsetzung (2026-12-21):** Die Maintainer:in hat die Empfehlung freigegeben.
+
+- **C:** Anfragen an AOK-Bundesverband/WIdO, BfArM und DVMD als Entwürfe in
+  `docs/reviews/2026-12-21-anfragen-rechteinhaber.md`; Versand durch die Maintainer:in.
+- **B:** ATC-Anzeigetexte in 2 Elementen (11 Codes) und 8 Entwürfen (insgesamt 39 Codes) auf die
+  englischen Namen des WHO-Zentrums umgestellt, ebenso in Entwurfsberichten. Abweichung im
+  Umfang: A04AD12 heißt beim WHO-Zentrum nur „aprepitant“; die deutsche Fassung führte
+  Fosaprepitant im Namen mit.
+- **F:** ICD-O-3, ICF und KDL bleiben mit den Hinweisen in `NOTICE.md`; dort ist die
+  Risikoabwägung je System vermerkt. Restrisiko: gering, weil die Titel unverändert und mit
+  Quellenangabe stehen und die Inhalte zur breiten Nutzung angeboten werden (Einschätzung, keine
+  Rechtsauskunft). Neu bewerten, sobald eine Antwort vorliegt.
+- Audit-Log §25.

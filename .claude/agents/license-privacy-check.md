@@ -1,0 +1,1 @@
+../../skills/license-privacy-check/SKILL.md

@@ -1241,8 +1241,8 @@ KI-gestützt (Claude Opus 5.5), Branch `docs/terminology-license-compliance`, PR
 | Was | Wo | Änderung |
 | --- | --- | --- |
 | Dritt-E-Mail-Adressen (WIdO, BfArM-Klassifikationen, SNOMED International) | `docs/audit-log.md`, `docs/reviews/2026-12-20-lizenzpruefung.md` | durch „Kontakt laut Impressum“ bzw. „Kontaktweg laut Website“ ersetzt |
-| Initialen einer Erhebungsteilnehmerin („Kontakt AK“, 34-mal) | `elements/primary-care/` u. a., `docs/audit-log.md` | entfernt |
-| Dateiname mit Initialen (`…_WG_ak.xlsx`, `…_WG_ak.docx`) | Elemente (Herkunft), `docs/audit-log.md`, `docs/reviews/2026-10-13-erhebungen.md`, `catalog/` | „Erhebungsmappe der Nachsorge-WG“ bzw. „kommentiertes Word-Dokument der Nachsorge-WG“ |
+| Initialen einer Erhebungsteilnehmerin (Kontaktvermerk, 34-mal) | `elements/primary-care/` u. a., `docs/audit-log.md` | entfernt |
+| Dateinamen mit Initialen (Erhebungsmappe und Word-Dokument der Nachsorge-WG) | Elemente (Herkunft), `docs/audit-log.md`, `docs/reviews/2026-10-13-erhebungen.md`, `catalog/` | „Erhebungsmappe der Nachsorge-WG“ bzw. „kommentiertes Word-Dokument der Nachsorge-WG“ |
 
 Geblieben: die Team-Adresse `digital-health@tu-dresden.de`, die Adresse der Maintainer:in, die
 Autor:innen nach `CITATION.cff`, `noreply@anthropic.com` im Commit-Trailer, der Platzhalter
@@ -1285,3 +1285,48 @@ Entscheidung der Maintainer:in offen.
 Prüfungen: `validate.py` 112/112 OK, `build-catalog.py --check` 8/8 aktuell,
 `validate-agent-skills.py` OK, `check-duplicates.py` ohne Befund, alle geänderten JSON/YAML lesbar,
 `verify-quotes.py` ohne UNZULAESSIG.
+
+## 25 Lizenz-Optionen umgesetzt, Skill `license-privacy-check` (2026-12-21)
+
+**Auftrag (2026-12-21, Maintainer:in):** „Empfehlungen umsetzen“ (Lizenzprüfung §9.7: C, B für
+ATC, F für ICD-O-3, ICF und KDL) und einen Skill zur Prüfung von Lizenzbedingungen und
+personenbezogenen Daten anlegen. Die Freigabe gilt für alle betroffenen Elemente.
+KI-gestützt (Claude Opus 5.5), PR #35.
+
+### 25.1 ATC auf die Namen des WHO-Zentrums (Option B)
+
+| Bereich | Änderung |
+| --- | --- |
+| `elements/palliative/opioidDailyOmme.yaml`, `elements/surveillance/systemicTherapyRegimen.yaml` | 11 ATC-Anzeigetexte von der deutschen amtlichen Fassung (WIdO) auf die englischen Namen des WHO Collaborating Centre (ATC/DDD Index, abgerufen 2026-12-21); Vermerk in `provenance.history`; keine Versionsänderung, keine Bedeutungsänderung |
+| 8 Entwürfe unter `docs/reviews/2026-12-03-quellen-extraktion/entwuerfe/` | dieselbe Umstellung, zusammen 39 verschiedene Codes (61 Codings) |
+| Entwurfsberichte (`09-entwuerfe/*.md`), `docs/reviews/2026-10-13-terminologie-verifikation.md`, `docs/phases-overview.md` (erzeugt) | deutsche ATC-Namen hinter Codes ersetzt (20 Zeilen) |
+| `NOTICE.md` (ATC), `README.md` (Tabelle, In Klärung), `DISCLAIMER.md` | Rechteinhaber, Quellenangabe und Bedingungen des WHO-Zentrums; ATC aus den offenen Punkten genommen |
+
+Hinweis: A04AD12 heißt beim WHO-Zentrum nur „aprepitant“; die deutsche Fassung führte
+Fosaprepitant im Namen mit. Gruppennamen stehen in der Schreibweise des Index (z. B. N02A OPIOIDS).
+
+### 25.2 Anfragen (Option C) und Risikoabwägung (Option F)
+
+- Entwürfe an AOK-Bundesverband/WIdO (ATC), BfArM (ICD-O-3, ICF) und DVMD (KDL) in
+  `docs/reviews/2026-12-21-anfragen-rechteinhaber.md`, ohne Kontaktadressen Dritter; Versand durch
+  die Maintainer:in, Status-Tabelle dort.
+- ICD-O-3, ICF und KDL bleiben; Risikoabwägung in `NOTICE.md` je System und in der
+  Lizenzprüfung §9.7 vermerkt.
+
+### 25.3 Skill und Prüfskript
+
+| Datei | Inhalt |
+| --- | --- |
+| `skills/license-privacy-check/SKILL.md` (+ Symlinks `.claude/skills/`, `.codex/skills/`, `.claude/agents/`) | Ablauf: automatische Prüfung, Terminologien je System, Zitate, personenbezogene Daten, Aktualität der Bedingungen, Veröffentlichung; read-only-Default |
+| `scripts/check-license-privacy.py` | FEHLER: fremde E-Mail-Adressen, `quote` bei fremden Quellen, MedDRA, fehlende Pflichtvermerke; WARNUNG: Telefonnummern, Initialen, lange Zitate in Markdown, deutsche SNOMED- und ATC-Namen; prüft auch Excel-Zellen |
+| `.github/license-privacy-baseline.json` | 112 von Hand geprüfte Warnungen (Formular- und Gesetzestitel, eigene Sätze, LOINC-Antworttexte); nur Warnungen, keine Fehler |
+| `.github/workflows/license-privacy.yml` | CI-Lauf bei Push auf `main`/`dev` und bei jedem PR |
+| `AGENTS.md`, `CLAUDE.md`, `README.md`, `CONTRIBUTING.md`, `AI_USAGE.md`, `skills/README.md`, `skills/SKILLS_SETUP.md`, `.github/copilot-instructions.md` | Skill und Skript eingetragen |
+
+Beim ersten Lauf fand das Skript zwei Stellen in §24.1 dieses Logs, die die entfernten Initialen
+selbst nannten; sie sind neutral umschrieben. Fehlalarme („_bf“ in BMG-Adressen = barrierefrei,
+oBDS-Feld „Kontakt PS“) sind im Skript ausgenommen.
+
+Prüfungen: `validate.py` 112/112 OK, `build-catalog.py --check` 8/8 aktuell,
+`validate-agent-skills.py` OK (5 Skills, 5 Agenten), `check-duplicates.py` ohne Befund,
+`check-license-privacy.py` ohne Fehler und ohne neue Warnungen.

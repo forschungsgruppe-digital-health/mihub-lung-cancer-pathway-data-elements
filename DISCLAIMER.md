@@ -107,7 +107,7 @@ the codes and English preferred terms included here, or a MedDRA subscription fo
 which this catalog no longer contains. The catalog contains no questionnaire item texts; using an
 instrument is subject to the terms of its owner, which often require permission.
 
-For some third-party content (ATC, KDL, and the German editions of ICD-O-3 and ICF) the basis for
+For some third-party content (KDL and the German editions of ICD-O-3 and ICF) the basis for
 publishing codes together with their display names in this repository is still being clarified;
 for SNOMED CT the comparison with the Global Patient Set file itself is outstanding. This repository claims no licence and no permission from the rights holders for
 that content; details per rights holder are in [`NOTICE.md`](NOTICE.md).
@@ -210,7 +210,7 @@ MedDRA-Codes, die der Katalog nicht mehr enthält. Der Katalog enthält keine Fr
 den Einsatz eines Instruments gelten die Bedingungen des Rechteinhabers, oft ist eine Erlaubnis
 nötig.
 
-Für einige Drittinhalte (ATC, KDL sowie die deutschen Ausgaben von ICD-O-3 und ICF) wird noch
+Für einige Drittinhalte (KDL sowie die deutschen Ausgaben von ICD-O-3 und ICF) wird noch
 geklärt, auf welcher Grundlage die Codes mit ihren Anzeigetexten in diesem Repository veröffentlicht
 werden; für SNOMED CT steht der Abgleich mit der Datei des Global Patient Set selbst aus. Dieses Repository behauptet dafür keine Lizenz und keine
 Erlaubnis der Rechteinhaber; Einzelheiten je Rechteinhaber stehen in [`NOTICE.md`](NOTICE.md).

@@ -144,7 +144,7 @@ Nicht auffindbare Codes waren teils veraltete/fehlerhafte Codes, teils **semanti
 | `advanceDirectiveDocument` | snomed-ct | 371538006 | Advance directive | Advance directive report |
 | `dyspneaIntensityNrs` | snomed-ct | 267036007 | Dyspnea (finding) | Dyspnea |
 | `functionalStatus` | loinc | 89262-0 | ECOG Performance Status | ECOG Performance Status [Interpretation] |
-| `opioidDailyOmme` | atc | N02A | Opioide | OPIOIDE |
+| `opioidDailyOmme` | atc | N02A | Opioide | OPIOIDS (seit 2026-12-21 englischer WHO-Name) |
 | `painIntensityNrs` | loinc | 72514-3 | Pain severity NRS | Pain severity - 0-10 verbal numeric rating [Score] - Reported |
 | `phq9DepressionScore` | loinc | 44261-6 | PHQ-9 total score | Patient Health Questionnaire 9 item (PHQ-9) total score [Reported] |
 | `adverseEventCtcaeGrade` | snomed-ct | 255604002 | Mild (severity modifier) | Mild |
