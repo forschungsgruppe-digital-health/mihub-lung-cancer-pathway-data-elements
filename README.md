@@ -358,7 +358,9 @@ archivierte Release (Concept-DOI, alle Versionen). Maschinenlesbare Metadaten in
 [`CITATION.cff`](./CITATION.cff) (GitHub-Schaltfläche „Cite this repository").
 
 > **Concept-DOI (alle Versionen):** [10.5281/zenodo.21083229](https://doi.org/10.5281/zenodo.21083229) —
-> archivierte Fassungen sind Release Candidates (Prerelease, Author Draft): `v0.1.0-rc.1`
+> archivierte Fassungen sind Release Candidates (Prerelease, Author Draft). Aktuell: `v0.2.0-rc.1`
+> ([10.5281/zenodo.25485290](https://doi.org/10.5281/zenodo.25485290)). Zurückgezogen, Dateien gesperrt
+> seit 2026-12-21 (Drittinhalte ohne die geforderten Vermerke): `v0.1.0-rc.1`
 > ([10.5281/zenodo.21083230](https://doi.org/10.5281/zenodo.21083230)) und `v0.1.0-rc.2`
 > ([10.5281/zenodo.21106995](https://doi.org/10.5281/zenodo.21106995)).
 

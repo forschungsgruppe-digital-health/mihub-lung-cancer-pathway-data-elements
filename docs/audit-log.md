@@ -1698,3 +1698,23 @@ prüfen statt im Sandbox; Prüftabelle für die 16 neuen IDs und die Rolle je Co
 
 Offen: Freigabe der Prüftabelle durch die Maintainer:in; Antworten von BfArM und DVMD (danach Anzeigetexte wieder
 aufnehmen); Einordnung des SNOMED-CT-Auszugs (Justiziariat).
+
+## 34 Release `v0.2.0-rc.1` veröffentlicht, alte Stände zurückgezogen (2026-12-21)
+
+Freigabe der Maintainer:in am 2026-12-21 („Approved, publish“) nach Durchsicht der Prüftabelle
+(`docs/reviews/2026-12-21-pruefung-ids-und-coding-rollen.md`; alle Zeilen ohne Korrektur freigegeben).
+
+| Schritt | Ergebnis | Verweis |
+| --- | --- | --- |
+| Schema 2.0 nach `dev` | PR #44 gemergt | §32, §33 |
+| `dev` → `main` | PR #45 gemergt, Footer `Release-As: 0.2.0-rc.1` | Release-Checkliste Schritt 2 |
+| Release-PR | PR #46 (release-please) mit `date-released: 2026-12-21` in `CITATION.cff` gemergt; Tag `v0.2.0-rc.1`, GitHub-Prerelease | Schritt 3, 5 |
+| GitHub-Release-Seite | Block „Author draft“ und „Third-party content“ (LOINC-, SNOMED-Vermerk; ICD-O-3, ICF und KDL nur mit Codes) über den Changelog gesetzt | Schritt 5 |
+| Zenodo, neue Version | Eintrag 25485290, DOI 10.5281/zenodo.25485290 unter dem Konzept-DOI 10.5281/zenodo.21083229; Metadaten aus `.zenodo.json` übernommen (Dataset, CC BY 4.0, Sprache, Relation, sechs ORCIDs, Pflichtvermerke); unter „Rights“ ergänzt: Apache-2.0, CC BY-ND 4.0, eigene Angabe „Third-party terminology content – see NOTICE.md“ | Schritt 6 |
+| Zenodo, alte Versionen | 21106995 (`v0.1.0-rc.2`) und 21083230 (`v0.1.0-rc.1`): Dateien „Restricted“, Eintrag öffentlich; Hinweis „Superseded“ mit LOINC-Vermerk vor die Beschreibung, „Notes“ ersetzt; DOIs unverändert | Schritt 7; `docs/releases/v0.1-zurueckziehen.md` §2 |
+| GitHub, alte Releases | `v0.1.0-rc.1` und `v0.1.0-rc.2` samt Tags gelöscht; Commits bleiben in der Historie | Schritt 7; `v0.1-zurueckziehen.md` §3 |
+| Doku | README (Zitation) und `CITATION.cff` (Kommentar) mit neuem Versions-DOI und Rückzugsvermerk | `v0.1-zurueckziehen.md` „Nach dem Zurückziehen“ |
+
+Werkzeug: Projekt-venv — `cffconvert` am 2026-12-21 kurzzeitig installiert und wieder entfernt, weil es
+`jsonschema` auf eine alte Version zurücksetzte; `jsonschema` 4.26 wiederhergestellt.
+Offen: klinische Review am veröffentlichten Stand; Antworten von BfArM und DVMD; Einordnung des SNOMED-CT-Auszugs.
