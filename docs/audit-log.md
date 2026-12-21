@@ -1629,3 +1629,14 @@ Auftrag der Maintainer:in (Chat, 2026-12-21: „Ja, erweitern“), Maßnahme aus
 | Bestandsaufnahme | `docs/reviews/2026-12-21-zitatpruefung-yaml-json.md` | 252 Treffer in 76 Dateien, gruppenweise eingeordnet; nicht in die Baseline übernommen |
 
 Offen (Zustimmung nötig, im Katalog datenelementweise): Sätze aus Onkopedia in der Quellen-Extraktion, aus Gesetzen, Richtlinien und Spezifikationen sowie aus ACR, NCIt, DICOM und FHIR in Screening-Entwürfen und Prüfprotokoll durch Fundstellen ersetzen; danach Namen und eigene Texte als geprüft speichern.
+
+### 30.3 Zitate außerhalb des Katalogs ersetzt (2026-12-21)
+
+Auftrag der Maintainer:in (Chat, 2026-12-21: „Ja, ersetzen“) zur Bestandsaufnahme `docs/reviews/2026-12-21-zitatpruefung-yaml-json.md`.
+
+| Änderungstyp | Ort | Quelle der Zitate | Begründung |
+| --- | --- | --- | --- |
+| 70 Zitate durch Umschreibung mit Fundstelle ersetzt | `docs/screening/pruefprotokoll.json`; `docs/screening/entwuerfe/` (eligibilityReport, incidentalFinding, ldctReferral, noduleVolumeDoublingTime, participationDecision, pulmonaryNoduleFinding, resultTransmissionConsentReferrer, structuredScreeningReport); `docs/reviews/2026-12-03-quellen-extraktion/` (03-…, 05-onkopedia-nsclc-sclc.json, kandidaten.json, Entwürfe prophylacticCranialIrradiationStatus, recistResponse) | Onkopedia, oBDS, KFE-RL, LuKrFrühErkV, EBM, G-BA-Versicherteninformation, S3-LL, KDL, IHE-D, NCIt, RadLex, ACR, DICOM, HL7, OMOP CDM, IHE AIR, openEHR | Zitat-Regel in `CONTRIBUTING.md` |
+| Baseline | `.github/license-privacy-baseline.json` (178 neue Einträge, 1 nicht mehr auftretender entfernt) | — | verbleibende Treffer sind Namen, Titel, Werte, eigene Texte und Aussagen der eigenen Erhebung |
+
+YAML und JSON wurden geparst, geändert und mit unveränderter Formatierung zurückgeschrieben (Round-Trip vorher geprüft). Die Screening-Erhebungsmappe enthält keine der Stellen. Offen: `mihub.lung.followup.prophylacticCranialIrradiationStatus`, `notes` (oBDS-XSD-Annotation), Zustimmung für das Element ausstehend.

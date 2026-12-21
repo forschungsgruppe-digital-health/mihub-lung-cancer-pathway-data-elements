@@ -107,8 +107,19 @@ Texte, Aussagen der eigenen Erhebung und eine Passage aus der oBDS-Feldbeschreib
 | `elements/surveillance/laboratoryPanelSurveillance.yaml` | 1 |
 | `elements/surveillance/qolEortcQlqC30.yaml` | 1 |
 
-## Nächster Schritt
+## Umsetzung (2026-12-21)
 
-Zitate in den Gruppen „Leitlinien“, „Gesetze …“ und „ACR, NCIt …“ durch Fundstelle und eigene
-Umschreibung ersetzen (Zustimmung der Maintainer:in, im Katalog datenelementweise); danach die
-verbleibenden Namen und eigenen Texte mit `--write-baseline` als geprüft speichern.
+Nach Zustimmung der Maintainer:in („Ja, ersetzen“) außerhalb des Katalogs umgesetzt (Audit-Log §30.3):
+
+- **70 Ersetzungen** in 15 Dateien: Sätze aus Onkopedia, oBDS (Schema und XSD-Annotation), Gesetzen
+  und Richtlinien (KFE-RL, LuKrFrühErkV, EBM-Leistungslegende, Versicherteninformation),
+  S3-LL Lungenkarzinom, Definitionen aus KDL, IHE-D, NCIt, RadLex, ACR Lung-RADS und LCSR, DICOM,
+  HL7 (v3, FHIR, EU Imaging, mCODE), OMOP CDM, IHE AIR und openEHR, jeweils durch eigene
+  Umschreibung mit der vorhandenen Fundstelle. Zwei Anweisungen im Prüfprotokoll, ein Zitat zu
+  „vervollständigen“ bzw. „wörtlich zu zitieren“, sind auf Fundstellen umgestellt.
+- **Als geprüft gespeichert** (`.github/license-privacy-baseline.json`, `--write-baseline`): die
+  übrigen 178 Treffer, also Namen von Codes, Fragen, Antworten und Datenfeldern, Titel von
+  Abschnitten und Dokumenten, Werte von Wertelisten, eigene Formulierungen und Aussagen der eigenen
+  Erhebung.
+- **Offen, im Katalog** (Zustimmung je Element): `prophylacticCranialIrradiationStatus`, `notes`,
+  Satz aus der oBDS-XSD-Annotation. Bleibt als Warnung sichtbar.
