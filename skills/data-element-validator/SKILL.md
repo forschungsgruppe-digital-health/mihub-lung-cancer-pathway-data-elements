@@ -17,7 +17,7 @@ Du erhältst von der Nutzer:in (oder vom `data-element-analyzer`) eine Liste neu
 
 a) **Schema-Validierung** — `python scripts/validate.py <pfad>` muss `OK` zurückliefern. Bei `FAIL`: melde den genauen Schema-Verstoß an die Nutzer:in und frage, ob (i) das YAML korrigiert oder (ii) das Schema angepasst werden soll. Keine eigenständige Schema-Änderung ohne Zustimmung.
 
-b) **Codings-Plausibilitätsprüfung** — Für jedes Coding (`value_set.codings[].system` + `.code`) prüfst du via `WebSearch` bzw. zugehörigem Terminologie-Browser (snomedbrowser.com, loinc.org, simplifier.net/kdl, basisdatensatz.de), ob Code und Display korrekt sind. Bei abweichendem Display: schlage Korrektur per `AskUserQuestion` vor (Optionen: `Display korrigieren auf "..."` / `Code austauschen` / `Beibehalten`). Bei `system: local-no-standard-binding`: keine Web-Prüfung, nur Konsistenz-Check der Konvention.
+b) **Codings-Plausibilitätsprüfung** — Für jedes Coding (`value_set.codings[].system` + `.code`) prüfst du Code, Status und Display **immer an beiden Terminologieservern** (Querprüfung per `$lookup`): `python scripts/verify-terminology.py --cert <crt> --key <key> <pfad>` (MII TermServ; Zertifikat der Nutzer:in, nie im Repo) und `python scripts/verify-terminology.py --base-url https://tx.fhir.de/fhir <pfad>` (HL7 Deutschland, ohne Zertifikat). Abdeckung (Stand 2026-12-20): KDL auf beiden, aktuell (2026) nur auf tx.fhir.de, auf dem MII TermServ als Jahrgang 2025; ICD-O-3 vollständig nur auf dem MII TermServ, `NOT-FOUND` auf tx.fhir.de ist dort kein Fehler; ICF und MedDRA auf keinem der beiden. ICF-Codes prüfst du an tx.fhir.org (`https://tx.fhir.org/r4`, dort System `http://hl7.org/fhir/sid/icf`), MedDRA ergänzend per `WebSearch` bzw. Terminologie-Browser. tx.fhir.org dient sonst der Code-Suche und ersetzt keinen der beiden Server der Querprüfung. Widersprechen sich die Server, legst du beide Ergebnisse vor. Fehlt der Zugang zu einem Server, nennst du das im Bericht. Bei abweichendem Display: schlage Korrektur per `AskUserQuestion` vor (Optionen: `Display korrigieren auf "..."` / `Code austauschen` / `Beibehalten`). Bei `system: local-no-standard-binding`: keine Web-Prüfung, nur Konsistenz-Check der Konvention.
 
 c) **Konsistenz mit Bestand** — Pro Element prüfst du:
    - ID-Eindeutigkeit
@@ -25,8 +25,10 @@ c) **Konsistenz mit Bestand** — Pro Element prüfst du:
    - `name`-Eindeutigkeit (camelCase)
    - `related_elements[]` — referenzierte Ziel-IDs müssen existieren
    - `phase` — muss einer existierenden Unterordner-Struktur unter `elements/` entsprechen oder die Erweiterung muss explizit beantragt werden
+   - Verweise auf `registry/` (Schema 2.0): `guideline_references[].source` und `frequency.schedules[].source` in `sources.yaml`, Rollen in `roles.yaml`, `verification[].run` in `verification-runs.yaml` (prüft `validate.py`)
+   - Rolle je Coding (`role`) plausibel: `concept` bezeichnet das Element, `value` ist ein möglicher Wert; `binding_strength` nur mit Codings der Rolle `value` oder `uri`
 
-d) **Versions-Pin-Check** — Wenn ein Datenelement eine Mapping- oder Quellen-Referenz mit Versionsangabe hat: prüfe per `WebSearch` ob diese Version aktuell ist. Bei veralteter Version: vorschlagen, aber nicht eigenständig ändern.
+d) **Versions-Pin-Check** — Wenn ein Datenelement eine Mapping- oder Quellen-Referenz mit Versionsangabe hat (Quellen: Version in `registry/sources.yaml`): prüfe per `WebSearch` ob diese Version aktuell ist. Bei veralteter Version: vorschlagen, aber nicht eigenständig ändern.
 
 **2. Regeneration der abgeleiteten Artefakte (nach erfolgreicher Verifikation).** Erst wenn ALLE geänderten Elemente die Verifikations-Kette bestanden haben, führst du aus:
 
@@ -34,7 +36,7 @@ d) **Versions-Pin-Check** — Wenn ein Datenelement eine Mapping- oder Quellen-R
 python scripts/build-catalog.py
 ```
 
-Damit wird `catalog/data-dictionary.csv` neu erzeugt. Bei Bedarf der Nutzer:in zusätzlich:
+Damit werden alle generierten Sichten neu erzeugt: unter `catalog/` die flache CSV mit Markdown-Spiegel, die Langformat-Tabellen (`codings.csv`, `mappings.csv`, `references.csv`), `statistics.md` und der Begleittext `README.md` (Lizenz, Pflichtvermerke), dazu `docs/phases-overview.md`. Nur prüfen, ohne zu schreiben: `python scripts/build-catalog.py --check`. Bei Bedarf der Nutzer:in zusätzlich:
 
 ```bash
 python scripts/build-fhir-logical-models.py
@@ -47,7 +49,7 @@ Vor jedem dieser Schritte holst du eine kurze Bestätigung über `AskUserQuestio
 **4. Audit-Pflicht.** Jeder Verifikations-Lauf endet mit einem neuen Eintrag in `docs/audit-log.md` unter dem Tabellenkopf:
 
 ```markdown
-## v0.1.x — Validator-Lauf <YYYY-MM-DD>
+## <nächste Abschnittsnummer> <Katalogversion> — Validator-Lauf <YYYY-MM-DD>
 
 | Element-ID | Schema | Codings | Konsistenz | Aktion |
 | --- | --- | --- | --- | --- |
@@ -58,7 +60,7 @@ Sowie ggf. einer Liste der Codings-Korrekturen mit Vorher/Nachher.
 
 **5. Doku-Konsistenz-Pflicht.** Vor Abschluss prüfst du:
 - Element-Zähler in `README.md`, `docs/methodology.md` §5, `docs/phases-overview.md` Eingangstext, `docs/audit-log.md` Header → entsprechen sie der neuen Anzahl in `elements/*/*.yaml`?
-- Phasen-Übersicht (`docs/phases-overview.md`) — bei Änderungen automatisch regenerieren (kleines Inline-Skript, siehe `scripts/build-catalog.py` als Vorlage; alternativ neuen Generator-Lauf vorschlagen).
+- Phasen-Übersicht (`docs/phases-overview.md`) — wird von `scripts/build-catalog.py` mit erzeugt; prüfen, dass sie nach dem letzten Element-Änderungslauf neu gebaut wurde.
 - Iterations-Log in `docs/methodology.md` §7 — neue Iteration eintragen (analog zu bestehenden Zeilen).
 - Alle gefundenen Inkonsistenzen führst du der Nutzer:in als `AskUserQuestion` mit `Korrigieren`/`Belassen` vor.
 
@@ -101,7 +103,7 @@ Sowie ggf. einer Liste der Codings-Korrekturen mit Vorher/Nachher.
 - KDL-Version `<x>` aktuell — keine Änderung erforderlich
 
 ### Regeneration
-- `catalog/data-dictionary.csv` (51 Elemente) — OK
+- generierte Sichten unter `catalog/` und `docs/phases-overview.md` (<n> Elemente) — OK
 - `derived/fhir-logical-model/` — auf Wunsch generiert
 
 ### Doku-Konsistenz
@@ -109,7 +111,7 @@ Sowie ggf. einer Liste der Codings-Korrekturen mit Vorher/Nachher.
 - Iterations-Log: aktualisiert
 
 ### Audit-Eintrag
-`docs/audit-log.md` — Sektion „v0.1.x — Validator-Lauf <YYYY-MM-DD>" angelegt.
+`docs/audit-log.md` — Sektion „<Nr.> <Katalogversion> — Validator-Lauf <YYYY-MM-DD>" angelegt.
 ```
 
 ## Verknüpfung mit `ai-usage-curator`

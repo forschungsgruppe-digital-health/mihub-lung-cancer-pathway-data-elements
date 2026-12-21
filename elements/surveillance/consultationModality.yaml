@@ -1,0 +1,147 @@
+id: mihub.lung.surveillance.consultationModality.v0.1
+uuid: a431278a-a6cf-560c-833d-f5a6054f5544
+schema_version: '2.0'
+name: consultationModality
+label_de: Kontaktform der Verlaufskontrolle (Präsenz / Video / Telefon)
+definition_de: 'Form des Patientenkontakts bei einer Verlaufskontrolle unter bzw. nach Systemtherapie:
+  persönlich (Präsenz), per Video oder per Telefon.'
+phase: surveillance
+tumor_entity:
+- NSCLC
+- SCLC
+category: kontakt-visite
+datatype: code
+cardinality: 0..1
+value_set:
+  binding_strength: required
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '1269515004'
+    display: Face to face consultation with patient
+    role: value
+  - system: snomed-ct
+    code: '719410009'
+    display: Consultation via video conference
+    role: value
+  - system: snomed-ct
+    code: '386472008'
+    display: Telephone consultation
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-fall/StructureDefinition/KontaktGesundheitseinrichtung
+  resource: Encounter
+  path: Encounter.type; Encounter.class
+  notes: 'MII KDS Modul Fall (seit 2026 im Paket de.medizininformatikinitiative.kerndatensatz.base, 2026.0.1);
+    derselbe Encounter wie surveillanceVisit. Die Kontaktform als zusätzliches Encounter.type-CodeableConcept
+    mit dem SNOMED-Code des Elements; das Slicing von Encounter.type ist offen, die Slices Kontaktebene
+    und KontaktArt bleiben unberührt. Encounter.class (1..1) ist REQUIRED an http://fhir.de/ValueSet/EncounterClassDE
+    gebunden (HL7 v3 ActCode) und nimmt die SNOMED-Codes nicht auf. Das ValueSet enthält neben AMB auch
+    VR (virtual; geprüft in de.basisprofil.r4 1.5.0 und 1.6.0): Video- und Telefonkontakte lassen sich
+    darüber als virtuell kennzeichnen, Präsenzkontakte als AMB. Die Unterscheidung Video/Telefon bleibt
+    dem Encounter.type-Coding vorbehalten.'
+- standard: fhir-r4-base
+  resource: Encounter
+  path: Encounter.class / Encounter.type
+constraints_de: 'Videosprechstunden können als digitale Kontaktform ergänzend zur Präsenz-Verlaufskontrolle
+  erwogen werden (S3-LL Lungenkarzinom 5.1, Kap. 7.2, Hintergrundtext: digitale Anwendungen kommen ergänzend
+  in Betracht). Die Übermittlung schwerwiegender Diagnosen sollte grundsätzlich im persönlichen Kontakt
+  erfolgen; eine telefonische oder digitale Mitteilung ist zu vermeiden (ebd.).'
+care_process:
+  trigger: bei jedem Kontakt der Verlaufskontrolle (surveillanceVisit)
+  frequency:
+    patterns:
+    - per-encounter
+  responsible_roles:
+  - oncologist
+evidence:
+  guideline_references:
+  - source: onkopedia-nsclc-2025-04
+    section: Kap. 8.2 (Video-Sprechstunden bei fortgeschrittenem NSCLC; Greer JA et al., JAMA 332:1153,
+      2024)
+    accessed: '2026-10-15'
+    locator: Kap. 8.2 Nicht-kurativ intendierte Therapie
+  - source: s3-lungenkarzinom-5.1
+    section: Kap. 7.2 Patientenzentrierte Kommunikation, Hintergrundtext (Videosprechstunden/DiGA ergänzend;
+      schwerwiegende Diagnosen grundsätzlich im persönlichen Kontakt)
+    accessed: '2026-10-15'
+    locator: Kap. 7.2 Patientenzentrierte Kommunikation, Hintergrundtext, S. 193
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - surveillance
+  authors:
+  - MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: leitlinien-abgleich
+    description: Ergänzt, um eine Abdeckungslücke aus dem Leitlinien-Abgleich (S3-LL Lungenkarzinom 5.1,
+      Onkopedia NSCLC 04/2025, SCLC 08/2026) zu schließen
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.2, §13.5; docs/reviews/2026-10-13-leitlinien-abgleich/
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Definition ohne Studienergebnis (Greer et al. bleibt unter evidence und
+        issues)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 4 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: 1 Mapping-Operation
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 3 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 2/2 Zitate gefunden
+  - run: 2026-11-28-06b-mappings-surveillance
+    scope: standard_mappings
+    result: 1 korrigiert
+  - run: 2026-12-20-audit-log-21
+    scope: definition_de
+    result: Definition gestrafft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: 'Evidenzkontext kennzeichnen: Greer et al. 2024 (Onkopedia NSCLC Lit. [46]) verglich laut Titel
+    Telehealth und Präsenz in der frühen palliativmedizinischen Mitbetreuung bei fortgeschrittenem Lungenkarzinom.
+    Die Übertragung auf onkologische Verlaufskontrollen unter Systemtherapie ist eine Extrapolation (Studiendetails
+    lokal nicht geprüft, UNSICHER).'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.surveillance.surveillanceVisit.v0.1

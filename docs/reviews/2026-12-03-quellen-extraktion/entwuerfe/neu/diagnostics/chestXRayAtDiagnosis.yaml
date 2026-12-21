@@ -1,0 +1,109 @@
+id: mihub.lung.diagnostics.chestXRayAtDiagnosis.v0.1
+uuid: 011f7c0d-74e8-4fc5-9022-aa6fe7e3ba8a
+name: chestXRayAtDiagnosis
+label_de: Röntgen Thorax in zwei Ebenen (Erstdiagnostik)
+definition_de: Datum der Röntgenuntersuchung der Thoraxorgane (posterior-anterior und seitlich) als erstes
+  bildgebendes Verfahren.
+phase: diagnostics
+tumor_entity:
+- lung_cancer_any
+category: bildgebung
+datatype: dateTime
+cardinality: 0..1
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Röntgen Thorax in zwei Ebenen (posterior-anterior und seitlich): SNOMED 1290963007, allgemein
+    399208008; LOINC 42272-5 „XR Chest PA and Lateral“ bzw. 36643-5 „XR Chest 2 Views“ (zwei Ebenen).'
+  codings:
+  - system: snomed-ct
+    code: '1290963007'
+    display: Plain X-ray of chest, combined posteroanterior and lateral
+  - system: snomed-ct
+    code: '399208008'
+    display: Plain X-ray of chest
+  - system: loinc
+    code: 42272-5
+    display: XR Chest PA and Lateral
+  - system: loinc
+    code: 36643-5
+    display: XR Chest 2 Views
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (coding:sct 1290963007); Procedure.performedDateTime
+  notes: MII KDS Basismodule 2026.0.1 (MII_PR_Prozedur_Procedure). Konventionelle Röntgenaufnahmen haben
+    keinen OPS-Kode; die OPS-Slice bleibt leer.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ImagingStudy
+  resource: ImagingStudy
+  path: ImagingStudy.started (Datum); ImagingStudy.modality; ImagingStudy.procedureCode
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Datum der Röntgenaufnahme des Thorax in zwei Ebenen erfassen, wenn sie als erstes bildgebendes
+  Verfahren bei Verdacht auf Lungenkarzinom erfolgt; der Befund steht im Befundbericht.
+constraints_de: Nur die Erstdiagnostik; Röntgen Thorax in der Nachsorge erfasst chestXRayFollowUp.
+care_process:
+  trigger: Erstvorstellung bei Verdacht auf Lungenkarzinom
+  frequency_pattern: once bei Erstdiagnostik
+  responsible_role: Radiolog:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.3.1, Empf. 6.3 (0, Starker Konsens, geprüft 2026)
+    locator: S. 117
+    recommendation_grade: '0'
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Röntgen Thorax
+  - Bildgebung
+  - Erstdiagnostik
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat chestXRayAtDiagnosis, Batch 3; Teile
+      01 Nr. 28)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 4 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n3.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstellen, davon 1 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md
+issues:
+- 'Gleiche Angabe in Phase followup: mihub.lung.followup.chestXRayFollowUp.v0.1 (G1)'
+- Empf. 6.3 ist eine Kann-Empfehlung (Empfehlungsgrad 0); keine Dokumentationspflicht.
+- Kein OPS-Kode für konventionelle Röntgenaufnahmen; Abbildung auf die MII-Prozedur nur mit SNOMED.
+- Onkopedia SCLC (Tab. 2) nennt das Röntgen Thorax in 2 Ebenen als Staging-Untersuchung; supplementaryStagingImaging
+  (Entwurf einer anderen Gruppe) führt es nicht als Wert, es gehört in dieses Element.
+related_elements: []

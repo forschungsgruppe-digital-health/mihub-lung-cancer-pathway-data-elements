@@ -1,0 +1,215 @@
+id: mihub.lung.diagnostics.stageIIIAN2Subgroup.v0.1
+uuid: 32e3f6e2-1494-465e-ac53-ccc0cd6484a0
+name: stageIIIAN2Subgroup
+label_de: Untergruppe des Stadiums IIIA(N2) nach Robinson (IIIA1–IIIA4)
+definition_de: Einteilung des N2-Befalls im Stadium IIIA in die Untergruppen IIIA1 bis IIIA4 nach Robinson.
+  Drei Qualitätsindikatoren der Leitlinie (QI 6, 7 und 12) nutzen diese Untergruppen im Nenner.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: befund
+datatype: code
+cardinality: 0..1
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: Kein SNOMED-CT- oder LOINC-Code für die Robinson-Untergruppen auf dem MII TermServ (Suche „Robinson“,
+    „IIIA“, „N2“; SNOMED CT International 20260701, LOINC 2.83; 2026-12-04). Die SNOMED-Konzepte 1352935008
+    „IIIA1 (UICC)“ und 1352882002 „IIIA2 (UICC)“ sind UICC-Stadienwerte anderer Tumorklassifikationen,
+    nicht die Robinson-Untergruppen; nicht verwenden. Das UICC-Stadium IIIA (1352915007) gehört in tnmStage
+    (Regel TNM-Werte, Gesamtprüfung 2026-12-04). Projekt-lokale Codes; perspektivisch Name der Klassifikation
+    über oBDS bzw. MII „Weitere Klassifikationen“ oder ein Refset-Vorschlag.
+  codings:
+  - system: local-no-standard-binding
+    code: IIIA1
+    display: 'IIIA1: N2-Befall zufällig im Resektat nachgewiesen'
+  - system: local-no-standard-binding
+    code: IIIA2
+    display: 'IIIA2: N2-Befall intraoperativ nachgewiesen'
+  - system: local-no-standard-binding
+    code: IIIA3
+    display: 'IIIA3: N2-Befall präoperativ nachgewiesen'
+  - system: local-no-standard-binding
+    code: IIIA4
+    display: 'IIIA4: N2-Befall bulky, fixiert oder in mehreren Stationen'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Meldung/Diagnose (Menge_Weitere_Klassifikation_Typ)
+  path: 'Meldung/Diagnose/Menge_Weitere_Klassifikation/Weitere_Klassifikation: Datum (9.1), Name (9.2,
+    Freitext, z. B. „Robinson“), Stadium (9.3, Freitext bis 30 Zeichen: IIIA1–IIIA4)'
+  notes: Optionale Angabe; eine Werteliste für Robinson gibt es nicht. UICC_Stadium (8.17) kennt IIIA1
+    und IIIA2, aber weder IIIA3 noch IIIA4; ob diese Werte die Robinson-Untergruppen meinen, ist nicht
+    bestätigt, daher nicht dafür verwenden.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-weitere-klassifikationen
+  resource: Observation
+  path: Observation.code.text (1..1, z. B. „Robinson-Klassifikation Stadium IIIA(N2)“); Observation.valueCodeableConcept
+    (Text bzw. lokaler Code); Observation.focus → Primärtumor
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Weitere_Klassifikationen). Robinson steht weder in mii-vs-onko-weitere-klassifikationen
+    noch in mii-vs-onko-weitere-klassifikationen-auspraegungen (Paket geprüft 2026-12-04); beide Bindungen
+    sind preferred, Abbildung daher nur über Text.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: 'Nur bei NSCLC im klinischen Stadium IIIA mit N2-Befall erfassen. IIIA1: N2-Befall zufällig
+  im Resektat nachgewiesen; IIIA2: intraoperativer Nachweis; IIIA3: präoperativer Nachweis; IIIA4: bulky,
+  fixiert oder mehrere Stationen. IIIA1 und IIIA2 stehen erst intra- bzw. postoperativ fest und werden
+  dann nachgetragen.'
+constraints_de: Die Robinson-Einteilung beruht auf früheren TNM-Auflagen; mit TNM 9 (N2a/N2b) liegen manche
+  N2-Konstellationen in anderen Stadien (z. B. T1 N2a im Stadium IIB, Tab. 26). Nicht für N3 und nicht
+  für die Stadien IIIB/IIIC.
+care_process:
+  trigger: präoperatives Staging bzw. prätherapeutische Tumorkonferenz bei NSCLC Stadium IIIA(N2); Nachtrag
+    nach Resektion (IIIA1, IIIA2)
+  frequency_pattern: once
+  responsible_role: Tumorkonferenz / Thoraxchirurg:in / Patholog:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: Nenner der QI 6, 7 und 12 der S3-LL; DKG-Kennzahl 22 (zertifizierte Lungenkrebszentren)
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 6
+    locator: S. 506
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 7 (modifiziert 2022; Nenner)
+    locator: S. 507
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 7
+    locator: S. 506–507
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 12 (neu 2022; Nenner)
+    locator: S. 508
+    recommendation_grade: A
+    evidence_level: LoE 1a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix); Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 22
+    locator: Tabellenblatt KB_Lunge, KN 22
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.5 Stadieneinteilung, Tab. 23 (nach Robinson et al.)
+    locator: S. 155
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: Kap. 5.3.1.3 Stadium IIIA N2 nach Robinson
+    locator: erster Absatz und Tabelle 8; Druckfassung S. 18
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+  - source: andere
+    version: Plattform § 65c – Rechenregeln zu den Qualitätsindikatoren der Leitlinien, Seite „Lungenkarzinom“;
+      Seitenversion vom 02.06.2025; bezieht sich auf die S3-LL Lungenkarzinom Version 4.0 (April 2025)
+    section: Tabelle, Zeilen QI 6 und QI 7 (Spalte „Hinweise“)
+    locator: Seite „Lungenkarzinom“
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://plattform65c.atlassian.net/wiki/spaces/LLQI/pages/132513940/Lungenkarzinom
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Staging
+  - Robinson
+  - Stadium IIIA
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat stageIIIAN2Subgroup, Batch 2; Teile
+      02 Nr. 14, 01 Nr. 53, 05 Nr. 13, 07 Nr. 32)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Verweis für das UICC-Stadium auf tnmStage); 2026-12-04: Folgerungen aus der Gesamtprüfung (dependsOn
+      tnmStage ergänzt, weil das Stadium IIIA nach der Regel TNM-Werte nur dort steht)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: keine Standardcodes; 4 lokale Codes (local-no-standard-binding) nicht prüfbar; Suche nach
+      Standardcodes am Server ohne passenden Treffer
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n2.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 8 Fundstellen, davon 8 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md; docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md;
+      docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md; docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'TNM 9: Die Therapieempfehlungen (Kap. 8.5) arbeiten seit Version 5 mit N2a/N2b; der Verweis auf Robinson
+  wurde beim Übergang von Empf. 8.39 (Version 4.0) zu Statement 8.27 gestrichen (Kap. 19.3, Tab. 48, S.
+  521). QI 6, 7 und 12 (Stand 2022) nutzen weiter IIIA1–IIIA4. Vor Aufnahme klären, ob die QI auf N2a/N2b
+  umgestellt werden; in TNM 9 liegt T1 N2a im Stadium IIB (Tab. 26).'
+- Laut Plattform § 65c sind QI 6 und 7 aus den Registerdaten nur teilweise berechenbar, weil die Robinson-Klassifikation
+  fehlt; das widerspricht der Aussage auf basisdatensatz.de, alle QI der Leitlinie seien über den Basisdatensatz
+  abbildbar.
+- 'Codes offen: kein Standardcode für die Robinson-Untergruppen (lokale Codes).'
+- IIIA1 und IIIA2 stehen erst intra- bzw. postoperativ fest (Phase treatment); das Element liegt in diagnostics,
+  weil IIIA3 und IIIA4 aus dem präoperativen Staging die Therapie steuern. Phase bestätigen.
+- 'Weitere Fundstellen aus der Extraktion nicht übernommen (Höchstzahl 8): QI 12 (Titelzeile) und eine
+  zweite Angabe zu Tab. 23.'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.clinicalTnmClassification.v0.1
+- relation: dependsOn
+  target: mihub.lung.primarycare.tnmStage.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.mediastinalNodalStagingProcedure.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.mediastinalNodalDiseasePattern.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.pathologicalTnmClassification.v0.1

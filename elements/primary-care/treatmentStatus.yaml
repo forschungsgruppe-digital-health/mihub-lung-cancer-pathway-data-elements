@@ -1,0 +1,185 @@
+id: mihub.lung.primarycare.treatmentStatus.v0.1
+uuid: 59610e3c-a2d4-547d-af48-97b03321bed9
+schema_version: '2.0'
+name: treatmentStatus
+label_de: Therapiestatus
+definition_de: 'Status der tumorspezifischen Therapie aus Sicht der Hausarztpraxis: laufend, Erhaltungstherapie,
+  abgeschlossen, therapiefrei (Beobachtung).'
+phase: primarycare
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungskontext
+datatype: code
+cardinality: 1..1
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Kein deckungsgleiches ValueSet gefunden (MII TermServ, Stand 2026-10-14). LOINC 59557-9 Treatment
+    status Cancer (Klasse TUMRRGT) ist nur bedingt als Observation.code geeignet: Seine Antwortliste LL916-8
+    „NAACCR_1285“ (Treatment given / No treatment given / Active surveillance (watchful waiting) / Unknown
+    if treatment was given) beschreibt, ob behandelt wurde, nicht die aktuelle Therapiephase. SNOMED-CT-Teilentsprechungen:
+    182992009 Treatment completed (situation; spezifischer 413737006 Cancer hospital treatment completed)
+    ≈ completed; 373818007 No anti-cancer treatment - watchful waiting (finding; Kind von 373811001 Reason
+    for no specific anti-cancer treatment) nur für „therapiefrei ohne Vortherapie“. 719864002 Monitoring
+    following treatment for cancer (regime/therapy) beschreibt die Nachsorge nach Therapieabschluss als
+    Maßnahme, nicht als Status; ebenso ist 1345242003 Maintenance antineoplastic therapy ein Regime-/Therapiekonzept
+    (kein Status) und gehört zu cancerTreatmentHistory. Ein Situationskonzept für die laufende Therapie
+    wurde nicht gefunden; am nächsten liegt 395073001 Cancer treatment started (situation), das nur den
+    Therapiebeginn und nicht die Fortdauer bezeichnet.'
+  codings:
+  - system: local-no-standard-binding
+    code: ongoing
+    display: Therapie laufend
+    role: value
+  - system: local-no-standard-binding
+    code: maintenance
+    display: Erhaltungstherapie laufend
+    role: value
+  - system: local-no-standard-binding
+    code: completed
+    display: Therapie abgeschlossen
+    role: value
+  - system: local-no-standard-binding
+    code: treatment-free
+    display: therapiefrei / Beobachtung
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  resource: Observation
+  path: Observation.code; Observation.valueCodeableConcept
+  notes: Observation.code als projekt-lokaler Code oder code.text; LOINC 59557-9 „Treatment status Cancer“
+    ist nur bedingt geeignet (siehe value_set.notes). Werte sind die lokalen Codes des Elements.
+care_process:
+  trigger: bei jeder Übergabe / Visite
+  frequency:
+    patterns:
+    - per-encounter
+  responsible_roles:
+  - oncologist
+  - gp
+  data_flows:
+  - system: kis
+    actor_roles:
+    - oncologist
+    usage_type: capture
+    sector: stationaer
+  - system: pvs
+    actor_roles:
+    - gp
+    usage_type: read
+    sector: ambulant
+  - system: epa
+    actor_roles:
+    - patient
+    usage_type: read
+    sector: sektorenuebergreifend
+evidence:
+  guideline_references:
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
+    section: DE-037 Therapiestatus
+    locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-037
+    quote: Therapiestatus … laufend, abgeschlossen, therapiefrei
+    accessed: '2026-10-15'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 16.4 / Empf. 16.9 (EK, Starker Konsens, geprüft 2026): Stadium IVA/B unter Systemtherapie
+      ohne lokal-ablative Therapie – Evaluation einen Monat nach Abschluss der Behandlung; festgelegte
+      Wiedervorstellungen bei laufender Erhaltungstherapie mindestens alle 3–6 Wochen; CT-Kontrollen unter
+      laufender Systemtherapie im Verlaufsintervall von 6–9 Wochen'
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 16.4, Empf. 16.9, S. 499
+  - source: ocp-lung-2
+    section: Step 4.5.4 Communication with the general practitioner (Änderungen von Therapie oder Medikation);
+      Step 5.1 Transitioning from active treatment
+    accessed: '2026-10-15'
+    locator: Step 4.5.4, S. 41; Step 5.1 Transitioning from active treatment, S. 43
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - primarycare
+  authors:
+  - Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: expert-erhebung
+    description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-037; Wortlaut
+      der Mappe in evidence (quote/locator)
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.4; docs/reviews/2026-10-13-erhebungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: offener Punkt um fehlende Werte erweitert; Mapping-Pfad ohne festen LOINC
+        59557-9 „Treatment status Cancer“, Hinweis in notes'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); Antworttexte zur LOINC-Antwortliste
+        LL916-8 ergänzt (docs/audit-log.md §22.9).'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 6 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: keine Änderung nötig
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 4 LOCAL
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 3/3 Zitate gefunden
+  - run: 2026-12-20-audit-log-21
+    scope: issues, standard_mappings
+    result: 1 offener Punkt erweitert; Mapping an value_set.notes angeglichen
+  - run: 2026-12-20-audit-log-22
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+issues:
+- id: I1
+  type: terminology
+  status: open
+  text: 'Die Werte von treatmentStatus sind nicht disjunkt: „maintenance“ ist ein Unterfall von „ongoing“,
+    „completed“ und „treatment-free“ überlappen nach Therapieende. Für code 1..1 mit dem Erhebungskontakt
+    (DE-037 nennt nur „laufend, abgeschlossen, therapiefrei“) Definitionen und eine Vorrangregel festlegen,
+    z. B. maintenance vor ongoing; completed = geplante (Primär-)Therapie abgeschlossen, in Nachsorge.
+    Für treatment-free klären, ob (a) keine tumorspezifische Therapie ohne Vortherapie (watchful waiting,
+    ≈ SNOMED CT 373818007) oder (b) ein therapiefreies Intervall nach einer Vortherapie (z. B. Therapiepause
+    nach Induktion ohne Erhaltung) gemeint ist; die Leitlinien verwenden „therapiefrei“ für das Intervall
+    nach einer Vortherapie (S3-LL Lungenkarzinom 5.1, Kap. 9.6.2; Onkopedia SCLC, Stand August 2026, Kap.
+    6.1.2). Bei (b) die Abgrenzung zu completed festlegen. Außerdem fehlen Werte für Lagen, in denen keiner
+    der vier passt: geplant bzw. noch nicht begonnen, unterbrochen, vorzeitig beendet und unbekannt (Vorschlag:
+    planned, on-hold, stopped, unknown). Abgrenzung festlegen: stopped gegenüber completed und treatment-free.
+    Erst danach lokale Werte und definition_de gemeinsam anpassen.'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1

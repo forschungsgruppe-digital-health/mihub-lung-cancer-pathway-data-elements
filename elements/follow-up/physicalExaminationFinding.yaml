@@ -1,0 +1,199 @@
+id: mihub.lung.followup.physicalExaminationFinding.v0.1
+uuid: 6d6f9cb7-00ae-59fd-ba17-d6331d323ab5
+schema_version: '2.0'
+name: physicalExaminationFinding
+label_de: Körperliche Untersuchung — Befund
+definition_de: Befund der körperlichen Untersuchung am Nachsorgetermin (z. B. Auskultation, Lymphknotenstatus,
+  Narbenverhältnisse, Ödeme, neurologischer Status) bzw. „unauffällig“. Pathologische Befunde triggern
+  weiterführende Diagnostik.
+phase: followup
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '5880005'
+    display: Physical examination
+    role: concept
+  - system: snomed-ct
+    code: '37931006'
+    display: Auscultation
+    role: concept
+  - system: loinc
+    code: 29545-1
+    display: Physical findings note
+    role: concept
+  - system: snomed-ct
+    code: '282332003'
+    display: No abnormality detected - examination result
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: 'Observation.valueCodeableConcept bzw. Observation.component (Befund, z. B. 282332003); Observation.code
+    offen (siehe offene Punkte): LOINC 29545-1 „Physical findings note“ mit 5880005 bzw. 37931006 in Observation.method
+    oder SNOMED 5880005 mit 37931006 als Observation.method bzw. component.code; Bezug zum Nachsorgetermin
+    über Observation.encounter'
+  notes: 'SNOMED 5880005 ''Physical examination procedure (procedure)'' ist ein Prozedurkonzept, über
+    315306007 Examination by method aber ein Nachfahre von 386053000 Evaluation procedure. In R4 ist es
+    damit ein Beispielwert für Observation.method (example-gebunden an observation-methods: is-a 272394005,
+    129264002 oder 386053000); ob es zugleich als Observation.code dient, ist offen. Dasselbe gilt für
+    37931006 ''Auscultation (procedure)'', ebenfalls unter 315306007. LOINC 29545-1 ''Physical findings
+    note'' hat in LOINC 2.83 die Skala Doc und ist ein Dokument- bzw. Sektionscode.'
+care_process:
+  trigger: bei jedem Nachsorgetermin (followUpVisitDate); in der Surveillance bei jeder Verlaufskontroll-Visite
+    (surveillanceVisit)
+  frequency:
+    patterns:
+    - per-encounter
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  data_flows:
+  - system: kis
+    actor_roles:
+    - oncologist
+    - pulmonologist
+    usage_type: capture
+    sector: stationaer
+  - system: pvs
+    actor_roles:
+    - gp
+    usage_type: read
+    sector: ambulant
+  - system: tumordokumentation
+    actor_roles:
+    - tumor-documentalist
+    usage_type: store
+    sector: sektorenuebergreifend
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Empf. 16.7 (EK, geprüft 2026): körperliche Untersuchung an jedem Nachsorgetermin; Empf.
+      16.9 (EK: unter Systemtherapie)'
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Empf. 16.7 (EK, geprüft 2026), S. 498; Empf. 16.9 (EK, geprüft 2026), S. 499
+  - source: onkopedia-nsclc-2025-04
+    section: Kap. 8.1, Tab. 12 (körperliche Untersuchung)
+    accessed: '2026-10-15'
+    locator: Kap. 8.1, Tab. 12
+  - source: onkopedia-sclc-2026-08
+    section: Kap. 10.2, Tab. 9 (körperliche Untersuchung)
+    accessed: '2026-10-15'
+    locator: Kap. 10.2, Tab. 9
+  - source: mihub-erhebung-nachsorge-wg-2026-07
+    section: DE-020 / DE-043 körperliche Untersuchung (Nachsorge + Surveillance)
+    locator: 'docs/reviews/2026-10-13-erhebungen.md#wg-de-020 (weitere Zeilen: DE-043)'
+    quote: körperliche Untersuchung … Erstvorstellung innerhalb von 8 Wochen nach Abschluss der multimodalen
+      Therapie (inklusive OP oder CTx/RTx … S3-LL Lungenkarzinom … 16.7 Apr. 2026 … körperliche Untersuchung
+      … 1 Monat nach Abschluss der Behandlung … alle 3-6 Wochen bei laufender Erhaltungstherapie oder
+      6-9 Wochen bei laufender Systemtherapie … S3-LL Lungenkarzinom … Empf. 16.9
+    accessed: '2026-10-15'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - followup
+  authors:
+  - Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
+  - MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: expert-erhebung
+    description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
+      DE-020, DE-043; Wortlaut der Mappe in evidence (quote/locator)
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.4; docs/reviews/2026-10-13-erhebungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: im offenen Punkt die SNOMED-Vorzugsbezeichnung zu 282332003 statt der eigenen deutschen
+        Umschreibung (Lizenzprüfung, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §22; docs/audit-log.md §24; docs/audit-log.md §25; docs/audit-log.md §32
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 3 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: 2 Mapping-Operationen
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 4 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 4/4 Zitate gefunden
+  - run: 2026-12-20-audit-log-22
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+issues:
+- id: I1
+  type: terminology
+  status: open
+  text: 'physicalExaminationFinding: (1) Rollen der Codings trennen, als katalogweite Konvention (vgl.
+    die offenen Punkte zu followUpVisitDate und followUpHistoryFinding): 5880005 = Observation.code; 37931006
+    nur als component.code (Untersuchungsmethode); LOINC 29545-1 „Physical findings note“ (Dokument-Skala)
+    nur als Dokument- bzw. Sektionscode; Antwortwerte aus Clinical findings führen (282332003 „No abnormality
+    detected - examination result“, hier kurz: unauffällig, ist bereits aufgenommen). (2) Surveillance-Trigger
+    beibehalten und die Evidenz trennen: Basisevaluation einen Monat nach Abschluss der Induktion (postInductionEvaluationDate;
+    S3-LL Lungenkarzinom 5.1 Empf. 16.9 nennt die körperliche Untersuchung hier ausdrücklich) und jede
+    Verlaufskontroll-Visite (surveillanceVisit; Expert:innen-Erhebung DE-043, da Empf. 16.9 danach nur
+    „geeignete Untersuchungsverfahren“ nennt). Die Trennung in der section der S3-Referenz bzw. in constraints_de
+    kenntlich machen.'
+- id: I2
+  type: terminology
+  status: open
+  text: 'Observation.code für physicalExaminationFinding festlegen (ergänzt den offenen Punkt zur Rollentrennung).
+    Zwei Varianten: (a) Observation.code = LOINC 29545-1 ''Physical findings note'', das Untersuchungsverfahren
+    5880005 bzw. 37931006 in Observation.method (in R4 example-gebunden an observation-methods, das Evaluationsprozeduren
+    wie 5880005 umfasst); dagegen spricht, dass 29545-1 die LOINC-Skala Doc hat und ein Dokument- bzw.
+    Sektionscode ist. (b) Observation.code = SNOMED 5880005 ''Physical examination procedure'', 37931006
+    als component.code und 29545-1 nur als Dokument- bzw. Sektionscode, wie im offenen Punkt zur Rollentrennung
+    vorgeschlagen. Zu entscheiden ist zwischen (a) und (b). Außerdem fehlt ein ValueSet für die Befunde
+    neben ''unauffällig'' (282332003), etwa Auskultationsbefund, Lymphknotenstatus, Narbenverhältnisse,
+    Ödeme und neurologischer Status.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.followup.followUpVisitDate.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.surveillanceVisit.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.postInductionEvaluationDate.v0.1

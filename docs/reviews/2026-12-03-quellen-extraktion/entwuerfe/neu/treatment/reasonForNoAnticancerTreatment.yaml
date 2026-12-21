@@ -1,0 +1,150 @@
+id: mihub.lung.treatment.reasonForNoAnticancerTreatment.v0.1
+uuid: 251d929f-3a8a-4c9b-89bf-b00de80eecf1
+name: reasonForNoAnticancerTreatment
+label_de: Grund für keine tumorspezifische Therapie
+definition_de: Grund, aus dem nach der Diagnose keine tumorspezifische Behandlung begonnen wurde.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 0..1
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '373818007'
+    display: No anti-cancer treatment - watchful waiting
+  - system: snomed-ct
+    code: '424313000'
+    display: Active surveillance
+  - system: snomed-ct
+    code: '737038009'
+    display: Declined consent for treatment
+  - system: snomed-ct
+    code: '373815005'
+    display: Patient died before anti-cancer treatment
+  - system: snomed-ct
+    code: '373811001'
+    display: Reason for no specific anti-cancer treatment
+  notes: 'Zuordnung zur ENCR-Liste (Table 5): 1 Watchful waiting 373818007; 2 Active surveillance 424313000;
+    3 Watchful waiting or active surveillance ohne Code; 4 Refusal 737038009 Declined consent for treatment;
+    5 Symptomatic treatment only ohne Code; 6 Unspecified 373811001 Reason for no specific anti-cancer
+    treatment (Oberbegriff); 7 Patient''s death 373815005; 9 fehlend oder unbekannt ohne Code. Für 5 nicht
+    gelistet: 87691000119105 Comfort care only status (Status einer Patientenverfügung, nicht die gewählte
+    Behandlung) und 103735009 Palliative care (zu weit, auch neben tumorspezifischer Therapie). Weitere
+    Unterbegriffe von 373811001 (373813003, 373814009, 373816006, 373817002, 399626004) passen nicht zur
+    ENCR-Liste. Die MII-ConceptMap des Moduls Onkologie bildet die oBDS-Therapieempfehlungen WW auf 373818007,
+    AS auf 424313000 und KW auf 897016006 ab.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Meldung Tumorkonferenz
+  path: oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/Tumorkonferenz/Therapieempfehlung/Menge_Typ_Therapieempfehlung/Typ_Therapieempfehlung
+    (WW, AS, WS, KW); oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/Tumorkonferenz/Therapieempfehlung/Abweichung_Patientenwunsch
+    (J/N/U)
+  notes: 'oBDS-XML-Schema 3.1.0 (14.10.2026), nur teilweise deckungsgleich: Empfehlung der Tumorkonferenz
+    (KW = keine weitere tumorspezifische Therapie empfohlen), nicht der Grund; Ablehnung nur als Abweichung
+    auf Patientenwunsch.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.activity:obds.detail.code (WW, AS, WS, KW); CarePlan.activity.detail.statusReason (Abweichung
+    auf Patientenwunsch)
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Tumorkonferenz).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.status = not-done; Procedure.statusReason (Grund); Procedure.subject
+  notes: FHIR R4 (4.0.1).
+instruction_de: 'Wenn nach der Diagnose keine tumorspezifische Behandlung begonnen wird, den Grund angeben:
+  Watchful Waiting, Active Surveillance, Ablehnung durch die Patient:in, nur symptomatische Behandlung,
+  Tod vor Behandlungsbeginn oder nicht spezifiziert.'
+constraints_de: Nur bei fehlender tumorspezifischer Therapie nach der Diagnose. Das Therapieziel (z. B.
+  Best Supportive Care) steht in goalOfCare (palliative).
+care_process:
+  trigger: Therapieentscheidung nach der Diagnose ohne tumorspezifische Behandlung
+  frequency_pattern: once
+  responsible_role: Onkolog:in (Tumorkonferenz)
+evidence:
+  guideline_references:
+  - source: andere
+    version: 'ENCR Recommendation: Treatment Data Recording (phase I), 2025 (Dokumentversion 27-09-2024,
+      PDF Januar 2025)'
+    section: 5. Reason for no treatment, Table 5, Variable „Reason for no anticancer treatment“ (Spalte
+      Coding) [Registerempfehlung, Tier 1]
+    locator: S. 17 (PDF-Seite)
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://encr.eu/sites/default/files/Recommendations/ENCR-Recommendation_Treatment_EN_Jan2025.pdf
+    accessed: '2026-12-03'
+  - source: andere
+    version: 'ENCR Recommendation: Treatment Data Recording (phase I), 2025 (Dokumentversion 27-09-2024,
+      PDF Januar 2025)'
+    section: Defining Treatment and Types of Treatments [Registerempfehlung]
+    locator: S. 4 (PDF-Seite)
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://encr.eu/sites/default/files/Recommendations/ENCR-Recommendation_Treatment_EN_Jan2025.pdf
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - tumorspezifische Therapie
+  - Therapieverzicht
+  - Watchful Waiting
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat reasonForNoAnticancerTreatment, Batch
+      21; Teile 08 (Nr. 17))
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Abgrenzung zu goalOfCare (Best Supportive Care als Ziel dort); r5-5)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 5 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n10.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/08-europaeisch-international.md
+issues:
+- Nur internationale Fundstelle (ENCR); sie begründet nach Entscheidung 16 a) (2026-12-04) keine Dokumentationspflicht
+  und ist in Deutschland nicht verbindlich.
+- 'Codes offen: ENCR-Code 3 (Watchful waiting or active surveillance), 5 (Symptomatic treatment only)
+  und 9 (fehlend oder unbekannt) ohne Standardcode.'
+- 'Abgrenzung nach Entscheidung r5-5 c) der Gesamtprüfung (2026-12-04): Best Supportive Care als Therapieziel
+  in goalOfCare (palliative); hier der Verzicht auf tumorspezifische Therapie mit Grund (ENCR 5 „Symptomatic
+  treatment only“). Verwandt: tumorBoardGuidelineDeviation (treatment) und Bestandselement treatmentStatus
+  (primarycare, Wert therapiefrei/Beobachtung).'
+- 'Abgleich mit dem Teil Krebsregister nötig; Nutzen: Ausschlussgründe in Qualitätsindikatoren (z. B.
+  Ablehnung) auswertbar machen.'
+- oBDS-Feld 19.1 (Typ der Therapieempfehlung) ist auch das Ziel von tumorBoardTherapyRecommendation (treatment);
+  WW, AS, WS und KW sind dort Empfehlungen, hier nur eine Näherung für den Grund einer nicht begonnenen
+  Therapie.
+related_elements: []

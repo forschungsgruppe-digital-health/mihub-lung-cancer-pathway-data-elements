@@ -1,0 +1,240 @@
+id: mihub.lung.treatment.pathologicalTnmClassification.v0.1
+uuid: 43503f23-266b-4be1-926b-7ff4e4a9c952
+name: pathologicalTnmClassification
+label_de: Pathologische TNM-Klassifikation (pTNM) mit Zusätzen und Auflage
+definition_de: Pathologische T-, N- und M-Kategorie nach der gültigen TNM-Klassifikation, in der Regel
+  am Resektionspräparat, mit der verwendeten Auflage und den Zusätzen y (nach neoadjuvanter Therapie),
+  r (Rezidiv) und a (Autopsie).
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '384625004'
+    display: pT category
+  - system: snomed-ct
+    code: '371494008'
+    display: pN category
+  - system: snomed-ct
+    code: '371497001'
+    display: pM category
+  - system: snomed-ct
+    code: '421755005'
+    display: y
+  - system: loinc
+    code: 21899-0
+    display: Primary tumor.pathology Cancer
+  - system: loinc
+    code: 21900-6
+    display: Regional lymph nodes.pathology [Class] Cancer
+  - system: loinc
+    code: 21901-4
+    display: Distant metastases.pathology [Class] Cancer
+  - system: loinc
+    code: 21917-0
+    display: Version used [Identifier] TNM classification
+  - system: snomed-ct
+    code: '1386333000'
+    display: UICC TNM Classification of Malignant Tumours 9th edition
+  - system: loinc
+    code: 101658-3
+    display: Cancer staging after multimodality therapy
+  - system: loinc
+    code: 101659-1
+    display: Cancer staging after tumor recurrence
+  - system: snomed-ct
+    code: '421188008'
+    display: r
+  - system: loinc
+    code: 101660-9
+    display: Cancer staging during autopsy
+  - system: snomed-ct
+    code: '421426001'
+    display: a
+  notes: 'Beobachtungscodes: pT = SNOMED 384625004 bzw. LOINC 21899-0 „Primary tumor.pathology Cancer“,
+    pN = 371494008 bzw. 21900-6 „Regional lymph nodes.pathology [Class] Cancer“, pM = 371497001 bzw. 21901-4
+    „Distant metastases.pathology [Class] Cancer“ (die SNOMED-Codes liegen in den ValueSets von MII und
+    mCODE). TNM-Auflage: LOINC 21917-0 „Version used [Identifier] TNM classification“ mit Wert aus https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-tnm-version
+    (im MII-Profil Observation.method, Code 9 für die 9. Auflage); SNOMED CT 1386333000 „UICC TNM Classification
+    of Malignant Tumours 9th edition“ nur als Beispiel für die 9. Auflage. Zusätze: y = 421755005 mit
+    LOINC 101658-3 „Cancer staging after multimodality therapy“, r = 421188008 mit LOINC 101659-1 „Cancer
+    staging after tumor recurrence“, a = 421426001 mit LOINC 101660-9 „Cancer staging during autopsy“
+    (wie die MII-Profile y-, r- und a-Symbol); das Präfix p je Kategorie über die Extension mii-ex-onko-tnm-cp-praefix
+    (https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-tnm-cp-praefix).
+    Die Werte (TX, T0 … T4, NX, N0 … N3, M0 … M1c) führt das Element nicht; sie kommen aus den MII-Wertelisten
+    https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-tnm-t-kategorie-werte,
+    https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-tnm-n-kategorie-werte
+    und https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-tnm-m-kategorie-werte
+    (CodeSystem https://www.uicc.org/resources/tnm, MII KDS Onkologie 2026.0.3; Regel TNM-Werte, Entscheidungen
+    r1-5 a und r2-5 a, 2026-12-04). SNOMED-Entsprechungen der Werte nennt die ConceptMap https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ConceptMap/mii-cm-onko-tnm-uicc-sct-pathological.
+    Die 22 Wertcodings (pT, pN, pM), die die Gesamtprüfung r1 ergänzt hatte, sind deshalb wieder entfernt
+    (siehe issues). Die UICC-Stadiengruppe steht nur im Bestandselement tnmStage (primarycare).'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: TNM_Typ (Pathologie/pTNM; OP/TNM; Diagnose/pTNM)
+  path: Version (8.2), y_Symbol (8.3), r_Symbol (8.4), a_Symbol (8.5), c_p_u_Praefix_T/_N/_M (8.6–8.8),
+    T (8.9), N (8.11), M (8.12)
+  notes: 'oBDS 3.1.0: Präfix p je Kategorie; TNM-Version 9 meldbar. Datum der Klassifikation Feld 8.1.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tnm-klassifikation
+  resource: Observation
+  path: Observation.code = 399588009 Pathologic TNM stage grouping; Observation.hasMember → T-, N-, M-Kategorie,
+    y-, r- und a-Symbol; Observation.method (TNM-Version)
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_TNM_Klassifikation, Grouper). Die UICC-Stadiengruppe
+    (value) bleibt beim Bestandselement tnmStage.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tnm-t-kategorie
+  resource: Observation
+  path: Observation.code (384625004 pT category); Observation.code.extension:cpPraefix (p); Observation.valueCodeableConcept
+    (REQUIRED mii-vs-onko-tnm-t-kategorie-werte)
+  notes: MII KDS Onkologie 2026.0.3; analog mii-pr-onko-tnm-n-kategorie (371494008, Werte mii-vs-onko-tnm-n-kategorie-werte)
+    und mii-pr-onko-tnm-m-kategorie (371497001, Werte mii-vs-onko-tnm-m-kategorie-werte, ohne M1c1 und
+    M1c2).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tnm-y-symbol
+  resource: Observation
+  path: Observation.code (LOINC 101658-3 „Cancer staging after multimodality therapy“); Observation.valueCodeableConcept
+    (SNOMED 421755005)
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_TNM_y_Symbol); analog mii-pr-onko-tnm-r-symbol (LOINC
+    101659-1 „Cancer staging after tumor recurrence“, Wert 421188008) und mii-pr-onko-tnm-a-symbol (LOINC
+    101660-9 „Cancer staging during autopsy“, Wert 421426001).
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-tnm-primary-tumor-category
+  resource: Observation
+  path: Observation.code (preferred 384625004 pT category); Observation.valueCodeableConcept
+  notes: mCODE STU4 (4.0.0); analog mcode-tnm-regional-nodes-category (371494008) und mcode-tnm-distant-metastases-category
+    (371497001). Werte nach AJCC; im deutschen Kontext gilt UICC.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Nach Resektion pT, pN und pM nach der gültigen TNM-Auflage (laut Befund-Vorlage der S3-LL
+  die 9. Auflage) mit den Werten der MII-Wertelisten angeben, die Auflage mit; nach neoadjuvanter Therapie
+  mit Zusatz y (ypTNM), beim Rezidiv mit r, bei Autopsie mit a. Die Zahl der befallenen und untersuchten
+  Lymphknoten (z. B. pN1 (3/26)) steht in examinedAndInvolvedLymphNodes; Mikrometastasen als N1mi. Die
+  UICC-Stadiengruppe in tnmStage erfassen.
+care_process:
+  trigger: Pathologische Aufarbeitung des Resektionspräparats nach Lungenresektion
+  frequency_pattern: per-procedure
+  responsible_role: Patholog:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.6, Empf. 6.52 (EK, Starker Konsens, geprüft 2026)
+    locator: S. 170
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 19.2, Tab. 47 (Stand 03/2025)
+    locator: S. 516
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Pathologie
+  - TNM
+  - Staging
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pathologicalTnmClassification, Batch
+      6; Teile 01 Nr. 52)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (TNM-Werte über die MII-Wertelisten, 22 Wertcodings entfernt, Zusätze r und a ergänzt; isPartOf
+      resectionPathologyReport; hasPart lymphovascularPerineuralInvasion); 2026-12-04: Folgerungen aus
+      der Gesamtprüfung (Auflage als Wert aus mii-vs-onko-tnm-version, SNOMED CT 1386333000 nur als Beispiel;
+      Hinweis zur Auflagen-Werteliste wie in clinicalTnmClassification)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 7 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n5.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung der ergänzten Codings am MII TermServ (SNOMED CT International 20260701,
+      LOINC 2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: '32 Codes geprüft (25 ergänzt: pT-, pN- und pM-Werte, Auflage, y-Symbol), Anzeigetexte vom
+      Server übernommen'
+    report: docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/r1.md
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung der Codings nach der Umsetzung der Regel TNM-Werte am MII TermServ (SNOMED
+      CT International 20260701, LOINC 2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: '14 Codes geprüft (4 ergänzt: Zusätze r und a mit LOINC 101659-1 „Cancer staging after tumor
+      recurrence“ und 101660-9 „Cancer staging during autopsy“; 22 Wertcodings entfernt), Anzeigetexte
+      vom Server übernommen'
+    report: docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/r1.md
+issues:
+- 'G2: Teilangabe des Sammelelements tnmStage (Phase primarycare), das klinische und pathologische Klassifikation
+  mit UICC-Stadium zusammenfasst; das Sammelelement bleibt.'
+- Laut S3-LL (S. 150) ist pTNM Grundlage der Indikation zur adjuvanten Therapie. Abgrenzung zur klinischen
+  Klassifikation (Entwurf clinicalTnmClassification, diagnostics).
+- 'Zusätzliche internationale Fundstelle (Teil 08, Nr. 8; nicht unter den Fundstellen): ENCR-Standarddatensatz
+  2023 und IASLC (TNM 9) führen (y)pTNM mit Auflage je Inzidenzjahr; ESMO verlangt noch TNM 8.'
+- 'Werte offen: Tis (AIS) und Tis (SCIS) stehen weder in der MII-Werteliste der T-Kategorie noch als SNOMED-UICC-Qualifier
+  (nur Tis).'
+- In den MII-Wertelisten 2026.0.3 fehlen M1c1 und M1c2 (TNM 9).
+- Auflage über mii-vs-onko-tnm-version (CodeSystem mii-cs-onko-tnm-version, im Paket 2026.0.3 Auflagen
+  1–9, damit auch Altfälle nach der 8. Auflage); SNOMED CT 1386333000 nur als Beispiel für die 9. Auflage.
+  Der MII TermServ lieferte am 2026-12-04 noch die Fassung 2025.1.0 dieser Werteliste mit den Auflagen
+  1–8.
+- 'Entfernte Wertcodings (Regel TNM-Werte, Entscheidungen r1-5 a und r2-5 a, 2026-12-04): pT TX, T0, Tis,
+  T1mi, T1a, T1b, T1c, T2a, T2b, T3, T4, pN NX, N0, N1, N1mi, N2a, N2b, N3, pM M1a, M1b, M1c1, M1c2 (SNOMED-UICC-Qualifier
+  nach der ConceptMap mii-cm-onko-tnm-uicc-sct-pathological). pM1c1 (1395951000) und pM1c2 (1395952007)
+  sind am TermServ aktiv, fehlen aber in der ConceptMap 2026.0.3; pM0 hat dort keinen Code.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.tnmStage.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.pathologicalTumorSize.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.tumorExtentAndPleuralInvasion.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.additionalTumorFoci.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.examinedAndInvolvedLymphNodes.v0.1
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.lymphovascularPerineuralInvasion.v0.1

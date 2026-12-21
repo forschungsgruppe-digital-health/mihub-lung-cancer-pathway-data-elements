@@ -1,0 +1,180 @@
+id: mihub.lung.diagnostics.supplementaryStagingImaging.v0.1
+uuid: 04e8d67a-8086-4441-950e-ae97967c7cb6
+name: supplementaryStagingImaging
+label_de: Ergänzende oder ersetzende Staging-Bildgebung
+definition_de: 'Weitere bildgebende Untersuchung im Staging, die CT, PET/CT und Schädel-MRT ergänzt oder
+  ersetzt, mit Art und Datum: Ganzkörper-MRT, Knochenszintigrafie, CT oder Sonografie des Abdomens, MRT
+  des Thorax bei Pancoast-Tumor.'
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: bildgebung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: Ganzkörper-MRT = 426252008, LOINC 46358-8 „MR Whole body“; Knochenszintigrafie = 41747008 „Radioisotope
+    scan of bone“, LOINC 39818-0 „NM Whole body Bone Views“, OPS 3-705 (Endstellen .0/.1); CT des Abdomens
+    = 169070004, OPS 3-225 (mit Kontrastmittel); Sonografie des Abdomens = 45036003, LOINC 24558-9 „US
+    Abdomen“; MRT des Thorax = 6007000 bzw. 432815006 (mit Kontrastmittel), LOINC 24629-8 „MR Chest“,
+    OPS 3-809 bzw. 3-822. OPS 2026 an der BfArM-Seite geprüft (2026-12-04); für die Ganzkörper-MRT und
+    die Sonografie des Abdomens wurde kein spezifischer OPS-Kode gefunden. Das Datum steht in Procedure.performed[x].
+  codings:
+  - system: snomed-ct
+    code: '426252008'
+    display: MRI of whole body
+  - system: loinc
+    code: 46358-8
+    display: MR Whole body
+  - system: snomed-ct
+    code: '41747008'
+    display: Radioisotope scan of bone
+  - system: loinc
+    code: 39818-0
+    display: NM Whole body Bone Views
+  - system: ops
+    code: 3-705
+    display: Szintigraphie des Muskel-Skelett-Systems
+  - system: snomed-ct
+    code: '169070004'
+    display: CT of abdomen
+  - system: ops
+    code: 3-225
+    display: Computertomographie des Abdomens mit Kontrastmittel
+  - system: snomed-ct
+    code: '45036003'
+    display: Ultrasonography of abdomen
+  - system: loinc
+    code: 24558-9
+    display: US Abdomen
+  - system: snomed-ct
+    code: '6007000'
+    display: MRI of chest
+  - system: snomed-ct
+    code: '432815006'
+    display: MRI of chest with contrast
+  - system: loinc
+    code: 24629-8
+    display: MR Chest
+  - system: ops
+    code: 3-809
+    display: Native Magnetresonanztomographie des Thorax
+  - system: ops
+    code: 3-822
+    display: Magnetresonanztomographie des Thorax mit Kontrastmittel
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:ops, Procedure.code.coding:sct (Art); Procedure.performed[x] (Datum)
+  notes: MII KDS Prozedur im Paket de.medizininformatikinitiative.kerndatensatz.base 2026.0.1 (MII_PR_Prozedur_Procedure).
+    code 1..1 mit coding:ops (REQUIRED mii-vs-prozedur-ops) und coding:sct (REQUIRED procedures-sct);
+    performed[x] 1..1 (dateTime oder Period); bei OPS-Kodierung zusätzlich Procedure.category mit SNOMED-Coding
+    (Invariante proc-mii-1). Eine Alternative mit DICOM-Bezug ist das MII-Modul Bildgebung (im Bestand
+    bei petCtFollowUp genutzt; Paket hier nicht geprüft).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (Art); Procedure.performedDateTime (Datum)
+  notes: FHIR R4 (4.0.1), ohne Profil. Im oBDS 3.1.0 gibt es kein Feld für Staging-Untersuchungen.
+instruction_de: 'Art und Datum jeder ergänzenden oder ersetzenden Staging-Bildgebung erfassen: Ist keine
+  FDG-PET/CT möglich, Untersuchung auf extrathorakale Metastasen mittels Ganzkörper-MRT oder Knochenszintigrafie
+  plus CT bzw. Sonografie des Abdomens (Empf. 6.6); MRT des Thorax bei Sulcus-superior-Tumor (Pancoast-Tumor)
+  und kurativer Intention (Empf. 6.10).'
+constraints_de: CT von Thorax und Abdomen, FDG-PET/CT und Schädel-MRT im Standard-Staging erfassen stagingCtThoraxAbdomen,
+  stagingPetCt und stagingBrainImaging.
+care_process:
+  trigger: Staging bei Erstdiagnose, wenn keine FDG-PET/CT möglich ist, oder bei Pancoast-Tumor
+  frequency_pattern: per-imaging-event
+  responsible_role: Radiolog:in / Nuklearmediziner:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.3.2.1, Empf. 6.6 (A, Starker Konsens, geprüft 2026)
+    locator: S. 122
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.3.2.1, Empf. 6.10 (EK, Starker Konsens, geprüft 2026)
+    locator: S. 125
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: Kap. 5.2.1 Erstdiagnose
+    locator: Tabelle 3, Zeile „MRT Ganzkörper“; Druckfassung S. 13
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: Kap. 6.1.5 Pancoast-Tumor
+    locator: erster Absatz; Druckfassung S. 30
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Staging
+  - Bildgebung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat supplementaryStagingImaging, Batch
+      2; Teile 05 Nr. 9, 01 Nr. 32, 01 Nr. 33)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Sammel-Element bestätigt)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83, OPS 2026) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 14 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n2.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 4 Fundstellen, davon 4 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md; docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md
+issues:
+- '[G3] Sammel-Element: Der Katalog führt Bildgebung sonst je Verfahren (z. B. abdominalUltrasoundFollowUp,
+  chestXRayFollowUp). Nach der Gesamtprüfung (r2-7 a) bleibt es ein Sammel-Element mit Art und Datum als
+  Komponenten, wie in Frage 6 der Übersicht vorgeschlagen; bei der Freigabe bestätigen.'
+- Onkopedia SCLC (Tab. 2) nennt zusätzlich die Röntgenaufnahme des Thorax in 2 Ebenen (Stufe 1); sie gehört
+  in den Entwurf chestXRayAtDiagnosis, nicht in diese Werteliste. Die Somatostatin-Rezeptor-Diagnostik
+  führt somatostatinReceptorImaging als eigenes Element.
+- 'Verwandt in Phase followup: abdominalUltrasoundFollowUp und ctAbdomenFollowUp; den Befundbericht führt
+  diagnosticReportDocument (primarycare).'
+- CT des Abdomens (169070004, OPS 3-225) steht auch in stagingCtThoraxAbdomen; hier nur erfassen, wenn
+  sie nicht Teil der Staging-CT von Thorax und Abdomen ist.
+related_elements: []

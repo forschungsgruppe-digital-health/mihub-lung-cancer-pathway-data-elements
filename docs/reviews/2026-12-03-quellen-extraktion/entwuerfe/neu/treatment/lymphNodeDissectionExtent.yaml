@@ -1,0 +1,185 @@
+id: mihub.lung.treatment.lymphNodeDissectionExtent.v0.1
+uuid: 449c18dd-a190-4220-b550-1ea18d399d99
+name: lymphNodeDissectionExtent
+label_de: Ausmaß der Lymphknotendissektion
+definition_de: Art der intraoperativen Lymphknotenentfernung (systematische Dissektion nach ESTS-Kriterien,
+  Sampling, keine) mit den erfassten N2-Stationen.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..1
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '178284008'
+    display: Block dissection of mediastinal lymph nodes
+  - system: snomed-ct
+    code: '178297005'
+    display: Mediastinal lymph nodes sampling
+  - system: snomed-ct
+    code: '385660001'
+    display: Not done
+  - system: ops
+    code: 5-407.1
+    display: 'Radikale (systematische) Lymphadenektomie im Rahmen einer anderen Operation: Mediastinal'
+  - system: ops
+    code: 5-407.5
+    display: 'Radikale (systematische) Lymphadenektomie im Rahmen einer anderen Operation: Peribronchial'
+  - system: ops
+    code: 5-401.2
+    display: 'Exzision einzelner Lymphknoten und Lymphgefäße: Mediastinal, offen chirurgisch'
+  - system: ops
+    code: 5-401.7
+    display: 'Exzision einzelner Lymphknoten und Lymphgefäße: Mediastinal, thorakoskopisch'
+  notes: Systematische Dissektion = SNOMED 178284008 (nächstliegendes Konzept; die ESTS-Kriterien bildet
+    es nicht ab) bzw. OPS 5-407.1 (mediastinal) und 5-407.5 (peribronchial); Sampling = SNOMED 178297005
+    bzw. OPS 5-401.2/5-401.7 (Exzision einzelner mediastinaler Lymphknoten); keine = 385660001 Not done
+    (Qualifier, zusammen mit dem Prozedurcode). OPS 5-406.7 (regionale Lymphadenektomie, mediastinal)
+    ist weder dem Sampling noch der systematischen Dissektion eindeutig zuzuordnen und steht deshalb nicht
+    in der Werteliste. Kein SNOMED-Konzept „systematische Lymphknotendissektion“ gefunden. Die erfassten
+    N2-Stationen sind eine Komponente (Procedure.bodySite, Stationen nach der IASLC-Lymphknotenkarte);
+    die Lymphknotenzahlen führt nur examinedAndInvolvedLymphNodes (Entscheidung r1-2 a, 2026-12-04).
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP_Typ
+  path: OP/Menge_OPS/OPS/Code und Version (Felder 13.3, 13.4)
+  notes: 'oBDS 3.1.0: Die Lymphadenektomie ist als OPS-Kode der Operation meldbar (z. B. 5-407.1). Ein
+    Feld für die Art der Dissektion oder die Stationen gibt es nicht; Anzahlen nur über Histologie/LK_untersucht
+    und LK_befallen (6.7, 6.8).'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.code.coding:ops
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Operation): OPS-Kode der Lymphadenektomie als weiteres
+    Coding bzw. eigene Operation; Intention-Extension Pflicht. Die Anzahlprofile mii-pr-onko-anzahl-untersuchte-lymphknoten
+    und -befallene-lymphknoten tragen die Zahl der Lymphknoten, nicht das Ausmaß der Dissektion.'
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-related-surgical-procedure
+  resource: Procedure
+  path: Procedure.code (SNOMED, extensible)
+  notes: mCODE STU4 (4.0.0), CancerRelatedSurgicalProcedure; Procedure.code extensible an mcode-cancer-related-surgical-procedure-vs
+    (SNOMED descendent-of 387713003 Surgical procedure). 178284008 liegt darunter; 178297005 Mediastinal
+    lymph nodes sampling nicht (Eltern 178292004 Sampling of lymph node, 118696008 Procedure on mediastinum),
+    ist bei extensible Bindung aber zulässig.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.bodySite (Stationen)
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Im OP-Bericht angeben, ob eine systematische Lymphknotendissektion nach ESTS-Kriterien,
+  ein Sampling oder keine Lymphknotenentfernung erfolgte, dazu die erfassten N2-Stationen (Komponente).
+  Die Zahl der Lymphknoten steht in examinedAndInvolvedLymphNodes (Zahl am Präparat).
+constraints_de: 'Systematische Lymphadenektomie laut S3-LL (Hintergrund zu Empf. 8.38): mindestens 3 hiläre
+  und interlobäre Lymphknoten (N1) sowie 3 mediastinale Lymphknoten aus 3 verschiedenen N2-Stationen,
+  darunter immer Station 7. Die Stationen stehen hier, die Lymphknotenzahlen in examinedAndInvolvedLymphNodes
+  (Entscheidung r1-2 a, 2026-12-04).'
+care_process:
+  trigger: Lungenresektion, insbesondere mit kurativer Intention
+  frequency_pattern: per-procedure
+  responsible_role: Thoraxchirurg:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 19.2 Template Pathologiebefund-Resektionspräparat, Tab. 47 (Stand 03/2025), Zeile Lymphknoten
+    locator: S. 516
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.2, Empf. 8.38 (neu 2026, Starker Konsens)
+    locator: S. 249
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.3.2, Empf. 8.16 (geprüft 2026, Starker Konsens)
+    locator: S. 216
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.2, Hintergrundtext zu Empf. 8.38
+    locator: S. 249
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: Kap. 6.2.1.2 Lymphknoten
+    locator: Aufzählung; Druckfassung S. 52
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Operation
+  - Lymphknotendissektion
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat lymphNodeDissectionExtent, Batch 6;
+      Teile 02 Nr. 23, 05 Nr. 38)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Lymphknotenzahlen entfernt, N2-Stationen als Komponente)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701, OPS 2026) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 7 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n5.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 5 Fundstellen, davon 5 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md
+issues:
+- Lymphknotenzahlen nur in examinedAndInvolvedLymphNodes (Entscheidung r1-2 a, 2026-12-04); hier Art der
+  Dissektion und die erfassten N2-Stationen als Komponente (Entscheidung r1-8 a).
+- Die IASLC-Definition der R0-Resektion (S3-LL S. 237) setzt die Zahl der dissezierten Stationen voraus
+  (residualTumorClassification).
+- Onkopedia NSCLC Kap. 6.1.4.2 macht die postoperative Bestrahlung davon abhängig, ob systematisch disseziert
+  wurde; kapselüberschreitende Lymphknotenmetastasen sind ein weiteres Kriterium (nicht Teil dieses Elements).
+- 'Zusätzliche internationale Fundstelle (Teil 08, Nr. 11; nicht unter den Fundstellen): ESMO Early nennt
+  drei mediastinale und drei hiläre Lymphknotenstationen; Werteliste bzw. Zielwerte abgleichen.'
+- OPS 5-406.7 (regionale Lymphadenektomie, mediastinal) lässt sich keinem Wert eindeutig zuordnen (Sampling
+  oder systematische Dissektion); Zuordnung klären.
+- 'Codes offen: kein SNOMED-Konzept für die systematische Lymphknotendissektion nach ESTS.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1

@@ -1,0 +1,154 @@
+id: mihub.lung.treatment.resectabilityClassification.v0.1
+uuid: 679394f9-1a05-42b2-8be6-ac7317fa3b95
+name: resectabilityClassification
+label_de: Einstufung der Resektabilität durch das initiale Tumorboard
+definition_de: 'Ergebnis der ersten Tumorboard-Entscheidung im Stadium II/III: primär resektabel, resektabel
+  nur mit Pneumonektomie oder keine R0-Resektion erreichbar; dazu die Angabe „unsichere Resektabilität“.'
+phase: treatment
+tumor_entity:
+- NSCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..1
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '11511000224100'
+    display: Tumor surgically resectable
+  - system: snomed-ct
+    code: '711361003'
+    display: Tumor surgically unresectable
+  - system: snomed-ct
+    code: '64957009'
+    display: Uncertain
+  notes: 'Zuordnung: primär resektabel = 11511000224100 Tumor surgically resectable (finding); keine R0-Resektabilität
+    = 711361003 Tumor surgically unresectable (finding; Näherung: das Konzept sagt nichts über den Resektionsstatus
+    R0); unsichere Resektabilität = 64957009 Uncertain (qualifier value, Näherung). „Pneumonektomie notwendig“
+    hat kein Konzept: 49795001 Total pneumonectomy ist eine Prozedur (procedure), kein Befund zur Resektabilität;
+    deshalb nicht aufgenommen (Gegenprüfung 2026-12-04); bis zur Festlegung eines Codes als Text (CodeableConcept.text).
+    Suche am MII TermServ (2026-12-04) nach „resectable“, „borderline resectable“, „potentially resectable“,
+    „resectability“, „pneumonectomy required“: keine weiteren Konzepte. Datentyp CodeableConcept mit Bindung
+    extensible statt code (Regel code-Bindung, Entscheidung r1-6 a, 2026-12-04), weil „Pneumonektomie
+    notwendig“ keinen Code hat.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.supportingInfo (Verweis auf die Observation der Resektabilität)
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Tumorkonferenz); kein eigenes Feld für die Resektabilität.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.effectiveDateTime (Datum der Tumorkonferenz)
+  notes: FHIR R4 (4.0.1). Kein Ziel in oBDS 3.1.0 und mCODE STU4 (4.0.0).
+instruction_de: Ergebnis der ersten Tumorboard-Entscheidung bei NSCLC im Stadium II/III dokumentieren
+  (Empf. 8.30). Bei unsicherer Resektabilität im Stadium IIIA/IIIB soll die Empfehlung zur Art der multimodalen
+  Therapie erst nach erweiterter Diagnostik und eingehender Diskussion im Tumorboard fallen (Empf. 8.28).
+  Die Resektabilität wird in der Regel vor Therapiebeginn festgelegt.
+constraints_de: 'Nur die Einstufung des initialen Tumorboards nach Empf. 8.30; die dreiteilige Operabilität
+  (Empf. 8.26) und spätere Neubewertungen stehen in operabilityAssessment. Konsistenzregel (Entscheidung
+  r1-1 a, 2026-12-04): Die chirurgisch-technische Dimension in operabilityAssessment desselben Tumorboards
+  muss passen: primär resektabel oder Pneumonektomie notwendig → technische Dimension gegeben, keine R0-Resektabilität
+  → nicht gegeben, unsichere Resektabilität → unsicher.'
+care_process:
+  trigger: erste (prätherapeutische) Tumorkonferenz im Stadium II/III
+  frequency_pattern: once
+  responsible_role: Thorax-Onkologisches Tumorboard (Thoraxchirurgie)
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.1, Empf. 8.30 (modifiziert 2026, Starker Konsens)
+    locator: S. 234
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.1, Empf. 8.28 (neu 2026, Starker Konsens)
+    locator: S. 233
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.1 Therapiestruktur (Onkopedia ohne Empfehlungsgrad; Wortlaut: Abbildungsfußnote)'
+    locator: Abbildung 4, Fußnote 6; Druckfassung S. 22
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.1.4.1.2 Adjuvante systemische Therapie im resektablen Stadium III (Onkopedia ohne
+      Empfehlungsgrad; Wortlaut: „sollte“)'
+    locator: zweiter Satz; Druckfassung S. 27
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Resektabilität
+  - Tumorboard
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat resectabilityClassification, Batch
+      1; Teile 02 Nr. 4, 05 Nr. 30)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Datentyp CodeableConcept; Konsistenzregel zu operabilityAssessment)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 4 Fundstellen, davon 4 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md
+issues:
+- 'G2: Teilangabe des Sammelelements tumorBoardDecision (primarycare, Freitext); das Sammelelement bleibt
+  unverändert, die Teilangabe ist ein eigenes Element mit isPartOf (Entscheidung der Maintainer:in 2026-12-04).
+  Phase treatment laut Zuweisung 2026-12-04 (Kandidat: primarycare).'
+- 'Getrennt von operabilityAssessment gehalten (Entscheidung r1-1 a, 2026-12-04): Empf. 8.26 verlangt
+  drei Dimensionen je Tumorboard, Empf. 8.30 ein Ergebnis des initialen Tumorboards mit drei Ausprägungen;
+  die gleichen Codes sind über die Konsistenzregel in constraints_de verbunden.'
+- 'Codes offen: kein Konzept für „Pneumonektomie notwendig“; „unsichere Resektabilität“ und „keine R0-Resektabilität“
+  nur als Näherung kodiert (siehe value_set.notes).'
+- „Potentiell resektabel“ (Onkopedia Tab. 8, Stadium IIIA3) ist kein Wert der Liste. Die Untergruppe nach
+  Robinson (IIIA1–IIIA4) erfasst der Entwurf stageIIIAN2Subgroup (diagnostics).
+- Empf. 8.29 verlangt dafür Diagnostik, die nicht älter als 4 Wochen ist; das gehört zu den Diagnostik-Elementen.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.stageIIIAN2Subgroup.v0.1

@@ -1,0 +1,110 @@
+id: mihub.lung.treatment.biologicallyEffectiveDose.v0.1
+uuid: 21ab7436-9429-4770-9145-ca1120916208
+name: biologicallyEffectiveDose
+label_de: Biologisch effektive Dosis (BED10) bei Stereotaxie
+definition_de: Aus Einzeldosis und Zahl der Fraktionen berechnete biologisch effektive Dosis (α/β = 10
+  Gy) als Zielgröße der stereotaktischen Bestrahlung der Lunge.
+phase: treatment
+tumor_entity:
+- NSCLC
+category: messwert
+datatype: Quantity
+cardinality: 0..*
+unit: Gy
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  codings:
+  - system: local-no-standard-binding
+    code: BED10
+    display: Biologisch effektive Dosis bei α/β = 10 Gy
+  notes: 'Kein Standardcode für die biologisch effektive Dosis oder die EQD2 gefunden (SNOMED CT International
+    20260701 und Germany Edition 20261115, LOINC 2.83; Suche „biologically effective dose“, „BED“, „equivalent
+    dose“). Nächstliegend, aber nicht bedeutungsgleich: 445461008 Total radiation dose delivered (physikalische
+    Gesamtdosis, siehe radiotherapyDoseFractionation). Berechnung nach dem linear-quadratischen Modell:
+    BED = n · d · (1 + d / (α/β)) mit n Fraktionen und Einzeldosis d in Gy.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueQuantity (UCUM Gy); Observation.derivedFrom → Dosis und Fraktionierung
+  notes: FHIR R4 (4.0.1), ohne Profil; Observation.code lokal (BED10). oBDS 3.1.0, MII KDS Onkologie 2026.0.3
+    und mCODE STU4 haben kein Feld für die biologisch effektive Dosis.
+instruction_de: Bei stereotaktischer Bestrahlung der Lunge die verschriebene BED10 aus dem Bestrahlungsplan
+  übernehmen oder aus Einzeldosis und Zahl der Fraktionen berechnen. Für zentrale Tumoren nennt Empf.
+  8.11 eine BED10 von 100–135 Gy bei mindestens 4 Fraktionen.
+constraints_de: Nur bei stereotaktischer Bestrahlung (radiotherapyTechnique = Stereotaxie). Wert > 0 Gy.
+care_process:
+  trigger: Bestrahlungsplanung einer stereotaktischen Bestrahlung der Lunge
+  frequency_pattern: per-procedure
+  responsible_role: Radioonkolog:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.3.1, Empf. 8.11 (geprüft 2026, Starker Konsens)
+    locator: S. 210
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.3.1, Hintergrund Stereotaktische Radiotherapie im Stadium I
+    locator: S. 212
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Stereotaxie
+  - Strahlentherapie
+  - Dosis
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat biologicallyEffectiveDose, Batch 7;
+      Teile 02)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Hinweis zur Kardinalität, r4-11; Stand der Entscheidung r4-8)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md
+issues:
+- 'Abgeleitete Größe: aus Einzeldosis und Zahl der Fraktionen (radiotherapyDoseFractionation) berechenbar.
+  Als eigenes Element nur sinnvoll, wenn der verschriebene Wert selbst dokumentiert werden soll (Teil
+  02); sonst gehört die Berechnung in die Auswertungsschicht. Nach der Gesamtprüfung (r4-8) nicht zur
+  Aufnahme empfohlen: BED10 aus radiotherapyDoseFractionation ableiten, außer der verschriebene Wert soll
+  selbst dokumentiert werden.'
+- 'Codes offen: kein Standardcode für BED bzw. EQD2 (siehe value_set.notes); lokaler Code BED10.'
+- 'Lesart der Kardinalität je Linie/Serie: GLOSSARY §21, eigene Freigabe offen'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.radiotherapyDoseFractionation.v0.1
+- relation: isPartOf
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1

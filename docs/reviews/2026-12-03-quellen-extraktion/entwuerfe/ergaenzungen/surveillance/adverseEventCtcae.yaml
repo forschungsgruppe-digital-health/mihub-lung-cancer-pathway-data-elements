@@ -1,0 +1,196 @@
+id: mihub.lung.surveillance.adverseEventCtcae.v0.1
+uuid: a8826e92-f2ff-5f96-9e1f-cddf2377edfb
+name: adverseEventCtcae
+label_de: Unerwünschtes Ereignis (CTCAE)
+definition_de: Therapieassoziiertes unerwünschtes Ereignis nach NCI CTCAE v5.0/v6.0 mit Grad 1–5.
+phase: surveillance
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  uri: https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events
+  standard_binding_status: pending-mapping
+  notes: Art des Ereignisses als Begriff der NCI CTCAE v5.0/v6.0 (National Cancer Institute), z. B. „Pneumonitis“.
+    Der Katalog führt keine MedDRA-Codes, weil die Weitergabe von MedDRA beschränkt ist (NOTICE.md; Lizenzprüfung
+    2026-12-20, Entscheidung der Maintainer:in). Die CTCAE-Begriffe beruhen auf MedDRA-LLT. Einrichtungen
+    mit MedDRA-Zugang finden die Codes im ValueSet mii-vs-onko-nebenwirkung-art (MII KDS Onkologie; in
+    2027.0.0-ballot.1 nur die MedDRA-Codes der CTCAE v4.03). In CTCAE v6.0 ist „Lung infection“ gestrichen
+    und durch „Pneumonia“ ersetzt; „Pneumonia“ ist im v4.03-basierten MII-ValueSet nicht enthalten. MedDRA
+    ist auf dem MII TermServ nicht verfügbar.
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 15 Nebenwirkungen von Strahlentherapie oder systemischer Therapie (Meldung SYST bzw. ST)
+  path: '15.2 Nebenwirkungen nach CTCAE Art: SYST/Nebenwirkungen/Menge_Nebenwirkung/Nebenwirkung/Art (MedDRA_Code
+    oder Bezeichnung) mit Version (15.3) und Grad (15.1)'
+  notes: 'Pflichtmeldung gem. § 65c SGB V. Feldseite 15.2: https://www.basisdatensatz.de/feld/206/nebenwirkungen-nach-ctcae-art.
+    XML-Schema oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die Landeskrebsregister geplant ab 01.04.2027),
+    https://www.basisdatensatz.de/xml/oBDS_v3.1.0.xsd, Nebenwirkung_Typ: Die Art wird nur für Einzelereignisse
+    ab Grad 3 gemeldet (MedDRA_Code 8-stellig oder Bezeichnung als Freitext); bei Grad ≤ 2 entfällt die
+    Art, gemeldet wird nur Grad_maximal2_oder_unbekannt. Ein 8-stelliger MedDRA-Code aus mii-vs-onko-nebenwirkung-art
+    passt ohne Umsetzung in MedDRA_Code; das Element selbst führt keine MedDRA-Codes. Version (15.3):
+    4, 4.03, 5.0, 6.0 oder Sonstige. Der Grad ist das Element adverseEventCtcaeGrade. Für Strahlentherapie
+    analog ST/Nebenwirkungen.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event
+  resource: AdverseEvent
+  path: AdverseEvent.event.coding:meddra
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Nebenwirkung_Adverse_Event). AdverseEvent.event 1..1
+    MS; event.coding ist REQUIRED an mii-vs-onko-nebenwirkung-art gebunden, Slice coding:meddra 0..1 (System
+    https://www.meddra.org). In 2026.0.3 schließt dieses ValueSet das gesamte MedDRA ein. In 2027.0.0-ballot.1
+    liegt die Bindung am Slice coding:meddra und umfasst nur noch die MedDRA-Codes der CTCAE v4.03 („Pneumonia“
+    fehlt); neu sind dort der Slice coding:snomed und die Extension ctcaeVersion. Pflichtangaben des Profils,
+    die andere Elemente liefern: seriousness 1..1 (Element adverseEventCtcaeGrade) und suspectEntity 1..*
+    (auslösende Therapie als Procedure bzw. MedicationStatement).'
+care_process:
+  trigger: bei jedem Kontakt unter Therapie
+  frequency_pattern: per-encounter
+  responsible_role: Onkologe
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: Empf. 16.9 (Toxizitäten)
+    recommendation_grade: EK
+    evidence_level: n/a
+    accessed: '2026-10-15'
+    locator: Kap. 16.4, Empf. 16.9 (EK, geprüft 2026, Starker Konsens), S. 499
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: 'Empf. 16.2 (EK, geprüft 2026: strukturierter Verlaufs-/Follow-up-Plan unter Systemtherapie
+      Stadium IVA/IVB zur Erkennung von Komplikationen und Toxizitäten der Therapie)'
+    recommendation_grade: EK
+    evidence_level: n/a
+    accessed: '2026-10-15'
+    locator: Kap. 16.1, Empf. 16.2 (EK, geprüft 2026, Starker Konsens), S. 492
+  - source: andere
+    version: S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie
+    section: 'Kap. 13.1.2.2 Allgemeine therapeutische Prinzipien bei Verdacht auf irAE (Hintergrundtext:
+      Schweregrad der irAE nach der jeweils neuesten CTCAE-Version; organspezifische Kapitel 13.2–13.11)'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    accessed: '2026-11-25'
+    locator: Kap. 13.1.2.2, Hintergrundtext, S. 637
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - surveillance
+  authors:
+  - MiHUB Konsortium AP8 — Datenelement-Erhebung
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.1
+  creation_date: '2026-05-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    date: '2026-05-04'
+    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.1.1
+    date: '2026-10-15'
+    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      Abgleich 2026-11-25: value_set.uri auf NCI-Seite „CTCAE and AE Reporting“ (CTCAE v6.0) umgestellt;
+      offener Punkt zur CTCAE-Version an oBDS 3.1.0 angepasst; Quelle ergänzt: S3-LL Supportive Therapie
+      bei onkologischen PatientInnen 2.1 – Kap. 13.1.2.2, Hintergrundtext, S. 637; 2026-11-28: Sprachangabe
+      korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt
+      bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-04: Ergänzungen aus der Quellen-Extraktion
+      (offener Punkt zur Toxizität der kurativen Strahlen- und Radiochemotherapie); Gesamtprüfung 2026-12-04
+      (Toxizität der kurativen Strahlen- und Radiochemotherapie auf den Entwurf adverseEventCtcaeTreatment
+      verwiesen, G1); Folgerungen aus der Gesamtprüfung (Vormerkung der Fundstellen, Codes und des oBDS-Pfads
+      durch den Hinweis auf die Übernahme in adverseEventCtcaeTreatment ersetzt)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §16; docs/audit-log.md §17; docs/audit-log.md §18
+  verification:
+  - date: '2026-10-13'
+    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-10-13-terminologie-verifikation.md
+  - date: '2026-10-14'
+    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
+      Terminologie/Semantik)'
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 7 Änderungen übernommen, 0 Vorschläge verworfen
+    report: docs/reviews/2026-10-14-zweitpruefung.md
+  - date: '2026-10-15'
+    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
+      maschinell geprüft)
+    scope: standard_mappings
+    result: keine Änderung nötig
+    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
+  - date: '2026-10-15'
+    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+    scope: value_set.codings
+    result: 3 UNVERIFIABLE
+    report: docs/audit-log.md §14.5
+  - date: '2026-10-15'
+    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
+      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+    scope: evidence.guideline_references
+    result: 2/2 Zitate gefunden
+    report: docs/audit-log.md §14.8
+  - date: '2026-11-25'
+    method: Aktualitätsprüfung der Primärquellen und Standards (Leitlinienprogramm Onkologie, Onkopedia,
+      AWMF/G-BA/RKI, basisdatensatz.de) und Abgleich mit neuen bzw. aktualisierten Quellen; neue Zitate
+      maschinell gegen die Quelltexte geprüft (scripts/verify-quotes.py)
+    scope: evidence, value_set, standard_mappings, issues (soweit geändert)
+    result: 3 Änderung(en) übernommen
+    report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 2 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
+  - date: '2026-12-04'
+    method: Ergänzung aus der Quellen-Extraktion 2026-12-03/04 (KI-Agent mit KI-Gegenprüfung und Gesamtprüfung)
+    scope: issues
+    result: 1 offener Punkt; Fundstellen, Codes und oBDS-Pfad zur Strahlentherapie-Toxizität nur dort
+      vermerkt (Entscheidung G1, Gegenprüfung 2026-12-04); offener Punkt auf den Entwurf adverseEventCtcaeTreatment
+      verwiesen (G1); Fundstellen, Codes und oBDS-Pfad im Entwurf adverseEventCtcaeTreatment übernommen
+      (Folgerung aus der Gesamtprüfung)
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/e2.md
+issues:
+- 'CTCAE-Version je Ereignis mitführen: MII KDS Onkologie 2027.0.0-ballot.1 (Extension mii-ex-onko-nebenwirkung-ctcae-version,
+  required gebunden; in 2026.0.3 noch nicht enthalten) kennt nur die CTCAE-Versionen 4, 4.03, 5.0 und
+  ''Sonstige''; der oBDS (15.3) führt CTCAE v6.0 (NCI, Juli 2025) erst ab Version 3.1.0 (XSD vom 14.10.2026;
+  Annahme durch die Landeskrebsregister geplant ab 01.04.2027) und bis dahin nur als ''Sonstige''. Der
+  Termbestand unterscheidet sich (z. B. v6.0: ''Lung infection'' gestrichen, ersetzt durch ''Pneumonia'').
+  Standard-Mapping auf mii-pr-onko-nebenwirkung-adverse-event ergänzen (AdverseEvent.event.coding:meddra,
+  required an mii-vs-onko-nebenwirkung-art); dieses ValueSet enthält nur die MedDRA-Codes der CTCAE v4.03
+  (''Pneumonia'' nicht enthalten).'
+- 'Quellen-Extraktion 2026-12-04 (Teil 02 Nr. 38): Toxizität während und kurz nach der kurativen Strahlen-
+  bzw. Radiochemotherapie (Stadium I–III); dieses Element gilt in Phase surveillance (Systemtherapie),
+  postTherapyComplication erst in der Nachsorge. Abgedeckt durch den Entwurf mihub.lung.treatment.adverseEventCtcaeTreatment.v0.1
+  (Gesamtprüfung 2026-12-04); Verweis gilt nur, wenn dieser freigegeben wird. Gleiche Angabe in Phase
+  treatment: mihub.lung.treatment.adverseEventCtcaeTreatment.v0.1 (G1). Übernommen in adverseEventCtcaeTreatment:
+  Fundstellen S3-LL Lungenkarzinom 5.1, Kap. 8.5.4 (S. 276) und Kap. 8.3.1 (S. 213), Codes 405569006 und
+  235605005, oBDS ST/Nebenwirkungen (15.1–15.3). Empf. 16.4 und 16.5 (Komplikationen nach Strahlentherapie
+  erfassen) zitiert postTherapyComplication.'
+related_elements:
+- relation: hasPart
+  target: mihub.lung.surveillance.adverseEventCtcaeGrade.v0.2

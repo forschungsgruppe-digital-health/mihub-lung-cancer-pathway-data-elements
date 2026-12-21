@@ -1,0 +1,165 @@
+id: mihub.lung.treatment.tumorBoardTherapyRecommendation.v0.1
+uuid: 12f84225-8ee1-4d9c-a2e7-be10ccc47ae5
+name: tumorBoardTherapyRecommendation
+label_de: Therapieempfehlung der Tumorkonferenz (kodiert)
+definition_de: Kodierte Empfehlung der Tumorkonferenz zur Behandlung, einschließlich der Empfehlung gegen
+  eine Resektion.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '119746007'
+    display: Lung excision
+  - system: snomed-ct
+    code: '395096001'
+    display: Stereotactic radiotherapy
+  - system: snomed-ct
+    code: '703423002'
+    display: Combined chemotherapy and radiation therapy
+  - system: snomed-ct
+    code: '400001000004103'
+    display: Neoadjuvant antineoplastic therapy
+  - system: snomed-ct
+    code: '61371000210101'
+    display: Systemic anti cancer therapy regimen
+  - system: snomed-ct
+    code: '183965009'
+    display: Surgery not indicated
+  notes: 'Zuordnung der Werte: Resektion = 119746007 Lung excision; stereotaktische Strahlentherapie =
+    395096001 Stereotactic radiotherapy; definitive Radiochemotherapie = 703423002 Combined chemotherapy
+    and radiation therapy; neoadjuvante Therapie mit Operation = 400001000004103 Neoadjuvant antineoplastic
+    therapy zusammen mit 119746007; Systemtherapie = 61371000210101 Systemic anti cancer therapy regimen
+    (regime/therapy); Empfehlung gegen Resektion (QI 11) = 183965009 Surgery not indicated (situation).
+    Supportive Therapie: die Konzepte „Supportive care“ (373809005, 393129001, 394080008) sind inaktiv,
+    kein Code. Abbildung auf die oBDS-Typen 19.1: Resektion → OP, Strahlentherapie → ST, Radiochemotherapie
+    → ST + CH, neoadjuvante Therapie mit Operation → CH/IM/CI + OP, Systemtherapie → CH, IM, ZS, CI, CZ,
+    CIZ oder IZ, supportive Therapie ohne tumorspezifische Therapie → KW (keine weitere tumorspezifische
+    Therapie empfohlen), sonst SO; „gegen Resektion“ hat keinen oBDS-Wert. SNOMED-Entsprechungen der oBDS-Typen
+    stehen in der MII-ConceptMap mii-cm-onko-therapie-typ-sct.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tumorkonferenz (Tumorkonferenz_Typ)
+  path: 'oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/Tumorkonferenz/Therapieempfehlung/Menge_Typ_Therapieempfehlung/Typ_Therapieempfehlung
+    (Feld 19.1; 1..*: CH, HO, IM, ZS, SZ, CI, CZ, CIZ, IZ, WW, AS, WS, OP, ST, KW, SO)'
+  notes: Pflicht, wenn eine Therapieempfehlung gemeldet wird; kein Wert für die Empfehlung gegen eine
+    Resektion.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.activity:obds.detail.code (1..1, required mii-vs-onko-therapieempfehlung-typ); CarePlan.activity:extended.reference
+    (detaillierte Empfehlung)
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Tumorkonferenz); oBDS-Typen als Code.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-therapieempfehlung-operation
+  resource: ServiceRequest
+  path: ServiceRequest.code; ServiceRequest.authoredOn (1..1); ServiceRequest.reasonReference
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Therapieempfehlung_Operation), für die Empfehlung einer
+    Operation.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-therapieempfehlung-medikation
+  resource: MedicationRequest
+  path: MedicationRequest.medication[x]; MedicationRequest.authoredOn
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Therapieempfehlung_Medikation), für Systemtherapie-Empfehlungen.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-therapieempfehlung-kombinationstherapie
+  resource: RequestGroup
+  path: RequestGroup.action
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Therapieempfehlung_Kombinationstherapie), für kombinierte
+    Empfehlungen (z. B. neoadjuvante Therapie mit Operation, Radiochemotherapie).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
+  resource: CarePlan
+  path: CarePlan.activity.detail.code
+  notes: FHIR R4 (4.0.1). Kein Ziel in mCODE STU4 (4.0.0).
+instruction_de: 'Je Tumorkonferenz die empfohlene(n) Therapie(n) kodiert erfassen, auch die ausdrückliche
+  Empfehlung gegen eine Resektion (Nenner von QI 11: Erstdiagnose NSCLC Stadium I/IIA). Mehrere Empfehlungen
+  (z. B. neoadjuvante Therapie und Operation) als mehrere Werte.'
+constraints_de: Der Freitext der Empfehlung bleibt im Sammelelement tumorBoardDecision.
+care_process:
+  trigger: jede Tumorkonferenz mit Therapieempfehlung
+  frequency_pattern: ad-hoc
+  responsible_role: Thorax-Onkologisches Tumorboard
+  data_flows:
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: false
+    notes: oBDS 19.1, Pflicht, wenn eine Therapieempfehlung gemeldet wird
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 11 (neu 2022; Nenner)
+    locator: S. 508
+    recommendation_grade: A
+    evidence_level: 1b
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Tumorkonferenz
+  - Therapieempfehlung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat tumorBoardTherapyRecommendation, Batch
+      1; Teile 01 Nr. 88)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 6 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstellen, davon 1 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md
+issues:
+- 'G2: Teilangabe des Sammelelements tumorBoardDecision (primarycare, Freitext); das Sammelelement bleibt
+  unverändert, die Teilangabe ist ein eigenes Element mit isPartOf (Entscheidung der Maintainer:in 2026-12-04).
+  Phase treatment laut Zuweisung 2026-12-04 (Kandidat: primarycare).'
+- Die Werteliste ist ein Vorschlag aus den QI; die Leitlinie gibt keine Liste vor (Teil 01).
+- 'Codes offen: supportive Therapie (alle SNOMED-Konzepte „Supportive care“ inaktiv).'
+- Die MII-ConceptMap mii-cm-onko-therapie-typ-sct ordnet IM (Immuntherapie) 897713009 zu; laut MII TermServ
+  heißt dieses Konzept „Antineoplastic chemoimmunotherapy“. Für Immuntherapie passt 76334006 (FSN Immunotherapy).
+- 'Weitere Fundstellen bei anderen Kandidaten, hier nicht übernommen: Empf. 8.79 (Dokumentation der empfohlenen
+  Therapie; bei tumorBoardPresentation) und DKG-Kennzahl 19 (Nenner mit Tumorkonferenz-Empfehlung gegen
+  eine Resektion; Teil 07).'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.tumorBoardPresentation.v0.1

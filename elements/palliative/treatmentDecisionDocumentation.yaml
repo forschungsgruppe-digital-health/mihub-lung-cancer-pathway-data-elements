@@ -1,0 +1,218 @@
+id: mihub.lung.palliative.treatmentDecisionDocumentation.v0.1
+uuid: 111800b7-bd62-5e00-a7dc-8247b4c77908
+schema_version: '2.0'
+name: treatmentDecisionDocumentation
+label_de: Dokumentation der Entscheidungen und Maßnahmen zur Behandlung
+definition_de: Dokumentiertes Ergebnis der (partizipativen) Entscheidungsfindung zur palliativen Behandlung
+  — Therapieziel bzw. Therapiezieländerung sowie Beginn, Fortsetzung, Begrenzung oder Beendigung tumorspezifischer
+  und weiterer medizinischer (inkl. lebenserhaltender) Maßnahmen, vereinbarte Maßnahmen — nachvollziehbar
+  für alle Mitbehandelnden.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: dokument
+datatype: Reference
+cardinality: 0..*
+reference_targets:
+- DocumentReference
+- CarePlan
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: kdl
+    code: VL040309
+    role: document-class
+  - system: loinc
+    code: 18776-5
+    display: Plan of Care Note
+    role: document-class
+  - system: snomed-ct
+    code: '734163000'
+    display: Care plan
+    role: document-class
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/DocumentReference
+  resource: DocumentReference
+  path: DocumentReference.type; DocumentReference.content.attachment
+  notes: FHIR R4 (4.0.1). Verweis auf das Dokument mit dem Ergebnis der Entscheidungsfindung.
+- standard: gematik-epa-fhir
+  profile_or_url: https://gematik.de/fhir/epa-mhd/StructureDefinition/epa-mhd-document-reference
+  resource: DocumentReference
+  path: DocumentReference.type; DocumentReference.category
+  notes: 'ePA MHD Service 1.1.3 (ePA 3.1.3), Profil EPAMHDDocumentReference auf Basis von IHE MHD Minimal
+    DocumentReference. type 1..1 und category 1..1. coding ist REQUIRED gebunden an https://gematik.de/fhir/terminology/ValueSet/epa-xds-type-code-vs
+    (IHE-D typeCode, OID 1.3.6.1.4.1.19376.3.276.1.5.9) bzw. https://gematik.de/fhir/terminology/ValueSet/epa-xds-class-code-vs
+    (IHE-D classCode, OID 1.3.6.1.4.1.19376.3.276.1.5.8); außer IHE-D ist nur LOINC 57016-8 „Privacy policy
+    acknowledgment Document“ zugelassen. KDL-, LOINC- und SNOMED-Codes des Elements sind dort unzulässig
+    und müssen auf IHE-D-Codes abgebildet werden. Der Service definiert nur Suche und Abruf (Document
+    Consumer/Responder: search-type, read).'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
+  resource: DocumentReference
+  path: DocumentReference.type.coding (Slices KDL/LNC/SCT/XDS); DocumentReference.category.coding (Slice
+    XDS)
+  notes: 'MII KDS Dokument 2026.0.1 (stabil). type.coding ist nach system gesliced (KDL/LNC/SCT/XDS, je
+    0..1, jeweils REQUIRED gebunden). KDL (http://dvmd.de/fhir/ValueSet/kdl): VL040309. LNC an http://hl7.org/fhir/ValueSet/c80-doc-typecodes:
+    18776-5 fehlt in der R4-Fassung 4.0.1, enthalten sind 56447-6 „Deprecated Plan of care note“ Plan
+    of care note (in LOINC veraltet, nicht verwenden) und 74156-1 „Oncology Plan of Care and Summary Note“
+    Oncology Plan of Care and Summary Note. SCT an https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/ValueSet/mii-vs-dokument-sct-dokument-typ
+    (Nachfahren von 229059009 |Report|): Der Element-Code 734163000 Care plan (record artifact) liegt
+    unter 184216000 Patient record type bzw. 307851007, nicht unter 229059009 ($subsumes am MII TermServ:
+    not-subsumed, 2026-12-20); im SCT-Slice daher keinen SNOMED-Code führen. Dazu type.coding:XDS (IHE-D
+    typeCode) und category.coding:XDS (IHE-D classCode, z. B. PLA Planungsdokument). Strukturierte Therapieziele
+    und Maßnahmen laufen weiter über CarePlan (fhir-r4-base-Eintrag).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
+  resource: CarePlan
+  path: CarePlan.goal -> Goal (Therapieziel); CarePlan.activity (vereinbarte Maßnahmen)
+  notes: FHIR R4 (4.0.1). Strukturierte Fassung von Therapieziel und Maßnahmen, falls nicht nur ein Dokument
+    abgelegt wird. Für ein einzelnes Behandlungsziel gibt es national https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Treatment_Goal
+    (Goal, KBV-Basisprofile 1.10.0).
+care_process:
+  trigger: bei jeder Therapieentscheidung / Therapiezieländerung in der Palliativversorgung
+  frequency:
+    patterns:
+    - ad-hoc
+    - ongoing
+    notes: je Therapieentscheidung bzw. Therapiezieländerung; regelmäßige Re-Evaluation; in der Sterbephase
+      kontinuierlich
+  responsible_roles:
+  - lead-clinician
+  - palliative-team
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: Kap. 14.4 Betreuung im Terminalstadium; Empf. 14.7 (Entscheidungen und Maßnahmen zur Behandlung
+      in der Sterbephase dokumentieren und kontinuierlich re-evaluieren)
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 14.4, Empf. 14.7 (S. 483)
+  - source: s3-palliativmedizin-3.0
+    section: 'Kap. 6.5 Vorausschauende Versorgungsplanung (Hintergrund: Dokumentation der Inhalte und
+      Ergebnisse)'
+    accessed: '2026-10-15'
+    locator: Kap. 6.5, Hintergrund (S. 117)
+  - source: mihub-erhebung-nachsorge-wg-2026-07
+    section: DE-066 Doku der Entscheidungen und Maßnahmen zur Behandlung (Palliativversorgung, Kategorie
+      Dokument)
+    locator: docs/reviews/2026-10-13-erhebungen.md#wg-de-066
+    quote: Doku der Entscheidungen und Maßnahmen zur Behandlung … S3-LL Lungenkrebs Apr. 2026 Empf. 14.7
+    accessed: '2026-10-15'
+  - source: s3-palliativmedizin-3.0
+    section: Kap. 8.2 Grundlegende Aspekte im Prozess der Entscheidungsfindung; Empf. 8.1 (partizipative
+      Entscheidungsfindung) und 8.2 (Entscheidungen über das therapeutische Vorgehen am Lebensende frühzeitig,
+      auch antizipierend, fällen und dokumentieren)
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 8.2, Empf. 8.1 (S. 147) und Empf. 8.2 (S. 148)
+  - source: s3-palliativmedizin-3.0
+    section: Kap. 8.4 Entscheidung über Beginn, Fortsetzung oder Beendigung medizinischer Maßnahmen und
+      Kap. 8.5 Besondere Situationen; Empf. 8.10 (regelmäßige Prüfung von Indikation und Einwilligung,
+      ggf. Anpassung des Therapieplans oder Therapiezieländerung) und 8.11 (insbesondere in prognostisch
+      uneindeutigen Erkrankungssituationen die der Indikationsstellung und Therapieentscheidung zugrunde
+      liegenden Kriterien explizit formulieren und dokumentieren)
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 8.4, Empf. 8.10 (S. 152); Kap. 8.5, Empf. 8.11 (S. 155)
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - palliative
+  authors:
+  - Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
+  - MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: expert-erhebung
+    description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
+      DE-066; Wortlaut der Mappe in evidence (quote/locator)
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.4; docs/reviews/2026-10-13-erhebungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: veralteten LOINC-Kandidaten 56447-6 „Deprecated Plan of care note“ gekennzeichnet;
+        SNOMED-Teil des offenen Punkts zum Dokumenttyp geschlossen (734163000 nicht unter 229059009; SNOMED-Code
+        im Dokumenttyp weglassen)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 5 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32;
+      docs/audit-log.md §33
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 7 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: 3 Mapping-Operationen
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 3 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 5/5 Zitate gefunden
+  - run: 2026-11-28-06a-mappings-palliativ
+    scope: standard_mappings
+    result: 1 ergänzt, 1 korrigiert
+  - run: 2026-12-20-audit-log-21
+    scope: standard_mappings, issues
+    result: Mapping-Notiz und offener Punkt berichtigt; SNOMED-Frage geschlossen
+  - run: 2026-12-20-audit-log-22
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 5 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: 'Dokumenttyp-Codes für treatmentDecisionDocumentation festlegen. MII Dokument nimmt im LOINC-Slice
+    nur Codes aus c80-doc-typecodes an. 18776-5 steht in R4 4.0.1 nicht darin; Kandidat ist 74156-1 „Oncology
+    Plan of Care and Summary Note“ Oncology Plan of Care and Summary Note; 56447-6 „Deprecated Plan of
+    care note“ steht zwar in c80-doc-typecodes, ist in LOINC aber veraltet (deprecated) und nicht zu verwenden.
+    Im SNOMED-Slice sind nur Nachfahren von 229059009 Report zulässig. Geklärt (2026-12-20): 734163000
+    Care plan (record artifact) liegt unter 184216000/307851007, nicht unter 229059009 ($subsumes am MII
+    TermServ: not-subsumed); den SNOMED-Code im Dokumenttyp weglassen. Die ePA (MHD) verlangt IHE-D-Codes
+    in type und category, daher die Abbildung von KDL VL040309 festlegen. Kandidaten aus IHE-D: classCode
+    PLA Planungsdokument; typeCode z. B. ONKO Onkologische Dokumente oder FPRO Therapiedokumentation (laut
+    IHE-D-Definition für die Durchführung von Therapien, daher nur bedingt passend).'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.palliative.advanceCarePlanning.v0.1
+- relation: dependsOn
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1

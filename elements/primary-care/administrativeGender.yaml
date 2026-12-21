@@ -1,0 +1,126 @@
+id: mihub.lung.primarycare.administrativeGender.v0.1
+uuid: 980b4d54-823a-5bc2-abbe-11b8efe7243e
+schema_version: '2.0'
+name: administrativeGender
+label_de: Geschlecht
+definition_de: Administratives Geschlecht der Patient:in.
+phase: primarycare
+tumor_entity:
+- NSCLC
+- SCLC
+category: stammdaten
+datatype: code
+cardinality: 1..1
+value_set:
+  binding_strength: required
+  standard_binding_status: mapped
+  uri: http://hl7.org/fhir/ValueSet/administrative-gender
+  codings:
+  - system: snomed-ct
+    code: '263495000'
+    display: Gender
+    role: concept
+  - system: loinc
+    code: 107454-1
+    display: Administrative gender
+    role: concept
+  notes: 'Antwortwerte nach http://hl7.org/fhir/ValueSet/administrative-gender: male, female, other, unknown;
+    „divers“ und „unbestimmt“ als other mit der Erweiterung gender-amtlich-de (siehe Mapping). SNOMED
+    CT 263495000 und LOINC 107454-1 „Administrative gender“ sind Elementcodes, keine Antwortwerte.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-person/StructureDefinition/Patient
+  resource: Patient
+  path: Patient.gender; für „divers“/„unbestimmt“ Patient.gender = other + Patient.gender.extension:other-amtlich
+    (http://fhir.de/StructureDefinition/gender-amtlich-de)
+  notes: Die Erweiterung heißt im MII-Profil other-amtlich (Extension gender-amtlich-de), nicht gender-other;
+    ihr valueCoding ist REQUIRED an http://fhir.de/ValueSet/gender-other-de gebunden (z. B. D = divers).
+    Profil im Paket de.medizininformatikinitiative.kerndatensatz.base 2026.0.1 (zuvor Einzelpaket person
+    2025.0.1).
+care_process:
+  trigger: Aufnahme / Erstkontakt
+  frequency:
+    patterns:
+    - once
+  responsible_roles:
+  - gp
+  - mfa
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - gp
+    usage_type: capture
+    sector: ambulant
+  - system: kis
+    actor_roles:
+    - oncologist
+    usage_type: read
+    sector: stationaer
+evidence:
+  guideline_references:
+  - source: mihub-erhebung-nachsorge-wg-2026-07
+    section: DE-071 Geschlecht (Übergreifende Datenelemente, Projekt LoTeCaS-GP)
+    locator: docs/reviews/2026-10-13-erhebungen.md#wg-de-071
+    quote: Geschlecht
+    accessed: '2026-10-15'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - primarycare
+  authors:
+  - Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: expert-erhebung
+    description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
+      DE-071; Wortlaut der Mappe in evidence (quote/locator)
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.4; docs/reviews/2026-10-13-erhebungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: value_set.notes zu Antwortwerten und Elementcodes ergänzt'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 1 Änderung übernommen, 1 Vorschlag verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: 1 Mapping-Operation
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 2 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 1/1 Zitate gefunden
+  - run: 2026-12-20-audit-log-21
+    scope: value_set.notes
+    result: Rolle der Codings erläutert

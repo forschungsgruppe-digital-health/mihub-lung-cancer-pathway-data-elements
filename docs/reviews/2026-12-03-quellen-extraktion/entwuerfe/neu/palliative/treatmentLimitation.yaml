@@ -1,0 +1,164 @@
+id: mihub.lung.palliative.treatmentLimitation.v0.1
+uuid: 3d54c1d2-3e44-4b55-93b3-6d382ce7b1ab
+name: treatmentLimitation
+label_de: Therapiebegrenzung / Behandlungsgrenzen
+definition_de: Vorab festgelegte Grenzen der Behandlung für Krisen und für das Lebensende, z. B. keine
+  Reanimation oder keine Intensivtherapie, mit Datum und Bezug zum Therapieziel.
+phase: palliative
+tumor_entity:
+- lung_cancer_any
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '304251008'
+    display: Resuscitation status
+  - system: snomed-ct
+    code: '304253006'
+    display: Not for resuscitation
+  - system: snomed-ct
+    code: '304252001'
+    display: For resuscitation
+  notes: 'Reanimationsstatus: Observation.code 304251008 Resuscitation status (observable entity); Werte
+    304253006 Not for resuscitation (Synonyme DNR, DNAR) und 304252001 For resuscitation (keine Begrenzung).
+    Ohne Code: keine Intensivtherapie, keine Beatmung bzw. Intubation, keine Dialyse bzw. Hämofiltration
+    und weitere Begrenzungen (Suche „not for intensive“, „intubation“, „ventilation“, „dialysis“, „renal
+    replacement“, „withholding“, „treatment limitation“, „escalation“: keine Begrenzungskonzepte). 735324008
+    Treatment escalation plan und 11281000146108 Do not attempt cardiopulmonary resuscitation order sind
+    Dokumente (record artifact), keine Werte. SNOMED CT International 20260701, Suche am MII TermServ
+    2026-12-04.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: 'Observation.code = SNOMED 304251008 (Reanimationsstatus); Observation.valueCodeableConcept; Observation.effectiveDateTime;
+    Bezug zum Therapieziel über den Behandlungsplan: CarePlan.goal -> Goal (goalOfCare), CarePlan.supportingInfo
+    -> diese Observation'
+  notes: FHIR R4 (4.0.1). Observation.derivedFrom erlaubt in R4 keinen Verweis auf Goal; der Bezug zum
+    Therapieziel läuft deshalb über CarePlan. Für weitere Begrenzungen (Intensivtherapie, Beatmung, Dialyse)
+    fehlt ein Code (siehe value_set.notes). Lehnt die Patient:in eine Maßnahme selbst ab, ist alternativ
+    Consent (Consent.provision.type = deny) möglich. Kein Ziel in oBDS 3.1.0, MII KDS Onkologie 2026.0.3
+    und mCODE STU4 (4.0.0).
+instruction_de: Je vereinbarter Begrenzung einen Eintrag mit Datum und Bezug zum Therapieziel (goalOfCare)
+  anlegen und bei Änderung neu erfassen. Den Reanimationsstatus für das ganze Team nachvollziehbar dokumentieren
+  (S3-LL Palliativmedizin, Kap. 21.5).
+constraints_de: Umfasst vorausschauend vereinbarte Begrenzungen (Empf. 6.12) ebenso wie Begrenzungen in
+  der Sterbephase (Empf. 21.29); das zugrundeliegende Dokument (Patientenverfügung, Notfallbogen) steht
+  in advanceDirectiveDocument.
+care_process:
+  trigger: vorausschauende Versorgungsplanung; Therapiezieländerung; Diagnose der Sterbephase
+  frequency_pattern: ad-hoc (je Festlegung oder Änderung)
+  responsible_role: Lead-Clinician gemeinsam mit Patient:in bzw. Vertretung; Palliativ-Team
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 8.2 Grundlegende Aspekte im Prozess der Entscheidungsfindung
+    locator: Empf. 8.2 (EK, geprüft 2026, Starker Konsens), S. 148
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 21.5 Medikamente und Maßnahmen in der Sterbephase / Absetzen von Medikamenten und Maßnahmen
+      in der Sterbephase (Hintergrundtext)
+    locator: Hintergrund, S. 558
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-04'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 6.5 Vorausschauende Versorgungsplanung
+    locator: Empf. 6.12 (EK, geprüft 2026, Konsens), S. 113
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 6.5 Vorausschauende Versorgungsplanung (Hintergrundtext)
+    locator: Hintergrund, S. 117
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-04'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 21.5 Medikamente und Maßnahmen in der Sterbephase / Absetzen von Medikamenten und Maßnahmen
+      in der Sterbephase
+    locator: Empf. 21.29 (EK, modifiziert 2026, Starker Konsens), S. 555
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Therapiebegrenzung
+  - Reanimationsstatus
+  - Vorausplanung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat treatmentLimitation, Batch 11; Teil
+      04 Nr. 16)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (r5-4, ergaenzungen-11: Abgrenzung zu artificialNutritionHydration, Notfallplan zurückgestellt)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n8.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 5 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- 'G2: Teilangabe des Sammelelements treatmentDecisionDocumentation (palliative, Dokumentverweis); das
+  Sammelelement bleibt unverändert, die Teilangabe ist ein eigenes Element mit isPartOf (Entscheidung
+  der Maintainer:in 2026-12-04).'
+- Codes offen für Intensivtherapie, Beatmung, Dialyse und weitere Begrenzungen; die Quelle nennt keine
+  abgeschlossene Liste.
+- Für Notfälle (Rettungsdienst, Notaufnahme) muss die Angabe kodiert verfügbar sein (Teil 04); Zugriff
+  im Notfall bei den Zugriffsregeln mitbedenken.
+- 'Sensible Angabe (Kandidat: sensibel): vor der Aufnahme Einwilligung und Zugriffsregeln klären (wer
+  die Angabe sehen darf, z. B. Angehörige, Hausarztpraxis, Notdienst).'
+- Künstliche Ernährung und Flüssigkeitszufuhr steht nach Entscheidung r5-4 a der Gesamtprüfung vom 2026-12-04
+  im eigenen Element artificialNutritionHydration (auch „fortgeführt“); hier keine Werte dafür.
+- Der Notfallplan (Kandidat emergencyPlanDocument) ist nach Entscheidung ergaenzungen-11 c zurückgestellt,
+  bis über dieses Element entschieden ist; das Element deckt Krisenregelungen (Empf. 6.12, Hintergrund
+  S. 117) teilweise ab.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.palliative.treatmentDecisionDocumentation.v0.1
+- relation: dependsOn
+  target: mihub.lung.palliative.goalOfCare.v0.1

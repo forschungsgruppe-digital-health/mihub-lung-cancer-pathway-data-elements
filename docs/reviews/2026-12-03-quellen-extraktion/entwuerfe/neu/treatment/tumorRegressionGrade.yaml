@@ -1,0 +1,160 @@
+id: mihub.lung.treatment.tumorRegressionGrade.v0.1
+uuid: fc49b23e-3ce3-4fe3-ab03-a649221e0c6e
+name: tumorRegressionGrade
+label_de: Regressionsgrad nach neoadjuvanter Therapie (Junker, pCR)
+definition_de: Am Resektat mikroskopisch bestimmtes Ausmaß der therapieinduzierten Tumorregression nach
+  Radio- und/oder Chemotherapie, angegeben als Regressionsgrad nach Junker.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: befund
+datatype: CodeableConcept
+cardinality: 0..1
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '396432002'
+    display: Status of regression of tumor
+  - system: loinc
+    code: 81189-3
+    display: Tumor regression [Type] in Tumor --post preoperative therapy
+  - system: snomed-ct
+    code: '1285139003'
+    display: Complete response of neoplasm to antineoplastic neoadjuvant therapy
+  notes: 'Beobachtungscode: SNOMED 396432002 bzw. LOINC 81189-3 „Tumor regression [Type] in Tumor --post
+    preoperative therapy“. Werte: RG III (komplette Regression, pCR) ≈ 1285139003 (nächstliegend). RG
+    I, RG IIa (mindestens 10 % vitaler Resttumor) und RG IIb (weniger als 10 %, major pathologic response)
+    haben keinen Standardcode; 1285140001 „Near complete response“ ist mit RG IIb nicht deckungsgleich.
+    Das Junker-Grading kommt weder in SNOMED CT noch in LOINC vor. Lungenspezifisch gibt es nur 1255600004
+    Presence of regression of primary malignant neoplasm of lung after neoadjuvant antineoplastic therapy
+    (ja/nein, kein Grad); deshalb nicht als Beobachtungscode geführt. Datentyp CodeableConcept mit Bindung
+    extensible statt code (Regel code-Bindung, Entscheidung r1-6 a, 2026-12-04), weil RG I, RG IIa und
+    RG IIb keinen Standardcode haben.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Menge_Weitere_Klassifikation_Typ (in Pathologie und OP); TNM_Typ
+  path: 'Menge_Weitere_Klassifikation/Weitere_Klassifikation: Datum, Name, Stadium (Felder 9.1–9.3); TNM/y_Symbol
+    (Feld 8.3)'
+  notes: oBDS 3.1.0 hat kein eigenes Feld für den Regressionsgrad; denkbar ist die Meldung als weitere
+    Klassifikation (Name „Junker“, Stadium z. B. „IIb“). Das y-Symbol kennzeichnet nur die Klassifikation
+    nach Vorbehandlung.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.code (LOINC 81189-3 „Tumor regression [Type] in Tumor --post preoperative therapy“,
+    SNOMED 396432002); Observation.valueCodeableConcept
+  notes: 'MII KDS Pathologie-Befundbericht 2026.0.0 (MII_PR_Patho_Finding); Pflicht: category:section-type
+    (Mikroskopie). Junker-Grade bisher ohne CodeSystem.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: 'Nach vorausgegangener Radio- und/oder Chemotherapie am Resektat das Ausmaß der Tumorregression
+  mikroskopisch bestimmen und als Regressionsgrad nach Junker angeben: RG I, RG IIa (mindestens 10 % vitaler
+  Resttumor), RG IIb (weniger als 10 %), RG III (komplette Regression ohne vitales Tumorgewebe in Primärtumor
+  und regionären Lymphknoten).'
+constraints_de: Nur nach vorausgegangener Radio- und/oder Chemotherapie.
+care_process:
+  trigger: Pathologische Aufarbeitung des Resektats nach neoadjuvanter (Radio-)Chemotherapie
+  frequency_pattern: per-procedure
+  responsible_role: Patholog:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.9 Regressionsgrading, Empf. 6.57 (geprüft 2026, Starker Konsens)
+    locator: S. 173
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 19.2 Template Pathologiebefund-Resektionspräparat, Tab. 47 (Stand 03/2025), Zeile Regressionsgrading
+    locator: S. 516
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.9, Hintergrundtext
+    locator: S. 173
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.9, Hintergrund zu Empf. 6.57
+    locator: S. 174
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: Kap. 6.1 Therapiestruktur
+    locator: Abbildung 4, Fußnote 11; Druckfassung S. 22
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Pathologie
+  - Regressionsgrading
+  - neoadjuvante Therapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat tumorRegressionGrade, Batch 6; Teile
+      02 Nr. 18, 01 Nr. 69, 05 Nr. 40)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Datentyp CodeableConcept; isPartOf resectionPathologyReport)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n5.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 5 Fundstellen, davon 5 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md; docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md;
+      docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md
+issues:
+- 'Codes offen: RG I, RG IIa und RG IIb ohne Standardcode; lokales CodeSystem oder Antrag nötig.'
+- Aus RG IIb und RG III ergeben sich laut S3-LL (S. 173) die Endpunkte major pathologic response und pCR;
+  eine eigene Angabe dafür ist nicht nötig.
+- 'Onkopedia NSCLC (Abb. 4) unterscheidet pCR und non-pCR für die adjuvante Immuntherapie (Gegenprüfung:
+  Bildtext bestätigt, Pfade nicht ausgewertet).'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1

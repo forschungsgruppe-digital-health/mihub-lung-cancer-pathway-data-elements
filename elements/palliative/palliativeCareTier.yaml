@@ -1,5 +1,6 @@
 id: mihub.lung.palliative.palliativeCareTier.v0.1
 uuid: 4463b28d-e3dd-529e-ad16-2ee0d75cae22
+schema_version: '2.0'
 name: palliativeCareTier
 label_de: Stufe der Palliativversorgung
 definition_de: 'Indikationsbasierte Stufe der Palliativversorgung: Palliativmedizinische Basisversorgung
@@ -9,43 +10,80 @@ phase: palliative
 tumor_entity:
 - NSCLC
 - SCLC
+category: versorgungskontext
 datatype: code
-cardinality: 1..1
+cardinality: 1..*
 value_set:
   binding_strength: example
   standard_binding_status: no-standard-found
   notes: 'Versorgungsstufen-Konzept der deutschen S3-LL Palliativmedizin (PBP / APV / SPV). SNOMED CT
     International hat keine deckungsgleichen Codes; die DACH-spezifische Strukturierung der Palliativversorgung
     ist nicht international standardisiert. Mögliche Standardisierungspfade: SNOMED-CT-DE-Edition (BfArM),
-    nationaler Refset, oder Aufnahme in Onkopedia-/AWMF-Strukturierung als kontrolliertes Vokabular.'
+    nationaler Refset, oder Aufnahme in Onkopedia-/AWMF-Strukturierung als kontrolliertes Vokabular. Teilentsprechungen
+    (MII TermServ 2026-11-25, SNOMED CT 20260701, aktiv; nicht deckungsgleich, daher nicht als Werte übernommen):
+    SPV ≈ 395669003 „Specialist palliative care treatment“, ambulante SPV (SAPV) ≈ 395086005 „Community
+    specialist palliative care“; für PBP/APV nur das generische 103735009 „Palliative care“.'
   codings:
   - system: local-no-standard-binding
     code: PBP
     display: Palliativmed. Basisversorgung
+    role: value
   - system: local-no-standard-binding
     code: APV
     display: Allgemeine Palliativversorgung
+    role: value
   - system: local-no-standard-binding
     code: SPV
     display: Spezialisierte Palliativversorgung
+    role: value
   - system: kdl
     code: SD110105
-    display: Palliativmedizinische Komplexbehandlungsdokumentation
+    role: document-class
   - system: icd-10-gm
     code: Z51.5
     display: Palliativbehandlung
+    role: reason
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.valueCodeableConcept (PBP | APV | SPV)
+  notes: 'FHIR R4 (4.0.1). Kein Standard-Ziel für die Versorgungsstufe: weder in MII KDS (Onkologie 2026.0.3,
+    PRO 2026.7.0, Basismodule 2026.0.1) noch in oBDS 3.1.0, ISiK 6.0.0, KBV-Basisprofilen 1.10.0, KBV
+    PIO Überleitungsbogen 1.0.0 oder mCODE STU4. Ein FHIR-Profil für die SAPV-Verordnung (Muster 63) wurde
+    nicht gefunden. Code und Wertebereich bleiben projekt-lokal.'
+instruction_de: 'Zuordnung nach Komplexität (S3-LL Palliativmedizin 3.0, Empf. 5.3; Indikation spezialisierter
+  Angebote anhand von Komplexität und Aufwand der Versorgung, Kap. 5.4): niedrig → PBP (Empf. 5.5), mittel
+  → APV (Empf. 5.6), hoch → SPV (Empf. 5.7, Grad A). Indikation regelmäßig re-evaluieren; spezialisierte
+  Angebote können auch nur vorübergehend erforderlich sein.'
 care_process:
-  trigger: nach Komplexitätsbewertung
-  frequency_pattern: ad-hoc / re-evaluierbar
-  responsible_role: Palliativ-Team / MDT
+  trigger: nach jeder Komplexitätsbewertung (complexityLevel)
+  frequency:
+    patterns:
+    - per-encounter
+  responsible_roles:
+  - primary-treating
+  - palliative-team
+  - tumor-board
+  role_notes: 'Primärbehandelnde (Onkolog:in, Hausärzt:in): Indikationsstellung und Einbeziehung von APV/SPV'
 evidence:
   guideline_references:
-  - source: S3-LL Palliativmedizin
-    version: 3.01 (Konsultationsfassung 03/2026)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
-    section: Kap. 5.4 Drei Stufen der Palliativversorgung
-    recommendation_grade: Statement
-    evidence_level: n/a
+  - source: s3-palliativmedizin-3.0
+    section: 'Kap. 5.3, Empf. 5.3 (neu 2026: Indikation der Versorgungsstufe regelmäßig stellen); Kap.
+      5.4 Einleitung (Kategorisierung PBP/APV/SPV); Kap. 5.4.1, Empf. 5.5 (neu 2026: PBP bei niedriger
+      Komplexität); Kap. 5.4.2, Empf. 5.6 (modifiziert 2026: APV bei mittlerer Komplexität)'
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 5.3, Empf. 5.3 (S. 55); Kap. 5.4 Einleitung (S. 57); Empf. 5.5 (S. 58); Empf. 5.6 (S.
+      59)
+  - source: s3-palliativmedizin-3.0
+    section: 'Kap. 5.4.3, Empf. 5.7 (geprüft 2026): SPV bei hoher Komplexität'
+    recommendation_grade: A
+    evidence_level:
+      value: '3'
+      scale: sign
+    accessed: '2026-10-15'
+    locator: Kap. 5.4.3, Empf. 5.7 (S. 60)
 iso13972_metadata:
   type: plan
   keywords:
@@ -54,15 +92,108 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    date: '2026-05-04'
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.1.1
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-25'
+      change: 'Abgleich: Hinweis: SNOMED-Teilentsprechungen für SPV/SAPV'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Kardinalität 1..1 → 1..* (wiederholte Erhebung); Erfassungstakt ad-hoc →
+        per-encounter, Auslöser nach jeder Komplexitätsbewertung (complexityLevel; S3-LL Palliativmedizin
+        3.0, Empf. 5.3); offener Punkt zu Z51.5 berichtigt'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: deutsche Bezeichnung aus der SNOMED CT Germany Edition
+        aus dem Hinweis entfernt (nicht vom Global Patient Set gedeckt)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
+      docs/audit-log.md §32; docs/audit-log.md §33
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 7 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: keine Änderung nötig
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 3 LOCAL, 2 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 2/2 Zitate gefunden
+  - run: 2026-11-25-audit-log-16
+    scope: evidence, value_set, standard_mappings, issues (soweit geändert)
+    result: 1 Änderung(en) übernommen
+  - run: 2026-11-28-06a-mappings-palliativ
+    scope: standard_mappings
+    result: 1 ergänzt
+  - run: 2026-12-20-audit-log-21
+    scope: cardinality, issues, care_process.trigger, care_process.frequency_pattern
+    result: Kardinalität an die wiederholte Erhebung angeglichen; Erfassungstakt angeglichen, offener
+      Punkt berichtigt
+  - run: 2026-12-20-audit-log-22
+    scope: value_set.notes
+    result: deutsche Bezeichnung aus der SNOMED CT Germany Edition aus dem Hinweis entfernt (nicht vom
+      Global Patient Set gedeckt)
+issues:
+- id: I1
+  type: terminology
+  status: open
+  text: ICD-10-GM Z51.5 'Palliativbehandlung' (Z51 'Sonstige medizinische Behandlung', Gruppe Z40–Z54)
+    ist ein stufenunabhängiger Behandlungsanlass-Code und weder das Elementkonzept 'Versorgungsstufe'
+    noch einer der Werte PBP/APV/SPV (S3-LL Palliativmedizin 3.0, Kap. 5.4); als value_set.coding erscheint
+    er im generierten Logical Model neben den drei Stufenwerten. Der Code wurde in v0.1.4 bewusst ergänzt
+    (audit-log §7), ebenso auf dyingPhaseDiagnosed (dort am 2026-10-14 wieder entfernt). Zusammen mit
+    der KDL-Frage (SD110105) katalogweit entscheiden, wohin solche Kontext-Codings bei code- und boolean-Elementen
+    gehören (entfernen, in notes oder in ein eigenes Feld).
+- id: I2
+  type: terminology
+  status: open
+  text: 'KDL SD110105 (Dokumentklasse) ist kein Stufenwert (datatype code 1..*: PBP/APV/SPV), steht aber
+    als valueSet.coding im Wertebereich. Katalogweite Entscheidung zur Rolle der KDL-Codings bei code-Elementen
+    nötig (siehe complexityLevel).'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.palliative.complexityLevel.v0.1

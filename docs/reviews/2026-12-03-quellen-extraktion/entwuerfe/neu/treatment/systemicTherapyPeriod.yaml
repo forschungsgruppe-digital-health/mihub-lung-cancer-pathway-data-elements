@@ -1,0 +1,158 @@
+id: mihub.lung.treatment.systemicTherapyPeriod.v0.1
+uuid: c3634d36-e7cd-4dba-bd99-505d114a33c4
+name: systemicTherapyPeriod
+label_de: 'Systemtherapie: Beginn und Ende'
+definition_de: Erster und letzter Tag einer Systemtherapie (Linie bzw. Therapieabschnitt). Grundlage für
+  Fristen, die Therapiedauer und mehrere Qualitätsindikatoren, die den Beginn einer Therapie zählen.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: medikation
+datatype: Period
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '413946009'
+    display: Date treatment started
+  - system: snomed-ct
+    code: '413947000'
+    display: Date treatment stopped
+  notes: 'Die Codes bezeichnen die beiden Grenzen des Zeitraums: Beginn = 413946009 Date treatment started,
+    Ende = 413947000 Date treatment stopped; der Wert ist ein Period. LOINC 21927-9 Date 1st chemotherapy
+    treatment Cancer (am TermServ vorhanden) bezeichnet nur den ersten Chemotherapiebeginn und ist nicht
+    übernommen.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: SYST_Typ (Meldung Systemtherapie)
+  path: SYST/Beginn (16.5); SYST/Ende (16.8)
+  notes: 'XSD „3.1.0 vom 14.10.2026“: Beginn Pflicht (Datum_Tag_oder_Monat_genau_Typ, also auch nur monatsgenau),
+    Ende optional (minOccurs 0, tagesgenau).'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie
+  resource: Procedure
+  path: Procedure.performedPeriod.start (1..1); Procedure.performedPeriod.end
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Systemische_Therapie).
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-related-medication-administration
+  resource: MedicationAdministration (CancerRelatedMedicationAdministration)
+  path: MedicationAdministration.effective[x]
+  notes: mCODE STU4 (4.0.0); je Gabe, Beginn und Ende der Therapie als erste bzw. letzte Gabe.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.performedPeriod
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Je Systemtherapie (Linie bzw. Abschnitt) den ersten Tag der ersten Gabe als Beginn und
+  den letzten Tag der letzten Gabe als Ende angeben; bei laufender Therapie nur den Beginn.
+constraints_de: Ende ≥ Beginn.
+care_process:
+  trigger: Beginn und Ende jeder Systemtherapie
+  frequency_pattern: per-line
+  responsible_role: Onkolog:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: Zähler der QI 2 (Beginn einer Erstlinientherapie mit EGFR-TKI) und QI 6 (adjuvante Chemotherapie).
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: oBDS-Meldung Systemtherapie; Beginn Pflichtfeld, Ende optional.
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.2, Empf. 8.42 (modifiziert 2026, Starker Konsens)
+    locator: S. 251
+    recommendation_grade: A
+    evidence_level: '1'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 2 (modifiziert 2022; Zähler)
+    locator: S. 505
+    recommendation_grade: A
+    evidence_level: 1a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 6 (geprüft 2022; Referenz-Empfehlung 8.42)
+    locator: S. 506
+    recommendation_grade: A
+    evidence_level: 1b
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Systemtherapie
+  - Therapiebeginn
+  - Therapieende
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat systemicTherapyPeriod, Batch 8; Teile
+      01, 02)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Sammelelement systemicTherapyRegimenTreatment, r4-1; Hinweis zur Kardinalität, r4-11)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 2 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 3 Fundstellen, davon 3 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md
+issues:
+- 'G2: Teilangabe des Sammelelements systemicTherapyRegimenTreatment (Phase treatment; G1-Element zu systemicTherapyRegimen,
+  Phase surveillance), nach der Gesamtprüfung (r4-1, ergaenzungen-23). Das Bestandselement systemicTherapyRegimen
+  ist auf oBDS 16.5 und 16.8 abgebildet, trägt mit seinem Datentyp aber kein Datum. Auch cancerTreatmentHistory
+  nennt den Zeitraum nur in der Definition.'
+- 'Abstand Operation → Beginn der adjuvanten Chemotherapie (Ziel ≤ 60 Tage, Empf. 8.42): abgeleitet aus
+  OP-Datum und Beginn, gehört in die Auswertungsschicht (Entscheidung 15).'
+- 'Therapiefreies bzw. platinfreies Intervall (Kandidat treatmentFreeInterval, nicht als Element entworfen):
+  abgeleitet aus dem Ende der platinhaltigen Erstlinientherapie (Onkopedia SCLC: letzte Gabe der platinhaltigen
+  Therapie) und dem Datum des Progresses bzw. Rezidivs, gehört in die Auswertungsschicht. Ableitbar nur,
+  wenn die Platin-Induktion und eine anschließende Erhaltung (z. B. Immuntherapie) als getrennte Abschnitte
+  erfasst sind. Auch die Einstufung (refraktär, sensitiv) ist abgeleitet.'
+- 'Therapiedauer: abgeleitet aus Beginn und Ende (Auswertungsschicht); die geplante Dauer steht in plannedSystemicTherapyDuration.'
+- 'Von 4 Fundstellen übernommen: 3 (QI 2 doppelt weggelassen).'
+- 'Lesart der Kardinalität je Linie/Serie: GLOSSARY §21, eigene Freigabe offen'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

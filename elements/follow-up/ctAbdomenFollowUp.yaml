@@ -1,0 +1,165 @@
+id: mihub.lung.followup.ctAbdomenFollowUp.v0.1
+uuid: 1be17afc-cbfa-5c0b-8ec6-08a14f11f2b3
+schema_version: '2.0'
+name: ctAbdomenFollowUp
+label_de: CT Abdomen in der Nachsorge
+definition_de: Datum eines Abdomen-CT bei Verdacht auf oder zum Ausschluss abdomineller Metastasen bzw.
+  als CT-Option des Nachsorgetermins (alternativ zur Sonografie).
+phase: followup
+tumor_entity:
+- NSCLC
+- SCLC
+category: bildgebung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '169070004'
+    display: CT of abdomen
+    role: concept
+  - system: ops
+    code: 3-225
+    display: Computertomographie des Abdomens mit Kontrastmittel
+    role: concept
+  - system: ops
+    code: 3-207
+    display: Native Computertomographie des Abdomens
+    role: concept
+  - system: kdl
+    code: DG020103
+    role: document-class
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
+  resource: ImagingStudy
+  path: ImagingStudy.started
+  notes: MII KDS Bildgebung 2026.0.0 (MII_PR_Bildgebung_Bildgebungsstudie); ImagingStudy.started 0..1
+    MS. Modalität über ImagingStudy.modality bzw. ImagingStudy.series.modality (1..1, REQUIRED DICOM CID
+    33, System http://dicom.nema.org/resources/ontology/DCM), hier CT. Das Profil beschreibt eine DICOM-Studie;
+    ohne DICOM-Studie alternativ Procedure https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsprozedur
+    mit Procedure.performed[x] (1..1; code.coding:sct REQUIRED an Nachfahren von 363679005 Imaging, dazu
+    coding:ops und coding:loinc; Procedure.basedOn 1..* → mii-pr-bildgebung-anforderung-bildgebung).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:ops (OPS 3-207 bzw. 3-225); Procedure.performed[x]
+  notes: MII KDS Prozedur, seit 2026 im Paket de.medizininformatikinitiative.kerndatensatz.base (2026.0.1;
+    letzte Einzelversion prozedur 2025.0.1). Ziel für die Untersuchung als OPS-kodierte Prozedur, unabhängig
+    von einer DICOM-Studie; mii-pr-bildgebung-bildgebungsprozedur leitet von diesem Profil ab. code 1..1,
+    coding:ops REQUIRED mii-vs-prozedur-ops; bei OPS-Kodierung zusätzlich Procedure.category mit SNOMED-Coding
+    (Invariante proc-mii-1); performed[x] 1..1 (dateTime oder Period).
+care_process:
+  trigger: V. a. abdominelle Metastasen; indikationsbezogen bzw. als CT-Option des Nachsorgetermins
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - radiologist
+  data_flows:
+  - system: ris-pacs
+    actor_roles:
+    - radiologist
+    usage_type: capture
+    sector: sektorenuebergreifend
+  - system: kis
+    actor_roles:
+    - oncologist
+    - pulmonologist
+    usage_type: read
+    sector: stationaer
+  - system: pvs
+    actor_roles:
+    - gp
+    usage_type: read
+    sector: ambulant
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Empf. 16.7 (EK, Starker Konsens, geprüft 2026: bildgebende Optionen am Nachsorgetermin:
+      Röntgen-Thorax, Abdomen-Sonografie oder CT); Tab. 44 (Abdomen CT: Abdominelle Metastasen — Indikationstabelle
+      ohne Grad)'
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: S3 Empf. 16.7 (EK, Starker Konsens, geprüft 2026), S. 498; Tab. 44, S. 499
+  - source: mihub-erhebung-nachsorge-wg-2026-07
+    section: 'DE-025 Abdomen CT (Onkologische Nachsorge; Trigger lt. Erhebung: abdominelle Metastasen)'
+    locator: docs/reviews/2026-10-13-erhebungen.md#wg-de-025
+    quote: Abdomen CT … Abdominelle Metastasen … S3-LL Lungenkarzinom … Apr 2026 Tab 44
+    accessed: '2026-10-15'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - followup
+  authors:
+  - Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
+  - MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: expert-erhebung
+    description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
+      DE-025; Wortlaut der Mappe in evidence (quote/locator)
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.4; docs/reviews/2026-10-13-erhebungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §25; docs/audit-log.md §32; docs/audit-log.md §33
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 3 Änderungen übernommen, 2 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: 1 Mapping-Operation
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 4 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 2/2 Zitate gefunden
+  - run: 2026-11-28-06c-mappings-nachsorge
+    scope: standard_mappings
+    result: 1 ergänzt, 1 korrigiert
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Onkopedia NSCLC Tab. 12 / SCLC Tab. 9 nennen in der Nachsorge ausschließlich „CT Thorax“ (Oberbauch
+    nicht spezifiziert).
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.followup.followUpVisitDate.v0.1

@@ -1,49 +1,82 @@
 id: mihub.lung.followup.survivorshipCarePlan.v0.1
 uuid: b59aa65d-a6a0-572a-845a-b71f6807cfa0
+schema_version: '2.0'
 name: survivorshipCarePlan
 label_de: Survivorship Care Plan / Onkologischer Abschlussbericht
-definition_de: Strukturierter Abschluss-/Survivorship-Care-Plan, der Diagnose, Stadium, erhaltene Therapien,
-  mögliche Lang- und Spätfolgen, Kontrollintervalle, red flags, Impfstatus und Kontaktdaten enthält und
-  an die Hausarztpraxis übergeben wird.
+definition_de: Strukturierter Abschluss-/Survivorship-Care-Plan (Behandlungszusammenfassung und Nachsorgeplan),
+  der Diagnose inkl. Stadium, erhaltene Therapien, aktuelle Medikation/Medikationsplan, Komplikationen
+  sowie mögliche Lang- und Spätfolgen (priorisiert nach Eintrittswahrscheinlichkeit), Kontrollintervalle/weiteres
+  Prozedere, red flags und das Vorgehen bei Rezidivverdacht (rasche Wiedervorstellung), Impfhinweise/Impfstatus
+  (bei Relevanz) sowie Kontaktdaten enthält und an die Hausarztpraxis übergeben wird.
 phase: followup
 tumor_entity:
 - NSCLC
 - SCLC
+category: dokument
 datatype: Reference
 cardinality: 0..1
+reference_targets:
+- DocumentReference
 value_set:
-  binding_strength: preferred
+  concept_binding_strength: preferred
   standard_binding_status: mapped
   codings:
-  - system: snomed-ct
-    code: '736378000'
-    display: Cancer survivorship care plan
+  - system: loinc
+    code: 74156-1
+    display: Oncology Plan of Care and Summary Note
+    role: document-class
   - system: kdl
     code: SD150101
-    display: Follow up-Bogen
+    role: document-class
 standard_mappings:
-- standard: fhir-r4-base
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
   resource: DocumentReference
-  path: DocumentReference.type
+  path: DocumentReference.type.coding:LNC = LOINC 74156-1 „Oncology Plan of Care and Summary Note“; DocumentReference.type.coding:KDL;
+    DocumentReference.content.attachment
+  notes: 'MII KDS Dokument 2026.0.1 (stabil). type.coding ist nach System gesliced, alle Slices REQUIRED:
+    LNC an http://hl7.org/fhir/ValueSet/c80-doc-typecodes (enthält 74156-1 „Oncology Plan of Care and
+    Summary Note“), KDL an http://dvmd.de/fhir/ValueSet/kdl (derzeit SD150101, siehe offener Punkt zur
+    Dokumentklasse), optional SCT (mii-vs-dokument-sct-dokument-typ) und XDS (IHE-D typeCode); category.coding:XDS
+    optional (IHE-D classCode). content 1..*, content.attachment 1..1.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/DocumentReference
+  resource: DocumentReference
+  path: DocumentReference.type (LOINC 74156-1 „Oncology Plan of Care and Summary Note“); DocumentReference.content.attachment
+  notes: FHIR R4 (4.0.1), ohne Profil.
 care_process:
   trigger: Abschluss strukturierte Nachsorge / Übergang Hausarzt
-  frequency_pattern: once-per-transition
-  responsible_role: Onkologe + Hausarzt
+  frequency:
+    patterns:
+    - once-per-transition
+  responsible_roles:
+  - oncologist
+  - gp
 evidence:
   guideline_references:
-  - source: AG LONKO / Survivorship
-    version: 2021/2022; Klein 2026
-    url: https://doi.org/10.1007/s00761-025-01867-1
-    section: Empfehlungsliste; Klein 2026 Ergebnisse 'Anamnese, Abschlussstatus, Epikrise, Spätfolgen,
-      weiteres Prozedere, Diagnostik, Format'
-    recommendation_grade: Statement
-    evidence_level: n/a
-  - source: OCP Lung (AU)
-    version: 2nd ed. 2021 (Update 07/2025)
-    url: https://www.cancer.org.au/OCP
-    section: Step 5.1/5.2 Treatment summary & follow-up care plan
-    recommendation_grade: n/a
-    evidence_level: n/a
+  - source: ag-lonko-uag-daten-2021
+    section: 'UAG Daten Kap. 4 (Lost-in-Transition; Nachsorgepässe mit Nachsorgeempfehlungen, Tumordiagnose/-therapie
+      inkl. Komplikationen und Komorbiditäten); UAG Versorgungsmodelle Kap. 1 (Zielsetzung 3: Koordination
+      Spezialist:innen ↔ nachsorgende Ärzt:innen) und Kap. 2 (Survivorship ab Diagnosestellung, ohne zeitliche
+      Begrenzung)'
+    accessed: '2026-10-15'
+    locator: AG LONKO UAG Daten (Stand 17.06.2021), Kap. 4 Grundsätzlicher Datenbedarf, S. 8
+  - source: ocp-lung-2
+    section: 'Step 5.1 (Treatment summary: u. a. Diagnose inkl. Stadium, Therapien, Spätfolgen, Follow-up-Schema,
+      Kontaktdaten) / Step 5.2 (Survivorship care plan inkl. rascher Wiedervorstellung bei Rezidivverdacht)
+      / Step 5.4.4 (Kommunikation mit dem GP: follow-up care plan, late effects)'
+    accessed: '2026-10-15'
+    locator: OCP Lung, Step 5.1 (S. 42) und Step 5.2 (S. 44)
+  - source: klein-2026
+    section: 'Klein A-A et al. 2026, Projekt LoTeCaS-GP (qualitative Studie: Interviews mit 14 Hausärzt:innen,
+      Thinking-aloud-Interview mit 1 Onkologin, Workshop mit 6 Hausärzt:innen und 1 Onkologin; keine Empfehlungsgrade)
+      – Abb. 2 (S. 95) bzw. Anhang 2, Empfehlungsliste zum Verfassen onkologischer Abschlussberichte:
+      Dos – Relevante Informationen (Anamnese, Abschlussstatus und Epikrise / Therapie(n) inkl. möglicher
+      Spätfolgen unter Berücksichtigung ihrer Eintrittswahrscheinlichkeit / Weiteres: Prozedere zur hausärztlichen
+      Versorgung inkl. zeitlicher Bewertung, Impfhinweise und Impfstatus, Kontaktdaten); Format (Generelle
+      Formathinweise / Weiteres Prozedere / Diagnostik); Don''ts'
+    accessed: '2026-10-15'
+    locator: Klein et al. 2026, Abb. 2 (S. 95) = Anhang 2, Dos – Therapie(n)/Weiteres
 iso13972_metadata:
   type: plan
   keywords:
@@ -52,15 +85,148 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    date: '2026-05-04'
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.1.1
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: offener Punkt zum KBV-MIO-Mapping (kein passendes MIO); related_elements:
+        hasPart zu den Inhalten des Berichts (cancerDiagnosis, tnmStage, cancerTreatmentHistory, currentMedicationPlan,
+        treatmentSideEffectOrComplication, immunizationStatus, followUpInterval); Hinweis im offenen Punkt
+        zum Zeitpunkt; Gegenrichtung der Beziehung ergänzt (hasPart coTreatingProviderContact, specializes
+        dischargeOrVisitReport, hasPart recommendationsForPrimaryCare); Rollenbezeichnung vereinheitlicht
+        (geschlechtsneutrale Form)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 4 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32;
+      docs/audit-log.md §33
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 6 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: 1 Mapping-Operation
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 2 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 3/3 Zitate gefunden
+  - run: 2026-11-28-06c-mappings-nachsorge
+    scope: standard_mappings
+    result: 1 korrigiert
+  - run: 2026-12-20-audit-log-21
+    scope: issues, related_elements, care_process.responsible_role
+    result: kein passendes KBV-MIO; 1 offener Punkt; 7 hasPart-Beziehungen ergänzt (Auswahl fachlich zu
+      bestätigen); Gegenrichtung ergänzt; Rollenname vereinheitlicht
+    notes: Recherche der KBV-MIO-Pakete (Simplifier, mio.kbv.de)
+  - run: 2026-12-20-audit-log-22
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 4 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+issues:
+- id: I1
+  type: source
+  status: open
+  text: S3-LL Lungenkarzinom 5.1 enthält keine Empfehlung zu Survivorship Care Plan / Abschlussbericht
+    (Survivorship nur als Forschungsbedarf Kap. 16.3) — Fremdquellen (AG LONKO, Klein 2026, OCP) beibehalten.
+- id: I2
+  type: clinical
+  status: open
+  text: 'Zeitpunkt klären: OCP Lung (AU) Step 5.1 sieht Treatment summary und Survivorship care plan nach
+    Abschluss der Initialtherapie vor, mit Aktualisierung bei Änderungen (Step 5.2); Klein 2026 beschreibt
+    den onkologischen Abschlussbericht nach abgeschlossener onkologischer Nachsorge beim Übergang in die
+    hausärztliche Versorgung. AG LONKO (UAG Daten Kap. 4) begründet Nachsorgepläne und -pässe mit der
+    „Lost in Transition“-Problematik nach Abschluss der regulären Nachsorgephase; der Survivorship-Beginn
+    ab Diagnosestellung (UAG Versorgungsmodelle Kap. 2) betrifft Survivorship-Programme, nicht den Zeitpunkt
+    des Dokuments. Trigger „Abschluss strukturierte Nachsorge / Übergang Hausarzt“ und frequency „once-per-transition“
+    bilden nur den Zeitpunkt nach Klein 2026 ab. Entscheiden, ob das Element beide Dokumente umfasst (dann
+    z. B. „bei Therapieende und bei Übergang in die hausärztliche Versorgung; Aktualisierung bei Änderungen“)
+    oder getrennt wird. Die Inhalte (Diagnose, Stadium, Therapien, Medikationsplan, Komplikationen, Impfstatus,
+    Kontrollintervalle) sind seit 2026-12-20 über hasPart verknüpft; die Auswahl ist fachlich zu bestätigen
+    und bei einer Trennung in zwei Dokumente aufzuteilen.'
+- id: I3
+  type: mapping
+  status: open
+  text: 'Dokumentklasse prüfen: KDL SD150101 beschreibt laut ihrer Definition ein Verlaufsformular der
+    Nachsorge, keinen Abschlussbericht oder Survivorship Care Plan an die Hausarztpraxis. Da das Element
+    selbst ein Dokument ist (DocumentReference.type), ist die passende Dokumentklasse maßgeblich. Kandidaten
+    aus der Unterklasse AD0101 (alle aktiv, MII TermServ): AD010110 (wie im übergeordneten Element dischargeOrVisitReport),
+    AD010111 (Arztbrief zu einer ambulanten Behandlung) und AD010199 (Auffangklasse). LOINC 74156-1 „Oncology
+    Plan of Care and Summary Note“ bleibt passend.'
+- id: I4
+  type: mapping
+  status: open
+  text: 'KBV-MIO-Mapping (Prüfung 2026-12-20): Für den Survivorship Care Plan gibt es derzeit kein passendes
+    MIO. Die Patientenkurzakte 1.0.0 enthält nur Notfalldaten und persönliche Erklärungen (kein Plan,
+    keine Behandlungszusammenfassung, kein Dokumentanhang). Der KH-Entlassbrief 1.0.0 (Paket kbv.mio.kh-entlassbrief
+    1.0.0-update) ist ein Entwurf, auf die Krankenhausentlassung festgelegt (Composition.title „Krankenhausentlassbrief“)
+    und könnte den Plan nur als Anhang tragen; Telemedizinisches Monitoring 1.0.0 ist auf Herzinsuffizienz
+    zugeschnitten. Erneut prüfen, sobald der KH-Entlassbrief festgelegt ist oder ein Onkologie- bzw. Nachsorge-MIO
+    erscheint. Bis dahin trägt das Mapping auf MII KDS Dokument.'
+related_elements:
+- relation: hasPart
+  target: mihub.lung.primarycare.cancerDiagnosis.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.tnmStage.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.currentMedicationPlan.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.treatmentSideEffectOrComplication.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.immunizationStatus.v0.1
+- relation: hasPart
+  target: mihub.lung.followup.followUpInterval.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.coTreatingProviderContact.v0.1
+- relation: specializes
+  target: mihub.lung.primarycare.dischargeOrVisitReport.v0.1
+- relation: hasPart
+  target: mihub.lung.primarycare.recommendationsForPrimaryCare.v0.1

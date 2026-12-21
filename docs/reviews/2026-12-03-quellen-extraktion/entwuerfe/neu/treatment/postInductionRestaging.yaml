@@ -1,0 +1,136 @@
+id: mihub.lung.treatment.postInductionRestaging.v0.1
+uuid: bfe79671-f265-4aa4-b176-57ba27f06bb0
+name: postInductionRestaging
+label_de: Re-Staging nach neoadjuvanter Therapie
+definition_de: CT mit Kontrastmittel nach neoadjuvanter Therapie zum Ausschluss eines Progresses (Datum,
+  Ergebnis) und erneute Prüfung der funktionellen Operabilität vor der Operation.
+phase: treatment
+tumor_entity:
+- NSCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..1
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '75385009'
+    display: CT of thorax with contrast
+  - system: snomed-ct
+    code: '1371415000'
+    display: Malignant neoplastic disease progression
+  - system: snomed-ct
+    code: '271299001'
+    display: Patient's condition worsened
+  notes: 75385009 CT of thorax with contrast (procedure) bezeichnet die Untersuchung (Kontext bzw. Procedure.code).
+    Ergebnis Progress = 1371415000 Malignant neoplastic disease progression (finding); für mCODE CancerDiseaseStatus
+    271299001 Patient's condition worsened. „Kein Progress“ hat kein Einzelkonzept; es entspricht den
+    mCODE-Trendwerten 268910001 improved, 359746009 stable oder 260415000 not detected bzw. der oBDS-Gesamtbeurteilung
+    V, T, K, B oder R. Die erneute Prüfung der funktionellen Operabilität wird in operabilityAssessment
+    erfasst.
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-verlauf
+  resource: Observation
+  path: 'Observation.valueCodeableConcept (extensible mii-vs-onko-verlauf-gesamtbeurteilung: P = Progress);
+    Observation.effectiveDateTime; Observation.focus (1..1, Primärtumor)'
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Verlauf; Observation.code Pattern SNOMED 396432002).
+    Näherung: Das Profil bildet die oBDS-Gesamtbeurteilung des Tumorstatus ab, nicht ausdrücklich das
+    Re-Staging vor der Operation.'
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-disease-status
+  resource: Observation (CancerDiseaseStatus)
+  path: Observation.valueCodeableConcept (271299001 bei Progress)
+  notes: mCODE STU4 (4.0.0).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.effectiveDateTime (Datum des CT); Observation.derivedFrom
+    (CT-Befund)
+  notes: FHIR R4 (4.0.1).
+instruction_de: Nach Abschluss der neoadjuvanten Therapie und vor der geplanten Operation ein CT mit i.
+  v. Kontrastmittel durchführen und das Ergebnis (Progress ja/nein) mit dem Datum der Untersuchung erfassen;
+  zugleich die funktionelle Operabilität erneut prüfen und in operabilityAssessment festhalten (Empf.
+  8.31). Beim Pancoast-Tumor nach Induktion unmittelbar erneut zur Operabilität evaluieren (Empf. 8.24).
+constraints_de: Nicht für die Evaluation nach Systemtherapie im Stadium IV (postInductionEvaluationDate)
+  und nicht für das Ansprechen nach definitiver Radiochemotherapie (responseAfterChemoradiotherapy). Die
+  Quelle nennt kein Kriteriensystem (RECIST nur in Studienberichten) und keinen Zeitpunkt.
+care_process:
+  trigger: nach Abschluss der neoadjuvanten Therapie, vor der Operation
+  frequency_pattern: once
+  responsible_role: Thorax-Onkologisches Tumorboard (Radiologie, Thoraxchirurgie)
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.1, Empf. 8.31 (neu 2026, Starker Konsens)
+    locator: S. 234
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.4 Pancoast-Tumor, Empf. 8.24 (geprüft 2026, Starker Konsens)
+    locator: S. 228
+    recommendation_grade: B
+    evidence_level: '4'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Re-Staging
+  - neoadjuvante Therapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat postInductionRestaging, Batch 1; Teile
+      02 Nr. 5)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Datum als Komponente; Abgrenzung zu responseAfterChemoradiotherapy)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md
+issues:
+- 'Verwandte Angabe in Phase surveillance: mihub.lung.surveillance.postInductionEvaluationDate.v0.1 (G1);
+  dort Evaluation nach Induktion im Stadium IV, hier Re-Staging vor der Operation.'
+- 'Datentyp: Der Kandidat nennt dateTime + code. Der Entwurf führt das Ergebnis als Wert, das Datum der
+  Untersuchung als Komponente (Observation.effectiveDateTime; Entscheidung r1-8 a, 2026-12-04).'
+- 'Codes offen: kein Einzelkonzept für „kein Progress“.'
+- Gilt nur nach neoadjuvanter Therapie vor der Operation; das Ansprechen nach definitiver Radiochemotherapie
+  (NSCLC III vor der Konsolidierung, SCLC LD vor der Schädelbestrahlung) erfasst der Entwurf responseAfterChemoradiotherapy
+  (treatment; Entscheidung ergaenzungen-16 a, 2026-12-04).
+related_elements:
+- relation: hasPart
+  target: mihub.lung.treatment.operabilityAssessment.v0.1

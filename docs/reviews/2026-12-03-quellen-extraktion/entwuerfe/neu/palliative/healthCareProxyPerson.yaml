@@ -1,0 +1,154 @@
+id: mihub.lung.palliative.healthCareProxyPerson.v0.1
+uuid: bc152e94-5a70-4668-b60d-0b2dc785c946
+name: healthCareProxyPerson
+label_de: Vertretende Person (Vorsorgebevollmächtigte:r / rechtliche:r Betreuer:in)
+definition_de: Benannte Person, die die Patient:in bei fehlender Einwilligungsfähigkeit in Gesundheitsangelegenheiten
+  vertritt (Vorsorgebevollmächtigte:r oder rechtliche:r Betreuer:in), mit Rolle und Erreichbarkeit.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: administrativ
+datatype: Reference
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '54056000'
+    display: Trustee
+  - system: snomed-ct
+    code: '58626002'
+    display: Legal guardian
+  notes: 'Rolle (RelatedPerson.relationship bzw. Consent.provision.actor.role): Vorsorgebevollmächtigte:r
+    = 54056000 Trustee (person; Pattern der KBV-Profile für die bevollmächtigte Person, siehe advanceDirectiveDocument),
+    rechtliche:r Betreuer:in = 58626002 Legal guardian (person). Das FHIR-R4-ValueSet relatedperson-relationshiptype
+    (4.0.1, preferred) enthält keinen Code für Bevollmächtigte oder Betreuer:innen; das CodeSystem v3-RoleCode
+    führt HPOWATT healthcare power of attorney, POWATT power of attorney und GUARD guardian (nicht in
+    diesem ValueSet; das Kürzel hl7-v3 des Katalogs steht für v3-ActCode, daher nur hier genannt). SNOMED
+    CT International 20260701, v3-RoleCode (MII TermServ, 2026-12-04).'
+standard_mappings:
+- standard: kbv-mio
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ULB_Consent_Statement
+  resource: Consent
+  path: Consent.provision.actor.role (Pattern SNOMED 54056000); Consent.provision.actor.reference (vertretende
+    Person; Zielprofil KBV_PR_MIO_ULB_RelatedPerson_Contact_Person)
+  notes: 'KBV PIO Überleitungsbogen 1.0.0 (kbv.mio.ueberleitungsbogen); Canonical und Rollen-Pattern wie
+    im Mapping von advanceDirectiveDocument (Mapping-Prüfung 2026-11-28). Die bevollmächtigte Person ist
+    actor der Erklärung zur Vorsorgevollmacht; die Patientenkurzakte (DPE) folgt demselben Muster. KBV_PR_MIO_ULB_Consent_Statement
+    (kbv.mio.ueberleitungsbogen 1.0.0; Snapshot geprüft 2026-12-04): provision.actor 1..*, actor.role.coding
+    1..1 mit patternCoding SNOMED 54056000 Trustee, actor.reference 1..1 mit Zielprofil KBV_PR_MIO_ULB_RelatedPerson_Contact_Person.
+    Das Profil bildet nur die bevollmächtigte Person ab. Rechtliche Betreuer:innen (58626002) lassen sich
+    nur über RelatedPerson (fhir-r4-base) abbilden.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/RelatedPerson
+  resource: RelatedPerson
+  path: RelatedPerson.relationship (Rolle); RelatedPerson.name; RelatedPerson.telecom (Erreichbarkeit);
+    RelatedPerson.period
+  notes: FHIR R4 (4.0.1), ohne Profil. relationship ist preferred an relatedperson-relationshiptype gebunden,
+    das keinen Code für die Vertretung enthält; die SNOMED-Rollen als zusätzliche coding. Kein Profil
+    in MII KDS (Basis 2026.0.1, Onkologie 2026.0.3) oder mCODE STU4 (4.0.0); kein Feld im oBDS 3.1.0.
+instruction_de: Im Gespräch zur vorausschauenden Versorgungsplanung erfragen, ob eine Person bevollmächtigt
+  ist oder eine rechtliche Betreuung besteht bzw. vorgeschlagen wird; Name, Rolle (Vorsorgebevollmächtigte:r
+  oder rechtliche:r Betreuer:in) und Erreichbarkeit erfassen. Das Dokument der Vorsorgevollmacht steht
+  in advanceDirectiveDocument. Bei Änderung aktualisieren; die Person im Einvernehmen mit der Patient:in
+  in die Gespräche einbeziehen.
+constraints_de: Nur Personen erfassen, die die Patient:in benannt hat oder die als Betreuer:in bestellt
+  sind; Daten Dritter nur, soweit für die Behandlung erforderlich.
+care_process:
+  trigger: Gespräch zur vorausschauenden Versorgungsplanung (Empf. 6.12); bei Benennung oder Änderung
+    der Vertretung
+  frequency_pattern: per-update
+  responsible_role: Lead-Clinician / Palliativ-Team
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 6.5 Vorausschauende Versorgungsplanung
+    locator: Empf. 6.12 (EK, geprüft 2026, Konsens), S. 113
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 6.5 Vorausschauende Versorgungsplanung
+    locator: Empf. 6.14 (A, LoE 1, modifiziert 2026, Starker Konsens), S. 114
+    recommendation_grade: A
+    evidence_level: '1'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 8.4 Entscheidung über Beginn, Fortsetzung oder Beendigung medizinischer Maßnahmen
+    locator: Empf. 8.9 (EK, geprüft 2026, Konsens), S. 152
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: social
+  keywords:
+  - Lungenkarzinom
+  - Vorsorgevollmacht
+  - Betreuung
+  - Vertretung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat healthCareProxyPerson, Batch 11; Gesamtprüfung
+      2026-12-04, Frage ergaenzungen-11)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung; 2026-12-04:
+      Folgerungen aus der Gesamtprüfung (KBV-Mapping gegen den Profil-Snapshot geprüft: Rolle fest Trustee,
+      Zielprofil KBV_PR_MIO_ULB_RelatedPerson_Contact_Person; Betreuer:innen nur über RelatedPerson)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 2 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng4.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 3 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- 'Daten Dritter und schutzbedürftige Angabe (Kandidat: sensibel): Erfassung nur, soweit für die Behandlung
+  erforderlich; Information der vertretenden Person, Einwilligung und Zugriffsregeln im Rechte- und Consent-Konzept
+  festlegen.'
+- Eigenes Element nach Entscheidung ergaenzungen-11 a der Gesamtprüfung vom 2026-12-04; der Notfallplan
+  (Kandidat emergencyPlanDocument) ist zurückgestellt (ergaenzungen-11 c), bis treatmentLimitation entschieden
+  ist.
+- 'Keine Pflichtgrundlage (Kandidat Priorität B): Die Empfehlungen verlangen die Benennung bzw. Einbeziehung
+  der Vertretung, keine Dokumentation.'
+- Weitere Vertretungsformen (z. B. die Vertretung durch Ehegatten in Angelegenheiten der Gesundheitssorge
+  nach § 1358 BGB) nennt die Quelle nicht; Rollenliste bei der Freigabe prüfen.
+- 'Zuschnitt: Rolle und Erreichbarkeit sind Komponenten der Person (Grundsatzregel Zuschnitt der Gesamtprüfung
+  vom 2026-12-04).'
+- 'Verwandt: advanceDirectiveDocument (Dokument der Vorsorgevollmacht), decisionMakingCapacity (Entscheidung
+  mit der Vertretung, Empf. 8.9), consentToInvolveRelatives (Einbeziehung Angehöriger), advanceCarePlanning
+  (zitiert Empf. 6.14).'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.palliative.advanceDirectiveDocument.v0.1

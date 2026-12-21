@@ -1,0 +1,171 @@
+id: mihub.lung.palliative.specialisedPalliativeCareService.v0.1
+uuid: 15a506d5-a528-444d-bb88-2275572e83b0
+name: specialisedPalliativeCareService
+label_de: Struktur der spezialisierten Palliativversorgung (in Anspruch genommen)
+definition_de: 'Struktur der spezialisierten Palliativversorgung, in der die Patient:in versorgt wurde
+  – stationär: Palliativstation, Palliativdienst im Krankenhaus, palliativmedizinische Tagesklinik, stationäres
+  Hospiz; ambulant: spezialisierte ambulante Palliativversorgung (SAPV), spezialisierte Palliativambulanz
+  –, mit Beginn und Ende.'
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: mitbetreuung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '395669003'
+    display: Specialist palliative care treatment
+  - system: snomed-ct
+    code: '395670002'
+    display: Specialist palliative care treatment - inpatient
+  - system: snomed-ct
+    code: '395694002'
+    display: Specialist palliative care treatment - daycare
+  - system: snomed-ct
+    code: '395695001'
+    display: Specialist palliative care treatment - outpatient
+  - system: snomed-ct
+    code: '395086005'
+    display: Community specialist palliative care
+  - system: snomed-ct
+    code: '385763009'
+    display: Hospice care
+  - system: ops
+    code: 8-98e
+    display: Spezialisierte stationäre palliativmedizinische Komplexbehandlung
+  - system: ops
+    code: 8-98h
+    display: Spezialisierte palliativmedizinische Komplexbehandlung durch einen Palliativdienst
+  notes: 'Zuordnung der Strukturen nach QI 11: Palliativstation = 395670002 (inpatient) mit OPS 8-98e;
+    Palliativdienst im Krankenhaus = 395670002 mit OPS 8-98h (für den Palliativdienst kein eigener SNOMED-CT-Code
+    gefunden); palliativmedizinische Tagesklinik = 395694002 (daycare); stationäres Hospiz = 385763009
+    Hospice care (regime/therapy; als Ort 284546000 Hospice, environment, wie in placeOfDeath); SAPV =
+    395086005 Community specialist palliative care (qualifier value; in palliativeCareTier und ongoingSupportiveServices
+    genannt); spezialisierte Palliativambulanz = 395695001 (outpatient). Allgemein 395669003 Specialist
+    palliative care treatment (regime/therapy); 1148679005 Specialist palliative care service (qualifier
+    value) steht in ongoingSupportiveServices. Die Codes stammen aus zwei Hierarchien (regime/therapy,
+    qualifier value). Für SAPV und Hospiz gibt es keinen OPS-Kode. Aus dem Bericht 09-entwuerfe/e2.md
+    nicht übernommen: 309939001 Palliative care department (environment, Ort statt Versorgung) und 310073009
+    Palliative care service (nicht spezialisiert). Fachabteilung Palliativmedizin im Encounter: erweiterter
+    Fachabteilungsschlüssel 3752 (DKG, Version 1.5.4; im Basisschlüssel nicht enthalten). SNOMED CT International
+    20260701, OPS 2026 (MII TermServ, 2026-12-04).'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:ops (8-98e, 8-98h); Procedure.code.coding:sct (395670002, 395694002, 395695001,
+    385763009); Procedure.performedPeriod (Beginn, Ende)
+  notes: MII KDS Basismodul Prozedur (Paket base 2026.0.1, MII_PR_Prozedur_Procedure). coding:ops ist
+    REQUIRED an mii-vs-prozedur-ops, coding:sct REQUIRED an procedures-sct gebunden; 8-98e, 8-98h, 395669003,
+    395670002, 395694002, 395695001 und 385763009 sind enthalten ($validate-code am MII TermServ, 2026-12-04).
+    395086005 (SAPV) ist qualifier value und nicht in procedures-sct; SAPV deshalb über 395669003 oder
+    EpisodeOfCare (fhir-r4-base).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-fall/StructureDefinition/KontaktGesundheitseinrichtung
+  resource: Encounter
+  path: Encounter.serviceType.coding:ErweiterterFachabteilungsschluessel = 3752 (Palliativmedizin); Encounter.period
+    (Beginn, Ende)
+  notes: MII KDS Basismodul Fall (Paket base 2026.0.1, MII_PR_Fall_KontaktGesundheitseinrichtung). Nur
+    für Aufenthalte in einer Fachabteilung Palliativmedizin (Palliativstation). Der Slice ErweiterterFachabteilungsschluessel
+    ist REQUIRED an Fachabteilungsschluessel-erweitert gebunden (3752 Palliativmedizin, am MII TermServ
+    geprüft). Palliativdienst, Tagesklinik, SAPV und Hospiz sind so nicht abbildbar.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/EpisodeOfCare
+  resource: EpisodeOfCare
+  path: EpisodeOfCare.type (Struktur); EpisodeOfCare.period (Beginn, Ende); EpisodeOfCare.managingOrganization
+    (Einrichtung)
+  notes: FHIR R4 (4.0.1), ohne Profil; für alle Strukturen einschließlich SAPV und Hospiz. EpisodeOfCare.type
+    hat eine Beispielbindung. Kein Feld im oBDS 3.1.0; kein Profil in MII KDS Onkologie 2026.0.3 oder
+    mCODE STU4 (4.0.0).
+instruction_de: Jede Versorgung in einer Struktur der spezialisierten Palliativversorgung mit Struktur,
+  Beginn und Ende erfassen; mehrere Einträge sind möglich, auch nacheinander (z. B. Palliativdienst, danach
+  SAPV). Die Einrichtung als Verweis angeben. Die Versorgungsstufe (PBP, APV, SPV) steht in palliativeCareTier,
+  dieses Element hält die Struktur.
+constraints_de: Ende leer lassen, solange die Versorgung andauert.
+care_process:
+  trigger: Beginn und Ende jeder Versorgung in einer Struktur der spezialisierten Palliativversorgung
+  frequency_pattern: ad-hoc (je Versorgungsepisode)
+  responsible_role: Palliativ-Team / Primärbehandelnde (Indikation und Einbeziehung der SPV)
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 24 Qualitätsindikatoren, Tab. 75 [Qualitätsindikator]
+    locator: 'QI 11: Spezialisierte Palliativversorgung, S. 641–642'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 5.4.3 Spezialisierte Palliativversorgung (SPV)
+    locator: Empf. 5.7 (A, LoE 3, geprüft 2026, Konsens), S. 60
+    recommendation_grade: A
+    evidence_level: '3'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - spezialisierte Palliativversorgung
+  - SAPV
+  - Palliativstation
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat specialisedPalliativeCareService,
+      Batch 11; Gesamtprüfung 2026-12-04, Frage ergaenzungen-26)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, OPS
+      2026) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 8 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng4.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- Teilangabe von palliativeCareTier (Bestand; G2, hier isPartOf; vorgeschlagen im offenen Punkt der Kopie
+  palliativeCareTier). Der Gegenverweis hasPart steht in der Kopie palliativeCareTier unter entwuerfe/ergaenzungen
+  (Bestand-Elemente erhalten Gegenverweise nur über diese Kopien).
+- Pflichtlücke ohne Entwurf, angelegt nach Entscheidung ergaenzungen-26 a der Gesamtprüfung vom 2026-12-04;
+  die Codes aus 09-entwuerfe/e2.md sind am MII TermServ nachgeprüft und je Struktur zugeordnet.
+- 'Abgeleitet, gehört in die Auswertungsschicht: QI 11 (Zähler: Verstorbene mit spezialisierter Palliativversorgung
+  in einer der Strukturen; Nenner: alle an einer Tumorerkrankung Verstorbenen); braucht dateOfDeath (palliative).'
+- Die Werteliste folgt den Strukturen in QI 11; die SNOMED-CT-Codes sind Näherungen (für den Palliativdienst
+  und die deutsche SAPV kein deckungsgleicher Code).
+- 'Überschneidung: ongoingSupportiveServices (primarycare, nennt SAPV mit 1148679005), earlyPalliativeReferral
+  (surveillance, Mitbetreuung), hospiceVolunteerSupport (palliative, ehrenamtliche Hospizbegleitung, keine
+  SPV), placeOfDeath (palliative, Hospiz oder Palliativstation als Sterbeort). Bei der Freigabe abgrenzen.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.palliative.palliativeCareTier.v0.1

@@ -1,0 +1,209 @@
+id: mihub.lung.treatment.operabilityAssessment.v0.1
+uuid: 3104e497-543c-4eb4-ab6d-effe29f5f6b6
+name: operabilityAssessment
+label_de: Operabilität (technisch, funktionell, onkologisch)
+definition_de: Im Tumorboard im Konsens festgelegte Operabilität bei NSCLC im klinischen Stadium II/III,
+  getrennt nach chirurgisch-technischer Resektabilität, funktioneller Operabilität und onkologischer Operabilität.
+phase: treatment
+tumor_entity:
+- NSCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '76234009'
+    display: Operable
+  - system: snomed-ct
+    code: '74778001'
+    display: Inoperable
+  - system: snomed-ct
+    code: '64957009'
+    display: Uncertain
+  - system: snomed-ct
+    code: '713671003'
+    display: Medically fit for surgery
+  - system: snomed-ct
+    code: '1303248003'
+    display: Not suitable for procedure
+  - system: snomed-ct
+    code: '11511000224100'
+    display: Tumor surgically resectable
+  - system: snomed-ct
+    code: '711361003'
+    display: Tumor surgically unresectable
+  notes: 'Je Dimension (Observation.component) ein Wert: gegeben = 76234009 Operable, nicht gegeben =
+    74778001 Inoperable, unsicher = 64957009 Uncertain (alle qualifier value). Spezifischer, wo vorhanden:
+    chirurgisch-technische Resektabilität gegeben = 11511000224100 Tumor surgically resectable, nicht
+    gegeben = 711361003 Tumor surgically unresectable; funktionelle Operabilität gegeben = 713671003 Medically
+    fit for surgery, nicht gegeben = 1303248003 Not suitable for procedure (allgemeiner: ohne Bezug auf
+    die Operation). Für die onkologische Operabilität und für die drei Dimensionen selbst (component.code)
+    gibt es kein Konzept (Suche „operability“, „fitness for surgery“, „preoperative assessment“, 2026-12-04).
+    11511000224100 hat eine Namespace-ID, gehört aber laut Server zum International-Modul.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.supportingInfo (Verweis auf die Observation der Operabilität)
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Tumorkonferenz). Das Profil hat kein eigenes Feld für
+    die Operabilität. Teilbefunde der funktionellen Beurteilung: mii-pr-onko-asa-klassifikation, mii-pr-onko-allgemeiner-leistungszustand-ecog.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: 'Observation.code (Operabilität); Observation.component (je Dimension: code, valueCodeableConcept);
+    Observation.effectiveDateTime'
+  notes: FHIR R4 (4.0.1). Kein Ziel in oBDS 3.1.0 (XSD ohne Element zu Operabilität/Resektabilität) und
+    mCODE STU4 (4.0.0).
+instruction_de: Im Thorax-Onkologischen Tumorboard bei NSCLC im klinischen Stadium II/III im Konsens festlegen
+  und je Dimension (chirurgisch-technische Resektabilität, funktionelle Operabilität, onkologische Operabilität)
+  gegeben, nicht gegeben oder unsicher dokumentieren (Empf. 8.26). Nach neoadjuvanter Therapie bzw. Induktion
+  (z. B. Pancoast-Tumor, Empf. 8.24) erneut beurteilen und neu erfassen. Die funktionelle Beurteilung
+  entscheidet auch im Stadium I/IIA über die stereotaktische Strahlentherapie bei allgemein oder funktionell
+  inoperablen Patient:innen (QI 11).
+constraints_de: 'Die Resektabilitätseinstufung des initialen Tumorboards nach Empf. 8.30 steht in resectabilityClassification.
+  Konsistenzregel (Entscheidung r1-1 a, 2026-12-04): Im initialen Tumorboard muss die chirurgisch-technische
+  Dimension zur Einstufung in resectabilityClassification passen: primär resektabel oder Pneumonektomie
+  notwendig → technische Dimension gegeben, keine R0-Resektabilität → nicht gegeben, unsichere Resektabilität
+  → unsicher.'
+care_process:
+  trigger: prätherapeutische Tumorkonferenz; erneut nach neoadjuvanter Therapie bzw. Induktion
+  frequency_pattern: ad-hoc
+  responsible_role: Thorax-Onkologisches Tumorboard (Thoraxchirurgie)
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.1, Empf. 8.26 (neu 2026, Starker Konsens)
+    locator: S. 233
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 11 (neu 2022; Titel)
+    locator: S. 508
+    recommendation_grade: A
+    evidence_level: 1b
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.4 Pancoast-Tumor, Empf. 8.24 (geprüft 2026, Starker Konsens)
+    locator: S. 228
+    recommendation_grade: B
+    evidence_level: '4'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.7, Abb. 11 (Kapitel ausgesetzt 2026)
+    locator: S. 189
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.1.1 Stadium IA (Onkopedia ohne Empfehlungsgrad; Wortlaut: Text mit Handlungsfolge)'
+    locator: zweiter Absatz; Druckfassung S. 23
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.1.4.3 Stadium IIIA3, Stadium IIIB T3N2 (Onkopedia ohne Empfehlungsgrad; Wortlaut:
+      Text mit Handlungsfolge)'
+    locator: erste Option der Aufzählung; Druckfassung S. 28
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge), Anlage EB Version K1.1, Vorschau
+      vom 16.09.2026 (Auditjahr 2027 / Kennzahlenjahr 2026) (Vorschau, nicht final)
+    section: Kennzahlenbogen Lunge, Kennzahl 22 (2027) (Kennzahl, Angabe optional)
+    locator: Datenblatt K1.1, KN 22
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Operabilität
+  - Tumorboard
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat operabilityAssessment, Batch 1; Teile
+      02 Nr. 3, 01 Nr. 85, 05 Nr. 27, 07 Nr. 31)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Konsistenzregel zu resectabilityClassification; Gegenverweis isPartOf postInductionRestaging)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 7 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 7 Fundstellen, davon 7 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md; docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md;
+      docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md; docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'G2: Teilangabe des Sammelelements tumorBoardDecision (primarycare, Freitext); das Sammelelement bleibt
+  unverändert, die Teilangabe ist ein eigenes Element mit isPartOf (Entscheidung der Maintainer:in 2026-12-04).
+  Phase treatment laut Zuweisung 2026-12-04 (Kandidat: primarycare).'
+- Die Werteliste ist ein Vorschlag; laut Hintergrundtext (S. 237) fehlt international eine einheitliche
+  Definition der Resektabilität. Mit den klinischen Partnern festzulegen.
+- 'Geltungsbereich: Die Definition folgt Empf. 8.26 (Stadium II/III); die funktionelle Operabilität im
+  Stadium I/IIA (QI 11, Onkopedia Stadium IA) steht nur in instruction_de. Zu entscheiden, ob das Element
+  alle Stadien abdeckt. Der Nenner von QI 11 stützt sich auf die Tumorkonferenz-Empfehlung gegen eine
+  Resektion (tumorBoardTherapyRecommendation), nicht auf dieses Element (Teil 01).'
+- 'Codes offen: kein Standardcode für die drei Dimensionen (component.code) und für die onkologische Operabilität.'
+- DKG-Kennzahl 22 (Vorschau 2027) verlangt „klare Inoperabilität“ (Angabe optional); was „klar“ heißt,
+  definiert das Datenblatt nicht. Ihr Nenner nennt Stadium III A4 nach Robinson; die Untergruppe erfasst
+  der Entwurf stageIIIAN2Subgroup (diagnostics).
+- Kap. 6.7 (Algorithmus zur Beurteilung der Operabilität) ist in Version 5.1 ausgesetzt.
+- 'BPMN: Das Modell „Behandlungsplanung“ (Operabilitätsprüfung) liegt im Pfad-Repository nur auf einem
+  Entwicklungs-Branch, nicht auf main.'
+- 'Abgrenzung zu resectabilityClassification entschieden (r1-1 a, 2026-12-04): hier die drei Dimensionen
+  je Tumorboard (Empf. 8.26), dort nur das Ergebnis des initialen Tumorboards nach Empf. 8.30; die gleichen
+  Codes sind über die Konsistenzregel in constraints_de verbunden.'
+- 'isPartOf postInductionRestaging ist der Gegenverweis zu dessen hasPart (Regel G2, Integrationsschritt
+  der Gesamtprüfung 2026-12-04): Das Re-Staging nach neoadjuvanter Therapie umfasst laut Empf. 8.31 die
+  erneute Prüfung der funktionellen Operabilität. Die Operabilität wird aber in jedem Tumorboard beurteilt
+  (isPartOf tumorBoardDecision). Bei der Freigabe entscheiden, ob beide Beziehungen bleiben oder postInductionRestaging
+  auf dependsOn umgestellt wird; dann diesen Verweis streichen.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1
+- relation: isPartOf
+  target: mihub.lung.treatment.postInductionRestaging.v0.1

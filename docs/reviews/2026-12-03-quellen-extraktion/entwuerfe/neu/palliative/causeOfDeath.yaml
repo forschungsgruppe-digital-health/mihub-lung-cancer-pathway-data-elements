@@ -1,0 +1,191 @@
+id: mihub.lung.palliative.causeOfDeath.v0.1
+uuid: f1c081e9-1056-43ee-a5d5-a005df63bbdf
+name: causeOfDeath
+label_de: Todesursache und tumorbedingter Tod
+definition_de: Angabe, ob die Person an der Tumorerkrankung oder ihren Folgen einschließlich Behandlungskomplikationen
+  verstorben ist, und die Todesursache im Sinne des Grundleidens als ICD-10-GM-Kode.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: diagnose
+datatype: CodeableConcept
+cardinality: 0..1
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/ValueSet/mii-vs-diagnose-icd10gm
+  codings:
+  - system: snomed-ct
+    code: '184305005'
+    display: Cause of death
+  - system: loinc
+    code: 79378-6
+    display: Cause of death
+  - system: snomed-ct
+    code: '373066001'
+    display: 'Yes'
+  - system: snomed-ct
+    code: '373067005'
+    display: 'No'
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+  notes: 'Observation.code = SNOMED 184305005 „Cause of death“ (observable entity, wie mii-pr-onko-tod);
+    LOINC 79378-6 als Alternative. Wert: Todesursache (Grundleiden) als ICD-10-GM-Kode mit Version (oBDS
+    20.3, 20.4; ValueSet in uri). Tod tumorbedingt (oBDS 20.2): J = 373066001 „Yes“, N = 373067005 „No“,
+    U = 261665006 „Unknown“ nach der MII-ConceptMap mii-cm-onko-tod-sct (Äquivalenz „wider“); im MII-Profil
+    steht dafür das CodeSystem mii-cs-onko-tod (J, N, U) in Observation.interpretation.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tod_Typ (Meldung Tod)
+  path: Meldung/Tod/Tod_tumorbedingt (Feld 20.2, 1..1, JNU_Typ); Meldung/Tod/Menge_Todesursachen/Todesursache_ICD/Code
+    und Version (Felder 20.3, 20.4; Menge 0..1, Todesursache_ICD 1..n)
+  notes: oBDS 3.1.0 (XSD vom 14.10.2026); Feldnummern nach der oBDS-Feldliste (BAnz AT 12.07.2021 B4).
+    Todesursache_ICD hat den Typ Allgemein_ICD_Typ (Code, Version).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tod
+  resource: Observation
+  path: 'Observation.code = SNOMED 184305005; Observation.valueCodeableConcept (ICD-10-GM mit system,
+    version, code; REQUIRED mii-vs-diagnose-icd10gm); Observation.interpretation (REQUIRED mii-vs-onko-tod:
+    J, N, U)'
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Tod, Beschreibung „Tumorbedingter Tod“). Observation.effective[x]
+    trägt das Sterbedatum (dateOfDeath), focus verweist auf die Primärtumor-Diagnose. Nur ein Wert je
+    Observation.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-person/StructureDefinition/Todesursache
+  resource: Condition
+  path: Condition.category:todesDiagnose (SNOMED 16100001, LOINC 79378-6 „Cause of death“); Condition.code.coding:icd10-who
+    (REQUIRED mii-vs-person-icd10who)
+  notes: 'MII KDS Basismodul Person 2026.0.1 (MII_PR_Person_Todesursache): Todesursache in ICD-10-WHO,
+    nicht ICD-10-GM, ohne Angabe „tumorbedingt“.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.valueCodeableConcept; Observation.interpretation
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Nach Kenntnis des Todes angeben, ob die Person an der Tumorerkrankung oder ihren Folgen
+  einschließlich Behandlungskomplikationen verstorben ist (ja, nein, unbekannt), und die Todesursache
+  im Sinne des Grundleidens als ICD-10-GM-Kode mit Version, soweit bekannt.
+care_process:
+  trigger: Tod der Patient:in bzw. Kenntnis des Todes (Meldeanlass Tod)
+  frequency_pattern: once
+  responsible_role: Tumordokumentar:in / behandelnde Ärzt:in
+  data_flows:
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: 'oBDS-Meldung Tod: Tod tumorbedingt (20.2) Pflicht, Todesursache ICD (20.3, 20.4) optional.
+      Meldeanlässe nach Landesrecht; geprüft nur Sachsen (SächsKRegG).'
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: stationaer
+    mandatory: true
+    notes: 'DKG-Datenblatt Lungenkrebszentren, Matrix Ergebnisqualität: tumorbedingt bzw. nicht tumorbedingt
+      oder unbekannt verstorben (Pflicht für zertifizierte Zentren).'
+evidence:
+  guideline_references:
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste, Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: 'Feld 20.2 Tod tumorbedingt [Pflichtangabe, XML-Schema 3.1.0: 1..1]'
+    locator: Feldseite feld/227
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    accessed: '2026-12-04'
+  - source: andere
+    version: Bundeskrebsregisterdatengesetz (BKRG), zuletzt geändert durch Art. 3a G v. 22.3.2024 (gesetze-im-internet.de,
+      Abruf 2026-12-04)
+    section: § 5 Abs. 1 Nr. 5 [Gesetz (Bundesrecht)]
+    locator: § 5 Absatz 1 Nummer 5
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.gesetze-im-internet.de/bkrg/BJNR270700009.html
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Matrix Ergebnisqualität Lunge, Spalten [Matrix Ergebnisqualität, Pflicht für Lungenkrebszentren]
+    locator: Tabellenblatt Matrix_Lunge
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste, Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: 'Feld 20.3 Todesursache ICD [optional, XML-Schema 3.1.0: 0..1]'
+    locator: Feldseite feld/228
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Todesursache
+  - Krebsregister
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat causeOfDeath, Batch 14; Teile 07 Nr.
+      5)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (r3-3, r5-2: Abgrenzung zu treatmentRelatedDeath)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 5 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n9.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 4 Fundstellen, davon 4 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'Mehrere Todesursachen: oBDS lässt 1..n ICD-Kodes zu, das MII-Profil nur einen Wert; Abbildung weiterer
+  Todesursachen offen.'
+- MII Basismodul Person kodiert die Todesursache in ICD-10-WHO, oBDS und MII Onkologie in ICD-10-GM.
+- 'treatmentRelatedDeath (treatment) ist eine Teilmenge: ein der Behandlung zugeschriebener Tod zählt
+  nach oBDS 20.2 als tumorbedingt (Beziehung generalizes). Getrennt geführt nach Entscheidung r5-2 a der
+  Gesamtprüfung vom 2026-12-04; nach r3-3 a trägt treatmentRelatedDeath als Wert nur spezifische Todescodes
+  (z. B. 5331006, 373866000) und ja/nein/unklar nur mit einer lokalen Frage, damit die Angabe von „tumorbedingt“
+  (hier, oBDS 20.2) unterscheidbar bleibt. Die Abgrenzung (behandlungsbedingt zählt als tumorbedingt)
+  bei der Freigabe bestätigen.'
+- 'ENCR-Standarddatensatz 2023 und ICHOM (Teil 08, Zusatzfundstelle ohne Eintrag in references): Todesursache
+  nach Todesursachenstatistik bzw. Totenschein; Abgleich offen.'
+- 'Abgeleitet, gehört in die Auswertungsschicht: Anzahl der Tage zwischen Diagnose und Tod (BKRG § 5 Abs.
+  1 Nr. 5 c; aus Diagnosedatum und dateOfDeath) und die Zählungen der DKG-Ergebnismatrix (aus diesem Element).'
+- Meldeanlässe nach Landesrecht; geprüft nur Sachsen (SächsKRegG).
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.palliative.dateOfDeath.v0.1
+- relation: generalizes
+  target: mihub.lung.treatment.treatmentRelatedDeath.v0.1

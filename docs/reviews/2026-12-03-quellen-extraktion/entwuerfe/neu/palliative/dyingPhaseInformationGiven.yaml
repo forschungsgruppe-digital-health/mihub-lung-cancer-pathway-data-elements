@@ -1,0 +1,120 @@
+id: mihub.lung.palliative.dyingPhaseInformationGiven.v0.1
+uuid: 924c5886-4e07-438b-b9e9-93c3fbc7a1c4
+name: dyingPhaseInformationGiven
+label_de: Information über den nahenden Tod (Datum je Empfänger:in)
+definition_de: Datum, an dem die sterbende Person bzw. ihre Angehörigen über den nahen Tod und die zu
+  erwartenden Veränderungen informiert wurden; je Empfänger:in ein Eintrag.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '310868002'
+    display: Informing patient of prognosis
+  - system: snomed-ct
+    code: '313008000'
+    display: Informing relative of prognosis
+  - system: snomed-ct
+    code: '710880004'
+    display: Education about dying process
+  notes: 'Wert ist das Datum der Information (Muster wie tumorBoardRecommendationDisclosure und psychiatricConsultation).
+    Empfänger:in als Komponente: Information der Patient:in = 310868002, der Angehörigen = 313008000 (procedure;
+    „prognosis“ ist weiter gefasst als der nahe Tod); Information über die zu erwartenden Veränderungen
+    = 710880004 „Education about dying process“ (procedure). Ein Code für die Information über den nahen
+    Tod selbst fehlt. Nicht aufgenommen: 225884000 „Talking about dying“ (regime/therapy, Unterbegriff
+    von 385736008 Dying care): Maßnahme der Sterbebegleitung, kein Informieren.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.topic bzw. Communication.reasonCode (310868002, 313008000, 710880004); Communication.recipient
+    (Patient bzw. RelatedPerson); Communication.sent
+  notes: FHIR R4 (4.0.1), ohne Profil; ein Eintrag je Empfänger:in.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (310868002, 313008000, 710880004); Procedure.performedDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil; Alternative zur Communication.
+instruction_de: In der Sterbephase für jede Information über den nahen Tod und die zu erwartenden Veränderungen
+  das Datum angeben und die Empfänger:in wählen (Patient:in oder Angehörige); getrennte Einträge je Empfänger:in
+  und je Gespräch.
+care_process:
+  trigger: Feststellung der Sterbephase
+  frequency_pattern: ad-hoc
+  responsible_role: Ärzt:in / Palliativ-Team
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 21.3 Grundsätze und praktische Belange in der Begleitung während der Sterbephase
+    locator: Empf. 21.5 (EK, geprüft 2026, Konsens), S. 539
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Aufklärung
+  - Sterbephase
+  - Angehörige
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat dyingPhaseInformationGiven, Batch
+      14; Teile 04 Nr. 54)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (r5-1, r5-8: Datentyp dateTime, Empfänger:in als Komponente)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n9.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstelle, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- 'Schutzbedürftige Angabe: Einwilligung und Zugriffsregeln (Rechte- und Consent-Konzept) vor der Nutzung
+  festlegen.'
+- Gefordert ist die Information, nicht ihre Dokumentation.
+- 'Getrennt von illnessDisclosureStatus geführt (Entscheidung r5-1 a der Gesamtprüfung vom 2026-12-04):
+  Empfänger:innen sind auch Angehörige, Anlass ist die Sterbephase; illnessDisclosureStatus hält den Stand
+  der Aufklärung der Patient:in je Thema.'
+- Datentyp dateTime 0..* (Datum je Information) nach Entscheidung r5-8 b; Patient:in und Angehörige als
+  getrennte Einträge mit der Empfänger:in als Komponente, kein eigenes Element (Grundsatzregel Zuschnitt
+  der Gesamtprüfung vom 2026-12-04). Den Wert „nein“ des Kandidaten gibt es damit nicht mehr; ohne Eintrag
+  ist keine Information dokumentiert.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.palliative.dyingPhaseDiagnosed.v0.1

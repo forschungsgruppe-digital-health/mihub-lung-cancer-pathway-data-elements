@@ -1,0 +1,111 @@
+id: mihub.lung.palliative.prognosisEstimate.v0.1
+uuid: 2eeff711-2787-476d-9097-5f266cd8ec50
+name: prognosisEstimate
+label_de: Prognoseeinschätzung (Surprise Question / Prognose-Score)
+definition_de: Ärztliche Einschätzung der verbleibenden Lebenszeit, z. B. als Antwort auf die Surprise
+  Question oder als Wert eines Prognose-Scores; Anlass, über Palliativversorgung und Therapieziele zu
+  sprechen.
+phase: palliative
+tumor_entity:
+- lung_cancer_any
+category: assessment
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 75328-5
+    display: Prognosis
+  - system: snomed-ct
+    code: '767503006'
+    display: Limited life expectancy of approximately one year
+  - system: loinc
+    code: 75327-7
+    display: Life expectancy [Time] Estimated
+  notes: 'Observation.code: LOINC 75328-5 Prognosis (Nom). Surprise Question mit Zeitraum 12 Monate: „nicht
+    überrascht“ ≈ 767503006 Limited life expectancy of approximately one year (finding); „überrascht“
+    und andere Zeiträume (6 bis 24 Monate): kein Konzept. Eine geschätzte Lebenszeit als Dauer: LOINC
+    75327-7 Life expectancy [Time] Estimated. Kein Code für die Surprise Question und den Palliative Prognostic
+    Score (Suche „surprise question“, „palliative prognostic“, „prognostic index“, „prognostic score“
+    in SNOMED CT und LOINC). SNOMED CT International 20260701, LOINC 2.83, Suche am MII TermServ 2026-12-04.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code = LOINC 75328-5 „Prognosis“; Observation.valueCodeableConcept (z. B. 767503006);
+    Observation.method (Surprise Question oder Score); Observation.component (Score-Wert, Zeitraum)
+  notes: FHIR R4 (4.0.1); alternativ RiskAssessment.prediction. Kein Ziel in oBDS 3.1.0, MII KDS Onkologie
+    2026.0.3 und mCODE STU4 (4.0.0).
+instruction_de: Die Antwort auf die Surprise Question mit dem gewählten Zeitraum (6 bis 12, höchstens
+  24 Monate) festhalten; bei einem Prognose-Score (z. B. Palliative Prognosis Score) Instrument und Wert
+  angeben.
+constraints_de: Die Leitlinie sieht die Surprise Question als Selbstreflexion oder kollegialen Austausch,
+  nicht als Pflichtdokumentation (Teil 04).
+care_process:
+  trigger: Einschätzung des Bedarfs an Beratung zur Palliativversorgung
+  frequency_pattern: ad-hoc
+  responsible_role: behandelnde Ärzt:in
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 5.2 Information zur Palliativversorgung und Erfassen der Patient:innenbedürfnisse (Hintergrundtext)
+    locator: Hintergrund, Abschnitt „Prognoseeinschätzung“, S. 53
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Prognose
+  - Surprise Question
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat prognosisEstimate, Batch 11; Teil
+      04 Nr. 4)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Zuschnitt: Score und Zeitraum als Komponenten)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (LOINC 2.83, SNOMED CT International 20260701)
+      mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n8.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstelle, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- Nur Hintergrundtext, keine Empfehlung (Teil 04).
+- Den Wertebereich des Palliative Prognosis Score nennt die Quelle nicht. Instrument und Wert eines Scores
+  sowie der Zeitraum der Surprise Question sind Komponenten im Element, kein eigenes Element je Score
+  (Grundsatzregel Zuschnitt der Gesamtprüfung vom 2026-12-04).
+- Codes offen für die Antwort „überrascht“, andere Zeiträume und den Score.
+- 'Sensible Angabe (Kandidat: sensibel): vor der Aufnahme Einwilligung und Zugriffsregeln klären (wer
+  die Angabe sehen darf, z. B. Angehörige, Hausarztpraxis, Notdienst).'

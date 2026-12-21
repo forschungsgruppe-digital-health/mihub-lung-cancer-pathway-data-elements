@@ -1,0 +1,130 @@
+id: mihub.lung.diagnostics.occupationalDiseaseSuspicionReport.v0.1
+uuid: 9163c472-be1f-4eb1-a549-5e0004b48223
+name: occupationalDiseaseSuspicionReport
+label_de: Verdachtsanzeige einer Berufskrankheit
+definition_de: Angabe, ob und wann wegen des begründeten Verdachts auf ein beruflich verursachtes Lungenkarzinom
+  eine Verdachtsanzeige erstattet wurde, mit BK-Nummer und Empfänger.
+phase: diagnostics
+tumor_entity:
+- lung_cancer_any
+category: administrativ
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Elementcode 170516003 (Meldung einer Erkrankung) mit 115966001 (Berufskrankheit) als Grund.
+    Status: erstattet 385658003, nicht erforderlich 410534003, offen 385643006. BK-Nummern (Anlage 1 BKV)
+    haben kein Codesystem in SNOMED CT, LOINC oder ICD-10-GM; als Text erfassen.'
+  codings:
+  - system: snomed-ct
+    code: '170516003'
+    display: Notification of disease
+  - system: snomed-ct
+    code: '115966001'
+    display: Occupational disorder
+  - system: snomed-ct
+    code: '385658003'
+    display: Done
+  - system: snomed-ct
+    code: '410534003'
+    display: Not indicated
+  - system: snomed-ct
+    code: '385643006'
+    display: To be done
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.sent (Datum); Communication.recipient (Unfallversicherungsträger oder Stelle für
+    den medizinischen Arbeitsschutz); Communication.reasonCode (Berufskrankheit, BK-Nummer als Text);
+    Communication.status
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Bei begründetem Verdacht auf ein beruflich verursachtes Lungenkarzinom Datum der Verdachtsanzeige,
+  BK-Nummer und Empfänger (Träger der gesetzlichen Unfallversicherung oder die für den medizinischen Arbeitsschutz
+  zuständige Stelle) erfassen; ohne Anzeige den Status (nicht erforderlich, offen).
+constraints_de: Nur ärztliche Verdachtsanzeigen nach § 202 SGB VII.
+care_process:
+  trigger: Begründeter Verdacht auf eine Berufskrankheit (Arbeitsanamnese, berufliche Exposition)
+  frequency_pattern: ad-hoc
+  responsible_role: Behandelnde Ärzt:in
+  data_flows:
+  - system: other
+    system_label: Träger der gesetzlichen Unfallversicherung bzw. für den medizinischen Arbeitsschutz
+      zuständige Stelle
+    actor_role: Ärzt:in
+    usage_type: transmit
+    mandatory: true
+    notes: Anzeigepflicht nach § 202 Satz 1 SGB VII
+evidence:
+  guideline_references:
+  - source: andere
+    version: SGB VII, § 202, geltende Fassung laut gesetze-im-internet.de am 2026-12-03
+    section: § 202 Anzeigepflicht von Ärzten bei Berufskrankheiten [Gesetz]
+    locator: § 202 Satz 1
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.gesetze-im-internet.de/sgb_7/__202.html
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 4.3, Hintergrund [Hintergrundtext; gesetzliche Pflicht]
+    locator: S. 69
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Berufskrankheit
+  - Verdachtsanzeige
+  - SGB VII
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat occupationalDiseaseSuspicionReport,
+      Batch 4; Teile 01 Nr. 3)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 5 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n3.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md
+issues:
+- 'Sensible Angabe (Berufskrankheiten-Verfahren, Angaben zu Arbeitgebern und Expositionen): Einwilligung
+  bzw. Rechtsgrundlage und Zugriffsregeln (wer liest, wer erhält die Angabe) vor der Aufnahme klären.'
+- Die Pflicht steht in der Leitlinie im Hintergrundtext, nicht in einer Empfehlung; tragend ist § 202
+  Satz 1 SGB VII.
+- 'Codes offen: BK-Nummern (Anlage 1 BKV) haben kein Codesystem; Empfänger als Text.'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.occupationalCarcinogenExposure.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.occupationalHistory.v0.1

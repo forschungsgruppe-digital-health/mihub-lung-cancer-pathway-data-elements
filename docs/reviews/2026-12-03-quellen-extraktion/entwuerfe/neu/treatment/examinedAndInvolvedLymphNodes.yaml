@@ -1,0 +1,155 @@
+id: mihub.lung.treatment.examinedAndInvolvedLymphNodes.v0.1
+uuid: 9e96d2b5-3f51-4507-83f1-8c760005db67
+name: examinedAndInvolvedLymphNodes
+label_de: Anzahl untersuchter und befallener Lymphknoten
+definition_de: Anzahl der entnommenen bzw. untersuchten und der befallenen Lymphknoten, getrennt nach
+  intrapulmonal, hilär und mediastinal, mit Bezeichnung der mediastinalen Lymphknotenstationen.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: befund
+datatype: integer
+cardinality: 0..*
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 21894-1
+    display: Regional lymph nodes examined [#] Specimen
+  - system: loinc
+    code: 21893-3
+    display: Regional lymph nodes positive [#] Specimen
+  - system: snomed-ct
+    code: '444025001'
+    display: Number of lymph nodes examined by microscopy in excised specimen
+  - system: snomed-ct
+    code: '443527007'
+    display: Number of lymph nodes containing metastatic neoplasm in excised specimen
+  - system: snomed-ct
+    code: '1279931003'
+    display: Anatomic location of lymph node microscopically examined
+  - system: snomed-ct
+    code: '443097008'
+    display: Lymph node station of involved lymph nodes
+  notes: 'Untersuchte Lymphknoten: LOINC 21894-1 „Regional lymph nodes examined [#] Specimen“ bzw. SNOMED
+    444025001; befallene Lymphknoten: LOINC 21893-3 „Regional lymph nodes positive [#] Specimen“ bzw.
+    SNOMED 443527007 (dieselben Codes nutzen die MII-Profile). Gruppe bzw. Station: 1279931003 (Lage der
+    untersuchten Lymphknoten) und 443097008 (Station der befallenen Lymphknoten); die Stationen selbst
+    als Körperstrukturen nach der IASLC-Lymphknotenkarte (Leitlinie Tab. 24), nicht als eigene Codes hier
+    geführt. Für die Gruppen intrapulmonal, hilär und mediastinal gibt es keine eigenen Zählcodes. Gruppe
+    (intrapulmonal, hilär, mediastinal) und Station sind Komponenten je Zählwert (Observation.component
+    bzw. bodySite; Regel Zuschnitt, 2026-12-04).'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Histologie_Typ (in Pathologie, OP und Diagnose)
+  path: Histologie/LK_untersucht (Feld 6.7), Histologie/LK_befallen (Feld 6.8)
+  notes: 'oBDS 3.1.0 (XSD vom 14.10.2026): nur Gesamtzahlen (xs:nonNegativeInteger, optional); keine Gruppen,
+    keine Stationen.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-anzahl-untersuchte-lymphknoten
+  resource: Observation
+  path: Observation.code (LOINC 21894-1 „Regional lymph nodes examined [#] Specimen“, SNOMED 444025001);
+    Observation.valueQuantity
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Anzahl_Untersuchte_Lymphknoten); value[x] mit value,
+    unit, system und code (Pflicht), also Quantity statt integer; category laboratory; effective[x] Pflicht.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-anzahl-befallene-lymphknoten
+  resource: Observation
+  path: Observation.code (LOINC 21893-3 „Regional lymph nodes positive [#] Specimen“, SNOMED 443527007);
+    Observation.valueQuantity
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Anzahl_Befallene_Lymphknoten); wie oben.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueInteger; Observation.bodySite (Gruppe bzw. Station)
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Je Gruppe (intrapulmonal, hilär, mediastinal) die Anzahl der untersuchten und der befallenen
+  Lymphknoten angeben; die mediastinalen Lymphknotenstationen nach den klinischen Angaben bezeichnen.
+  Für das Krebsregister die Gesamtzahlen melden.
+constraints_de: 'Ganze Zahlen ≥ 0; je Gruppe Anzahl befallener ≤ Anzahl untersuchter Lymphknoten. Einzige
+  Stelle für Lymphknotenzahlen am Resektat (Entscheidung r1-2 a, 2026-12-04): Auch die Mindestzahlen der
+  systematischen Lymphadenektomie (mindestens 3 hiläre und interlobäre sowie 3 mediastinale Lymphknoten,
+  S3-LL Hintergrund zu Empf. 8.38) werden hieraus geprüft; Art der Dissektion und erfasste N2-Stationen
+  stehen in lymphNodeDissectionExtent.'
+care_process:
+  trigger: Pathologische Aufarbeitung des Resektionspräparats und der Lymphknoten nach Lungenresektion
+  frequency_pattern: per-procedure
+  responsible_role: Patholog:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 19.2, Tab. 47 (Stand 03/2025)
+    locator: S. 516
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.3, Hintergrund zu Empf. 6.48/6.49
+    locator: S. 165
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Pathologie
+  - Lymphknoten
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat examinedAndInvolvedLymphNodes, Batch
+      6; Teile 01 Nr. 58)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Lymphknotenzahlen nur hier; Gruppe und Station als Komponenten; isPartOf resectionPathologyReport)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 6 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n5.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md
+issues:
+- Zählung je Gruppe (intrapulmonal, hilär, mediastinal) und Stationsangabe gehen über oBDS und MII hinaus
+  (dort nur Gesamtzahlen); Gruppe und Station sind Komponenten (Regel Zuschnitt, 2026-12-04), die Gesamtzahlen
+  für oBDS 6.7 und 6.8 ergeben sich als Summe.
+- Laut S3-LL (S. 154) empfiehlt die UICC mindestens 6 entfernte Lymphknoten bzw. Stationen für pN0; Empf.
+  6.48 regelt die Aufarbeitung (vollständige Einbettung, mindestens 2 Schnittstufen). Empf. 6.48 ist als
+  Pflichtgrund genannt, steht aber nicht unter den Fundstellen.
+- 'Abgrenzung zu lymphNodeDissectionExtent entschieden (r1-2 a, 2026-12-04): Lymphknotenzahlen nur hier
+  (Zahl am Präparat; UICC: mindestens 6 Lymphknoten bzw. Stationen für pN0), dort Art der Dissektion und
+  erfasste N2-Stationen.'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.lymphNodeDissectionExtent.v0.1
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1

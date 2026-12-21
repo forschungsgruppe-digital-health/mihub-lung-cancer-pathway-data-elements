@@ -1,0 +1,115 @@
+id: mihub.lung.treatment.fertilityPreservationCounselling.v0.1
+uuid: 3b207fbf-aff3-4fb6-9cf8-b96b187edad6
+name: fertilityPreservationCounselling
+label_de: Hinweis auf Maßnahmen zum Fertilitätserhalt
+definition_de: Angabe, ob Patient:innen mit nicht abgeschlossener Familienplanung vor einer Zytostatikatherapie
+  auf Maßnahmen zum Fertilitätserhalt hingewiesen wurden.
+phase: treatment
+tumor_entity:
+- NSCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..1
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '702595009'
+    display: Counseling for fertility preservation
+  - system: snomed-ct
+    code: '385658003'
+    display: Done
+  - system: snomed-ct
+    code: '385660001'
+    display: Not done
+  - system: snomed-ct
+    code: '385432009'
+    display: Not applicable
+  notes: 'Maßnahme: 702595009 Counseling for fertility preservation (Beratung; der Hinweis der Quelle
+    ist enger). Werte: erfolgt = 385658003 Done, nicht erfolgt = 385660001 Not done, nicht zutreffend
+    (Familienplanung abgeschlossen) = 385432009 Not applicable (Vorschlag; die Quelle nennt keine Werteliste).
+    SNOMED CT International 20260701 (MII TermServ, 2026-12-04). Datentyp CodeableConcept mit Bindung
+    extensible nach der Regel „code-Bindung“ der Gesamtprüfung (2026-12-04); vorher code mit Bindung preferred.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct (SNOMED 702595009); Procedure.status (completed / not-done); Procedure.statusReason;
+    Procedure.performed[x]
+  notes: MII KDS Basismodul Prozedur 2026.0.1 (MII_PR_Prozedur_Procedure). performed[x] ist Pflicht (1..1),
+    das Profil passt daher nur zum erfolgten Hinweis; „nicht zutreffend“ ohne Ressource oder über status
+    not-done mit statusReason.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.status; Procedure.statusReason; Procedure.performedDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil. Kein Feld im oBDS 3.1.0; kein Profil in MII KDS Onkologie 2026.0.3
+    oder mCODE STU4.
+instruction_de: Vor Beginn einer Zytostatikatherapie bei Patient:innen mit nicht abgeschlossener Familienplanung
+  erfassen, ob auf Maßnahmen zum Fertilitätserhalt hingewiesen wurde (die Quelle verweist auf die Onkopedia-Leitlinie
+  Fertilitätserhalt).
+care_process:
+  trigger: Vor Beginn einer Zytostatikatherapie
+  frequency_pattern: once
+  responsible_role: Onkolog:in
+evidence:
+  guideline_references:
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.2.3.1 Zytostatika (ohne Empfehlungsgrad; Wortlaut: „sollen“)'
+    locator: erster Absatz; Druckfassung S. 53
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Fertilitätserhalt
+  - Aufklärung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat fertilityPreservationCounselling,
+      Batch 9; Teile 05 Nr. 59)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Datentyp CodeableConcept nach der Regel code-Bindung)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 4 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n7.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstellen, davon 1 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md
+issues:
+- 'Sensible Angabe (Familienplanung, Sexualleben): Einwilligung und Zugriffsregeln klären.'
+- Die verwiesene Onkopedia-Leitlinie Fertilitätserhalt wurde nicht gelesen.
+- Beleg nur für das NSCLC (Onkopedia NSCLC); ob Onkopedia SCLC dasselbe sagt, ist nicht geprüft.
+- Die Werte sind ein Vorschlag; die Quelle nennt keine Werteliste.
+related_elements: []

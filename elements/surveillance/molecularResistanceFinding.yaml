@@ -1,13 +1,17 @@
-id: mihub.lung.surveillance.molecularResistanceFinding.v0.1
+id: mihub.lung.surveillance.molecularResistanceFinding.v0.2
 uuid: 96f79ba3-fbf4-58bf-a603-1ea0eff06d2a
+schema_version: '2.0'
 name: molecularResistanceFinding
 label_de: Molekulares Resistenzergebnis
-definition_de: Ergebnisartefakt der ctDNA- oder Re-Biopsie-Untersuchung bei Progression unter zielgerichteter
-  Therapie. Erfasst Resistenzmechanismen (z. B. EGFR T790M, EGFR C797S, ALK G1202R, KRAS G12C, MET-Amplifikation).
+definition_de: 'Codiertes Ergebnis der erneuten molekularen Testung (Gewebe-Rebiopsie und/oder Liquid
+  Biopsy/ctDNA) bei akquirierter Resistenz bzw. Progression unter zielgerichteter Therapie (insbesondere
+  TKI): nachgewiesener Resistenzmechanismus auf Konzeptebene (Gen + Alterationstyp), z. B. EGFR T790M,
+  EGFR C797S, ALK G1202R, ROS1 G2032R, MET- oder HER2-Amplifikation.'
 phase: surveillance
 tumor_entity:
 - NSCLC
 - SCLC
+category: laborbefund
 datatype: CodeableConcept
 cardinality: 0..*
 value_set:
@@ -15,44 +19,119 @@ value_set:
   standard_binding_status: mapped
   codings:
   - system: loinc
-    code: 21678-9
-    display: EGFR gene mutations [Identifier]
+    code: 21665-5
+    display: EGFR gene mutations found [Identifier] in Blood or Tissue by Targeted gene mutation analysis
+      Nominal
+    role: concept
   - system: loinc
-    code: 81238-6
-    display: KRAS gene targeted mutation analysis
+    code: 69548-6
+    display: Genetic variant assessment
+    role: concept
   - system: snomed-ct
-    code: '55446002'
-    display: Genetic mutation
-  - system: snomed-ct
-    code: '55342001'
-    display: Neoplasm (morphologic abnormality)
+    code: '124975008'
+    display: Somatic mutation
+    role: value
   - system: kdl
     code: PT130102
-    display: Molekularpathologiebefund
+    role: document-class
 standard_mappings:
 - standard: fhir-genomics
-  profile_or_url: https://hl7.org/fhir/uv/genomics-reporting/
-  resource: Observation (variant)
+  profile_or_url: http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/variant
+  resource: Observation (Variant)
+  path: Observation.component:gene-studied.valueCodeableConcept; Observation.component:representative-protein-hgvs.valueCodeableConcept
+  notes: HL7 Genomics Reporting STU3 (3.0.0). Observation.code ist per Pattern auf LOINC 69548-6 (Genetic
+    variant assessment) festgelegt – das Element führt 69548-6 bereits; valueCodeableConcept REQUIRED
+    an LL1971-2 (present/absent/no call). Gen in component:gene-studied (LOINC 48018-6 „Gene studied [ID]“,
+    HGNC, extensible), Proteinveränderung in component:representative-protein-hgvs (LOINC 48005-3 „Amino
+    acid change (pHGVS)“, HGVS, required), z. B. EGFR p.Thr790Met; DNA-Veränderung in component:representative-coding-hgvs
+    (LOINC 48004-6 „DNA change (c.HGVS)“, HGVS, required); Amplifikationen (MET, HER2) über component:copy-number
+    (LOINC 82155-3 „Genomic structural variant copy number“; LOINC-Status TRIAL, Stand 2026-12-20; vom
+    Profil vorgegeben). Die übrigen Element-Codes (LOINC 21665-5 „EGFR gene mutations found [Identifier]
+    in Blood or Tissue by Targeted gene mutation analysis Nominal“, SNOMED 124975008, KDL PT130102) taugen
+    nicht als Observation.code. Die Resistenzaussage selbst über das Profil therapeutic-implication.
 - standard: fhir-mii-kds
-  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/variante
   resource: Observation
+  path: Observation.component:gene-studied.valueCodeableConcept; Observation.component:representative-protein-hgvs.valueCodeableConcept
+  notes: MII KDS Molekulargenetischer Befundbericht 2026.0.4 (MII_PR_MolGen_Variante, abgeleitet von genomics-reporting
+    variant 3.0.x). Observation.code ist per Pattern auf LOINC 69548-6 „Genetic variant assessment“ festgelegt
+    (im Element vorhanden); Gen in component:gene-studied (HGNC), Mutation über die HGVS-Komponenten (representative-protein-hgvs,
+    representative-coding-hgvs, genomic-hgvs), Amplifikationen über component:copy-number (LOINC 82155-3
+    „Genomic structural variant copy number“; LOINC-Status TRIAL, Stand 2026-12-20; vom Profil vorgegeben);
+    alle genannten Komponenten sind MS. Die Resistenz über das Profil https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/therapeutische-implikation.
 - standard: obds
-  profile_or_url: https://www.basisdatensatz.de/feldbeschreibung
-  resource: Modul Genetische Veränderungen
-instruction_de: Variant-spezifische Notation (HGVS) gehört in den freien Befundtext oder in eine MolecularSequence-Resource.
-  Hier nur Konzept-Ebene (Gen + Mutationstyp).
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 23 Genetische Variante (XSD Menge_Genetik; bei Progression in der Meldung Verlauf oder Pathologie)
+  path: 'Menge_Genetik/Genetische_Variante/Bezeichnung (23.1, Freitext) und Auspraegung (23.2: M Mutation/positiv,
+    W Wildtyp, P Polymorphismus, N nicht bestimmbar, U unbekannt); optional Datum'
+  notes: 'XML-Schema oBDS 3.1.0 (https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, Menge_Genetik_Typ); Feldseite
+    23.1: https://basisdatensatz.de/feld/262/genetische-variante-name (Link aus der Feldliste). Ein ''Modul
+    Genetische Veränderungen'' gibt es nicht. oBDS kennt nur Name und Ausprägung der Variante, keinen
+    Resistenzmechanismus: Gen und Mutation (z. B. ''EGFR T790M'') als Bezeichnung mit Ausprägung M; alternativ
+    Sonstige_Auspraegung als Freitext. Abgeglichen mit oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die
+    Landeskrebsregister geplant ab 01.04.2027): diese Felder unverändert gegenüber 3.0.5.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-genetische-variante
+  resource: Observation
+  path: Observation.interpretation:oBDS; Observation.component:gene-studied.valueCodeableConcept
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Genetische_Variante, abgeleitet von https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/variante).
+    FHIR-Gegenstück zum oBDS-Abschnitt 23: die oBDS-Ausprägung der Variante steht in Observation.interpretation:oBDS
+    (0..1, REQUIRED mii-vs-onko-genetische-variante-auspraegung); Observation.focus verweist auf den Primärtumor
+    (mii-pr-onko-diagnose-primaertumor), Observation.specimen auf mii-pr-onko-specimen. Gen und Mutation
+    wie in der MII-Variante (component:gene-studied, HGVS-Komponenten).'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/therapeutische-implikation
+  resource: Observation
+  path: Observation.component:therapeutic-implication.valueCodeableConcept; Observation.component:medication-assessed.valueCodeableConcept;
+    Observation.derivedFrom:variant
+  notes: MII KDS Molekulargenetischer Befundbericht 2026.0.4 (MII_PR_MolGen_TherapeutischeImplikation).
+    Die Resistenzaussage als therapeutische Implikation (z. B. LOINC LA6676-6 'Resistant', extensible
+    genetic-therapeutic-implications-vs), Substanz in component:medication-assessed (LOINC 51963-7 „Medication
+    assessed [ID]“), derivedFrom:variant (MS) → MII-Variante, die den Resistenzmechanismus (Gen + Alteration)
+    trägt.
+- standard: fhir-genomics
+  profile_or_url: http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/therapeutic-implication
+  resource: Observation (TherapeuticImplication)
+  path: Observation.component:therapeutic-implication.valueCodeableConcept; Observation.component:medication-assessed.valueCodeableConcept;
+    Observation.derivedFrom:variant
+  notes: 'HL7 Genomics Reporting STU3 (3.0.0). Resistenz als therapeutische Implikation: component:therapeutic-implication
+    extensible an genetic-therapeutic-implications-vs (u. a. LOINC LA6676-6 ''Resistant'', LA9660-7 ''Presumed
+    resistant''), betroffene Substanz in component:medication-assessed (LOINC 51963-7 „Medication assessed
+    [ID]“), derivedFrom (1..*) → Variant-Observation.'
+instruction_de: 'Hier nur Konzeptebene (Gen + Alterationstyp). Variantenspezifische Angaben strukturiert
+  als Komponenten der Variant-Observation erfassen (Gen: LOINC 48018-6 „Gene studied [ID]“; 48004-6 „DNA
+  change (c.HGVS)“; 48005-3 „Amino acid change (pHGVS)“), nicht als Freitext. Ergebnis im molekularen
+  Tumorboard besprechen. Eine histologische Transformation (z. B. zu SCLC) in tumorHistology erfassen.'
 care_process:
   trigger: nach ctDNA- oder Re-Biopsie-Test bei Progression
-  frequency_pattern: ad-hoc
-  responsible_role: Molekularpathologie / Onkologie
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - molecular-pathologist
+  - oncologist
 evidence:
   guideline_references:
-  - source: OCP Lung (AU)
-    version: 2nd ed. 2021 (Update 07/2025)
-    url: https://www.cancer.org.au/OCP
-    section: Step 6.1 (re-biopsy / ctDNA bei Rezidiv)
-    recommendation_grade: Statement
-    evidence_level: n/a
+  - source: ocp-lung-2
+    section: Step 6.1.1 Recurrent disease (re-biopsy; molecular/immunological biomarker testing; ctDNA)
+    accessed: '2026-10-15'
+    locator: Step 6.1.1 Recurrent disease
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10 Empf. 6.65/6.66 (geprüft 2026): Testung auf Resistenzmechanismen an Tumorzellmaterial,
+      ergänzend Liquid Biopsy'
+    recommendation_grade: EK
+    accessed: '2026-12-20'
+    locator: Kap. 6.6.10, Empf. 6.65/6.66 (EK, geprüft 2026), S. 177
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.4.2 (Tab. 36; Hintergrund Resistenzmechanismen EGFR T790M, C797S, MET-/HER2-Amplifikation);
+      ALK G1202R: Hintergrund Kap. 8.6.5.3/8.6.5.4 (Hintergrundtext ohne Empfehlungsgrad)'
+    accessed: '2026-10-15'
+    locator: Kap. 8.6.4.2, Hintergrund nach Tab. 36, S. 357; Kap. 8.6.5.4, S. 369
+  - source: onkopedia-nsclc-2025-04
+    section: Kap. 6.1.6.2.1.3.1 (Resistenzbiopsie bei Progress unter EGFR-TKI; MET-Amplifikation häufigster
+      Mechanismus), 6.1.6.2.1.3.4 (T790M), 6.1.6.2.1.9 (ROS1 G2032R), 5.3.3.2 (Rebiopsie inkl. MET-/HER2-Amplifikation)
+    accessed: '2026-10-15'
+    locator: Kap. 6.1.6.2.1.3.1; Kap. 6.1.6.2.1.9 ROS1-Translokationen; Kap. 5.3.3.2 Stadium IV
 iso13972_metadata:
   type: evaluation
   keywords:
@@ -62,18 +141,121 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.2.0
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    id: mihub.lung.surveillance.molecularResistanceFinding.v0.1
+    date: '2026-05-04'
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.2.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): Wert ist jetzt der nachgewiesene
+        Resistenzmechanismus (Gen + Alterationstyp) statt des Untersuchungsbefunds. Zudem Leitlinien-Resync,
+        Terminologie- und Mapping-Korrekturen'
+    - date: '2026-11-25'
+      change: 'Abgleich: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: offener Punkt zum Negativergebnis erweitert, Hinweis zur Transformation;
+        Beziehung specializes → isPartOf molecularRetestingCtdna (Regel Ergebnis isPartOf Untersuchung);
+        S3-Fundstelle geteilt in Empf. 6.65/6.66 (EK, S. 177) und Hintergrundtext (n/a, Zitat ab „ALK-Resistenzmutation“);
+        LOINC-Status TRIAL von 82155-3 „Genomic structural variant copy number“ in beiden Variant-Mappings
+        vermerkt'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 11 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
+      docs/audit-log.md §32; docs/audit-log.md §33
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 9 Änderungen übernommen, 2 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: 6 Mapping-Operationen
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 4 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 3/3 Zitate gefunden
+  - run: 2026-11-25-audit-log-16
+    scope: evidence, value_set, standard_mappings, issues (soweit geändert)
+    result: 1 Änderung(en) übernommen
+  - run: 2026-11-28-06b-mappings-surveillance
+    scope: standard_mappings
+    result: 1 ergänzt
+  - run: 2026-12-20-audit-log-21
+    scope: instruction_de, issues, related_elements, evidence.guideline_references, standard_mappings
+    result: 1 offener Punkt erweitert, Ausfüllhilfe ergänzt; 1 Beziehung umgestellt, 1 Fundstelle geteilt,
+      2 Mapping-Notizen ergänzt
+  - run: 2026-12-20-audit-log-22
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 11 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+issues:
+- id: I1
+  type: source
+  status: open
+  text: 'tumor_entity SCLC prüfen: Resistenztestung und -befund unter TKI betreffen das NSCLC. Die SCLC-Transformation
+    EGFR-mutierter NSCLC ist ein histologischer Befund der Gewebe-Rebiopsie und wird leitliniengemäß im
+    NSCLC-Kontext behandelt (Onkopedia SCLC Kap. 2.5; S3 5.1 Empf. 8.122 im NSCLC-Kapitel 8.6.4.2).'
+- id: I2
+  type: mapping
+  status: open
+  text: 'Repräsentation Resistenzbefund: Die Variant-Profile (MII variante, genomics-reporting variant)
+    legen Observation.code per Pattern auf LOINC 69548-6 „Genetic variant assessment“ fest (im Element
+    vorhanden) und binden valueCodeableConcept REQUIRED an LL1971-2 (present/absent/no call). Die übrigen
+    Element-Codes (LOINC 21665-5 „EGFR gene mutations found [Identifier] in Blood or Tissue by Targeted
+    gene mutation analysis Nominal“ EGFR-spezifisch, SNOMED 124975008 Somatic mutation, KDL PT130102 Dokumentklasse)
+    taugen dort nicht als Observation.code. Der Konzeptwert des Elements (Gen + Alterationstyp, z. B.
+    EGFR T790M) hat im Profil keinen eigenen Werteplatz: Gen in component:gene-studied (HGNC), Mutation
+    in den HGVS-Komponenten (wie instruction_de bereits vorsieht), Amplifikationen in component:copy-number;
+    die Resistenz selbst als therapeutische Implikation (z. B. LA6676-6 Resistant mit medication-assessed,
+    derivedFrom → Variante). Zu entscheiden: ob das Element auf Konzeptebene bleibt und diese Zerlegung
+    nur als Mapping dokumentiert wird oder ob ein Antwort-Value-Set für Resistenzmechanismen aufgenommen
+    wird, und wie die achsengemischten Codings (Test-, Befund-, Dokumentklassen-Code) bereinigt werden.
+    Für oBDS ist festzulegen, wie Gen und Mutation in der Freitext-Bezeichnung (23.1) notiert werden.
+    Zu entscheiden ist auch, ob das Ergebnis „kein Resistenzmechanismus nachgewiesen“ bzw. „nicht auswertbar“
+    erfasst wird (S3-LL Lungenkarzinom 5.1, Empf. 6.66 knüpft an eine negative Biopsie an); Kandidaten
+    wie im Entwurf driverAlterationFinding: LOINC LA9634-2 Absent, LA18198-4 No call; oBDS 23.2: W, N.
+    Die Definition erst nach dieser Entscheidung erweitern.'
 related_elements:
-- relation: specializes
+- relation: isPartOf
   target: mihub.lung.surveillance.molecularRetestingCtdna.v0.1

@@ -1,0 +1,131 @@
+id: mihub.lung.treatment.pathologicalTumorSize.v0.1
+uuid: 1532ee96-a96f-494a-82cd-0b8cf6012990
+name: pathologicalTumorSize
+label_de: Tumorgröße am Präparat
+definition_de: Größter Tumordurchmesser am Resektionspräparat in Millimetern und, falls abweichend, der
+  größte invasive Durchmesser.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: befund
+datatype: Quantity
+cardinality: 0..*
+unit: mm
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 21889-1
+    display: Size Tumor
+  - system: loinc
+    code: 33728-7
+    display: Size.maximum dimension in Tumor
+  - system: snomed-ct
+    code: '371479009'
+    display: Tumor size, largest dimension
+  - system: snomed-ct
+    code: '384631001'
+    display: Tumor size, invasive component, greatest dimension
+  notes: 'Größter Tumordurchmesser: SNOMED 371479009 bzw. LOINC 33728-7 „Size.maximum dimension in Tumor“
+    (LOINC 21889-1 „Size Tumor“ als Code der Gesamtbeobachtung, wie in MII und mCODE). Größter invasiver
+    Durchmesser: SNOMED 384631001; einen LOINC-Code für die invasive Komponente gibt es nur für Mammatumoren
+    (44635-1 „Invasive component size.maximum dimension [Length] in Breast tumor“), deshalb hier nicht
+    geführt.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorgroesse
+  resource: Observation
+  path: Observation.code (LOINC 21889-1 „Size Tumor“ Pflicht, SNOMED 371479009); Observation.valueQuantity
+    (mm); Observation.method
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Tumorgroesse); laut Profilbeschreibung aus dem oBDS-Modul
+    Mamma abgeleitet. Den invasiven Durchmesser als zweite Observation mit SNOMED 384631001.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-tumor-size
+  resource: Observation
+  path: Observation.code (LOINC 21889-1 „Size Tumor“); component:tumorLongestDimension (LOINC 33728-7
+    „Size.maximum dimension in Tumor“, valueQuantity mm); Observation.method (z. B. 787377000 Gross examination
+    and sampling of tissue specimen)
+  notes: mCODE STU4 (4.0.0), TumorSize.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueQuantity (UCUM mm)
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Am Resektat den größten Tumordurchmesser in mm angeben. Weicht der größte Durchmesser
+  der invasiven Komponente davon ab, diesen als zweiten Wert angeben; für die T-Kategorie zählt die invasive
+  Komponente.
+constraints_de: Einheit mm (UCUM mm); Wert > 0.
+care_process:
+  trigger: Pathologische Aufarbeitung des Resektionspräparats nach Lungenresektion
+  frequency_pattern: per-procedure
+  responsible_role: Patholog:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026)
+    locator: S. 162
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 19.2, Tab. 47 (Stand 03/2025)
+    locator: S. 515
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Pathologie
+  - Tumorgröße
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pathologicalTumorSize, Batch 6; Teile
+      01 Nr. 63)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (isPartOf resectionPathologyReport)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 4 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n5.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md
+issues:
+- Die Tumorlokalisation im Resektat (zentral, subpleural, Segment) nennt Empf. 6.46 ebenfalls; sie kann
+  als Zusatz zu tumorLocalisation geführt werden und ist nicht Teil dieses Elements.
+- oBDS 3.1.0 hat für das Lungenkarzinom kein Feld für die Tumorgröße; das MII-Profil stammt aus dem Modul
+  Mamma. Eignung für die Lunge prüfen.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1

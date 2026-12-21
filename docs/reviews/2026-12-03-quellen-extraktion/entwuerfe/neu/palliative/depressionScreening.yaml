@@ -1,0 +1,184 @@
+id: mihub.lung.palliative.depressionScreening.v0.1
+uuid: 9f394235-40cb-4b5d-a3b4-499200c9c40d
+name: depressionScreening
+label_de: Depressionsscreening – Instrument und Ergebnis
+definition_de: 'Ergebnis eines Screenings auf Depression mit einem kurzen Instrument (z. B. Zwei-Fragen-Test
+  nach Whooley, PHQ-9, HADS-D): verwendetes Instrument und Ergebnis (auffällig oder unauffällig, bei Score-Instrumenten
+  mit dem Wert). Ein auffälliges Ergebnis führt zur Diagnostik nach ICD-10-Kriterien; die Diagnose gehört
+  nicht zu diesem Element.'
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '171207006'
+    display: Depression screening
+  - system: snomed-ct
+    code: '450752004'
+    display: Whooley depression screen
+  - system: snomed-ct
+    code: '273524006'
+    display: Hospital anxiety and depression scale
+  - system: snomed-ct
+    code: '401320004'
+    display: 'HAD scale: depression score'
+  - system: loinc
+    code: 44261-6
+    display: Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]
+  - system: snomed-ct
+    code: '263654008'
+    display: Abnormal
+  - system: snomed-ct
+    code: '17621005'
+    display: Normal
+  notes: 'Screening (Observation.code): 171207006 Depression screening (procedure); einen instrumentenneutralen
+    Beobachtungscode für das Screening-Ergebnis gibt es in SNOMED CT nicht; LOINC 73832-8 Adult depression
+    screening assessment (Imp, Ord) wäre als zusätzliche coding möglich (aus der US-Qualitätsmessung;
+    nicht in die Werteliste aufgenommen, das Angst-Screening hat kein Gegenstück). Ergebnis (Wert): auffällig
+    = 263654008 Abnormal, unauffällig = 17621005 Normal (wie psychosocialDistressScreening und oncologicalBaselineScreening;
+    Vorschlag, nicht aus der Quelle). Instrument (Observation.method): Zwei-Fragen-Test = 450752004 Whooley
+    depression screen, HADS = 273524006 Hospital anxiety and depression scale (beide assessment scale);
+    PHQ-9 über die Teilangabe phq9DepressionScore. Score als Komponente: HADS-D = 401320004 HAD scale:
+    depression score (observable entity, 0–21), PHQ-9 = LOINC 44261-6 „Patient Health Questionnaire 9
+    item (PHQ-9) total score [Reported]“ (0–27, wie phq9DepressionScore). Nicht aufgenommen: 112001000119100
+    und 112011000119102 (positives bzw. negatives Screening auf Depression mit dem PHQ-9; instrumentgebunden),
+    720834000 Depression screening declined (situation; für ein abgelehntes Screening). Für die beiden
+    Fragen des Zwei-Fragen-Tests gibt es keinen Code: LOINC 44255-8 „Feeling down, depressed, or hopeless
+    in last 2 weeks“ und der PHQ-2 (55757-9 „Patient Health Questionnaire 2 item (PHQ-2) [Reported]“,
+    Gesamtscore 55758-7 „Patient Health Questionnaire 2 item (PHQ-2) total score [Reported]“) fragen nach
+    der Häufigkeit in den letzten 2 Wochen, nicht ja/nein im letzten Monat. SNOMED CT International 20260701,
+    LOINC 2.83 (MII TermServ, 2026-12-04).'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: 'Observation.code = SNOMED 171207006; Observation.valueCodeableConcept (263654008 / 17621005);
+    Observation.method (Instrument); Observation.component (Score: code 401320004 bzw. LOINC 44261-6 „Patient
+    Health Questionnaire 9 item (PHQ-9) total score [Reported]“, valueInteger; Antworten des Zwei-Fragen-Tests
+    als valueBoolean); Observation.effectiveDateTime; Observation.hasMember (phq9DepressionScore)'
+  notes: FHIR R4 (4.0.1), ohne Profil. Kein Feld im oBDS 3.1.0; kein Profil in MII KDS (Basis 2026.0.1,
+    Onkologie 2026.0.3) oder mCODE STU4 (4.0.0). Der PHQ-9-Gesamtscore ist in der Teilangabe phq9DepressionScore
+    auf das MII-KDS-Modul PRO gemappt. Die Durchführung lässt sich zusätzlich als MII-Prozedur führen
+    (171207006 ist im ValueSet procedures-sct enthalten). Vertraulichkeit über Observation.meta.security.
+instruction_de: Bei Aufnahme in die Palliativversorgung und regelmäßig im Verlauf aktiv auf eine Depression
+  prüfen, bevorzugt mit einem Screeningverfahren. Instrument angeben und das Ergebnis als auffällig oder
+  unauffällig festhalten; bei Score-Instrumenten zusätzlich den Wert (PHQ-9 im Element phq9DepressionScore,
+  HADS-D als Komponente). Beim Zwei-Fragen-Test beide Antworten (gedrückte Stimmung; Verlust von Freude,
+  jeweils im letzten Monat) mit ja oder nein angeben; nach der Regel des Instruments ist das Ergebnis
+  auffällig, wenn mindestens eine Frage mit ja beantwortet wird. Ein auffälliges Ergebnis führt zur Diagnostik
+  nach ICD-10-Kriterien (depressionDiagnosisSeverity).
+constraints_de: Grenzwerte hängen vom Instrument ab; die S3-LL Palliativmedizin nennt keine (für den Zwei-Fragen-Test
+  keine Schwelle in Empf. 18.4). Ein auffälliges Screening ersetzt nicht die Diagnosestellung nach ICD-10-Kriterien
+  (Empf. 18.5).
+care_process:
+  trigger: Bei Aufnahme in die Palliativversorgung und regelmäßig im Verlauf; bei klinischem Verdacht
+  frequency_pattern: per-encounter (regelmäßig; ein Intervall nennt die Leitlinie nicht)
+  responsible_role: Palliativ-Team / Ärzt:in / Psychoonkologie
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 18.3.1 Screening
+    locator: Empf. 18.2 (A, LoE 4, geprüft 2026, Starker Konsens), S. 450
+    recommendation_grade: A
+    evidence_level: '4'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 18.3.1 Screening
+    locator: Empf. 18.3 (B, LoE 1+, geprüft 2026, Konsens), S. 450
+    recommendation_grade: B
+    evidence_level: 1+
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 18.3.1 Screening
+    locator: Empf. 18.4 (0, LoE 4, geprüft 2026, Konsens), S. 451
+    recommendation_grade: '0'
+    evidence_level: '4'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 18.3.1 Screening [Hintergrundtext]
+    locator: Hintergrund, S. 451–452
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Depression
+  - Screening
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat depressionScreeningTwoQuestions, Batch
+      13; Gesamtprüfung 2026-12-04, Frage ergaenzungen-9)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 7 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng4.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 4 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- 'Schutzbedürftige Angabe (Kandidat: sensibel): Einwilligung und Zugriffsregeln (Rechte- und Consent-Konzept)
+  vor der Nutzung festlegen.'
+- 'Instrumentenneutrales Element nach Entscheidung ergaenzungen-9 a der Gesamtprüfung vom 2026-12-04,
+  gestaltet wie anxietyScreening. Teilangabe: phq9DepressionScore (Bestand; G2, hier hasPart). Der Gegenverweis
+  isPartOf steht in der Kopie phq9DepressionScore unter entwuerfe/ergaenzungen (Bestand-Elemente erhalten
+  Gegenverweise nur über diese Kopien).'
+- 'Keine Pflichtgrundlage (Kandidat Priorität B): Empf. 18.2 verlangt die Prüfung, nicht deren Dokumentation;
+  das Instrument ist nur eine Kann-Empfehlung (Empf. 18.4).'
+- Die Werte auffällig/unauffällig und die Auswertungsregel des Zwei-Fragen-Tests (mindestens ein Ja) sind
+  ein Vorschlag; die Regel stammt aus der Literatur zum Instrument, nicht aus der Leitlinie.
+- Kap. 18.3.1 nennt als Screeningverfahren den Zwei-Fragen-Test nach Whooley und die HADS, nicht den PHQ-9
+  (Kandidat); der PHQ-9 steht hier, weil das Bestandselement phq9DepressionScore nach ergaenzungen-9 Teilangabe
+  ist.
+- 'Zuschnitt: Instrument, Score (z. B. HADS-D) und die Antworten des Zwei-Fragen-Tests sind Komponenten
+  (Grundsatzregel Zuschnitt der Gesamtprüfung vom 2026-12-04); kein Register- oder Indikatorfeld braucht
+  sie einzeln.'
+- Die Empfehlungen gelten für Patient:innen mit nicht heilbarer Krebserkrankung, also auch außerhalb der
+  Palliativphase; G1-Elemente für weitere Phasen erst bei Bearbeitung der jeweiligen Phase (r4-10).
+- 'Verwandt: depressionDiagnosisSeverity (palliative, dependsOn hierher), mentalHealthStatus und standardizedAssessmentScore
+  (primarycare), psychosocialDistressScreening (followup).'
+related_elements:
+- relation: hasPart
+  target: mihub.lung.palliative.phq9DepressionScore.v0.1

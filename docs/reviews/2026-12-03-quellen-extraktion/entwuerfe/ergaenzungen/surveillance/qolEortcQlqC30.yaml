@@ -1,0 +1,205 @@
+id: mihub.lung.surveillance.qolEortcQlqC30.v0.2
+uuid: 76bc24d6-e661-50f2-a5f5-0621de7071de
+name: qolEortcQlqC30
+label_de: EORTC QLQ-C30 Globalskala
+definition_de: 'Score der Skala ''Global health status/QoL'' (QL2) des EORTC QLQ-C30 (Version 3.0): Mittelwert
+  der Items 29 und 30 (je 1–7), linear transformiert auf 0–100 (S = (RS − 1)/6 × 100); höher = bessere
+  Lebensqualität.'
+phase: surveillance
+tumor_entity:
+- NSCLC
+- SCLC
+category: prom
+datatype: decimal
+cardinality: 0..*
+unit: '{score}'
+value_set:
+  binding_strength: preferred
+  codings:
+  - system: snomed-ct
+    code: '273446001'
+    display: European Organisation for Research and Treatment of Cancer - Quality of Life questionnaire
+  - system: snomed-ct
+    code: '709503007'
+    display: Assessment of quality of life
+  standard_binding_status: mapped
+  notes: 'Kein LOINC- oder SNOMED-CT-Code für den Score der QLQ-C30-Globalskala (QL2): LOINC 2.83 enthält
+    keine EORTC-QLQ-C30-Inhalte (TermServ-Expand ''QLQ-C30'' ohne Treffer, 2026-10-14); SNOMED CT bietet
+    nur 273446001 (assessment scale, Instrument) und das generische 709503007 (procedure, Erhebungsakt).
+    Die vorhandenen Codings bezeichnen daher Instrument bzw. Erhebungsakt, nicht den Messwert. National
+    definiert das MII-KDS-Modul PRO (Paket de.medizininformatikinitiative.kerndatensatz.pros 2026.7.0)
+    den Score-Code eortc-qlq-c30-ql ''EORTC QLQ-C30 Global Health Status / Quality of Life Score'' (CodeSystem
+    https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/CodeSystem/mii-cs-pro-score-catalogue;
+    ObservationDefinition mii-obsdef-pro-eortc-qlq-c30-ql: Einheit {score}, decimalPrecision 2); auf dem
+    MII TermServ am 2026-10-14 nicht auflösbar. Aufnahme als Coding bzw. Mapping prüfen.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-score-instance
+  resource: Observation
+  path: Observation.valueQuantity ({score}); Observation.code = eortc-qlq-c30-ql; Observation.derivedFrom
+    -> QuestionnaireResponse
+  notes: 'MII KDS PRO 2026.7.0 (MII_PR_PRO_Score_Instance). value[x] erlaubt Quantity, CodeableConcept
+    oder string; der Score kommt als valueQuantity mit UCUM {score} und passt zu datatype decimal und
+    unit {score} des Elements (ObservationDefinition mii-obsdef-pro-eortc-qlq-c30-ql: Einheit {score},
+    2 Nachkommastellen). Observation.code aus https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/CodeSystem/mii-cs-pro-score-catalogue:
+    eortc-qlq-c30-ql ''EORTC QLQ-C30 Global Health Status / Quality of Life Score''. Die Antworten als
+    QuestionnaireResponse (mii-pr-pro-questionnaire-response) zum Fragebogen https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/Questionnaire/mii-qst-pro-eortc-qlq-c30
+    (QLQ-C30 Version 3.0, Status active, Copyright EORTC Quality of Life Group), verknüpft über derivedFrom;
+    category survey (MII-Beispiel).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueQuantity
+  notes: FHIR R4 (4.0.1), ohne Profil.
+care_process:
+  trigger: in jeder Linie, bei Restaging
+  frequency_pattern: Q6-9W oder Q3M
+  responsible_role: Onkologie / PROM-Plattform
+evidence:
+  guideline_references:
+  - source: OCP Lung (AU)
+    version: 2nd ed. 2021 (Update 07/2025)
+    url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
+    section: 'Principle 2: Safe and quality care — Patient-reported experience and outcome measures (PROMs
+      in die Routineversorgung); Step 5 Checkliste ''Patient-reported outcome measures recorded'' (EORTC
+      QLQ-C30 in der OCP nicht genannt)'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    accessed: '2026-10-15'
+    locator: 'Principle 2: Safe and quality care – ''Patient-reported experience and outcome measures'',
+      S. 12'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: Kap. 16.6 Forschungsbedarf, Punkt d. 'Lebensqualität bei verschiedenen Nachsorgestrategien'
+      (Forschungsfrage, keine Empfehlung)
+    recommendation_grade: n/a
+    evidence_level: n/a
+    accessed: '2026-10-15'
+    locator: Kap. 16.6 Forschungsbedarf, Punkt d., S. 500
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    section: Tab. 9 Dimensionen und Outcomes von Atemnot und ihre Erfassungsinstrumente (EORTC-QLQ-C15-Pal
+      für Lebensqualität bei Beeinträchtigung durch Atemnot; nicht QLQ-C30)
+    recommendation_grade: n/a
+    evidence_level: n/a
+    accessed: '2026-10-15'
+    locator: Kap. 9.2 Erfassung, Tab. 9, S. 161
+  - source: andere
+    version: EORTC QLQ-C30 Scoring Manual, Third edition, 2001 (Fayers PM et al., EORTC Quality of Life
+      Group, Brussels)
+    url: https://www.eortc.org/app/uploads/sites/2/2018/02/SCmanual.pdf
+    section: 'Technical Summary; Table 1 Scoring the QLQ-C30 version 3.0 (Global health status/QoL QL2:
+      Items 29, 30; Item-Spannweite 6)'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    accessed: '2026-10-15'
+    locator: Table 1 Scoring the QLQ-C30 version 3.0, S. 7 (Technical Summary S. 6)
+  - source: andere
+    version: ICHOM Lung Cancer Standard Set (Mak et al., Eur Respir J 2016;48(3):852–860), Set-Version
+      4.1.0 (Flyer, revidiert Februar 2023); zitiert wird die Primärpublikation 2016 (CC BY-NC 4.0)
+    section: 'Abschnitt „Degree of health“ (Zeitpunkte patientenberichteter Größen: vor Therapiebeginn
+      bzw. bei Diagnose, 3, 6 und 12 Monate nach Therapiebeginn, danach jährlich) [keiner (Standard Set,
+      Konsens)]'
+    locator: Eur Respir J 2016;48:852–860, Fließtext
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://doi.org/10.1183/13993003.02049-2015
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - surveillance
+  authors:
+  - MiHUB Konsortium AP8 — Datenelement-Erhebung
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.2.0
+  creation_date: '2026-05-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    id: mihub.lung.surveillance.qolEortcQlqC30.v0.1
+    date: '2026-05-04'
+    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.2.0
+    date: '2026-10-15'
+    change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): datatype integer → decimal. Zudem
+      Leitlinien-Resync, Terminologie- und Mapping-Korrekturen; 2026-11-28: Sprachangabe korrigiert (language:
+      [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert
+      (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-04: Ergänzungen aus der Quellen-Extraktion (Fundstelle
+      ICHOM (Zeitpunkte); offene Punkte)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §18
+  verification:
+  - date: '2026-10-13'
+    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-10-13-terminologie-verifikation.md
+  - date: '2026-10-14'
+    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
+      Terminologie/Semantik)'
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 8 Änderungen übernommen, 0 Vorschläge verworfen
+    report: docs/reviews/2026-10-14-zweitpruefung.md
+  - date: '2026-10-15'
+    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
+      maschinell geprüft)
+    scope: standard_mappings
+    result: keine Änderung nötig
+    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
+  - date: '2026-10-15'
+    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+    scope: value_set.codings
+    result: 2 OK
+    report: docs/audit-log.md §14.5
+  - date: '2026-10-15'
+    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
+      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+    scope: evidence.guideline_references
+    result: 4/4 Zitate gefunden
+    report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 2 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
+  - date: '2026-12-04'
+    method: Ergänzung aus der Quellen-Extraktion 2026-12-03/04 (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references, issues
+    result: 1 Fundstelle ergänzt (ohne Zitat, Regel Teil 08); 2 offene Punkte
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/e2.md
+issues:
+- 'Instrumentenwahl, Trigger und Frequenz sind nicht leitliniengestützt: Keine eingeschlossene Leitlinie
+  empfiehlt den EORTC QLQ-C30 (Globalskala) für die Routine-Verlaufskontrolle. ''In jeder Linie, bei Restaging''
+  und ''Q6-9W oder Q3M'' sind durch die zitierten Stellen nicht belegt (allenfalls an das CT-Restaging
+  alle 6–9 Wochen nach S3 Empf. 16.9 koppelbar) und sollten als MiHUB-Festlegung gekennzeichnet werden.
+  Zusätzlich die Lizenz klären: Laut Scoring Manual (2001) darf der QLQ-C30 nur mit vorheriger schriftlicher
+  Zustimmung des EORTC Data Center genutzt werden (aktuelle Lizenzbedingungen UNSICHER).'
+- 'Quellen-Extraktion 2026-12-04 (Teil 08 Nr. 9): Lungenkrebsspezifische Lebensqualität mit dem EORTC-Modul
+  QLQ-LC29 (Aktualisierung des QLQ-LC13; fünf Mehr-Item-Skalen und 15 Einzelitems, Koller et al., Lancet
+  Oncol 2020;21:723–732) als Ergänzung zum QLQ-C30 vorgeschlagen; ICHOM (Mak et al. 2016) nennt für Atemnot
+  und Husten noch den QLQ-LC13. Anderes Instrument, daher eigenes Element zu entscheiden (Name nach dem
+  Muster qolEortcQlqLc29); Nutzungsbedingungen der EORTC nicht gelesen.'
+- 'Zeitpunkte: ICHOM empfiehlt patientenberichtete Größen vor Therapiebeginn (bzw. bei Diagnose), 3, 6
+  und 12 Monate nach Therapiebeginn und danach jährlich; mit dem offenen Punkt zu Trigger und Frequenz
+  abgleichen.'

@@ -1,11 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mihub.de/schemas/data-element.schema.json",
+  "$id": "https://mihub.digital/schemas/data-element.schema.json",
   "title": "MiHUB Patientenpfad — Data Element Definition (Onkologie / Lungenkarzinom)",
-  "description": "Schema für die strukturierte, versionierbare Erhebung von Datenelementen entlang des gesamten onkologischen Patientenpfads (Lungenkarzinom: NSCLC, SCLC) — initial befüllte Versorgungsphasen: Onkologische Nachsorge, Verlaufsbeobachtung/Surveillance, Palliativversorgung; weitere Phasen (Diagnostik, Therapie, Rehabilitation u. a.) können additiv ergänzt werden. Strukturiert gemäß ISO 13972:2022 §6+§7 (CIM), kompatibel zu ISO 13606-2 §6.2 (archetype description), HL7 HSRA und nationalen wie internationalen Implementation Guides (MII KDS, gematik ePA, KBV MIO, oBDS, mCODE, OMOP CDM u. a.). Feldnamen Englisch, Inhalte Deutsch.",
+  "description": "Schema für die strukturierte, versionierbare Erhebung von Datenelementen entlang des gesamten onkologischen Patientenpfads (Lungenkarzinom: NSCLC, SCLC) — befüllte Versorgungsphasen: Diagnostik und Staging (diagnostics), Therapieplanung und Therapie (treatment), Onkologische Nachsorge, Verlaufsbeobachtung/Surveillance, Palliativversorgung, Hausärztliche Versorgung (primarycare); weitere Phasen (Früherkennung, Rehabilitation u. a.) können additiv ergänzt werden. Strukturiert gemäß ISO 13972:2022 §6+§7 (CIM), kompatibel zu ISO 13606-2 §6.2 (archetype description), HL7 HSRA und nationalen wie internationalen Implementation Guides (MII KDS, gematik ePA, KBV MIO, oBDS, mCODE, OMOP CDM u. a.). Feldnamen Englisch, Inhalte Deutsch. Schema-Version 2.0 (2026-12-21; Änderungen und Migration: docs/schema-2.0-migration.md). Verzeichnisse: registry/sources.yaml (Quellen), registry/roles.yaml (Rollen), registry/verification-runs.yaml (Prüfläufe).",
   "type": "object",
   "required": [
     "id",
+    "schema_version",
     "name",
     "label_de",
     "definition_de",
@@ -20,12 +21,17 @@
     "id": {
       "type": "string",
       "description": "Stabiler, lesbarer Identifier. Konvention: mihub.lung.<phase>.<element>.v<major>.<minor>",
-      "pattern": "^mihub\\.lung\\.(followup|surveillance|palliative)\\.[a-zA-Z][a-zA-Z0-9]*\\.v[0-9]+\\.[0-9]+$"
+      "pattern": "^mihub\\.lung\\.(screening|diagnostics|treatment|followup|surveillance|palliative|primarycare)\\.[a-zA-Z][a-zA-Z0-9]*\\.v[0-9]+\\.[0-9]+$"
     },
     "uuid": {
       "type": "string",
       "format": "uuid",
       "description": "Globally unique identifier (ISO 13606-2 §6.2.1.1 / ISO 13972 metadata #3 'Identification', mandatory)."
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "2.0",
+      "description": "Version dieses Schemas, nach der das Element vorliegt."
     },
     "name": {
       "type": "string",
@@ -46,21 +52,55 @@
     },
     "phase": {
       "type": "string",
-      "enum": ["followup", "surveillance", "palliative"],
-      "description": "Versorgungsphase im Patientenpfad. Initial befüllt: followup = Onkologische Nachsorge nach kurativer Therapie; surveillance = Verlaufsbeobachtung unter Systemtherapie; palliative = Palliativversorgung. Weitere Phasen können additiv ergänzt werden (z. B. screening, diagnostics, treatment, rehabilitation, transition)."
+      "enum": [
+        "screening",
+        "diagnostics",
+        "treatment",
+        "followup",
+        "surveillance",
+        "palliative",
+        "primarycare"
+      ],
+      "description": "Versorgungsphase im Patientenpfad. Angelegt, noch ohne Elemente: screening, diagnostics, treatment. screening = Krebsfrüherkennung (Lungenkrebs-Früherkennung mittels Niedrigdosis-CT nach LuKrFrühErkV/KFE-RL; Episode in Vorbereitung, Erhebung 2026-10); diagnostics = Diagnostik und Staging (Abklärung, Diagnosesicherung, Staging, Pathologie an der Biopsie, Biomarker, Anamnese bei Erstdiagnose); treatment = Therapieplanung und Therapie (Tumorkonferenz, Operation mit Resektat-Pathologie, Strahlen-, System- und Supportivtherapie, kurativ wie palliativ intendiert; die Verlaufskontrolle unter Systemtherapie liegt in surveillance); followup = Onkologische Nachsorge nach kurativer Therapie; surveillance = Verlaufsbeobachtung unter Systemtherapie; palliative = Palliativversorgung; primarycare = Hausärztliche Versorgung / sektorenübergreifende Basisdaten (Übergabe Onkologie ↔ Hausarztpraxis, Langzeitbegleitung). Weitere Phasen können additiv ergänzt werden (z. B. rehabilitation, transition)."
     },
     "tumor_entity": {
       "type": "array",
-      "description": "Geltungsbereich Tumorentität (ICD-10-GM C34.*).",
+      "description": "Geltungsbereich Tumorentität (ICD-10-GM C34.*); beide Entitäten als [NSCLC, SCLC].",
       "items": {
         "type": "string",
-        "enum": ["NSCLC", "SCLC", "lung_cancer_any"]
+        "enum": [
+          "NSCLC",
+          "SCLC"
+        ]
       },
       "minItems": 1
     },
+    "category": {
+      "type": "string",
+      "enum": [
+        "befund",
+        "bildgebung",
+        "assessment",
+        "messwert",
+        "kontakt-visite",
+        "versorgungsplanung",
+        "mitbetreuung",
+        "prozedur",
+        "diagnose",
+        "sozialanamnese",
+        "dokument",
+        "laborbefund",
+        "prom",
+        "medikation",
+        "versorgungskontext",
+        "stammdaten",
+        "administrativ"
+      ],
+      "description": "Optionale klinische Kategorie (Sortier-/Review-Hilfe; Taxonomie aus der Excel-Erhebung der Nachsorge-WG 2026-07): befund = Befund/Ergebnis; bildgebung = bildgebende Untersuchung; assessment = Score/Instrument; messwert = Messwert; kontakt-visite = Kontakt/Visite/Termin; versorgungsplanung = Plan/Intervall; mitbetreuung = Anbindung/Mitbetreuung; prozedur = Prozedur/Untersuchung; diagnose = Diagnose/Zustand; sozialanamnese = Sozialanamnese; dokument = Dokument/Bericht; laborbefund = Laborbefund; prom = PROM/Selbsteinschätzung; medikation = Medikation; versorgungskontext = Versorgungskontext/-stufe; stammdaten = Stammdaten; administrativ = administrative Angabe. Ergänzt — ersetzt nicht — iso13972_metadata.type."
+    },
     "datatype": {
       "type": "string",
-      "description": "Datentyp gemäß ISO 21090 / FHIR R4 primitive types.",
+      "description": "Datentyp gemäß FHIR R4 (ISO 21090). code = Code aus einer festen, meist lokalen Liste; CodeableConcept = Code aus einer Terminologie, ggf. mehrere Codings; string = Freitext.",
       "enum": [
         "boolean",
         "code",
@@ -72,7 +112,6 @@
         "integer",
         "decimal",
         "string",
-        "text",
         "date",
         "dateTime",
         "Period",
@@ -83,30 +122,73 @@
     },
     "cardinality": {
       "type": "string",
-      "description": "Häufigkeit nach ISO 13606-2 / FHIR-Konvention (z. B. 0..1, 1..1, 0..*, 1..*).",
+      "description": "Häufigkeit nach ISO 13606-2 / FHIR-Konvention (0..1, 1..1, 0..*, 1..*). Bezugsrahmen ist, wenn cardinality_context fehlt, die Patient:in über die Phase hinweg: wiederholte Erhebungen zählen als mehrere Werte.",
       "pattern": "^[01\\*]\\.\\.[1\\*]$"
     },
-    "unit": {
+    "cardinality_context": {
       "type": "string",
-      "description": "UCUM-Einheit (z. B. mg, mm, %, /min, mo)."
+      "enum": [
+        "per-patient",
+        "per-episode",
+        "per-encounter",
+        "per-event"
+      ],
+      "description": "Bezugsrahmen der Kardinalität; ohne Angabe per-patient (siehe cardinality)."
+    },
+    "reference_targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Za-z]+$"
+      },
+      "description": "Bei datatype Reference: zulässige Ziel-Ressourcentypen (FHIR R4), z. B. DocumentReference."
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "UCUM-Einheit(en), z. B. mg, mm, %, {score}; \"1\" für einheitenlose Zahlen."
     },
     "value_set": {
       "type": "object",
-      "description": "Wertebereich / Binding (ISO 13972 §6.6.5 Semantic coding & §6.6.8 Value set expression). Wenn keine etablierte Standardisierung gefunden werden konnte, wird dies über 'standard_binding_status' explizit gekennzeichnet (kein versteckter Pseudo-CodeSystem).",
+      "description": "Codes des Elements und Wertebereich (ISO 13972 §6.6.5 und §6.6.8). Jedes Coding trägt seine Rolle (role). Ohne etablierte Standardisierung wird dies über standard_binding_status gekennzeichnet.",
       "properties": {
         "binding_strength": {
           "type": "string",
-          "enum": ["required", "extensible", "preferred", "example"],
-          "description": "FHIR-Binding-Strength. Bei standard_binding_status='no-standard-found' soll 'example' gewählt werden (kein verbindliches Standard-Binding)."
+          "enum": [
+            "required",
+            "extensible",
+            "preferred",
+            "example"
+          ],
+          "description": "FHIR-Bindungsstärke des Wertebereichs (Codings mit role value oder value_set.uri). Bei standard_binding_status no-standard-found: example."
+        },
+        "concept_binding_strength": {
+          "type": "string",
+          "enum": [
+            "required",
+            "extensible",
+            "preferred",
+            "example"
+          ],
+          "description": "Bindungsstärke für den Code, der das Element selbst bezeichnet oder einordnet (Codings mit role concept, encounter-type oder document-class), z. B. Observation.code, Encounter.type, DocumentReference.type."
         },
         "standard_binding_status": {
           "type": "string",
-          "enum": ["mapped", "no-standard-found", "pending-mapping", "n/a"],
-          "description": "Status der semantischen Standardbindung. mapped = mind. ein Coding stammt aus einer etablierten Terminologie (SNOMED CT, LOINC, ICD-10-GM, OPS, ATC, UCUM, HL7); no-standard-found = es konnte keine geeignete standardisierte Repräsentation identifiziert werden, die Codes sind projekt-lokal und Platzhalter (System 'local-no-standard-binding'); pending-mapping = ein Standard existiert, aber das Mapping ist offen; n/a = der Datentyp benötigt keine Codierung. Default-Annahme bei Vorhandensein von Codings ohne explizite Angabe: 'mapped'."
+          "enum": [
+            "mapped",
+            "no-standard-found",
+            "pending-mapping",
+            "n/a"
+          ],
+          "description": "Status der semantischen Standardbindung. mapped = mind. ein Coding stammt aus einer etablierten Terminologie (SNOMED CT, LOINC, ICD-10-GM, ICD-O-3, OPS, ATC, ICF, KDL, MedDRA, UCUM, HL7); no-standard-found = es konnte keine geeignete standardisierte Repräsentation identifiziert werden, die Codes sind projekt-lokal und Platzhalter (System 'local-no-standard-binding'); pending-mapping = ein Standard existiert, aber das Mapping ist offen; n/a = der Datentyp benötigt keine Codierung. Default-Annahme bei Vorhandensein von Codings ohne explizite Angabe: 'mapped'."
         },
         "uri": {
           "type": "string",
-          "description": "FHIR ValueSet URL (z. B. http://snomed.info/sct, urn:oid:1.2.276.0.76.5.* für KDL)."
+          "description": "FHIR ValueSet URL (z. B. http://hl7.org/fhir/ValueSet/smoking-status). Die System-URIs der Codesysteme stehen in scripts/_codesystems.py (KDL: http://dvmd.de/fhir/CodeSystem/kdl)."
         },
         "notes": {
           "type": "string",
@@ -114,17 +196,91 @@
         },
         "codings": {
           "type": "array",
-          "description": "Beispielhafte Codings.",
+          "description": "Codings mit ihrer Rolle.",
           "items": {
             "type": "object",
-            "required": ["system", "code"],
+            "required": [
+              "system",
+              "code",
+              "role"
+            ],
             "properties": {
               "system": {
                 "type": "string",
-                "description": "Codesystem-Identifier. Etablierte Standards: snomed-ct, loinc, icd-10-gm, ops, kdl, atc, ucum, hl7-v3, meddra. Wenn keine Standardbindung existiert: 'local-no-standard-binding' (zwingend in Kombination mit standard_binding_status='no-standard-found' verwenden)."
+                "description": "Codesystem-Identifier. Etablierte Standards: snomed-ct, loinc, icd-10-gm, icd-o-3, ops, kdl, atc, icf, ucum, hl7-v3, meddra (MedDRA-Codes nimmt der Katalog wegen der Lizenz nicht auf, NOTICE.md). Wenn keine Standardbindung existiert: 'local-no-standard-binding' (zwingend in Kombination mit standard_binding_status='no-standard-found' verwenden)."
               },
-              "code": { "type": "string" },
-              "display": { "type": "string" }
+              "code": {
+                "type": "string"
+              },
+              "display": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "concept",
+                  "value",
+                  "encounter-type",
+                  "document-class",
+                  "reason"
+                ],
+                "description": "concept = Code des Elements selbst (z. B. Observation.code, Prozedur- oder Untersuchungscode); value = zulässiger Wert (Antwort); encounter-type = Art des Kontakts (Encounter.type); document-class = Dokumentklasse (DocumentReference.type, z. B. KDL); reason = Anlass bzw. Begründung (z. B. Encounter.reasonCode)."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false,
+      "dependentSchemas": {
+        "binding_strength": {
+          "anyOf": [
+            {
+              "required": [
+                "uri"
+              ]
+            },
+            {
+              "required": [
+                "codings"
+              ],
+              "properties": {
+                "codings": {
+                  "contains": {
+                    "required": [
+                      "role"
+                    ],
+                    "properties": {
+                      "role": {
+                        "const": "value"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "concept_binding_strength": {
+          "required": [
+            "codings"
+          ],
+          "properties": {
+            "codings": {
+              "contains": {
+                "required": [
+                  "role"
+                ],
+                "properties": {
+                  "role": {
+                    "enum": [
+                      "concept",
+                      "encounter-type",
+                      "document-class"
+                    ]
+                  }
+                }
+              }
             }
           }
         }
@@ -135,7 +291,9 @@
       "description": "Liste der Mappings auf etablierte Standards. Mehrere parallele Bindings sind zulässig (z. B. ein Datenelement gleichzeitig oBDS, MII-KDS, KBV-MIO und mCODE). Konvention: nationale (DE) Mapping-Ziele zuerst, dann internationale. Volles Profile-Authoring ist Aufgabe der nachgelagerten Implementierungs-Iteration — hier nur Hinweis-/Verweis-Charakter.",
       "items": {
         "type": "object",
-        "required": ["standard"],
+        "required": [
+          "standard"
+        ],
         "additionalProperties": false,
         "properties": {
           "standard": {
@@ -174,7 +332,9 @@
             "type": "string",
             "description": "Pfad-Hinweis (FHIRPath, Archetypen-Pfad, oBDS-Feldname, DICOM-Tag)."
           },
-          "notes": { "type": "string" }
+          "notes": {
+            "type": "string"
+          }
         }
       }
     },
@@ -194,20 +354,200 @@
           "type": "string",
           "description": "Ereignis/Zeitpunkt der Erfassung (z. B. 'Erstvorstellung 8 Wochen nach Therapieabschluss', 'Routinekontrolle Monat 3/6/12', 'bei jedem Palliativ-Kontakt')."
         },
-        "frequency_pattern": {
-          "type": "string",
-          "description": "Erhebungsfrequenz (z. B. Q3M-Y1-Y2; Q6M-Y3-Y5; per-encounter)."
+        "frequency": {
+          "type": "object",
+          "required": [
+            "patterns"
+          ],
+          "additionalProperties": false,
+          "description": "Erhebungsfrequenz.",
+          "properties": {
+            "patterns": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "once",
+                  "once-per-treatment-completion",
+                  "once-per-transition",
+                  "once-per-line",
+                  "per-encounter",
+                  "per-encounter-if-indicated",
+                  "per-event",
+                  "per-procedure",
+                  "per-imaging-event",
+                  "per-cycle",
+                  "per-line",
+                  "per-update",
+                  "ad-hoc",
+                  "ongoing",
+                  "scheduled"
+                ]
+              },
+              "description": "Muster; scheduled = fester Zeitplan (siehe schedules)."
+            },
+            "schedules": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "applies_to": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "NSCLC",
+                        "SCLC"
+                      ]
+                    },
+                    "description": "Tumorentität, für die der Zeitplan gilt; ohne Angabe beide."
+                  },
+                  "condition": {
+                    "type": "string",
+                    "description": "Bedingung, z. B. Stadium, Therapie oder Biomarker."
+                  },
+                  "source": {
+                    "type": "string",
+                    "description": "id aus registry/sources.yaml."
+                  },
+                  "section": {
+                    "type": "string",
+                    "description": "Fundstelle in der Quelle."
+                  },
+                  "anchor": {
+                    "type": "string",
+                    "description": "Bezugszeitpunkt der Angaben (ohne Angabe: Beginn der Phase, z. B. Therapieabschluss)."
+                  },
+                  "intervals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "every"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "every": {
+                          "type": "string",
+                          "pattern": "^P(?:\\d+[YMWD])+$|^PT\\d+H$",
+                          "description": "ISO-8601-Dauer, z. B. P3M (3 Monate), P2Y, P6W, P1D, PT72H."
+                        },
+                        "every_max": {
+                          "type": "string",
+                          "pattern": "^P(?:\\d+[YMWD])+$|^PT\\d+H$",
+                          "description": "obere Grenze bei Spannen, z. B. every P6W, every_max P9W = alle 6–9 Wochen"
+                        },
+                        "from": {
+                          "type": "string",
+                          "pattern": "^P(?:\\d+[YMWD])+$|^PT\\d+H$",
+                          "description": "Beginn, ab Bezugszeitpunkt"
+                        },
+                        "to": {
+                          "type": "string",
+                          "pattern": "^P(?:\\d+[YMWD])+$|^PT\\d+H$",
+                          "description": "Ende, ab Bezugszeitpunkt"
+                        }
+                      }
+                    }
+                  },
+                  "at": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^P(?:\\d+[YMWD])+$|^PT\\d+H$",
+                      "description": "ISO-8601-Dauer, z. B. P3M (3 Monate), P2Y, P6W, P1D, PT72H."
+                    },
+                    "description": "Feste Zeitpunkte ab Bezugszeitpunkt."
+                  },
+                  "at_optional": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^P(?:\\d+[YMWD])+$|^PT\\d+H$",
+                      "description": "ISO-8601-Dauer, z. B. P3M (3 Monate), P2Y, P6W, P1D, PT72H."
+                    },
+                    "description": "Fakultative Zeitpunkte."
+                  },
+                  "notes": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "Zeitpläne, z. B. je Quelle oder Entität."
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "if": {
+            "properties": {
+              "patterns": {
+                "contains": {
+                  "const": "scheduled"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "schedules"
+            ]
+          }
         },
-        "responsible_role": {
+        "responsible_roles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "oncologist",
+              "pulmonologist",
+              "thoracic-surgeon",
+              "radiation-oncologist",
+              "radiologist",
+              "nuclear-medicine-physician",
+              "pathologist",
+              "molecular-pathologist",
+              "gp",
+              "mfa",
+              "physician",
+              "nurse",
+              "palliative-team",
+              "apv-physician",
+              "psycho-oncologist",
+              "social-worker",
+              "chaplain",
+              "nutrition-specialist",
+              "pharmacist",
+              "rehabilitation-facility",
+              "hospital",
+              "tumor-board",
+              "lead-clinician",
+              "primary-treating",
+              "treatment-team",
+              "tumor-documentalist",
+              "laboratory",
+              "researcher",
+              "patient"
+            ]
+          },
+          "description": "Verantwortliche Rollen (registry/roles.yaml), primär verantwortliche zuerst; die Datennutzung je System steht in data_flows."
+        },
+        "role_notes": {
           "type": "string",
-          "description": "Primär verantwortliche Rolle (Onkolog:in, Hausarzt:ärztin, Pflegefachperson, Palliativteam). Zusammenfassende Einzelangabe; die vollständige Datennutzung über mehrere Systeme/Rollen wird in 'data_flows[]' erfasst."
+          "description": "Erläuterung zu den Rollen, z. B. „Pflege supportiv“."
         },
         "data_flows": {
           "type": "array",
           "description": "Datennutzung entlang des Pfads (ISO 13940 ContSys: Akteur/Rolle im Geschäftsprozess; HL7 HSRA Care Coordination): pro Eintrag WO (System/Systemklasse), WER (Rolle/Verantwortung) und WIE (Nutzungsart) ein Datenelement erhoben, gelesen oder ausgetauscht wird. Mehrere Einträge je Element zulässig — z. B. 'patientName' wird vom Hausarzt im Primärverwaltungssystem (PVS) erfasst (capture) und von der Onkolog:in im Krankenhausinformationssystem (KIS) gelesen (read).",
           "items": {
             "type": "object",
-            "required": ["system", "usage_type"],
+            "required": [
+              "system",
+              "usage_type"
+            ],
             "additionalProperties": false,
             "properties": {
               "system": {
@@ -231,9 +571,44 @@
                 "type": "string",
                 "description": "Konkrete Produkt-/Systembezeichnung (z. B. 'Onkostar', 'medico', 'ePA für alle'); Pflicht-Klartext, wenn system = 'other'."
               },
-              "actor_role": {
-                "type": "string",
-                "description": "Handelnde/verantwortliche Rolle in diesem Datenfluss (Freitext, analog responsible_role; z. B. 'Hausarzt:ärztin', 'Onkolog:in', 'Pflege', 'Tumordokumentar:in', 'Patient:in')."
+              "actor_roles": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "oncologist",
+                    "pulmonologist",
+                    "thoracic-surgeon",
+                    "radiation-oncologist",
+                    "radiologist",
+                    "nuclear-medicine-physician",
+                    "pathologist",
+                    "molecular-pathologist",
+                    "gp",
+                    "mfa",
+                    "physician",
+                    "nurse",
+                    "palliative-team",
+                    "apv-physician",
+                    "psycho-oncologist",
+                    "social-worker",
+                    "chaplain",
+                    "nutrition-specialist",
+                    "pharmacist",
+                    "rehabilitation-facility",
+                    "hospital",
+                    "tumor-board",
+                    "lead-clinician",
+                    "primary-treating",
+                    "treatment-team",
+                    "tumor-documentalist",
+                    "laboratory",
+                    "researcher",
+                    "patient"
+                  ]
+                },
+                "description": "Handelnde Rollen in diesem Datenfluss (registry/roles.yaml)."
               },
               "usage_type": {
                 "type": "string",
@@ -255,7 +630,12 @@
               "sector": {
                 "type": "string",
                 "description": "Versorgungssektor des Datenflusses.",
-                "enum": ["ambulant", "stationaer", "sektorenuebergreifend", "haeuslich"]
+                "enum": [
+                  "ambulant",
+                  "stationaer",
+                  "sektorenuebergreifend",
+                  "haeuslich"
+                ]
               },
               "mandatory": {
                 "type": "boolean",
@@ -267,8 +647,34 @@
               }
             }
           }
+        },
+        "pathway_refs": {
+          "type": "array",
+          "description": "Verweise auf Schritte der BPMN-Modelle des Patientenpfads (AP3, Repository mihub-lung-cancer-pathway).",
+          "items": {
+            "type": "object",
+            "required": [
+              "model",
+              "element_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "type": "string",
+                "description": "Modell bzw. Datei, z. B. followup.bpmn"
+              },
+              "element_id": {
+                "type": "string",
+                "description": "ID der BPMN-Aufgabe bzw. des Ereignisses"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
         }
-      }
+      },
+      "additionalProperties": false
     },
     "evidence": {
       "type": "object",
@@ -278,32 +684,99 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["source", "version", "section"],
+            "required": [
+              "source",
+              "section"
+            ],
             "properties": {
               "source": {
                 "type": "string",
-                "enum": [
-                  "S3-LL Lungenkarzinom",
-                  "S3-LL Palliativmedizin",
-                  "S3-LL Tabakentwöhnung",
-                  "Onkopedia NSCLC",
-                  "Onkopedia SCLC",
-                  "OCP Lung (AU)",
-                  "AG LONKO / Survivorship",
-                  "ESMO",
-                  "ASCO",
-                  "andere"
-                ]
+                "pattern": "^[a-z0-9][a-z0-9.-]*$",
+                "description": "id einer Quelle aus registry/sources.yaml (Titel, Version, URL, Skala der Evidenzlevel stehen dort; scripts/validate.py prüft den Verweis)."
               },
-              "version": { "type": "string" },
-              "section": { "type": "string", "description": "Kapitel/Empfehlung/Tabelle." },
+              "section": {
+                "type": "string",
+                "description": "Kapitel/Empfehlung/Tabelle."
+              },
               "recommendation_grade": {
                 "type": "string",
-                "enum": ["A", "B", "0", "EK", "Statement", "n/a"]
+                "enum": [
+                  "A",
+                  "B",
+                  "0",
+                  "EK",
+                  "Statement"
+                ],
+                "description": "Empfehlungsgrad; weglassen, wenn die Quelle keinen vergibt."
               },
-              "evidence_level": { "type": "string", "description": "z. B. 1a, 1b, 2b, 3, 4." },
-              "url": { "type": "string", "format": "uri" }
-            }
+              "evidence_level": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "scale"
+                ],
+                "additionalProperties": false,
+                "description": "Evidenzlevel; weglassen, wenn die Quelle keines vergibt.",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "scale": {
+                    "type": "string",
+                    "enum": [
+                      "oxford-2011",
+                      "oxford-2009",
+                      "sign",
+                      "grade",
+                      "agiho-escmid"
+                    ],
+                    "description": "Skala (GLOSSARY.md §16)."
+                  },
+                  "notes": {
+                    "type": "string"
+                  }
+                }
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Nur, wenn die Fundstelle eine eigene URL hat (sonst gilt die URL im Quellenverzeichnis)."
+              },
+              "quote": {
+                "type": "string",
+                "maxLength": 600,
+                "description": "Nur bei Quellen vom type survey (eigene Expert:innen-Erhebung, ids mihub-erhebung-…): der in der Erhebungsmappe eingetragene Wortlaut. Aus fremden Quellen keine wörtlichen Zitate (CONTRIBUTING.md, Abschnitt Zitate)."
+              },
+              "accessed": {
+                "type": "string",
+                "format": "date",
+                "description": "Datum, an dem die Fundstelle gegen die Quelle geprüft wurde."
+              },
+              "locator": {
+                "type": "string",
+                "description": "Fundort, wenn keine öffentliche URL existiert (z. B. Repo-Pfad des Erhebungsauszugs mit Zeilen-ID)."
+              }
+            },
+            "if": {
+              "required": [
+                "source"
+              ],
+              "properties": {
+                "source": {
+                  "not": {
+                    "pattern": "^mihub-erhebung-"
+                  }
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "quote"
+                ]
+              }
+            },
+            "additionalProperties": false
           }
         }
       }
@@ -322,18 +795,30 @@
       "properties": {
         "type": {
           "type": "string",
-          "enum": ["observation", "procedure", "evaluation", "plan", "condition", "medication", "social"],
+          "enum": [
+            "observation",
+            "procedure",
+            "evaluation",
+            "plan",
+            "condition",
+            "medication",
+            "social"
+          ],
           "description": "ISO 13972 metadata #2 (Type)."
         },
         "keywords": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "ISO 13972 metadata #4 (Keywords) — 1..*, mandatory."
         },
         "authors": {
           "type": "array",
-          "items": { "type": "string" },
-          "description": "ISO 13972 metadata #5 (Authors)."
+          "items": {
+            "type": "string"
+          },
+          "description": "ISO 13972 metadata #5 (Authors): erstellende Personen bzw. Gruppen (ersetzt provenance.created_by aus Schema 1.x)."
         },
         "endorsing_authority": {
           "type": "string",
@@ -344,53 +829,306 @@
           "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
           "description": "ISO 13972 metadata #8 — SemVer-style."
         },
-        "creation_date": { "type": "string", "format": "date" },
-        "publication_date": { "type": "string", "format": "date" },
-        "expiration_date": { "type": "string", "format": "date" },
-        "next_revision_date": { "type": "string", "format": "date" },
+        "creation_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "publication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "expiration_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "next_revision_date": {
+          "type": "string",
+          "format": "date"
+        },
         "publication_status": {
           "type": "string",
-          "enum": ["AuthorDraft", "CommitteeDraft", "Submitted", "ApprovedForTesting", "ApprovedForProductionUse", "Withdrawn", "Superseded", "Rejected"],
+          "enum": [
+            "AuthorDraft",
+            "CommitteeDraft",
+            "Submitted",
+            "ApprovedForTesting",
+            "ApprovedForProductionUse",
+            "Withdrawn",
+            "Superseded",
+            "Rejected"
+          ],
           "description": "ISO 13972 metadata #17."
         },
-        "publisher": { "type": "string", "default": "MiHUB Konsortium AP8" },
+        "publisher": {
+          "type": "string",
+          "default": "MiHUB Konsortium AP8"
+        },
         "language": {
           "type": "array",
-          "items": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-          "description": "ISO 639 codes (de, en)."
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}$"
+          },
+          "description": "Sprache(n), in denen die Inhalte des Elements vorliegen (ISO 639-1), nicht die Sprache der Feldnamen. Derzeit [\"de\"]; \"en\" erst, wenn die englischen Inhalte gepflegt sind (scripts/validate.py prüft das)."
         },
-        "license": { "type": "string", "default": "CC-BY-4.0" }
+        "license": {
+          "type": "string",
+          "default": "CC-BY-4.0",
+          "description": "Lizenz der eigenen Inhalte des Elements (Auswahl, Struktur, Definitionen, Hinweise). Gilt nicht für Codes und Anzeigetexte fremder Terminologien; für sie gelten die Bedingungen der Rechteinhaber (NOTICE.md)."
+        }
       }
     },
     "provenance": {
       "type": "object",
       "description": "Herkunft / Bearbeitungs-Audit (ISO 13606-2 §6.2.6).",
-      "required": ["created_by"],
       "properties": {
-        "created_by": { "type": "string" },
-        "reviewers": { "type": "array", "items": { "type": "string" } },
-        "git_commit": { "type": "string" }
-      }
+        "reviewers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Klinische Reviewer:innen (Personen oder Gremien), gefüllt mit der klinischen Review."
+        },
+        "origin": {
+          "type": "object",
+          "description": "Wie das Element in den Katalog kam.",
+          "required": [
+            "type",
+            "description",
+            "date"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "erstbefuellung-leitlinien",
+                "leitlinien-abgleich",
+                "expert-erhebung",
+                "quellenrecherche",
+                "sonstige"
+              ]
+            },
+            "description": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "reference": {
+              "type": "string",
+              "description": "Audit-Log-Abschnitt, Bericht oder Erhebungsauszug."
+            }
+          }
+        },
+        "history": {
+          "type": "array",
+          "description": "Versionshistorie des Elements (Regeln: docs/howto-add-element.md §C).",
+          "items": {
+            "type": "object",
+            "required": [
+              "version",
+              "date",
+              "changes"
+            ],
+            "properties": {
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+              },
+              "id": {
+                "type": "string",
+                "description": "Element-ID dieser Version, falls sie von der aktuellen abweicht."
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "description": "Datum der Version."
+              },
+              "changes": {
+                "type": "array",
+                "minItems": 1,
+                "description": "Änderungen in dieser Version, je Änderung ein Eintrag; Änderungen ohne Versionssprung werden angehängt (docs/howto-add-element.md §C).",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "date",
+                    "change"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "date": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "change": {
+                      "type": "string"
+                    },
+                    "reference": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "reference": {
+                "type": "string",
+                "description": "Fundstellen zu den Änderungen dieser Version (Audit-Log, Berichte)."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "verification": {
+          "type": "array",
+          "description": "Prüfläufe mit Ergebnis für dieses Element; Methode, Datum und Bericht stehen im Prüflauf (registry/verification-runs.yaml).",
+          "items": {
+            "type": "object",
+            "required": [
+              "run"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "run": {
+                "type": "string",
+                "description": "id aus registry/verification-runs.yaml."
+              },
+              "scope": {
+                "type": "string"
+              },
+              "result": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string",
+                "description": "Ergänzung zur Methode für dieses Element."
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
     },
     "issues": {
       "type": "array",
-      "description": "Offene Punkte / Diskussion (ISO 13972 §6.12).",
-      "items": { "type": "string" }
+      "description": "Offene Punkte und Diskussion (ISO 13972 §6.12).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^I[0-9]+$",
+            "description": "Laufende Nummer im Element (I1, I2 …); wird nicht neu vergeben."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "clinical",
+              "terminology",
+              "mapping",
+              "modelling",
+              "scope",
+              "source",
+              "privacy",
+              "other"
+            ],
+            "description": "Art des Punkts (bei der Migration maschinell vorbelegt, im Review zu prüfen)."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "decided",
+              "wontfix"
+            ],
+            "description": "open = offen; decided = entschieden (Ergebnis in resolution); wontfix = bewusst nicht umgesetzt."
+          },
+          "raised": {
+            "type": "string",
+            "format": "date"
+          },
+          "resolved": {
+            "type": "string",
+            "format": "date"
+          },
+          "text": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string",
+            "description": "GitHub-Issue (#31), Abschnitt im Audit-Log oder Bericht."
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "enum": [
+                "decided",
+                "wontfix"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "resolution"
+          ]
+        }
+      }
     },
     "related_elements": {
       "type": "array",
-      "description": "Beziehungen zu anderen Datenelementen (ISO 13972 §6.6.9).",
+      "description": "Beziehungen zu anderen Datenelementen (ISO 13972 §6.6.9). Teil-Ganzes (hasPart/isPartOf) und Ober-/Unterbegriff (generalizes/specializes) werden in beiden Elementen gepflegt; ein Ergebnis-Element ist isPartOf der Untersuchung, nicht specializes (docs/methodology.md §3.2).",
       "items": {
         "type": "object",
-        "required": ["relation", "target"],
+        "required": [
+          "relation",
+          "target"
+        ],
         "properties": {
           "relation": {
             "type": "string",
-            "enum": ["isPartOf", "hasPart", "specializes", "generalizes", "dependsOn", "supersedes", "supersededBy"]
+            "enum": [
+              "isPartOf",
+              "hasPart",
+              "specializes",
+              "generalizes",
+              "dependsOn",
+              "supersedes",
+              "supersededBy"
+            ]
           },
-          "target": { "type": "string" }
+          "target": {
+            "type": "string",
+            "pattern": "^mihub\\.lung\\.[a-z]+\\.[a-zA-Z][a-zA-Z0-9]*\\.v[0-9]+\\.[0-9]+$",
+            "description": "Vollständige id des Ziel-Datenelements (mihub.lung.<phase>.<name>.v<major>.<minor>); scripts/validate.py prüft zusätzlich, dass das Ziel existiert."
+          }
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "datatype": {
+            "const": "Reference"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reference_targets"
+        ]
+      }
+    }
+  ]
 }

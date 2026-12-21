@@ -27,7 +27,7 @@
 ## Checkliste
 
 - [ ] `python scripts/validate.py` lokal grün
-- [ ] `python scripts/build-catalog.py` ausgeführt; CSV committed
+- [ ] `python scripts/build-catalog.py` ausgeführt; `catalog/` und `docs/phases-overview.md` committed
 - [ ] `python scripts/check-duplicates.py` ausgeführt — keine ungelöste DUBLETTE/NAH-DUBLETTE
 - [ ] LL-Referenz in `evidence.guideline_references[]` mit Section + Empfehlungsgrad/Evidenzlevel
 - [ ] Datennutzung erfasst, sofern bekannt (`care_process.data_flows[]` — WO/WER/WIE)
@@ -35,6 +35,7 @@
 - [ ] Klinische:r Reviewer:in markiert (CODEOWNERS)
 - [ ] Bei Statuswechsel: `next_revision_date` gesetzt
 - [ ] Bei sensitiven Inhalten (z. B. Todeswunsch, Sterbephase): Hinweis in `issues[]`
+- [ ] Lizenz: Ich stelle meinen Beitrag unter CC BY 4.0 (Inhalte) bzw. Apache 2.0 (Skripte) bereit. Keine wörtlichen Zitate aus fremden Quellen, nur Fundstellen ([`CONTRIBUTING.md`](../CONTRIBUTING.md), Abschnitt Zitate und Fundstellen). Codes mit Anzeigetext sind nur im nötigen Umfang übernommen und nach [`NOTICE.md`](../NOTICE.md) gekennzeichnet (LOINC-Code immer mit LOINC-Namen, SNOMED CT nur mit englischer Vorzugsbezeichnung)
 
 ## KI-Nutzung (EU AI Act Art. 50 — siehe [`AI_USAGE.md`](../AI_USAGE.md))
 

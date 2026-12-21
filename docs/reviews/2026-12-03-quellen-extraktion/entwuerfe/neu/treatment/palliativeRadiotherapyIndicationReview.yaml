@@ -1,0 +1,104 @@
+id: mihub.lung.treatment.palliativeRadiotherapyIndicationReview.v0.1
+uuid: ccc72417-3565-417f-9704-a9e399ba4a57
+name: palliativeRadiotherapyIndicationReview
+label_de: Prüfung der Indikation zur palliativen Bestrahlung („Orte der Not“)
+definition_de: Ergebnis der im Verlauf eines SCLC im Stadium IV wiederkehrenden, symptom- und befundbezogenen
+  Prüfung, ob eine palliative Bestrahlung angezeigt ist, mit Datum und Lokalisation.
+phase: treatment
+tumor_entity:
+- SCLC
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '708538000'
+    display: Procedure indicated
+  - system: snomed-ct
+    code: '428119001'
+    display: Procedure not indicated
+  - system: snomed-ct
+    code: '1344958001'
+    display: Radiotherapy for palliation of neoplasm
+  notes: 'Antwort-Codes: Indikation ja = 708538000 Procedure indicated, nein = 428119001 Procedure not
+    indicated. Die geprüfte Maßnahme ist 1344958001 Radiotherapy for palliation of neoplasm (Prüfgegenstand,
+    z. B. in Observation.focus bzw. als Code einer geplanten Prozedur). Lokalisation (z. B. thorakal,
+    ossär) in Observation.bodySite, Datum der Prüfung in effectiveDateTime.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.bodySite; Observation.effectiveDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil. oBDS 3.1.0, MII KDS Onkologie 2026.0.3 und mCODE STU4 haben kein
+    Feld für eine geprüfte, aber nicht durchgeführte Indikation.
+instruction_de: Im Stadium IV des SCLC bei jeder Verlaufsuntersuchung sowie bei neuen Symptomen oder Befunden
+  dokumentieren, ob eine palliative Bestrahlung an „Orten der Not“ angezeigt ist; bei „ja“ die Lokalisation
+  angeben. Eine durchgeführte palliative Bestrahlung steht in radiotherapyCourse.
+care_process:
+  trigger: Verlaufskontrolle bzw. neue Symptome oder Befunde beim SCLC im Stadium IV
+  frequency_pattern: per-encounter
+  responsible_role: Onkolog:in bzw. Radioonkolog:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Empf. 9.32 (konsensbasiert, geprüft 2026, Starker Konsens)
+    locator: Kap. 9.6.3.4, S. 446
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Palliative Strahlentherapie
+  - kleinzelliges Lungenkarzinom
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat palliativeRadiotherapyIndicationReview,
+      Batch 7; Teile 03)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstellen, davon 1 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md
+issues:
+- 'Eher Prozessschritt als Angabe: Empf. 9.32 verlangt die Prüfung, nicht deren Dokumentation (Gegenprüfung
+  Teil 03). Denkbar als Punkt in structuredSurveillancePlan statt als eigenes Element.'
+- 'Phase: zugewiesen treatment; die Prüfung erfolgt im Verlauf unter bzw. nach Systemtherapie (fachlich
+  auch surveillance oder palliative denkbar).'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1

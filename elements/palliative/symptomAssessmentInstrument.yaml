@@ -1,5 +1,6 @@
 id: mihub.lung.palliative.symptomAssessmentInstrument.v0.1
 uuid: 4aa8311c-adfe-5514-afa6-a61e642b5b0c
+schema_version: '2.0'
 name: symptomAssessmentInstrument
 label_de: Symptomerfassungs-Instrument
 definition_de: Standardisiertes Instrument zur multidimensionalen Symptomerfassung in der Palliativversorgung
@@ -8,40 +9,106 @@ phase: palliative
 tumor_entity:
 - NSCLC
 - SCLC
+category: assessment
 datatype: CodeableConcept
 cardinality: 0..*
 value_set:
   binding_strength: example
-  standard_binding_status: no-standard-found
-  notes: Codes für deutsche Palliativ-Assessmentinstrumente (MIDOS2 — Klinik für Palliativmedizin TU Dresden;
-    ESAS-r). LOINC kennt einzelne Items von ESAS und IPOS sowie den Distress-Thermometer-Score, jedoch
-    nicht MIDOS2 oder ESAS-r als Instrumente. Die LOINC-/projekt-lokalen Codes sind hier gemischt; explizit
-    gekennzeichnet sind nur die nicht-standardisierten.
+  standard_binding_status: pending-mapping
+  notes: 'Instrumente gemäß S3-LL Palliativmedizin 3.0 Tab. 6 Zeile 1 (Auswahl, ''z.B.''): MIDOS 2 (deutsche
+    Version des ESAS; Stiel et al. 2010), ESAS/ESAS-r, IPOS/POS, Distress-Thermometer mit Problemliste.
+    MII TermServ (Stand 2026-10-14): ESAS = SNOMED CT 451021004 (assessment scale; kein eigenes Konzept
+    für ESAS-r), zusätzlich LOINC-Panel 112503-8 „Edmonton Symptom Assessment System [Edmonton Symptom
+    Assessment System]“ und Gesamtscore 112493-2 „Total score [Edmonton Symptom Assessment System]“; IPOS
+    = SNOMED CT 718975008/718973001 (Patientenversion 1 Woche/3 Tage), Staff-Versionen 718967002/718971004.
+    Für MIDOS 2, POS und IPOS per Textsuche kein LOINC-Code; für MIDOS 2 und die Original-POS kein SNOMED-CT-Code
+    – lokaler Platzhalter MIDOS2, Mapping offen. NCCN Distress-Thermometer: weder LOINC noch SNOMED CT
+    (siehe distressThermometerScore). POS und Distress-Thermometer als Text angeben, bis Codes festgelegt
+    sind (Issue #23).'
   codings:
   - system: local-no-standard-binding
     code: MIDOS2
     display: Minimales Dokumentationssystem 2
-  - system: local-no-standard-binding
-    code: ESAS-r
-    display: Edmonton Symptom Assessment System - Revised
-  - system: loinc
-    code: 89200-0
-    display: IPOS Integrated Palliative Care Outcome Scale
-  - system: loinc
-    code: 63994-4
-    display: NCCN Distress Thermometer
+    role: value
+  - system: snomed-ct
+    code: '718975008'
+    display: Integrated Palliative care Outcome Scale Patient Version (1 week recall period)
+    role: value
+  - system: snomed-ct
+    code: '451021004'
+    display: Edmonton Symptom Assessment System
+    role: value
+  - system: snomed-ct
+    code: '718973001'
+    display: Integrated Palliative care Outcome Scale Patient Version (3 day recall period)
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-questionnaire-response
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.questionnaire (Canonical des Instruments)
+  notes: 'MII KDS PRO 2026.7.0 (MII_PR_PRO_QuestionnaireResponse, Basis SDC 3.0.0). Das Instrument ergibt
+    sich aus QuestionnaireResponse.questionnaire. Nur für MIDOS2 gibt es einen MII-Fragebogen: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/Questionnaire/mii-qst-pro-midos-midos2
+    (status draft; 11 Symptom-Items vierstufig, Wohlbefinden, Freitext) mit Questionnaire.code midos-midos2
+    aus https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/CodeSystem/mii-cs-pro-questionnaire-catalogue.
+    Dieser Katalogcode kann den projekt-lokalen Platzhalter MIDOS2 ergänzen. Für ESAS/ESAS-r, IPOS/POS
+    und das Distress-Thermometer enthält der Katalog (26 Codes) keinen Eintrag; dafür wären eigene Questionnaire-Ressourcen
+    nötig. Der Ballot 2027.0.0-ballot.2 ergänzt den Score-Code midos2-symptom-sum.'
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKFormularDaten
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.questionnaire
+  notes: ISiK Stufe 6 (de.gematik.isik 6.0.0). Generisches Profil für ausgefüllte Formulare im Krankenhaus-Primärsystem;
+    questionnaire 1..1, subject 1..1, authored 1..1. Das zugehörige Formular folgt https://gematik.de/fhir/isik/StructureDefinition/ISiKFormularDefinition.
+    ISiK definiert keine Palliativ-Instrumente.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.questionnaire; alternativ Observation.method an den abgeleiteten Score-
+    bzw. Symptom-Observations
+  notes: 'FHIR R4 (4.0.1). Die SNOMED-Codes des Elements (451021004 ESAS, 718975008 und 718973001 IPOS)
+    sind Assessment-scale-Konzepte und eignen sich als Questionnaire.code bzw. Observation.method. Näherung
+    in Abrechnungsdaten: OPS 1-774 Standardisiertes palliativmedizinisches Basisassessment (PBA) und 1-773
+    Multidimensionales palliativmedizinisches Screening und Minimalassessment (Kurzform des Basisassessments)
+    zeigen, dass standardisiert erhoben wurde, nicht mit welchem Instrument (OPS 2027, Stand 16.10.2026).'
 care_process:
-  trigger: Aufnahme + regelmäßig
-  frequency_pattern: Q1W in SPV; per-encounter in APV
-  responsible_role: Palliativ-Team
+  trigger: bei Aufnahme/zu Beginn der Versorgung, wiederholt im Verlauf und bei Änderung der klinischen
+    Situation
+  frequency:
+    patterns:
+    - scheduled
+    - per-event
+    schedules:
+    - condition: MIDOS, stationär
+      intervals:
+      - every: P1D
+      notes: 1–2× täglich
+    - condition: IPOS
+      intervals:
+      - every: P1W
+      notes: 'Beispiel: wöchentlich'
+    notes: regelmäßig und bei klinischer Veränderung; Intervall abhängig vom Instrument
+  responsible_roles:
+  - treatment-team
+  - patient
+  role_notes: 'Behandlungsteam: Primärbehandelnde bzw. Onkologie, APV-Behandelnde mit palliativmedizinischer
+    Zusatzqualifikation, in der SPV das Palliativ-Team; Patient:in: Selbsteinschätzung, bevorzugt per
+    PROM'
 evidence:
   guideline_references:
-  - source: S3-LL Palliativmedizin
-    version: 3.01 (Konsultationsfassung 03/2026)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
-    section: Tab. 6 Probleme/Bedürfnisse Patient:in
-    recommendation_grade: A
-    evidence_level: n/a
+  - source: s3-palliativmedizin-3.0
+    section: 'Kap. 5.2, Empf. 5.1 (geprüft 2026: Bedürfnisse/Belastungen wiederholt und bei Änderung der
+      klinischen Situation erfassen) und Empf. 5.2 (geprüft 2026: validierte multidimensionale Erfassungsinstrumente);
+      Tab. 6 Zeile 1 (MIDOS 2, ESAS/ESAS-r, IPOS/POS, Distress-Thermometer)'
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 5.2, Empf. 5.2 (S. 52); Tab. 6 Zeile 1 (S. 56)
+  - source: s3-lungenkarzinom-5.1
+    section: 'Statement 8.6 (EK, modifiziert 2026: standardisiertes Symptomassessment regelmäßig neben
+      frühzeitiger Palliativberatung)'
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 8.2, Statement 8.6 (S. 203)
 iso13972_metadata:
   type: observation
   keywords:
@@ -50,15 +117,76 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    date: '2026-05-04'
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.1.1
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Hinweis zur Angabe von POS und Distress-Thermometer als Text (Issue #23)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 9 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: keine Änderung nötig
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 1 LOCAL, 3 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 2/2 Zitate gefunden
+  - run: 2026-11-28-06a-mappings-palliativ
+    scope: standard_mappings
+    result: 3 ergänzt
+  - run: 2026-12-20-audit-log-21
+    scope: value_set.notes
+    result: Hinweis ergänzt
+  - run: 2026-12-20-audit-log-22
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)

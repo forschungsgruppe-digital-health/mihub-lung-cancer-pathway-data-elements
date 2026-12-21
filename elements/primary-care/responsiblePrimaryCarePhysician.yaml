@@ -1,0 +1,149 @@
+id: mihub.lung.primarycare.responsiblePrimaryCarePhysician.v0.1
+uuid: b46dcf5f-376b-5062-a512-324a3f019bb4
+schema_version: '2.0'
+name: responsiblePrimaryCarePhysician
+label_de: Zuständige Hausarztpraxis
+definition_de: Zuständige Hausärzt:in / Hausarztpraxis als koordinierende Stelle (Gatekeeper-Funktion,
+  bei der die Fäden zusammenlaufen; zuständig für Sorgen, Nöte und Probleme).
+phase: primarycare
+tumor_entity:
+- NSCLC
+- SCLC
+category: administrativ
+datatype: Reference
+cardinality: 0..1
+reference_targets:
+- Practitioner
+- PractitionerRole
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '446050000'
+    display: Primary care physician
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-person/StructureDefinition/Patient
+  resource: Patient
+  path: Patient.generalPractitioner
+  notes: MII KDS Person, seit 2026 im Paket de.medizininformatikinitiative.kerndatensatz.base (2026.0.1;
+    letzte Einzelversion person 2025.0.1). Patient.generalPractitioner ist im MII-Profil nicht ausgeprägt
+    (kein Must-Support); Pfad aus dem FHIR-Basistyp.
+instruction_de: Führendes Element für die zuständige Hausarztpraxis; Kontaktdaten stehen in coTreatingProviderContact.
+care_process:
+  trigger: Aufnahme; Wechsel der Hausarztpraxis
+  frequency:
+    patterns:
+    - once
+    notes: Aktualisierung bei Bedarf
+  responsible_roles:
+  - gp
+  - oncologist
+  data_flows:
+  - system: kis
+    actor_roles:
+    - oncologist
+    usage_type: capture
+    sector: stationaer
+  - system: pvs
+    actor_roles:
+    - gp
+    usage_type: read
+    sector: ambulant
+  - system: pvs
+    actor_roles:
+    - gp
+    usage_type: capture
+    sector: ambulant
+  - system: epa
+    actor_roles:
+    - patient
+    usage_type: read
+    sector: sektorenuebergreifend
+evidence:
+  guideline_references:
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
+    section: DE-025 hausärztliche Versorgung (Gatekeeper-Funktion)
+    locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-025
+    quote: hausärztliche Versorgung … Gatekeeper Funktion, Fäden laufen zusammen bei HÄ, Zuständig für
+      Sorgen, Nöte und Probleme
+    accessed: '2026-10-15'
+  - source: ocp-lung-2
+    section: Step 3.4.5 Responsibilities of individual team members (Rollen der Hausärzt:in inkl. coordination
+      and continuity of care, S. 30); Step 3.6.4 Communication with patients, carers and families (regular
+      or preferred general practitioner feststellen, S. 33)
+    accessed: '2026-10-15'
+    locator: Step 3.4.5, S. 30; Step 3.6.4, S. 33
+iso13972_metadata:
+  type: social
+  keywords:
+  - Lungenkarzinom
+  - primarycare
+  authors:
+  - Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: expert-erhebung
+    description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-025; Wortlaut
+      der Mappe in evidence (quote/locator)
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.4; docs/reviews/2026-10-13-erhebungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Hinweis zum führenden Element (instruction_de) und Datenfluss PVS/Hausärzt:in
+        (capture) ergänzt'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 2 Änderungen übernommen, 1 Vorschlag verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: keine Änderung nötig
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 1 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 2/2 Zitate gefunden
+  - run: 2026-11-28-06c-mappings-nachsorge
+    scope: standard_mappings
+    result: 1 Versionsangabe ergänzt, 1 Hinweis zum Profil ergänzt (derselbe Eintrag)
+  - run: 2026-12-20-audit-log-21
+    scope: instruction_de, care_process.data_flows
+    result: Führungsregel gegenüber coTreatingProviderContact festgehalten; Erfassung in der Hausarztpraxis
+      ergänzt
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.primarycare.coTreatingProviderContact.v0.1

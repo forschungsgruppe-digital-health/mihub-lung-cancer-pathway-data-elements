@@ -1,0 +1,110 @@
+id: mihub.lung.palliative.painLocalisation.v0.1
+uuid: e4800b5d-d0c3-40e6-b3a1-2748e20b75b7
+name: painLocalisation
+label_de: Schmerzlokalisation und Ausbreitung
+definition_de: Ort der Schmerzen mit oder ohne Ausstrahlung, z. B. in einer Körperzeichnung dokumentiert.
+phase: palliative
+tumor_entity:
+- lung_cancer_any
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 38204-4
+    display: Pain primary location - Reported
+  - system: loinc
+    code: 38205-1
+    display: Pain radiation
+  - system: snomed-ct
+    code: '9972008'
+    display: Radiating pain
+  - system: snomed-ct
+    code: '123037004'
+    display: Body structure
+  notes: 'Observation.code: LOINC 38204-4 Pain primary location - Reported (Anat/Nom); Ausstrahlung LOINC
+    38205-1 Pain radiation bzw. Befund 9972008 Radiating pain. Werte: Körperregion aus der SNOMED-CT-Hierarchie
+    123037004 Body structure (Nachfahren; wie die MII-Bindung von Condition.bodySite). Kein Code für die
+    Körperzeichnung als Dokument. SNOMED CT International 20260701, LOINC 2.83, Suche am MII TermServ
+    2026-12-04.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code = LOINC 38204-4 „Pain primary location - Reported“; Observation.valueCodeableConcept
+    (Körperregion, Nachfahren von SNOMED 123037004); Observation.component (Ausstrahlung, code LOINC 38205-1
+    „Pain radiation“); Observation.derivedFrom -> Media bzw. DocumentReference (Körperzeichnung)
+  notes: FHIR R4 (4.0.1). Kein Ziel in oBDS 3.1.0, MII KDS Onkologie 2026.0.3 und mCODE STU4 (4.0.0).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
+  resource: Condition
+  path: Condition.bodySite.coding:snomed-ct
+  notes: 'MII KDS Diagnose (Basismodul 2026.0.1): bodySite.coding:snomed-ct ist REQUIRED an mii-vs-diagnose-bodystructure-snomed
+    (Nachfahren von 123037004) gebunden; gilt, wenn der Schmerz als Diagnose geführt wird (vgl. painType).'
+instruction_de: Bei der Schmerzerfassung jeden Schmerzort angeben (je Ort ein Eintrag) und vermerken,
+  ob der Schmerz ausstrahlt und wohin; eine Körperzeichnung kann als Anhang dienen.
+care_process:
+  trigger: Schmerzerfassung (Erstanamnese und bei Änderung)
+  frequency_pattern: ad-hoc
+  responsible_role: Palliativ-Team / Ärzt:in
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 10.2 Schmerzerfassung (Hintergrundtext)
+    locator: Hintergrund „Schmerzdiagnostik“, S. 186
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Tumorschmerz
+  - Schmerzlokalisation
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat painLocalisation, Batch 12; Teil 04
+      Nr. 26)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (LOINC 2.83, SNOMED CT International 20260701)
+      mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 4 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n8.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstelle, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- Nur Hintergrundtext (Teil 04); der Text davor (S. 185) nennt Schmerzanamnese und Untersuchung als Bestandteil
+  jeder Schmerzdiagnostik.
+- Granularität der Körperregionen (Werteliste) offen.
+- 'Verwandt: painType, painIntensityNrs (palliative).'

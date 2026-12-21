@@ -1,0 +1,173 @@
+id: mihub.lung.treatment.molecularTumorBoardPresentation.v0.1
+uuid: cf8b2ee7-0927-4c20-922c-8d2b19867ce0
+name: molecularTumorBoardPresentation
+label_de: Vorstellung im molekularen Tumorboard
+definition_de: Datum und Empfehlung einer Vorstellung im molekularen Tumorboard bei seltenen oder nicht
+  zugelassenen molekularen Konstellationen.
+phase: treatment
+tumor_entity:
+- NSCLC
+category: versorgungsplanung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '399414003'
+    display: Multidisciplinary care conference for cancer care planning
+  - system: loinc
+    code: 85231-9
+    display: Tumor Board Note
+  notes: 399414003 bezeichnet die Tumorkonferenz allgemein; ein Konzept für das molekulare Tumorboard
+    gibt es nicht (Suche „molecular tumour board“, „molecular tumor board“, „precision oncology“, „genomic
+    tumor board“ in der International Edition 20260701 und der Germany Edition 20261115, 2026-12-04).
+    LOINC 85231-9 Tumor Board Note ist der Dokumenttyp der Empfehlung. Die Empfehlung ist eine Komponente
+    des Elements (Text bzw. Verweis auf tumorBoardTherapyRecommendation; Entscheidung r1-8 a, 2026-12-04).
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.created (Datum); CarePlan.activity:extended (Empfehlung eines molekularen Tumorboards,
+    reference 1..1 auf RequestGroup, MedicationRequest oder ServiceRequest)
+  notes: MII KDS Onkologie 2026.0.3. Der Konferenztyp (category, required praeth/postop/postth/ther) kennzeichnet
+    das molekulare Tumorboard nicht. Das MII-Modul Molekulares Tumorboard liegt außerhalb der geprüften
+    Pakete und wurde nicht gelesen.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/medikationsempfehlung
+  resource: Task
+  path: Task (Medikationsempfehlung aus dem molekulargenetischen Befund)
+  notes: MII KDS Molekulargenetischer Befundbericht 2026.0.0 (MII_PR_MolGen_Medikationsempfehlung); nur
+    für die befundbasierte Medikationsempfehlung.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
+  resource: CarePlan
+  path: CarePlan.created; CarePlan.activity; CarePlan.note (Empfehlung als Text)
+  notes: FHIR R4 (4.0.1). Kein Ziel in oBDS 3.1.0 und mCODE STU4 (4.0.0).
+instruction_de: 'Datum der Vorstellung im molekularen Tumorboard und dessen Empfehlung (Text bzw. Verweis
+  auf die Therapieempfehlung) erfassen. Anlässe laut Quellen: EGFR-Exon-20-Insertion (Empf. 8.117), BRAF-Mutation
+  außerhalb V600 (Empf. 8.141), Resistenz unter ROS1-TKI (Empf. 8.138), Ergebnis einer Resistenzbiopsie
+  unter EGFR-TKI und atypische EGFR-Mutationen (Onkopedia) sowie weitere Treiber ohne Zulassung. Bei fortgeschrittener
+  Erkrankung nach leitliniengerechter Therapie sollte eine Vorstellung in einem Zentrum für Personalisierte
+  Medizin angestrebt werden; Voraussetzung ist ein Tumorkonferenzbeschluss des organspezifischen Zentrums
+  (DKG EB 1.2.12).'
+care_process:
+  trigger: Nachweis einer seltenen oder nicht zugelassenen molekularen Konstellation; Progress unter zielgerichteter
+    Therapie mit Resistenzbiopsie
+  frequency_pattern: ad-hoc
+  responsible_role: Molekulares Tumorboard / Zentrum für Personalisierte Medizin
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.6.4.1, Empf. 8.117 (geprüft 2026, Starker Konsens)
+    locator: S. 347
+    recommendation_grade: B
+    evidence_level: ⊕⊝⊝⊝
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.6.7, Empf. 8.141 (geprüft 2026, Konsens)
+    locator: S. 377
+    recommendation_grade: B
+    evidence_level: '3'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.6.6.2, Empf. 8.138 (geprüft 2026, Starker Konsens)
+    locator: S. 374
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.1.6.2.1.3.1 EGFR Mutationen del19 und L858R (Common Mutations) (Onkopedia ohne Empfehlungsgrad;
+      Wortlaut: „sollte“)'
+    locator: Absatz zum Progress unter TKI; Druckfassung S. 39
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.1.6.2.1.3.2 Atypische EGFR Mutationen (Uncommon Mutations, UC) (Onkopedia ohne Empfehlungsgrad;
+      Wortlaut: „sollten“)'
+    locator: erster Absatz; Druckfassung S. 40
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: 'Kap. 1.2.12 (Anforderung: „sollte“ / „soll“)'
+    locator: EB 1.2.12
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Molekulares Tumorboard
+  - Biomarker
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat molecularTumorBoardPresentation, Batch
+      1; Teile 02 Nr. 7, 05 Nr. 26, 07 Nr. 36)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Empfehlung als Komponente)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 2 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 6 Fundstellen, davon 6 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- Der oBDS-Typ der Tumorkonferenz (praeth, postop, postth, ther) kennt kein molekulares Tumorboard.
+- 'Codes offen: kein Standardcode für das molekulare Tumorboard; 399414003 ist allgemeiner.'
+- Das MII-Modul Molekulares Tumorboard wurde nicht gelesen (Teil 05); vor der Aufnahme prüfen.
+- 'DKG EB 1.2.12: laut FAQ müssen alle Kriterien erfüllt sein (Teil 07).'
+- 'Datentyp: Der Kandidat nennt dateTime + Text (Empfehlung). Die Empfehlung ist eine Komponente des Elements
+  (Text bzw. Verweis auf die kodierte Empfehlung in tumorBoardTherapyRecommendation; Entscheidung r1-8
+  a, 2026-12-04).'
+- 'BPMN: eigenes Modell molecular-tumor-board (nur Modell-Ebene geprüft).'
+- 'Sensible Daten (genetische Tumordaten in Anlass und Empfehlung): Nutzung und Weitergabe nur mit passender
+  Einwilligung bzw. Rechtsgrundlage; Zugriffsregeln vor der Aufnahme festlegen.'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.tumorBoardPresentation.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.driverAlterationFinding.v0.1

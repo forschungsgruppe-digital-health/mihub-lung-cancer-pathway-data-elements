@@ -1,0 +1,150 @@
+id: mihub.lung.palliative.malignantBowelObstruction.v0.1
+uuid: 44b52b63-0a59-46d1-8cba-7a5f3b37b14f
+name: malignantBowelObstruction
+label_de: Maligne intestinale Obstruktion (MIO)
+definition_de: Diagnose einer tumorbedingten Darmpassagestörung mit Angabe komplett oder inkomplett und
+  Höhe der Obstruktion; dazu der Verlauf der Leitsymptome unter Therapie.
+phase: palliative
+tumor_entity:
+- lung_cancer_any
+category: diagnose
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '81060008'
+    display: Intestinal obstruction
+  - system: snomed-ct
+    code: '766943002'
+    display: Complete obstruction of intestine
+  - system: snomed-ct
+    code: '16834011000119109'
+    display: Partial obstruction of intestine
+  - system: snomed-ct
+    code: '416605008'
+    display: Acquired obstruction of pylorus
+  - system: snomed-ct
+    code: '95532008'
+    display: Obstruction of duodenum
+  - system: snomed-ct
+    code: '281255004'
+    display: Small bowel obstruction
+  - system: snomed-ct
+    code: '281254000'
+    display: Large bowel obstruction
+  - system: icd-10-gm
+    code: K56.6
+    display: Sonstige und nicht näher bezeichnete intestinale Obstruktion
+  - system: icd-10-gm
+    code: K31.5
+    display: Duodenalverschluss
+  notes: 'Komplett = 766943002 Complete obstruction of intestine, inkomplett = 16834011000119109 Partial
+    obstruction of intestine; Höhe laut Tab. 37: Magenausgang = 416605008 Acquired obstruction of pylorus
+    (aktiv; 40313001 mit gleichem Namen ist inaktiv), Duodenum = 95532008 Obstruction of duodenum, Dünndarm
+    = 281255004, Kolon = 281254000; allgemein 81060008. 416605008 steht unter 244815007 Pyloric obstruction,
+    nicht unter 81060008. Ausmaß und Höhe zusammen gibt es nur für den Dünndarm (429196001, 16834071000119101);
+    sonst zwei Codings. Für die maligne Ursache kein Konzept (Suche „malignant bowel obstruction“, „obstruction
+    due to neoplasm“); sie ergibt sich aus der Verknüpfung mit der Tumordiagnose. ICD-10-GM 2026: K56.6
+    (Inklusiva u. a. obstruktiver Ileus o. n. A., Stenose und Striktur des Darmes), Duodenum K31.5 (Exklusivum
+    von K56); für den Magenausgang kein ICD-10-GM-Code im Entwurf. BfArM geprüft 2026-12-04. SNOMED CT
+    International 20260701, ICD-10-GM 2026 am MII TermServ.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
+  resource: Condition
+  path: Condition.code.coding:icd10-gm (K56.6 bzw. K31.5); Condition.code.coding:sct; Condition.extension:ReferenzPrimaerdiagnose
+    -> Tumordiagnose; Condition.bodySite.coding:snomed-ct (Höhe)
+  notes: MII KDS Diagnose (Basismodul 2026.0.1). Die SNOMED-Codes werden von 404684003 subsumiert (SNOMED
+    CT International 20260701); code.coding:sct ist 0..1, Ausmaß und Höhe daher präkoordiniert oder über
+    bodySite (Nachfahren von 123037004).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Condition
+  resource: Condition
+  path: Condition.code; Condition.bodySite (Höhe); Condition.evidence (Leitsymptome als Observation)
+  notes: FHIR R4 (4.0.1). Kein Ziel in oBDS 3.1.0, MII KDS Onkologie 2026.0.3 und mCODE STU4 (4.0.0).
+instruction_de: Bei tumorbedingter Darmobstruktion Ausmaß (komplett, inkomplett) und Höhe (Magenausgang/Duodenum,
+  Dünndarm, Kolon) kodieren und mit der Tumordiagnose verknüpfen. Die Leitsymptome (Übelkeit, Erbrechen,
+  Meteorismus, abdominelle Schmerzen, Stuhlverhalten) vor, während und nach der symptomatischen Therapie
+  nach dem Urteil der Patient:in wiederholt über die Symptom-Elemente erfassen (nauseaVomitingAssessment,
+  painIntensityNrs, constipationAssessment).
+constraints_de: Die Bildgebung (CT Abdomen und Becken, Empf. 15.3) ist nicht Teil des Elements.
+care_process:
+  trigger: Verdacht auf MIO; Verlauf vor, während und nach der symptomatischen Therapie
+  frequency_pattern: ad-hoc, wiederholt unter Therapie
+  responsible_role: Palliativ-Team / Gastroenterologie bzw. Viszeralchirurgie
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 15.2.1 Erfassung
+    locator: Empf. 15.1 (EK, modifiziert 2026, Starker Konsens), S. 326
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 15.1 Einleitung (Hintergrundtext)
+    locator: Definition und Tab. 37, S. 322–325
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Darmobstruktion
+  - Ileus
+  - Palliativversorgung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat malignantBowelObstruction, Batch 12;
+      Teil 04 Nr. 34)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Fundstelle Empf. 15.3 in issues verschoben)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, ICD-10-GM
+      2026) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 9 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n8.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 3 Fundstellen, davon 0 mit wörtlichem Zitat; nach der Gesamtprüfung 2 (Empf. 15.3 in issues
+      verschoben)
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- Für Lungenkrebs selten relevant (Einschätzung der KI, steht so nicht in der Quelle; Teil 04).
+- Die Soll-Empfehlung 15.1 betrifft die Symptome; sie sind über nauseaVomitingAssessment (Entwurf dieser
+  Gruppe) und painIntensityNrs teils abgedeckt (Teil 04).
+- Code offen für die maligne Ursache (siehe value_set.notes).
+- 'Fundstelle ohne umgesetzte Angabe, nach der Regel zu Fundstellen der Gesamtprüfung vom 2026-12-04 aus
+  evidence hierher verschoben: S3-LL Palliativmedizin 3.0, Kap. 15.2.2 Diagnostik, Empf. 15.3 (EK, geprüft
+  2026, Starker Konsens), S. 327 (CT von Abdomen und Becken, wenn Operation, Systemtherapie oder Intervention
+  erwogen werden); die Bildgebung ist nicht Teil des Elements.'

@@ -1,0 +1,150 @@
+id: mihub.lung.treatment.certifiedCentreCare.v0.1
+uuid: 6eb6ad14-50da-4035-adab-bed42fc2fe90
+name: certifiedCentreCare
+label_de: Behandlung in einem zertifizierten Zentrum / interdisziplinären Betreuungskonzept
+definition_de: Angabe, ob die Patient:in in einem zertifizierten Krebszentrum oder einem anderen interdisziplinären
+  Betreuungskonzept behandelt wird, mit Verweis auf die Einrichtung, und ob der Fall für die Zertifizierung
+  als Zentrumsfall bzw. Primärfall zählt.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: versorgungskontext
+datatype: CodeableConcept
+cardinality: 0..1
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  codings:
+  - system: local-no-standard-binding
+    code: centre-case-primary-case
+    display: Zentrumsfall/Primärfall
+  - system: local-no-standard-binding
+    code: centre-case-not-primary-case
+    display: Zentrumsfall/kein Primärfall
+  - system: local-no-standard-binding
+    code: not-centre-case
+    display: nicht Zentrumsfall
+  notes: 'Die drei Werte entsprechen oBDS 3.1.0 Zertifizierung_Typ (1 Zentrumsfall/Primärfall, 2 Zentrumsfall/kein
+    Primärfall, 3 nicht Zentrumsfall). Das oBDS-Codesystem führt der Katalog nicht (scripts/_codesystems.py),
+    MII KDS Onkologie 2026.0.3 hat dafür weder Profil noch CodeSystem. Suche am MII TermServ (SNOMED CT
+    International 20260701, 2026-12-04) nach „cancer centre“, „cancer center“, „oncology centre“, „certified“,
+    „accredited“ und „comprehensive cancer“: kein passendes Konzept; 48120004 Cancer hospital (environment)
+    bezeichnet einen Krankenhaustyp, nicht das zertifizierte Zentrum oder den Zentrumsfall. Die Einrichtung
+    (zertifiziertes Krebszentrum oder sonstiges interdisziplinäres Zentrum) wird als Verweis auf die Organisation
+    erfasst, nicht kodiert; sie ist eine Komponente des Elements (Entscheidung r1-8 a, 2026-12-04).'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Meldung (Zertifizierung_Typ)
+  path: oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/Zertifizierung (Feld 2.1 laut Feldliste 2021)
+  notes: Optional (0..1); Werte 1 Zentrumsfall/Primärfall, 2 Zentrumsfall/kein Primärfall, 3 nicht Zentrumsfall.
+    Laut Annotation im XSD meist in Diagnose- oder Verlaufsmeldungen. XSD 3.1.0 vom 14.10.2026.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/EpisodeOfCare
+  resource: EpisodeOfCare
+  path: EpisodeOfCare.type (Zentrumsfall-Status); EpisodeOfCare.managingOrganization (Zentrum)
+  notes: FHIR R4 (4.0.1), ohne Profil. Kein Ziel in MII KDS Onkologie 2026.0.3 und mCODE STU4 (4.0.0)
+    gefunden.
+instruction_de: 'Bei Diagnosestellung bzw. erster Vorstellung im Zentrum erfassen, ob der Fall als Zentrumsfall
+  gilt und ob er als Primärfall zählt. Primärfall nach DKG-Erhebungsbogen EB 1.2.1.a: neu diagnostizierter
+  Lungenkrebs, im Zentrum bzw. in der Tumorkonferenz vorgestellt, wesentliche Teile der Therapie dort
+  erhalten. Zählzeitpunkt: Datum der pathologischen Diagnosesicherung, bei Fällen ohne Sicherung das Datum
+  der Tumorkonferenz. Die behandelnde Einrichtung als Verweis auf die Organisation angeben.'
+constraints_de: Ausnahmen ohne pathologische Sicherung sowie die Zählung synchroner und metachroner Zweitkarzinome
+  regelt EB 1.2.1.a.
+care_process:
+  trigger: Diagnosestellung bzw. erste Vorstellung im Zentrum; Aktualisierung bei Wechsel der Einrichtung
+  frequency_pattern: once
+  responsible_role: Tumordokumentation / Zentrumskoordination
+  data_flows:
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: false
+    notes: oBDS-Meldung, Element Zertifizierung (optional)
+evidence:
+  guideline_references:
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Basisdaten Lunge, Kennzahl 1a (Kennzahl, Zähler/Nenner)
+    locator: Tabellenblatt Basisdaten_Lunge und KB_Lunge, KN 1a
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: Kap. 1.2.1.a (Definition im Erhebungsbogen, keine Dokumentationspflicht)
+    locator: EB 1.2.1.a
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Empf. 8.76 (konsensbasiert, geprüft 2026, Konsens)
+    locator: Kap. 8.6.1, S. 287
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste, Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: 'Feld 2.1 Zertifizierung (optionales Feld; XML-Schema 3.1.0: 0..1)'
+    locator: Feldseite feld/327
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Zertifizierung
+  - Primärfall
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat certifiedCentreCare, Batch 1; Teile
+      03 Nr. 55, 07 Nr. 3)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Einrichtung als Komponente)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 4 Fundstellen, davon 4 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md; docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'Datentyp: Der Kandidat nennt Reference (Einrichtung). Der Entwurf führt den Zentrumsfall-Status kodiert,
+  weil die DKG-Kennzahl 1a darauf beruht; die Einrichtung ist eine Komponente des Elements (EpisodeOfCare.managingOrganization;
+  Entscheidung r1-8 a, 2026-12-04).'
+- Zusammengelegt mit centreCaseStatus (Teil 07 Nr. 3). Laut Gegenprüfung 00 beschreibt der Name centreCaseStatus
+  den Inhalt genauer; Umbenennung zu entscheiden.
+- Meldeanlässe nach Landesrecht; geprüft nur Sachsen (SächsKRegG).
+- 'Codes offen: kein Standardcode für Zentrumsfall/Primärfall; projekt-lokale Codes nach oBDS Zertifizierung_Typ.'
+- 'Verwandt: coTreatingProviderContact (primarycare).'
+related_elements: []

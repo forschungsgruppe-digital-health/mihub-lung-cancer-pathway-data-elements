@@ -1,0 +1,160 @@
+id: mihub.lung.treatment.antiemeticProphylaxis.v0.1
+uuid: f484c78e-af46-4dec-a726-69372b09c9af
+name: antiemeticProphylaxis
+label_de: Antiemetische Prophylaxe
+definition_de: Vor und nach einer medikamentösen Tumortherapie gegebene Medikamente zur Vorbeugung von
+  Übelkeit und Erbrechen, erfasst nach Substanzklasse.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: medikation
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '1373564001'
+    display: Administration of prophylactic antiemetic for chemotherapy-induced nausea and vomiting
+  - system: snomed-ct
+    code: '108417002'
+    display: 5-HT3 receptor antagonist-containing product
+  - system: snomed-ct
+    code: '409206005'
+    display: Neurokinin 1 receptor antagonist-containing product
+  - system: snomed-ct
+    code: '7561000'
+    display: Dexamethasone-containing product
+  - system: snomed-ct
+    code: '108441004'
+    display: Olanzapine-containing product
+  - system: atc
+    code: A04AA
+    display: Serotonin (5HT3) antagonists
+  - system: atc
+    code: A04AA55
+    display: palonosetron, combinations
+  - system: atc
+    code: A04AD12
+    display: aprepitant
+  - system: atc
+    code: A04AD14
+    display: rolapitant
+  - system: atc
+    code: H02AB02
+    display: dexamethasone
+  - system: atc
+    code: N05AH03
+    display: olanzapine
+  notes: 'Substanzklassen: 5-HT3-Rezeptorantagonist = SNOMED 108417002 bzw. ATC A04AA; NK1-Rezeptorantagonist
+    = 409206005; eine ATC-Gruppe für NK1-Rezeptorantagonisten gibt es nicht, deshalb die Wirkstoffe A04AD12
+    Aprepitant/Fosaprepitant und A04AD14 rolapitant; Netupitant und Fosnetupitant gibt es nur in Kombination
+    mit Palonosetron (A04AA55, zählt als 5-HT3- und NK1-Rezeptorantagonist). Die Gruppe A04AD „Andere
+    Antiemetika“ ist nicht übernommen, weil sie überwiegend andere Wirkstoffe enthält (u. a. Scopolamin,
+    Dronabinol) und den Zähler von QI 1 verfälschen würde. Dexamethason = 7561000 bzw. H02AB02; Olanzapin
+    = 108441004 bzw. N05AH03 (laut Quelle Off-Label). 1373564001 kodiert die Maßnahme (Prozedur), nicht
+    die Substanz. Die Phase (akut / verzögert, Tage 2–4) ist nicht kodiert; sie ergibt sich aus dem Gabezeitpunkt
+    relativ zur Tumortherapie. SNOMED CT International 20260701 und ATC 2026 am MII TermServ (2026-12-04).'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationAdministration
+  resource: MedicationAdministration
+  path: MedicationAdministration.medication[x]:medicationCodeableConcept.coding:atcClassDe; MedicationAdministration.effective[x];
+    MedicationAdministration.reasonCode
+  notes: MII KDS Medikation 2026.0.0 (MII_PR_Medikation_MedicationAdministration). coding:atcClassDe ist
+    required an mii-vs-medikation-atc gebunden; die Substanzklasse steht als ATC-Code, der Gabezeitpunkt
+    in effective[x] (Pflicht), der Anlass (Prophylaxe bei Tumortherapie) in reasonCode (example-Binding).
+    Für die verordnete Prophylaxe der verzögerten Phase alternativ MII_PR_Medikation_MedicationRequest.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/MedicationAdministration
+  resource: MedicationAdministration
+  path: MedicationAdministration.medicationCodeableConcept; MedicationAdministration.effective[x]
+  notes: FHIR R4 (4.0.1), ohne Profil. Kein Feld im oBDS 3.1.0 (das Modul Systemische Therapie führt keine
+    Supportivmedikation) und kein passendes Profil in MII KDS Onkologie 2026.0.3; mCODE STU4 CancerRelatedMedicationAdministration
+    ist an RxNorm gebunden und für die Tumortherapie gedacht.
+instruction_de: Je Zyklus einer medikamentösen Tumortherapie die prophylaktisch gegebenen Antiemetika
+  nach Substanzklasse erfassen (5-HT3-Rezeptorantagonist, NK1-Rezeptorantagonist, Dexamethason, Olanzapin),
+  jeweils mit Gabezeitpunkt. Die Phase (akut am Tag der Therapie, verzögert an den Tagen 2–4) ergibt sich
+  aus dem Gabezeitpunkt. Für QI 1 der S3-LL Supportive Therapie zählt bei hoch emetogener Therapie die
+  Gabe eines 5-HT3-Rezeptorantagonisten, eines NK1-Rezeptorantagonisten und von Dexamethason vor der Tumortherapie.
+constraints_de: Nur prophylaktische Gabe im Zusammenhang mit der Tumortherapie. Olanzapin ist laut Quelle
+  Off-Label.
+care_process:
+  trigger: Vor jedem Zyklus einer medikamentösen Tumortherapie (akute Phase) und an den Folgetagen (verzögerte
+    Phase)
+  frequency_pattern: per-cycle
+  responsible_role: Onkolog:in / onkologische Pflege
+evidence:
+  guideline_references:
+  - source: andere
+    version: S3-LL Supportive Therapie bei onkologischen PatientInnen, Version 2.1 (Juni 2026, AWMF 032-054OL)
+    section: Empf. 5.4 (evidenzbasiert, modifiziert 2025, Starker Konsens)
+    locator: Kap. 5, S. 131
+    recommendation_grade: A
+    evidence_level: '1'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie
+    accessed: '2026-12-03'
+  - source: andere
+    version: S3-LL Supportive Therapie bei onkologischen PatientInnen, Version 2.1 (Juni 2026, AWMF 032-054OL)
+    section: QI 1 Antiemese bei hochemtogener Tumortherapie, Zähler (Referenz-Empf. 5.4 und 5.6) [Qualitätsindikator;
+      Grad und LoE der Referenz-Empfehlung laut Tab. 161]
+    locator: Kap. 15, Tab. 161, S. 814
+    recommendation_grade: A
+    evidence_level: '1'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: medication
+  keywords:
+  - Lungenkarzinom
+  - Supportivtherapie
+  - Antiemese
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat antiemeticProphylaxis, Batch 9; Teile
+      03 Nr. 35)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, ATC
+      2026 (BfArM)) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 11 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n7.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md
+issues:
+- Laut Quelle ist keiner der fünf QI der S3-LL Supportive Therapie mit dem onkologischen Basisdatensatz
+  berechenbar (S. 813, Stand 11/2025); der QI-Anteil selbst gehört in die Auswertungsschicht.
+- 'Verwandt: currentMedicationPlan (primarycare, hausärztliche Gesamtmedikation); Abgrenzung zu klären.'
+- Die Schreibweise „Rezeptroantagonisten“ im Zitat steht so in der Quelle.
+- 'Codes: Für NK1-Rezeptorantagonisten gibt es keine eigene ATC-Gruppe; der Entwurf führt die Wirkstoffe
+  (A04AD12, A04AD14, Kombination A04AA55). Neue NK1-Wirkstoffe müssen ergänzt werden.'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.emetogenicRiskLevel.v0.1

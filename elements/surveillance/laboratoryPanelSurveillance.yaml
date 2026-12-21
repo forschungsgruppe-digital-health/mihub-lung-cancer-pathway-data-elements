@@ -1,0 +1,211 @@
+id: mihub.lung.surveillance.laboratoryPanelSurveillance.v0.1
+uuid: 189d618b-fd56-5cae-8a3b-3b04bfb8ad39
+schema_version: '2.0'
+name: laboratoryPanelSurveillance
+label_de: Basislabor unter Systemtherapie
+definition_de: Symptom- und therapieorientiertes Basislabor unter Systemtherapie im Stadium IV (Blutbild,
+  Elektrolyte, Nierenparameter, Leberparameter, LDH, Gerinnung; Zusammensetzung gemäß Onkopedia NSCLC
+  Tab. 2, auf die Kap. 6.1.6.2 für das Stadium IVB verweist). Zeitpunkt und Frequenz sind in der S3-LL
+  Lungenkarzinom und in Onkopedia NSCLC/SCLC für die Verlaufsbeobachtung unter Systemtherapie nicht festgelegt;
+  in der Praxis meist vor jedem Therapiezyklus bzw. bei jeder Verlaufskontrolle (Praxisableitung, nicht
+  leitlinienbelegt). Kein Nachsorge-Standard nach kurativer Therapie.
+phase: surveillance
+tumor_entity:
+- NSCLC
+- SCLC
+category: laborbefund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '15220000'
+    display: Laboratory test
+    role: concept
+  - system: loinc
+    code: 11502-2
+    display: Laboratory report
+    role: document-class
+  - system: kdl
+    code: LB120107
+    role: document-class
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/DiagnosticReportLab
+  resource: DiagnosticReport
+  path: DiagnosticReport.code; DiagnosticReport.result
+  notes: 'MII KDS Laborbefund 2026.0.3 (MII_PR_Labor_Laborbefund). Das Basislabor-Panel ist ein Befund,
+    kein Einzelwert: DiagnosticReport.code.coding:loinc-labReport = LOINC 11502-2 „Laboratory report“
+    (Pattern, 1..1), category:lab-category = LOINC 26436-6 „Laboratory studies (set)“ + v2-0074 LAB. Die
+    Einzelparameter (Blutbild, Elektrolyte, Nieren- und Leberwerte, LDH, Gerinnung) über DiagnosticReport.result
+    (1..*) als ObservationLab (https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ObservationLab)
+    mit Analyt-LOINC in Observation.code; die Anforderung über DiagnosticReport.basedOn (1..*) als ServiceRequestLab
+    (https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ServiceRequestLab).'
+constraints_de: Beim SCLC ist die Zusammensetzung aus Onkopedia NSCLC Tab. 2 übertragen; Onkopedia SCLC
+  nennt kein eigenes Verlaufslabor. Harnsäure und NSE ± CEA aus Onkopedia SCLC Tab. 2 gehören zur Erstdiagnostik
+  (Entwurf baselineLaboratoryPanel); Tumormarker sind kein Routinelabor (S3 Kap. 6.2, S. 113).
+care_process:
+  trigger: symptom-/therapieorientiert, vor jedem Therapiezyklus bzw. bei jeder Verlaufskontrolle
+  frequency:
+    patterns:
+    - per-cycle
+  responsible_roles:
+  - oncologist
+  data_flows:
+  - system: lis-patho
+    actor_roles:
+    - laboratory
+    usage_type: capture
+    sector: stationaer
+  - system: kis
+    actor_roles:
+    - oncologist
+    usage_type: read
+    sector: stationaer
+evidence:
+  guideline_references:
+  - source: onkopedia-nsclc-2025-04
+    section: Kap. 6.1.6.2 (symptom- und therapieorientierte Diagnostik, Verweis auf Tab. 2); Tab. 2 (Kap.
+      5.2.1)
+    accessed: '2026-10-15'
+    locator: Kap. 6.1.6.2 Stadium IVB mit multiplen Metastasen; Tab. 2 (Kap. 5.2.1 Erstdiagnose)
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 5.2.1, Tab. 2 (Diagnostik bei Lungentumorverdacht; nur Erstdiagnostik, kein Verlaufslabor):
+      Labor zusätzlich mit Harnsäure und NSE ± CEA'
+    accessed: '2026-12-20'
+    locator: Kap. 5.2.1 Erstdiagnose, Tab. 2
+  - source: s3-lungenkarzinom-5.1
+    section: 'Empf. 16.9 (EK: Nebenwirkungen unter Systemtherapie evaluieren)'
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 16.4, Empf. 16.9 (EK, geprüft 2026), S. 499
+  - source: s3-supportive-2.1
+    section: 'Empf. 13.3 (B, LoE 5, neu 2025, Starker Konsens) mit Tab. 99 Diagnostik im Verlauf einer
+      ICI-basierten Therapie: vor jeder Verabreichung Blutbild, Elektrolyte und Blutglukose, Kreatinin/GFR,
+      Bilirubin, AST, ALT, γGT, AP, CRP, CK und hochsensitives Troponin; vor jeder 2. Verabreichung TSH
+      und fT4'
+    recommendation_grade: B
+    evidence_level:
+      value: '5'
+      scale: oxford-2011
+    accessed: '2026-11-25'
+    locator: Kap. 13.1.1.2, Empf. 13.3 (B, LoE 5, neu 2025), S. 629; Tab. 99, S. 630
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.2 Anamnese, klinische Untersuchung, Laboruntersuchungen (Hintergrundtext, ohne Empfehlungsgrad):
+      routinemäßige Bestimmung von Tumormarkern auch in der Rezidivdiagnostik nicht empfohlen'
+    accessed: '2026-12-20'
+    locator: Kap. 6.2 (Hintergrundtext), S. 113
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - surveillance
+  authors:
+  - MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: leitlinien-abgleich
+    description: Ergänzt, um eine Abdeckungslücke aus dem Leitlinien-Abgleich (S3-LL Lungenkarzinom 5.1,
+      Onkopedia NSCLC 04/2025, SCLC 08/2026) zu schließen
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.2, §13.5; docs/reviews/2026-10-13-leitlinien-abgleich/
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-25'
+      change: 'Abgleich: Quelle ergänzt: S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1
+        – Kap. 13.1.1.2, Empf. 13.3 (B, LoE 5, neu 2025), S. 629; Tab. 99, S. 630; offener Punkt: ICI-Labormonitoring
+        nach S3-LL Supportive Therapie Tab. 99'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: offener Punkt zu den Codings neu gefasst (Mapping auf DiagnosticReport ist
+        umgesetzt); constraints_de zur Übertragung auf das SCLC; Fundstelle Onkopedia SCLC Tab. 2 (Erstdiagnostik);
+        Fundstelle S3 Kap. 6.2 ergänzt (Beleg für constraints_de)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 4 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
+      docs/audit-log.md §32; docs/audit-log.md §33
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 2 Änderungen übernommen, 2 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: 1 Mapping-Operation
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 3 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 2/2 Zitate gefunden
+  - run: 2026-11-25-audit-log-16
+    scope: evidence, value_set, standard_mappings, issues (soweit geändert)
+    result: 2 Änderung(en) übernommen
+    notes: neue Zitate maschinell gegen die Quelltexte geprüft (scripts/verify-quotes.py)
+  - run: 2026-12-20-audit-log-21
+    scope: issues, constraints_de, evidence.guideline_references
+    result: 1 offener Punkt neu gefasst, Einschränkung ergänzt, 1 Fundstelle mit wörtlichem Zitat; Fundstelle
+      ergänzt
+  - run: 2026-12-20-audit-log-22
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 4 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Onkopedia nennt unter Therapie keine Laborfrequenz; „per-cycle“ ist eine Praxisableitung (UNSICHER).
+- id: I2
+  type: terminology
+  status: open
+  text: 'Codings mit gemischten Achsen: 15220000 (Prozedur), LOINC 11502-2 „Laboratory report“ (Berichtstyp,
+    passt zu DiagnosticReport.code) und KDL LB120107 (Dokumentklasse, siehe Issue #20). Zu prüfen: panel-
+    bzw. analytspezifische LOINC-Codes für die Einzelwerte in DiagnosticReport.result (58410-2 „CBC panel
+    - Blood by Automated count“, 24326-1 „Electrolytes 1998 panel - Serum or Plasma“; 34714-6 „INR in
+    Blood by Coagulation assay“ und 3173-2 „aPTT in Blood by Coagulation assay“ bezeichnen Vollblut, Plasma-Codes
+    prüfen; LDH 2532-0 „Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma“ ist DISCOURAGED).
+    Die US-Panels ''… 2000 panel'' (Renal/Hepatic) decken sich nicht 1:1 mit ''Nieren-/Leberparameter''.'
+  ref: '#20'
+- id: I3
+  type: modelling
+  status: open
+  text: 'Stand 2026-11-25: Für die Systemtherapie mit Immuncheckpoint-Inhibitoren legt die S3-LL Supportive
+    Therapie 2.1 (Empf. 13.3, B/LoE 5, Tab. 99) Zeitpunkt und Umfang fest: vor jeder Verabreichung Blutbild,
+    Elektrolyte und Blutglukose, Kreatinin/GFR, Bilirubin, AST, ALT, γGT, AP, CRP, CK und hochsensitives
+    Troponin, vor jeder 2. Verabreichung TSH und fT4. Die Aussage in definition_de („Zeitpunkt und Frequenz
+    … nicht festgelegt … nicht leitlinienbelegt“) gilt damit nur noch für andere Systemtherapien. Zu entscheiden:
+    definition_de um die ICI-spezifische Frequenz und die fehlenden Parameter (Blutglukose, CRP, CK, hs-Troponin,
+    TSH/fT4) ergänzen oder ein eigenes Element für das ICI-Monitoring führen.'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.surveillance.surveillanceVisit.v0.1

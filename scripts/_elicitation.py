@@ -14,8 +14,11 @@ nie auseinanderlaufen. Die Schema-Enums werden zur Laufzeit direkt aus
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
+
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = ROOT / "schemas" / "data-element.schema.json"
@@ -39,13 +42,14 @@ def load_schema_enums(schema_path: Path = SCHEMA_PATH) -> dict[str, list[str]]:
     gref = p["evidence"]["properties"]["guideline_references"]["items"]["properties"]
     return {
         "phase": p["phase"]["enum"],
+        "category": p["category"]["enum"],
         "tumor_entity": p["tumor_entity"]["items"]["enum"],
         "datatype": p["datatype"]["enum"],
         "binding_strength": p["value_set"]["properties"]["binding_strength"]["enum"],
         "standard_binding_status": p["value_set"]["properties"]["standard_binding_status"]["enum"],
         "standard": p["standard_mappings"]["items"]["properties"]["standard"]["enum"],
         "iso_type": p["iso13972_metadata"]["properties"]["type"]["enum"],
-        "guideline_source": gref["source"]["enum"],
+        "guideline_source": guideline_source_labels(),
         "recommendation_grade": gref["recommendation_grade"]["enum"],
         "df_system": cp["system"]["enum"],
         "df_usage_type": cp["usage_type"]["enum"],
@@ -57,10 +61,35 @@ def load_schema_enums(schema_path: Path = SCHEMA_PATH) -> dict[str, list[str]]:
 # Reihenfolge = Reihenfolge im Dropdown. Schlüssel = Anzeigetext, Wert = Schema-Code.
 
 PHASE_LAYMEN: dict[str, str] = {
+    "Krebsfrüherkennung / LDCT-Screening": "screening",
+    "Diagnostik und Staging": "diagnostics",
+    "Therapieplanung und Therapie (Tumorkonferenz, OP, Bestrahlung, Systemtherapie)": "treatment",
     "Onkologische Nachsorge (kurativ behandelt)": "followup",
     "Verlaufsbeobachtung / Surveillance (unter Systemtherapie)": "surveillance",
     "Palliativversorgung": "palliative",
+    "Hausärztliche Versorgung / sektorenübergreifende Basisdaten": "primarycare",
     "Andere / neue Phase (rechts benennen)": "other",
+}
+
+# Klinische Kategorie (optional; Sortier-/Review-Hilfe) — Anzeigetext -> Schema-Code (`category`).
+CATEGORY_LAYMEN: dict[str, str] = {
+    "Befund": "befund",
+    "Bildgebung": "bildgebung",
+    "Assessment": "assessment",
+    "Messwert": "messwert",
+    "Kontakt/Visite": "kontakt-visite",
+    "Versorgungsplanung": "versorgungsplanung",
+    "Mitbetreuung": "mitbetreuung",
+    "Prozedur": "prozedur",
+    "Diagnose": "diagnose",
+    "Sozialanamnese": "sozialanamnese",
+    "Dokument": "dokument",
+    "Laborbefund": "laborbefund",
+    "PROM (Selbsteinschätzung)": "prom",
+    "Medikation": "medikation",
+    "Versorgungskontext": "versorgungskontext",
+    "Stammdaten": "stammdaten",
+    "Administrativ": "administrativ",
 }
 
 DATATYPE_LAYMEN: dict[str, str] = {
@@ -72,7 +101,7 @@ DATATYPE_LAYMEN: dict[str, str] = {
     "Zeitraum (von–bis)": "Period",
     "Codierter Begriff aus Liste (SNOMED/ICD/LOINC)": "CodeableConcept",
     "Freitext (kurz)": "string",
-    "Freitext (lang)": "text",
+    "Freitext (lang)": "string",
     "Dosis/Menge mit Einheit (z. B. mg)": "Quantity",
     "Verweis auf Dokument/Befund": "Reference",
 }
@@ -132,15 +161,28 @@ UNIT_SUGGESTIONS: list[str] = [
     "mmHg", "µmol/L", "U/L", "Gy", "ng/mL",
 ]
 FREQUENCY_SUGGESTIONS: list[str] = [
-    "per-encounter", "ad-hoc", "einmalig", "weekly", "monthly",
-    "Q3M", "Q6M", "Q12M", "Q3M-Y1-Y2;Q6M-Y3-Y5",
+    "per-encounter", "ad-hoc", "once", "per-event", "ongoing",
+    "Q3M-Y1-Y2;Q6M-Y3-Y5",
 ]
-ROLE_SUGGESTIONS: list[str] = [
-    "Onkolog:in", "Hausärzt:in", "Pflegefachperson", "Palliativteam",
-    "Tumorboard / MDT", "Tumordokumentar:in", "Radiolog:in", "Patholog:in",
-    "Patient:in (Selbsteinschätzung)",
-]
-EVIDENCE_LEVELS: list[str] = ["1a", "1b", "2a", "2b", "3", "4", "n/a"]
+
+
+def _registry(name: str, key: str) -> list[dict]:
+    fp = ROOT / "registry" / name
+    return (yaml.safe_load(fp.read_text(encoding="utf-8")) or {}).get(key) or [] if fp.exists() else []
+
+
+def guideline_source_labels() -> list[str]:
+    """Kurznamen der Quellen aus registry/sources.yaml (ohne Dubletten) plus „andere“."""
+    labels: list[str] = []
+    for src in _registry("sources.yaml", "sources"):
+        if src.get("label") and src["label"] not in labels:
+            labels.append(src["label"])
+    return labels + ["andere"]
+
+
+# Rollen aus registry/roles.yaml (Schema 2.0); mehrere Rollen mit „ / “ trennen
+ROLE_SUGGESTIONS: list[str] = [r["label_de"] for r in _registry("roles.yaml", "roles")]
+EVIDENCE_LEVELS: list[str] = ["1", "2", "3", "4", "5", "1a", "1b", "2a", "2b"]
 
 # Dropdowns, die zusätzlich Freitext erlauben (Vorschlag statt Zwang).
 SUGGESTION_LISTS: set[str] = {
@@ -172,6 +214,7 @@ ELEMENT_COLUMNS: list[tuple[str, str, bool, str | None]] = [
     ("local_id", "lokale_ID*", True, None),
     ("label_de", "Bezeichnung_DE*", True, None),
     ("definition_de", "Klinische_Definition*", True, None),
+    ("category", "Kategorie", False, "category_laymen"),
     ("phase", "Versorgungsphase*", True, "phase"),
     ("phase_other", "Phase_falls_andere", False, None),
     ("tumor_entity", "Tumorentität", False, "tumor_entity_multi"),
@@ -219,21 +262,23 @@ HELP: dict[str, str] = {
                 "»Datennutzung« und »Codes«. Zeilen mit ID 'BEISPIEL' werden beim Import ignoriert.",
     "label_de": "Klinisch verständliche deutsche Kurzbezeichnung (z. B. 'Rauchstatus').",
     "definition_de": "Was genau wird gemessen/dokumentiert? 1–3 Sätze; Skala, Zeitraum, Ein-/Ausschluss.",
+    "category": "Optionale klinische Kategorie (Befund, Bildgebung, Assessment, …) — Sortier-/Review-Hilfe. "
+                "Aus der Liste wählen oder leer lassen.",
     "phase": "Versorgungsphase — aus der Liste wählen. 'Andere' → Spalte »Phase_falls_andere« nutzen.",
-    "tumor_entity": "NSCLC, SCLC, lung_cancer_any oder 'NSCLC,SCLC'. Vorschlag — Freitext erlaubt.",
+    "tumor_entity": "NSCLC, SCLC oder 'NSCLC,SCLC' (beide). Vorschlag — Freitext erlaubt.",
     "datatype": "Welcher Werttyp wird erfasst? Laienverständliche Auswahl; das MI-Team mappt auf FHIR-Typen.",
     "cardinality": "Wie oft pro Patient:in? Aus der Liste wählen.",
     "unit": "UCUM-Einheit, falls Zahl/Dosis (z. B. mg, mm, %). Vorschlag — Freitext erlaubt; sonst leer.",
     "trigger": "Wann/durch welches Ereignis wird erfasst? (z. B. 'bei jeder Vorstellung').",
-    "frequency_pattern": "Erhebungsfrequenz. Vorschlag — Freitext erlaubt (z. B. per-encounter, Q3M).",
-    "responsible_role": "Primär verantwortliche Rolle. Vorschlag — Freitext erlaubt. Mehrere Rollen/Systeme: Blatt »Datennutzung«.",
+    "frequency_pattern": "Erhebungsfrequenz. Vorschlag — Freitext erlaubt (z. B. per-encounter, Q3M-Y1-Y2;Q6M-Y3-Y5); das MI-Team strukturiert Zeitpläne.",
+    "responsible_role": "Verantwortliche Rolle(n), mehrere mit » / « trennen, primär verantwortliche zuerst. Vorschlag — Freitext erlaubt. Rollen je System: Blatt »Datennutzung«.",
     "binding_strength": "Nur falls codierter Begriff: Verbindlichkeit der Codeliste. Im Zweifel leer (MI-Team).",
     "standard_binding_status": "Status der Standard-Codierung. Im Zweifel leer lassen (MI-Team).",
     "standard_primary": "Primäres Ziel-Standard-Mapping (z. B. fhir-mii-kds, obds, kbv-mio). Optional; MI-Team ergänzt.",
     "guideline_source": "Belegende Leitlinie/Quelle — aus der Liste wählen (Pflicht).",
     "guideline_section": "Kapitel / Empfehlungs-Nr. / Tabelle in der Quelle (Pflicht).",
-    "recommendation_grade": "Empfehlungsgrad lt. Leitlinie (A/B/0/EK/Statement/n/a). Optional.",
-    "evidence_level": "Evidenzlevel (1a…4, n/a). Vorschlag — Freitext erlaubt. Optional.",
+    "recommendation_grade": "Empfehlungsgrad lt. Leitlinie (A/B/0/EK/Statement). Leer, wenn die Quelle keinen vergibt.",
+    "evidence_level": "Evidenzlevel wie in der Quelle (z. B. 1–5 oder 1a…2b). Vorschlag — Freitext erlaubt. Leer, wenn keines vergeben ist.",
     "notes": "Beziehungen zu anderen Elementen, Sensitivitäts-Hinweise, offene Fragen.",
     "contact": "Name + Klinik/Fachgesellschaft für Rückfragen. Optional.",
     "system": "WO wird das Datenelement genutzt (Systemklasse)? Aus der Liste wählen.",
@@ -250,10 +295,50 @@ HELP: dict[str, str] = {
 }
 
 
+def _norm_header(text: Any) -> str:
+    """Normalisiert einen Spaltenkopf für den Abgleich: Kleinschreibung, ohne '*', Leer-/Sonderzeichen."""
+    s = str(text or "").strip().lower().replace("*", "")
+    s = re.sub(r"\([^)]*\)", "", s)  # Klammerzusätze wie "(optional)" / "(zur_Orientierung)" ignorieren
+    s = s.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+    return "".join(ch for ch in s if ch.isalnum())
+
+
+def rows_by_header(ws, columns) -> list[dict]:
+    """Liest ein Tabellenblatt als Liste von Dicts {key: str}, Spalten **über die Kopfzeile** zugeordnet.
+
+    Robust gegen eingefügte, entfernte oder umsortierte Spalten (z. B. eine nachträglich ergänzte Spalte
+    »Kategorie«): Jeder bekannte Spaltenkopf aus `columns` wird in Zeile 1 gesucht (normalisiert, '*'-
+    Pflichtmarker ignoriert). Unbekannte Spalten werden ignoriert; fehlt ein bekannter Kopf, bleibt der
+    Wert leer. Nur wenn Zeile 1 gar keinen bekannten Kopf enthält, wird positional zugeordnet.
+    """
+    keys = [c[0] for c in columns]
+    header_cells = next(ws.iter_rows(min_row=1, max_row=1, values_only=True), ())
+    wanted = {_norm_header(c[1]): c[0] for c in columns}
+    index: dict[str, int] = {}
+    for i, h in enumerate(header_cells):
+        k = wanted.get(_norm_header(h))
+        if k and k not in index:
+            index[k] = i
+    if not index:  # kein bekannter Kopf -> positional (altes Verhalten)
+        index = {k: i for i, k in enumerate(keys)}
+    out = []
+    for row in ws.iter_rows(min_row=2, values_only=True):
+        if not any(v not in (None, "") for v in row):
+            continue
+        rec = {}
+        for k in keys:
+            i = index.get(k)
+            v = row[i] if i is not None and i < len(row) else None
+            rec[k] = str(v).strip() if v is not None else ""
+        out.append(rec)
+    return out
+
+
 def dropdown_lists(enums: dict[str, list[str]]) -> dict[str, list[str]]:
     """Anzeigewerte je Dropdown-Liste (für das 'Codelisten'-Blatt + Data-Validation)."""
     return {
         "phase": list(PHASE_LAYMEN.keys()),
+        "category_laymen": list(CATEGORY_LAYMEN.keys()),
         "tumor_entity_multi": list(enums["tumor_entity"]) + ["NSCLC,SCLC"],
         "datatype_laymen": list(DATATYPE_LAYMEN.keys()),
         "cardinality_laymen": list(CARDINALITY_LAYMEN.keys()),
@@ -279,6 +364,7 @@ EXAMPLE_ELEMENT: dict[str, str] = {
     "local_id": EXAMPLE_LOCAL_ID,
     "label_de": "Rauchstatus",
     "definition_de": "Aktueller Tabakkonsumstatus inkl. E-Zigarette und Passivrauchexposition.",
+    "category": "Sozialanamnese",
     "phase": "Onkologische Nachsorge (kurativ behandelt)",
     "phase_other": "",
     "tumor_entity": "NSCLC,SCLC",
@@ -294,7 +380,7 @@ EXAMPLE_ELEMENT: dict[str, str] = {
     "guideline_source": "S3-LL Lungenkarzinom",
     "guideline_section": "Empf. 16.3",
     "recommendation_grade": "B",
-    "evidence_level": "2b",
+    "evidence_level": "3",
     "notes": "BEISPIELZEILE — wird beim Import ignoriert; bitte überschreiben oder löschen.",
     "contact": "",
 }

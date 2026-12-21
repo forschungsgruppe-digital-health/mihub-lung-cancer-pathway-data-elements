@@ -1,25 +1,26 @@
 # MiHUB Patientenpfad — Methodik & Gap-Analyse
 
 > Begleitdokument zur strukturierten Erhebung von Datenelementen entlang des onkologischen Patientenpfads (Lungenkarzinom).
-> Stand 2026-05-04 · Status der initialen Befüllung: Author Draft v0.1 · Sprache Deutsch (Inhalte) / Englisch (Feldnamen).
+> Stand 2026-12-20 · alle Elemente `AuthorDraft` (Katalog 0.2.0-rc.1 in Vorbereitung) · Sprache Deutsch (Inhalte) / Englisch (Feldnamen).
 
 ## 1 Zweck
 
 Das Repository erhebt die Datenelemente, die im Verlauf des onkologischen Patientenpfads (Lungenkarzinom: NSCLC, SCLC) intersektoral dokumentiert und ausgetauscht werden müssen — über *alle* Versorgungsphasen hinweg (Prävention, Diagnostik, Staging, Therapie, Nachsorge, Surveillance, Palliativversorgung, Rehabilitation, Übergänge). Die Erhebung folgt einer expliziten Systematik der Medizininformatik, ist nachvollziehbar versionierbar und legt den Grundstein für das nachgelagerte vollständige Profile-Authoring (FHIR-IG, oBDS-Mapping, ePA-MIO etc.).
 
-Initial befüllt sind die drei Versorgungsphasen **Onkologische Nachsorge, Verlaufsbeobachtung/Surveillance, Palliativversorgung**. Weitere Phasen werden additiv ergänzt; das Schema bleibt dabei stabil.
+Befüllt sind die Versorgungsphasen **Onkologische Nachsorge, Verlaufsbeobachtung/Surveillance, Palliativversorgung** (initial, 2026-05) und **Hausärztliche Versorgung / sektorenübergreifende Basisdaten** (`primarycare`, seit 2026-10 aus der Erhebung Allgemeinmedizin/LoTeCaS-GP). Die Phasen **Krebsfrüherkennung / LDCT-Screening** (`screening`), **Diagnostik** (`diagnostics`) und **Therapie** (`treatment`) sind angelegt, noch ohne Elemente; für `screening` ist die Erhebung vorbereitet (Quellen-Dossier, vorbefüllte Mappe: [`docs/screening/`](screening/)), für `diagnostics` und `treatment` liegen nicht freigegebene Entwürfe vor (`docs/reviews/2026-12-03-quellen-extraktion/`). Weitere Phasen werden additiv ergänzt; das Schema bleibt dabei stabil.
 
 ## 2 Methodik der Datenerhebung
 
-Die Erhebung folgt einem **dreistufigen, iterativen Vorgehen je Versorgungsphase**:
+Die Erhebung folgt einem **vierstufigen, iterativen Vorgehen je Versorgungsphase**:
 
 1. **Standards-/Referenzarchitektur-Sichtung.** Sichten der einschlägigen Normen und Referenzarchitekturen mit dem Ziel, die Struktur (Header/Metadaten) für jedes Datenelement von etablierten internationalen Mustern abzuleiten — *nicht* eine eigene Vorlage zu erfinden.
 2. **Leitlinien-Auswertung.** Pro Phase werden die einschlägigen nationalen Leitlinien (S3-Leitlinien des Leitlinienprogramms Onkologie, AWMF-Leitlinien, Onkopedia-Leitlinien der DGHO) sowie ergänzend internationale Leitlinien (ESMO, ASCO, NCCN, OCP) und versorgungsforscherische Primärquellen ausgewertet.
 3. **Konsolidierung.** Ableitung der Datenelemente in YAML pro Element (Single Source of Truth), Aggregation als CSV-Data-Dictionary, lesbare Phasenübersicht in Markdown — alles aus dem YAML autogeneriert.
+4. **Terminologie-Verifikation.** Alle `value_set.codings[]` werden an zwei Terminologieservern geprüft, dem MII TermServ und seit 2026-12-20 zusätzlich tx.fhir.de (Querprüfung mit `scripts/verify-terminology.py`: `$lookup` je Coding; neue und Ersatzcodes per `$expand` recherchiert, zusätzlich an tx.fhir.org), Anzeigetexte auf die Server-Displays synchronisiert, nicht auffindbare Codes ersetzt oder als `pending-mapping` begründet. ICF führt der MII TermServ (BfArM-ICF 2005, unter `http://hl7.org/fhir/sid/icf`, ohne Anzeigetexte), nicht aber tx.fhir.de, ergänzend tx.fhir.org (ICF 2017a, englisch); MedDRA führt keiner der Server (als nicht verifizierbar vermerkt); ICD-O-3 führt vollständig nur der MII TermServ, die KDL 2026 nur tx.fhir.de (MII TermServ: KDL 2025).
 
 Validierung gegen JSON-Schema; Konsistenzprüfung CSV ↔ YAML automatisiert (CI).
 
-Ergänzend zum dreistufigen Vorgehen wird pro Datenelement eine **Re-Verifikation gegen die Primärquelle** durchgeführt (Belegtext mit Kapitel/Empfehlungs-Nr./Tabellenverweis).
+Ergänzend zum vierstufigen Vorgehen wird pro Datenelement eine **Re-Verifikation gegen die Primärquelle** durchgeführt (Belegtext mit Kapitel/Empfehlungs-Nr./Tabellenverweis).
 
 ## 3 Vorlagenstruktur — Herleitung aus Standards
 
@@ -31,15 +32,15 @@ Die Norm beschreibt **klinische Informationsmodelle (CIM)** als Bausteine semant
 | --- | --- |
 | §6.6.3 Data Element Name & Identifier | `name`, `id`, `uuid` |
 | §6.6.4 Data Element descriptions | `definition_de`, `instruction_de` |
-| §6.6.5 Semantic coding | `value_set.codings[]` |
+| §6.6.5 Semantic coding | `value_set.codings[]` mit `role` (concept, value, encounter-type, document-class, reason) |
 | §6.6.6 Datatype | `datatype` (mappt auf ISO 21090 / FHIR-Typen) |
-| §6.6.7 Value & §6.6.8 Value set expression | `value_set.uri`, `value_set.binding_strength` |
+| §6.6.7 Value & §6.6.8 Value set expression | `value_set.uri`, `value_set.binding_strength` (Wertebereich), `value_set.concept_binding_strength` (Code des Elements), `units[]` |
 | §6.6.9 Relationships | `related_elements[]` |
 | §6.9 Constraints | `constraints_de` |
 | §6.10 Instructions for use | `instruction_de` |
-| §6.11 Care process / dependence | `care_process.trigger`, `frequency_pattern`, `responsible_role` |
-| §6.12 Issues | `issues[]` |
-| §6.14 References & §6.5 Evidence base | `evidence.guideline_references[]` |
+| §6.11 Care process / dependence | `care_process.trigger`, `frequency` (Muster und Zeitpläne in ISO-8601-Dauern), `responsible_roles[]` (ids aus `registry/roles.yaml`), `pathway_refs[]` |
+| §6.12 Issues | `issues[]` (id, type, status, text, ref) |
+| §6.14 References & §6.5 Evidence base | `evidence.guideline_references[]` (source = id aus `registry/sources.yaml`, `evidence_level` mit Skala) |
 | Tab. 2 #1 Name | `label_de`, `label_en` |
 | Tab. 2 #2 Type | `iso13972_metadata.type` |
 | Tab. 2 #4 Keywords | `iso13972_metadata.keywords[]` |
@@ -57,8 +58,14 @@ Die Norm liefert die Anforderungen an Archetypen — insbesondere Versionsmanage
 
 - **Publikationsstatus-Lebenszyklus** (§6.2.6.1: *Test → In development → Release candidate → Definitive → Deprecated → Rejected*) als `iso13972_metadata.publication_status`.
 - **Identifikation** (§6.2.1.1: globally unique identifier) als `uuid`.
-- **Provenance** (§6.2.6.3–.6: Person + Behörde + Review-Datum) als `provenance.created_by` + `reviewers[]`.
-- **Beziehungen** (Spezialisierung, Vorgänger, Ersatz) als `related_elements[]` mit Relationen `specializes`, `supersedes`, `supersededBy`.
+- **Provenance** (§6.2.6.3–.6: Person + Behörde + Review-Datum) als `iso13972_metadata.authors[]` + `provenance.reviewers[]`, `provenance.history[]` (je Version die Änderungen) und `provenance.verification[]` (Prüfläufe aus `registry/verification-runs.yaml`).
+- **Beziehungen** als `related_elements[]` mit den Relationen `isPartOf`, `hasPart`, `specializes`, `generalizes`, `dependsOn`, `supersedes`, `supersededBy` (Regeln unten; Bedeutung von `dependsOn` offen, Issue #21).
+
+**Regel für Beziehungen** (seit 2026-12-20, Tiefenprüfung, `docs/audit-log.md` §21; löst die Festlegung in `audit-log.md` §4 ab, nach der Ergebnis-Elemente mit `specializes` an das prozedurale Element angebunden wurden):
+
+- **Teil-Ganzes** (`hasPart` / `isPartOf`) und **Ober-/Unterbegriff** (`generalizes` / `specializes`) werden **immer in beiden Elementen** gepflegt: Steht in A `hasPart` B, steht in B `isPartOf` A; steht in A `specializes` B, steht in B `generalizes` A. `scripts/validate.py` meldet eine fehlende Gegenrichtung als Fehler; offen dokumentierte Ausnahmen (derzeit `currentTumorStatus` → `recurrenceOrSecondPrimary`, bis zur Entscheidung zu Issue #31, und `tumorBoardDecision` → `curativeRecurrencePotential`, dort steht `dependsOn`) stehen in `RECIPROCITY_PENDING` und erscheinen nur als Hinweis.
+- **Ergebnis `isPartOf` Untersuchung:** Ein Befund oder Messwert ist kein Unterbegriff der Untersuchung, aus der er stammt, sondern ihr Teil. Ergebnis-Elemente (z. B. `ctThoraxFinding`, `fev1PercentPredicted`, `molecularResistanceFinding`) tragen `isPartOf` auf die Untersuchung, die Untersuchung trägt `hasPart` auf das Ergebnis. `specializes` / `generalizes` bleibt echten Ober-/Unterbegriffen vorbehalten (z. B. ein Instrument-Score als Unterbegriff des allgemeinen Scores).
+- Andere Relationen (`dependsOn`, `supersedes`, `supersededBy`) werden nur in der Richtung angegeben, in der sie gelten. `scripts/validate.py` meldet Zyklen über `dependsOn` nur als Hinweis, bis die Bedeutung von `dependsOn` entschieden ist (Issue #21).
 
 ### 3.3 ISO 13940 — ContSys (Continuity of Care)
 
@@ -80,13 +87,13 @@ Pro Datenelement werden **mehrere parallele Bindings** in `standard_mappings[]` 
 
 | Code | Standard | Geltungsraum / gesetzliche Verankerung |
 | --- | --- | --- |
-| `obds` | Onkologischer Basisdatensatz, Version 3.0 (03/2022, Plattform §65c) | gesetzlich §65c SGB V — Pflichtmeldung an klinische und epidemiologische Krebsregister; verbindlicher tumortyp-übergreifender Standard, mit organspezifischen Modulen |
+| `obds` | Onkologischer Basisdatensatz (Feldliste BAnz 12.07.2021; XML-Schema 3.1.0 vom 14.10.2026, Annahme durch die Landeskrebsregister ab 01.04.2027, bis dahin 3.0.5; Plattform §65c) | gesetzlich §65c SGB V — Pflichtmeldung an klinische und epidemiologische Krebsregister; verbindlicher tumortyp-übergreifender Standard, mit organspezifischen Modulen |
 | `gekid-adt` | ADT/GEKID-Tumorbasisdokumentation | historischer Vorgänger des oBDS; weiterhin in Bestandssystemen (Onkostar, GTDS, CREDOS) verbreitet |
 | `gematik-epa-fhir` | gematik FHIR IGs für „ePA für alle" (TI Common, TI Terminologies, ePA Basic Functions, Medication Service, MHD Service) | gesetzliche ePA-Plattform; flächendeckender Patientenkontext |
 | `gematik-erezept-fhir` | gematik eRezept FHIR IG | gesetzliche elektronische Verordnung |
-| `kbv-mio` | KBV MIO-Bundles (Patientenkurzakte, Impfpass, Mutterpass, ZahnBonusheft, …) | Inhalte der ePA — strukturierte Übergabe Onko ↔ Hausarzt; relevant für Survivorship-Care-Plan-Übergabe (Klein 2026) |
+| `kbv-mio` | KBV MIO-Bundles (Patientenkurzakte, Impfpass, Mutterpass, ZahnBonusheft, …) | Inhalte der ePA — strukturierte Übergabe Onko ↔ Hausarzt; für die Survivorship-Care-Plan-Übergabe derzeit nicht umgesetzt: kein passendes MIO, `survivorshipCarePlan` ohne `kbv-mio`-Mapping (Prüfung 2026-12-20, §6.2) |
 | `fhir-mii-kds` | MII-Kerndatensatz (Module Person, Diagnose, Prozedur, Labor, Medikation, Bildgebung, Onkologie, …) | Forschung / FDPG / DSF |
-| `fhir-isik` | gematik ISiK Stufen 1–4 | KIS/AIS-Primärsysteme |
+| `fhir-isik` | gematik ISiK (Mapping-Prüfung gegen Paket `de.gematik.isik` 6.0.0) | KIS/AIS-Primärsysteme |
 
 #### Internationale Mapping-Ziele
 
@@ -107,7 +114,7 @@ Beispiel-Mehrfach-Mapping siehe `elements/follow-up/recurrenceOrSecondPrimary.ya
 
 ## 4 Format-Wahl & GitHub-Eignung
 
-### 4.1 Drei kohärente Repräsentationen
+### 4.1 Vier kohärente Repräsentationen
 
 Auf Basis der Anforderungen wurde eine **kombinierte Form** gewählt:
 
@@ -115,7 +122,7 @@ Auf Basis der Anforderungen wurde eine **kombinierte Form** gewählt:
 | --- | --- | --- |
 | YAML pro Element | kanonische Form | Atomare Reviews, klare Diff-Geschichte, ein Datenelement = ein PR-Artefakt |
 | JSON-Schema | Vertragsdefinition | maschinelle CI-Validierung, Werkzeug-Anschluss (jsonschema, ajv) |
-| CSV-Data-Dictionary (semicolon, autogeneriert) | flache Sicht | Excel-/REDCap-/MII-DataDict-kompatibel, einfach an Klinik-Reviewer:innen versendbar |
+| CSV-Data-Dictionary (semicolon, autogeneriert) | flache Sicht | in Statistikprogrammen direkt lesbar, in Excel über „Daten → Aus Text/CSV“ (Semikolon, UTF-8); einfach an Klinik-Reviewer:innen versendbar; kein REDCap-Data-Dictionary |
 | Markdown-Phasenübersicht | lesefreundlich | Schneller Überblick je Phase für Klinik-Reviews |
 
 Diese Kombination ist **nicht redundant**: CSV/Markdown werden aus dem YAML generiert und sind damit konsistent (Single Source of Truth = YAML).
@@ -126,33 +133,35 @@ GitHub ist gut geeignet, weil:
 
 - YAML/JSON-Diffs in PRs sind exzellent reviewbar.
 - Atomare PRs pro Element → fokussierte Diskussionen, klare Audit-Trails.
-- Branch-Protection + CODEOWNERS bilden die ISO-13606-Governance ab.
-- GitHub Actions validieren das Schema bei jedem Push.
+- Branch-Protection + CODEOWNERS sollen die ISO-13606-Governance abbilden (Stand 2026-12-20 noch nicht eingerichtet, Issue #26).
+- GitHub Actions validieren das Schema bei jedem Pull Request und Push auf `main`.
 - Releases mit SemVer + Zenodo-DOI machen Stände zitierbar (z. B. für Manuskripte).
 - Issue-Tracker bietet Verknüpfung zu klinischen Diskussionen je Element.
 
 Risiko und Mitigation:
 
-- **Diff-Lärm bei großen Tabellen:** Wir erzeugen die CSV via CI; Reviewer:innen reviewen YAML, nicht CSV.
+- **Diff-Lärm bei großen Tabellen:** Die CSV wird lokal mit `build-catalog.py` erzeugt, die CI prüft nur, ob sie aktuell ist; Reviewer:innen reviewen YAML, nicht CSV.
 - **Mehrsprachigkeit:** Inhalte deutsch (`label_de`, `definition_de`); Feldnamen englisch — internationale Anschlussfähigkeit ohne Bruch in der Klinik-Sprache.
 - **Sensible Inhalte (z. B. Todeswunsch):** als Element-`issues` markiert; Zugriffsschutz wird in der Architektur (Consent / DSF / Broad Consent) gelöst, nicht im Schema.
 
-## 5 Umfang der initialen Befüllung (v0.1)
+## 5 Umfang der Befüllung
 
-| Phase | YAMLs |
-| --- | --- |
-| Onkologische Nachsorge (`elements/follow-up/`) | 18 |
-| Verlaufsbeobachtung / Surveillance (`elements/surveillance/`) | 15 |
-| Palliativversorgung (`elements/palliative/`) | 18 |
-| **GESAMT (initial)** | **51** |
+| Phase | YAMLs v0.1 (2026-05) | YAMLs v0.2 (2026-10) |
+| --- | --- | --- |
+| Onkologische Nachsorge (`elements/follow-up/`) | 18 | 34 |
+| Verlaufsbeobachtung / Surveillance (`elements/surveillance/`) | 15 | 20 |
+| Palliativversorgung (`elements/palliative/`) | 18 | 20 |
+| Hausärztliche Versorgung / sektorenübergreifende Basisdaten (`elements/primary-care/`) | — | 38 |
+| Krebsfrüherkennung / LDCT-Screening (`elements/screening/`) | — | — (Erhebung vorbereitet: 53 Kandidaten, siehe `docs/screening/`) |
+| **GESAMT** | **51** | **112** |
 
-Davon **44 Erhebungs-Datenelemente** (Prozeduren, Werte, Status, Pläne) plus **7 Ergebnis-Datenelemente** (Bildbefunde, Lungenfunktionswerte, Mutationsergebnis, CTCAE-Grad, Caregiver-Burden-Score) — siehe `audit-log.md` §4.
+Die 51 Elemente der v0.1 umfassen **44 Erhebungs-Datenelemente** (Prozeduren, Werte, Status, Pläne) und **7 Ergebnis-Datenelemente** (Bildbefunde, Lungenfunktionswerte, Mutationsergebnis, CTCAE-Grad, Caregiver-Burden-Score) — siehe `audit-log.md` §4; die 61 Elemente der v0.2 stammen aus den Klinik-Erhebungen und dem Leitlinien-Abgleich (§13).
 
-Diese Erhebung ist **bewusst kein vollständiger Datensatz**, sondern der **belegbare Kernsatz** aus den oben genannten LL-Quellen für die drei initial befüllten Phasen.
+Diese Erhebung ist **bewusst kein vollständiger Datensatz**, sondern der **belegbare Kernsatz** aus den oben genannten LL-Quellen für die befüllten Phasen.
 
 **Ausstehende Phasen** (Reihenfolge-Vorschlag):
 
-1. Prävention / Früherkennung (z. B. Lungenkarzinom-Screening per LDCT, BRD-Screeningprogramm 2024)
+1. Prävention / Früherkennung (z. B. LDCT-Früherkennung nach G-BA KFE-RL Abschnitt D III, in Kraft seit 05.09.2025, aktuelle Fassung 12.03.2026)
 2. Diagnostik & Staging (TNM 9th edition, Histologie, Molekularpathologie)
 3. Therapie (kurativ + palliativ; OP, RTx, CTx, zielgerichtet, Immuntherapie)
 4. Rehabilitation (S3-LL Lungenkarzinom Kap. 15; ESPEN-Ernährungsleitlinien)
@@ -169,7 +178,7 @@ Erweiterungen erfolgen iterativ; das Schema bleibt stabil (Phasen-Enum wird ggf.
 | Wie strukturiere ich ein Datenelement formal? | ISO 13972, ISO 13606-2 | vollständig |
 | Wie versioniere und governe ich? | ISO 13606-2, ISO 13972 §7 | vollständig |
 | Wie binde ich Terminologien? | HL7 HSRA Common Terminology, MII-KDS, SNOMED CT, LOINC | vollständig |
-| Wie verbinde ich mit dem Versorgungsprozess? | ISO 13940 (ContSys), HSRA Care Coordination | adressiert über `care_process.trigger`/`responsible_role` **und** `care_process.data_flows[]` (System·Rolle·Nutzung je Element); onkologie-spezifische Tiefe wächst iterativ |
+| Wie verbinde ich mit dem Versorgungsprozess? | ISO 13940 (ContSys), HSRA Care Coordination | adressiert über `care_process.trigger`/`responsible_role` **und** `care_process.data_flows[]` (System·Rolle·Nutzung je Element; Stand 2026-12-20 in 55 von 112 Elementen angegeben, davon surveillance 2 von 20, palliative 1 von 20); onkologie-spezifische Tiefe wächst iterativ |
 | Wie technisch implementieren? | ISO 23903, FHIR R4, MII-KDS | klar (nachgelagerte Iteration) |
 
 ### 6.2 Was die Standards **nicht** abdecken — onkologie-spezifische Lücken
@@ -177,30 +186,30 @@ Erweiterungen erfolgen iterativ; das Schema bleibt stabil (Phasen-Enum wird ggf.
 | Lücke | Auswirkung | Repository-Lösung |
 | --- | --- | --- |
 | Keine standardisierte Liste **onkologie-spezifischer Datenelemente** je Versorgungsphase | LL-Empfehlungen werden nicht konsistent codiert; jede Klinik dokumentiert anders | LL-Empfehlungen als kanonisches Set codieren (initial 51 Elemente in 3 Phasen) |
-| Kein international konsentiertes **Survivorship-Care-Plan-Schema** in deutscher Versorgung | Übergabe Onko ↔ Hausarzt fehleranfällig (Klein 2026 belegt Lücken) | Element `survivorshipCarePlan` mit Pflichtinhalten Anamnese/Therapie/Spätfolgen/Prozedere — anschlussfähig an AG-LONKO-Empfehlungen, `kbv-mio`-Mapping (Patientenkurzakte) |
-| **PROM** (Patient-Reported Outcomes) sind in MII KDS unterspezifiziert | Web-basierte Symptomerfassung (Denis 2017, Greer 2024) nicht standardisierbar | Element `patientReportedSymptomWeb` mit Hinweis auf QuestionnaireResponse; perspektivisch mCODE-PROM-Integration |
-| **Komplexitätsbewertung** der Palliativversorgung (low/medium/high + Krankheitsphasen) ist nicht in MII KDS | SPV-Indikation nicht maschinell auslesbar | Eigene Codes `complexityLevel` + `illnessPhase` (mihub-CodeSystem; SNOMED-Mapping in nachfolgender Iteration) |
+| Kein international konsentiertes **Survivorship-Care-Plan-Schema** in deutscher Versorgung | Übergabe Onko ↔ Hausarzt fehleranfällig (Klein 2026 belegt Lücken) | Element `survivorshipCarePlan` mit Pflichtinhalten Anamnese/Therapie/Spätfolgen/Prozedere — anschlussfähig an AG-LONKO-Empfehlungen; Mapping auf MII KDS Dokument (DocumentReference, LOINC 74156-1 „Oncology Plan of Care and Summary Note“). Ein passendes KBV-MIO gibt es derzeit nicht (Patientenkurzakte nur Notfalldaten und persönliche Erklärungen, KH-Entlassbrief noch Entwurf; Prüfung 2026-12-20, `docs/audit-log.md` §21) |
+| **PROM** (Patient-Reported Outcomes): MII-KDS-Modul PRO 2026.7.0 ist stabil, hat aber keine Codes für Distress-Thermometer und QLQ-C15-PAL (Paketversion geprüft 2026-12-20 auf Simplifier) | Diese Instrumente sind nicht standardkodiert erfassbar | Mapping auf das PRO-Modul (z. B. `distressThermometerScore`, `qualityOfLifeScore`, `phq9DepressionScore`, `patientReportedSymptomWeb`); fehlende Codes als offener Punkt bzw. `no-standard-found` |
+| **Komplexitätsbewertung** der Palliativversorgung (low/medium/high + Krankheitsphasen) ist nicht in MII KDS | SPV-Indikation nicht maschinell auslesbar | Projekt-lokale Codes in `complexityLevel` + `illnessPhase` (`local-no-standard-binding`; SNOMED-Mapping offen) |
 | **Sensible Datenelemente** (Todeswunsch, Sterbephase, ACP) erfordern besondere Consent-/Access-Logik | Risiko der Fehlbehandlung bei Freigabeproblemen | Markierung in `issues[]`; Governance in Architektur (Broad Consent + dedizierter Palliativ-Modul-Consent) |
-| **Onkopedia-Tabellen** sind nicht maschinenlesbar (HTML/PDF) | Nachsorgeintervalle für NSCLC/SCLC werden manuell übertragen | `followUpInterval` mit kontrolliertem Vokabular (Q3M-Y1-Y2 etc.) — direkt aus Onkopedia Tab. 12 / Tab. 9 abgeleitet |
-| **CTCAE/MedDRA-Lizenz**-Restriktionen | irAE-Erfassung nur eingeschränkt frei codierbar | `extensible`-Binding mit Beispielcodes; vollständiges ValueSet erst in implementierender Einrichtung |
-| **MII-KDS Modul Onkologie** deckt Stammdaten ab, aber **nicht** Verlauf/Surveillance/Palliativ-Domänen | Surveillance-Daten fragmentiert | Repository schließt diese Lücke explizit; `mcode`-Mapping bietet internationale Brücke (Disease, Assessment, Treatment, Outcome) |
+| **Onkopedia-Tabellen** sind nicht maschinenlesbar (HTML/PDF) | Nachsorgeintervalle für NSCLC/SCLC werden manuell übertragen | `followUpInterval` mit kontrolliertem Vokabular — Raster nach S3-LL Lungenkarzinom 5.1 Empf. 16.7 (z. B. Q3M-Y1-Y2) sowie nach Onkopedia NSCLC Tab. 12 und SCLC Tab. 9, je ein eigener Code |
+| **CTCAE/MedDRA-Lizenz**-Restriktionen | irAE-Erfassung nur eingeschränkt frei codierbar | `extensible`-Binding mit CTCAE-Begriffen des NCI, ohne MedDRA-Codes (Lizenzprüfung 2026-12-20); MedDRA-Codes über das MII-ValueSet `mii-vs-onko-nebenwirkung-art` in der implementierenden Einrichtung |
+| **MII-KDS Modul Onkologie** (2026.0.3, geprüft 2026-12-20) bildet den Tumorverlauf auf oBDS-Ebene ab (`mii-pr-onko-verlauf`); nicht abgedeckt sind Nachsorge- und Verlaufspläne sowie die Palliativversorgung | Pläne und Palliativdaten ohne passendes MII-Profil | Verlaufsbefunde auf `mii-pr-onko-verlauf` (z. B. `recistResponse`, `currentTumorStatus`, `recurrenceOrSecondPrimary`); Pläne und Palliativdaten über FHIR-R4-Basisressourcen, `mcode` als internationale Brücke |
 | **oBDS** ist auf Krebsregister-Kernfelder fokussiert, nicht auf Verlauf/Symptome/PRO | Daten der laufenden Versorgung sind nicht in oBDS abbildbar | Repository ergänzt diese Domänen; oBDS bleibt Pflichtmeldungspfad für strukturierte Tumorhistorie |
 
 ### 6.3 Eigenes vs. importiertes Vokabular
 
-Wo möglich, wurden **internationale Codes** (SNOMED CT, LOINC, ICD-10-GM, OPS, ATC, UCUM) verwendet. Wo kein passender Code existiert (z. B. Krankheitsphasen *stabil/instabil/verschlechternd/sterbend*, Komplexitätsstufen, Versorgungsstufen PBP/APV/SPV, Nachsorgeintervalle Q3M-Y1-Y2), wurde ein **`mihub`-CodeSystem** als Platzhalter eingeführt; das Mapping nach SNOMED CT (z. B. Refset oder `valueset-extension`) ist Aufgabe einer nachfolgenden Iteration.
+Wo möglich, wurden **internationale Codes** (SNOMED CT, LOINC, ICD-10-GM, OPS, ATC, UCUM) verwendet. Wo kein passender Code existiert (z. B. Krankheitsphasen *stabil/instabil/verschlechternd/sterbend*, Komplexitätsstufen, Versorgungsstufen PBP/APV/SPV, Nachsorgeintervalle Q3M-Y1-Y2), werden **projekt-lokale Codes** geführt (`system: local-no-standard-binding`, `standard_binding_status: no-standard-found`, Begründung in `value_set.notes`); das Mapping nach SNOMED CT (z. B. Refset oder `valueset-extension`) ist Aufgabe einer nachfolgenden Iteration.
 
 ## 7 Pflege-Lebenszyklus & Iteration
 
 **Reife-Stufen:**
 
-- **v0.1 (Author Draft)** — initiale Befüllung der drei Phasen Nachsorge/Surveillance/Palliativ
-- **v0.2 (CommitteeDraft)** — nach interner Konsultation MiHUB-Konsortium / klinischen Reviewer:innen, Erweiterung um weitere Phasen
-- **v1.0 (ApprovedForProductionUse)** — freigegeben für nachgelagertes Profile-Authoring (FHIR-IG-Generierung, oBDS-/MIO-Mapping)
+- **v0.x (`AuthorDraft`)** — Befüllung und Erweiterung (v0.1: drei Phasen, 51 Elemente; v0.2: vier Phasen, 112 Elemente)
+- **`CommitteeDraft`** — je Element nach interner Konsultation MiHUB-Konsortium / klinischen Reviewer:innen
+- **v1.0 (ab `ApprovedForTesting`)** — Erstfreigabe nach klinischem Review (howto §C); Grundlage für nachgelagertes Profile-Authoring (FHIR-IG-Generierung, oBDS-/MIO-Mapping); `ApprovedForProductionUse` nach Pilotierung
 
 Statuswechsel werden je Element einzeln im YAML gepflegt (`publication_status`) — das verhindert Big-Bang-Änderungen und erlaubt ein graduelles Reifen.
 
-**Iterations-Log (Schema- und Inhalts-Änderungen während v0.1):**
+**Iterations-Log (Schema- und Inhalts-Änderungen):**
 
 | Iteration | Schema-Änderung | Inhalt |
 | --- | --- | --- |
@@ -210,11 +219,22 @@ Statuswechsel werden je Element einzeln im YAML gepflegt (`publication_status`) 
 | v0.1 Standardlücken explizit | `value_set.standard_binding_status` und `value_set.notes` ergänzt | Pseudo-System `mihub` durch `local-no-standard-binding` + Begründung ersetzt (6 Elemente) |
 | v0.1 CSV-Marker | CSV-Header mit Pflicht-Markern `*` (mandatory) / `+` (recommended) | — |
 | v0.1 Ergebnisartefakte | unverändert | +7 Result-Datenelemente (Bildbefunde, Lungenfunktion, Mutation, CTCAE-Grad, Zarit-Score) → 51 |
-| v0.1 KDL-Mapping | unverändert | +20 KDL-Codings (DG020103 CT-Befund, DG020107 MRT-Befund, DG060108 Lungenfunktion, PT130102 Molekularpathologiebefund, AD060106 Tumorkonferenzprotokoll, SD150101 Follow up-Bogen, AM160104 Patientenverfügung, SD110105 Palliativmed. Komplexbeh., VL010103 Schmerzerhebungsbogen) |
+| v0.1 KDL-Mapping | unverändert | +20 KDL-Codings (DG020103, DG020107, DG060108 Lungenfunktion, PT130102, AD060106 Tumorkonferenzprotokoll, SD150101, AM160104, SD110105 Palliativmed. Komplexbeh., VL010103) |
 | v0.1 ICD-O-3 + ICF | `SYSTEM_URL` erweitert (`icd-o-3`, `icf`) | Codings ergänzt: ICD-O-3 M-/T-Codes für Lungenkarzinom-Histologie auf `recurrenceOrSecondPrimary`; ICF b440/b280/d4/d5 auf Atemnot/Schmerz/Funktion; ICD-10-GM Z51.5/Z71.6 auf Palliativ-/Tabakberatung-Elementen |
 | v0.1 LL-v5.01-Sync (Analyzer + Validator) | unverändert | Quellen-Pin S3-LL Lungenkarzinom v4.0→v5.01 in 25 Elementen; recommendation_grade EK→B in 7 Nachsorge-/Surveillance-Elementen (Empf. 16.1, 16.4, 16.7, 16.8, 16.9 in v5.01 aufgewertet); smokingStatus erweitert (E-Zigarette + Passivrauch); tobaccoCessationCounselling erweitert (ABC-Schema + DiGA); earlyPalliativeReferral erweitert (standardisiertes Symptomassessment + dependsOn → symptomAssessmentInstrument). Audit-Trail in `audit-log.md` §8. |
-| v0.1 FSH-Generator agnostisch | unverändert | `scripts/build-fhir-logical-models.py` projekt-agnostisch refaktoriert: CodeSystem/ValueSet-Namen ohne `MiHUB`-Präfix (PhasesCS/VS, StandardsCS/VS, …); CLI-Parameter `--namespace-base` für FHIR-URL-Basis (Default `https://mihub.de/fhir`) und `--title` für Logical-Model-Titel. Strukturen damit in anderen Projekten direkt wiederverwendbar; nur `--title` und ggf. die Codes in den CodeSystems sind projekt-spezifisch zu konfigurieren. |
+| v0.1 FSH-Generator agnostisch | unverändert | `scripts/build-fhir-logical-models.py` projekt-agnostisch refaktoriert: CodeSystem/ValueSet-Namen ohne `MiHUB`-Präfix (PhasesCS/VS, StandardsCS/VS, …); CLI-Parameter `--namespace-base` für FHIR-URL-Basis (Default damals `https://mihub.de/fhir`, seit 2026-11-28 `https://mihub.digital/fhir`) und `--title` für Logical-Model-Titel. Strukturen damit in anderen Projekten direkt wiederverwendbar; nur `--title` und ggf. die Codes in den CodeSystems sind projekt-spezifisch zu konfigurieren. |
 | v0.1 Datennutzung + Erhebungs-Tooling | `care_process.data_flows[]` ergänzt (System·Rolle·Nutzung je Element; additive Minor-Erweiterung, alle 51 YAMLs bleiben gültig); CSV nun 24 Spalten (`care_process_data_flows`) | Excel-Erhebungs-Vorlage + Importer (`build-/import-elicitation-workbook.py`) für eine niederschwellige dritte Beitrags-Spur; Dubletten-Prüfung (`check-duplicates.py` + Skill `check-duplicate-data-element`); Skills vendor-neutral (`skills/` als SSoT + `.claude`/`.codex`-Symlinks + Copilot-Brücke + `skill-lint`); Go-public-Artefakte (LICENSE/Apache, DISCLAIMER, CITATION, CoC); `dev`/`main`-Branching. |
+| v0.2 Leitlinien-Resync + Terminologie-Verifikation + Klinik-Erhebungen + Phase `primarycare` (2026-10-13) | Phase-Enum + ID-Pattern `primarycare`; optionales `category` (17 klinische Kategorien); Quelle `Expert:innen-Erhebung MiHUB`; CSV nun 25 Spalten (`category`), Phasen-Übersicht 9 Spalten; Excel-Import kopfzeilenbasiert | S3-LL Lungenkarzinom auf **5.1 (Juli 2026)** gepinnt — Erratum: die „Aufwertung EK→B“ aus der v5.01-Iteration war nicht belegt (Grade B→EK in 7 Elementen, LoE-Umstellung, Tab. 42→44); Onkopedia NSCLC auf April 2025, SCLC auf August 2026; **alle Codings gegen den MII TermServ verifiziert** (141 Codings: 38 nicht auffindbar + 2 inaktiv + ≥13 semantisch falsch → 85 Coding-Änderungen, 34 Display-Synchronisationen; neues Skript `verify-terminology.py`); Excel-Erhebungen Nachsorge-WG (78 Zeilen) + Allgemeinmedizin (38 Zeilen) abgeglichen → **+61 Elemente** (16 followup, 5 surveillance, 2 palliative, 38 primarycare) → 112. Audit-Trail in `audit-log.md` §13, Berichte in `docs/reviews/`. |
+| v0.2 Zweitprüfung + Mapping-Audit (2026-10-14/15) | `related_elements[].target` als vollständige Element-ID (Pattern); Konsistenzprüfungen in `validate.py` | alle 112 Elemente gegen die Primärquellen geprüft (597 Korrekturen, je zwei unabhängige Skeptiker), S3-LL Palliativmedizin 3.0 final, Standard-Mappings gegen die publizierten Pakete korrigiert (145 Operationen) — `docs/reviews/2026-10-14-zweitpruefung.md`, `audit-log.md` §14 |
+| v0.2 Versionierung + Herkunft (2026-10-15) | optionale Felder `guideline_references[].quote/accessed/locator`, `provenance.origin/history/verification`; Validator prüft ID-Suffix ↔ `version_number` | Versionsregeln neu gefasst (howto §C) und angewendet (16 × `0.2.0`, 35 × `0.1.1`, 61 × `0.1.0`); 328 Zitate gegen die Quellen geprüft; Auszug der Klinik-Erhebungen — `audit-log.md` §14.7–14.8 |
+| v0.2 Quellen-Aktualität (2026-11-25) | unverändert | Primärquellen auf Aktualität geprüft (S3-LL Lungenkarzinom 5.1, Palliativmedizin 3.0, Psychoonkologie 2.1, Onkopedia NSCLC/SCLC/Impfungen, OCP unverändert; S3-LL Tabak ohne Nachfolgefassung); oBDS-Mappings auf XSD 3.1.0 (18 Elemente); neue Quellen S3-LL Supportive Therapie 2.1, G-BA KFE-RL (LDCT-Screening), STIKO 2026 (9 Elemente); 4 Codes ergänzt; KDL nicht mehr auf dem MII TermServ; Doku-Konsistenzprüfung — `audit-log.md` §16, `docs/reviews/2026-11-25-quellen-aktualitaet.md` |
+| v0.2 Nutzbarkeit: Sichten, Adresse, Sprache, Mappings (2026-11-28 bis 2026-12-03) | `$id` unter `https://mihub.digital/schemas/…`; `language` = Sprache der Inhalte (`[de]`); `validate.py` prüft die Formate `date`/`uuid` | flache CSV mit 33 Spalten und vollständigen Listenfeldern, Langformat-Tabellen `codings.csv`/`mappings.csv`/`references.csv`, `statistics.md`, Phasen-Übersicht mit 10 Spalten; FHIR-Generator: Codes mit „/“ unverändert, gemeinsame Codesystem-Tabelle, kompiliert mit SUSHI; Lizenzhinweise (`NOTICE.md`); 82 Mapping-Einträge ergänzt und 33 korrigiert bzw. um die Version ergänzt, in 70 Elementen (153 → 235) — `audit-log.md` §17, `docs/reviews/2026-11-28-nutzbarkeit-umsetzung/` |
+| v0.2 Nachprüfung der Nachsorge (2026-12-20) | unverändert | 34 Nachsorge-Elemente gegen S3-LL Lungenkarzinom 5.1, Onkopedia, S3-LL Rauchen und Tabakabhängigkeit 3.1 und den DKG-Erhebungsbogen K1 geprüft; 24 Elemente nach Freigabe je Element geändert, nicht brechend; neue Quelle DKG-Erhebungsbogen K1 (3 Elemente), 3 Codings ergänzt, 4 Kardinalitäten gelockert; tx.fhir.de als zweite Terminologiequelle, alle Codings an beiden Servern geprüft — `audit-log.md` §19, `docs/reviews/2026-12-20-nachsorge-nachpruefung.md` |
+| v0.2 Tiefenprüfung aller Elemente (2026-12-20) | Schema-Texte zu `standard_binding_status` (KDL, MedDRA, ICD-O-3, ICF); `validate.py` prüft Gegenrichtungen von Teil-Ganzes- und Ober-/Unterbegriff-Beziehungen | 112 Elemente geprüft (173 Befunde, KI-Gegenprüfung); 23 mittlere und 117 niedrige Befunde je Befund bzw. Themenrunde entschieden und umgesetzt, 1 abgelehnt; Validierungslauf gegen die Primärquellen; dritter Terminologieserver tx.fhir.org für die Code-Suche; 443 Codings, 157 offene Punkte, nach der Prüfung der offenen GitHub-Issues 160 (`audit-log.md` §21, §21.6); `validate.py` meldet dependsOn-Zyklen und lokale Codes bei gemischtem Bindungsstatus als Hinweis |
+| v0.2 Lizenzprüfung der Terminologien (2026-12-20) | Beschreibung von `license` (eigene Inhalte, Drittinhalte ausgenommen) | Bedingungen aller Terminologien gegen den Repo-Inhalt geprüft; 3 MedDRA-Codings entfernt (437 → 434), 3 ICF-Titel auf den amtlichen Wortlaut gesetzt, LOINC-Namen in Hinweistexten und erzeugten Sichten ergänzt, `NOTICE.md` (SNOMED CT über das Global Patient Set, BfArM-Quellenangaben wörtlich, LOINC-Dritthinweise, UCUM 1.2, RadLex/NCIt/DICOM), README, DISCLAIMER; danach unabhängige Nachprüfung, Antworttexte zu LOINC-Antwortcodes, `catalog/README.md`, RadLex-Lizenz, Zitatquellen der Screening-Entwürfe, `.zenodo.json` und Release-Schritte für Zenodo, Glossar-Codes korrigiert, `AI_USAGE.md` nachgetragen — `audit-log.md` §22, §23, `docs/reviews/2026-12-20-lizenzpruefung.md` |
+| v0.2 Zitate und Personenbezug (2026-12-21) | `guideline_references[].quote` nur bei `source: Expert:innen-Erhebung MiHUB` (if/then-Regel; seit Schema 2.0 Quellen `mihub-erhebung-…`) | 982 Zitate aus fremden Quellen in Elementen, Entwürfen und Prüfprotokollen durch die Fundstelle ersetzt, 508 Zitate in Berichten ersetzt, Initialen und Dritt-E-Mail-Adressen entfernt; Regel in `CONTRIBUTING.md` („Zitate und Fundstellen“); `audit-log.md` §25 |
+| v0.2 Lizenz-Optionen und Prüf-Skill (2026-12-21) | unverändert | ATC-Anzeigetexte auf die Namen des WHO-Zentrums umgestellt (11 im Katalog, 39 Codes in Entwürfen); Anfragen an WIdO, BfArM, DVMD vorbereitet; Skill `license-privacy-check` mit `scripts/check-license-privacy.py` und CI-Workflow; `audit-log.md` §26 |
+| v0.2 Schema 2.0 (2026-12-21) | `schema_version: "2.0"` Pflicht; `codings[].role`, `concept_binding_strength`; `care_process.frequency` (Muster + Zeitpläne in ISO-8601-Dauern), `responsible_roles[]`/`actor_roles[]`, `pathway_refs[]`; `guideline_references[].source` als id aus `registry/sources.yaml` (Version und URL dort), `evidence_level` mit Skala, `recommendation_grade` ohne `n/a`; `provenance.history[].changes[]`, `verification[].run` aus `registry/verification-runs.yaml`; `issues[]` als Objekte; `units[]`, `reference_targets`, `cardinality_context`; `tumor_entity` nur NSCLC/SCLC; entfernt: `datatype text`, `provenance.created_by`/`git_commit` | alle 112 Elemente mit `scripts/migrations/schema_2_0.py` migriert, ohne inhaltliche Änderung (Abgleich mit dem Vorstand: keine Texte verloren); Katalog, FHIR Logical Model, Excel-Vorlage und Import angepasst; Entwürfe unter `docs/` bleiben bei 1.x ([`schema-2.0-migration.md`](schema-2.0-migration.md), `audit-log.md` §32) |
 
 Detaillierter Audit-Trail je Element: `audit-log.md`.
 
@@ -228,15 +248,22 @@ Die Datenelemente füttern die drei Säulen des MiHUB-Zielbilds:
 
 ## 9 Quellen
 
-### Klinische Leitlinien (initiale Befüllung)
+### Klinische Leitlinien und Quellen
 
-- S3-Leitlinie **Lungenkarzinom** (Langversion **5.01, Konsultationsfassung 04/2026**, AWMF 020-007OL; Kommentarfrist bis 2026-05-02) — insbesondere Kap. 4 *Tabakentwöhnung* (Empf. 4.1–4.5 modifiziert/neu 2026, inkl. E-Zigarette, Passivrauch, ABC-Schema, DiGA, Screening-Opt-out), Kap. 16 *Nachsorge / Verlauf / Follow-up* (Empfehlungen 16.1–16.9 mit Aufwertung EK→B in 2025, Tabelle 42), Kap. 15 Rehabilitation, Tabelle 48 (Übersicht der Änderungen v4 → v5).
-- S3-Leitlinie **Palliativmedizin** (Langversion 3.01, Konsultationsfassung 03/2026) — Kap. 5, 6, 9, 10, 17, 18, 19, 20, 21; Tabellen 6 und 9.
-- S3-Leitlinie **Tabakentwöhnung** AWMF 076-006l, 03/2021.
-- **Onkopedia** Lungenkarzinom NSCLC, Stand 03/2026, Kap. 8 Nachsorge, Tab. 12. Onkopedia SCLC, Stand 09/2025, Kap. 10 Nachsorge, Tab. 9.
-- Cancer Council Victoria: **Optimal Care Pathway for People with Lung Cancer**, 2nd ed. 2021 (Update 07/2025) — Steps 5–7.
-- Klein A-A et al. (2026). *Relevante Informationen aus der Onkologie für die hausärztliche Versorgung von Langzeitüberlebenden — Empfehlungen zum Verfassen von onkologischen Abschlussberichten.* Die Onkologie 32:91–99. doi:10.1007/s00761-025-01867-1.
-- AG LONKO im Nationalen Krebsplan: Empfehlungspapiere *Datenerhebung und Datenanalyse* sowie *Bedarfsgerechte Versorgungsmodelle* (2021).
+- S3-Leitlinie **Lungenkarzinom** (Langversion **5.1, Juli 2026**, final; AWMF 020-007OL; löst Konsultationsfassung 5.01 vom 04/2026 und Erstfassung 5.0 vom 06/2026 ab — 5.0 → 5.1 nur Arzneimittelzulassungen und URLs, Kap. 15/16 unverändert; Gültigkeit maximal bis Mai 2031) — insbesondere Kap. 4.2 *Tabakrauchen* (Empf. 4.1–4.4 modifiziert, 4.5 neu 2026; alle A/LoE 1; E-Zigarette, Passivrauch, ABC-Schema, DiGA, Screening-Opt-out), Kap. 16 *Nachsorge / Verlauf / Follow-up* (Empf. 16.1–16.9 geprüft 2026: 16.1/16.2/16.4/16.7/16.8/16.9 EK, 16.3 B/LoE 3, 16.5 A/B/LoE 2, 16.6 A/LoE 2; Tabelle 44 Nachsorge-Indikationen), Kap. 15 Rehabilitation (2026 ausgesetzt), Statement 8.6 / Empf. 8.77, Kap. 11 (Psychoonkologie), Tabelle 48 (Übersicht der Änderungen v4 → v5). Zitierweise nach Kap. 1.5.
+- S3-Leitlinie **Palliativmedizin** für Patient:innen mit einer nicht heilbaren Krebserkrankung (Langversion **3.0, Juli 2026**, final; AWMF 128-001OL; gültig bis 20.07.2031; löst die Konsultationsfassung 3.01 vom 03/2026 ab — Kap.-10-Empfehlungsnummern ab 10.2 um +1 verschoben, Konsensempfehlungen als EK ausgewiesen) — Kap. 5, 6, 7.4, 9, 10, 17, 18, 19, 20, 21; Tabellen 6 und 9.
+- S3-Leitlinie **Rauchen und Tabakabhängigkeit: Screening, Diagnostik und Behandlung** (Quelle `S3-LL Tabakentwöhnung`; AWMF 076-006, Version 3.1, Stand 01/2021, Langversion 03/2021; Gültigkeit bis 31.12.2025 abgelaufen, Aktualisierung seit 12/2024 angemeldet).
+- **Onkopedia** Lungenkarzinom NSCLC, Stand April 2025 (Kap. 7 Rehabilitation, Kap. 8 Nachsorge und Kontrolluntersuchungen, Tab. 12; Kap. 6.1.6.2.1.1, 6.2.2.1). Onkopedia SCLC, Stand August 2026 (Kap. 9 Rehabilitation, Kap. 10 Verlaufskontrolle und Nachsorge, Tab. 9; Kap. 6.1.1.3/6.1.1.5/8.2.2). Online-Fassungen; Abruf 2026-10-13 (`docs/reviews/2026-10-13-leitlinien-abgleich/`).
+- **Expert:innen-Erhebungen MiHUB** (Klinik-Spur, Excel-Vorlage): Nachsorge-WG eines Lungenkrebszentrums, Stand 2026-07-30 (78 Zeilen: 51 Bestandselemente bestätigt und kategorisiert, 27 neue Zeilen) und Allgemeinmedizin / LoTeCaS-GP, Stand 2026-10-13 (38 Zeilen aus hausärztlicher Perspektive). Quelle `Expert:innen-Erhebung MiHUB` mit Mappe und Zeilen-ID in `evidence.guideline_references[].section`.
+- **MII TermServ** (Ontoserver der Medizininformatik-Initiative, mTLS): Verifikationsquelle aller Codings — SNOMED CT 20260701 (zusätzlich SNOMED CT Germany Edition 20261115), LOINC 2.83, ICD-10-GM/OPS/ATC 2026, ICD-O-3; ICF seit dem URI-Wechsel auf `http://hl7.org/fhir/sid/icf` (2026-12-20) als BfArM-ICF 2005 ohne Anzeigetexte, MedDRA nicht verfügbar; KDL am 2026-11-25 nicht abrufbar, am 2026-12-20 als Jahrgang 2025 wieder vorhanden. Optional per MCP-Server AskMIIAnything (`lookup_code`, `validate_code`, `expand_valueset`) abfragbar.
+- **tx.fhir.de** (FHIR-Terminologieserver von HL7 Deutschland, Ontoserver; öffentlich, für nicht-kommerzielle Nutzung ohne Anmeldung): zweite Verifikationsquelle und Codesuche seit 2026-12-20 — SNOMED CT Germany Edition 20261115, LOINC 2.83, ICD-10-GM/OPS/ATC 2026, KDL 2026.0.0; ICD-O-3 unvollständig, ICF und MedDRA nicht vorhanden.
+- **tx.fhir.org** (FHIR-Terminologieserver von HL7 International, öffentlich): dritter Server für die Code-Suche seit 2026-12-20 — SNOMED CT International 20260701, LOINC 2.83, ATC 2026, ICF 2017a, RadLex 4.1.0, DICOM, NCIt, ICD-11; keine deutschen Bezeichnungen, ohne ICD-10-GM, OPS, KDL und MedDRA.
+- Cancer Council Victoria: **Optimal Care Pathway for People with Lung Cancer**, 2nd ed. 2021 (Update 07/2025) — Steps 3–7.
+- Ergänzend (je ein Element, Quelle `andere`): S3-Leitlinie **Psychoonkologie** 2.1 (August 2023, AWMF 032-051OL) — Empf. 7.4, Tab. 8 (Distress-Thermometer); Onkopedia **„Impfungen bei malignen Erkrankungen und Immunsuppression“** (DGHO/AGIHO, Stand Mai 2026) — Kap. 6.1, Tab. 5 (Empfehlungsstärke nach AGIHO/ESCMID, nicht AWMF); **EORTC QLQ-C30 Scoring Manual**, 3rd ed. 2001 (Fayers PM et al.) — Skalenberechnung.
+- Ergänzend seit 2026-11-25 (Quelle `andere`): S3-Leitlinie **Supportive Therapie bei onkologischen PatientInnen** 2.1 (Juni 2026, AWMF 032-054OL) — Kap. 13 (immunvermittelte Nebenwirkungen durch Immuncheckpoint-Inhibitoren; Empf. 13.2, 13.3, 13.11, 13.12) und Kap. 11.11 (radiogene Pneumonitis); **G-BA Krebsfrüherkennungs-Richtlinie** (KFE-RL, zuletzt geändert 18.12.2025, in Kraft 12.03.2026) — Abschnitt D III, § 38 (Lungenkrebsfrüherkennung mittels Niedrigdosis-CT, GKV-Leistung seit April 2026); **STIKO-Empfehlungen 2026** (Epid Bull 4/2026, 22.01.2026) — Tab. 2 und Kap. 4.9.
+- Ergänzend seit 2026-12-20 (Quelle `andere`): **DKG-Erhebungsbogen für Lungenkrebszentren und Mesotheliomeinheiten**, Version K1 (11.12.2026, Auditjahr 2027) — EB 1.9.2, 2.1.2, 10.3.2, 10.6.1.
+- Klein A-A et al. (2026). *Relevante Informationen aus der Onkologie für die hausärztliche Versorgung von Langzeitüberlebenden einer Krebserkrankung. Empfehlungen zum Verfassen von onkologischen Abschlussberichten.* Die Onkologie 32(1):91–99 (online 02.12.2025). doi:10.1007/s00761-025-01867-1.
+- AG LONKO (Arbeitsgruppe „Langzeitüberleben nach Krebs“) im Nationalen Krebsplan: Empfehlungspapiere der UAG *Datenerhebung und Datenanalyse* (Stand 17.06.2021) und der UAG *Bedarfsgerechte Versorgungsmodelle* (Stand 18.06.2021); Glossar 10.11.2021.
 
 ### Standards & Referenzarchitekturen
 
@@ -247,13 +274,13 @@ Die Datenelemente füttern die drei Säulen des MiHUB-Zielbilds:
 
 ### Implementation Guides — National (DE)
 
-- **Onkologischer Basisdatensatz (oBDS)** v3.0.0 (03/2022), Plattform §65c SGB V — `https://www.basisdatensatz.de/`
+- **Onkologischer Basisdatensatz (oBDS)** — Feldliste (BAnz 12.07.2021) und XML-Schema 3.1.0 (14.10.2026; Annahme durch die Landeskrebsregister ab 01.04.2027), Plattform §65c SGB V — `https://www.basisdatensatz.de/`
 - **ADT/GEKID Tumorbasisdokumentation** — `https://www.gekid.de/adt-gekid-basisdatensatz`
 - **gematik FHIR Implementation Guides** für „ePA für alle" (TI Common, TI Terminologies, ePA Basic Functions, Medication Service, MHD Service) — `https://gemspec.gematik.de/ig/fhir/`
 - **gematik eRezept FHIR IG**.
 - **KBV MIO** Patientenkurzakte u. a. — `https://mio.kbv.de/`
 - **MII Kerndatensatz** Module — `https://www.medizininformatik-initiative.de/`
-- **gematik ISiK** Stufen 1–4.
+- **gematik ISiK** (Paket `de.gematik.isik` 6.0.0).
 
 ### Implementation Guides — International
 

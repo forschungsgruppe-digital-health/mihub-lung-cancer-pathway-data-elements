@@ -1,5 +1,6 @@
-id: mihub.lung.surveillance.recistResponse.v0.1
+id: mihub.lung.surveillance.recistResponse.v0.2
 uuid: d0d56712-9555-5c36-ae5f-96f45795d1d0
+schema_version: '2.0'
 name: recistResponse
 label_de: RECIST-1.1-Therapieansprechen
 definition_de: Bewertung des Therapieansprechens nach RECIST 1.1 (CR, PR, SD, PD, NE).
@@ -7,6 +8,7 @@ phase: surveillance
 tumor_entity:
 - NSCLC
 - SCLC
+category: assessment
 datatype: code
 cardinality: 0..*
 value_set:
@@ -14,52 +16,168 @@ value_set:
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
-    code: '182840001'
-    display: Complete response (CR)
+    code: '260415000'
+    display: Not detected
+    role: value
   - system: snomed-ct
     code: '268910001'
-    display: Partial response (PR)
+    display: Patient's condition improved
+    role: value
   - system: snomed-ct
     code: '359746009'
-    display: Stable disease (SD)
+    display: Patient's condition stable
+    role: value
   - system: snomed-ct
-    code: '271879005'
-    display: Progressive disease (PD)
+    code: '271299001'
+    display: Patient's condition worsened
+    role: value
+  - system: snomed-ct
+    code: '709137006'
+    display: Patient condition undetermined
+    role: value
   - system: kdl
-    code: AD060106
-    display: Tumorkonferenzprotokoll
+    code: SD150103
+    role: document-class
+  notes: PR = 268910001, SD = 359746009, PD = 271299001 und NE = 709137006 nach dem mCODE-ValueSet ConditionStatusTrendVS
+    (SNOMED CT) abgebildet; CR = 260415000 Not detected ist eine Festlegung des Projekts und liegt nicht
+    in diesem ValueSet; oBDS 'Gesamtbeurteilung Tumorstatus' analog.
 standard_mappings:
 - standard: obds
-  profile_or_url: https://www.basisdatensatz.de/feldbeschreibung
-  resource: Verlaufsmodul (oBDS 2021)
-  path: Verlauf / Beurteilung Tumorstatus
-  notes: Pflichtmeldung gem. §65c SGB V; oBDS-Codes für 'Vollremission/Teilremission/Stable Disease/Progress/Befund
-    unklar'
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 17 Verlauf (Meldung Verlauf, XSD Verlauf_Typ)
+  path: 'Verlauf/Gesamtbeurteilung_Tumorstatus (17.2 Gesamtbeurteilung des Tumorstatus); Datum: Verlauf/Untersuchungsdatum_Verlauf
+    (17.1)'
+  notes: 'Pflichtmeldung gem. § 65c SGB V. Feldseite 17.2: https://basisdatensatz.de/feld/220/gesamtbeurteilung-des-tumorstatus
+    (Link aus der Feldliste). Wertebereich laut XML-Schema oBDS 3.1.0 (https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd):
+    V Vollremission (CR), T Teilremission (PR), K keine Änderung (NC = stable disease), P Progression,
+    D divergentes Geschehen, B klinische Besserung (Minimal Response), R Vollremission mit residualen
+    Auffälligkeiten (CRr), Y Rezidiv, U Beurteilung unmöglich, X fehlende Angaben; ''Befund unklar'' ist
+    kein oBDS-Wert. Näherungsweise Abbildung RECIST 1.1: CR→V, PR→T, SD→K, PD→P, NE→U. Teilbeurteilungen
+    in 17.3–17.5 (Verlauf_Lokaler_Tumorstatus, Verlauf_Tumorstatus_Lymphknoten, Verlauf_Tumorstatus_Fernmetastasen).
+    Abgeglichen mit oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die Landeskrebsregister geplant ab 01.04.2027):
+    diese Felder unverändert gegenüber 3.0.5.'
 - standard: fhir-mii-kds
-  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-onkologie/
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-verlauf
   resource: Observation
-  notes: MII-KDS Modul Onkologie (Verlaufs-Observation; ggf. Profil neu zu definieren)
-- standard: mcode
-  profile_or_url: https://hl7.org/fhir/us/mcode/StructureDefinition-mcode-cancer-disease-status.html
-  resource: CancerDiseaseStatus
   path: Observation.valueCodeableConcept
-  notes: mCODE STU4 — Cancer Disease Status mit eviganceType (clinical, imaging, pathology, lab)
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Verlauf); ein neues Profil ist nicht nötig. Observation.code
+    = SNOMED 396432002 (Pattern), Observation.focus (1..1) → Primärtumor-Condition (mii-pr-onko-diagnose-primaertumor),
+    Datum in effectiveDateTime. value[x] ist extensible an mii-vs-onko-verlauf-gesamtbeurteilung gebunden
+    (oBDS-Gesamtbeurteilung V/T/K/P/D/B/R/Y/U/X), nicht an RECIST: Transformation CR→V, PR→T, SD→K, PD→P,
+    NE→U; die SNOMED-Trendcodes des Elements nur als zusätzliche Codings. Teilbeurteilungen optional in
+    component:Tumor_Verlauf, :Lymphknoten_Verlauf und :Fernmetastasen_Verlauf.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-response-befund
+  resource: Observation
+  path: Observation.valueCodeableConcept.coding:MTB; Observation.method
+  notes: 'MII KDS Molekulares Tumorboard 2026.0.1 (MII_PR_MTB_Response_Befund, abgeleitet von mii-pr-onko-verlauf).
+    Nationales Profil mit RECIST-Kategorien: value[x].coding:MTB REQUIRED mii-vs-mtb-response-befund-beurteilung
+    (CodeSystem https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/CodeSystem/mii-cs-mtb-response-befund-beurteilung:
+    CR, PR, MR Mixed Response, SD, PD, NA Not assessable, NYA Not yet assessable); daneben coding:oBDS
+    mit der oBDS-Gesamtbeurteilung. Observation.method 1..1 REQUIRED: RECIST oder RANO. Abbildung: CR→CR,
+    PR→PR, SD→SD, PD→PD, NE→NA. Observation.partOf verweist auf mii-pr-mtb-systemische-therapie. Das Profil
+    stammt aus dem Kontext des Molekularen Tumorboards (Follow-up einer umgesetzten Empfehlung).'
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-disease-status
+  resource: Observation (CancerDiseaseStatus)
+  path: Observation.valueCodeableConcept
+  notes: mCODE STU4 (4.0.0). Observation.code = LOINC 97509-4 „Cancer disease progression“ (Pattern);
+    value[x] preferred an mcode-condition-status-trend-vs (SNOMED 268910001 improved, 359746009 stable,
+    271299001 worsened, 709137006 undetermined); 260415000 'Not detected' (CR) liegt nicht in diesem VS.
+    Evidenzart über die Erweiterung http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-disease-status-evidence-type
+    (z. B. Bildgebung, SNOMED 363679005). CancerDiseaseStatus ist eine qualitative klinische Trendeinschätzung,
+    kein formales RECIST-Ansprechen; Abbildung PR→268910001, SD→359746009, PD→271299001, NE→709137006
+    als Mapping dokumentieren.
 - standard: omop-cdm
   profile_or_url: https://ohdsi.github.io/CommonDataModel/cdm54.html
-  resource: MEASUREMENT / OBSERVATION (Onkologie-Extension)
-  notes: OHDSI Onkologie-Extension; FHIR-OMOP-Brücke via mCODE↔OMOP
+  resource: MEASUREMENT (Einzelbewertung) + EPISODE (Disease Episode) mit EPISODE_EVENT
+  path: MEASUREMENT.measurement_concept_id / value_as_concept_id / measurement_date; EPISODE.episode_concept_id
+    (Domain Episode), EPISODE.episode_object_concept_id (Condition-Domain), EPISODE.episode_start_date;
+    EPISODE_EVENT (MEASUREMENT → EPISODE)
+  notes: 'OMOP CDM v5.4: Eine bildgebungsbasierte Ansprechbewertung mit standardisiertem Ergebnis gehört
+    laut CDM in MEASUREMENT (laut Beschreibung der Tabelle OBSERVATION gehören Fakten aus standardisierten
+    Tests wie Labor oder Bildgebung mit standardisiertem Ergebnis in MEASUREMENT), nicht in OBSERVATION.
+    Die abgeleitete Krankheitsphase (z. B. Remission, Progression) über EPISODE (episode_concept_id aus
+    der Domain Episode für „disease phase, outcome or treatment“; bei „Disease Episode“ episode_object_concept_id
+    aus der Condition-Domain), mit der Bewertung verknüpft über EPISODE_EVENT. EPISODE und EPISODE_EVENT
+    sind Teil der CDM-v5.4-Spezifikation. Concept-IDs nicht gegen Athena verifiziert.'
 care_process:
-  trigger: Restaging-CT alle 6–9 Wo unter Systemtherapie
-  frequency_pattern: Q6-9W
-  responsible_role: Onkologe / Radiologie
+  trigger: 'nach jeder Restaging-Bildgebung (restagingImagingDate): NSCLC erstmals nach 2, spätestens
+    3 Zyklen Erstlinientherapie (S3 Empf. 8.84/8.100), danach alle 6–9 Wochen unter laufender System-/Erhaltungstherapie
+    (S3 Empf. 16.9) bzw. alle 6–8 Wochen in der therapiefreien Beobachtung nach Erstlinientherapie (Onkopedia
+    NSCLC Kap. 8.2); SCLC nach frühestens 2, i. d. R. 3–4 Zyklen Chemo-Immuntherapie (Onkopedia SCLC Kap.
+    6.1.1.4.1.7), danach alle 6–9 Wochen unter laufender Immunerhaltung (S3 Empf. 16.9, Kap. 16.4); Basisevaluation
+    1 Monat nach Abschluss der Induktionsbehandlung (S3 Empf. 16.9, siehe postInductionEvaluationDate)'
+  frequency:
+    patterns:
+    - per-imaging-event
+    - scheduled
+    schedules:
+    - applies_to:
+      - NSCLC
+      condition: Erstlinientherapie
+      source: s3-lungenkarzinom-5.1
+      section: Empf. 8.84, 8.100
+      notes: erste Kontrolle nach 2, spätestens nach 3 Zyklen (6–9 Wochen)
+    - applies_to:
+      - NSCLC
+      - SCLC
+      condition: unter laufender System- oder Erhaltungstherapie
+      source: s3-lungenkarzinom-5.1
+      section: Empf. 16.9, Kap. 16.4
+      intervals:
+      - every: P6W
+        every_max: P9W
+    - applies_to:
+      - NSCLC
+      condition: therapiefreie Beobachtung nach Erstlinientherapie
+      source: onkopedia-nsclc-2025-04
+      section: Kap. 8.2
+      intervals:
+      - every: P6W
+        every_max: P8W
+    - applies_to:
+      - SCLC
+      condition: Induktionstherapie
+      source: onkopedia-sclc-2026-08
+      section: Kap. 6.1.1.4.1.7
+      notes: Ansprechensbeurteilung nach frühestens 2, in der Regel 3–4 Zyklen
+    - condition: nach Abschluss der Induktionsbehandlung
+      source: s3-lungenkarzinom-5.1
+      section: Empf. 16.9
+      anchor: Abschluss der Induktionsbehandlung
+      at:
+      - P1M
+    notes: gekoppelt an restagingImagingDate
+  responsible_roles:
+  - oncologist
+  - radiologist
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.01 (Konsultationsfassung 04/2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
-    section: Empf. 16.9 (B, modifiziert 2025)
-    recommendation_grade: B
-    evidence_level: n/a
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 16.9 (EK, geprüft 2026)
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 16.4, Empf. 16.9 (EK, Starker Konsens, geprüft 2026), S. 499
+  - source: onkopedia-nsclc-2025-04
+    section: Kap. 8.2 (Kontrollintervall 6–8 Wochen nach Erstlinientherapie — laut Onkopedia S3-Expertenkonsens,
+      in S3-LL 5.1 nicht enthalten); Kap. 6.1.6.2.2.1.2.1 (engmaschige Kontrolle alle 6–8 Wochen als Alternative
+      zur Erhaltungstherapie)
+    accessed: '2026-10-15'
+    locator: Kap. 8.2 Nicht-kurativ intendierte Therapie
+  - source: onkopedia-sclc-2026-08
+    section: Kap. 6.1.1.4.1.7 (Ansprechen auf Chemo-Immuntherapie nach frühestens 2, in der Regel nach
+      3–4 Zyklen beurteilbar)
+    accessed: '2026-10-15'
+    locator: Kap. 6.1.1.4.1.7 Durchführung der Therapie und Therapiedauer
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.2.1 Empf. 8.84 / Kap. 8.6.3.1 Empf. 8.100 (EK, Starker Konsens, geprüft 2026):
+      radiologische Verlaufskontrolle beim NSCLC Stadium IV nach 2 Zyklen (6 Wochen), spätestens nach
+      3 Zyklen (9 Wochen)'
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 8.6.2.1 Empf. 8.84 (S. 293) / Kap. 8.6.3.1 Empf. 8.100 (S. 313); EK, Starker Konsens,
+      geprüft 2026
 iso13972_metadata:
   type: evaluation
   keywords:
@@ -68,15 +186,131 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.2.0
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    id: mihub.lung.surveillance.recistResponse.v0.1
+    date: '2026-05-04'
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.2.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): Codes aus der required-Bindung
+        entfernt bzw. ersetzt: [''kdl|AD060106'', ''snomed-ct|182840001'', ''snomed-ct|271879005'']. Zudem
+        Leitlinien-Resync, Terminologie- und Mapping-Korrekturen'
+    - date: '2026-11-25'
+      change: 'Abgleich: oBDS-Mapping auf XSD 3.1.0 (14.10.2026) abgeglichen'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: value_set.notes berichtigt (CR = 260415000 nicht im mCODE-ValueSet); Trigger
+        und Häufigkeit um die Basisevaluation 1 Monat nach Induktionsende ergänzt; Onkopedia-Fundstelle:
+        Q6-8W in S3-LL 5.1 nicht enthalten; offener Punkt zum Intervall Q6-8W; Gegenrichtung der Beziehung
+        ergänzt (specializes currentTumorStatus, isPartOf postInductionEvaluationDate); Rollenbezeichnung
+        vereinheitlicht (geschlechtsneutrale Form)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); Antworttexte zu den LOINC-Antwortcodes
+        bzw. -listen LL4721-8 ergänzt (docs/audit-log.md §22.9).'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
+      docs/audit-log.md §32; docs/audit-log.md §33
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 5 Änderungen übernommen, 1 Vorschlag verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: 4 Mapping-Operationen
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 6 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 4/4 Zitate gefunden
+  - run: 2026-11-25-audit-log-16
+    scope: evidence, value_set, standard_mappings, issues (soweit geändert)
+    result: 1 Änderung(en) übernommen
+  - run: 2026-11-28-06b-mappings-surveillance
+    scope: standard_mappings
+    result: 1 ergänzt
+  - run: 2026-12-20-audit-log-21
+    scope: value_set.notes, care_process.trigger, care_process.frequency_pattern, evidence.guideline_references,
+      issues, care_process.responsible_role, related_elements
+    result: Notiz berichtigt, Trigger/Häufigkeit ergänzt, 1 Fundstelle präzisiert, 1 offener Punkt; Gegenrichtung
+      ergänzt; Rollenname vereinheitlicht
+  - run: 2026-12-20-audit-log-22
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: 'Wertebereich vs. Definition klären: recistResponse ist als RECIST-1.1-Kategorie definiert (CR/PR/SD/PD/NE),
+    required gebunden ist aber der Wertebereich des mCODE-ValueSets ConditionStatusTrend (bewusste Umstellung,
+    audit-log §13). Dessen SNOMED-Konzepte sind Patientenzustands-Befunde (268910001, 359746009, 271299001,
+    709137006; Parent 418138009 ''Patient condition finding'') bzw. ein Qualifier (260415000 ''Not detected'',
+    Parent 272519000 ''Absence findings''), keine Ansprechkategorien; RECIST-Schwellenwerte sind nicht
+    abgebildet. In mCODE STU4 (4.0.0) enthält ConditionStatusTrendVS nur die vier Zustands-Befunde (nicht
+    260415000) und ist an CancerDiseaseStatus nur ''preferred'' gebunden. Vier der fünf SNOMED-Codes führt
+    auch das generalisierende Element currentTumorStatus; die Abgrenzung beider Elemente ist offen. KDL
+    SD150103 ist eine Dokumentklasse und gehört nicht in das Antwortset. Die Leitlinien geben für die
+    Routine kein Bewertungsschema vor (S3-LL Lungenkarzinom 5.1, Empf. 16.9: Ansprechen wird „evaluiert“;
+    Onkopedia NSCLC/SCLC erwähnen RECIST nicht). Zu entscheiden: (a) Element als klinische Ansprechens-/Tumorstatus-Beurteilung
+    (ggf. nach RECIST 1.1) umdefinieren und den mCODE-Wertebereich beibehalten oder (b) an einen Standard-Kategoriensatz
+    binden – LOINC 88040-1 ''Response to cancer treatment'' mit Antwortliste LL4721-8 „Complete|Partial|Stable|Progressive|Not
+    assessed“ (LA28366-5 Complete response, LA28369-9 Partial response, LA28371-5 Stable disease, LA28370-7
+    Progressive disease, LA9348-9 Not assessed ≈ NE, nicht deckungsgleich) oder das MII-KDS-Onkologie-CodeSystem
+    mii-cs-onko-verlauf-gesamtbeurteilung (V Vollremission/CR, T Teilremission/PR, K keine Änderung/SD,
+    P Progression, U Beurteilung unmöglich u. a.; entspricht dem oBDS-Mapping) –, mit mCODE/SNOMED (z.
+    B. 399056007 Complete therapeutic response, 399204005 Partial therapeutic response, 399178002 Static
+    therapeutic response, 1371415000 Malignant neoplastic disease progression) als Abbildung; ein projekt-lokales
+    CodeSystem ist damit entbehrlich. Bindungsstärke (bisher required) und Datentyp (bisher code) mit
+    entscheiden.'
+- id: I2
+  type: source
+  status: open
+  text: 'Q6-8W ist nur durch Onkopedia NSCLC Kap. 8.2 (April 2025) belegt. Onkopedia verweist dafür auf
+    die S3-LL [117]; die S3-LL 5.1 enthält das Intervall nicht (Empf. 16.9: Wiedervorstellung mindestens
+    alle 3–6 Wochen, CT alle 6–9 Wochen).'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.surveillance.restagingImagingDate.v0.1
+- relation: specializes
+  target: mihub.lung.primarycare.currentTumorStatus.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.postInductionEvaluationDate.v0.1

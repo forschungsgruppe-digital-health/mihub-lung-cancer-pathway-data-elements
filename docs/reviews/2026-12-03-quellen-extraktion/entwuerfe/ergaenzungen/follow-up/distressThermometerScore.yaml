@@ -1,0 +1,243 @@
+id: mihub.lung.followup.distressThermometerScore.v0.2
+uuid: 26e70089-9670-5e8d-b91b-384495857b99
+name: distressThermometerScore
+label_de: Distress-Thermometer Gesamtscore
+definition_de: Score aus dem Distress-Thermometer (NCCN) zur Identifikation psychosozialer Belastung.
+  Cut-off ≥5 typischerweise als Indikation zur weiteren Diagnostik.
+phase: followup
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: integer
+cardinality: 0..1
+unit: '{score}'
+value_set:
+  binding_strength: example
+  codings: []
+  standard_binding_status: no-standard-found
+  notes: 'Kein LOINC- und kein SNOMED-CT-Konzept für das NCCN Distress-Thermometer auf dem MII TermServ
+    (LOINC 2.83, SNOMED CT 20260701; Stand 2026-10-14): $expand ‚distress thermometer‘ ergibt in beiden
+    Systemen 0 Treffer; ‚distress‘, ‚NCCN‘ und ‚thermometer‘ liefern nur andere Konzepte (z. B. FACIT-NCCN-Symptomindizes,
+    Kessler K6/K10, PROMIS, CORE-OM, Thermometer-Geräte), kein DT-Konzept. Der früher notierte Code LOINC
+    63994-4 ist kein gültiger LOINC-Code (Prüfziffer zu 63994 wäre 8; 63994-8 „How long did you wear fixed
+    braces on your teeth [PhenX]“ = PhenX-Item ‚fixed braces‘). Mapping offen (Antrag SNOMED CT / LOINC
+    oder lokales ValueSet).'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-score-instance
+  resource: Observation
+  path: Observation.valueQuantity ({score}); Observation.code; Observation.derivedFrom → QuestionnaireResponse
+  notes: MII KDS PRO 2026.7.0 (stabil), generische Score-Instanz; wie qualityOfLifeScore. value[x] erlaubt
+    nur Quantity, CodeableConcept oder string, kein integer; der Wert 0–10 kommt daher als valueQuantity
+    mit UCUM {score}. Für das Distress-Thermometer gibt es weder im MII-Score-Katalog (mii-cs-pro-score-catalogue)
+    noch im MII-Fragebogenkatalog (mii-cs-pro-questionnaire-catalogue) einen Code; Observation.code braucht
+    bis dahin einen lokalen Code (siehe value_set.notes). Antworten als QuestionnaireResponse nach https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-questionnaire-response
+    (Basis SDC), verknüpft über derivedFrom.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueInteger (0–10)
+  notes: FHIR R4 (4.0.1), ohne Profil; Übergangs-Mapping. Observation.code lokal (kein LOINC- oder SNOMED-Code,
+    siehe value_set.notes); Antworten optional als QuestionnaireResponse über Observation.derivedFrom.
+constraints_de: 'Wertebereich 0..10 (ganzzahlig; Selbsteinschätzung durch die Patient:in). Cut-off ≥5
+  = auffällig (S3-LL Psychoonkologie 2.1 Tab. 8: 0–4 unauffällig, 5–10 auffällig) → vertiefende Diagnostik,
+  Information, Beratung (Kap. 7.4).'
+care_process:
+  trigger: bei jeder Nachsorgevisite (Raster Empf. 16.7); zusätzlich bei Therapieende, Rezidiv/Progress
+    oder Änderung des Erkrankungsstatus
+  frequency_pattern: Q3M-Y1-Y2;Q6M-Y3-Y5
+  responsible_role: Onkologe / Psychoonkologie
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    section: 'Kap. 5.2, Empf. 5.2 (EK, Konsens, geprüft 2026: validierte multidimensionale Erfassungsinstrumente);
+      Tab. 6 (Kap. 5.3, Faktor 1 ‚Probleme und Bedürfnisse d. Patient:in'': Distress-Thermometer mit Problemliste
+      [39 = Mehnert 2006, deutsche Version des NCCN-DT])'
+    recommendation_grade: EK
+    evidence_level: n/a
+    accessed: '2026-10-15'
+    locator: S3 Palliativmedizin 3.0 Empf. 5.2 (EK, Konsens, geprüft 2026), Kap. 5.2; Tab. 6 (Kap. 5.3),
+      S. 56
+  - source: OCP Lung (AU)
+    version: 2nd ed. 2021 (Update 07/2025)
+    url: https://www.cancer.org.au/assets/pdf/ocp/lung-cancer-2nd-edition
+    section: 'Principle 4 Supportive care (Box ‚Validated screening tools'': NCCN Distress Thermometer
+      and Problem Checklist; Key review points: end of treatment, throughout survivorship, diagnosis of
+      recurrence); Step 5.4.1 (Survivorship: Verweis auf die Principle-4-Instrumente)'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    accessed: '2026-10-15'
+    locator: OCP Lung 2nd ed., Principle 4 Supportive care (Box „Validated screening tools“, S. 13; Key
+      review points); Step 5.4.1
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: 'Kap. 11 (Verweis auf S3-LL Psychoonkologie — Screening; kein Instrument benannt); Empf.
+      16.1 (EK: Bedarf an Psychoonkologie erkennen)'
+    recommendation_grade: EK
+    evidence_level: n/a
+    accessed: '2026-10-15'
+    locator: S3 Lungenkarzinom Kap. 11, S. 469; Empf. 16.1 (EK), S. 492
+  - source: andere
+    version: S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie
+    section: 'Empf. 7.4 (A, LoE 1b, Konsens, modifiziert 2023: Distress-Thermometer als validiertes Screeninginstrument
+      für psychosoziale Belastung); Tab. 8 (DT 0–4 unauffällig / 5–10 auffällig, Evidenzlevel 1b); Kap.
+      7.4 (auffälliger Screeningwert → vertiefende Diagnostik, Information, Beratung und Begleitung)'
+    recommendation_grade: A
+    evidence_level: 1b
+    accessed: '2026-10-15'
+    locator: S3 Psychoonkologie 2.1 Empf. 7.4 (A, LoE 1b, Konsens, modifiziert 2023), Kap. 7.3.1; Tab.
+      8 (S. 55); Kap. 7.4
+  - source: andere
+    version: S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie
+    section: Kap. 7.2, Empf. 7.3 (konsensbasiert, modifiziert 2023, Starker Konsens; wiederholtes Screening
+      im Krankheitsverlauf); Referenz-Empfehlung von QI 3 (Kap. 13, Tab. 12, S. 170)
+    recommendation_grade: EK
+    evidence_level: n/a
+    accessed: '2026-12-03'
+    locator: Kap. 7.2, Empf. 7.3, S. 50; QI 3 in Kap. 13, Tab. 12, S. 170
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    section: Kennzahlenbogen Lunge, Kennzahl 5 (Kennzahl, Zähler/Nenner; Sollvorgabe ≥ 65 %; instrumentenneutral)
+    recommendation_grade: n/a
+    evidence_level: n/a
+    accessed: '2026-12-04'
+    locator: Tabellenblatt KB_Lunge, KN 5
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    section: 'Kap. 1.4.2 Psychoonkologie – Angebot und Zugang (Anforderung, „ist zu dokumentieren“: Screening
+      durchführen und Ergebnis dokumentieren)'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    accessed: '2026-12-04'
+    locator: EB 1.4.2
+  - source: andere
+    version: S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie
+    section: Kap. 7.2, Empf. 7.2 (konsensbasiert, modifiziert 2023, Starker Konsens; Screening auf psychosoziale
+      Belastungen für alle Krebspatient:innen)
+    recommendation_grade: EK
+    evidence_level: n/a
+    accessed: '2026-12-03'
+    locator: Kap. 7.2, Empf. 7.2, S. 50
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - followup
+  authors:
+  - MiHUB Konsortium AP8 — Datenelement-Erhebung
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.2.0
+  creation_date: '2026-05-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    id: mihub.lung.followup.distressThermometerScore.v0.1
+    date: '2026-05-04'
+    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.2.0
+    date: '2026-10-15'
+    change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): Codes aus der required-Bindung
+      entfernt bzw. ersetzt: [''loinc|63994-4'']. Zudem Leitlinien-Resync, Terminologie- und Mapping-Korrekturen;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-04:
+      Ergänzungen aus der Quellen-Extraktion (Fundstellen S3-LL Psychoonkologie Empf. 7.2 und 7.3 (QI
+      3), DKG-Kennzahl 5 und Erhebungsbogen 1.4.2; offene Punkte); Gesamtprüfung 2026-12-04 (isPartOf
+      psychosocialDistressScreening; offener Punkt auf diesen Entwurf verwiesen, ergaenzungen-1); 2026-12-20
+      (Tiefenprüfung): value_set: binding_strength required → example, standard_binding_status pending-mapping
+      → no-standard-found (kein Konzept in LOINC und SNOMED CT); Palliativ-Referenz beginnt mit Empf.
+      5.2, recommendation_grade EK'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §18; docs/audit-log.md §21
+  verification:
+  - date: '2026-10-13'
+    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-10-13-terminologie-verifikation.md
+  - date: '2026-10-14'
+    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
+      Terminologie/Semantik)'
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 6 Änderungen übernommen, 0 Vorschläge verworfen
+    report: docs/reviews/2026-10-14-zweitpruefung.md
+  - date: '2026-10-15'
+    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
+      maschinell geprüft)
+    scope: standard_mappings
+    result: keine Änderung nötig
+    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
+  - date: '2026-10-15'
+    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+    scope: value_set.codings
+    result: keine Codings
+    report: docs/audit-log.md §14.5
+  - date: '2026-10-15'
+    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
+      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+    scope: evidence.guideline_references
+    result: 4/4 Zitate gefunden
+    report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 2 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06c-mappings-nachsorge.md
+  - date: '2026-12-04'
+    method: Ergänzung aus der Quellen-Extraktion 2026-12-03/04 (KI-Agent mit KI-Gegenprüfung und Gesamtprüfung)
+    scope: evidence.guideline_references, issues, related_elements
+    result: 4 Fundstellen mit wörtlichem Zitat ergänzt (Teile 03 und 07); 4 offene Punkte; Codes am MII
+      TermServ nachgeprüft (weiterhin kein Code); isPartOf auf den Entwurf psychosocialDistressScreening
+      (Gesamtprüfung, ergaenzungen-1)
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/e1.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.binding_strength, value_set.standard_binding_status, evidence.guideline_references
+    result: Bindung example / no-standard-found, Empf. 5.2 als EK
+    report: docs/audit-log.md §21
+issues:
+- 'Kandidat psychosocialDistressScreening (Quellen-Extraktion 2026-12): instrumentenneutrales psychosoziales
+  Belastungsscreening mit Instrument, Datum und Ergebnis (S3-LL Psychoonkologie QI 3, DKG-Kennzahl 5,
+  Erhebungsbogen 1.4.2). Abgedeckt durch den Entwurf mihub.lung.followup.psychosocialDistressScreening.v0.1
+  (Gesamtprüfung 2026-12-04); Verweis gilt nur, wenn dieser freigegeben wird. Dieses Element bleibt der
+  Score des Distress-Thermometers (isPartOf). Ab 2027 Teil des onkologischen Basisscreenings (Entwurf
+  oncologicalBaselineScreening der Quellen-Extraktion 2026-12).'
+- 'Abgeleitet aus Durchführung und Ergebnis des Screenings (in diesem Element: Score ≥ 5 = überschwellig),
+  gehört in die Auswertungsschicht: Anteil der gescreenten Patient:innen (QI 3, DKG-Kennzahl 5, Sollvorgabe
+  ≥ 65 %) und Anteil der im Distress-Screening überschwellig Belasteten (Erhebungsbogen 1.4.2).'
+- 'Nachprüfung 2026-12-04 am MII TermServ: für das Distress-Thermometer weiterhin kein Code (SNOMED CT
+  International 20260701, Germany Edition 20261115, LOINC 2.83); Codes offen.'
+- 'Schutzbedürftige Angabe (in der Quellen-Extraktion als sensibel markiert): Erfassung und Weitergabe
+  nur im Rahmen der Einwilligung bzw. des Behandlungsvertrags; Zugriffsregeln im Rechte- und Consent-Konzept
+  festlegen.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.followup.psychosocialDistressScreening.v0.1

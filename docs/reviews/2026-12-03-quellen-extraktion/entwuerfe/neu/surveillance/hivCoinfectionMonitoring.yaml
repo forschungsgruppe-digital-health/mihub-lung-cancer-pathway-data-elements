@@ -1,0 +1,116 @@
+id: mihub.lung.surveillance.hivCoinfectionMonitoring.v0.1
+uuid: cdb1c67a-55b4-44b3-8fa1-feb8aa8efd6e
+name: hivCoinfectionMonitoring
+label_de: 'HIV-Infektion: CD4-Zellzahl und Viruslast unter Tumortherapie'
+definition_de: 'Bei HIV-positiven Patient:innen: Verlaufswerte der CD4-Helferzellen und der HIV-Viruslast
+  sowie die antiretrovirale Therapie während der Tumortherapie.'
+phase: surveillance
+tumor_entity:
+- NSCLC
+category: laborbefund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 24467-3
+    display: CD3+CD4+ (T4 helper) cells [#/volume] in Blood
+  - system: loinc
+    code: 20447-9
+    display: HIV 1 RNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  - system: snomed-ct
+    code: '416234007'
+    display: Highly active antiretroviral therapy
+  notes: 'Teilangaben: CD4-Zellzahl = LOINC 24467-3 „CD3+CD4+ (T4 helper) cells [#/volume] in Blood“ (UCUM
+    /uL; Schwelle der Quelle unter 200/µl); HIV-Viruslast = LOINC 20447-9 „HIV 1 RNA [#/volume] (viral
+    load) in Serum or Plasma by NAA with probe detection“ (UCUM {copies}/mL); antiretrovirale Therapie
+    = 416234007 Highly active antiretroviral therapy mit der Angabe, ob das Regime ungeboostert ist (kein
+    eigener Code; Substanzen über ATC). Je Labor können andere LOINC-Codes (Methode, Material) zutreffen.
+    315124004 HIV viral load (SNOMED CT) ist am TermServ vorhanden, nicht übernommen.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code (LOINC); Observation.valueQuantity; Observation.effectiveDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil; je Laborwert eine Observation. Ein MII-Laborprofil ist in der geprüften
+    Paketliste nicht enthalten.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationStatement
+  resource: MedicationStatement
+  path: MedicationStatement.medication[x] (ATC); MedicationStatement.effective[x]
+  notes: MII KDS Medikation 2026.0.0 für die antiretrovirale Therapie.
+instruction_de: Bei bekannter HIV-Infektion während der onkologischen Therapie in regelmäßigen Abständen
+  CD4-Zellzahl und HIV-Viruslast mit Datum erfassen bzw. aus der HIV-Schwerpunktversorgung übernehmen
+  und die laufende antiretrovirale Therapie angeben.
+constraints_de: Nur bei bekannter HIV-Infektion.
+care_process:
+  trigger: Laufende Tumortherapie bei bekannter HIV-Infektion
+  frequency_pattern: regelmäßig unter Tumortherapie (Intervall in der Quelle nicht festgelegt)
+  responsible_role: Onkolog:in in Abstimmung mit der HIV-Schwerpunktversorgung
+evidence:
+  guideline_references:
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: 'Kap. 6.3.7 HIV-assoziierte Lungenkarzinome (ohne Empfehlungsgrad; Wortlaut: „sollte“)'
+    locator: dritter Absatz; Druckfassung S. 66
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - HIV
+  - CD4-Zellzahl
+  - Viruslast
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat hivCoinfectionMonitoring, Batch 8;
+      Teile 05)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Hinweis zu riskFactorAndAlert, ergaenzungen-17)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstellen, davon 1 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md
+issues:
+- 'Besonders sensible Gesundheitsangabe (HIV-Status, Art. 9 DSGVO): Erfassung, Weitergabe und Sekundärnutzung
+  nur mit Einwilligung bzw. gesetzlicher Grundlage; Zugriffsregeln (Rollen, Erforderlichkeit) festlegen.'
+- 'Grenzfall nach der Arbeitsdefinition („nicht jeder Laborwert“): bündelt zwei Laborwerte und eine Angabe
+  zur Medikation; betrifft eine kleine Gruppe, die Werte liegen meist in der HIV-Schwerpunktversorgung
+  vor.'
+- 'Die Einstufung „CD4 unter 200/µl“ ist abgeleitet (Auswertungsschicht). Verwandt: laboratoryPanelSurveillance.'
+- 'Die Voraussetzung (bekannte HIV-Infektion, 86406008) führt riskFactorAndAlert (primarycare): Nach ergaenzungen-17
+  (b) wird dort nur die Aufzählung der Gegenanzeigen einer Immuntherapie ergänzt, die id bleibt. dependsOn
+  auf dieses Element bei Freigabe der Ergänzung setzen; dieses Element betrifft den Verlauf unter Therapie.'

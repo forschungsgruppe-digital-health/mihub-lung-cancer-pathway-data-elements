@@ -13,12 +13,12 @@ Quelle*; CSV/Markdown/FHIR-Sichten werden daraus generiert. Schema:
 ## Harte Grenzen — NIE tun
 - **Keine personenbezogenen / realen Patientendaten** ins Repo oder in Prompts — nur abstrakte
   Datenelement-Definitionen.
-- **Auto-generierte Dateien nicht von Hand editieren:** `catalog/data-dictionary.csv` + `.md`,
+- **Auto-generierte Dateien nicht von Hand editieren:** alles unter `catalog/`,
   `docs/phases-overview.md`, alles unter `derived/`. Stattdessen `python scripts/build-catalog.py`.
 - **Klinische Freigabe (`publication_status`) nicht autonom heben** (AuthorDraft → … →
   ApprovedForProductionUse ist menschliche/klinische Entscheidung).
 - **Schema-Enums (Phase, Standards, Datentypen …) nicht stillschweigend ändern** — additiv +
-  begründet; bestehende 51 YAMLs müssen gültig bleiben.
+  begründet; alle bestehenden YAMLs müssen gültig bleiben.
 
 ## Qualitäts-Gate (eine Änderung ist erst fertig, wenn das grün ist)
 - `python scripts/validate.py` — alle YAMLs gegen das JSON-Schema (CI-erzwungen).
@@ -41,6 +41,7 @@ passt. Vollständiger vendor-neutraler Katalog: **`AGENTS.md` → „Agent capab
 - **`data-element-validator`** — YAML-/Codings-/Konsistenz-Prüfung, Catalog-Regeneration.
 - **`check-duplicate-data-element`** — Dubletten-/Ähnlichkeitsprüfung neuer Kandidaten (read-only).
 - **`ai-usage-curator`** — pflegt `AI_USAGE.md` (EU AI Act Art. 50).
+- **`license-privacy-check`** — prüft Lizenzbedingungen, Zitatverbot und personenbezogene Daten (`scripts/check-license-privacy.py`).
 
 ## Zuerst nachschlagen
 [`README.md`](../README.md) · [`docs/howto-add-element.md`](../docs/howto-add-element.md) ·

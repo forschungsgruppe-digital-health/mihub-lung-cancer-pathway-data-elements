@@ -1,0 +1,142 @@
+id: mihub.lung.treatment.localTherapyCompletionDate.v0.1
+uuid: f88ec4da-e291-40de-ac86-9b9836538d94
+name: localTherapyCompletionDate
+label_de: Abschlussdatum der lokal-ablativen bzw. multimodalen Therapie
+definition_de: Datum, an dem die Operation, Strahlentherapie oder Radiochemotherapie abgeschlossen wurde,
+  bei mehreren Modalitäten das Ende der letzten. Von ihm aus rechnen die Leitlinienfristen der Nachsorge
+  (Erstvorstellung binnen 8 Wochen, Nachsorgeintervalle).
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: dateTime
+cardinality: 0..1
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '413947000'
+    display: Date treatment stopped
+  notes: 413947000 Date treatment stopped bezeichnet die Angabe (Observable); der Wert ist ein Datum.
+    413943001 Date chemotherapy completed ist am TermServ vorhanden, deckt aber nur die Chemotherapie
+    ab.
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: ST_Typ, OP_Typ, SYST_Typ
+  path: ST/Menge_Bestrahlung/Bestrahlung/Ende (14.6); OP/Datum (13.2); SYST/Ende (16.8)
+  notes: 'XSD „3.1.0 vom 14.10.2026“: Bestrahlung/Ende und SYST/Ende optional (minOccurs 0); bei der Operation
+    ist das OP-Datum zugleich das Ende. Das Element ist das späteste dieser Daten im Primärbehandlungskonzept.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie
+  resource: Procedure
+  path: Procedure.performedPeriod.end
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Strahlentherapie).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.performedDateTime
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Operation).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie
+  resource: Procedure
+  path: Procedure.performedPeriod.end
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Systemische_Therapie); nur bei Radiochemotherapie.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.performedPeriod.end bzw. Procedure.performedDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Nach Abschluss der lokalen bzw. multimodalen Primärtherapie das Datum des letzten Behandlungstags
+  angeben (letzter Bestrahlungstag, OP-Datum bzw. letzter Tag der simultanen Chemotherapie); bei mehreren
+  Modalitäten das späteste Datum.
+constraints_de: Datum ≥ Beginn der jeweiligen Therapie.
+care_process:
+  trigger: Abschluss der Primärtherapie (Operation, Strahlentherapie, Radiochemotherapie)
+  frequency_pattern: once-per-treatment-completion
+  responsible_role: Onkolog:in bzw. Radioonkolog:in
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Empf. 16.5 (evidenzbasiert, geprüft 2026, Konsens); Empfehlungsgrad gedruckt als A/B; „soll“-Teil
+      = A
+    locator: Kap. 16.3, S. 497
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Empf. 16.7 (konsensbasiert, geprüft 2026, Starker Konsens)
+    locator: Kap. 16.3, S. 498
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Therapieabschluss
+  - Nachsorge
+  - Datum
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat localTherapyCompletionDate, Batch
+      7; Teile 03)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 1 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 2 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md
+issues:
+- 'G2: Teilangabe des Sammelelements cancerTreatmentHistory (Phase primarycare), dessen Definition den
+  Zeitraum der Behandlung verlangt, dessen Datentyp ihn aber nicht trägt; das Sammelelement bleibt (Entscheidung
+  5).'
+- Abgeleitet aus den Enddaten von radiotherapyCourse, systemicTherapyPeriod und dem OP-Datum (lungResectionProcedure);
+  eigenes Element als Bezugspunkt der Nachsorgefristen (firstFollowUpVisitDate, followUpInterval, structuredFollowUpPlan).
+- 'Die Frist „Erstvorstellung binnen 8 Wochen“ ist eine Zeitspanne: abgeleitet aus diesem Datum und firstFollowUpVisitDate,
+  gehört in die Auswertungsschicht (Entscheidung 15).'
+- 'Offen: Zählen eine adjuvante Systemtherapie oder eine Konsolidierung (z. B. Durvalumab über 1 Jahr)
+  zum Abschluss? Empf. 16.5 nennt die Strahlentherapie, Empf. 16.7 den „Abschluss der Therapie“.'
+- Kandidat war für die Phase primarycare vorgeschlagen (Abschnitt Nachsorge); zugewiesen treatment.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyPeriod.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1

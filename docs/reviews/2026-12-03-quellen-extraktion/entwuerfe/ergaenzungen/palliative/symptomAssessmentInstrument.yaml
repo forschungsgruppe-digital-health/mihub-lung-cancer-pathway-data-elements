@@ -1,0 +1,230 @@
+id: mihub.lung.palliative.symptomAssessmentInstrument.v0.1
+uuid: 4aa8311c-adfe-5514-afa6-a61e642b5b0c
+name: symptomAssessmentInstrument
+label_de: Symptomerfassungs-Instrument
+definition_de: Standardisiertes Instrument zur multidimensionalen Symptomerfassung in der Palliativversorgung
+  (MIDOS2, ESAS-r, IPOS / POS, Distress-Thermometer).
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: pending-mapping
+  notes: 'Instrumente gemäß S3-LL Palliativmedizin 3.0 Tab. 6 Zeile 1 (Auswahl, ''z.B.''): MIDOS 2 (deutsche
+    Version des ESAS; Stiel et al. 2010), ESAS/ESAS-r, IPOS/POS, Distress-Thermometer mit Problemliste.
+    MII TermServ (Stand 2026-10-14): ESAS = SNOMED CT 451021004 (assessment scale; kein eigenes Konzept
+    für ESAS-r), zusätzlich LOINC-Panel 112503-8 „Edmonton Symptom Assessment System [Edmonton Symptom
+    Assessment System]“ und Gesamtscore 112493-2 „Total score [Edmonton Symptom Assessment System]“; IPOS
+    = SNOMED CT 718975008/718973001 (Patientenversion 1 Woche/3 Tage), Staff-Versionen 718967002/718971004.
+    Für MIDOS 2, POS und IPOS per Textsuche kein LOINC-Code; für MIDOS 2 und die Original-POS kein SNOMED-CT-Code
+    – lokaler Platzhalter MIDOS2, Mapping offen. NCCN Distress-Thermometer: weder LOINC noch SNOMED CT
+    (siehe distressThermometerScore).'
+  codings:
+  - system: local-no-standard-binding
+    code: MIDOS2
+    display: Minimales Dokumentationssystem 2
+  - system: snomed-ct
+    code: '718975008'
+    display: Integrated Palliative care Outcome Scale Patient Version (1 week recall period)
+  - system: snomed-ct
+    code: '451021004'
+    display: Edmonton Symptom Assessment System
+  - system: snomed-ct
+    code: '718973001'
+    display: Integrated Palliative care Outcome Scale Patient Version (3 day recall period)
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-questionnaire-response
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.questionnaire (Canonical des Instruments)
+  notes: 'MII KDS PRO 2026.7.0 (MII_PR_PRO_QuestionnaireResponse, Basis SDC 3.0.0). Das Instrument ergibt
+    sich aus QuestionnaireResponse.questionnaire. Nur für MIDOS2 gibt es einen MII-Fragebogen: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/Questionnaire/mii-qst-pro-midos-midos2
+    (status draft; 11 Symptom-Items vierstufig, Wohlbefinden, Freitext) mit Questionnaire.code midos-midos2
+    aus https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/CodeSystem/mii-cs-pro-questionnaire-catalogue.
+    Dieser Katalogcode kann den projekt-lokalen Platzhalter MIDOS2 ergänzen. Für ESAS/ESAS-r, IPOS/POS
+    und das Distress-Thermometer enthält der Katalog (26 Codes) keinen Eintrag; dafür wären eigene Questionnaire-Ressourcen
+    nötig. Der Ballot 2027.0.0-ballot.2 ergänzt den Score-Code midos2-symptom-sum.'
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKFormularDaten
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.questionnaire
+  notes: ISiK Stufe 6 (de.gematik.isik 6.0.0). Generisches Profil für ausgefüllte Formulare im Krankenhaus-Primärsystem;
+    questionnaire 1..1, subject 1..1, authored 1..1. Das zugehörige Formular folgt https://gematik.de/fhir/isik/StructureDefinition/ISiKFormularDefinition.
+    ISiK definiert keine Palliativ-Instrumente.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.questionnaire; alternativ Observation.method an den abgeleiteten Score-
+    bzw. Symptom-Observations
+  notes: 'FHIR R4 (4.0.1). Die SNOMED-Codes des Elements (451021004 ESAS, 718975008 und 718973001 IPOS)
+    sind Assessment-scale-Konzepte und eignen sich als Questionnaire.code bzw. Observation.method. Näherung
+    in Abrechnungsdaten: OPS 1-774 Standardisiertes palliativmedizinisches Basisassessment (PBA) und 1-773
+    Multidimensionales palliativmedizinisches Screening und Minimalassessment (Kurzform des Basisassessments)
+    zeigen, dass standardisiert erhoben wurde, nicht mit welchem Instrument (OPS 2027, Stand 16.10.2026).'
+care_process:
+  trigger: bei Aufnahme/zu Beginn der Versorgung, wiederholt im Verlauf und bei Änderung der klinischen
+    Situation
+  frequency_pattern: regelmäßig + bei klinischer Veränderung; instrumentabhängig (z. B. MIDOS stationär
+    1–2× täglich, IPOS in regelmäßigen Intervallen, z. B. wöchentlich)
+  responsible_role: Behandlungsteam (Primärbehandelnde/Onkologie; APV-Behandelnde mit palliativmedizinischer
+    Zusatzqualifikation; in SPV Palliativ-Team); Patient:in (Selbsteinschätzung per PROM bevorzugt)
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    section: 'Kap. 5.2, Empf. 5.1 (geprüft 2026: Bedürfnisse/Belastungen wiederholt und bei Änderung der
+      klinischen Situation erfassen) und Empf. 5.2 (geprüft 2026: validierte multidimensionale Erfassungsinstrumente);
+      Tab. 6 Zeile 1 (MIDOS 2, ESAS/ESAS-r, IPOS/POS, Distress-Thermometer)'
+    recommendation_grade: EK
+    evidence_level: n/a
+    accessed: '2026-10-15'
+    locator: Kap. 5.2, Empf. 5.2 (S. 52); Tab. 6 Zeile 1 (S. 56)
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    section: 'Statement 8.6 (EK, modifiziert 2026: standardisiertes Symptomassessment regelmäßig neben
+      frühzeitiger Palliativberatung)'
+    recommendation_grade: EK
+    evidence_level: n/a
+    accessed: '2026-10-15'
+    locator: Kap. 8.2, Statement 8.6 (S. 203)
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    section: Kap. 24 Qualitätsindikatoren, Tab. 75, QI 10 Symptomerfassung mittels MIDOS oder IPOS (Qualitätsindikator)
+    recommendation_grade: n/a
+    evidence_level: n/a
+    accessed: '2026-12-03'
+    locator: Tab. 75, QI 10, S. 641
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    section: Kap. 24 Qualitätsindikatoren, Tab. 75, QI 4 Symptomassessment in der Sterbephase (Qualitätsindikator;
+      validiertes Instrument in den letzten 72 Stunden vor dem Tod)
+    recommendation_grade: n/a
+    evidence_level: n/a
+    accessed: '2026-12-03'
+    locator: Tab. 75, QI 4, S. 639
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    section: Kennzahlenbogen Lunge, Kennzahl 30 (Kennzahl, Zähler/Nenner; ohne Sollvorgabe)
+    recommendation_grade: n/a
+    evidence_level: n/a
+    accessed: '2026-12-04'
+    locator: Tabellenblatt KB_Lunge, KN 30
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    section: 'Kap. 9.1 Palliativversorgung (Anforderung, „erforderlich“: Screening auf Symptome und Belastungen
+      mit MIDOS oder IPOS; keine ausdrückliche Dokumentationspflicht)'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    accessed: '2026-12-04'
+    locator: EB 9.1
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - palliative
+  authors:
+  - MiHUB Konsortium AP8 — Datenelement-Erhebung
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.1
+  creation_date: '2026-05-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    date: '2026-05-04'
+    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.1.1
+    date: '2026-10-15'
+    change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
+      3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-04:
+      Ergänzungen aus der Quellen-Extraktion (Fundstellen QI 10, QI 4, DKG-Kennzahl 30 und Erhebungsbogen
+      9.1; offene Punkte); Gesamtprüfung 2026-12-04 (isPartOf palliativeNeedsAssessment; offene Punkte
+      auf die Entwürfe palliativeNeedsAssessment und palliativeNeedsAssessmentTreatment verwiesen, ergaenzungen-5)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §18
+  verification:
+  - date: '2026-10-13'
+    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-10-13-terminologie-verifikation.md
+  - date: '2026-10-14'
+    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
+      Terminologie/Semantik)'
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 9 Änderungen übernommen, 0 Vorschläge verworfen
+    report: docs/reviews/2026-10-14-zweitpruefung.md
+  - date: '2026-10-15'
+    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
+      maschinell geprüft)
+    scope: standard_mappings
+    result: keine Änderung nötig
+    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
+  - date: '2026-10-15'
+    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+    scope: value_set.codings
+    result: 1 LOCAL, 3 OK
+    report: docs/audit-log.md §14.5
+  - date: '2026-10-15'
+    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
+      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+    scope: evidence.guideline_references
+    result: 2/2 Zitate gefunden
+    report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 3 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
+  - date: '2026-12-04'
+    method: Ergänzung aus der Quellen-Extraktion 2026-12-03/04 (KI-Agent mit KI-Gegenprüfung und Gesamtprüfung)
+    scope: evidence.guideline_references, issues, related_elements
+    result: 4 Fundstellen ergänzt, davon 2 mit wörtlichem Zitat (Teil 07; Teil 04 ohne Zitat); 3 offene
+      Punkte; isPartOf auf den Entwurf palliativeNeedsAssessment; Kennzahl 30 auf den Entwurf palliativeNeedsAssessmentTreatment
+      verwiesen (ergaenzungen-5)
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/e1.md
+issues:
+- 'Kandidat palliativeNeedsAssessment (Quellen-Extraktion 2026-12): Zeitpunkt der Erfassung (QI 4, QI
+  10) und Ergebnis je Dimension (physisch, psychisch, sozial, spirituell) mit Informationsbedarf (S3-LL
+  Palliativmedizin Empf. 5.1). Abgedeckt durch den Entwurf mihub.lung.palliative.palliativeNeedsAssessment.v0.1
+  (Gesamtprüfung 2026-12-04); Verweis gilt nur, wenn dieser freigegeben wird. Dieses Element bleibt das
+  Instrument (isPartOf).'
+- 'DKG-Kennzahl 30 zählt ab Stadium IV bei Diagnose bzw. neu aufgetretenem Rezidiv oder Fernmetastasen,
+  nicht erst in der Palliativphase: Abgedeckt durch den Entwurf mihub.lung.treatment.palliativeNeedsAssessmentTreatment.v0.1
+  (Gesamtprüfung 2026-12-04); Verweis gilt nur, wenn dieser freigegeben wird. (G1 zu palliativeNeedsAssessment)'
+- 'Abgeleitet aus Instrument und Zeitpunkt der Symptomerfassung (den Zeitpunkt hält der Entwurf palliativeNeedsAssessment),
+  gehört in die Auswertungsschicht: Anteile nach QI 4, QI 10 (S3-LL Palliativmedizin) und DKG-Kennzahl
+  30.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.palliative.palliativeNeedsAssessment.v0.1

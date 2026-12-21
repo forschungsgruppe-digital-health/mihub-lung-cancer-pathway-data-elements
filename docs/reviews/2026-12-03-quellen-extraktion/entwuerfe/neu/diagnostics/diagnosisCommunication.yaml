@@ -1,0 +1,117 @@
+id: mihub.lung.diagnostics.diagnosisCommunication.v0.1
+uuid: ac7276e0-7461-4188-9af3-41243526118d
+name: diagnosisCommunication
+label_de: Mitteilung der Diagnose (Datum, persönlich)
+definition_de: Datum und Form, in der die Diagnose, vor allem ein bösartiger Befund, der Patient:in mitgeteilt
+  wurde. Die Mitteilung soll persönlich durch eine Ärzt:in im direkten Kontakt erfolgen.
+phase: diagnostics
+tumor_entity:
+- lung_cancer_any
+category: kontakt-visite
+datatype: dateTime
+cardinality: 0..1
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Elementcode 310867007 (Mitteilung der Diagnose). Form der Mitteilung als Zusatzangabe: persönlich
+    im direkten Kontakt = 1269515004, telefonisch = 185317003, per Video = 719410009, andere indirekte
+    Form = 185316007. Die Werteliste der Form ist ein Vorschlag.'
+  codings:
+  - system: snomed-ct
+    code: '310867007'
+    display: Informing patient of diagnosis
+  - system: snomed-ct
+    code: '1269515004'
+    display: Face to face consultation with patient
+  - system: snomed-ct
+    code: '185317003'
+    display: Telephone encounter
+  - system: snomed-ct
+    code: '719410009'
+    display: Consultation via video conference
+  - system: snomed-ct
+    code: '185316007'
+    display: Indirect encounter
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (coding:sct 310867007); Procedure.performedDateTime
+  notes: MII KDS Basismodule 2026.0.1 (MII_PR_Prozedur_Procedure). Für die Diagnosemitteilung gibt es
+    keinen OPS-Code; die OPS-Slice bleibt leer.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.sent (Datum); Communication.medium (Form; Beispiel-ValueSet ParticipationMode);
+    Communication.topic
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Datum erfassen, an dem der Patient:in die Diagnose, vor allem ein bösartiger Befund, mitgeteilt
+  wurde, dazu die Form der Mitteilung. Die Mitteilung soll persönlich durch eine Ärzt:in im direkten Kontakt
+  erfolgen.
+constraints_de: Nur die Erstmitteilung der Diagnose; spätere Aufklärungsgespräche sind andere Elemente.
+care_process:
+  trigger: Vorliegen des Befunds der Diagnosesicherung
+  frequency_pattern: once je Diagnose
+  responsible_role: Ärzt:in (Pneumolog:in / Onkolog:in)
+evidence:
+  guideline_references:
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: Kap. 2.1.6 Diagnosemitteilung Dignität [Anforderung (ohne Dokumentationspflicht)]
+    locator: EB 2.1.6
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Diagnosemitteilung
+  - Arzt-Patienten-Kommunikation
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat diagnosisCommunication, Batch 3; Teile
+      07 Nr. 9)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 5 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n3.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstellen, davon 1 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'Zeit bis zur Diagnosemitteilung (< 1 Woche laut EB 2.1.6): abgeleitet aus Befund- und Mitteilungsdatum,
+  gehört in die Auswertungsschicht. Ab welchem Ereignis die Frist läuft, sagt das EB nicht.'
+- Anforderung des EB ohne Dokumentationspflicht.
+- Werteliste der Form ist ein Vorschlag; das EB nennt nur „persönlich und im direkten Kontakt“. Präsenz
+  und Video sind wie in consultationModality (surveillance) codiert.
+- 'Verwandt: illnessDisclosureStatus (palliative, Entwurf einer anderen Gruppe; Stand der Aufklärung je
+  Thema, auch Diagnose, mit Datum des letzten Gesprächs); dieses Element erfasst nur die Erstmitteilung.'
+related_elements: []

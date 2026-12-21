@@ -1,0 +1,160 @@
+id: mihub.lung.followup.bronchoscopyFollowUp.v0.1
+uuid: c6fbe35a-6861-5fa1-bdf8-279786068bbe
+schema_version: '2.0'
+name: bronchoscopyFollowUp
+label_de: Bronchoskopie in der Nachsorge
+definition_de: Datum einer (diagnostischen) Bronchoskopie in der Nachsorge; indiziert nur bei hohem Lokalrezidivrisiko
+  (z. B. nach Manschettenresektion) oder zur histologischen Sicherung bei Rezidivverdacht — keine Routine
+  (nicht Bestandteil des Routine-Nachsorgeschemas nach S3 Empf. 16.7; ein Überlebensvorteil intensiver
+  Nachsorge mit regelmäßiger Bronchoskopie ist bei widersprüchlicher Studienlage nicht gesichert, S3 Kap.
+  16.3.4).
+phase: followup
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '10847001'
+    display: Bronchoscopy
+    role: concept
+  - system: ops
+    code: 1-620
+    display: Diagnostische Tracheobronchoskopie
+    role: concept
+  - system: kdl
+    code: DG020105
+    role: document-class
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.performed[x] (performedDateTime); Procedure.code.coding:ops (OPS 1-620) bzw. :sct (SNOMED
+    10847001)
+  notes: MII KDS Prozedur, seit 2026 im Paket de.medizininformatikinitiative.kerndatensatz.base (2026.0.1;
+    letzte Einzelversion prozedur 2025.0.1). performed[x] 1..1 (dateTime oder Period); code 1..1 mit coding:ops
+    (REQUIRED mii-vs-prozedur-ops) bzw. coding:sct (REQUIRED, Nachfahren von 71388002 Procedure). Bei
+    OPS-Kodierung zusätzlich Procedure.category mit SNOMED-Coding (Invariante proc-mii-1).
+care_process:
+  trigger: hohes Lokalrezidivrisiko (z. B. Manschettenresektion) oder V. a. lokalisiertes/lokal behandelbares
+    Rezidiv (histologische Sicherung)
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - pulmonologist
+  data_flows:
+  - system: kis
+    actor_roles:
+    - oncologist
+    - pulmonologist
+    usage_type: capture
+    sector: stationaer
+  - system: pvs
+    actor_roles:
+    - gp
+    usage_type: read
+    sector: ambulant
+  - system: tumordokumentation
+    actor_roles:
+    - tumor-documentalist
+    usage_type: store
+    sector: sektorenuebergreifend
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Tab. 44 (Bronchoskopie: Hohes Lokalrezidivrisiko, z. B. Manschettenresektion [im Original
+      „Maschettenresektion“]); Empf. 16.7 (EK, geprüft 2026: Routine-Nachsorge = Anamnese, körperliche
+      Untersuchung, Röntgen Thorax/Sonografie Abdomen oder CT — ohne Bronchoskopie); Kap. 16.3.4 (intensive
+      Nachsorge inkl. Bronchoskopie: Virgo et al. kein Überlebensvorteil [2b] vs. Westeel et al. Überlebensverlängerung,
+      Lead-time-Bias offen [2b])'
+    accessed: '2026-10-15'
+    locator: S3 Kap. 16.3.4 (S. 495); Tab. 44 (S. 499)
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 10.2 Nachsorge, Absatz nach Tab. 9 (bei V. a. lokalisiertes Rezidiv oder lokal behandelbare
+      Rezidivsituation Ergänzung der Diagnostik durch weitere Bildgebung ggf. einschließlich PET-CT und/oder
+      histologische Sicherung); Bronchoskopie selbst nur in Kap. 5.2.1 Tab. 2 genannt (Erstdiagnostik
+      bei Lungentumorverdacht, Stufe 2 Gewebesicherung: Bronchoskopie mit Biopsie bei Verdacht in der
+      Bildgebung)'
+    accessed: '2026-10-15'
+    locator: Onkopedia SCLC Kap. 5.2.1, Tab. 2 (Stufe 2); Kap. 10.2 (Absatz nach Tab. 9)
+  - source: mihub-erhebung-nachsorge-wg-2026-07
+    section: 'DE-023 Bronchoskopie (Onkologische Nachsorge; Trigger lt. Erhebung: hohes Lokalrezidivrisiko,
+      Tab. 44)'
+    locator: docs/reviews/2026-10-13-erhebungen.md#wg-de-023
+    quote: Bronchoskopie … Hohes Lokalrezidivrisiko (z.B. Maschettenresektion) … S3-LL Lungenkarzinom
+      … Apr 2026 Tab 44
+    accessed: '2026-10-15'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - followup
+  authors:
+  - Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
+  - MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: expert-erhebung
+    description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
+      DE-023; Wortlaut der Mappe in evidence (quote/locator)
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.4; docs/reviews/2026-10-13-erhebungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §25; docs/audit-log.md §32; docs/audit-log.md §33
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 3 Änderungen übernommen, 2 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: keine Änderung nötig
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 3 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 3/3 Zitate gefunden
+  - run: 2026-11-28-06c-mappings-nachsorge
+    scope: standard_mappings
+    result: 1 korrigiert
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.followup.recurrenceOrSecondPrimary.v0.1

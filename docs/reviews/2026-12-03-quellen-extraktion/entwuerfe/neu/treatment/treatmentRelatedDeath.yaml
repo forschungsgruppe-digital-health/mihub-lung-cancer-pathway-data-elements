@@ -1,0 +1,153 @@
+id: mihub.lung.treatment.treatmentRelatedDeath.v0.1
+uuid: 63f2102a-1571-4131-92e1-5049b99e8fa1
+name: treatmentRelatedDeath
+label_de: Therapiebedingter Tod
+definition_de: Spezifische therapiebedingte Todesursache, wenn ein Tod innerhalb von 30 oder 90 Tagen
+  nach einer tumorspezifischen Behandlung (Operation, Strahlen- oder Systemtherapie) dieser Behandlung
+  zugeschrieben wird.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: diagnose
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '5331006'
+    display: Postoperative death
+  - system: snomed-ct
+    code: '373867009'
+    display: Death due to radiotherapy toxicity
+  - system: snomed-ct
+    code: '373866000'
+    display: Death due to chemotherapy toxicity
+  - system: snomed-ct
+    code: '45216005'
+    display: Iatrogenic death
+  - system: snomed-ct
+    code: '184305005'
+    display: Cause of death
+  - system: snomed-ct
+    code: '373066001'
+    display: 'Yes'
+  - system: snomed-ct
+    code: '373067005'
+    display: 'No'
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+  notes: 'Wert (Observation.value): spezifische Todesursache je Bezugsbehandlung, Operation 5331006 Postoperative
+    death, Strahlentherapie 373867009 Death due to radiotherapy toxicity, Systemtherapie 373866000 Death
+    due to chemotherapy toxicity, allgemein 45216005 Iatrogenic death. Observation.code 184305005 Cause
+    of death wie in mii-pr-onko-tod; von causeOfDeath (Wert ICD-10-GM, Tod tumorbedingt J/N/U) unterscheidet
+    sich das Element durch die SNOMED-Werte. Die Zuschreibung ja | nein | unklar (373066001 | 373067005
+    | 261665006) nur als Antwort auf eine projekt-lokale Frage „Tod therapiebedingt?“ (Code bei der Freigabe
+    festlegen), nie als Wert von 184305005 (Entscheidung r3-3 a) der Gesamtprüfung).'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tod
+  resource: Observation
+  path: Observation.interpretation (Tod tumorbedingt J/N/U); Observation.value[x] (Todesursache ICD-10-GM)
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Tod). Nur teilweise deckungsgleich: „tumorbedingt“ schließt
+    laut oBDS Behandlungskomplikationen ein, einen Therapiebezug hat das Profil nicht; ebenso oBDS Tod_Typ
+    (Tod_tumorbedingt, Todesursache_ICD).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: 'Observation.code (184305005); Observation.valueCodeableConcept (spezifische Todesursache 5331006
+    | 373867009 | 373866000 | 45216005); Observation.focus (Bezugsbehandlung: Procedure oder MedicationStatement);
+    Observation.effectiveDateTime'
+  notes: FHIR R4 (4.0.1).
+instruction_de: Wird ein Tod innerhalb von 90 Tagen nach einer tumorspezifischen Behandlung dieser Behandlung
+  zugeschrieben, die spezifische Todesursache nach der Bezugsbehandlung angeben (Operation, Strahlentherapie,
+  Systemtherapie, sonst iatrogen) und die Bezugsbehandlung verknüpfen. Wird die Zuschreibung verneint
+  oder ist sie unklar, das nur mit der lokalen Frage „Tod therapiebedingt?“ angeben.
+constraints_de: Todesdatum und Todesursache (causeOfDeath) stehen in eigenen Elementen; nach oBDS 20.2
+  zählt ein therapiebedingter Tod dort als tumorbedingt. Perioperative Komplikationen ohne Todesfall gehören
+  nicht hierher.
+care_process:
+  trigger: Tod innerhalb von 90 Tagen nach einer tumorspezifischen Behandlung
+  frequency_pattern: once
+  responsible_role: behandelnde Onkolog:in bzw. Operateur:in
+evidence:
+  guideline_references:
+  - source: andere
+    version: ICHOM Lung Cancer Standard Set (Mak et al., Eur Respir J 2016;48(3):852–860), Set-Version
+      4.1.0 (Flyer, revidiert Februar 2023); zitiert wird die Primärpublikation 2016 (CC BY-NC 4.0)
+    section: Table 2 (Outcomes), Zeile „Treatment-related mortality“ [Standard Set, Konsens]
+    locator: Eur Respir J 2016;48:852–860, Tab. 2
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://doi.org/10.1183/13993003.02049-2015
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Mortalität
+  - Therapiekomplikation
+  - Ergebnisqualität
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat treatmentRelatedDeath, Batch 21; Teile
+      08 (Nr. 13))
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Wert nur spezifische Todesursachen, ja/nein/unklar nur mit lokaler Frage, specializes causeOfDeath;
+      r3-3, r5-2)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 8 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n10.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstellen, davon 1 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/08-europaeisch-international.md
+issues:
+- 'Abgeleitet aus Behandlungs- und Sterbedatum, gehört in die Auswertungsschicht: Zuordnung zu den Fristen
+  30 und 90 Tage (Bezeichnung des Kandidaten: „innerhalb von 30 oder 90 Tagen“).'
+- Nur internationale Fundstelle (ICHOM); sie begründet nach Entscheidung 16 a) (2026-12-04) keine Dokumentationspflicht.
+- oBDS 3.1.0 kennt beim Tod nur „Tod tumorbedingt“ (einschließlich Behandlungskomplikation) und Todesursachen
+  nach ICD, keinen Therapiebezug.
+- 'Abgrenzung zu causeOfDeath (palliative) nach Entscheidung r3-3 a) und r5-2 a) der Gesamtprüfung (2026-12-04):
+  eigenes Element, verbunden über specializes (causeOfDeath: generalizes); Wert nur die spezifischen Todesursachen,
+  ja/nein/unklar nur mit einer lokalen Frage. Bei der Freigabe die Abgrenzung nach oBDS 20.2 bestätigen
+  (behandlungsbedingt zählt als tumorbedingt). Die 30-Tage-Letalität ist abgeleitet.'
+- 'Codes offen: kein eigener Code für Tod durch Immun- oder zielgerichtete Therapie; kein Fragecode für
+  „Tod therapiebedingt (ja/nein/unklar)“ in SNOMED CT (Suche nach Observable Entities am MII TermServ
+  2026-12-04), deshalb die lokale Frage.'
+- 'Verwandt (Entwürfe aus der Gesamtprüfung 2026-12-04): postoperativeComplication (treatment; Clavien-Dindo,
+  Grad V = Tod) und adverseEventCtcaeTreatment (treatment; CTCAE Grad 5 = Tod).'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.followup.vitalStatus.v0.1
+- relation: dependsOn
+  target: mihub.lung.palliative.dateOfDeath.v0.1
+- relation: specializes
+  target: mihub.lung.palliative.causeOfDeath.v0.1

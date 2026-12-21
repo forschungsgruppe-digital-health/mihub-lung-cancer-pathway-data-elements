@@ -1,39 +1,172 @@
 id: mihub.lung.surveillance.restagingImagingDate.v0.1
 uuid: 5f2a77d9-6070-5f17-b5bf-968329ee7319
+schema_version: '2.0'
 name: restagingImagingDate
 label_de: Restaging-Bildgebung Datum
-definition_de: Datum des CT Thorax/Abdomen/Becken zur Verlaufskontrolle unter laufender Systemtherapie.
+definition_de: Datum des CT Thorax/Abdomen/Becken zur Verlaufskontrolle unter laufender Systemtherapie
+  und in der therapiefreien Beobachtung nach Erstlinientherapie; Körperregionen über die OPS-/SNOMED-Codings
+  differenzierbar.
 phase: surveillance
 tumor_entity:
 - NSCLC
 - SCLC
+category: bildgebung
 datatype: dateTime
 cardinality: 0..*
 value_set:
-  binding_strength: preferred
+  concept_binding_strength: preferred
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
     code: '169069000'
-    display: CT of thorax
+    display: CT of chest
+    role: concept
+  - system: snomed-ct
+    code: '169070004'
+    display: CT of abdomen
+    role: concept
+  - system: snomed-ct
+    code: '169071000'
+    display: CT of pelvis
+    role: concept
+  - system: ops
+    code: 3-222
+    display: Computertomographie des Thorax mit Kontrastmittel
+    role: concept
   - system: ops
     code: 3-225
-    display: Native CT, Thorax/Abdomen/Becken
+    display: Computertomographie des Abdomens mit Kontrastmittel
+    role: concept
+  - system: ops
+    code: 3-226
+    display: Computertomographie des Beckens mit Kontrastmittel
+    role: concept
+  - system: ops
+    code: 3-202
+    display: Native Computertomographie des Thorax
+    role: concept
+  - system: ops
+    code: 3-207
+    display: Native Computertomographie des Abdomens
+    role: concept
+  - system: ops
+    code: 3-206
+    display: Native Computertomographie des Beckens
+    role: concept
   - system: kdl
     code: DG020103
-    display: CT-Befund
+    role: document-class
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 17 Verlauf (Meldung Verlauf, XSD Verlauf_Typ)
+  path: Verlauf/Untersuchungsdatum_Verlauf (17.1 Untersuchungsdatum Verlauf)
+  notes: 'Näherung: 17.1 ist das taggenaue Datum der letzten Untersuchung, auf der die Einschätzung des
+    Tumorstatus beruht (Feldseite https://www.basisdatensatz.de/feld/219/untersuchungsdatum-verlauf).
+    Beim Restaging ist das in der Regel die CT. Je Verlaufsmeldung gibt es ein Datum; Modalität und Körperregion
+    werden nicht gemeldet. XML-Schema oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die Landeskrebsregister
+    geplant ab 01.04.2027), https://www.basisdatensatz.de/xml/oBDS_v3.1.0.xsd.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.performed[x]; Procedure.code.coding:ops (3-222, 3-225, 3-226; nativ 3-202, 3-207, 3-206)
+    bzw. Procedure.code.coding:sct
+  notes: MII KDS Basismodul Prozedur (Paket de.medizininformatikinitiative.kerndatensatz.base 2026.0.1,
+    MII_PR_Prozedur_Procedure). performed[x] 1..1 (dateTime oder Period); code.coding:ops REQUIRED mii-vs-prozedur-ops
+    (System http://fhir.de/CodeSystem/bfarm/ops), code.coding:sct REQUIRED an Nachfahren von SNOMED CT
+    71388002 Procedure. Bei OPS-Kodierung verlangt die Invariante proc-mii-1 zusätzlich eine SNOMED-CT-kodierte
+    Procedure.category (bevorzugt aus dem ValueSet procedures-category-sct, hier 363679005 Imaging). Je
+    Körperregion eine Procedure. Das ist der Weg über die OPS-Kodierung; die OPS-Codes mit Kontrastmittel
+    (3-222, 3-225, 3-226) sind in OPS 2027 unverändert vorhanden; die nativen Codes 3-202, 3-207 und 3-206
+    sind an beiden Terminologieservern geprüft (Stand 2026-12-20), ihr Stand in OPS 2027 ist noch nicht
+    geprüft. Die SNOMED-Codes des Elements sind an beiden Terminologieservern aktive Prozedur-Konzepte
+    (Stand 2026-12-20) und erfüllen damit die Bedingung „Nachfahren von 71388002“; eine Abfrage gegen
+    das ValueSet selbst steht aus.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
+  resource: ImagingStudy
+  path: ImagingStudy.started
+  notes: MII KDS Bildgebung 2026.0.0 (MII_PR_Bildgebung_Bildgebungsstudie); ImagingStudy.started 0..1
+    MS. Modalität über ImagingStudy.modality bzw. ImagingStudy.series.modality (REQUIRED DICOM CID 33,
+    System http://dicom.nema.org/resources/ontology/DCM), hier CT; Körperregion über ImagingStudy.series.bodySite.
+    Das Profil beschreibt eine DICOM-Studie; ohne DICOM-Studie alternativ Procedure https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsprozedur
+    (abgeleitet vom MII-Prozedur-Profil; Procedure.basedOn 1..* auf die Bildgebungs-Anforderung, code.coding:sct
+    REQUIRED an Nachfahren von 363679005 Imaging). Gleiches Ziel wie die Nachsorge-Elemente ctThoraxScan
+    und ctAbdomenFollowUp.
 care_process:
-  trigger: alle 6–9 Wochen unter Systemtherapie
-  frequency_pattern: Q6-9W
-  responsible_role: Radiologie
+  trigger: 'NSCLC: erste radiologische Verlaufskontrolle unter Erstlinientherapie nach 2 Zyklen (6 Wochen),
+    spätestens nach 3 Zyklen (9 Wochen) (S3 Empf. 8.84/8.100); SCLC: Ansprechensbeurteilung nach frühestens
+    2, i. d. R. 3–4 Induktionszyklen (Onkopedia SCLC Kap. 6.1.1.4.1.7); Basisevaluation 1 Monat nach Abschluss
+    der Induktionsbehandlung (S3 Empf. 16.9); danach unter laufender System-/Erhaltungstherapie alle 6–9
+    Wochen (S3 Empf. 16.9, Kap. 16.4 – NSCLC und SCLC); NSCLC in der therapiefreien Beobachtung nach Erstlinientherapie
+    alle 6–8 Wochen (Onkopedia NSCLC Kap. 8.2, 6.1.6.2.2.1.2.1)'
+  frequency:
+    patterns:
+    - scheduled
+    schedules:
+    - applies_to:
+      - NSCLC
+      condition: Erstlinientherapie
+      source: s3-lungenkarzinom-5.1
+      section: Empf. 8.84, 8.100
+      notes: erste Kontrolle nach 2, spätestens nach 3 Zyklen (6–9 Wochen)
+    - applies_to:
+      - NSCLC
+      - SCLC
+      condition: unter laufender System- oder Erhaltungstherapie
+      source: s3-lungenkarzinom-5.1
+      section: Empf. 16.9, Kap. 16.4
+      intervals:
+      - every: P6W
+        every_max: P9W
+    - applies_to:
+      - NSCLC
+      condition: therapiefreie Beobachtung nach Erstlinientherapie
+      source: onkopedia-nsclc-2025-04
+      section: Kap. 8.2
+      intervals:
+      - every: P6W
+        every_max: P8W
+    - applies_to:
+      - SCLC
+      condition: Induktionstherapie
+      source: onkopedia-sclc-2026-08
+      section: Kap. 6.1.1.4.1.7
+      notes: Ansprechensbeurteilung nach frühestens 2, in der Regel 3–4 Zyklen
+    - condition: nach Abschluss der Induktionsbehandlung
+      source: s3-lungenkarzinom-5.1
+      section: Empf. 16.9
+      anchor: Abschluss der Induktionsbehandlung
+      at:
+      - P1M
+  responsible_roles:
+  - radiologist
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.01 (Konsultationsfassung 04/2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
-    section: Empf. 16.9 (B, modifiziert 2025)
-    recommendation_grade: B
-    evidence_level: n/a
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 16.9 (EK, geprüft 2026); Kap. 16.4 (CT Thorax und CT Abdomen/Becken alle 6–9 Wochen
+      in Studien)
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 16.4, Empf. 16.9 (EK, geprüft 2026), S. 499
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 8.2 (6–8-wöchige Intervalle nach Erstlinientherapie); Kap. 6.1.6.2 / Tab. 2 (symptom-
+      und therapieorientierte Diagnostik: CT Thorax/Oberbauch mit KM oder FDG-PET-CT)'
+    accessed: '2026-10-15'
+    locator: Kap. 8.2 Nicht-kurativ intendierte Therapie
+  - source: onkopedia-sclc-2026-08
+    section: Kap. 6.1.1.4.1.7 (Ansprechensbeurteilung frühestens nach 2, i. d. R. nach 3–4 Zyklen); Modalität/Intervall
+      unter Erhaltung nicht spezifiziert
+    accessed: '2026-10-15'
+    locator: Kap. 6.1.1.4.1.7 Durchführung der Therapie und Therapiedauer
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.2.1 Empf. 8.84 / Kap. 8.6.3.1 Empf. 8.100 (EK, Starker Konsens, geprüft 2026):
+      radiologische Verlaufskontrolle beim NSCLC Stadium IV nach 2 Zyklen (6 Wochen), spätestens nach
+      3 Zyklen (9 Wochen)'
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 8.6.2.1 Empf. 8.84 (S. 293) / Kap. 8.6.3.1 Empf. 8.100 (S. 313); EK, Starker Konsens,
+      geprüft 2026
 iso13972_metadata:
   type: procedure
   keywords:
@@ -42,15 +175,92 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    date: '2026-05-04'
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.1.1
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: native OPS-Codes 3-202, 3-207, 3-206 ergänzt (Pfad und Notiz des Prozedur-Mappings
+        angepasst); Vermerk zur SNOMED-Prüfung aktualisiert; Häufigkeit um die Basisevaluation 1 Monat
+        nach Induktionsende ergänzt; Onkopedia-SCLC-Fundstelle präzisiert; offener Punkt zum Intervall
+        Q6-8W; Gegenrichtung der Beziehung ergänzt (isPartOf postInductionEvaluationDate)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32; docs/audit-log.md §33
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 3 Änderungen übernommen, 1 Vorschlag verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: keine Änderung nötig
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 7 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 4/4 Zitate gefunden
+  - run: 2026-11-28-06b-mappings-surveillance
+    scope: standard_mappings
+    result: 3 ergänzt
+  - run: 2026-12-20-audit-log-21
+    scope: value_set.codings, standard_mappings, care_process.frequency_pattern, evidence.guideline_references,
+      issues, related_elements
+    result: 3 OPS-Codes ergänzt (an MII TermServ und tx.fhir.de geprüft), Mapping-Notiz aktualisiert,
+      Häufigkeit ergänzt, 1 Fundstelle präzisiert, 1 offener Punkt; Gegenrichtung ergänzt
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Excel-Erhebung Nachsorge-WG 2026-07 (DE-044 CT-Thorax, DE-045 CT-Abdomen, DE-046 CT Becken, Surveillance)
+    hier zusammengeführt (Dubletten; Frequenz „alle 3–6 Wochen bei Erhaltungstherapie“ → surveillanceVisit).
+- id: I2
+  type: source
+  status: open
+  text: 'Q6-8W ist nur durch Onkopedia NSCLC Kap. 8.2 (April 2025) belegt. Onkopedia verweist dafür auf
+    die S3-LL [117]; die S3-LL 5.1 enthält das Intervall nicht (Empf. 16.9: Wiedervorstellung mindestens
+    alle 3–6 Wochen, CT alle 6–9 Wochen).'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.surveillance.postInductionEvaluationDate.v0.1

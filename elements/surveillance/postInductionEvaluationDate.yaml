@@ -1,0 +1,145 @@
+id: mihub.lung.surveillance.postInductionEvaluationDate.v0.1
+uuid: 6bf9c8ee-f77b-5052-b7dd-5484bec67f48
+schema_version: '2.0'
+name: postInductionEvaluationDate
+label_de: Basisevaluation nach Abschluss der Induktionsbehandlung
+definition_de: Datum der Evaluation von Ansprechen, Nebenwirkungen und Beschwerdebild einen Monat nach
+  Abschluss der (Induktions-)Behandlung im Stadium IVA/B — mit Anamnese, körperlicher Untersuchung und
+  CT Thorax/Abdomen/Becken (MRT Schädel bei Verdacht). Dieselbe Evaluation wird zugleich als Verlaufskontroll-Visite
+  (surveillanceVisit) mit gleichem Datum erfasst.
+phase: surveillance
+tumor_entity:
+- NSCLC
+- SCLC
+category: kontakt-visite
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '390906007'
+    display: Follow-up encounter
+    role: encounter-type
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-fall/StructureDefinition/KontaktGesundheitseinrichtung
+  resource: Encounter
+  path: Encounter.period.start
+  notes: MII KDS Basismodul Fall (Paket de.medizininformatikinitiative.kerndatensatz.base 2026.0.1, MII_PR_Fall_KontaktGesundheitseinrichtung).
+    Das Datum der Basisevaluation ist der Beginn des Kontakts (period 0..1 MS; ob period.start Pflicht
+    ist, regeln die Invarianten des Profils je nach Encounter.status). Das Profil kennzeichnet den Kontakt
+    nicht als Basisevaluation; die Teilbefunde (Bildgebung, Ansprechen, körperliche Untersuchung) sind
+    eigene Ressourcen mit Verweis auf diesen Encounter.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Encounter
+  resource: Encounter
+  path: Encounter.period.start
+  notes: FHIR R4 (4.0.1), ohne Profil.
+constraints_de: Höchstens ein Datum je Therapielinie; Zuordnung zur Linie über systemicTherapyRegimen.
+care_process:
+  trigger: 1 Monat nach Abschluss der Induktionsbehandlung unter Systemtherapie im Stadium IV (S3 Empf.
+    16.9; NSCLC und SCLC) – abzugrenzen von der Zwischen-Verlaufskontrolle während der Induktion (NSCLC
+    nach 2, spätestens 3 Zyklen – S3 Empf. 8.84/8.100; SCLC nach frühestens 2, i. d. R. 3–4 Zyklen – Onkopedia
+    SCLC Kap. 6.1.1.4.1.7), die über restagingImagingDate/recistResponse erfasst wird
+  frequency:
+    patterns:
+    - once-per-line
+  responsible_roles:
+  - oncologist
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 16.9 (EK, geprüft 2026)
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 16.4, Empf. 16.9 (EK, geprüft 2026, Starker Konsens), S. 499
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.1.4.1.7 (nur zur Abgrenzung: Zwischenkontrolle während der Induktion, frühestens
+      nach 2, i. d. R. nach 3–4 Zyklen)'
+    accessed: '2026-10-15'
+    locator: Kap. 6.1.1.4.1.7 Durchführung der Therapie und Therapiedauer
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - surveillance
+  authors:
+  - MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: leitlinien-abgleich
+    description: Ergänzt, um eine Abdeckungslücke aus dem Leitlinien-Abgleich (S3-LL Lungenkarzinom 5.1,
+      Onkopedia NSCLC 04/2025, SCLC 08/2026) zu schließen
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.2, §13.5; docs/reviews/2026-10-13-leitlinien-abgleich/
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Hinweis auf surveillanceVisit; Beziehung hasPart → adverseEventCtcae; Kardinalität
+        0..1 → 0..* (gelockert, nicht brechend; höchstens ein Datum je Therapielinie, mit der katalogweiten
+        Entscheidung zum Bezugsrahmen der Kardinalität abzugleichen); Onkopedia-SCLC-Fundstelle als Abgrenzung
+        gekennzeichnet'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 3 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: keine Änderung nötig
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 1 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 2/2 Zitate gefunden
+  - run: 2026-11-28-06b-mappings-surveillance
+    scope: standard_mappings
+    result: 1 ergänzt, 1 korrigiert
+  - run: 2026-12-20-audit-log-21
+    scope: definition_de, related_elements, cardinality, constraints_de, evidence.guideline_references
+    result: Definition präzisiert, 1 Beziehung; Kardinalität gelockert, Hinweis ergänzt, 1 Fundstelle
+      als Abgrenzung gekennzeichnet
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.surveillance.systemicTherapyRegimen.v0.1
+- relation: hasPart
+  target: mihub.lung.surveillance.restagingImagingDate.v0.1
+- relation: hasPart
+  target: mihub.lung.surveillance.recistResponse.v0.2
+- relation: hasPart
+  target: mihub.lung.followup.physicalExaminationFinding.v0.1
+- relation: hasPart
+  target: mihub.lung.surveillance.brainMriUnderTherapy.v0.2
+- relation: hasPart
+  target: mihub.lung.surveillance.adverseEventCtcae.v0.1

@@ -1,0 +1,223 @@
+id: mihub.lung.palliative.opioidTherapyStatus.v0.1
+uuid: 0aefac60-423a-4635-8977-ff694cec3b0c
+name: opioidTherapyStatus
+label_de: Opioidtherapie (Wirkstoff, WHO-Stufe, Applikationsweg)
+definition_de: Angabe, ob die Patient:in ein Opioid erhält, mit Wirkstoff, WHO-Stufe (II schwaches, III
+  starkes Opioid) und Applikationsweg; je Opioid ein Eintrag. Nenner des Qualitätsindikators QI 3 „Opiate
+  und Laxantien“ der S3-LL Palliativmedizin.
+phase: palliative
+tumor_entity:
+- lung_cancer_any
+category: medikation
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: atc
+    code: N02A
+    display: OPIOIDS
+  - system: atc
+    code: N02AA01
+    display: morphine
+  - system: atc
+    code: N02AA05
+    display: oxycodone
+  - system: atc
+    code: N02AA03
+    display: hydromorphone
+  - system: atc
+    code: N02AB03
+    display: fentanyl
+  - system: atc
+    code: N02AE01
+    display: buprenorphine
+  - system: atc
+    code: N07BC05
+    display: levomethadone
+  - system: atc
+    code: N02AX02
+    display: tramadol
+  - system: atc
+    code: N02AX51
+    display: tilidine and naloxone
+  - system: snomed-ct
+    code: '726582005'
+    display: Opiate therapy
+  - system: snomed-ct
+    code: '26643006'
+    display: Oral route
+  - system: snomed-ct
+    code: '127490009'
+    display: Gastrostomy route
+  - system: snomed-ct
+    code: '127492001'
+    display: Nasogastric route
+  - system: snomed-ct
+    code: '45890007'
+    display: Transdermal route
+  - system: snomed-ct
+    code: '34206005'
+    display: Subcutaneous route
+  - system: snomed-ct
+    code: '47625008'
+    display: Intravenous route
+  - system: snomed-ct
+    code: '37161004'
+    display: Rectal route
+  - system: snomed-ct
+    code: '72607000'
+    display: Intrathecal route
+  - system: snomed-ct
+    code: '404820008'
+    display: Epidural route
+  notes: 'Wert ist der Wirkstoff des Opioids (ATC; wie laxativeProphylaxisWithOpioid die Wirkstoffklasse
+    des Laxans); ohne Eintrag erhält die Patient:in kein Opioid. Beispiele für WHO-Stufe III: N02AA01
+    morphine, N02AA05 oxycodone, N02AA03 hydromorphone, N02AB03 fentanyl, N02AE01 buprenorphine, N07BC05 levomethadone;
+    für WHO-Stufe II: N02AX02 tramadol, N02AX51 tilidine and naloxone; weitere Wirkstoffe aus N02A OPIOIDS
+    (z. B. N02AA55 Oxycodon und Naloxon, N02AX06 Tapentadol). Levomethadon und Methadon (N07BC02) stehen
+    in der ATC unter N07BC, nicht unter N02A, und zählen für QI 3 mit. Komponenten: WHO-Stufe (II schwaches
+    Opioid, III starkes Opioid; Empf. 10.3, 10.4) ohne Standardcode, aus dem Wirkstoff ableitbar (niedrig
+    dosierte starke Opioide bleiben Stufe III); Applikationsweg (Kap. 10.5) als SNOMED-CT-Wert: oral 26643006,
+    enteral über Sonde 127490009 Gastrostomy route (PEG) bzw. 127492001 Nasogastric route (Magensonde),
+    transdermal 45890007, subkutan 34206005, intravenös 47625008, rektal 37161004, rückenmarksnah 72607000
+    (intrathekal) bzw. 404820008 (epidural). 417985001 Enteral route ist nicht gelistet: Es beginnt laut
+    Definition im Darm (nicht im Magen) und schließt über 448492006 Intracolonic route den rektalen Weg
+    37161004 ein. 726582005 Opiate therapy (procedure) bezeichnet die Opioidtherapie als Ganzes (Procedure.code
+    bzw. Observation.code, wenn nur erfasst wird, dass ein Opioid gegeben wird). „Kein Opioid“ bzw. „unbekannt“
+    ausdrücklich: Eintrag N02A mit MedicationStatement.status not-taken bzw. unknown; für den Nenner von
+    QI 3 zählen laufende Einträge (status active). Für die WHO-Stufe und den Status „erhält ein Opioid“
+    wurde kein SNOMED-CT-Konzept gefunden (Suche „weak opioid“, „strong opioid“, „analgesic ladder“, „opioid
+    therapy“, „on opioid“, „taking opioid“). Datentyp CodeableConcept mit Bindung extensible nach der
+    Regel „code-Bindung“ der Gesamtprüfung. ATC 2026 (alle ATC-Beispiele auch in ATC-DE 2018 und 2025)
+    und SNOMED CT International 20260701 am MII TermServ (2026-12-04).'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationStatement
+  resource: MedicationStatement
+  path: MedicationStatement.medication[x]:medicationCodeableConcept.coding:atcClassDe (Wirkstoff); MedicationStatement.dosage.route.coding:SNOMED
+    (Applikationsweg); MedicationStatement.effective[x]; MedicationStatement.status
+  notes: MII KDS Medikation 2026.0.0 (MII_PR_Medikation_MedicationStatement). coding:atcClassDe ist REQUIRED
+    an mii-vs-medikation-atc gebunden (ATC-DE 2018–2025; die ATC-Beispiele sind in 2018 und 2025 am MII
+    TermServ vorhanden); effective[x] ist Pflicht; status not-taken bzw. unknown für „kein Opioid“ bzw.
+    „unbekannt“. dosage.route hat die Slices coding:SNOMED (ohne Bindung) und coding:EDQM (preferred,
+    IPS medicine-route-of-administration). Für die WHO-Stufe gibt es kein Feld; sie ergibt sich aus dem
+    Wirkstoff. Für die Verordnung analog MII_PR_Medikation_MedicationRequest (wie laxativeProphylaxisWithOpioid).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/MedicationStatement
+  resource: MedicationStatement
+  path: MedicationStatement.medicationCodeableConcept; MedicationStatement.dosage.route; MedicationStatement.effective[x];
+    MedicationStatement.status; MedicationStatement.reasonCode
+  notes: 'FHIR R4 (4.0.1). Kein Ziel in oBDS 3.1.0 (Systemtherapie nur tumorspezifisch) und MII KDS Onkologie
+    2026.0.3. mCODE STU4 (4.0.0) nicht zugeordnet: CancerRelatedMedicationRequest und -Administration
+    erfassen Medikation im Zusammenhang mit der Krebsbehandlung.'
+instruction_de: Bei Beginn, bei jeder Änderung (Wirkstoff, Applikationsweg, Opioidwechsel) und bei jedem
+  Palliativkontakt je laufendem Opioid den Wirkstoff (ATC) mit Applikationsweg erfassen; die WHO-Stufe
+  (II oder III) ergibt sich aus dem Wirkstoff. Erhält die Patient:in kein Opioid, entfällt der Eintrag;
+  soll „kein Opioid“ oder „unbekannt“ ausdrücklich festgehalten werden, Eintrag N02A mit Status not-taken
+  bzw. unknown. Die Tagesdosis steht in opioidDailyOmme, die Laxans-Prophylaxe in laxativeProphylaxisWithOpioid.
+constraints_de: Nur Opioide (ATC N02A sowie Levomethadon und Methadon, N07BC). Liegt ein Medikationsplan
+  (currentMedicationPlan, primarycare) bzw. liegen MedicationStatements vor, daraus ableiten und nicht
+  doppelt erfassen. Bedarfsmedikation (z. B. bei Durchbruchschmerz) als eigener Eintrag.
+care_process:
+  trigger: Beginn und jede Änderung einer Opioidtherapie; Palliativkontakt
+  frequency_pattern: per-encounter
+  responsible_role: verordnende Ärzt:in / Palliativ-Team
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 24 Qualitätsindikatoren, Tab. 75 (Qualitätsindikator)
+    locator: 'QI 3: Opiate und Laxantien, S. 639'
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 10.3 Anwendung verschiedener Opioid-Klassen
+    locator: Empf. 10.3 (B, LoE 1-, geprüft 2026, Starker Konsens), S. 188
+    recommendation_grade: B
+    evidence_level: 1-
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-04'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 10.3 Anwendung verschiedener Opioid-Klassen
+    locator: Empf. 10.4 (A, LoE 1-, geprüft 2026, Starker Konsens), S. 190
+    recommendation_grade: A
+    evidence_level: 1-
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-04'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 10.5 Applikationsformen (Empfehlungen; Grade 0, A und B je Empfehlung)
+    locator: Empf. 10.10–10.19 (Überblick), S. 195–200
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: medication
+  keywords:
+  - Lungenkarzinom
+  - Opioid
+  - WHO-Stufenschema
+  - Applikationsweg
+  - Qualitätsindikator
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat opioidTherapyStatus, Batch 12; Gesamtprüfung
+      2026-12-04, Frage ergaenzungen-6)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (ATC 2026, SNOMED CT International 20260701)
+      mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 19 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng5.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 4 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- Eigenes Element nach Entscheidung ergaenzungen-6 (a) der Gesamtprüfung (2026-12-04) nur, wenn die Ableitung
+  aus dem Medikationsplan (currentMedicationPlan, primarycare) bzw. den MedicationStatements nicht reicht;
+  bei der Freigabe bestätigen.
+- QI 3 der S3-LL Palliativmedizin (Anteil der Patient:innen in APV und SPV mit Opioidmedikation ohne osmotisches
+  und/oder stimulierendes Laxans) ist abgeleitet aus diesem Element und laxativeProphylaxisWithOpioid,
+  gehört in die Auswertungsschicht.
+- 'Codes offen: kein SNOMED-CT-Konzept für die WHO-Stufe (II schwach, III stark) und für den Status „erhält
+  ein Opioid“. Die WHO-Stufe ist als Komponente ohne Code beschrieben; die Zuordnung der Wirkstoffe zu
+  den Stufen projektseitig festlegen.'
+- Levomethadon und Methadon (ATC N07BC) liegen außerhalb von N02A; eine Auswertung nur über N02A würde
+  sie übersehen.
+- Opioide werden in der Palliativversorgung auch gegen Atemnot gegeben (726582005 hat den Unterbegriff
+  719416003 Opioid therapy for breathlessness management). Die Indikation ist kein Inhalt dieses Elements
+  (bei Bedarf MedicationStatement.reasonCode); QI 3 zählt unabhängig von der Indikation.
+- 'Verwandt: opioidDailyOmme (Tagesdosis; die Ergänzungskopie verweist per dependsOn hierher), laxativeProphylaxisWithOpioid
+  (Entwurf, dependsOn hierher), breakthroughPain (Entwurf; Bedarfsmedikation), painIntensityNrs (palliative).'
+related_elements: []

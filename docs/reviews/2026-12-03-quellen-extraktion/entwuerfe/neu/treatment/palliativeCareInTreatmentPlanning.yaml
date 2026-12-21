@@ -1,0 +1,111 @@
+id: mihub.lung.treatment.palliativeCareInTreatmentPlanning.v0.1
+uuid: 2d95c04c-404d-44aa-960d-155ac3dc98bd
+name: palliativeCareInTreatmentPlanning
+label_de: Palliativversorgung in der Behandlungsplanung berücksichtigt
+definition_de: Angabe, ob bei der Behandlungsplanung (z. B. im Tumorboard) neben der tumorgerichteten
+  Therapie auch die Option Palliativversorgung für diese Patient:in geprüft wurde.
+phase: treatment
+tumor_entity:
+- lung_cancer_any
+category: versorgungsplanung
+datatype: boolean
+cardinality: 0..*
+value_set:
+  binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '103735009'
+    display: Palliative care
+  notes: 103735009 Palliative care (regime/therapy) bezeichnet die geprüfte Option (wie bei earlyPalliativeReferral).
+    Ein Konzept für „Palliativversorgung in der Planung berücksichtigt“ wurde nicht gefunden (Suche „palliative
+    care planning“, „consideration of palliative care“, 2026-12-04); 773981004 Palliative care plan (record
+    artifact) bezeichnet den Plan selbst.
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.activity bzw. CarePlan.note
+  notes: MII KDS Onkologie 2026.0.3; kein eigenes Feld. Die oBDS-Typen der Therapieempfehlung (activity:obds.detail.code)
+    kennen keine Palliativversorgung (höchstens SO Sonstiges).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
+  resource: CarePlan
+  path: CarePlan.activity.detail.code (103735009); CarePlan.activity.detail.status
+  notes: FHIR R4 (4.0.1). Kein Ziel in oBDS 3.1.0 und mCODE STU4 (4.0.0).
+instruction_de: Bei jeder Behandlungsplanung (z. B. Tumorkonferenz) angeben, ob neben der tumorgerichteten
+  Therapie die Option Palliativversorgung für diese Patient:in geprüft wurde (S3-LL Palliativmedizin,
+  Empf. 5.32).
+constraints_de: Die tatsächliche Anbindung an die Palliativversorgung steht in earlyPalliativeReferral
+  (surveillance).
+care_process:
+  trigger: jede Behandlungsplanung bzw. Tumorkonferenz
+  frequency_pattern: ad-hoc
+  responsible_role: Thorax-Onkologisches Tumorboard
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 5.5 Gleichzeitigkeit von Palliativversorgung und tumorspezifischer Therapie
+    locator: Empf. 5.32 (EK, neu 2026, Starker Konsens), S. 98
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Palliativversorgung
+  - Tumorboard
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat palliativeCareInTreatmentPlanning,
+      Batch 1; Teile 04 Nr. 5)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Abgrenzung zu earlyPalliativeReferral)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 1 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 1 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- 'G2: Teilangabe des Sammelelements tumorBoardDecision (primarycare, Freitext); das Sammelelement bleibt
+  unverändert, die Teilangabe ist ein eigenes Element mit isPartOf (Entscheidung der Maintainer:in 2026-12-04).
+  Phase treatment laut Zuweisung 2026-12-04 (Kandidat: primarycare).'
+- Die Empfehlung fordert die Berücksichtigung, nicht ausdrücklich die Dokumentation (Teil 04).
+- 'Empf. 5.32 ist auch Fundstelle von earlyPalliativeReferral (surveillance). Abgrenzung (Entscheidung
+  r1-7 a, 2026-12-04): hier die Prüfung der Option Palliativversorgung je Behandlungsplanung bzw. Tumorboard
+  in allen Stadien, dort die Anbindung bei nicht heilbarer Erkrankung.'
+- 'Verwandt: Empf. 8.7 der S3-LL Lungenkarzinom (Beteiligung der Palliativversorgung an Tumorkonferenzen;
+  bei tumorBoardPresentation genannt), hier nicht übernommen.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1

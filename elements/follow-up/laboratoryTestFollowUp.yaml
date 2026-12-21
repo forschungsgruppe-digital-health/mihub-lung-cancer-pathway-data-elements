@@ -1,0 +1,188 @@
+id: mihub.lung.followup.laboratoryTestFollowUp.v0.1
+uuid: dda008b3-f0ae-5547-a249-6abce2d269cf
+schema_version: '2.0'
+name: laboratoryTestFollowUp
+label_de: Laborparameter in der Nachsorge
+definition_de: Laboruntersuchung (Panel/Parameter als LOINC-Coding) am Nachsorgetermin nach ärztlichem
+  Ermessen (S3 Tab. 44), z. B. bei Pneumonitis- oder Toxizitätsverdacht. Die routinemäßige Bestimmung
+  von Serum-Tumormarkern wird in der Nachsorge nicht empfohlen (S3 Kap. 16.3.4).
+phase: followup
+tumor_entity:
+- NSCLC
+- SCLC
+category: laborbefund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '15220000'
+    display: Laboratory test
+    role: concept
+  - system: kdl
+    code: LB120107
+    role: document-class
+  - system: loinc
+    code: 58410-2
+    display: CBC panel - Blood by Automated count
+    role: value
+  - system: loinc
+    code: 24326-1
+    display: Electrolytes 1998 panel - Serum or Plasma
+    role: value
+  notes: 'Antwortwerte (Panel/Parameter) sind LOINC-codierte Laboruntersuchungen bzw. -panels (Observation.code;
+    MII-KDS-Modul Laborbefund, Profil ObservationLab: Bindung an LOINC-Codes der Laborklasse, CLASSTYPE
+    1). SNOMED CT 15220000 bezeichnet nur das Element (Laborprozedur), KDL LB120107 die Dokumentklasse
+    des Laborbefunds; beide sind keine Antwortwerte. LOINC 58410-2 „CBC panel - Blood by Automated count“
+    (Blutbild) und 24326-1 „Electrolytes 1998 panel - Serum or Plasma“ (Elektrolyte) sind Beispiele für
+    Antwortwerte; weitere LOINC-Codes der Laborklasse sind zulässig (CRP, Kreatinin und Leberwerte erst
+    nach Prüfung an beiden Terminologieservern aufnehmen).'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ObservationLab
+  resource: Observation (ObservationLab)
+  path: Observation.code; Datum in Observation.effectiveDateTime
+  notes: 'MII KDS Laborbefund 2026.0.3 (MII_PR_Labor_Laboruntersuchung; stabil). Observation.code MS,
+    preferred an das IPS-ValueSet der Laborbeobachtungen gebunden (LOINC, aktive Codes der Laborklasse,
+    CLASSTYPE 1); category 1..* mit LOINC 26436-6 „Laboratory studies (set)“ und observation-category
+    laboratory; effective[x] 1..1 (dateTime); value[x] Quantity, CodeableConcept, Range oder Ratio. Zusammenfassender
+    Bericht: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/DiagnosticReportLab
+    (siehe laboratoryResultsReport).'
+constraints_de: Keine routinemäßige Bestimmung von Serum-Tumormarkern in der Nachsorge (S3 Kap. 16.3.4,
+  Hintergrundtext ohne Empfehlungsgrad; „Evidenzgrad 1a“ bezieht sich dort auf die zitierte Literatur
+  [1878] zur kontrovers diskutierten Bedeutung der Serummarker). Auch in der Rezidivdiagnostik wird die
+  routinemäßige Bestimmung von Tumormarkern nicht empfohlen (S3 Kap. 6.2, S. 113, Hintergrundtext ohne
+  Empfehlungsgrad). Onkopedia NSCLC Tab. 12 und SCLC Tab. 9 enthalten keine Laborzeile.
+care_process:
+  trigger: nach Maßgabe des Behandlers (symptom-/toxizitätsorientiert)
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  data_flows:
+  - system: lis-patho
+    actor_roles:
+    - laboratory
+    usage_type: capture
+    sector: sektorenuebergreifend
+  - system: kis
+    actor_roles:
+    - oncologist
+    usage_type: read
+    sector: stationaer
+  - system: pvs
+    actor_roles:
+    - gp
+    usage_type: read
+    sector: ambulant
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Tab. 44 (Laborparameter: nach Maßgabe des Behandlers); Kap. 16.3.4 (Hintergrundtext: routinemäßige
+      Bestimmung von Serummarkern nicht empfohlen; „Evidenzgrad 1a“ bezieht sich auf [1878], kontroverse
+      Bedeutung der Serummarker)'
+    accessed: '2026-10-15'
+    locator: Kap. 16.3.4, S. 496; Kap. 16.4, Tab. 44, S. 499
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.2 Anamnese, klinische Untersuchung, Laboruntersuchungen (Hintergrundtext, ohne Empfehlungsgrad):
+      routinemäßige Bestimmung von Tumormarkern auch in der Rezidivdiagnostik nicht empfohlen'
+    accessed: '2026-12-20'
+    locator: Kap. 6.2 (Hintergrundtext), S. 113
+  - source: mihub-erhebung-nachsorge-wg-2026-07
+    section: 'DE-026 Laborparameter (Onkologische Nachsorge; Trigger lt. Erhebung: nach Maßgabe des Behandlers)'
+    locator: docs/reviews/2026-10-13-erhebungen.md#wg-de-026
+    quote: Laborparameter … Nach Maßgabe des Behandlers … S3-LL Lungenkarzinom … Apr 2026 Tab 44
+    accessed: '2026-10-15'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - followup
+  authors:
+  - Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
+  - MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: expert-erhebung
+    description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
+      DE-026; Wortlaut der Mappe in evidence (quote/locator)
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.4; docs/reviews/2026-10-13-erhebungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: constraints_de um Tumormarker in der Rezidivdiagnostik und Fundstelle S3 Kap. 6.2 ergänzt
+        (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Beispielwerte LOINC 58410-2 „CBC panel - Blood by Automated count“ und 24326-1
+        „Electrolytes 1998 panel - Serum or Plasma“ ergänzt und in value_set.notes als Beispiele gekennzeichnet;
+        Beziehung zu laboratoryResultsReport generalizes → isPartOf'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
+      docs/audit-log.md §32; docs/audit-log.md §33
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 5 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: keine Änderung nötig
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 2 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 2/2 Zitate gefunden
+  - run: 2026-11-28-06c-mappings-nachsorge
+    scope: standard_mappings
+    result: 1 korrigiert
+  - run: 2026-12-20-nachsorge-nachpruefung
+    scope: constraints_de, evidence.guideline_references
+    result: 1 Befund teilweise bestätigt; Aussage zur Rezidivdiagnostik und 1 Fundstelle ergänzt
+  - run: 2026-12-20-audit-log-21
+    scope: value_set.codings, value_set.notes, related_elements
+    result: 2 LOINC-Beispielwerte (an MII TermServ und tx.fhir.de geprüft), isPartOf statt generalizes
+  - run: 2026-12-20-audit-log-22
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.laboratoryResultsReport.v0.1

@@ -1,0 +1,164 @@
+id: mihub.lung.primarycare.coTreatingProviderContact.v0.1
+uuid: 494369d5-6dab-5fe3-bb8e-11799326c0b9
+schema_version: '2.0'
+name: coTreatingProviderContact
+label_de: Kontaktdaten der Mitbehandler:innen
+definition_de: Kontaktdaten (Name, Einrichtung, Rolle, Telefon/E-Mail) aller mitbehandelnden Ärzt:innen
+  und Einrichtungen für Rückfragen — Onkologie, Hausarztpraxis, Fachärzt:innen, Krankenhaus, Palliativ-Team.
+phase: primarycare
+tumor_entity:
+- NSCLC
+- SCLC
+category: administrativ
+datatype: Reference
+cardinality: 0..*
+reference_targets:
+- CareTeam
+- PractitionerRole
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 86744-0
+    display: Care team
+    role: concept
+  - system: loinc
+    code: 85847-2
+    display: Patient Care team information
+    role: concept
+  - system: snomed-ct
+    code: '223366009'
+    display: Healthcare professional
+    role: concept
+standard_mappings:
+- standard: fhir-r4-base
+  resource: CareTeam / PractitionerRole
+  path: CareTeam.participant.member; PractitionerRole.telecom
+instruction_de: Welche Hausarztpraxis zuständig ist, legt responsiblePrimaryCarePhysician fest.
+care_process:
+  trigger: Aufnahme in die Mitbehandlung; Änderung
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - mfa
+  - gp
+  - oncologist
+  data_flows:
+  - system: kis
+    actor_roles:
+    - oncologist
+    usage_type: capture
+    sector: stationaer
+  - system: pvs
+    actor_roles:
+    - gp
+    usage_type: read
+    sector: ambulant
+  - system: pvs
+    actor_roles:
+    - mfa
+    - gp
+    usage_type: capture
+    sector: ambulant
+  - system: epa
+    actor_roles:
+    - patient
+    usage_type: read
+    sector: sektorenuebergreifend
+evidence:
+  guideline_references:
+  - source: mihub-erhebung-nachsorge-wg-2026-07
+    section: DE-078 Kontaktdaten für Rückfragen an Mitbehandler (Übergreifende Datenelemente, Projekt
+      LoTeCaS-GP)
+    locator: docs/reviews/2026-10-13-erhebungen.md#wg-de-078
+    quote: Kontaktdaten für Rückfragen an Mitbehandler
+    accessed: '2026-10-15'
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
+    section: DE-034 Kontaktdaten Mitbehandler
+    locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-034
+    quote: Kontaktdaten Mitbehandler
+    accessed: '2026-10-15'
+  - source: klein-2026
+    section: 'Klein et al. 2026 (LoTeCaS-GP): Ergebnisse, Relevante Informationen – Weiteres (S. 96: Kontaktdaten
+      eines Ansprechpartners für Rückfragen und interkollegialen Austausch); Abb. 2/Anhang 2 Empfehlungsliste,
+      Dos – Weiteres: „Kontaktdaten“'
+    accessed: '2026-10-15'
+    locator: Klein et al. 2026, Ergebnisse, Relevante Informationen – Weiteres, S. 96; Anhang 2 (= Abb.
+      2), Dos › Weiteres
+  - source: ocp-lung-2
+    section: Step 3.6.4 (treatment care plan including contact details for the treating team, S. 33);
+      Step 5.1 Treatment summary (contact information for key healthcare providers, S. 43); Step 5.4.3
+      (contact details of the care team involved, S. 47)
+    accessed: '2026-10-15'
+    locator: OCP Lung 2nd ed., Step 3.6.4 (S. 33); Step 5.1 Treatment summary (S. 43); Step 5.4.3 (S.
+      47)
+iso13972_metadata:
+  type: social
+  keywords:
+  - Lungenkarzinom
+  - primarycare
+  authors:
+  - Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
+  - Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: expert-erhebung
+    description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile DE-078,
+      und der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile DE-034; Wortlaut der Mappen
+      in evidence (quote/locator)
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.4; docs/reviews/2026-10-13-erhebungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Hinweis zur zuständigen Hausarztpraxis (instruction_de); Herkunft nach Erhebungsmappen
+        getrennt (DE-078 Nachsorge-WG, DE-034 Allgemeinmedizin); Datenfluss PVS/MFA / Hausärzt:in (capture)
+        ergänzt'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 3 Änderungen übernommen, 1 Vorschlag verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: keine Änderung nötig
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 3 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 4/4 Zitate gefunden
+  - run: 2026-12-20-audit-log-21
+    scope: instruction_de, provenance.origin, care_process.data_flows
+    result: Führungsregel, Herkunftsangabe und Datenfluss korrigiert
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.followup.survivorshipCarePlan.v0.1

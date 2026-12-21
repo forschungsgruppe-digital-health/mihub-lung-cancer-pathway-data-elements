@@ -38,5 +38,8 @@ This Code of Conduct is adapted from the [Contributor Covenant](https://www.cont
 version 2.1, available at
 https://www.contributor-covenant.org/version/2/1/code_of_conduct.html.
 
-> Note: contributions to this repository are licensed under CC BY 4.0 and require
-> attribution to be retained — see [`README.md`](README.md) and [`LICENSE`](LICENSE).
+> Note: this file is **not** covered by the CC BY 4.0 licence of this repository. No licence is
+> stated for the Contributor Covenant 2.1 text on its web page; the upstream repository
+> (EthicalSource/contributor_covenant) is published under the Hippocratic License 3.0. See
+> [`NOTICE.md`](NOTICE.md), section 4. Contributions to the rest of the repository are licensed
+> under CC BY 4.0 — see [`README.md`](README.md) and [`LICENSE`](LICENSE).

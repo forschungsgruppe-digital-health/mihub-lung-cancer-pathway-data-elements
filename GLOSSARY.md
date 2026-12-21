@@ -9,7 +9,13 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 - **Beschreibung** — Kontext, Wertebereich, ggf. Cut-off, klinische Relevanz
 - **Quelle** — Verlinkung zur Primärquelle bzw. Standard
 
-**Verifikations-Hinweis (siehe §18):** Alphanumerische Codes (SNOMED-IDs, LOINC-Nummern, ICD-O-3-Codes) sollten gegen Terminologie-Server validiert werden — die hier angegebenen Codes sind plausibel, aber nicht durchgehend Server-verifiziert.
+**Verifikations-Hinweis (siehe §18):** Alphanumerische Codes (SNOMED-IDs, LOINC-Nummern, ICD-O-3-Codes) sollten gegen Terminologie-Server validiert werden — die Codings der Datenelemente selbst sind gegen den MII TermServ geprüft (Ausnahmen und Stand in §18); Codes in diesem Glossar dienen der Erläuterung.
+
+> **Drittinhalte:** Codes und Bezeichnungen fremder Terminologien in diesem Glossar stehen nicht unter CC BY 4.0, sondern unter den Bedingungen ihrer Rechteinhaber; alle Hinweise in [`NOTICE.md`](NOTICE.md).
+>
+> This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
+>
+> Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus dem SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0, https://creativecommons.org/licenses/by-nd/4.0/). Quelle: https://www.snomed.org/gps. Es gilt der Gewährleistungs- und Haftungsausschluss dieser Lizenz. SNOMED CT is © and ® SNOMED International. SNOMED CT® was originally created by the College of American Pathologists. Diese Einträge stehen nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt weitergegeben werden. SNOMED International hat dieses Glossar weder geprüft noch empfohlen.
 
 > **Pflege-Verantwortung:** Der `data-element-analyzer`-Sub-Agent (siehe `AGENTS.md`) prüft bei jedem Lauf, ob neue Begriffe in den YAMLs auftauchen, und schlägt Erweiterungen vor.
 
@@ -19,13 +25,14 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| **NSCLC** | Non-Small Cell Lung Cancer | Nicht-kleinzelliges Lungenkarzinom; ca. 85 % aller Lungenkarzinome; Histologie u. a. Adeno-, Plattenepithel-, großzelliges Karzinom | S3-LL Lungenkarzinom v5.01 Kap. 6.6, Onkopedia NSCLC |
-| **SCLC** | Small Cell Lung Cancer | Kleinzelliges Lungenkarzinom; ca. 12–15 % aller Lungenkarzinome; hochproliferativ, hohe initiale Chemo-/Radiosensitivität | S3-LL Lungenkarzinom v5.01 Kap. 9, Onkopedia SCLC |
-| **LD-SCLC** | Limited Disease SCLC | SCLC-Stadium auf Hemithorax begrenzt (T1–4 N0–3 M0) | S3-LL Lungenkarzinom v5.01 Kap. 9.5 |
-| **ED-SCLC** | Extensive Disease SCLC | SCLC-Stadium mit Fernmetastasen (M1) | S3-LL Lungenkarzinom v5.01 Kap. 9.6 |
-| **VLD** | Very Limited Disease | SCLC T1–2 N0–1 M0 (kuratives Setup, ggf. inkl. Operation) | S3-LL Lungenkarzinom v5.01 Kap. 9.4 |
+| **NSCLC** | Non-Small Cell Lung Cancer | Nicht-kleinzelliges Lungenkarzinom; ca. 85 % aller Lungenkarzinome; Histologie u. a. Adeno-, Plattenepithel-, großzelliges Karzinom | S3-LL Lungenkarzinom v5.1 Kap. 6.6, Onkopedia NSCLC |
+| **SCLC** | Small Cell Lung Cancer | Kleinzelliges Lungenkarzinom; ca. 12–15 % aller Lungenkarzinome; hochproliferativ, hohe initiale Chemo-/Radiosensitivität | S3-LL Lungenkarzinom v5.1 Kap. 9, Onkopedia SCLC |
+| **LD-SCLC** | Limited Disease SCLC | SCLC-Stadium auf Hemithorax begrenzt (T1–4 N0–3 M0) | S3-LL Lungenkarzinom v5.1 Kap. 9.5 |
+| **ED-SCLC** | Extensive Disease SCLC | SCLC-Stadium mit Fernmetastasen (M1) | S3-LL Lungenkarzinom v5.1 Kap. 9.6 |
+| **VLD** | Very Limited Disease | SCLC T1–2 N0–1 M0 (kuratives Setup, ggf. inkl. Operation) | S3-LL Lungenkarzinom v5.1 Kap. 9.4 |
 | **OMD** | Oligometastatic Disease | Begrenzte Anzahl Fernmetastasen, oft lokal-ablativ behandelbar | ESMO/ESTRO/EORTC Konsens 2020 (Lancet Oncol 21:e18–e28) |
 | **TNM** | Tumor – Node – Metastasis | UICC-Klassifikation des Tumorstadiums; aktuell 9. Auflage 2024 | IASLC Staging Project; UICC TNM 9th ed. (2024) |
+| **LV** | Lymphvaskuläre Invasion | Zusatzangabe zur TNM-Klassifikation (LVX nicht beurteilbar, LV0 keine, LV1 vorhanden); im oBDS ab XML-Schema 3.1.0 als eigenes Feld `LV` in `TNM_Typ` (neben L und V) | oBDS-XML-Schema 3.1.0 (14.10.2026) |
 | **R0/R1/R2** | Residualtumor-Klassifikation | R0 = mikroskopisch tumorfrei; R1 = mikroskopisch positiv; R2 = makroskopisch positiv | UICC TNM Supplement |
 | **C34.x** | ICD-10-GM Topographie Lungentumor | C34.0 Hauptbronchus, C34.1 Oberlappen, C34.2 Mittellappen, C34.3 Unterlappen, C34.8 Übergreifend, C34.9 n.n.b. | BfArM ICD-10-GM 2026 |
 
@@ -33,44 +40,44 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| **ECOG** | Eastern Cooperative Oncology Group Performance Status | 0 = asymptomatisch · 1 = symptomatisch, ambulant · 2 = bettlägerig <50 % · 3 = bettlägerig >50 % · 4 = bettlägerig 100 % · 5 = Tod | Oken MM et al. Am J Clin Oncol 5:649–655 (1982); LOINC 89262-0 |
-| **KPS** | Karnofsky Performance Status | 0–100 in 10er-Schritten; höher = besser; 100 = normal, 50 = Hilfe nötig, 10 = moribund | Karnofsky DA, Burchenal JH (1949); SNOMED 373802001 |
-| **AKPS** | Australian-modified Karnofsky Performance Status | Adaption an Palliativkontext (insb. häuslich); 0–100 | Abernethy AP et al. BMC Palliat Care (2005); LOINC 70924-1 |
+| **ECOG** | Eastern Cooperative Oncology Group Performance Status | 0 = asymptomatisch · 1 = symptomatisch, ambulant · 2 = bettlägerig <50 % · 3 = bettlägerig >50 % · 4 = bettlägerig 100 % · 5 = Tod | Oken MM et al. Am J Clin Oncol 5:649–655 (1982); LOINC 89262-0 „ECOG Performance Status [Interpretation]“ |
+| **KPS** | Karnofsky Performance Status | 0–100 in 10er-Schritten; höher = besser; 100 = normal, 50 = Hilfe nötig, 10 = moribund | Karnofsky DA, Burchenal JH (1949); SNOMED 761869008, LOINC 89243-0 „Karnofsky Performance Status score“ (wie functionalStatus) |
+| **AKPS** | Australian-modified Karnofsky Performance Status | Adaption an Palliativkontext (insb. häuslich); 0–100 | Abernethy AP et al. BMC Palliat Care (2005); kein LOINC-/SNOMED-CT-Code auf dem MII TermServ (2026-10) |
 | **ADL** | Activities of Daily Living | Aktivitäten des täglichen Lebens (i. d. R. Barthel, ADL-Index) | Katz S et al. JAMA 185:914 (1963) |
-| **Barthel-Index** | — | Selbstversorgungs-Skala 0–100 (10er-Schritte); höher = mehr Selbstständigkeit | Mahoney FI, Barthel DW. Md State Med J 14:61 (1965); LOINC 65488-5 |
+| **Barthel-Index** | — | Selbstversorgungs-Skala 0–100 (10er-Schritte); höher = mehr Selbstständigkeit | Mahoney FI, Barthel DW. Md State Med J 14:61 (1965); SNOMED 725594005, LOINC 96761-2 „Total score Barthel Index“ (wie functionalStatus) |
 
 ## 3 PROM / Symptomerfassungs-Instrumente
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
 | **PROM** | Patient-Reported Outcome Measurement | Übergreifender Begriff für Selbsteinschätzungs-Instrumente | ISO 9001 / FDA Guidance (2009) |
-| **NRS** | Numerische Rating-Skala | 0–10; verwendet für Schmerz, Atemnot, Distress u. a. | S3-LL Palliativ v3.01 Kap. 9.2 + 10.2 |
+| **NRS** | Numerische Rating-Skala | 0–10; verwendet für Schmerz, Atemnot, Distress u. a. | S3-LL Palliativ v3.0 Kap. 9.2 + 10.2 |
 | **VAS** | Visuelle Analogskala | i. d. R. 0–100 mm | Wewers ME, Lowe NK. Res Nurs Health 13:227 (1990) |
-| **EORTC QLQ-C30** | European Org. for Research and Treatment of Cancer · Quality of Life Questionnaire — Core 30 | 30 Items in 5 Funktions-Skalen + 9 Symptom-Skalen + globale QoL; 0–100 (höher = besser bei QoL/Funktion) | Aaronson NK et al. JNCI 85:365 (1993); LOINC 73831-0 |
+| **EORTC QLQ-C30** | European Org. for Research and Treatment of Cancer · Quality of Life Questionnaire — Core 30 | 30 Items in 5 Funktions-Skalen + 9 Symptom-Skalen + globale QoL; 0–100 (höher = besser bei QoL/Funktion) | Aaronson NK et al. JNCI 85:365 (1993); SNOMED 273446001 (EORTC-Fragebogen, Instrument; wie qolEortcQlqC30) |
 | **EORTC QLQ-LC13** | EORTC Lung Cancer Module | 13 Items, ergänzt QLQ-C30 für Lungenkarzinom | Bergman B et al. Eur J Cancer 30A:635 (1994) |
 | **EORTC QLQ-C15-Pal** | Palliativ-Modul (15 Items) | Verkürzte palliative Version von QLQ-C30 | Groenvold M et al. Eur J Cancer 42:55 (2006); S3-LL Palliativ Tab. 9 |
 | **MIDOS2** | Minimales Dokumentationssystem 2 | Symptomerfassung in der dt. Palliativversorgung; 7+ Items | Stiel S et al. Schmerz 24:596 (2010); S3-LL Palliativ Tab. 6 |
 | **ESAS-r** | Edmonton Symptom Assessment System — Revised | 0–10 für 9 Kernsymptome (Schmerz, Müdigkeit, Atemnot, …) | Watanabe SM et al. J Pain Symptom Manage 41:456 (2011); S3-LL Palliativ Tab. 6 |
-| **IPOS** | Integrated Palliative care Outcome Scale | 17 Items (Patient + Personal); mehrdimensional | Murtagh FE et al. Palliat Med 33:1045 (2019); LOINC 89200-0 |
+| **IPOS** | Integrated Palliative care Outcome Scale | 17 Items (Patient + Personal); mehrdimensional | Murtagh FE et al. Palliat Med 33:1045 (2019); SNOMED CT 718975008 (Patient Version, 1 week recall) |
 | **POS** | Palliative care Outcome Scale | Vorgänger von IPOS; 12 Items | Hearn J, Higginson IJ. Qual Health Care 8:219 (1999) |
-| **Distress-Thermometer** | NCCN Distress Thermometer + Problemliste | 0–10; Cut-off ≥ 5 = Indikation für Psychoonkologie/Sozialberatung | NCCN Guidelines for Distress Management; Mehnert A et al. (deutsche Validierung); LOINC 63994-4 |
-| **PHQ-9** | Patient Health Questionnaire (9 Items) — Depression | 0–27; Cut-off ≥ 5 mild · ≥ 10 mittelschwer · ≥ 15 schwer · ≥ 20 sehr schwer | Kroenke K et al. JGIM 16:606 (2001); LOINC 44261-6 |
-| **HADS** | Hospital Anxiety and Depression Scale | 14 Items, Subskalen Angst (HADS-A) und Depression (HADS-D), je 0–21; Cut-off ≥ 8 auffällig · ≥ 11 wahrscheinlich klinisch | Zigmond AS, Snaith RP. Acta Psychiatr Scand 67:361 (1983); LOINC 62106-6 |
-| **Zarit ZBI** | Zarit Burden Interview | 22 Items × 0–4 → 0–88; Cut-offs 0–21 (gering) / 21–40 (mild-moderat) / 41–60 (moderat-schwer) / 61–88 (schwer) | Zarit SH et al. Gerontologist 20:649 (1980); LOINC 62133-0 |
-| **CAREPAL** | Multidimensionaler CAREPAL-Fragebogen | Belastung Angehöriger pflegebedürftiger Krebspatient:innen, mehrdimensional | S3-LL Palliativ v3.01 Tab. 6 |
+| **Distress-Thermometer** | NCCN Distress Thermometer + Problemliste | 0–10; Cut-off ≥ 5 = Indikation für Psychoonkologie/Sozialberatung | NCCN Guidelines for Distress Management; Mehnert A et al. (deutsche Validierung); kein LOINC-/SNOMED-CT-Code (MII TermServ, tx.fhir.de; Stand 2026-12-20) — `no-standard-found`, siehe `distressThermometerScore` |
+| **PHQ-9** | Patient Health Questionnaire (9 Items) — Depression | 0–27; Cut-off ≥ 5 mild · ≥ 10 mittelschwer · ≥ 15 schwer · ≥ 20 sehr schwer | Kroenke K et al. JGIM 16:606 (2001); LOINC 44261-6 „Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]“ |
+| **HADS** | Hospital Anxiety and Depression Scale | 14 Items, Subskalen Angst (HADS-A) und Depression (HADS-D), je 0–21; Cut-off je Subskala 0–7 unauffällig · 8–10 grenzwertig (fraglicher Fall) · ≥ 11 auffällig (eindeutiger Fall) | Zigmond AS, Snaith RP. Acta Psychiatr Scand 67:361 (1983); SNOMED 401319005 (HADS-A; wie anxietyHadsScore) |
+| **Zarit ZBI** | Zarit Burden Interview | Langform (ZBI-22): 22 Items × 0–4 → 0–88; in der Literatur gebräuchliche Cut-offs der Langform 0–20 (gering) / 21–40 (mild-moderat) / 41–60 (moderat-schwer) / 61–88 (schwer) — nicht Teil der S3-LL Palliativmedizin; Kurzformen (z. B. ZBI-7, ZBI-1) und die deutsche Fassung G-ZBI haben eigene Wertebereiche | Zarit SH et al. Gerontologist 20:649 (1980); kein LOINC-Code in LOINC 2.83 (MII TermServ 2026-10) — Mapping offen |
+| **CAREPAL** | Multidimensionaler CAREPAL-Fragebogen | Belastung Angehöriger pflegebedürftiger Krebspatient:innen, mehrdimensional | S3-LL Palliativ v3.0 Tab. 6 |
 | **HPS-DEGAM** | Häusliche Pflegeskala der DEGAM | Hausärztliches Belastungs-Assessment, mehrdimensional | DEGAM Praxisempfehlung Pflege |
 | **MRC-Skala** | Medical Research Council Dyspnoea Scale | 0–4 Belastungsdyspnoe (0 = Atemnot nur bei starker Belastung; 4 = Atemnot bei An- und Auskleiden) | Fletcher CM, MRC. BMJ 2:1665 (1959) |
-| **RDOS** | Respiratory Distress Observation Scale | 8 Items zur Fremdeinschätzung Atemnot bei kognitiver Einschränkung; 0–16 | Campbell ML. J Palliat Med 11:44 (2008); S3-LL Palliativ v3.01 Kap. 9.2 |
+| **RDOS** | Respiratory Distress Observation Scale | 8 Items zur Fremdeinschätzung Atemnot bei kognitiver Einschränkung; 0–16 | Campbell ML. J Palliat Med 11:44 (2008); S3-LL Palliativ v3.0 Kap. 9.2 |
 
 ## 4 Therapieansprechen & Onkologische Endpunkte
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
 | **RECIST 1.1** | Response Evaluation Criteria In Solid Tumors | Standardisierte Kriterien zur radiologischen Beurteilung des Therapieansprechens; bewertet Größenänderung von Zielläsionen | Eisenhauer EA et al. Eur J Cancer 45:228 (2009) |
-| **CR** | Complete Response | Verschwinden aller Zielläsionen | RECIST 1.1; SNOMED 182840001 |
+| **CR** | Complete Response | Verschwinden aller Zielläsionen | RECIST 1.1; SNOMED 260415000 Not detected (Festlegung des Projekts, nicht im mCODE-ValueSet ConditionStatusTrendVS; wie recistResponse) |
 | **PR** | Partial Response | ≥ 30 % Abnahme der Summe der längsten Durchmesser der Zielläsionen | RECIST 1.1; SNOMED 268910001 |
 | **SD** | Stable Disease | Weder PR noch PD | RECIST 1.1; SNOMED 359746009 |
-| **PD** | Progressive Disease | ≥ 20 % Zunahme der Summe der längsten Durchmesser ODER neue Läsion | RECIST 1.1; SNOMED 271879005 |
+| **PD** | Progressive Disease | ≥ 20 % Zunahme der Summe der längsten Durchmesser ODER neue Läsion | RECIST 1.1; SNOMED 271299001 (Trendcode nach mCODE, wie recistResponse) |
 | **NE** | Not Evaluable | Bewertung nicht möglich (z. B. Bildgebung inadäquat) | RECIST 1.1 |
 | **OS** | Overall Survival | Gesamtüberleben ab definiertem Zeitpunkt (z. B. Diagnose, Therapiebeginn) | klinischer Studienstandard |
 | **PFS** | Progression-Free Survival | Zeit ab Therapiebeginn bis Progression oder Tod | klinischer Studienstandard |
@@ -82,8 +89,8 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
 | **AE** | Adverse Event | Unerwünschtes Ereignis, übergreifender Begriff in klinischen Studien | ICH-E2A Guidelines |
-| **CTCAE** | Common Terminology Criteria for Adverse Events | Standardisierte Klassifikation und Graduierung; aktuell v5.0 (2017) und v6.0 (geplant); Grade 1 (mild) bis 5 (Tod) | NCI-CTCAE [ctep.cancer.gov](https://ctep.cancer.gov/protocoldevelopment/electronic_applications/ctc.htm) |
-| **irAE** | immune-related Adverse Event | Spezifische Toxizitäten unter Checkpoint-Inhibitoren (Pneumonitis, Kolitis, Hepatitis, Endokrinopathien, Hautreaktionen) | Brahmer JR et al. JCO 36:1714 (2018); SNOMED 1217138004 |
+| **CTCAE** | Common Terminology Criteria for Adverse Events | Standardisierte Klassifikation und Graduierung; v5.0 (2017) und v6.0 (veröffentlicht am 22.07.2025, Errata Januar 2026; im Katalog verwendet); Grade 1 (mild) bis 5 (Tod) | NCI-CTCAE [ctep.cancer.gov](https://ctep.cancer.gov/protocoldevelopment/electronic_applications/ctc.htm) |
+| **irAE** | immune-related Adverse Event | Spezifische Toxizitäten unter Checkpoint-Inhibitoren (Pneumonitis, Kolitis, Hepatitis, Endokrinopathien, Hautreaktionen) | Brahmer JR et al. JCO 36:1714 (2018); Codierung siehe Element immuneRelatedAdverseEvent |
 | **MedDRA** | Medical Dictionary for Regulatory Activities | Hierarchische AE-Terminologie (SOC → HLGT → HLT → PT → LLT) | ICH-MedDRA, OID `urn:oid:2.16.840.1.113883.6.163` |
 | **NCI** | National Cancer Institute (USA) | Herausgeber CTCAE | nih.gov/cancer.gov |
 
@@ -91,40 +98,41 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| **PBP** | Palliativmedizinische Basisversorgung durch Primärbehandelnde | Niedrige Komplexität (Symptome wenig ausgeprägt, stabile Situation) | S3-LL Palliativ v3.01 Kap. 5.4 |
-| **APV** | Allgemeine Palliativversorgung | Mittlere Komplexität (Symptome, Plan-Anpassungen, kurzfristige Interventionen) | S3-LL Palliativ v3.01 Kap. 5.4 |
-| **SPV** | Spezialisierte Palliativversorgung | Hohe Komplexität (Schwer behandelbare Symptome, dauerhaft spezialisierte Expertise) | S3-LL Palliativ v3.01 Kap. 5.4 |
+| **PBP** | Palliativmedizinische Basisversorgung durch Primärbehandelnde | Niedrige Komplexität (Symptome wenig ausgeprägt, stabile Situation) | S3-LL Palliativ v3.0 Kap. 5.4 |
+| **APV** | Allgemeine Palliativversorgung | Mittlere Komplexität (Symptome, Plan-Anpassungen, kurzfristige Interventionen) | S3-LL Palliativ v3.0 Kap. 5.4 |
+| **SPV** | Spezialisierte Palliativversorgung | Hohe Komplexität (Schwer behandelbare Symptome, dauerhaft spezialisierte Expertise) | S3-LL Palliativ v3.0 Kap. 5.4 |
 | **SAPV** | Spezialisierte Ambulante Palliativversorgung | Gesetzlicher Anspruch; SAPV-Teams (Mediziner + Pflegende + ggf. Sozial-/Seelsorge) | §37b SGB V; SAPV-Richtlinie G-BA |
 | **AAPV** | Allgemeine Ambulante Palliativversorgung | Hausärztliche Palliativbetreuung außerhalb SAPV | KBV-Vereinbarung BAnz 2010 |
-| **ACP** | Advance Care Planning | Vorausschauende Versorgungsplanung mit Patient:in (+ ggf. Angehörigen): Therapieziele, Patientenverfügung, Vorsorgevollmacht | S3-LL Palliativ v3.01 Kap. 6.5; SNOMED 713600000 |
+| **ACP** | Advance Care Planning | Vorausschauende Versorgungsplanung mit Patient:in (+ ggf. Angehörigen): Therapieziele, Patientenverfügung, Vorsorgevollmacht | S3-LL Palliativ v3.0 Kap. 6.5; SNOMED 713603004 |
 | **OL** | Leitlinienprogramm Onkologie | DKG / DKH / AWMF gemeinsam | leitlinienprogramm-onkologie.de |
 
 ## 7 Therapie-Modalitäten
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| **OP** | Operation (Resektion) | Kurative oder palliative chirurgische Entfernung | S3-LL Lungenkarzinom v5.01 Kap. 8 |
-| **VATS** | Video-Assisted Thoracic Surgery | Videoassistierte Thorakoskopie; minimal-invasiv | S3-LL Lungenkarzinom v5.01 Empf. 8.15 |
-| **RATS** | Robotic-Assisted Thoracic Surgery | Roboter-assistierte minimal-invasive Thoraxchirurgie | S3-LL Lungenkarzinom v5.01 Empf. 8.15 |
-| **RTx / RT** | Radiotherapie / Strahlentherapie | Externe oder interne Strahlentherapie | S3-LL Lungenkarzinom v5.01 Kap. 8.5 |
-| **CTx** | Chemotherapie | Systemische Zytostatika-Therapie | S3-LL Lungenkarzinom v5.01 Kap. 8.6 |
+| **OP** | Operation (Resektion) | Kurative oder palliative chirurgische Entfernung | S3-LL Lungenkarzinom v5.1 Kap. 8 |
+| **VATS** | Video-Assisted Thoracic Surgery | Videoassistierte Thorakoskopie; minimal-invasiv | S3-LL Lungenkarzinom v5.1 Empf. 8.15 |
+| **RATS** | Robotic-Assisted Thoracic Surgery | Roboter-assistierte minimal-invasive Thoraxchirurgie | S3-LL Lungenkarzinom v5.1 Empf. 8.15 |
+| **RTx / RT** | Radiotherapie / Strahlentherapie | Externe oder interne Strahlentherapie | S3-LL Lungenkarzinom v5.1 Kap. 8.5 |
+| **CTx** | Chemotherapie | Systemische Zytostatika-Therapie | S3-LL Lungenkarzinom v5.1 Kap. 8.6 |
 | **CRT** | Chemoradiotherapie | Kombinierte Chemo- und Strahlentherapie (sequenziell oder konkurrent) | Aupérin A et al. JCO 28:2181 (2010) |
 | **SBRT / SABR** | Stereotactic Body Radiation Therapy / Ablative Radiotherapy | Hochpräzise hypofraktionierte Strahlentherapie | Chang JY et al. Lancet Oncol 16:630 (2015) |
-| **PCI** | Prophylactic Cranial Irradiation | Prophylaktische Schädelbestrahlung (insb. SCLC) | S3-LL Lungenkarzinom v5.01 Kap. 9 |
+| **PCI** | Prophylactic Cranial Irradiation | Prophylaktische Schädelbestrahlung (insb. SCLC) | S3-LL Lungenkarzinom v5.1 Kap. 9 |
 | **TKI** | Tyrosine Kinase Inhibitor | Zielgerichtete orale Therapie (z. B. Osimertinib, Alectinib) | Onkopedia NSCLC Kap. 6 |
 | **ICI** | Immune Checkpoint Inhibitor | Anti-PD-1, anti-PD-L1, anti-CTLA-4 (z. B. Pembrolizumab, Atezolizumab, Durvalumab) | Onkopedia NSCLC Kap. 6 |
-| **NRT** | Nikotinersatztherapie | Pflaster, Kaugummi, Lutschtablette, Spray, Inhaler | S3-LL Tabakentwöhnung 076-006l (03/2021); ATC N07BA01 |
+| **NRT** | Nikotinersatztherapie | Pflaster, Kaugummi, Lutschtablette, Spray, Inhaler | S3-LL Rauchen und Tabakabhängigkeit v3.1 (AWMF 076-006, Langversion 03/2021); ATC N07BA01 |
 | **DiGA** | Digitale Gesundheitsanwendung | BfArM-zugelassene Software-Medizinprodukte; verordnungsfähig nach §33a SGB V | BfArM DiGA-Verzeichnis [diga.bfarm.de](https://diga.bfarm.de/) |
-| **ABC-Schema** | — | Tabakentwöhnungs-Algorithmus: **A**sk – **B**rief advice – **C**essation support | S3-LL Lungenkarzinom v5.01 Empf. 4.3 |
+| **ABC-Schema** | — | Tabakentwöhnungs-Algorithmus: **A**sk – **B**rief advice – **C**essation support | S3-LL Lungenkarzinom v5.1 Empf. 4.3 |
+| **Motivational Interviewing** | Motivierende Gesprächsführung | Gesprächsmethode (Empathie zeigen, Diskrepanzen offenlegen, Zuversicht stärken, Widerstand aufnehmen); sollte Rauchenden mit geringer Änderungsbereitschaft angeboten werden | S3-LL Rauchen und Tabakabhängigkeit v3.1 Empf. 4.1.3.3 (B, S. 52) |
 
 ## 8 Genetische Marker & Molekularpathologie
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| **EGFR** | Epidermal Growth Factor Receptor | Aktivierende Mutationen v. a. Exon 19-Deletion (Del19) und Exon 21 L858R; Therapie: Osimertinib (1.-Linie), Afatinib | Onkopedia NSCLC Kap. 6.2; LOINC 21678-9 |
+| **EGFR** | Epidermal Growth Factor Receptor | Aktivierende Mutationen v. a. Exon 19-Deletion (Del19) und Exon 21 L858R; Therapie: Osimertinib (1.-Linie), Afatinib | Onkopedia NSCLC Kap. 6.2; LOINC 21665-5 „EGFR gene mutations found [Identifier] in Blood or Tissue by Targeted gene mutation analysis Nominal“ (wie molecularResistanceFinding) |
 | **ALK** | Anaplastic Lymphoma Kinase | EML4-ALK-Translokation; Therapie: Alectinib (1.-Linie), Brigatinib, Lorlatinib | Hendriks LE et al. Ann Oncol 34:339 (2023) |
 | **ROS1** | ROS Proto-Oncogene 1 | Translokation; Therapie: Crizotinib, Entrectinib, Repotrectinib | Drilon A et al. Lancet Oncol 21:261 (2020) |
-| **KRAS** | Kirsten Rat Sarcoma viral oncogene | Häufigste Mutation in Adeno-NSCLC; G12C-Mutation: Sotorasib, Adagrasib | Hong DS et al. NEJM 383:1207 (2020); LOINC 81238-6 |
+| **KRAS** | Kirsten Rat Sarcoma viral oncogene | Häufigste Mutation in Adeno-NSCLC; G12C-Mutation: Sotorasib, Adagrasib | Hong DS et al. NEJM 383:1207 (2020) |
 | **BRAF** | B-Raf Proto-Oncogene | V600E-Mutation; Therapie: Dabrafenib + Trametinib | Planchard D et al. Lancet Oncol 17:984 (2016) |
 | **RET** | RET Proto-Oncogene | Fusion (KIF5B-RET u. a.); Therapie: Selpercatinib, Pralsetinib | Drilon A et al. JCO 41:385 (2022) |
 | **NTRK** | Neurotrophic Tyrosine Receptor Kinase | Fusion (NTRK1/2/3); Therapie: Larotrectinib, Entrectinib | Doebele RC et al. Lancet Oncol 21:271 (2020) |
@@ -134,37 +142,47 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 | **T790M** | EGFR-Resistenzmutation Exon 20 | Häufigste Resistenz gegen 1./2.-Generations-EGFR-TKI; Indikation für Osimertinib | Mok TS et al. NEJM 376:629 (2017) |
 | **C797S** | EGFR-Resistenzmutation Exon 20 | Resistenz gegen Osimertinib (3. Generation) | Thress KS et al. Nat Med 21:560 (2015) |
 | **G12C** | KRAS-Mutation Codon 12 (Glycin → Cystein) | Therapie: Sotorasib (AMG 510), Adagrasib | Hong DS et al. NEJM 383:1207 (2020) |
-| **ctDNA** | circulating tumor DNA | Liquid Biopsy aus Plasma; Resistenz-Monitoring, Mutations-Tracking | Onkopedia NSCLC Kap. 8.2; LOINC 84141-0 |
+| **ctDNA** | circulating tumor DNA | Liquid Biopsy aus Plasma; Resistenz-Monitoring, Mutations-Tracking | Onkopedia NSCLC Kap. 8.2; LOINC 107453-3 „Circulating tumor DNA [Interpretation] Narrative“ (wie molecularRetestingCtdna) |
 | **HGVS** | Human Genome Variation Society Nomenclature | Standardisierte Variant-Notation (z. B. `c.2369C>T (p.Thr790Met)`) | varnomen.hgvs.org |
 | **ICD-O-3** | International Classification of Diseases for Oncology, 3rd Edition | M-Codes (Histologie, 8000–9999) und T-Codes (Topographie); BfArM publiziert deutsche Edition | WHO/IARC ICD-O-3.2 (2019); BfArM; OID `urn:oid:2.16.840.1.113883.6.43.1` |
+| **ICD-O-4** | International Classification of Diseases for Oncology, 4th Edition | Nachfolger der ICD-O-3; im oBDS ab XML-Schema 3.1.0 als `Morphologie_ICD_O_4` (Version 40 = ICD-O-4 2026; b6 = neue Codes der WHO-Klassifikationen, 6. Auflage) und als Topographie-Version 40 vorgesehen; Meldungen erst nach einer bundesweit abgestimmten deutschen Übersetzung (Termin offen) | oBDS-XML-Schema 3.1.0; Plattform § 65c |
 
 ## 9 Bildgebung & Funktionsdiagnostik
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| **CT** | Computertomographie | Schnittbildverfahren mit ionisierender Strahlung | LOINC 30688-4; OPS 3-202 |
-| **MRT / MRI** | Magnetresonanztomographie | Schnittbildverfahren ohne ionisierende Strahlung | LOINC 24590-2 (MR Brain); OPS 3-820 |
+| **CT** | Computertomographie | Schnittbildverfahren mit ionisierender Strahlung | LOINC 24627-2 „CT Chest“ (CT Thorax, wie ctThoraxScan); OPS 3-202 |
+| **MRT / MRI** | Magnetresonanztomographie | Schnittbildverfahren ohne ionisierende Strahlung | LOINC 24590-2 „MR Brain“; OPS 3-820 |
 | **PET-CT** | Positronen-Emissions-Tomographie + CT | Hybrid-Bildgebung mit ¹⁸F-FDG; Stoffwechselaktivität + Anatomie | Onkopedia NSCLC Kap. 5 |
 | **LDCT** | Low-Dose-CT | Strahlenarmes CT; Lungenkarzinom-Screening (NLST, NELSON) | de Koning HJ et al. NEJM 382:503 (2020) |
+| **NDCT** | Niedrigdosis-Computertomographie | Begriff der KFE-RL und der LuKrFrühErkV für das LDCT-Lungenkrebs-Screening | G-BA KFE-RL Abschnitt D III; LuKrFrühErkV |
 | **DICOM** | Digital Imaging and Communications in Medicine | Standard für Bilddaten und Bildbefunde | dicomstandard.org |
 | **DICOM SR** | DICOM Structured Report | Strukturierter Bildbefund-Container | DICOM PS3.3 Annex A.35 |
-| **FEV1** | Forciertes exspiratorisches Volumen in 1 Sekunde | Spirometrie-Hauptparameter; relevant für Operabilität, COPD-Diagnose, Pneumonitis-Verlauf | LOINC 20150-9; SNOMED 59328004 |
+| **FEV1** | Forciertes exspiratorisches Volumen in 1 Sekunde | Spirometrie-Hauptparameter; relevant für Operabilität, COPD-Diagnose, Pneumonitis-Verlauf | LOINC 20150-9 „FEV1“; SNOMED 59328004 |
 | **FVC** | Forced Vital Capacity | Forcierte Vitalkapazität (Maximalvolumen forcierte Ausatmung); SNOMED 50834005 | ATS/ERS Standardisierung 2019 |
-| **DLCO / TLCO** | Diffusing Capacity for Carbon Monoxide / Transfer Factor | Lungengasaustausch; relevant bei Strahlentherapie-Folgen, Pneumonitis | LOINC 17129-7; SNOMED 252464004 |
+| **DLCO / TLCO** | Diffusing Capacity for Carbon Monoxide / Transfer Factor | Lungengasaustausch; relevant bei Strahlentherapie-Folgen, Pneumonitis | LOINC 98130-8 „Diffusion capacity.carbon monoxide/Predicted“; SNOMED 36421003 (wie dlcoPercentPredicted) |
 
 ## 10 Klinische Dokumente, Pläne & Survivorship
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| **SCP** | Survivorship Care Plan | Strukturierter Onkologischer Abschlussbericht: Diagnose, Therapie, Spätfolgen, Kontrollintervalle, Kontaktdaten | Klein A-A et al. Die Onkologie 32:91 (2026); AG LONKO Empfehlungen |
+| **SCP** | Survivorship Care Plan | Behandlungszusammenfassung und Nachsorgeplan für die Weiterbetreuung (u. a. Diagnose inkl. Stadium, Therapien, Spät- und Langzeitfolgen, Kontrollintervalle, Vorgehen bei Rezidivverdacht, Kontaktdaten); deutsches Pendant beim Übergang in die hausärztliche Versorgung: onkologischer Abschlussbericht | OCP Lung (AU) Step 5.1/5.2; Klein A-A et al., Die Onkologie 32(1):91–99 (2026); AG LONKO UAG Daten Kap. 4 (Nachsorgepass) |
 | **MDT** | Multidisciplinary Team | Tumorboard; interdisziplinäre Therapieentscheidung | OCP Lung 2nd ed. Principle 3 |
 | **OCP** | Optimal Care Pathway | Strukturierter Versorgungspfad (AU); Cancer Council Victoria | cancer.org.au/OCP |
-| **AG LONKO** | Arbeitsgemeinschaft Langzeitüberleben nach Krebs | Im Nationalen Krebsplan; Empfehlungen Survivorship | bundesgesundheitsministerium.de Nationaler Krebsplan |
+| **AG LONKO** | Arbeitsgruppe „Langzeitüberleben nach Krebs“ | Expert:innen-Arbeitsgruppe im Nationalen Krebsplan (2018–2021); Empfehlungspapiere der UAG „Daten“ (17.06.2021) und UAG „Versorgungsmodelle“ (18.06.2021) | bundesgesundheitsministerium.de, Nationaler Krebsplan |
 | **SaxoForN** | Sächsisch-Hessisches Forschungspraxennetz Allgemeinmedizin | Hausarzt-Forschungs-Konsortium; BMBF-gefördert | Mergenthal K et al. Bundesgesundheitsbl 66:1042 (2023) |
 
 ## 11 Frequenz- und Zeitmuster (projekt-eigenes Vokabular)
 
-Diese Codes sind als `local-no-standard-binding` markiert (kein etabliertes ValueSet); siehe `docs/design-faq.md` Sektion „Standardlücken".
+> **Seit Schema 2.0 (2026-12-21):** `care_process.frequency` trennt das **Muster** (`patterns`, Werte siehe die Zeilen
+> `per-…`, `once…`, `ad-hoc`, `ongoing` unten und `scheduled`) vom **Zeitplan** (`schedules`). `scheduled` = fester
+> Zeitplan; je Zeitplan stehen Quelle, ggf. Entität (`applies_to`) und entweder Intervalle (`every` von `from` bis `to`)
+> oder feste Zeitpunkte (`at`). Dauern werden nach **ISO 8601** angegeben: `P3M` = 3 Monate, `P6W` = 6 Wochen,
+> `P2Y` = 2 Jahre, `P0M` = Anker (z. B. Therapieabschluss). `Q3M-Y1-Y2` entspricht also `{every: P3M, from: P0M, to: P2Y}`.
+> Die `Q…`-Codes der Tabelle sind die **Lesart aus Schema 1.x** (Feld `frequency_pattern`); sie stehen noch in
+> Prüfberichten, Entwürfen und der Excel-Vorlage und werden beim Import in die Struktur übersetzt.
+
+Diese Codes sind als `local-no-standard-binding` markiert (kein etabliertes ValueSet); siehe `value_set.standard_binding_status` im Schema (`schemas/data-element.schema.json`) und `docs/methodology.md` (Versionshistorie, „Standardlücken explizit“).
 
 > **Lese-Hilfe `Q…`:** Das vorangestellte `Q` ist die medizinisch-lateinische Abkürzung **`q` / *quaque* = „alle" / „jede(r/s)"** (analog zur Verordnungs-Notation `q4h` = alle 4 Stunden). Es bedeutet **nicht** „Quartal". Die nachfolgende Einheit ergibt sich aus dem Suffix: `W` = Wochen, `M` = Monate. `Q3M` ist somit nur dann „quartalsweise", wenn `n=3` zufällig genau einem Quartal entspricht — die Notation selbst ist einheiten-neutral.
 
@@ -179,21 +197,34 @@ Diese Codes sind als `local-no-standard-binding` markiert (kein etabliertes Valu
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| `Q3M-Y1-Y2` | alle 3 Monate, Jahr 1–2 | dreimonatlich (≈ quartalsweise) in den ersten beiden Jahren nach Therapieabschluss | S3-LL Lungenkarzinom v5.01 Empf. 16.7 (B) |
-| `Q6M-Y3-Y5` | halbjährlich, Jahr 3–5 | alle 6 Monate, in Jahr 3 bis 5 | S3-LL Lungenkarzinom v5.01 Empf. 16.7 |
-| `Q12M-PostY5` | jährlich ab Jahr 6 | jährliches Screening (LDCT-Anschluss) | S3-LL Lungenkarzinom v5.01 Empf. 16.7 |
-| `Q6-9W` | alle 6–9 Wochen | unter palliativer Systemtherapie | S3-LL Lungenkarzinom v5.01 Empf. 16.9 (B) |
+| `Q3M-Y1-Y2` | alle 3 Monate, Jahr 1–2 | dreimonatlich (≈ quartalsweise) in den ersten beiden Jahren nach Therapieabschluss | S3-LL Lungenkarzinom v5.1 Empf. 16.7 (EK) |
+| `Q6M-Y3-Y5` | halbjährlich, Jahr 3–5 | alle 6 Monate, in Jahr 3 bis 5 | S3-LL Lungenkarzinom v5.1 Empf. 16.7 |
+| `Q12M-PostY5` | jährlich ab Jahr 6 | jährliches Screening (LDCT-Anschluss) | S3-LL Lungenkarzinom v5.1 Empf. 16.7 |
+| `Q6-9W` | alle 6–9 Wochen | unter palliativer Systemtherapie | S3-LL Lungenkarzinom v5.1 Empf. 16.9 (EK) |
+| `Q6-8W` | alle 6–8 Wochen | nach Erstlinientherapie / als Alternative zur Erhaltungstherapie; bei kurativem Rezidivpotenzial (`Q6-8W-curative-recurrence`) | Onkopedia NSCLC (April 2025) Kap. 8.1, 8.2, 6.1.6.2.2.1.2.1 |
+| `Q3-6W` | alle 3–6 Wochen | Wiedervorstellung unter laufender Erhaltungstherapie | S3-LL Lungenkarzinom v5.1 Empf. 16.9 (EK) |
+| `Q3M-Y1;Q6M-Y2;Q12M-Y3-Y5` | alle 3 Mo Jahr 1, alle 6 Mo Jahr 2, jährlich Jahr 3–5 | SCLC-Nachsorgeraster (Monate 3/6/9/12/18/24/36/48/60) | Onkopedia SCLC (August 2026) Tab. 9 |
+| `M3;M6;M12;M18;M24;M36;M48;M60` | feste Monatszeitpunkte | NSCLC-Nachsorgeraster nach kurativer Therapie | Onkopedia NSCLC (April 2025) Tab. 12 |
+| `Q6-9M-Y1-Y3` | alle 6–9 Monate, Jahr 1–3 | Schädel-MRT bei Hochrisiko (Kann-Empfehlung) | Onkopedia NSCLC (April 2025) Kap. 8.1 |
+| `Q3-6M` | alle 3–6 Monate | ZNS-Bildgebung bei ALK+ auch asymptomatisch | Onkopedia NSCLC (April 2025) Kap. 6.1.6.2.1.1 |
+| `per-line` / `once-per-line` | je Therapielinie | Systemtherapie-Regime, Verlaufsplan, Basisevaluation | projekt-spezifisch |
 | `per-encounter` | bei jedem Patientenkontakt | übergreifend | projekt-spezifisch |
 | `per-imaging-event` | nach jeder Bildgebung | Bildbefund-Erfassung | projekt-spezifisch |
 | `per-procedure` | nach jeder Prozedur | Funktionsdiagnostik, Lungenfunktion | projekt-spezifisch |
 | `per-cycle` | pro Therapiezyklus | Systemtherapie | projekt-spezifisch |
-| `per-event` | pro Ereignis | Toxizität (AE/CTCAE) | projekt-spezifisch |
-| `once` / `once-per-treatment-completion` / `once-per-transition` | einmalig | Pläne, Übergaben | projekt-spezifisch |
-| `weekly` | wöchentlich | Web-PROM (Denis 2017) | Onkopedia NSCLC Kap. 8.2 |
-| `Q1M in SPV` | monatlich in spezialisierter Palliativversorgung | Caregiver-Burden-Verlauf | S3-LL Palliativ v3.01 Kap. 7.4 |
+| `per-event` | pro Ereignis | Toxizität (AE/CTCAE), irAE-Verdachtsfall; Zusatz „Abfrage bei jedem Kontakt (per-encounter)“ möglich | projekt-spezifisch |
+| `once` / `once-per-treatment-completion` / `once-per-transition` | einmalig; Zusatz „(Aktualisierung bei Änderung des Nachsorgeplans)“ möglich | Pläne, Übergaben, Festlegung des Nachsorgeintervalls (`followUpInterval`) | projekt-spezifisch |
+| `once-then-ongoing` | einmalig erfassen, danach fortlaufend aktualisieren | einmaliges Angebot mit fortlaufender Aktualisierung (`earlyPalliativeReferral`) | projekt-spezifisch |
+| `per-update` | bei jeder Aktualisierung der Quelle (z. B. neuer Medikationsplan) | Dokumente, Pläne | projekt-spezifisch |
+| `per-encounter-if-indicated` | bei Kontakten, sofern klinisch angezeigt | bedarfsabhängige Erhebung | projekt-spezifisch |
+| `weekly` | wöchentlich | Web-PROM (Denis 2017); Belastung der Angehörigen | Onkopedia NSCLC Kap. 8.2; S3-LL Palliativ v3.0 Kap. 7.4.1 (Beispiel) |
+| `Q1M` | monatlich | PHQ-9 (`phq9DepressionScore`) | projekt-spezifisch |
+| `Q1M in SPV` | monatlich in spezialisierter Palliativversorgung | Lebensqualität in der SPV (`qualityOfLifeScore`) | projekt-spezifisch (keine Leitlinienempfehlung, siehe offener Punkt im Element) |
 | `ad-hoc` | bei Bedarf | situativ | projekt-spezifisch |
-| `tägliche Re-Evaluation` | täglich | Sterbephase | S3-LL Palliativ v3.01 Kap. 21 |
-| `ongoing` | fortlaufend | ACP über Erkrankungsverlauf | S3-LL Palliativ v3.01 Kap. 6.5 |
+| `Re-Evaluation ≤ 72 h` | Re-Evaluation der Feststellung der Sterbephase spätestens nach 72 h im multiprofessionellen Team | Sterbephase (`dyingPhaseDiagnosed`) | S3-LL Palliativ v3.0 Kap. 21.2 (Hintergrund zu Empf. 21.2) |
+| `täglich in Sterbephase` | i. d. R. tägliche Überprüfung des Betreuungsplans | Krankheitsphase „sterbend“ (`illnessPhase`) | S3-LL Palliativ v3.0 Tab. 6, Zeile d |
+| `ongoing` | fortlaufend | ACP über Erkrankungsverlauf | S3-LL Palliativ v3.0 Kap. 6.5 |
+| `scheduled` | fester Zeitplan | Muster für Elemente mit Nachsorge- oder Verlaufsraster; Zeitplan in `frequency.schedules` (ISO-8601-Dauern) | Schema 2.0 |
 
 ## 12 Krankheitsphasen (Palliativ)
 
@@ -201,16 +232,16 @@ Australian Palliative Care Phases — übernommen in S3-LL Palliativmedizin Kap.
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| `stable` | stabil | Symptome durch Versorgungsplan kontrolliert; keine neuen Probleme | S3-LL Palliativ v3.01 Tab. 6 |
-| `unstable` | instabil | Akute Verschlechterung; Plan-Anpassung erforderlich | S3-LL Palliativ v3.01 Tab. 6 |
-| `deteriorating` | verschlechternd | Erwartbare graduelle Verschlechterung | S3-LL Palliativ v3.01 Tab. 6 |
-| `dying` | sterbend (terminal) | Tod innerhalb der nächsten Tage wahrscheinlich | S3-LL Palliativ v3.01 Tab. 6 |
+| `stable` | stabil | Symptome durch Versorgungsplan kontrolliert; keine neuen Probleme | S3-LL Palliativ v3.0 Tab. 6 |
+| `unstable` | instabil | Akute Verschlechterung; Plan-Anpassung erforderlich | S3-LL Palliativ v3.0 Tab. 6 |
+| `deteriorating` | verschlechternd | Erwartbare graduelle Verschlechterung | S3-LL Palliativ v3.0 Tab. 6 |
+| `dying` | sterbend (terminal) | Tod innerhalb der nächsten Tage wahrscheinlich | S3-LL Palliativ v3.0 Tab. 6 |
 
 ## 13 Standards & Implementation Guides
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
-| **oBDS** | Onkologischer Basisdatensatz | DE Krebsregister-Pflichtmeldung; aktuelle Version 3.0 (03/2022); Plattform §65c SGB V | basisdatensatz.de; §65c SGB V |
+| **oBDS** | Onkologischer Basisdatensatz | DE Krebsregister-Pflichtmeldung (Plattform §65c SGB V); Feldliste BAnz 12.07.2021; XML-Schema 3.1.0 vom 14.10.2026 (Annahme durch die Landeskrebsregister ab 01.04.2027) ergänzt ICD-O-4, TNM-9-Werte (LV) und CTCAE 6.0, bis dahin 3.0.5 | basisdatensatz.de; §65c SGB V |
 | **GEKID / ADT** | GEKID = Gesellschaft der epidemiologischen Krebsregister; ADT = Arbeitsgemeinschaft Deutscher Tumorzentren | Vorgänger und Träger des oBDS | gekid.de |
 | **MII** | Medizininformatik-Initiative | BMBF-gefördertes Konsortium der Universitätskliniken | medizininformatik-initiative.de |
 | **MII KDS** | MII Kerndatensatz | Module Person, Diagnose, Prozedur, Labor, Medikation, Bildgebung, Onkologie u. a. | medizininformatik-initiative.de |
@@ -218,10 +249,15 @@ Australian Palliative Care Phases — übernommen in S3-LL Palliativmedizin Kap.
 | **DSF** | Dezentrale Systemföderation | MII Datenintegrations-Pattern (HiGHmed/MIRACUM/SMITH/DIFUTURE) | dsf.dev |
 | **gematik ePA** | gematik elektronische Patientenakte (für alle) | DE gesetzliche ePA-Plattform; verpflichtend seit 01/2025 | fachportal.gematik.de |
 | **eRezept** | gematik elektronisches Rezept | DE gesetzliche elektronische Verordnung | gematik.de |
-| **ISiK** | Informationstechnische Systeme im Krankenhaus | gematik FHIR-IGs für KIS/AIS-Primärsysteme; Stufen 1–4 | gematik.de/isik |
+| **ISiK** | Informationstechnische Systeme im Krankenhaus | gematik FHIR-IGs für KIS/AIS-Primärsysteme; Mapping-Prüfung gegen Paket `de.gematik.isik` 6.0.0 | gematik.de/isik |
 | **KBV MIO** | KBV Medizinisches Informationsobjekt | DE ePA-Module (Patientenkurzakte, Impfpass, Mutterpass, ZahnBonusheft u. a.) | mio.kbv.de |
-| **KDL** | Klinische Dokumentenklassen-Liste (DVMD) | DE-Standard-Klassifikation für klinische Dokumente; verbindlich seit 01.01.2024; OID `urn:oid:1.2.276.0.76.5.451` | DVMD; gemspec.gematik.de/ig/fhir/terminology |
+| **KDL** | Klinische Dokumentenklassen-Liste (DVMD) | DE-Standard-Klassifikation für klinische Dokumente; verbindlich seit 01.01.2024; System-URI `http://dvmd.de/fhir/CodeSystem/kdl` (die OID wechselt je Jahrgang, KDL 2026: `urn:oid:1.2.276.0.76.5.562`); auf tx.fhir.de als KDL 2026.0.0, auf dem MII TermServ als Jahrgang 2025 verfügbar (Stand 2026-12-20; am 2026-11-25 dort nicht abrufbar) | DVMD; gemspec.gematik.de/ig/fhir/terminology |
 | **mCODE** | minimal Common Oncology Data Elements | HL7 FHIR Onkologie IG; aktuell STU4 (~40 Profile in 6 Bereichen) | hl7.org/fhir/us/mcode/ |
+| **SNOMED CT Germany Edition** | Nationale Edition von SNOMED CT für Deutschland (Modul 11000274103) | auf dem MII TermServ als Version 20261115; enthält für einen Teil der Konzepte deutsche Bezeichnungen (nicht im Katalog verwendet; das Global Patient Set deckt deutsche Bezeichnungen nicht ab). Der Katalog referenziert die International Edition 20260701; alle Codes sind auch in der Germany Edition aktiv (Prüfung 2026-11-25) | BfArM (National Release Center); MII TermServ |
+| **GPS** | SNOMED CT Global Patient Set | Identifier, Fully Specified Names und englische Vorzugsbezeichnungen aller Konzepte der SNOMED CT International Edition (seit 2026-03-11), frei unter CC BY-ND 4.0, ohne Beziehungen, Hierarchien und Übersetzungen; Grundlage für die SNOMED-CT-Einträge des Katalogs (NOTICE.md) | snomed.org/gps |
+| **CC BY-ND 4.0** | Creative Commons Namensnennung – Keine Bearbeitungen 4.0 International | Lizenz, die Weitergabe mit Namensnennung erlaubt, die Weitergabe veränderter Fassungen aber nicht; Lizenz des GPS | creativecommons.org/licenses/by-nd/4.0 |
+| **RadLex** | Radiology Lexicon (RSNA) | Radiologie-Terminologie der Radiological Society of North America; Lizenz Version 2.1 (2025-01-06) verlangt Hinweis und Lizenztext; im Repository nur in `docs/screening/` | radlex.org |
+| **NCIt** | NCI Thesaurus | Referenzterminologie des National Cancer Institute (Enterprise Vocabulary Services), CC BY 4.0; im Repository nur in `docs/screening/` | evs.nci.nih.gov |
 | **OMOP CDM** | Observational Medical Outcomes Partnership Common Data Model | OHDSI; international Versorgungsforschung; mit Onkologie-Extension | ohdsi.github.io/CommonDataModel/ |
 | **CDISC SDTM** | Clinical Data Interchange Standards Consortium · Study Data Tabulation Model | Klinische Studien; Regulatorik (FDA, EMA) | cdisc.org/standards/foundational/sdtm |
 | **HL7 V2** | HL7 Messaging V2 | Legacy ADT, Labor, DALE-UV | hl7.org/v2 |
@@ -274,6 +310,22 @@ Australian Palliative Care Phases — übernommen in S3-LL Palliativmedizin Kap.
 | **4** | Case Series / poor cohort / case-control | Fallserien / qualitativ schwache Studien | Oxford CEBM |
 | **5** | Expert Opinion | Expertenmeinung | Oxford CEBM |
 
+**Weitere Skalen im Katalog:** Neuere S3-Leitlinien (Lungenkarzinom 5.x, Supportive Therapie 2.x) graduieren nach Oxford CEBM 2011 mit Ziffern **1–5** ohne a/b. Einzelne Quellen nutzen andere Skalen: SIGN (**1++/1+/1−** … **4**), GRADE (**⊕⊕⊕⊕** hoch … **⊕◯◯◯** sehr niedrig) und die AGIHO/ESCMID-Skala (**I, II** mit Zusätzen wie u, r, h, t; **III**). `n/a` bedeutet: Die Quelle graduiert nicht (z. B. Onkopedia, OCP, Erhebungen) oder es handelt sich um eine Konsensempfehlung (EK) ohne Evidenzlevel. Im Katalog steht immer die Angabe der Quelle.
+
+**Skalen-IDs (seit Schema 2.0):** `evidence_level` ist ein Objekt aus `value` (Angabe der Quelle) und `scale`; die Skala
+je Quelle steht in [`registry/sources.yaml`](registry/sources.yaml) (`evidence_scale`).
+
+| Akronym | Bedeutung | Beschreibung | Quelle |
+| --- | --- | --- | --- |
+| `oxford-2011` | Oxford CEBM Levels of Evidence 2011 | Ziffern 1–5 ohne a/b (S3-LL Lungenkarzinom 5.x, Supportive Therapie 2.x) | OCEBM Levels of Evidence Working Group 2011 |
+| `oxford-2009` | Oxford CEBM Levels of Evidence 2009 | 1a … 5 mit a/b/c (S3-LL Tabakentwöhnung, Psychoonkologie) | Oxford CEBM 2009 |
+| `sign` | SIGN-Evidenzgrade | 1++, 1+, 1−, 2++, 2+, 2−, 3, 4 (S3-LL Palliativmedizin) | Scottish Intercollegiate Guidelines Network |
+| `grade` | GRADE-Qualität der Evidenz | hoch, moderat, niedrig, sehr niedrig (⊕-Symbole) | GRADE Working Group |
+| `agiho-escmid` | AGIHO/ESCMID-Skala | I, II mit Zusätzen (u, r, h, t), III (Onkopedia Impfungen) | AGIHO der DGHO; ESCMID |
+| `none` | keine Skala | Die Quelle vergibt kein Evidenzlevel (z. B. Onkopedia, OCP, Erhebungen); dann fehlt `evidence_level` | Schema 2.0 |
+
+Seit Schema 2.0 entfällt `n/a`: Vergibt die Quelle keinen Empfehlungsgrad oder kein Evidenzlevel, fehlt das Feld.
+
 ## 17 ePA / DSF / DiGA / Versorgungs-Akronyme (DE)
 
 | Akronym | Bedeutung | Beschreibung | Quelle |
@@ -287,24 +339,34 @@ Australian Palliative Care Phases — übernommen in S3-LL Palliativmedizin Kap.
 | **BfArM** | Bundesinstitut für Arzneimittel und Medizinprodukte | Zulassung Arzneimittel/Medizinprodukte; Klassifikations-Herausgeber (ICD, OPS, DiGA) | bfarm.de |
 | **GKV-SV** | GKV-Spitzenverband | Spitzenorganisation der gesetzlichen Krankenkassen | gkv-spitzenverband.de |
 | **DKG** | Deutsche Krebsgesellschaft | Wissenschaftliche Fachgesellschaft Onkologie | krebsgesellschaft.de |
+| **DKG-EB** | Erhebungsbogen der DKG für Lungenkrebszentren und Mesotheliomeinheiten | Anforderungskatalog für die Zertifizierung; hier Version K1 vom 11.12.2026 (Auditjahr 2027). Das Datenblatt (Anlage EB Version K1.1, Datei vom 15.12.2026) enthält die Kennzahlen | onkozert.de/organ/lunge |
 | **DKH** | Deutsche Krebshilfe (Stiftung) | Förderorganisation; Co-Träger Leitlinienprogramm | krebshilfe.de |
 | **AWMF** | Arbeitsgemeinschaft der Wissenschaftlichen Medizinischen Fachgesellschaften | Dachverband; Leitlinien-Register | awmf.org |
 | **DGHO** | Deutsche Gesellschaft für Hämatologie und Medizinische Onkologie | Wiss. Fachgesellschaft; Träger Onkopedia | dgho.de; onkopedia.com |
+| **G-BA** | Gemeinsamer Bundesausschuss | Beschlussgremium der gemeinsamen Selbstverwaltung; konkretisiert den GKV-Leistungsanspruch in Richtlinien (z. B. KFE-RL, SI-RL, SAPV-RL) | g-ba.de |
+| **KFE-RL** | Krebsfrüherkennungs-Richtlinie des G-BA | regelt die GKV-Krebsfrüherkennung; Abschnitt D III (§§ 37–46, in Kraft seit 05.09.2025) die Lungenkrebsfrüherkennung mittels NDCT für 50- bis 75-Jährige mit starkem Zigarettenkonsum (GKV-Leistung seit April 2026); § 38 Abs. 3: Personen in Behandlung oder Nachbehandlung wegen Lungenkrebs werden kurativ versorgt | g-ba.de/richtlinien/17/ |
+| **LuKrFrühErkV** | Lungenkrebs-Früherkennungs-Verordnung (2024) | strahlenschutzrechtliche Zulässigkeit der NDCT-Früherkennung bei rauchenden Personen (Alter, Zigarettenkonsum, medizinisches Eignungsprofil, Qualitätsanforderungen); Grundlage der KFE-RL | BGBl. 2024 I Nr. 162 |
+| **STIKO** | Ständige Impfkommission am Robert Koch-Institut | gibt jährlich Impfempfehlungen heraus (2026: Epid Bull 4/2026), inkl. Indikationsimpfungen bei Immundefizienz und malignen Erkrankungen | rki.de/stiko |
+| **SI-RL** | Schutzimpfungs-Richtlinie des G-BA | setzt die STIKO-Empfehlungen in den GKV-Leistungsanspruch um; zuletzt geändert 03.09.2026, in Kraft 29.10.2026 | g-ba.de/richtlinien/60/ |
 
 ## 18 Verifikations-Status
 
 | Kategorie | Verifikation | Anmerkung |
 | --- | --- | --- |
 | ISO-Normen-Nummern (13606/13940/13972/21090/23903) | ✓ verifiziert | Stand: aktuelle Editions im DIN-/ISO-Katalog |
-| OIDs (KDL `1.2.276.0.76.5.451`; ICD-O-3 `2.16.840.1.113883.6.43.1`; MedDRA `2.16.840.1.113883.6.163`) | ✓ verifiziert | offizielle DVMD-/HL7-Registry |
+| System-Kennungen (KDL: URI `http://dvmd.de/fhir/CodeSystem/kdl`, OID je Jahrgang, 2026: `1.2.276.0.76.5.562`; ICD-O-3 `2.16.840.1.113883.6.43.1`; MedDRA `2.16.840.1.113883.6.163`) | ✓ verifiziert 2026-11-28 | Pakete `dvmd.kdl.r4#2026.0.0` und `hl7.terminology.r4#7.5.0`; maßgebliche Tabelle: `scripts/_codesystems.py` |
 | Score-Bereiche (PHQ-9, HADS, Zarit, NRS, EORTC, ECOG, Karnofsky) | ✓ stichprobenartig verifiziert | Zarit per Web-Lookup bestätigt; übrige aus Primärpublikation |
 | RECIST 1.1 (CR/PR/SD/PD/NE) | ✓ verifiziert | Eisenhauer 2009 |
 | CTCAE-Grade 1–5 | ✓ verifiziert | NCI-Standard |
-| LL-Empfehlungs-Verweise (S3-LL Lung v5.01, S3-LL Palliativ v3.01) | ✓ verifiziert | direkter Bezug zu im Audit-Log dokumentierten Quellen |
-| SNOMED-CT-IDs (in Codings-Tabellen ggf. erwähnt) | ⚠ teilweise verifiziert | vollständige Terminologie-Server-Validierung steht aus (siehe `audit-log.md` §5) |
-| LOINC-Codes (Score-Instrumente) | ⚠ teilweise verifiziert | Stichprobenverifikation; finale Liste über LOINC-Browser empfohlen |
+| LL-Empfehlungs-Verweise (S3-LL Lung v5.1 Juli 2026, Onkopedia NSCLC April 2025 / SCLC August 2026, S3-LL Palliativ v3.0, OCP, AG LONKO, Klein 2026, S3-LL Tabak 3.1; seit 2026-11-25 auch S3-LL Supportive Therapie 2.1, G-BA KFE-RL, STIKO 2026) | ✓ verifiziert (2026-10-13; Zweitprüfung aller Elemente 2026-10-14; Aktualität aller Quellen erneut geprüft 2026-11-25) | Leitlinien-Abgleiche in `docs/reviews/2026-10-13-leitlinien-abgleich/`; Erratum zu den Empfehlungsgraden in `audit-log.md` §13.1 |
+| SNOMED-CT-IDs | ✓ verifiziert (2026-10-13; erneut 2026-10-14/15 und 2026-11-25) | alle Codings per `$lookup` gegen den MII TermServ (SNOMED CT 20260701; 2026-11-25 zusätzlich alle aktiv in der Germany Edition 20261115; 2026-12-20 Querprüfung an tx.fhir.de, einschließlich der neuen Codes) — `docs/reviews/2026-10-13-terminologie-verifikation.md`; Anzeigetexte = Server-Displays |
+| LOINC-, ICD-10-GM-, OPS-, ATC-, ICD-O-3-Codes | ✓ verifiziert (2026-10-13; erneut 2026-11-25) | MII TermServ (LOINC 2.83, ICD-10-GM/OPS/ATC 2026, ICD-O-3; ICD-10-GM 2026 gilt laut BfArM voraussichtlich bis Ende 2028); Instrumente ohne Code (Distress-Thermometer, Zarit, AKPS, Atemnot-NRS): siehe `standard_binding_status` im Element |
+| KDL-Codes | ✓ verifiziert (2026-10-13/15; erneut 2026-12-20) | 2026-12-20 alle 58 Codings an beiden Servern: tx.fhir.de (KDL 2026.0.0) und MII TermServ (KDL 2025; am 2026-11-25 dort nicht abrufbar), `docs/audit-log.md` §19.5 |
+| ICF-Codes | ✓ vorhanden (2026-12-20) | alle 4 Codings am MII TermServ (BfArM-ICF 2005, System `http://hl7.org/fhir/sid/icf`, ohne Anzeigetext) und an tx.fhir.org (ICF 2017a, nur englische Bezeichnungen); nicht auf tx.fhir.de; deutsche Bezeichnungen gemäß ICF-Browser |
+| MedDRA-Codes | ⚠ nicht verifizierbar | Codesystem auf keinem der drei Server (Stand 2026-12-20); gegen das MII-ValueSet `mii-vs-onko-nebenwirkung-art` (CTCAE v4.03) geprüft |
 | Genetische Marker / Drug-Indications | ✓ aus Onkopedia/NEJM-Primärquellen | Stand der aktuellen Onkologie-Leitfäden |
-| Frequenz-Code-Pattern | ✓ projekt-eigene Konvention | dokumentiert in §11 + `docs/design-faq.md` |
+| Frequenz-Code-Pattern | ✓ projekt-eigene Konvention | dokumentiert in §11 |
+| Standard-Mapping-Ziele (`standard_mappings`) | ✓ verifiziert (2026-10-14/15) | alle FHIR-Canonicals als StructureDefinition-`url` in den publizierten Paketen (MII KDS, ISiK, KBV, gematik, mCODE, Genomics Reporting); oBDS gegen Feldliste und XSD 3.0.5, 2026-11-25 mit XSD 3.1.0 abgeglichen — `docs/reviews/2026-10-14-zweitpruefung.md`, `docs/audit-log.md` §16 |
 
 **Bei Aktualisierungen:** Der `data-element-validator`-Sub-Agent prüft pro Lauf, ob die hier aufgeführten LL-/Standard-Versionen noch aktuell sind, und schlägt Updates vor.
 
@@ -317,7 +379,7 @@ Einträge je Element möglich (ISO 13940 ContSys / HL7 HSRA Care Coordination).
 
 | Code | Bedeutung |
 | --- | --- |
-| `pvs` | Primärverwaltungssystem / Praxisverwaltungssystem (ambulant) |
+| `pvs` | Praxisverwaltungssystem (ambulant) |
 | `kis` | Krankenhausinformationssystem (KIS/AIS) |
 | `tumordokumentation` | Tumordokumentationssystem (z. B. Onkostar, GTDS, CREDOS) |
 | `krebsregister` | Klinisches/Epidemiologisches Krebsregister (oBDS §65c) |
@@ -339,6 +401,97 @@ Einträge je Element möglich (ISO 13940 ContSys / HL7 HSRA Care Coordination).
 
 > Beispiel `smokingStatus`: Hausärzt:in erfasst im `pvs` (capture, ambulant); Onkolog:in liest im
 > `kis` (read, stationär); Forscher:in nutzt im `forschung-dwh-diz` (secondary-use).
+
+## 20 Klinische Kategorie — `category` (projekt-eigenes Vokabular)
+
+Optionale Sortier-/Review-Hilfe je Datenelement (Taxonomie der Nachsorge-WG, Excel-Erhebung 2026-07); ergänzt — ersetzt nicht — `iso13972_metadata.type`. In der Excel-Vorlage als Spalte »Kategorie«, im Issue-Formular als Dropdown, im Katalog als Spalte `category`.
+
+| Code | Anzeigetext | Bedeutung |
+| --- | --- | --- |
+| `befund` | Befund | Ergebnis/Befund einer Untersuchung oder Anamnese |
+| `bildgebung` | Bildgebung | bildgebende Untersuchung (Durchführung/Datum) |
+| `assessment` | Assessment | Score, Skala, Screening-Instrument |
+| `messwert` | Messwert | Mess-/Laborwert mit Einheit |
+| `kontakt-visite` | Kontakt/Visite | Termin, Visite, Kontakt(datum), Kontaktform |
+| `versorgungsplanung` | Versorgungsplanung | Plan, Intervall, Entscheidung, Empfehlung |
+| `mitbetreuung` | Mitbetreuung | Anbindung an weitere Versorger:innen/Dienste |
+| `prozedur` | Prozedur | Untersuchung/Maßnahme (nicht bildgebend) |
+| `diagnose` | Diagnose | Diagnose, Zustand, Komplikation, wenn als Diagnose notiert (offen: Komplikationen und Nebenwirkungen stehen derzeit teils unter `befund` — `postTherapyComplication`, `adverseEventCtcae`, `immuneRelatedAdverseEvent` —, teils unter `diagnose` — `treatmentSideEffectOrComplication`; Abgrenzung mit der Nachsorge-WG zu klären) |
+| `sozialanamnese` | Sozialanamnese | soziale Situation, Rauchstatus u. ä. |
+| `dokument` | Dokument | Bericht, Brief, Plan als Dokument |
+| `laborbefund` | Laborbefund | Laboruntersuchung/-befund |
+| `prom` | PROM (Selbsteinschätzung) | patientenberichtetes Outcome |
+| `medikation` | Medikation | Medikation, Medikationsplan, Impfung |
+| `versorgungskontext` | Versorgungskontext | Versorgungsstufe, Phase, Status |
+| `stammdaten` | Stammdaten | Identität, Geburtsjahr, Geschlecht, Kontakt |
+| `administrativ` | Administrativ | administrative Angabe (Überweisung, AU, Kontakte) |
+
+## 21 Lesehilfe Katalogfelder — Publikationsstatus, Bindung, Kardinalität
+
+**`publication_status`** (Reifegrad je Element; ISO 13606-2; Statuswechsel nur im klinischen Review, nie durch KI):
+
+| Wert | Bedeutung |
+| --- | --- |
+| `AuthorDraft` | Entwurf der Autor:innen, noch nicht klinisch reviewt (derzeit alle Elemente) |
+| `CommitteeDraft` | in Konsultation durch klinische Reviewer:innen bzw. das Konsortium |
+| `Submitted` | zur Freigabe eingereicht |
+| `ApprovedForTesting` | für Pilotierung freigegeben; ab hier Version 1.0 (howto §C) |
+| `ApprovedForProductionUse` | für den produktiven Einsatz freigegeben |
+| `Superseded` | durch eine neuere Element-Version ersetzt (`related_elements: supersededBy`) |
+| `Withdrawn` / `Rejected` | zurückgezogen bzw. abgelehnt |
+
+**`binding_strength`** (wie streng die Codes gelten; FHIR-Semantik): `required` = nur diese Codes · `extensible` = diese Codes, andere nur, wenn keiner passt · `preferred` = empfohlen · `example` = nur Beispiele.
+
+**`concept_binding_strength`** (seit Schema 2.0): Bindungsstärke für den Code, der das Element selbst bezeichnet oder einordnet (z. B. `Observation.code`, `Encounter.type`, `DocumentReference.type`); `binding_strength` gilt dann nur noch für den **Wertebereich** (Codings der Rolle `value` oder `value_set.uri`).
+
+**`role`** eines Codings (seit Schema 2.0): `concept` = bezeichnet das Element (z. B. LOINC-Code einer Skala) · `value` = möglicher Wert · `encounter-type` = Art des Kontakts · `document-class` = Dokumentklasse (KDL, LOINC-Dokumentcodes) · `reason` = Anlass (z. B. ICD-10-GM Z08 als Behandlungsanlass).
+
+**`standard_binding_status`**: `mapped` = Standardcodes vorhanden · `no-standard-found` = kein passender Standard, projekt-lokale Codes · `pending-mapping` = Standard vorhanden, Zuordnung offen · `n/a` = Element braucht keinen Code (z. B. Datum, Ja/Nein).
+
+**`cardinality`**: `1..1` genau einmal · `0..1` höchstens einmal · `0..*` beliebig oft (auch keinmal) · `1..*` mindestens einmal.
+
+**UNSICHER** in Hinweisen oder offenen Punkten: Die Angabe konnte nicht gegen eine Primärquelle bestätigt werden und ist im Review zu prüfen.
+
+## 22 Lungenkrebs-Früherkennung (Phase `screening`)
+
+Begriffe der Screening-Episode (Erhebung 2026-10; Quellen-Dossier unter [`docs/screening/`](docs/screening/)). Wortlaut der Normen: LuKrFrühErkV vom 15.05.2024 (BGBl. 2024 I Nr. 162, in Kraft 01.07.2024); KFE-RL Abschnitt D.III (§§ 37–46, Fassung 18.12.2025, in Kraft 12.03.2026).
+
+| Akronym / Begriff | Bedeutung | Beschreibung | Quelle |
+| --- | --- | --- | --- |
+| **LuKrFrühErkV** | Lungenkrebs-Früherkennungs-Verordnung | Verordnung des Bundesumweltministeriums (Ermächtigung § 84 Abs. 2 StrlSchG) über die Zulässigkeit der Niedrigdosis-CT zur Lungenkrebsfrüherkennung | BGBl. 2024 I Nr. 162 |
+| **KFE-RL** | Krebsfrüherkennungs-Richtlinie des G-BA | Abschnitt D.III regelt die Lungenkrebs-Früherkennung als GKV-Leistung; Versicherteninformation als Anlage I | G-BA, Fassung 18.12.2025 |
+| **NDCT** / LDCT | Niedrigdosis-Computertomographie des Thorax | Volumen-CT-Dosisindex (CTDIvol) ≤ 1,3 mGy, höher nur im Einzelfall wegen der Körperstatur; die Übersichtsaufnahme wird nicht angerechnet | LuKrFrühErkV § 1 Abs. 1 |
+| **PJ** | Packungsjahr | Je Jahr des Zigarettenkonsums die im Jahresdurchschnitt pro Tag gerauchten Zigaretten ÷ 20; die Jahreswerte werden addiert. Konsum vor einer vollständigen Unterbrechung zählt nur, wenn die Unterbrechung weniger als zehn Jahre beträgt | LuKrFrühErkV § 1 Abs. 2 |
+| Zulässigkeitsvoraussetzungen | — | 50. Lebensjahr vollendet, 76. noch nicht; letzte befundungsgeeignete Thorax-CT ≥ 12 Monate zurück; Bericht über Zigarettenkonsum ≥ 25 Jahre (Unterbrechungsregel) und ≥ 15 PJ sowie medizinisches Eignungsprofil; mündliche und schriftliche Information (Nutzen, falsch-positive/-negative Ergebnisse, Abklärung, Überdiagnose, Strahlenrisiko) | LuKrFrühErkV § 2 Abs. 1 |
+| Bericht nach § 2 Abs. 1 Nr. 3 | „Prüfbericht“ der berichterstellenden Ärzt:in | Formfrei; bestätigt Zigarettenkonsum, Eignungsprofil und erfolgte Information; wird der versicherten Person zur Verfügung gestellt | LuKrFrühErkV § 2 Abs. 1 Nr. 3; KFE-RL §§ 39, 40 |
+| Medizinisches Eignungsprofil | — | Eignung für eine kurativ intendierte Lungenkrebs-Behandlung; konsentierte Ausschlusskriterien fehlen | LuKrFrühErkV § 2 Abs. 1 Nr. 3 Buchst. b; S3-LL Lungenkarzinom 5.1 Empf. 5.5 (EK) |
+| Rechtfertigende Indikation | — | Stellt die fachkundige Ärzt:in der Radiologie unter Berücksichtigung des Berichts | § 83 Abs. 3 StrlSchG; LuKrFrühErkV § 3 Nr. 2 |
+| Erst- / Zweitbefunder | — | Erstbefundung ohne, dann mit CAD; bei kontroll- oder abklärungsbedürftigem Befund unabhängige Zweitbefundung und gemeinsame abschließende Beurteilung | LuKrFrühErkV § 5 |
+| **CAD** | Software zur computerassistierten Detektion | Unterstützt die Befundung durch Auswertung der digitalen Bilddaten | LuKrFrühErkV § 1 Abs. 3 |
+| Kontrollbedürftiger Befund | — | Befund, aufgrund dessen vor Ablauf von zwölf Monaten eine erneute Untersuchung zur Früherkennung indiziert ist, ohne konkreten Krankheitsverdacht; gemeinsame Empfehlung zum Zeitpunkt der nächsten Untersuchung | LuKrFrühErkV § 1 Abs. 4, § 5 Abs. 3 |
+| Abklärungsbedürftiger Befund | — | Befund mit so hoher Wahrscheinlichkeit für ein Lungenkarzinom, dass ein konkreter Krankheitsverdacht besteht und eine zeitnahe klinische Abklärung angezeigt ist | LuKrFrühErkV § 1 Abs. 5 |
+| **Lung-RADS** | Lung CT Screening Reporting and Data System (ACR) | Befundklassifikation; in Deutschland einheitlich die modifizierte Fassung 2022 mit integrierter Volumetrie | ACR Lung-RADS v2022; S3-LL Lungenkarzinom 5.1 Empf. 5.9 (EK) |
+| **VDT** | Volumenverdopplungszeit | Wachstumsmaß eines Rundherds aus volumetrischen Messungen; geht in die Kategorisierung ein (S3 Tab. 17, Kategorie 4A: VDT < 600 Tage) | S3-LL Lungenkarzinom 5.1 Tab. 17; ESTI (Prokop et al., Eur Radiol 2026) |
+| **CTDIvol** | Volumen-CT-Dosisindex | Dosisgröße in mGy; Grenzwert der NDCT 1,3 mGy | LuKrFrühErkV § 1 Abs. 1 |
+| NELSON-Kriterien | — | ≥ 15 Zigaretten/Tag über ≥ 25 Jahre oder ≥ 10 Zigaretten/Tag über ≥ 30 Jahre (Statement zur Risikopopulation; die Verordnung verlangt ≥ 25 Jahre und ≥ 15 PJ) | S3-LL Lungenkarzinom 5.1 Statement 5.2 |
+
+## 23 Rollen und offene Punkte (Schema 2.0)
+
+**Rollen:** `care_process.responsible_roles[]` und `data_flows[].actor_roles[]` enthalten ids aus
+[`registry/roles.yaml`](registry/roles.yaml) (dort mit deutscher Bezeichnung), z. B. `oncologist` Onkolog:in,
+`gp` Hausärzt:in, `mfa` Medizinische Fachangestellte, `palliative-team` Palliativteam, `apv-physician` Ärzt:in der
+allgemeinen Palliativversorgung, `tumor-board` Tumorkonferenz, `tumor-documentalist` Tumordokumentar:in, `patient`
+Patient:in. Die primär verantwortliche Rolle steht zuerst; Erläuterungen in `role_notes`.
+
+**Offene Punkte** (`issues[]`): je Punkt `id` (I1, I2 …), `type`, `status`, `text`, optional `ref` und `resolution`.
+
+| Akronym | Bedeutung | Beschreibung | Quelle |
+| --- | --- | --- | --- |
+| `clinical` / `terminology` / `mapping` / `modelling` | Art des Punkts | klinischer Inhalt · Codes · Standard-Mappings · Modellierung des Elements | Schema 2.0 |
+| `scope` / `source` / `privacy` / `other` | Art des Punkts | Abgrenzung und Geltungsbereich · Quellenlage · Datenschutz und Zugriff · Sonstiges | Schema 2.0 |
+| `open` / `decided` / `wontfix` | Status | offen · entschieden (mit `resolution`) · bewusst nicht umgesetzt (mit `resolution`) | Schema 2.0 |
+
+Die Art wurde bei der Migration maschinell vorbelegt und ist im Review zu prüfen.
 
 ## Pflege
 

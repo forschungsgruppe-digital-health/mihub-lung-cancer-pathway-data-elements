@@ -1,0 +1,206 @@
+id: mihub.lung.followup.psychosocialDistressScreening.v0.1
+uuid: 4dc1c95f-78d0-4947-92eb-393d7745b750
+name: psychosocialDistressScreening
+label_de: Screening auf psychosoziale Belastung (Instrument, Ergebnis)
+definition_de: 'Durchgeführtes Screening auf psychosoziale Belastung (Distress) mit einem validierten,
+  standardisierten Instrument, unabhängig vom Instrument (z. B. Distress-Thermometer, HADS, FBK, PHQ-9,
+  GAD-7): Wert ist das Ergebnis auffällig (überschwellig) oder unauffällig nach dem Cut-off des Instruments;
+  das Instrument ist Komponente, das Datum der Zeitpunkt des Screenings. Das Screening soll früh und wiederholt
+  im Krankheitsverlauf erfolgen.'
+phase: followup
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '58351000087105'
+    display: Assessment of signs of psychological distress
+  - system: snomed-ct
+    code: '263654008'
+    display: Abnormal
+  - system: snomed-ct
+    code: '17621005'
+    display: Normal
+  - system: snomed-ct
+    code: '273524006'
+    display: Hospital anxiety and depression scale
+  - system: snomed-ct
+    code: '704501007'
+    display: Generalized Anxiety Disorder 7 item scale
+  - system: loinc
+    code: 44249-1
+    display: PHQ-9 quick depression assessment panel [Reported.PHQ]
+  notes: 'Screening (Observation.code): 58351000087105 Assessment of signs of psychological distress (procedure;
+    FSN „Assessment of signs of mental distress“). Ergebnis (Wert): auffällig = 263654008 Abnormal, unauffällig
+    = 17621005 Normal (wie oncologicalBaselineScreening; Vorschlag, die Quellen sprechen von „auffällig“,
+    „positivem Screening“ bzw. „überschwellig“). Instrument als Komponente (Observation.method): HADS
+    = 273524006 Hospital anxiety and depression scale, GAD-7 = 704501007 Generalized Anxiety Disorder
+    7 item scale (beide assessment scale), PHQ-9 = LOINC 44249-1 „PHQ-9 quick depression assessment panel
+    [Reported.PHQ]“ (Panel; ein aktives SNOMED-Skalenkonzept für den PHQ-9 fehlt, 715251000 ist inaktiv).
+    Für das Distress-Thermometer und den FBK gibt es keinen Code (Suche „distress thermometer“, „distress
+    screening“, „psychosocial screening“, „FBK“; SNOMED CT International 20260701, LOINC 2.83; MII TermServ,
+    2026-12-04): Instrument dann als Text bzw. lokaler Code. Nicht aufgenommen: 410229003 Mental health
+    screening assessment (auf psychische Störungen zugeschnitten, nicht auf psychosoziale Belastung) und
+    371585000 Psychosocial assessment (kennzeichnet das diagnostische Gespräch, psychoOncologicalDiagnosticInterview).
+    Rohwerte anderer Instrumente als Komponente (Observation.component), nicht Teil der Werteliste: HADS-A
+    401319005 und HADS-D 401320004 (observable entity), PHQ-9 LOINC 44261-6 „Patient Health Questionnaire
+    9 item (PHQ-9) total score [Reported]“, GAD-7 LOINC 70274-6 „Generalized anxiety disorder 7 item (GAD-7)
+    total score [Reported.PHQ]“ (Gesamtscore); wie depressionScreening und anxietyScreening (palliative).'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code (SNOMED 58351000087105); Observation.valueCodeableConcept (263654008 / 17621005);
+    Observation.method (Instrument); Observation.component (Rohwert anderer Instrumente, siehe value_set.notes);
+    Observation.effectiveDateTime (Zeitpunkt des Screenings); Observation.hasMember (Score-Observation,
+    z. B. distressThermometerScore)
+  notes: FHIR R4 (4.0.1), ohne Profil. Kein Feld im oBDS 3.1.0; kein Profil in MII KDS Onkologie 2026.0.3
+    oder mCODE STU4. Der Score des Distress-Thermometers ist im Bestandselement distressThermometerScore
+    auf die Score-Instanz des MII-KDS-Moduls PRO gemappt; Fragebogenantworten als QuestionnaireResponse
+    über Observation.derivedFrom.
+instruction_de: 'Jedes Belastungsscreening mit Instrument und Ergebnis erfassen: auffällig (überschwellig)
+  oder unauffällig nach dem Cut-off des verwendeten Instruments (Distress-Thermometer: 0–4 unauffällig,
+  5–10 auffällig; Tab. 8 der S3-LL Psychoonkologie). Datum ist der Zeitpunkt des Screenings. Den Rohwert
+  des Distress-Thermometers zusätzlich in distressThermometerScore erfassen, Rohwerte anderer Instrumente
+  als Komponente. Ein auffälliges Ergebnis oder ein geäußerter Unterstützungsbedarf führt zum Angebot
+  eines diagnostischen Gesprächs (psychoOncologicalDiagnosticInterview).'
+constraints_de: Nur validierte und standardisierte Screeninginstrumente (Empf. 7.4). Erfasst das Screening,
+  nicht die Diagnose einer psychischen Störung; Depressions- und Angst-Screening der Palliativphase in
+  eigenen Elementen (depressionScreening, anxietyScreening).
+care_process:
+  trigger: Bei Nachsorgevisiten in angemessenen Abständen; zusätzlich bei Veränderung des Erkrankungsstatus
+    (Rezidiv, Progress) und wenn klinisch indiziert (Empf. 7.3)
+  frequency_pattern: Q3M-Y1-Y2;Q6M-Y3-Y5
+  responsible_role: Onkolog:in / Pflege / Psychoonkologie; Selbstauskunft der Patient:in
+evidence:
+  guideline_references:
+  - source: andere
+    version: S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL)
+    section: Empf. 7.3 (konsensbasiert, modifiziert 2023, Starker Konsens); Referenz-Empfehlung von QI
+      3 (Kap. 13, Tab. 12, S. 170)
+    locator: Kap. 7.2, S. 50
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie
+    accessed: '2026-12-03'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 5 [Kennzahl (Zähler/Nenner)]
+    locator: Tabellenblatt KB_Lunge, KN 5
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: Kap. 1.4.2 Psychoonkologie – Angebot und Zugang [Anforderung („muss“ / „ist zu dokumentieren“)]
+    locator: EB 1.4.2
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+  - source: andere
+    version: S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL)
+    section: Empf. 7.2 (konsensbasiert, modifiziert 2023, Starker Konsens)
+    locator: Kap. 7.2, S. 50
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie
+    accessed: '2026-12-03'
+  - source: andere
+    version: S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL)
+    section: Empf. 7.4 (evidenzbasiert, modifiziert 2023, Konsens)
+    locator: Kap. 7.3.1, S. 52
+    recommendation_grade: A
+    evidence_level: 1b
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 11 Psychoonkologische Versorgung (Verweis, keine eigene Empfehlung)
+    locator: S. 469
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Psychoonkologie
+  - Belastungsscreening
+  - Distress
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat psychosocialDistressScreening, Batch
+      10; Gesamtprüfung 2026-12-04, Frage ergaenzungen-1)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung; 2026-12-04:
+      Folgerungen aus der Gesamtprüfung (Hinweis zum Dimensions-Code im Sammelelement oncologicalBaselineScreening
+      aktualisiert)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 6 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng3.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 6 Fundstellen, davon 6 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md; docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- 'G2: Sammelelement für den Score des Distress-Thermometers; distressThermometerScore (followup, Bestand)
+  ist Teilangabe mit isPartOf (Entscheidung ergaenzungen-1 a, 2026-12-04), der DT-Score bleibt gültig.
+  Der Gegenverweis isPartOf steht in der Kopie distressThermometerScore unter entwuerfe/ergaenzungen (Bestandselemente
+  erhalten Gegenverweise nur über diese Kopien).'
+- 'Abgeleitet aus Durchführung und Ergebnis, gehört in die Auswertungsschicht: Anteil der gescreenten
+  Patient:innen (QI 3 der S3-LL Psychoonkologie; DKG-Kennzahl 5, Sollvorgabe ≥ 65 %, Nenner Primärfälle
+  und neu aufgetretene Rezidive oder Fernmetastasen) und Anteil der überschwellig Belasteten (Erhebungsbogen
+  1.4.2).'
+- Gilt laut Quellen ab der Diagnose im gesamten Verlauf (Empf. 7.3); Kennzahl 5 zählt das Screening der
+  Primärfälle (vor allem Phasen diagnostics und treatment) und der Patient:innen mit neu aufgetretenem
+  Rezidiv oder Fernmetastasen (auch followup). Dieses Element liegt in followup (Zuweisung 2026-12-04);
+  G1-Elemente für weitere Phasen erst bei Bearbeitung der jeweiligen Phase (r4-10).
+- 'Ab 2027 Dimension „psychosoziale Belastungen“ des onkologischen Basisscreenings (oncologicalBaselineScreening,
+  treatment, Sammelelement; r4-4): Verknüpfung erst nach Freigabe beider Elemente setzen. Der Dimensions-Code
+  im Sammelelement ist angeglichen (58351000087105).'
+- 'Codes offen: kein Code für das Distress-Thermometer, den FBK und ein instrumentenneutrales psychosoziales
+  Belastungsscreening. Ergebniswerte und Cut-offs je Instrument (S3-LL Psychoonkologie Tab. 8) bei der
+  Freigabe bestätigen.'
+- 'Verwandt: subjectivePsychosocialSupportNeed (treatment), psychoOncologyReferral (followup), depressionScreening
+  und anxietyScreening (palliative, Entwürfe dieses Laufs), anxietyHadsScore und phq9DepressionScore (palliative).'
+- 'Schutzbedürftige Angabe (psychische Belastung; in der Quellen-Extraktion als sensibel markiert): Erfassung
+  und Weitergabe nur im Rahmen der Einwilligung bzw. des Behandlungsvertrags; Zugriffsregeln im Rechte-
+  und Consent-Konzept festlegen.'
+related_elements:
+- relation: hasPart
+  target: mihub.lung.followup.distressThermometerScore.v0.2

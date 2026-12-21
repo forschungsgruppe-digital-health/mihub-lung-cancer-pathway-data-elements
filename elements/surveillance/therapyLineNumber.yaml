@@ -1,5 +1,6 @@
 id: mihub.lung.surveillance.therapyLineNumber.v0.1
 uuid: 486f2b80-a2c1-59ca-8ea7-baf8c1204ba6
+schema_version: '2.0'
 name: therapyLineNumber
 label_de: Therapielinie
 definition_de: Nummer der aktuellen Systemtherapielinie (1 = Erstlinie).
@@ -7,21 +8,76 @@ phase: surveillance
 tumor_entity:
 - NSCLC
 - SCLC
+category: medikation
 datatype: integer
 cardinality: 0..1
-constraints_de: Wertebereich 1..n; Linienwechsel (PD oder Toxizität) erhöht den Zähler.
+units:
+- '1'
+value_set:
+  codings: []
+  standard_binding_status: n/a
+  notes: 'Kein Standard-Elementcode für die Liniennummer. Optionale codierte Darstellung: SNOMED CT 708255002
+    |First line treatment|, 708256001 |Second line treatment|, 708257005 |Third line treatment| (procedure);
+    ab der 4. Linie gibt es kein SNOMED-Konzept, daher ist der Integerwert führend.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-systemische-vortherapie
+  resource: Procedure
+  path: Procedure.extension:Leitlinie.extension:Therapielinie.valueUnsignedInt
+  notes: MII KDS Molekulares Tumorboard 2026.0.1 (MII_PR_MTB_Systemische_Vortherapie, abgeleitet von mii-pr-onko-systemische-therapie).
+    Die Therapielinie steht in der Extension https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-ex-mtb-leitlinie-dokumentation
+    (Slice Procedure.extension:Leitlinie 0..1 MS; Sub-Extension Therapielinie 0..1 MS, unsignedInt). Dieselbe
+    Extension hängt im Profil mii-pr-mtb-behandlungsepisode an ClinicalImpression.supportingInfo:Vortherapie.
+    Extension und logisches Modell des Moduls beschreiben das Feld als Therapielinie der Vortherapie mit
+    Wertebereich 0 bis 9 (nur als Text, keine Invariante); es gilt für Vortherapien im Kontext des Molekularen
+    Tumorboards, nicht allgemein für die laufende Linie. Kein Feld für die Therapielinie in oBDS 3.1.0,
+    MII KDS Onkologie 2026.0.3 und mCODE STU4 (4.0.0).
+- standard: omop-cdm
+  profile_or_url: https://ohdsi.github.io/CommonDataModel/cdm54.html
+  resource: EPISODE
+  path: EPISODE.episode_number
+  notes: 'OMOP CDM v5.4: episode_number gibt die Reihenfolge aufeinanderfolgender Episoden an; die Spezifikation
+    nennt Therapielinien ausdrücklich als Beispiel. Die Liniennummer ist damit die Ordnungszahl einer
+    Behandlungs-Episode (episode_concept_id aus der Domain Episode), kein eigenes Merkmal. Concept-IDs
+    nicht gegen Athena verifiziert. In CDM v5.5 (https://ohdsi.github.io/CommonDataModel/cdm55.html) ist
+    das Feld wortgleich beschrieben.'
+constraints_de: 'Wertebereich 1..n (1 = Erstlinie). NSCLC: Zählung ab der ersten Systemtherapie im metastasierten
+  bzw. palliativen Setting (Stadium IV inkl. metastasiertem Rezidiv sowie Stadium III ohne Indikation
+  zur definitiven Lokaltherapie). SCLC: Die Systemtherapie der Primärbehandlung aller Stadien (bei LD
+  auch im Rahmen der Radiochemotherapie) ist die Erstlinie, die erste systemische Rezidivtherapie die
+  Zweitlinie. Der Zähler erhöht sich beim Wechsel auf eine neue Systemtherapie wegen Progression oder
+  Unverträglichkeit. Keine neue Linie: Erhaltungs- bzw. Konsolidierungstherapie im Anschluss an Induktion
+  oder Radiochemotherapie (Teil derselben Linie) sowie Fortführung der laufenden Systemtherapie bei Oligoprogression
+  bzw. lokaler Progression mit lokaler Therapie.'
 care_process:
   trigger: bei Therapiestart
-  frequency_pattern: per-line
-  responsible_role: Onkologe
+  frequency:
+    patterns:
+    - per-line
+  responsible_roles:
+  - oncologist
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.01 (Konsultationsfassung 04/2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
-    section: Kap. 16.1 'real-world vs. Studie'
-    recommendation_grade: Statement
-    evidence_level: 2a
+  - source: s3-lungenkarzinom-5.1
+    section: Kap. 16.1 (Hintergrundtext, kein formales Statement; Evidenzgrad IIa (S. 492) bezieht sich
+      auf den Vergleich von Real-World- und Studienergebnissen, nicht auf den zitierten Satz)
+    accessed: '2026-10-15'
+    locator: Kap. 16.1 Allgemeines, Hintergrundtext, S. 491–492
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 16.4 (Hintergrundtext, ohne Empfehlungsgrad): Therapiewechsel in die Zweitlinientherapie
+      unter Verlaufskontrolle'
+    accessed: '2026-10-15'
+    locator: Kap. 16.4 Verlaufsuntersuchungen/Follow-up unter laufender Systemtherapie, S. 498
+  - source: s3-lungenkarzinom-5.1
+    section: 'Empf. 16.9 (EK, geprüft 2026): Untersuchungen zur rechtzeitigen Erfassung eines Progresses
+      und zur Änderung der Systemtherapie'
+    recommendation_grade: EK
+    accessed: '2026-12-20'
+    locator: Kap. 16.4, Empf. 16.9 (EK, Starker Konsens, geprüft 2026), S. 499
+  - source: onkopedia-nsclc-2025-04
+    section: Kap. 6.1.6.2.2.1 Erstlinientherapie / 6.1.6.2.2.2 Zweitlinientherapie
+    accessed: '2026-10-15'
+    locator: Kap. 6.1.6.2.2.2 Zweitlinientherapie
 iso13972_metadata:
   type: observation
   keywords:
@@ -30,15 +86,74 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    date: '2026-05-04'
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.1.1
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Evidenzlevel 2a der Fundstelle Kap. 16.1 auf n/a (gilt dem Vergleich Real-World/Studien);
+        Fundstelle S. 498 als Hintergrundtext ohne Empfehlungsgrad; Empf. 16.9 als eigene Fundstelle (S.
+        499); Rollenbezeichnung vereinheitlicht (geschlechtsneutrale Form)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 7 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: keine Änderung nötig
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: keine Codings
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 3/3 Zitate gefunden
+  - run: 2026-11-28-06b-mappings-surveillance
+    scope: standard_mappings
+    result: 2 ergänzt
+  - run: 2026-12-20-audit-log-21
+    scope: evidence.guideline_references, care_process.responsible_role
+    result: 2 Fundstellen berichtigt, 1 Fundstelle mit wörtlichem Zitat; Rollenname vereinheitlicht
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.surveillance.systemicTherapyRegimen.v0.1

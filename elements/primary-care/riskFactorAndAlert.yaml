@@ -1,0 +1,194 @@
+id: mihub.lung.primarycare.riskFactorAndAlert.v0.1
+uuid: 792d5313-7bd8-5c33-99aa-e489f4415a9c
+schema_version: '2.0'
+name: riskFactorAndAlert
+label_de: Risikofaktoren / Warnhinweise
+definition_de: 'Behandlungsrelevante Risikofaktoren und Warnhinweise: schwere Allergien, Gerinnungsstörung,
+  Vorliegen einer Patientenverfügung, besondere Konstellationen (z. B. junge Patient:innen nach Krebserkrankung).'
+phase: primarycare
+tumor_entity:
+- NSCLC
+- SCLC
+category: diagnose
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '80943009'
+    display: Risk factor
+    role: concept
+  - system: snomed-ct
+    code: '609328004'
+    display: Allergic disposition
+    role: value
+  - system: snomed-ct
+    code: '64779008'
+    display: Blood coagulation disorder
+    role: value
+  - system: loinc
+    code: 8658-7
+    display: History of Allergies
+    role: concept
+  - system: icd-10-gm
+    code: Z88.9
+    display: Allergie gegenüber nicht näher bezeichneten Arzneimitteln, Drogen oder biologisch aktiven
+      Substanzen in der Eigenanamnese
+    role: value
+  - system: icd-10-gm
+    code: Z91.0
+    display: Allergie, ausgenommen Allergie gegenüber Arzneimitteln, Drogen oder biologisch aktiven Substanzen,
+      in der Eigenanamnese
+    role: value
+  - system: icd-10-gm
+    code: D68.9
+    display: Koagulopathie, nicht näher bezeichnet
+    role: value
+  notes: SNOMED CT 80943009 und LOINC 8658-7 „History of Allergies“ sind Elementcodes. Der Schweregrad
+    einer Allergie und besondere Konstellationen (z. B. junge Patient:innen nach Krebserkrankung) sind
+    mit den Codes nicht abbildbar, Angabe als Freitext.
+standard_mappings:
+- standard: kbv-mio
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Allergy_Intolerance
+  resource: AllergyIntolerance (MIO Patientenkurzakte 1.0.0, Notfalldaten)
+  path: AllergyIntolerance.reaction.substance (coding:snomedCode REQUIRED KBV_VS_MIO_NFD_Allergy_Substance,
+    :atcCode, :askCode, text); AllergyIntolerance.reaction.manifestation; AllergyIntolerance.clinicalStatus
+  notes: Nur für den Teil schwere Allergien; AllergyIntolerance.code, type, category und criticality sind
+    im Profil ausgeschlossen (0..0). Gerinnungsstörung und weitere Warnhinweise bleiben bei Condition
+    bzw. Flag. Transport im Bundle https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFDxDPE_Bundle.
+- standard: fhir-r4-base
+  resource: AllergyIntolerance
+  path: AllergyIntolerance.code
+  notes: Für Allergien.
+- standard: fhir-r4-base
+  resource: Condition
+  path: Condition.code
+  notes: Für die Gerinnungsstörung.
+- standard: fhir-r4-base
+  resource: Flag
+  path: Flag.code
+  notes: Für Warnhinweise.
+care_process:
+  trigger: Anamnese; bei Bekanntwerden
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - gp
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - gp
+    usage_type: capture
+    sector: ambulant
+  - system: kis
+    actor_roles:
+    - oncologist
+    usage_type: read
+    sector: stationaer
+evidence:
+  guideline_references:
+  - source: mihub-erhebung-allgemeinmedizin-2026-10
+    section: DE-036 Risikofaktoren
+    locator: docs/reviews/2026-10-13-erhebungen.md#amed-de-036
+    quote: Risikofaktoren … schwere Allergien, Gerinnungsstörung, Patientenverfügung, junge Pat. z.n.
+      Krebserkrankung
+    accessed: '2026-10-15'
+  - source: ocp-lung-2
+    section: 'Step 2.3 Initial referral (S. 24: Medikation und Allergien als wesentliche Angaben der Überweisung);
+      Step 4.5.4 Communication with the general practitioner (S. 41: Zwei-Wege-Kommunikation zwischen
+      Lead clinician und Hausärzt:in u. a. über eine Patientenverfügung oder eine bevollmächtigte Vertretung)'
+    accessed: '2026-10-15'
+    locator: Step 2.3 Initial referral, S. 24; Step 4.5.4, S. 41
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - primarycare
+  authors:
+  - Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: expert-erhebung
+    description: Aus der Excel-Erhebung Allgemeinmedizin/LoTeCaS-GP (2026-10-13), Zeile(n) DE-036; Wortlaut
+      der Mappe in evidence (quote/locator)
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.4; docs/reviews/2026-10-13-erhebungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: value_set.notes zu Elementcodes und nicht abbildbaren Angaben; offener Punkt
+        zum Allergieauslöser um Schweregrad und junge Krebsüberlebende erweitert; FHIR-R4-Mapping in drei
+        Einträge mit Pfad aufgeteilt'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 3 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: 2 Mapping-Operationen
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 7 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 2/2 Zitate gefunden
+  - run: 2026-12-20-audit-log-21
+    scope: value_set.notes, issues, standard_mappings
+    result: Werteliste erläutert; offener Punkt erweitert; Mapping-Pfade ergänzt
+  - run: 2026-12-20-audit-log-22
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Redundanz ''Vorliegen einer Patientenverfügung'': wird in riskFactorAndAlert (DE-036), socialSituation
+    (DE-022) und advanceDirectiveDocument erfasst. Führendes Element festlegen (Vorschlag: advanceDirectiveDocument);
+    hier nur als Warnhinweis bzw. Verweis führen.'
+- id: I2
+  type: mapping
+  status: open
+  text: 'Für Allergien verlangt KBV_PR_MIO_NFD_Allergy_Intolerance den Auslöser als Substanzcode in AllergyIntolerance.reaction.substance
+    (SNOMED aus KBV_VS_MIO_NFD_Allergy_Substance, ATC oder ASK); AllergyIntolerance.code ist ausgeschlossen.
+    Die Element-Codes (609328004, 8658-7 „History of Allergies“, Z88.9, Z91.0) sind Kategorie- bzw. Anamnesecodes
+    und keine Substanzcodes. Zu entscheiden: den Allergieauslöser als eigenes Unterelement mit Substanzkodierung
+    aufnehmen oder Allergien nur als Hinweis (Condition bzw. Flag) führen. Ebenso festlegen, wie der Schweregrad
+    der Allergie („schwere Allergien“ laut Definition) erfasst wird, und ob ein Wert für junge Krebsüberlebende
+    (besondere Konstellation laut Definition) nötig ist.'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.palliative.advanceDirectiveDocument.v0.1

@@ -1,39 +1,151 @@
 id: mihub.lung.surveillance.immuneRelatedAdverseEvent.v0.1
 uuid: 80f92429-8ac9-5868-bbb5-4a6362a8d988
+schema_version: '2.0'
 name: immuneRelatedAdverseEvent
 label_de: Immunvermittelte Nebenwirkung (irAE)
-definition_de: Spezifische immunvermittelte Toxizität unter Checkpoint-Inhibitor-Therapie (Pneumonitis,
-  Kolitis, Hepatitis, Endokrinopathie, Hautreaktion).
+definition_de: Spezifische immunvermittelte Toxizität unter oder nach einer Therapie mit Immuncheckpoint-Inhibitoren
+  (u. a. Pneumonitis, Enteritis/Kolitis, Hepatitis, Endokrinopathien wie Thyreoiditis oder Hypophysitis,
+  Hautreaktion, Nephritis, Myokarditis, neurologische und rheumatische irAE).
 phase: surveillance
 tumor_entity:
 - NSCLC
 - SCLC
+category: befund
 datatype: CodeableConcept
 cardinality: 0..*
 value_set:
   binding_strength: extensible
   codings:
   - system: snomed-ct
-    code: '1217138004'
-    display: Immune-related adverse event
+    code: '62014003'
+    display: Adverse reaction to drug
+    role: value
   - system: snomed-ct
-    code: '233604007'
-    display: Pneumonitis
+    code: '427046006'
+    display: Drug-induced pneumonitis
+    role: value
   - system: snomed-ct
-    code: '190787008'
-    display: Autoimmune hepatitis
+    code: '235876009'
+    display: Drug-induced hepatitis
+    role: value
+  - system: snomed-ct
+    code: '1345085000'
+    display: Immune checkpoint inhibitor therapy induced enterocolitis
+    role: value
+  - system: snomed-ct
+    code: '237539004'
+    display: Drug-induced thyroiditis
+    role: value
+  - system: snomed-ct
+    code: '28926001'
+    display: Eruption caused by drug
+    role: value
+  - system: snomed-ct
+    code: '1360081003'
+    display: Immunotherapy induced hypophysitis
+    role: value
+  - system: snomed-ct
+    code: '72527006'
+    display: Myocarditis caused by drug
+    role: value
+  - system: snomed-ct
+    code: '439990003'
+    display: Drug-induced tubulointerstitial nephritis
+    role: value
+  standard_binding_status: mapped
+  notes: Die Codes sind Beispiele. Für neurologische, rheumatische und weitere endokrine irAE ist noch
+    kein Code gelistet; bis dahin CodeableConcept.text angeben.
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: 15 Nebenwirkungen von Strahlentherapie oder systemischer Therapie (Meldung SYST)
+  path: '15.2 Nebenwirkungen nach CTCAE Art: SYST/Nebenwirkungen/Menge_Nebenwirkung/Nebenwirkung/Art (MedDRA_Code
+    oder Bezeichnung)'
+  notes: 'Pflichtmeldung gem. § 65c SGB V. XML-Schema oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die
+    Landeskrebsregister geplant ab 01.04.2027), https://www.basisdatensatz.de/xml/oBDS_v3.1.0.xsd, Nebenwirkung_Typ.
+    Der oBDS kennt keine Kennzeichnung ''immunvermittelt'': Eine irAE wird wie jede Nebenwirkung gemeldet,
+    als Einzelereignis nur ab Grad 3. Die SNOMED-Codes des Elements sind nicht meldbar; möglich sind die
+    Bezeichnung als Freitext oder ein MedDRA-Code nach Umsetzung. Feldseite 15.2: https://www.basisdatensatz.de/feld/206/nebenwirkungen-nach-ctcae-art.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event
+  resource: AdverseEvent
+  path: AdverseEvent.event (coding:meddra bzw. text)
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Nebenwirkung_Adverse_Event), gleiches Ziel wie adverseEventCtcae.
+    AdverseEvent.event.coding ist in 2026.0.3 REQUIRED an ein reines MedDRA-ValueSet gebunden; die SNOMED-Codes
+    des Elements sind dort als Coding nicht zulässig (nur MedDRA-Code oder event.text). Ab 2027.0.0-ballot.1
+    gibt es den Slice event.coding:snomed (0..1), der die SNOMED-Codes aufnimmt. Die auslösende Checkpoint-Inhibitor-Therapie
+    über suspectEntity (1..*), der Grad über seriousness (Element adverseEventCtcaeGrade).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
+  resource: Condition
+  path: Condition.code.coding:sct
+  notes: MII KDS Basismodul Diagnose (Paket de.medizininformatikinitiative.kerndatensatz.base 2026.0.1,
+    MII_PR_Diagnose_Condition), falls die irAE als Diagnose dokumentiert ist; gleiches Ziel wie das Element
+    treatmentSideEffectOrComplication, das adverseEventCtcae generalisiert. code.coding:sct REQUIRED an
+    SNOMED-CT-Konzepte unter 404684003 Clinical finding, 272379006 Event und 243796009 Situation with
+    explicit context; daneben code.coding:icd10-gm (Version Pflicht). recordedDate 1..1. Alle neun SNOMED-Codes
+    sind laut Serverabfrage vom 2026-12-20 Störungen (disorder) und damit Konzepte unter 404684003; eine
+    Prüfung gegen das ValueSet selbst ($validate-code) steht aus.
 care_process:
-  trigger: Verdachtsfall unter Checkpoint-Inhibitor
-  frequency_pattern: per-encounter
-  responsible_role: Onkologe
+  trigger: Verdachtsfall unter oder nach Checkpoint-Inhibitor-Therapie (irAE können auch nach Therapieende
+    auftreten)
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - oncologist
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.01 (Konsultationsfassung 04/2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
-    section: Kap. 16.3.1 (immun-bezogene Komplikationen)
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 16.3 Einleitung (Textpassage: „immun-bezogene Komplikationen“ als Nachsorgeparameter
+      nach lokal ablativer Therapie; keine Empfehlungsbox)'
+    accessed: '2026-10-15'
+    locator: Kap. 16.3 Nachsorge im Anschluss an eine lokal ablative Therapie, Einleitungstext, S. 493
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.2.3.2 Immuntherapie (6.2.3.2.1–6.2.3.2.5, 6.2.3.2.7: irAE durch autoimmun-vermittelte
+      Entzündung, Erkennung/Management nach aktuellen Leitlinien); Kap. 6.1.6.2.2.1.2.1 (hepatische, kutane
+      und endokrine Toxizitäten der Immunkombinationstherapie)'
+    accessed: '2026-10-15'
+    locator: Kap. 6.2.3.2.1–6.2.3.2.5, 6.2.3.2.7 (je gleichlautend); Kap. 6.1.6.2.2.1.2.1 Nicht-Plattenepithelkarzinom
+  - source: onkopedia-sclc-2026-08
+    section: Kap. 8.3.1.7 Durvalumab (Hinweis, auf immuntherapiebedingte Nebenwirkungen zu achten); Kap.
+      8.3.1.13 Serplulimab (autoimmunbedingte Nebenwirkungen wie Pneumonitis, Colitis oder Hepatitis)
+    accessed: '2026-10-15'
+    locator: Kap. 8.3.1.7 Durvalumab; Kap. 8.3.1.13 Serplulimab
+  - source: s3-lungenkarzinom-5.1
+    section: 'Empf. 16.2 (EK, geprüft 2026: strukturierter Verlaufs-/Follow-up-Plan unter Systemtherapie
+      Stadium IVA/IVB zur Erkennung von Komplikationen und Toxizitäten der Therapie)'
     recommendation_grade: EK
-    evidence_level: 1b
+    accessed: '2026-10-15'
+    locator: Kap. 16.1, Empf. 16.2 (EK, geprüft 2026, Starker Konsens), S. 492
+  - source: s3-lungenkarzinom-5.1
+    section: Kap. 12 Supportive Behandlung (Verweiskapitel auf S3-LL Supportive Therapie, Thema immunvermittelte
+      Nebenwirkungen durch Immuncheckpoint-Inhibitoren; keine eigene Empfehlung)
+    accessed: '2026-10-15'
+    locator: Kap. 12 Supportive Behandlung beim Lungenkarzinom (Verweis auf S3-LL Supportive Therapie),
+      S. 471
+  - source: s3-supportive-2.1
+    section: 'Empf. 13.2 (EK, neu 2025, Starker Konsens): Aufklärung über Zeichen und Symptome von irAE,
+      die während und auch nach Beendigung einer ICI-Behandlung auftreten können; niedrigschwellige Kommunikation'
+    recommendation_grade: EK
+    accessed: '2026-11-25'
+    locator: Kap. 13.1.1.2 Monitoring im Verlauf einer ICI-Behandlung, Empf. 13.2 (EK, neu 2025), S. 629
+  - source: s3-supportive-2.1
+    section: 'Empf. 13.11 (B, LoE 4, neu 2025, Starker Konsens): Diagnostik bei Verdacht auf irAE nach
+      Tab. 100, je nach betroffenem Organ ergänzt; organspezifisches Vorgehen in Kap. 13.2 (kutan), 13.3
+      (gastrointestinal: Enteritis, Kolitis, Hepatitis), 13.4 (Pneumonitis), 13.5 (endokrin), 13.6 (rheumatisch),
+      13.7 (Nephritis), 13.8 (neurologisch), 13.9 (Auge), 13.10 (Myokarditis), 13.11 (hämatologisch)'
+    recommendation_grade: B
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-11-25'
+    locator: Kap. 13.1.2 Verdacht auf irAE, Empf. 13.11 (B, LoE 4, neu 2025), S. 636
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.2.2 Allgemeine therapeutische Prinzipien bei Verdacht auf irAE (Hintergrundtext:
+      Schweregrad der irAE nach der jeweils neuesten CTCAE-Version; organspezifische Kapitel 13.2–13.11)'
+    accessed: '2026-11-25'
+    locator: Kap. 13.1.2.2, Hintergrundtext, S. 637
 iso13972_metadata:
   type: condition
   keywords:
@@ -42,15 +154,113 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    date: '2026-05-04'
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.1.1
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-25'
+      change: 'Abgleich: Definition und Auslöser nach S3-LL Supportive Therapie 2.1 Kap. 13 erweitert
+        (nicht brechend: bereits erfasste Werte bleiben gültig und behalten ihre Bedeutung, die Definition
+        schließt lediglich weitere Fälle ein; Einstufung durch die Maintainer:in bestätigt 2026-11-26);
+        Codes ergänzt: SNOMED CT 1360081003, 72527006, 439990003; Quelle ergänzt: S3-LL Supportive Therapie
+        bei onkologischen PatientInnen 2.1 – Kap. 13.1.1.2 Monitoring im Verlauf einer ICI-Behandlung,
+        Empf. 13.2 (EK, neu 2025), S. 629; Quelle ergänzt: S3-LL Supportive Therapie bei onkologischen
+        PatientInnen 2.1 – Kap. 13.1.2 Verdacht auf irAE, Empf. 13.11 (B, LoE 4, neu 2025), S. 636; Quelle
+        ergänzt: S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 – Kap. 13.1.2.2, Hintergrundtext,
+        S. 637'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: value_set.notes ergänzt (Codes sind Beispiele, Freitext für fehlende irAE);
+        Vermerk zur SNOMED-Prüfung im Diagnose-Mapping aktualisiert; frequency_pattern per-encounter →
+        per-event (Abweichung von der Erhebung DE-032, Trigger ist ein Verdachtsfall; Nachsorge-WG informieren);
+        hasPart adverseEventCtcaeGrade; offene Punkte zu weiteren irAE-Codes und zur Kategorie; Rollenbezeichnung
+        vereinheitlicht (geschlechtsneutrale Form)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §16; docs/audit-log.md §16.8; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §25;
+      docs/audit-log.md §32
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 10 Änderungen übernommen, 2 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: keine Änderung nötig
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 6 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 5/5 Zitate gefunden
+  - run: 2026-11-25-audit-log-16
+    scope: evidence, value_set, standard_mappings, issues (soweit geändert)
+    result: 5 Änderung(en) übernommen
+    notes: neue Codes live am MII TermServ geprüft; neue Zitate maschinell gegen die Quelltexte geprüft
+      (scripts/verify-quotes.py)
+  - run: 2026-11-28-06b-mappings-surveillance
+    scope: standard_mappings
+    result: 3 ergänzt
+  - run: 2026-12-20-audit-log-21
+    scope: value_set.notes, standard_mappings, care_process.frequency_pattern, related_elements, issues,
+      care_process.responsible_role
+    result: Notiz ergänzt, Mapping-Notiz aktualisiert, Häufigkeit angeglichen, 1 Beziehung, 2 offene Punkte;
+      Rollenname vereinheitlicht
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: 'Codes für weitere irAE ergänzen: Für neurologische, rheumatische und weitere endokrine irAE passende
+    Codes an beiden Terminologieservern suchen und SNOMED CT 109954009 „Effects of immunotherapy“ (an
+    MII TermServ und tx.fhir.de geprüft, 2026-12-20) als Sammelwert fachlich prüfen (Status, Semantik).
+    62014003 „Adverse reaction to drug“ zeigt keine immunvermittelte Ursache, bleibt aber vorerst. Zusätzliche
+    Codes sind nicht brechend.'
+- id: I2
+  type: clinical
+  status: open
+  text: 'Kategorie mit der Nachsorge-WG klären: Komplikationen und Nebenwirkungen stehen im Katalog teils
+    unter „befund“ (postTherapyComplication, adverseEventCtcae, immuneRelatedAdverseEvent), teils unter
+    „diagnose“ (treatmentSideEffectOrComplication); alle vier haben den ISO-Typ condition, und das Glossar
+    zählt „Komplikation“ zu „diagnose“. Die Kategorien stammen aus der Erhebung der Nachsorge-WG (für
+    die irAE, DE-032, ausdrücklich „Befund“) und bleiben bis zur Klärung unverändert.'
+related_elements:
+- relation: specializes
+  target: mihub.lung.surveillance.adverseEventCtcae.v0.1
+- relation: hasPart
+  target: mihub.lung.surveillance.adverseEventCtcaeGrade.v0.2

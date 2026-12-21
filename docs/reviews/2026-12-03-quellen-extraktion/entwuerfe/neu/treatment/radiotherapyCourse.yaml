@@ -1,0 +1,233 @@
+id: mihub.lung.treatment.radiotherapyCourse.v0.1
+uuid: d82d4c36-9cf5-41ae-84d1-d31ab2e65dbb
+name: radiotherapyCourse
+label_de: Strahlentherapie-Serie (Zielgebiet, Beginn, Ende, Unterbrechung)
+definition_de: Eine durchgeführte Bestrahlungsserie mit Zielgebiet und Seite, erstem und letztem Bestrahlungstag,
+  Intention und Grund des Endes einschließlich ungeplanter Unterbrechung. Dosis, Fraktionierung, Technik
+  und die Abfolge zur Chemotherapie stehen in eigenen Elementen.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '1217123003'
+    display: Radiotherapy course of treatment
+  - system: snomed-ct
+    code: '33195004'
+    display: External beam radiation therapy procedure
+  - system: snomed-ct
+    code: '152198000'
+    display: Brachytherapy
+  notes: 1217123003 Radiotherapy course of treatment ist der Code der Serie (Pattern in mCODE RadiotherapyCourseSummary);
+    33195004 bzw. 152198000 unterscheiden perkutane Bestrahlung und Brachytherapie. Das Zielgebiet steht
+    in Procedure.bodySite mit dem oBDS-Zielgebietsschlüssel (mii-cs-onko-strahlentherapie-zielgebiet);
+    MII-ConceptMap nach SNOMED CT u. a. 3.4 Lunge → 39607008 Lung structure, 3.6 Mediastinum → 72410000
+    Mediastinal structure, 9.5 Mediastinale Lymphknoten → 62683002 Mediastinal lymph node structure, 1.1
+    Ganzhirn → 258335003 Entire brain (am TermServ geprüft, nicht als Codings geführt). Für die ungeplante
+    Unterbrechung gibt es kein SNOMED-Konzept (nur 373856008 Reason for change in radiotherapy course
+    mit Unterbegriffen); abgebildet über den oBDS-Endegrund F.
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: ST_Typ (Meldung Strahlentherapie)
+  path: ST/Menge_Bestrahlung/Bestrahlung/Beginn (14.5), …/Ende (14.6), …/Applikationsart/Perkutan|Kontakt|Metabolisch|Sonstige/Zielgebiet
+    (14.3, CodeVersion2021) und Seite_Zielgebiet (14.4); ST/Intention (14.1); ST/Ende_Grund (14.13)
+  notes: 'XSD „3.1.0 vom 14.10.2026“. Beginn und Ende optional (minOccurs 0). Ende_Grund: E reguläres
+    Ende, F Zieldosis erreicht mit Unterbrechung > 3 Kalendertage, A Abbruch wegen Nebenwirkungen, P Abbruch
+    wegen Progress, S sonstige Gründe, V Patient verweigert, T verstorben, U unbekannt. Intention u. a.
+    O = lokal kurativ bei Oligometastasierung.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie
+  resource: Procedure
+  path: 'Procedure.performedPeriod.start (1..1)/.end; Procedure.extension:Intention (1..1); Procedure.outcome
+    (mii-vs-strahlentherapie-ende-grund); Procedure.reasonReference (Anlass: Befund, z. B. metastaticSpinalCordCompression,
+    centralAirwayObstruction)'
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Strahlentherapie): die Strahlentherapie als Ganzes.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie
+  resource: Procedure
+  path: Procedure.bodySite (Zielgebiet, mii-vs-strahlentherapie-zielgebiet) mit extension:Seitenlokalisation;
+    Procedure.performedPeriod; Procedure.partOf → Strahlentherapie
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Strahlentherapie_Bestrahlung_Strahlentherapie): je Zielgebiet
+    eine Bestrahlung.'
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-radiotherapy-course-summary
+  resource: Procedure (RadiotherapyCourseSummary)
+  path: Procedure.code (1217123003); Procedure.performedPeriod; Procedure.bodySite; Procedure.extension:terminationReason;
+    Procedure.extension:treatmentIntent
+  notes: mCODE STU4 (4.0.0).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.performedPeriod; Procedure.bodySite; Procedure.outcome; Procedure.reasonReference
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: 'Je Bestrahlungsserie und Zielgebiet ein Eintrag. Beginn = erster, Ende = letzter Bestrahlungstag.
+  Zielgebiet und Seite nach dem oBDS-Schlüssel. Eine ungeplante Unterbrechung von mehr als drei Kalendertagen
+  bei erreichter Zieldosis als Endegrund F angeben (Empf. 8.67: Prolongierung durch Unterbrechungen vermeiden).
+  Wird wegen eines Befunds bestrahlt (z. B. Rückenmarkkompression, zentrale Atemwegsstenose), den Befund
+  als Anlass verknüpfen.'
+care_process:
+  trigger: Beginn und Abschluss jeder Strahlentherapie-Serie
+  frequency_pattern: per-procedure
+  responsible_role: Radioonkolog:in
+  data_flows:
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: oBDS-Meldung Strahlentherapie (Meldeanlass Behandlungsbeginn/-ende); Zielgebiet und Intention
+      Pflicht, Beginn, Ende und Endegrund optional.
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 11 (neu 2022; Zähler)
+    locator: S. 508
+    recommendation_grade: A
+    evidence_level: 1b
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 18, Tab. 45, QI 15 (neu 2022; Referenz-Empfehlung 9.17)
+    locator: S. 513
+    recommendation_grade: A
+    evidence_level: 1a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.4, Empf. 8.67 (geprüft 2026, Starker Konsens)
+    locator: S. 273
+    recommendation_grade: A
+    evidence_level: '4'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Empf. 9.13 (evidenzbasiert, geprüft 2026, Starker Konsens)
+    locator: Kap. 9.5.2, S. 423
+    recommendation_grade: A
+    evidence_level: '1'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Empf. 9.16 (evidenzbasiert, geprüft 2026, Konsens)
+    locator: Kap. 9.5.2.3, S. 425
+    recommendation_grade: B
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.4, Empf. 8.65 (modifiziert 2026, Starker Konsens)
+    locator: S. 273
+    recommendation_grade: B
+    evidence_level: '3'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.2, Empf. 8.51 (modifiziert 2026, Starker Konsens)
+    locator: S. 255
+    recommendation_grade: B
+    evidence_level: '1'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Empf. 9.9 (konsensbasiert, geprüft 2026, Starker Konsens)
+    locator: Kap. 9.4.3, S. 417
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Strahlentherapie
+  - Bestrahlungsserie
+  - Zielgebiet
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat radiotherapyCourse, Batch 7; Teile
+      01, 02, 03)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (hasPart chemoradiotherapySequence, r4-3; Abgrenzung Bestrahlung, r3-4 und r4-5; Hinweis zur Kardinalität);
+      2026-12-04: Folgerungen aus der Gesamtprüfung (Anlass der Bestrahlung: Procedure.reasonReference
+      auf den Befund in der MII- und der FHIR-R4-Abbildung, Satz in instruction_de; r3-4)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 3 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 8 Fundstellen, davon 8 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md
+issues:
+- 'G2: Teilangabe des Sammelelements cancerTreatmentHistory (Phase primarycare), das Zielgebiet, Beginn
+  und Ende (oBDS 14.3, 14.5, 14.6) im Mapping nennt, aber nicht als Wert trägt; das Sammelelement bleibt
+  (Entscheidung 5).'
+- 'Dauer der Unterbrechung in Tagen (Teil 02): abgeleitet aus den Bestrahlungsdaten, gehört in die Auswertungsschicht
+  (Entscheidung 15); im Element nur der Endegrund F.'
+- Der Endegrund der Strahlentherapie (oBDS 14.13) ist hier mitgeführt; für die Systemtherapie steht er
+  in systemicTherapyEndReason.
+- 'Zielgebietscodes: die für das Lungenkarzinom wichtigsten am MII-CodeSystem mii-cs-onko-strahlentherapie-zielgebiet
+  und an der ConceptMap geprüft (1.1 Ganzhirn, 3.4 Lunge, 3.5 Ösophagus, 3.6 Mediastinum, 9.5 Mediastinale
+  Lymphknoten); die übrigen nicht. prophylacticCranialIrradiationStatus nutzt bereits Zielgebiet 1.1 (Ganzhirn).'
+- Teil 01 hatte die Strahlentherapiekapitel nicht im Auftrag; seine Fundstellen sind QI 11 und QI 15 der
+  QI-Tabelle. Die Intention (kurativ, palliativ, Notfallbestrahlung) als Attribut der Bestrahlung schlägt
+  Teil 05 (Nr. 41, aufgegangen im Kandidaten radiotherapyTechnique) vor.
+- 'Abgrenzung (r3-4): Jede Bestrahlung einschließlich der endoluminalen Brachytherapie (hier 152198000
+  Brachytherapy) wird hier erfasst; interventionalSymptomProcedure (449255003 und OPS 8-524.5 dort entfernt)
+  und metastaticSpinalCordCompression (beide palliative) verweisen nur darauf (dependsOn). Ebenso localAblativeTherapyOfMetastases
+  bei Bestrahlung (r4-5).'
+- 'Lesart der Kardinalität je Linie/Serie: GLOSSARY §21, eigene Freigabe offen'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.radiotherapyTechnique.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.radiotherapyDoseFractionation.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.organAtRiskDose.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.biologicallyEffectiveDose.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.chemoradiotherapySequence.v0.1

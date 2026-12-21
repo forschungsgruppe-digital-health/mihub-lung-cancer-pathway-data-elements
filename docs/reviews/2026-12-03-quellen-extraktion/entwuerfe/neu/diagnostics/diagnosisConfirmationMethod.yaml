@@ -1,0 +1,205 @@
+id: mihub.lung.diagnostics.diagnosisConfirmationMethod.v0.1
+uuid: 7a451506-744e-45b7-b850-1f856079eb52
+name: diagnosisConfirmationMethod
+label_de: Art der Diagnosesicherung (histologisch, zytologisch, klinisch mit Begründung)
+definition_de: 'Angabe, auf welcher Grundlage die Tumordiagnose gesichert wurde: Histologie, Zytologie
+  oder nur klinisch. Bei Therapie ohne pathologische Sicherung mit den erfüllten Kriterien und der Begründung.'
+phase: diagnostics
+tumor_entity:
+- lung_cancer_any
+category: diagnose
+datatype: CodeableConcept
+cardinality: 0..1
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-primaertumor-diagnosesicherung
+  notes: 'Werte nach oBDS Feld 5.7 (XSD 3.1.0: 1, 2, 4, 5, 6 und 7 veraltet, 7.1, 7.2, 7.3, 8, 9) bzw.
+    MII-CodeSystem mii-cs-onko-primaertumor-diagnosesicherung. SNOMED-Entsprechung nach der MII-ConceptMap
+    mii-cm-onko-primaertumor-diagnosesicherung-sct: 1 klinisch = 373795004, 2 klinische Diagnostik = 373796003,
+    4 spezifische Tumormarker = 373797007, 5 Zytologie = 373798002, 6/7.2 Histologie einer Metastase =
+    373799005, 7/7.1 Histologie des Primärtumors = 373800009, 9 unbekannt = 261665006. 1388998005 als
+    Oberbegriff Histologie (neu im SNOMED-Release 2026, effectiveTime 20260401), 373793006 als Elementcode,
+    373794000 (nur Totenschein, MII-Code 0) nur im Registerkontext. 7.3 (Histologie der Autopsie) und
+    8 (zytogenetischer oder molekularer Test) haben keine passende SNOMED-Entsprechung im Entwurf.'
+  codings:
+  - system: snomed-ct
+    code: '373793006'
+    display: Basis of cancer diagnosis
+  - system: snomed-ct
+    code: '373795004'
+    display: Cancer diagnosis based on clinical evidence
+  - system: snomed-ct
+    code: '373796003'
+    display: Cancer diagnosis based on investigations, without a tissue diagnosis
+  - system: snomed-ct
+    code: '373797007'
+    display: Cancer diagnosis based on specific tumor markers
+  - system: snomed-ct
+    code: '373798002'
+    display: Cancer diagnosis based on cytological evidence
+  - system: snomed-ct
+    code: '1388998005'
+    display: Cancer diagnosis based on histological evidence
+  - system: snomed-ct
+    code: '373800009'
+    display: Cancer diagnosis based on primary site histological evidence
+  - system: snomed-ct
+    code: '373799005'
+    display: Cancer diagnosis based on metastatic histological evidence
+  - system: snomed-ct
+    code: '373794000'
+    display: Cancer diagnosis based on death certificate
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Meldung/Diagnose; Meldung/Pathologie
+  path: oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/Diagnose/Diagnosesicherung; oBDS/Menge_Patient/Patient/Menge_Meldung/Meldung/Pathologie/Diagnosesicherung
+    (Feld 5.7)
+  notes: Pflichtangabe (1..1) in Diagnose- und Pathologiemeldung; in der Pathologiemeldung nur die Werte
+    4 bis 9. Teil des Datensatzes an das ZfKD (BKRG § 5 Abs. 1 Nr. 2 Buchst. e). Die Kriterien einer Therapie
+    ohne pathologische Sicherung bildet der oBDS nicht ab.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-diagnose-primaertumor
+  resource: Condition
+  path: Condition.verificationStatus.coding:primaertumorDiagnosesicherung (0..1, mii-vs-onko-primaertumor-diagnosesicherung)
+  notes: MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Diagnose_Primaertumor); Werte als oBDS-Codes im MII-CodeSystem,
+    SNOMED über die ConceptMap.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Condition
+  resource: Condition
+  path: Condition.evidence.code (Grundlage der Diagnose); Condition.evidence.detail (Befund)
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: Bei Erstdiagnose die höchste erreichte Diagnosesicherung angeben (Histologie vor Zytologie
+  vor klinischer Diagnose). Wird ohne pathologische Sicherung behandelt (Empf. 8.12), klinisch bzw. klinische
+  Diagnostik wählen und die erfüllten Kriterien (CT-Kriterien, PET-Befund, Persistenz ≥ 1 Monat, Empfehlung
+  der Tumorkonferenz) mit Begründung als Anmerkung festhalten.
+constraints_de: Ein Wert je Primärtumor; bei späterer höherer Sicherung aktualisieren. Die Tumorhistologie
+  selbst ist nicht Teil des Elements. Nur Totenschein (DCO) nur im Registerkontext.
+care_process:
+  trigger: Diagnosesicherung bei Erstdiagnose; erneut bei höherer Sicherung
+  frequency_pattern: once je Primärtumor
+  responsible_role: Pneumolog:in / Patholog:in / Tumordokumentation
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: Diagnose- und Pathologiemeldung (oBDS Feld 5.7)
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: Meldung an das klinische Krebsregister (§ 65c SGB V, Landesrecht); Weitergabe an das ZfKD nach
+      BKRG § 5 Abs. 1 Nr. 2 Buchst. e
+evidence:
+  guideline_references:
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste, Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: 'Feld 5.7 Primärtumor Diagnosesicherung [Pflichtangabe (XML-Schema 3.1.0: 1..1)]'
+    locator: Feldseite feld/153
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    accessed: '2026-12-04'
+  - source: andere
+    version: Bundeskrebsregisterdatengesetz (BKRG), zuletzt geändert durch Art. 3a G v. 22.3.2024 (gesetze-im-internet.de,
+      Abruf 2026-12-04)
+    section: § 5 Abs. 1 Nr. 2 Buchst. e [Gesetz (Bundesrecht)]
+    locator: § 5 Absatz 1 Nummer 2
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.gesetze-im-internet.de/bkrg/BJNR270700009.html
+    accessed: '2026-12-04'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.3.3.2, Empf. 6.20 (0, Starker Konsens, geprüft 2026)
+    locator: S. 130
+    recommendation_grade: '0'
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.3.1, Empf. 8.12 (geprüft 2026, Starker Konsens)
+    locator: S. 210
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.5.1, Hintergrund zu Empf. 6.45 (Grundregeln der TNM-Klassifikation)
+    locator: S. 149
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Diagnosesicherung
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat diagnosisConfirmationMethod, Batch
+      3; Teile 01 Nr. 41, 02 Nr. 8, 07 Nr. 37)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Datentyp CodeableConcept nach Regel code-Bindung)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT 20260701) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 10 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n3.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 5 Fundstellen, davon 5 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/02-s3-lungenkarzinom-therapie-nsclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md
+issues:
+- Meldeanlässe nach Landesrecht; geprüft nur Sachsen (SächsKRegG)
+- Werteliste an die ENCR-Diagnosesicherung 2022 (Tab. 1, Codes 0–9, der höchste zutreffende gilt) angleichen;
+  Fundstelle nur in Teil 08 (international, nur zusätzliche Referenz).
+- Kriterien der Therapie ohne pathologische Sicherung (Empf. 8.12) nur als Anmerkung; eine strukturierte
+  Erfassung ist offen.
+- 'Codes offen: oBDS 7.3 (Histologie der Autopsie) und 8 (zytogenetischer oder molekularer Test) ohne
+  SNOMED-Coding im Entwurf.'
+- 'Verwandt: mihub.lung.primarycare.tumorHistology.v0.1 (Histologie; nicht Teil dieses Elements).'
+- Der Screening-Entwurf workupOutcome nennt die Diagnosesicherung nach oBDS nur für Fälle aus der Früherkennung;
+  vor der Aufnahme abgleichen.
+- Empf. 6.21 (Biopsie bei untypischem Verlauf eines zytologisch diagnostizierten SCLC) ist kein eigener
+  Wert.
+- 'Datentyp nach der Grundsatzregel code-Bindung der Gesamtprüfung (2026-12-04) CodeableConcept statt
+  code: Bindung extensible mit Code-Lücken (oBDS 7.3 und 8 ohne SNOMED-Code); die oBDS-Werte bleiben über
+  das MII-ValueSet (uri) abbildbar.'
+related_elements: []

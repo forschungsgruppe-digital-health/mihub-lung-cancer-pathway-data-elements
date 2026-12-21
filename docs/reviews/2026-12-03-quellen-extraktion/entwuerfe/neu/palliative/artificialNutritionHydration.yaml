@@ -1,0 +1,135 @@
+id: mihub.lung.palliative.artificialNutritionHydration.v0.1
+uuid: f6975a4c-2361-4d52-875e-740c565f178f
+name: artificialNutritionHydration
+label_de: Künstliche Ernährung und Flüssigkeitszufuhr (Status)
+definition_de: Angabe, ob künstliche Ernährung und Flüssigkeitszufuhr begonnen, fortgeführt oder beendet
+  wurden, mit Datum der Entscheidung.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '229912004'
+    display: Enteral feeding
+  - system: snomed-ct
+    code: '1354756004'
+    display: Parenteral feeding
+  - system: snomed-ct
+    code: '711133000'
+    display: Administration of fluid therapy
+  - system: snomed-ct
+    code: '281800008'
+    display: Intravenous fluid replacement
+  - system: snomed-ct
+    code: '113154008'
+    display: Subcutaneous clysis of patient for fluid administration
+  - system: snomed-ct
+    code: '385660001'
+    display: Not done
+  - system: snomed-ct
+    code: '385651009'
+    display: In progress
+  - system: snomed-ct
+    code: '410546004'
+    display: Discontinued
+  notes: 'Art: Ernährung enteral = 229912004, parenteral = 1354756004 (regime/therapy); Flüssigkeit =
+    711133000, intravenös 281800008, subkutan 113154008 (procedure). Status: nicht begonnen = 385660001
+    „Not done“, fortgeführt = 385651009 „In progress“, beendet = 410546004 „Discontinued“ (qualifier values);
+    in FHIR alternativ über Procedure.status (not-done, in-progress, stopped). Die Werteliste ist ein
+    Vorschlag der Quellen-Extraktion, nicht aus der Leitlinie.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (Art); Procedure.status (not-done | in-progress | stopped); Procedure.statusReason;
+    Procedure.performed[x]
+  notes: FHIR R4 (4.0.1), ohne Profil. Das MII-Profil Prozedur verlangt performed[x] und passt nicht für
+    „nicht begonnen“. Die Entscheidung selbst ggf. über treatmentDecisionDocumentation.
+instruction_de: 'In der Sterbephase die Entscheidung über künstliche Ernährung und Flüssigkeitszufuhr
+  getrennt nach Ernährung und Flüssigkeit (mit Zugangsweg) angeben: nicht begonnen, fortgeführt oder beendet,
+  mit Datum der Entscheidung.'
+care_process:
+  trigger: Feststellung der Sterbephase (Empf. 21.36); Rasselatmung (Empf. 21.15)
+  frequency_pattern: ad-hoc
+  responsible_role: Ärzt:in / Palliativ-Team
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 21.5.2 Künstliche Ernährung und Flüssigkeitszufuhr
+    locator: Empf. 21.36 (B, LoE 2+, geprüft 2026, Konsens), S. 561
+    recommendation_grade: B
+    evidence_level: 2+
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    section: Kap. 21.4.3 Rasselatmung
+    locator: Empf. 21.15 (EK, modifiziert 2026, Starker Konsens), S. 548
+    recommendation_grade: EK
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - künstliche Ernährung
+  - Flüssigkeitszufuhr
+  - Sterbephase
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat artificialNutritionHydration, Batch
+      14; Teile 04 Nr. 53)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (r5-4: eigenes Element neben treatmentLimitation)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 8 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n9.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 2 Fundstellen, davon 0 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/04-s3-palliativmedizin.md
+issues:
+- Teilangabe von treatmentDecisionDocumentation (Beginn, Fortsetzung oder Beendigung einer lebenserhaltenden
+  Maßnahme; isPartOf wie goalOfCare und treatmentLimitation). Eigenes Element nach Entscheidung r5-4 a
+  der Gesamtprüfung vom 2026-12-04, weil es auch „fortgeführt“ erfasst; „nicht begonnen“ und „beendet“
+  sind zugleich Therapiebegrenzungen, stehen aber nicht als Werte in treatmentLimitation.
+- Werteliste ist ein Vorschlag, nicht aus der Quelle.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.palliative.dyingPhaseDiagnosed.v0.1
+- relation: isPartOf
+  target: mihub.lung.palliative.treatmentDecisionDocumentation.v0.1

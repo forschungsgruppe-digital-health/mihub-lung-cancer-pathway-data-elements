@@ -1,0 +1,183 @@
+id: mihub.lung.palliative.anxietyHadsScore.v0.2
+uuid: 95b025b6-9d13-5c8b-9769-a360756c8dbb
+name: anxietyHadsScore
+label_de: HADS-A Angstscore
+definition_de: Hospital Anxiety and Depression Scale, Subscale A (Angst), 0–21.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: integer
+cardinality: 0..*
+unit: '{score}'
+value_set:
+  binding_strength: required
+  codings:
+  - system: snomed-ct
+    code: '401319005'
+    display: 'HAD scale: anxiety score'
+  standard_binding_status: mapped
+  notes: SNOMED CT 273524006 „Hospital anxiety and depression scale (assessment scale)“ bezeichnet das
+    Gesamtinstrument (beide Subskalen) und ist kein Element-Code; bei Bedarf als Observation.method bzw.
+    Questionnaire.code führen (vgl. MII-KDS-Modul PRO 2026.7.0, Questionnaire mii-qst-pro-hads). Element-Code
+    bleibt 401319005 (HADS-A-Score).
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-score-instance
+  resource: Observation
+  path: Observation.code = SNOMED 401319005; Observation.valueQuantity (UCUM {score}); Observation.method
+    = SNOMED 273524006; Observation.derivedFrom -> QuestionnaireResponse
+  notes: 'MII KDS PRO 2026.7.0 (stabil), generische Score-Instanz; ein eigenes HADS-Profil gibt es nicht.
+    value[x] erlaubt nur Quantity, CodeableConcept oder string, kein integer: Wert als valueQuantity mit
+    system http://unitsofmeasure.org und code {score}. Der Score-Katalog https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/CodeSystem/mii-cs-pro-score-catalogue
+    (47 Codes) enthält keinen HADS-Code, daher der SNOMED-Code des Elements als Observation.code. Der
+    Fragebogenkatalog führt hads; der Fragebogen https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/Questionnaire/mii-qst-pro-hads
+    enthält aber nur einen Lizenzhinweis und keine Items. Eine Erfassung der Einzelantworten ist darüber
+    nicht möglich.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code = SNOMED 401319005; Observation.valueInteger (0..21); Observation.category survey
+  notes: FHIR R4 (4.0.1). valueInteger ist in R4 zulässig, im MII-Profil nicht.
+constraints_de: Wertebereich 0..21 (HADS-A). In der Sterbephase sind differenzierte Erfassungsinstrumente
+  wie die HADS i. d. R. nicht mehr einsetzbar (S3-LL Palliativmedizin 3.0, Kap. 21.4.5).
+care_process:
+  trigger: Aufnahme + Verlauf
+  frequency_pattern: per-encounter
+  responsible_role: Palliativ-Team / Psychoonkologie
+evidence:
+  guideline_references:
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    section: Kap. 17.2 Erfassung (Angst), Empf. 17.2 (validiertes und standardisiertes Screeninginstrument
+      zur Erkennung einer Angst; HADS nur im Hintergrundtext genannt)
+    recommendation_grade: '0'
+    evidence_level: '3'
+    accessed: '2026-10-15'
+    locator: Kap. 17.2 Erfassung, Empf. 17.2 (0, LoE 3, geprüft 2026), S. 408
+  - source: S3-LL Palliativmedizin
+    version: 3.0 (Juli 2026, AWMF 128-001OL)
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
+    section: Kap. 17.2 Erfassung (Angst), Empf. 17.1 (Angst aktiv und regelmäßig prüfen; Anamnese psychischer
+      Vorerkrankungen bei Aufnahme)
+    recommendation_grade: EK
+    evidence_level: n/a
+    accessed: '2026-10-15'
+    locator: Kap. 17.2 Erfassung, Empf. 17.1 (EK, modifiziert 2026), S. 408
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - palliative
+  authors:
+  - MiHUB Konsortium AP8 — Datenelement-Erhebung
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.2.0
+  creation_date: '2026-05-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    id: mihub.lung.palliative.anxietyHadsScore.v0.1
+    date: '2026-05-04'
+    change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.2.0
+    date: '2026-10-15'
+    change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): Codes aus der required-Bindung
+      entfernt bzw. ersetzt: [''loinc|62106-6'']. Zudem Leitlinien-Resync, Terminologie- und Mapping-Korrekturen;
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-04:
+      Ergänzungen aus der Quellen-Extraktion (offene Punkte zu Instrumentenwahl, Fremdeinschätzung und
+      Einwilligung); Gesamtprüfung 2026-12-04 (isPartOf anxietyScreening; offene Punkte auf diesen Entwurf
+      verwiesen, ergaenzungen-9, -19); Folgerungen aus der Gesamtprüfung (offener Punkt zur Fremdeinschätzung
+      geschlossen: geführt im Entwurf anxietyScreening, ergaenzungen-19)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §18
+  verification:
+  - date: '2026-10-13'
+    method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-10-13-terminologie-verifikation.md
+  - date: '2026-10-14'
+    method: 'Zweitprüfung gegen die Primärquellen (Verifizierer + zwei unabhängige Skeptiker: Quelle,
+      Terminologie/Semantik)'
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 6 Änderungen übernommen, 0 Vorschläge verworfen
+    report: docs/reviews/2026-10-14-zweitpruefung.md
+  - date: '2026-10-15'
+    method: Mapping-Audit gegen die publizierten FHIR-Pakete und Standards (Autor + Skeptiker, Canonicals
+      maschinell geprüft)
+    scope: standard_mappings
+    result: keine Änderung nötig
+    report: docs/reviews/2026-10-14-zweitpruefung.md §3.5
+  - date: '2026-10-15'
+    method: Terminologie-Nachprüfung aller Codings am MII TermServ (SNOMED CT 20260701, LOINC 2.83)
+    scope: value_set.codings
+    result: 1 OK
+    report: docs/audit-log.md §14.5
+  - date: '2026-10-15'
+    method: 'Zitatprüfung: jede Quellenangabe mit wörtlichem Kurzzitat und Fundort belegt; Zitate maschinell
+      gegen Textfassungen der Quellen bzw. den Mappen-Auszug geprüft (scripts/verify-quotes.py)'
+    scope: evidence.guideline_references
+    result: 2/2 Zitate gefunden
+    report: docs/audit-log.md §14.8
+  - date: '2026-11-28'
+    method: Mapping-Prüfung gegen die veröffentlichten Profile, Pakete und Standards (KI-Agent mit KI-Gegenprüfung);
+      Freigabe der Maintainer:in 2026-12-03
+    scope: standard_mappings
+    result: 2 ergänzt
+    report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
+  - date: '2026-12-04'
+    method: Ergänzung aus der Quellen-Extraktion 2026-12-03/04 (KI-Agent mit KI-Gegenprüfung und Gesamtprüfung)
+    scope: issues, related_elements
+    result: 3 offene Punkte; Fundstellen Empf. 17.4 und Kap. 17.2 Hintergrund nur dort vermerkt (Gegenprüfung
+      2026-12-04); isPartOf auf den Entwurf anxietyScreening (Gesamtprüfung, ergaenzungen-9, -19); offener
+      Punkt zur Fremdeinschätzung auf den Entwurf anxietyScreening verwiesen (Folgerung aus der Gesamtprüfung)
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/e2.md
+issues:
+- 'Instrumentenwahl prüfen: Zum Erfassungsinstrument für Angst gibt die S3-LL Palliativmedizin 3.0 nur
+  eine Kann-Empfehlung für ein validiertes und standardisiertes Screeninginstrument ohne Instrumentnennung
+  (Kap. 17.2, Empf. 17.2, Grad 0, LoE 3); formal erfüllt die HADS das. Im Hintergrundtext (keine graduierte
+  Empfehlung) gilt die HADS als im Vergleich aufwändiger und im palliativmedizinisch-klinischen Kontext
+  wenig eingesetzt; für die klinische Praxis in Deutschland nennt er GAD-2 und MIDOS, den GAD-2 aufgrund
+  seiner Kürze als besonders geeignet (Verlauf stationär mindestens wöchentlich, ambulant alle 6–8 Wochen
+  und/oder nach Verhaltensveränderung), zudem IPOS. MIDOS2 und IPOS sind über symptomAssessmentInstrument
+  abgedeckt. Ergänzung eines GAD-2-Elements erwägen (SNOMED CT 1365837005 „Generalized Anxiety Disorder
+  2 item score“, observable entity, aktiv – MII TermServ 2026-10-14) bzw. anxietyHadsScore als eines von
+  mehreren zulässigen Angst-Screenings führen.'
+- 'Quellen-Extraktion 2026-12-04 (Teil 04 Nr. 36): instrumentenneutrales Angst-Screening (Instrument und
+  Ergebnis; GAD-2 mit zwei Fragen je 0–3, Tab. 48; MIDOS, Tab. 49; IPOS Fragen F3 und F4, Tab. 50; S3-LL
+  Palliativmedizin 3.0, Kap. 17.2 Hintergrund, S. 411–412). Abgedeckt durch den Entwurf mihub.lung.palliative.anxietyScreening.v0.1
+  (Gesamtprüfung 2026-12-04); Verweis gilt nur, wenn dieser freigegeben wird. Dieses Element bleibt der
+  HADS-A-Score (isPartOf). GAD-2-Codes (MII TermServ, SNOMED CT 20260701, aktiv): 1365837005 Generalized
+  Anxiety Disorder 2 item score, 1365853008 Generalized Anxiety Disorder 2 item scale.'
+- 'Fremdeinschätzung ohne Selbstauskunft (S3-LL Palliativmedizin 3.0, Kap. 17.2, Empf. 17.4, EK, S. 408):
+  Ist keine Selbstauskunft möglich, schätzt das multiprofessionelle Team das Ausmaß der Angst an nonverbalen
+  Zeichen ein und bezieht die Angehörigen ein. Geführt im Entwurf mihub.lung.palliative.anxietyScreening.v0.1
+  (Ausprägung keine/leicht/mittel/stark, gekennzeichnet über Observation.performer; Empf. 17.4 ist dort
+  Pflichtgrundlage, Entscheidung ergaenzungen-19); Verweis gilt nur, wenn dieser Entwurf freigegeben wird.
+  Ein HADS-A-Wert entsteht dabei nicht; in der Sterbephase ist die HADS in der Regel nicht einsetzbar
+  (Kap. 21.4.5). Empf. 17.4 deshalb hier nicht als Fundstelle eingetragen.'
+- 'Sensible Gesundheitsangabe: Erfassung und Weitergabe nur mit Einwilligung der Patient:in; Zugriffsregeln
+  (wer liest, wer schreibt, welche Systeme) vor der Nutzung festlegen.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.palliative.anxietyScreening.v0.1

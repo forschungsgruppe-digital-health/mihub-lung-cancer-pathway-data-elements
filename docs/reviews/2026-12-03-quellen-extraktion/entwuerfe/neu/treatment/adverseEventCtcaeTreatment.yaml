@@ -1,0 +1,203 @@
+id: mihub.lung.treatment.adverseEventCtcaeTreatment.v0.1
+uuid: 48643127-1b87-4f29-a3f2-3f72bb021c85
+name: adverseEventCtcaeTreatment
+label_de: Unerwünschtes Ereignis nach CTCAE in der Therapiephase
+definition_de: Unerwünschtes Ereignis während oder kurz nach einer Systemtherapie, Strahlen- oder Radiochemotherapie
+  der Therapiephase (z. B. Pneumonitis, Ösophagitis, Hämatotoxizität, eingetretene periphere Polyneuropathie,
+  Paravasat) mit Grad nach NCI CTCAE, CTCAE-Version und auslösender Therapie.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '405569006'
+    display: Pneumonitis following radiotherapy
+  - system: snomed-ct
+    code: '235605005'
+    display: Radiation esophagitis
+  - system: snomed-ct
+    code: '767659008'
+    display: Peripheral neuropathy due to and following antineoplastic therapy
+  - system: snomed-ct
+    code: '95384003'
+    display: Injection site extravasation
+  - system: snomed-ct
+    code: '255604002'
+    display: Mild
+  - system: snomed-ct
+    code: '6736007'
+    display: Moderate severity
+  - system: snomed-ct
+    code: '24484000'
+    display: Severe
+  - system: snomed-ct
+    code: '442452003'
+    display: Life threatening severity
+  - system: snomed-ct
+    code: '399166001'
+    display: Fatal
+  notes: 'Art des Ereignisses als Begriff der NCI CTCAE (z. B. „Pneumonitis“, „Peripheral sensory neuropathy“);
+    keine MedDRA-Codes im Katalog (Weitergabe beschränkt, Lizenzprüfung 2026-12-20); Codes im MII-ValueSet
+    mii-vs-onko-nebenwirkung-art. SNOMED CT für Strahlenfolgen (405569006 Pneumonitis following radiotherapy,
+    235605005 Radiation esophagitis), die eingetretene Polyneuropathie nach Tumortherapie (767659008;
+    aus neurotoxicityAssessment hierher, Gesamtprüfung r4-6) und das Paravasat (95384003 Injection site
+    extravasation; Spezialisierung extravasationEvent). Komponenten (Regel Zuschnitt): Grad nach CTCAE
+    1 bis 5 (SNOMED-Schweregrade 255604002 Mild, 6736007 Moderate severity, 24484000 Severe, 442452003
+    Life threatening severity, 399166001 Fatal, wie in adverseEventCtcaeGrade), CTCAE-Version (4, 4.03,
+    5.0, 6.0, Sonstige), Datum des Auftretens und auslösende Therapie (Systemtherapie, Strahlentherapie,
+    Radiochemotherapie).'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Nebenwirkung_Typ in den Meldungen Systemtherapie (SYST_Typ) und Strahlentherapie (ST_Typ)
+  path: 'Menge_Meldung/Meldung/SYST/Nebenwirkungen bzw. Meldung/ST/Nebenwirkungen: Grad_maximal2_oder_unbekannt
+    (K, 1, 2, U) oder Menge_Nebenwirkung/Nebenwirkung mit Art (MedDRA_Code oder Bezeichnung; 15.2), Grad
+    (3, 4, 5; 15.1) und Version (15.3)'
+  notes: 'XSD „3.1.0 vom 14.10.2026“: Einzelereignisse mit Art nur ab Grad 3; Grad 1 und 2 nur zusammengefasst
+    (K keine, 1 mild, 2 moderat, U unbekannt). Bei der Strahlentherapie akute Nebenwirkungen bis zum 90.
+    Tag nach Bestrahlungsbeginn (Annotation). Version: 4, 4.03, 5.0, 6.0, Sonstige.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event
+  resource: AdverseEvent
+  path: AdverseEvent.event.coding:meddra; AdverseEvent.event.coding.version (CTCAE-Version, oBDS 15.3);
+    AdverseEvent.seriousness (Grad); AdverseEvent.suspectEntity.instance (auslösende Therapie)
+  notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Nebenwirkung_Adverse_Event): event 1..1, event.coding
+    required an mii-vs-onko-nebenwirkung-art (MedDRA); die SNOMED-Codes dieses Elements passen dort nicht
+    (Slice coding:snomed erst in 2027.0.0-ballot.1). seriousness 1..1 required an mii-vs-onko-nebenwirkung-ctcae-grad
+    (1 bis 5, U, K; ConceptMap mii-cm-onko-nebenwirkung-sct, die für Grad 2 1255665007 Moderate statt
+    6736007 nennt); suspectEntity 1..* auf die Procedure der Systemtherapie bzw. Strahlentherapie.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/AdverseEvent
+  resource: AdverseEvent
+  path: AdverseEvent.event; AdverseEvent.severity bzw. AdverseEvent.seriousness; AdverseEvent.date; AdverseEvent.suspectEntity
+  notes: FHIR R4 (4.0.1), ohne Profil; CTCAE-Grad und -Version ohne eigenes Basisfeld.
+instruction_de: Jedes unerwünschte Ereignis während oder kurz nach einer Therapie der Therapiephase mit
+  Art (CTCAE-Begriff), Grad, CTCAE-Version, Datum und auslösender Therapie erfassen. Für die Krebsregistermeldung
+  Grad 1 und 2 zusammengefasst, ab Grad 3 jedes Ereignis einzeln. Den neurologischen Ausgangsbefund vor
+  neurotoxischer Therapie erfasst neurotoxicityAssessment, die Dokumentation eines Paravasats extravasationEvent.
+constraints_de: Komplikationen der Operation erfasst postoperativeComplication; Folgen nach Abschluss
+  der Therapie in der Nachsorge postTherapyComplication (followup).
+care_process:
+  trigger: Auftreten eines unerwünschten Ereignisses unter oder nach Systemtherapie, Strahlen- oder Radiochemotherapie
+    in der Therapiephase
+  frequency_pattern: per-event
+  responsible_role: Onkolog:in bzw. Strahlentherapeut:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: DKG-Kennzahl 29 (CTCAE Grad V unter Systemtherapie).
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: oBDS Nebenwirkungen (15.1 bis 15.3) in den Meldungen Systemtherapie und Strahlentherapie.
+evidence:
+  guideline_references:
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 29 [Kennzahl (Zähler/Nenner)]
+    locator: Tabellenblatt KB_Lunge, KN 29
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.5.4, Hintergrundtext [ohne (Hintergrundtext)]
+    locator: S. 276
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.3.1, Hintergrund Stereotaktische Radiotherapie im Stadium I [ohne (Hintergrundtext)]
+    locator: S. 213
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Nebenwirkung
+  - CTCAE
+  - Toxizität
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidaten radiationToxicity, Batch 7, und
+      adverseEventCtcaeGrade, Batch 22; Gesamtprüfung 2026-12-04, Frage r4-6)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung; 2026-12-05:
+      Gegenprüfung der Folgerungen (CTCAE-Version im MII-Profil 2026.0.3 über event.coding.version; Text
+      statt MedDRA-Code zulässig)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701; MedDRA
+      nicht verfügbar) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 9 Codes geprüft, Anzeigetexte vom Server übernommen; 2 MedDRA-Codes am Server nicht prüfbar
+      (Lizenz)
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 3 Fundstellen, davon 3 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng1.md
+issues:
+- 'Gleiche Angabe in Phase surveillance: mihub.lung.surveillance.adverseEventCtcae.v0.1 (G1).'
+- Grad nach CTCAE als Komponente; in surveillance ist der Grad ein eigenes Element (mihub.lung.surveillance.adverseEventCtcaeGrade.v0.2).
+  oBDS 15.1 und die DKG-Kennzahl 29 (Grad V unter Systemtherapie) brauchen den Grad einzeln; ob in treatment
+  ein eigenes G1-Element für den Grad nötig ist (Regel Zuschnitt), bei der Freigabe entscheiden.
+- Die eingetretene periphere Polyneuropathie gehört hierher, Ausgangsbefund und Anamnese nach neurotoxicityAssessment
+  (Gesamtprüfung r4-6). Das Paravasat ist ein Sonderfall (extravasationEvent specializes dieses Element).
+- 'Kandidat radiationToxicity: Die Fundstellen S. 276 und S. 213 berichten Grade aus Studien, schreiben
+  aber kein Graduierungssystem vor. Die Kennzahl 29 nennt CTCAE ausdrücklich.'
+- 'CTCAE-Version: oBDS 3.1.0 kennt 4, 4.03, 5.0, 6.0 und Sonstige; MII 2026.0.3 führt die Version in AdverseEvent.event.coding.version
+  („CTCAE-Version“, Mapping oBDS 15.3), also nur bei codiertem Ereignis, als Freitext ohne Bindung; eine
+  eigene Extension folgt laut adverseEventCtcae erst in 2027.0.0-ballot.1. In CTCAE v6.0 ist „Lung infection“
+  durch „Pneumonia“ ersetzt (siehe adverseEventCtcae).'
+- MII 2026.0.3 bindet AdverseEvent.event.coding required an MedDRA; SNOMED-Codings sind dort nicht zulässig.
+  Ohne MedDRA-Code bleibt nur der Text (MII AdverseEvent.event.text, oBDS Art/Bezeichnung statt MedDRA_Code).
+  Die MedDRA-Codes sind am MII TermServ nicht prüfbar.
+- Abgrenzung zu immuneRelatedAdverseEvent (surveillance; immunvermittelte Nebenwirkungen) und zu postTherapyComplication
+  (followup) bei der Freigabe klären.
+related_elements:
+- relation: generalizes
+  target: mihub.lung.treatment.extravasationEvent.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1

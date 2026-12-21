@@ -1,38 +1,83 @@
-id: mihub.lung.followup.psychoOncologyReferral.v0.1
+id: mihub.lung.followup.psychoOncologyReferral.v0.2
 uuid: ec8d4dcd-eff3-537a-be4a-9410126c4aa0
+schema_version: '2.0'
 name: psychoOncologyReferral
 label_de: Psychoonkologische Anbindung
-definition_de: Identifizierter Bedarf und Vermittlung psychoonkologischer Versorgung im Rahmen der Nachsorge.
+definition_de: 'Psychoonkologische Anbindung im Rahmen der Nachsorge (ja/nein): Vermittlung an psychoonkologische
+  Versorgung (z. B. psychoonkologischer Dienst, Krebsberatungsstelle, ambulante Psychoonkologie) nach
+  identifiziertem Bedarf (z. B. positives Distress-Screening oder im strukturierten Nachsorge-/Verlaufsplan
+  erkannter Bedarf).'
 phase: followup
 tumor_entity:
 - NSCLC
 - SCLC
+category: mitbetreuung
 datatype: boolean
-cardinality: 0..1
+cardinality: 0..*
 value_set:
-  binding_strength: preferred
+  concept_binding_strength: preferred
   codings:
   - system: snomed-ct
-    code: '385763009'
-    display: Psycho-oncology counselling
+    code: '309625004'
+    display: Referral to psychology service
+    role: concept
+  standard_binding_status: mapped
+standard_mappings:
+- standard: obds
+  profile_or_url: https://www.basisdatensatz.de/basisdatensatz
+  resource: '25 Zusätzliche Kontakte (XSD: Modul_Allgemein)'
+  path: '25.1 Kontakt Art = PS (psychoonkologische Beratung), 25.2 Kontakt Status (J, N), 25.3 Kontakt
+    Datum; XSD: Modul_Allgemein/Psychoonkologiekontakt (Datum oder N)'
+  notes: 'Nur näherungsweise: oBDS erfasst den erfolgten Kontakt zur psychoonkologischen Beratung (Datum)
+    bzw. „nein, kein Kontakt“, nicht die Vermittlung. Modul_Allgemein ist optional und hängt an Diagnose-,
+    OP-, ST-, SYST- und Verlaufsmeldung. Feldseite 25.1: https://basisdatensatz.de/feld/336/kontakt-art.
+    Feldnummern nach der oBDS-Feldliste, XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd;
+    die Zuordnung der Feldnummern 25.1–25.3 zu den XML-Elementen steht auf den Feldseiten nicht und ist
+    aus dem Inhalt abgeleitet.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ServiceRequest
+  resource: ServiceRequest
+  path: ServiceRequest.code = SNOMED 309625004; ServiceRequest.authoredOn; ServiceRequest.status; „ja“
+    = Ressource vorhanden
+  notes: FHIR R4 (4.0.1), ohne Profil. MII KDS Onkologie 2026.0.3 hat kein allgemeines Profil für zusätzliche
+    Kontakte (nur das organspezifische mii-pr-onko-mamma-sozialdienst). Der boolesche Wert ergibt sich
+    aus der Existenz einer Vermittlung; ein ausdrückliches „nein“ ist so nicht darstellbar (alternativ
+    Observation.valueBoolean). Der durchgeführte Kontakt als Procedure, vgl. psychoOncologyContact (Hausarzt-Phase).
+instruction_de: Je erkanntem Bedarf ein Eintrag mit Datum. Ja = Vermittlung an eine psychoonkologische
+  Versorgung erfolgt. Nein = Bedarf festgestellt, aber nicht vermittelt, auch bei Ablehnung durch die
+  Patient:in. Ohne festgestellten Bedarf kein Eintrag.
 care_process:
-  trigger: Distress-Screening positiv
-  frequency_pattern: ad-hoc
-  responsible_role: Onkologe / Psychoonkolog:in
+  trigger: positives Distress-Screening (z. B. Distress-Thermometer) oder anderweitig erkannter psychoonkologischer
+    Bedarf im strukturierten Nachsorge-/Verlaufsplan (S3-LL Lungenkarzinom 5.1 Empf. 16.1/16.2); Bedarfsprüfung
+    an Schlüsselzeitpunkten wie Therapieende, Survivorship, Rezidiv (OCP Principle 4)
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - oncologist
+  - psycho-oncologist
 evidence:
   guideline_references:
-  - source: S3-LL Lungenkarzinom
-    version: 5.01 (Konsultationsfassung 04/2026, AWMF 020-007OL)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
-    section: Empf. 16.1 (EK)
+  - source: s3-lungenkarzinom-5.1
+    section: 'Empf. 16.1 (EK, geprüft 2026); Empf. 16.2 (EK: Verlaufsplan Stadium IV); Empf. 8.77 (EK,
+      geprüft 2026; Kap. 8.6.1, NSCLC Stadium IV ohne Indikation zur definitiven Lokaltherapie); Kap.
+      11 (Verweis auf S3-LL Psychoonkologie)'
     recommendation_grade: EK
-    evidence_level: n/a
-  - source: OCP Lung (AU)
-    version: 2nd ed. 2021 (Update 07/2025)
-    url: https://www.cancer.org.au/OCP
-    section: Step 5.4.1 Supportive care
-    recommendation_grade: n/a
-    evidence_level: n/a
+    accessed: '2026-10-15'
+    locator: Empf. 8.77 (EK, geprüft 2026), S. 287; Kap. 11, S. 469; Empf. 16.1/16.2 (EK, geprüft 2026),
+      S. 492
+  - source: ocp-lung-2
+    section: Step 5.4.1 Supportive care (emotional distress; validierte Screening-Tools, Verweis auf Appendices
+      A–C); Principle 4 Supportive care (Key review points; Entscheidung über Referral an Supportive-Care-Dienste);
+      Appendix B Psychological needs (Referral-Kriterien, u. a. distress that requires specialist intervention)
+    accessed: '2026-10-15'
+    locator: Principle 4 (S. 13–14); Step 5.4.1 (S. 46); Appendix B (S. 58)
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.3.2 Aufklärung über Behandlungsmaßnahmen (Hintergrundtext, ohne Empfehlungsgrad):
+      Angebote psychoonkologischer, spiritueller und sozialrechtlicher Unterstützung ansprechen; bei Bedarf
+      Kontakte vermitteln'
+    accessed: '2026-10-15'
+    locator: Kap. 7.3.2 (Hintergrundtext), S. 196
 iso13972_metadata:
   type: procedure
   keywords:
@@ -41,15 +86,83 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.2.0
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    id: mihub.lung.followup.psychoOncologyReferral.v0.1
+    date: '2026-05-04'
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.2.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): „ja“ bedeutet jetzt erfolgte
+        Vermittlung nach festgestelltem Bedarf (nicht nur festgestellter Bedarf). Zudem Leitlinien-Resync,
+        Terminologie- und Mapping-Korrekturen'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: Population zu Empf. 8.77 ergänzt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Kardinalität 0..1 → 0..*, Code 428997004 (Beratung) entfernt, Bedeutung
+        von „nein“ festgelegt (im Sprung auf v0.2 enthalten); Rollenbezeichnung vereinheitlicht (geschlechtsneutrale
+        Form); standard_binding_status mapped erstmals angegeben'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 7 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: keine Änderung nötig
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 2 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 3/3 Zitate gefunden
+  - run: 2026-11-28-06c-mappings-nachsorge
+    scope: standard_mappings
+    result: 2 ergänzt
+  - run: 2026-12-20-nachsorge-nachpruefung
+    scope: evidence.guideline_references
+    result: 1 Fundstelle präzisiert; Nummer, Grad, Seite und Zitat unverändert
+  - run: 2026-12-20-audit-log-21
+    scope: cardinality, value_set.codings, instruction_de, care_process.responsible_role, value_set.standard_binding_status
+    result: Code der Beratung entfernt, Kardinalität und Ausfüllhilfe ergänzt; Rollenname vereinheitlicht;
+      Bindungsstatus angegeben
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.followup.distressThermometerScore.v0.2
+- relation: dependsOn
+  target: mihub.lung.followup.structuredFollowUpPlan.v0.2

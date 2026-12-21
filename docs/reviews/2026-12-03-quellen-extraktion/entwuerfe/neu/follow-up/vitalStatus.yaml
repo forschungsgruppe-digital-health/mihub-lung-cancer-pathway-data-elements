@@ -1,0 +1,191 @@
+id: mihub.lung.followup.vitalStatus.v0.1
+uuid: 256aab26-c34d-4fdc-aa42-07bbc814ca5f
+name: vitalStatus
+label_de: Lebensstatus mit Datum der letzten Information (Follow-up-Status)
+definition_de: Lebensstatus nach den sieben Werten des MII-Profils Vitalstatus (lebt; verstorben; unbekannt
+  mit oder ohne Grund) mit dem Datum, zu dem dieser Stand zuletzt bekannt war. Ohne Information gilt die
+  Patient:in als „Lost to Follow-up“. Grundlage für Überlebenszeiten.
+phase: followup
+tumor_entity:
+- lung_cancer_any
+category: stammdaten
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/core/modul-person/ValueSet/Vitalstatus
+  codings:
+  - system: loinc
+    code: 67162-8
+    display: Patient Disposition
+  - system: loinc
+    code: 21975-8
+    display: Date last contact
+  notes: 'Observation.code LOINC 67162-8 „Patient Disposition“ (wie im MII-Profil Vitalstatus). Wert required
+    an das MII-ValueSet Vitalstatus (uri) gebunden, CodeSystem MII_CS_Person_Vitalstatus: L Patient lebt;
+    T Patient verstorben; A unbekannt, Patient nicht mehr auffindbar (lost to follow-up); N unbekannt,
+    Betreuung/Nachsorge nicht mehr nötig; B unbekannt, Patient ist anderenorts in Betreuung; V unbekannt,
+    Patient verweigert weitere Betreuung; X unbekannt (am MII TermServ mit $expand geprüft, Server-Version
+    des ValueSets 2025.0.1). Diese Codes sind nicht als Codings geführt, weil scripts/verify-terminology.py
+    das CodeSystem nicht prüfen kann. Abgeleitet (Entscheidung r3-8 b) der Gesamtprüfung): lebt = L, verstorben
+    = T, unbekannt = A, N, B, V oder X; ZfKD Verstorben = J bei T, sonst Verstorben = N (nein, nicht der
+    MII-Code N). SNOMED-Entsprechung für Auswertungen außerhalb des Profils: L 438949009 Alive, T 419099009
+    Dead, A 399307001 Lost to follow-up. Datum der letzten Information: Observation.effective[x] (im MII-Profil
+    Pflicht; component ist dort ausgeschlossen); LOINC 21975-8 Date last contact nur, wenn das Datum außerhalb
+    des MII-Profils als eigene Angabe geführt wird.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-person/StructureDefinition/Vitalstatus
+  resource: Observation
+  path: 'Observation.code (LOINC 67162-8 „Patient Disposition“); Observation.valueCodeableConcept (required,
+    MII-ValueSet Vitalstatus: L, T, A, N, B, V, X); Observation.effective[x]'
+  notes: MII KDS Base 2026.0.1, Modul Person (MII_PR_Person_Vitalstatus); das logische Modell führt Zeitpunkt
+    der Feststellung und Informationsquelle. Fachliche Passung nicht geprüft.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.valueCodeableConcept (Werte des MII-ValueSets Vitalstatus); Observation.effectiveDateTime
+    (Datum der letzten Information)
+  notes: FHIR R4 (4.0.1).
+- standard: other
+  resource: ZfKD-Lieferschema
+  path: Patient/Patienten_Stammdaten/Vitalstatus (Verstorben J/N); Patient/Patienten_Stammdaten/Datum_Vitalstatus
+    (Datumsgenauigkeit T/M/V)
+  notes: 'ZfKD-Datenschema oBDS_v3.0.4_RKI (Zenodo, 26.05.2026); kennt nur verstorben ja/nein (abgeleitet:
+    J bei MII-Code T, sonst N). Das oBDS-Schema 3.1.0 hat eine Todesmeldung, aber keinen Lebendstatus
+    mit Datum.'
+instruction_de: Für alle Zentrumspatient:innen den Lebensstatus mit einem der sieben Werte des MII-ValueSets
+  Vitalstatus (L lebt, T verstorben, A nicht mehr auffindbar, N Nachsorge nicht mehr nötig, B anderenorts
+  in Betreuung, V verweigert weitere Betreuung, X unbekannt) mit dem Datum erfassen, zu dem dieser Stand
+  zuletzt bekannt war; ohne Information gilt die Patient:in als Lost to Follow-up. Follow-up-Daten mindestens
+  jährlich beim Krebsregister nach § 65c SGB V abfragen (DKG EB 10.9.1).
+constraints_de: Das Sterbedatum selbst steht in einem eigenen Element; Hausarztkontakte in lastPracticeContactDate
+  (primarycare).
+care_process:
+  trigger: jede Information zum Lebensstatus (Kontakt, Registerabgleich, Todesmeldung); mindestens jährlich
+  frequency_pattern: Q12M
+  responsible_role: Tumordokumentar:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    mandatory: true
+    notes: Follow-up-Status für alle Zentrumspatient:innen (DKG EB 10.6.1).
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: read
+    sector: sektorenuebergreifend
+    notes: Abfrage der Follow-up-Daten mindestens jährlich beim § 65c-Register (DKG EB 10.9.1).
+evidence:
+  guideline_references:
+  - source: andere
+    version: DKG Erhebungsbogen Lungenkrebszentren und Mesotheliomeinheiten, Version J2, Stand 11.12.2025
+      (Auditjahr 2026)
+    section: Kap. 10.6.1 Follow-up Status [Anforderung („muss“ / „ist zu dokumentieren“)]
+    locator: EB 10.6.1
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Matrix Ergebnisqualität Lunge, Fußnote 9 [Matrix Ergebnisqualität, Pflicht für Lungenkrebszentren]
+    locator: Tabellenblatt Matrix_Lunge
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+  - source: andere
+    version: 'ENCR Recommendation: Standard dataset, 2023 (PDF März 2023)'
+    section: Table 1, Zeile „Vital status“ [Registerempfehlung, Standarddatensatz]
+    locator: S. 3
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://encr.eu/sites/default/files/Recommendations/ENCR-Recommendation-standard-dataset_Mar2023.pdf
+    accessed: '2026-12-03'
+  - source: andere
+    version: 'ENCR Recommendation: Standard dataset, 2023 (PDF März 2023)'
+    section: Table 1, Zeile „[Zitat entfernt, siehe Fundstelle]“ [Registerempfehlung, Standarddatensatz]
+    locator: S. 3
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://encr.eu/sites/default/files/Recommendations/ENCR-Recommendation-standard-dataset_Mar2023.pdf
+    accessed: '2026-12-03'
+  - source: andere
+    version: ICHOM Lung Cancer Standard Set (Mak et al., Eur Respir J 2016;48(3):852–860), Set-Version
+      4.1.0 (Flyer, revidiert Februar 2023); zitiert wird die Primärpublikation 2016 (CC BY-NC 4.0)
+    section: Table 2 (Outcomes), Zeilen „Cause of death“ und „Overall survival“ (Zeitpunkt) [Standard
+      Set, Konsens]
+    locator: Eur Respir J 2016;48:852–860, Tab. 2
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://doi.org/10.1183/13993003.02049-2015
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Vitalstatus
+  - Follow-up
+  - Überleben
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat vitalStatus, Batch 22; Teile 07 (Nr.
+      4), 08 (Nr. 18))
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (Werteliste auf die sieben Werte des MII-Profils Vitalstatus umgestellt, Bindung required; r3-8)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 5 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n10.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 5 Fundstellen, davon 5 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/07-tumordokumentation-register.md; docs/reviews/2026-12-03-quellen-extraktion/08-europaeisch-international.md
+  - date: '2026-12-04'
+    method: Werteliste des MII-ValueSets Vitalstatus am MII TermServ mit $expand abgerufen; verbleibende
+      Codings mit scripts/verify-terminology.py geprüft (LOINC 2.83)
+    scope: value_set
+    result: 7 Werte (L, T, A, N, B, V, X) bestätigt, Server-Version des ValueSets 2025.0.1; 2 LOINC-Codes
+      OK
+    report: docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/r3.md
+issues:
+- 'Werteliste nach Entscheidung r3-8 b) der Gesamtprüfung (2026-12-04): die sieben Werte des MII-Profils
+  (required-Bindung); lebt | verstorben | unbekannt und ZfKD verstorben J/N werden daraus abgeleitet.
+  Die SNOMED-Werte 438949009, 419099009 und 399307001 sind aus den Codings entfernt und nur noch als Entsprechung
+  in value_set.notes genannt.'
+- 'Abgeleitet aus Diagnose- und Statusdatum, gehört in die Auswertungsschicht: Überlebenszeiten und die
+  Zählungen der DKG-Ergebnismatrix.'
+- Im oBDS-Schema 3.1.0 wurde kein Feld für das Datum der letzten Information gefunden (Textsuche); Abgleich
+  mit dem Teil Krebsregister nötig.
+- 'Verwandt: dateOfDeath (palliative, Entwurf einer anderen Gruppe), lastPracticeContactDate (primarycare,
+  nur Hausarztkontakt), recurrenceOrSecondPrimary (followup).'
+- Das MII-CodeSystem Vitalstatus kann scripts/verify-terminology.py nicht prüfen; der MII TermServ führt
+  das ValueSet in Version 2025.0.1 (Paket 2026.0.1), die sieben Codes stimmen.
+related_elements: []

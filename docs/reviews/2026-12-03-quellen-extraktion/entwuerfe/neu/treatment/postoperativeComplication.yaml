@@ -1,0 +1,233 @@
+id: mihub.lung.treatment.postoperativeComplication.v0.1
+uuid: 5baab91b-9ac7-466f-aa20-5a26d0d9705f
+name: postoperativeComplication
+label_de: Postoperative Komplikation (30 Tage) mit Schweregrad nach Clavien-Dindo
+definition_de: Unerwünschte Folge einer Lungenresektion innerhalb von 30 Tagen nach der Operation (Operationsmorbidität),
+  z. B. Bronchusstumpf- oder Anastomoseninsuffizienz, Pneumonie, Pneumothorax oder Nachblutung, mit Schweregrad
+  nach Clavien-Dindo; einschließlich der Angabe, dass keine Komplikation aufgetreten ist.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: diagnose
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '385486001'
+    display: Postoperative complication
+  - system: snomed-ct
+    code: '1373687003'
+    display: No postoperative disorder
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+  - system: snomed-ct
+    code: '1366730005'
+    display: Fistula of bronchial stump
+  - system: snomed-ct
+    code: '233801001'
+    display: Bronchial anastomotic leak
+  - system: snomed-ct
+    code: '233604007'
+    display: Pneumonia
+  - system: snomed-ct
+    code: '36118008'
+    display: Pneumothorax
+  - system: snomed-ct
+    code: '110265006'
+    display: Postoperative hemorrhage
+  - system: snomed-ct
+    code: '60046008'
+    display: Pleural effusion
+  - system: snomed-ct
+    code: '789279006'
+    display: Clavien-Dindo classification grade
+  - system: snomed-ct
+    code: '1367519000'
+    display: Clavien-Dindo classification grade I
+  - system: snomed-ct
+    code: '1367520006'
+    display: Clavien-Dindo classification grade II
+  - system: snomed-ct
+    code: '1367522003'
+    display: Clavien-Dindo classification grade IIIa
+  - system: snomed-ct
+    code: '1367523008'
+    display: Clavien-Dindo classification grade IIIb
+  - system: snomed-ct
+    code: '1367525001'
+    display: Clavien-Dindo classification grade IVa
+  - system: snomed-ct
+    code: '1367526000'
+    display: Clavien-Dindo classification grade IVb
+  - system: snomed-ct
+    code: '1367527009'
+    display: Clavien-Dindo classification grade V
+  notes: 'Art der Komplikation (SNOMED CT; Zuordnung zu den oBDS-Kürzeln nach der MII-ConceptMap mii-cm-onko-operation-komplikation-sct):
+    1366730005 Fistula of bronchial stump als Näherung für BSI Bronchusstumpfinsuffizienz (ConceptMap:
+    unmatched), 233801001 Bronchial anastomotic leak (Anastomoseninsuffizienz, Kennzahl 15), 233604007
+    Pneumonia (PMN; genauer wäre 314978007 Postoperative pneumonia, aktiv, Unterbegriff von 233604007;
+    gewählt ist das Ziel der ConceptMap), 36118008 Pneumothorax (PNT), 110265006 Postoperative hemorrhage
+    (NAB), 60046008 Pleural effusion (PLE); allgemein 385486001 Postoperative complication. Keine Komplikation
+    = 1373687003 No postoperative disorder (oBDS N), unbekannt = 261665006 Unknown (oBDS U). Komponenten
+    (Regel Zuschnitt): Schweregrad nach Clavien-Dindo (Beobachtung 789279006; Grade 1367519000 I, 1367520006
+    II, 1367522003 IIIa, 1367523008 IIIb, 1367525001 IVa, 1367526000 IVb, 1367527009 V; Obergruppen 1367521005
+    III und 1367524002 IV), Datum des Auftretens (bis 30 Tage nach der Operation) und Bezug zur Operation.
+    Weitere oBDS-Kürzel (79 Werte) und ICD-10-GM über die Bindung extensible.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP_Typ (Meldung Operation)
+  path: 'Menge_Meldung/Meldung/OP/Komplikationen (13.5): Komplikation_nein_oder_unbekannt (N, U) oder
+    Menge_Komplikation/Komplikation mit Kuerzel bzw. ICD'
+  notes: 'XSD „3.1.0 vom 14.10.2026“: Komplikationen 1..1 (Pflicht). Kürzel u. a. BSI Bronchusstumpfinsuffizienz,
+    PMN Pneumonie, PNT Pneumothorax, NAB bzw. RNB Nachblutung, PLE Pleuraerguss; alternativ ICD-10. Clavien-Dindo
+    führt das Schema nur im Modul Prostata (KomplPostOP_ClavienDindo), nicht für die Lunge; einen Zeitbezug
+    (30 Tage) hat das Feld nicht.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure (MII_PR_Onko_Operation)
+  path: Procedure.complication:compl_obds; Procedure.complication:compl_icd10
+  notes: 'MII KDS Onkologie 2026.0.3: compl_obds 0..* required an mii-vs-onko-operation-komplikation (79
+    Kürzel einschließlich N, U und BSI), compl_icd10 0..* required an ICD-10-GM. Für SNOMED-Codes und
+    den Clavien-Dindo-Grad hat das Profil keinen Platz (z. B. eigene Observation; offen).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.complication; Procedure.complicationDetail (Condition)
+  notes: FHIR R4 (4.0.1), ohne Profil; Datum und Clavien-Dindo-Grad an der Condition (onsetDateTime) bzw.
+    als Observation.
+instruction_de: Nach jeder Lungenresektion jede Komplikation bis 30 Tage nach der Operation mit Art, Datum
+  und Schweregrad nach Clavien-Dindo erfassen; ohne Komplikation „keine postoperative Komplikation“ angeben
+  (oBDS 13.5 ist Pflicht). Die 30-Tage-Letalität (DKG-Kennzahl 14) nicht hier erfassen; sie wird aus Operations-
+  und Sterbedatum abgeleitet.
+constraints_de: Nur Komplikationen bis 30 Tage nach der Operation; spätere Folgen erfasst postTherapyComplication
+  (followup).
+care_process:
+  trigger: Lungenresektion; Erfassung bis 30 Tage nach der Operation
+  frequency_pattern: per-procedure
+  responsible_role: Thoraxchirurg:in
+  data_flows:
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: capture
+    sector: stationaer
+    mandatory: true
+    notes: Zähler der DKG-Kennzahl 15 (Bronchusstumpf-/Anastomoseninsuffizienz).
+  - system: krebsregister
+    actor_role: Tumordokumentar:in
+    usage_type: transmit
+    sector: sektorenuebergreifend
+    mandatory: true
+    notes: 'oBDS-Meldung Operation: Komplikationen (13.5) Pflichtfeld.'
+evidence:
+  guideline_references:
+  - source: andere
+    version: oBDS – Einheitlicher onkologischer Basisdatensatz (ADT/GEKID), Feldliste; Basisdatensatz
+      2021 (BAnz AT 12.07.2021 B4), Feldseiten auf basisdatensatz.de
+    section: 'Feld 13.5 OP Komplikationen [Pflichtangabe (XML-Schema 3.1.0: 1..1)]'
+    locator: Feldseite feld/194
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.basisdatensatz.de/basisdatensatz
+    accessed: '2026-12-04'
+  - source: andere
+    version: DKG Datenblatt Lungenkrebszentren (Kennzahlenbogen Lunge, Basisdaten, Matrix), Anlage EB
+      Version J2.1, Datei vom 01.09.2025 (Auditjahr 2026 / Kennzahlenjahr 2025)
+    section: Kennzahlenbogen Lunge, Kennzahl 15 [Kennzahl (Zähler/Nenner)]
+    locator: Tabellenblatt KB_Lunge, KN 15
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.krebsgesellschaft.de/unsere-themen/zertifizierung/erhebungsboegen-und-dokumente
+    accessed: '2026-12-04'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 8.3.2, Hintergrundtext [ohne (Hintergrundtext)]
+    locator: S. 217
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: andere
+    version: ICHOM Lung Cancer Standard Set (Mak et al., Eur Respir J 2016;48(3):852–860), Set-Version
+      4.1.0 (Flyer, revidiert Februar 2023); zitiert wird die Primärpublikation 2016 (CC BY-NC 4.0)
+    section: Table 2 (Outcomes), Zeile „Major surgical complications“; Abschnitt „Complications“ [keiner
+      (Standard Set, Konsens)]
+    locator: Eur Respir J 2016;48:852–860, Tab. 2 und Fließtext
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://doi.org/10.1183/13993003.02049-2015
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Operation
+  - Komplikation
+  - Clavien-Dindo
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat postoperativeComplication, Batch 6;
+      Gesamtprüfung 2026-12-04, Frage ergaenzungen-26)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701) mit
+      scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 17 Codes geprüft, Anzeigetexte vom Server übernommen
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng1.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 4 Fundstellen, davon 4 mit wörtlichem Zitat
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng1.md
+issues:
+- 'Gleiche Angabe in Phase followup: mihub.lung.followup.postTherapyComplication.v0.1 (G1).'
+- 'Abgrenzung zu postTherapyComplication: dort Komplikationen nach lokal-ablativer Therapie in der Nachsorge,
+  hier perioperativ bis 30 Tage nach der Operation. oBDS 13.5, die DKG-Kennzahl 15 und die Codes 233801001
+  und 1366730005 stehen auch dort; nach e2 mit diesem Element neu bewerten.'
+- 'DKG-Kennzahl 14 (30-Tage-Letalität, Sollvorgabe ≤ 5 %) ist keine Angabe dieses Elements, sondern wird
+  aus Operationsdatum (lungResectionProcedure) und Sterbedatum (dateOfDeath) in der Auswertungsschicht
+  abgeleitet (Entscheidung 15). Fundort: DKG Datenblatt Lungenkrebszentren, Anlage EB Version J2.1, Tabellenblatt
+  KB_Lunge, KN 14. Clavien-Dindo Grad V markiert den Tod infolge der Komplikation; Abgrenzung zu treatmentRelatedDeath.'
+- Die Kennzahl 15 ist eine Kennzahl der Auswertungsschicht; Zähler aus den Werten 1366730005 und 233801001.
+- 'Clavien-Dindo: Die S3-LL nennt kein Graduierungssystem; ICHOM (Mak et al. 2016) verlangt für Operationen
+  Clavien-Dindo, Flyer und Website der Set-Version 4.1.0 nennen für akute Komplikationen CTCAE 4.0 (nicht
+  bestätigt). Der oBDS führt Clavien-Dindo nur im Modul Prostata. Der Grad ist Komponente (Regel Zuschnitt).'
+- Die Bronchusstumpfinsuffizienz hat kein eigenes SNOMED-Konzept; 1366730005 Fistula of bronchial stump
+  ist eine Näherung.
+- ICHOM erfasst Komplikationen bis 6 Monate nach der Therapie (Mak et al., Eur Respir J 2016;48:852–860,
+  Abstract; Zeitbezug nicht übernommen); das Element folgt der 30-Tage-Definition der S3-LL. Die S3-LL
+  berichtet daneben eine 90-Tage-Letalität (Hintergrund, S. 246), definiert sie aber nicht.
+- ICHOM (Teil 08, international) begründet nach Entscheidung 16 keine Dokumentationspflicht; Zitat aus
+  Tab. 2 (Zitatregel erlaubt ICHOM).
+related_elements:
+- relation: specializes
+  target: mihub.lung.primarycare.treatmentSideEffectOrComplication.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1

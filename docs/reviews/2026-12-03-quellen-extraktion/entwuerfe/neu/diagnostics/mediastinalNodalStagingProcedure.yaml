@@ -1,0 +1,171 @@
+id: mihub.lung.diagnostics.mediastinalNodalStagingProcedure.v0.1
+uuid: 3f438d3b-b5a0-489e-80f9-6ecd71ce543e
+name: mediastinalNodalStagingProcedure
+label_de: Ergebnis der pathologischen Abklärung mediastinaler Lymphknoten je Station (invasives Staging)
+definition_de: Ergebnis der pathologischen bzw. zytologischen Abklärung je untersuchter mediastinaler
+  Lymphknotenstation (positiv, negativ, nicht repräsentativ) im invasiven Lymphknoten-Staging. Das Verfahren
+  erfasst tissueSamplingProcedure.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Element-Code (Observation.code): 399656008 „Presence of metastatic neoplasm in regional lymph
+    node“. Ergebnis je Station: positiv = 10828004, negativ = 260385009, nicht repräsentativ = 125154007
+    „Specimen unsatisfactory for evaluation“. Komponente Station (Observation.bodySite): SNOMED-Körperstrukturen
+    nach der IASLC-Karte wie in mediastinalLymphNodeImagingFinding. Nach der Gesamtprüfung (r2-1, r3-1
+    b) entfernt, weil das Verfahren jetzt tissueSamplingProcedure (Zweck Staging) erfasst: SNOMED 1137699004
+    EBUS-TBNA, 879954008 EUS-FNA, 238325002 Mediastinoskopie mit Lymphknotenentnahme, 1366247005 VATS-Exzision
+    mediastinaler Lymphknoten, 178297005 Oberbegriff; OPS 1-426.3 (mit 3-05f bzw. 3-051), 1-691.1 und
+    1-691.0 (jeweils mit 1-586.3).'
+  codings:
+  - system: snomed-ct
+    code: '399656008'
+    display: Presence of metastatic neoplasm in regional lymph node
+  - system: snomed-ct
+    code: '10828004'
+    display: Positive
+  - system: snomed-ct
+    code: '260385009'
+    display: Negative
+  - system: snomed-ct
+    code: '125154007'
+    display: Specimen unsatisfactory for evaluation
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.bodySite.coding:sct (Station); Observation.value[x] (positiv, negativ, nicht repräsentativ);
+    Observation.specimen
+  notes: 'MII KDS Pathologie 2026.0.0 (MII_PR_Patho_Finding, abgeleitet von mii-pr-patho-base-observation);
+    code preferred an mii-vs-patho-all-loinc (LOINC), category:section-type REQUIRED. Kein passender LOINC-Code
+    für das Ergebnis je Station gefunden: 76397-9 „Lymph node involvement“ (Klasse PATH) hat die Antwortliste
+    LL3177-4 „Prognostic Lymph Node Status“ (Status je Patient:in, z. B. „1–3 positive nodes“) und passt
+    nicht; nicht verwendet.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code (399656008); Observation.bodySite (Station); Observation.valueCodeableConcept;
+    Observation.partOf → Procedure (Verfahren, tissueSamplingProcedure)
+  notes: FHIR R4 (4.0.1), ohne Profil; ein Ergebnis je Station.
+instruction_de: 'Je untersuchter mediastinaler Lymphknotenstation das Ergebnis aus dem pathologischen
+  bzw. zytologischen Befund erfassen: positiv, negativ oder nicht repräsentativ. Anlass ist ein auffälliger
+  bildgebender Lymphknotenbefund (kurze Achse über 10 mm in der CT oder malignitätssuspekte PET-Anreicherung;
+  Empf. 6.17). Verfahren (EBUS-TBNA, EUS-FNA, Mediastinoskopie, VATS), Datum und Zweck Staging erfasst
+  tissueSamplingProcedure.'
+constraints_de: Nur Ergebnisse des invasiven Lymphknoten-Stagings vor der Therapie; das Verfahren gehört
+  nicht in dieses Element. Lymphknoten am Resektat erfasst examinedAndInvolvedLymphNodes (treatment).
+care_process:
+  trigger: Eingang des pathologischen bzw. zytologischen Befunds nach invasivem Lymphknoten-Staging, vor
+    der Therapieentscheidung
+  frequency_pattern: per-procedure (je untersuchter Station)
+  responsible_role: Patholog:in / Pneumolog:in / Tumordokumentation
+evidence:
+  guideline_references:
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Kap. 6.3.3.1, Empf. 6.18 (A, Starker Konsens, geprüft 2026)
+    locator: S. 129
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: S3-LL Lungenkarzinom
+    version: 5.1 (Juli 2026, AWMF 020-007OL)
+    section: Empf. 9.5 (evidenzbasiert, geprüft 2026, Starker Konsens)
+    locator: Kap. 9.4.1, S. 414
+    recommendation_grade: A
+    evidence_level: '2'
+    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom
+    accessed: '2026-12-03'
+  - source: Onkopedia NSCLC
+    version: Stand April 2025
+    section: Kap. 5.3.1.3 Stadium IIIA N2 nach Robinson
+    locator: Absatz nach Tabelle 8; Druckfassung S. 18
+    recommendation_grade: n/a
+    evidence_level: n/a
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-03'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Staging
+  - EBUS
+  - mediastinale Lymphknoten
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  created_by: MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  reviewers: []
+  git_commit: ''
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat mediastinalNodalStagingProcedure,
+      Batch 2; Teile 01 Nr. 40, 05 Nr. 11, 03 Nr. 5)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    change: 'Erstfassung aus der Quellen-Extraktion 2026-12-03/04; 2026-12-04: Änderungen aus der Gesamtprüfung
+      (nur noch Ergebnis je Station, Verfahren in tissueSamplingProcedure; Verfahrens-Codes und -Mappings
+      entfernt, zwei Fundstellen zum Verfahren in issues); 2026-12-04: Folgerungen aus der Gesamtprüfung
+      (Verbleib der Onkopedia-SCLC-Zeile „Mediastinoskopie“ in issues nachgeführt)'
+    reference: docs/audit-log.md §18
+  verification:
+  - date: '2026-12-04'
+    method: Terminologie-Prüfung aller Codings am MII TermServ (SNOMED CT International 20260701, LOINC
+      2.83, OPS 2026) mit scripts/verify-terminology.py
+    scope: value_set.codings
+    result: 15 Codes geprüft, Anzeigetexte vom Server übernommen; nach der Gesamtprüfung 4 (11 Verfahrens-Codes
+      gestrichen, r2-1)
+    report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n2.md
+  - date: '2026-12-04'
+    method: Fundstellen und Zitate in der Quellen-Extraktion gegen die Quellen geprüft (KI-Agent mit KI-Gegenprüfung)
+    scope: evidence.guideline_references
+    result: 5 Fundstellen, davon 5 mit wörtlichem Zitat; nach der Gesamtprüfung 3 (Empf. 6.19 und Onkopedia
+      SCLC Tab. 2 in issues verschoben)
+    report: docs/reviews/2026-12-03-quellen-extraktion/01-s3-lungenkarzinom-diagnostik.md; docs/reviews/2026-12-03-quellen-extraktion/05-onkopedia-nsclc-sclc.md;
+      docs/reviews/2026-12-03-quellen-extraktion/03-s3-lungenkarzinom-sclc-supportiv.md
+issues:
+- 'Nach der Gesamtprüfung (r2-1, r3-1 b): das Verfahren erfasst nur tissueSamplingProcedure (Zweck Diagnosesicherung
+  oder Staging); dieses Element führt das Ergebnis je Station mit dependsOn auf das Verfahren. Die entfernten
+  Verfahrens-Codes stehen in value_set.notes; tissueSamplingProcedure führt sie alle (in der Gesamtprüfung
+  Teil r3 übernommen: 238325002, 1366247005, 178297005 und OPS 3-05f, 3-051, 1-586.3; OPS-Kombinationen
+  nach den Hinweisen des OPS 2026, Deutsche Kodierrichtlinien nicht geprüft).'
+- Der Name passt nicht mehr zum Inhalt (Ergebnis statt Verfahren). Umbenennung (z. B. mediastinalNodalStagingResult)
+  bei der Freigabe entscheiden; id bisher unverändert, weil stageIIIAN2Subgroup und mediastinalNodalDiseasePattern
+  darauf verweisen.
+- 'Fundstellen zum Verfahren aus dem Element genommen (Regel Fundstellen ohne umgesetzte Angabe), für
+  tissueSamplingProcedure: S3-LL Lungenkarzinom 5.1, Kap. 6.3.3.1, Empf. 6.19 (EK, S. 129: chirurgisches
+  Verfahren, wenn die endoskopische Abklärung nicht gelingt); Onkopedia SCLC, Stand August 2026, Kap.
+  5.2.1, Tabelle 2, Zeile „Mediastinoskopie“ (Druckfassung S. 11: beim SCLC kein Stellenwert mehr). Empf.
+  6.19 steht jetzt in tissueSamplingProcedure unter evidence, die Onkopedia-SCLC-Zeile „Mediastinoskopie“
+  dort unter issues. Empf. 6.18 bleibt hier (pathologische Evaluation des Lymphknotenstatus) und betrifft
+  zugleich die Verfahrenswahl.'
+- 'Das Ergebnis geht in die klinische N-Kategorie ein (clinicalTnmClassification; Hintergrund S. 150:
+  Lymphknotenbiopsie ohne Untersuchung des Primärtumors entspricht einer klinischen Klassifikation).'
+- Empf. 9.5 (SCLC) verlangt vor einer Operation den Ausschluss eines mediastinalen Befalls durch das Staging
+  (FDG-PET/CT, ggf. EBUS, Mediastinoskopie); Erfassungsregel beim SCLC klären.
+- Station als Komponente des Ergebnisses (r2-7 a, Regel Zuschnitt); bei der Freigabe bestätigen.
+- 'Verwandt: metastasisPathologicalConfirmation (Sicherung des Mediastinalbefalls bei Oligometastasierung),
+  lymphNodeDissectionExtent und examinedAndInvolvedLymphNodes (treatment, intraoperativ bzw. am Resektat).'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.mediastinalLymphNodeImagingFinding.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.tissueSamplingProcedure.v0.1

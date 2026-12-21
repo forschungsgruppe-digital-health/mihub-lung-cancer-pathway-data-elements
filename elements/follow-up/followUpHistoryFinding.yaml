@@ -1,0 +1,247 @@
+id: mihub.lung.followup.followUpHistoryFinding.v0.1
+uuid: 403120e0-021e-56d9-b2b7-b1227c6d4d70
+schema_version: '2.0'
+name: followUpHistoryFinding
+label_de: Nachsorge-Anamnese — Befund
+definition_de: Strukturiert erfasste anamnestische Angaben des Nachsorgetermins (z. B. Husten, Dyspnoe,
+  Hämoptysen, Thoraxschmerz, Gewichtsverlust, neurologische Symptome, neue Beschwerden) bzw. „unauffällig“.
+  Dient der Rezidiv-, Zweittumor- und Nebenwirkungserkennung; ergänzt smokingStatus (Rauchanamnese) und
+  postTherapyComplication.
+phase: followup
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '84100007'
+    display: History taking
+    role: concept
+  - system: snomed-ct
+    code: '49727002'
+    display: Cough
+    role: value
+  - system: snomed-ct
+    code: '267036007'
+    display: Dyspnea
+    role: value
+  - system: snomed-ct
+    code: '66857006'
+    display: Hemoptysis
+    role: value
+  - system: snomed-ct
+    code: '29857009'
+    display: Chest pain
+    role: value
+  - system: snomed-ct
+    code: '262285001'
+    display: Weight decreased
+    role: value
+  - system: loinc
+    code: 10164-2
+    display: History of Present illness Narrative
+    role: concept
+  - system: kdl
+    code: AU010101
+    role: document-class
+  - system: snomed-ct
+    code: '84387000'
+    display: Asymptomatic
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-symptom/StructureDefinition/finding-observation
+  resource: Observation
+  path: 'Observation.code und Observation.valueCodeableConcept; Muster offen (siehe offene Punkte): Observation.code
+    LOINC 75325-1 ''Symptom'' mit dem Symptom als valueCodeableConcept oder das Symptom als Observation.code
+    mit einem Wert wie LOINC LA9633-4 ''Present'''
+  notes: 'nur Ballot de.medizininformatikinitiative.kerndatensatz.symptom#2027.0.0-ballot, kein stabiles
+    Release. Profil MII_PR_Symptom_Observation (Namensraum https://www.medizininformatik-initiative.de/fhir/modul-symptom/);
+    code und value[x] sind im Profil nicht eingeschränkt. Die Ballot-Beispiele zeigen zwei Muster: Observation.code
+    LOINC 75325-1 mit dem Symptom als valueCodeableConcept (Beispiel chestpain) bzw. der Befund als Observation.code
+    mit LOINC LA9633-4 ''Present'' als Wert (Beispiel arachnodactyly). Alternativ je Symptom https://www.medizininformatik-initiative.de/fhir/modul-symptom/StructureDefinition/finding-condition
+    (Condition.code).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Symptom als Observation.valueCodeableConcept (Observation.code z. B. LOINC 75325-1 'Symptom')
+    oder als Observation.code mit Wert (Muster offen, siehe offene Punkte) bzw. als Condition.code (http://hl7.org/fhir/StructureDefinition/Condition);
+    Bezug zum Nachsorgetermin über Observation.encounter bzw. Condition.encounter; Encounter.reasonCode
+    nur bei ungeplanten, symptomgetriggerten Vorstellungen
+  notes: Encounter.reasonCode bleibt auf ungeplante, symptomgetriggerte Vorstellungen beschränkt (offener
+    Punkt zur Rollentrennung); bei geplanten Nachsorgeterminen ist der Anlass die Nachsorge selbst. SNOMED
+    84100007 'History taking (procedure)' ist eine Prozedur, LOINC 10164-2 „History of Present illness
+    Narrative“ ein Narrativ-Code (Skala Nar, Freitext-Anamnese) und KDL AU010101 eine Dokumentklasse;
+    alle drei sind keine Symptomcodes. Als Symptomcodes eignen sich die Befundcodes des Elements (49727002,
+    267036007, 66857006, 29857009, 262285001 sowie 84387000 'Asymptomatic').
+care_process:
+  trigger: bei jedem Nachsorgetermin (followUpVisitDate)
+  frequency:
+    patterns:
+    - per-encounter
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  data_flows:
+  - system: kis
+    actor_roles:
+    - oncologist
+    - pulmonologist
+    usage_type: capture
+    sector: stationaer
+  - system: pvs
+    actor_roles:
+    - gp
+    usage_type: read
+    sector: ambulant
+  - system: tumordokumentation
+    actor_roles:
+    - tumor-documentalist
+    usage_type: store
+    sector: sektorenuebergreifend
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Empf. 16.7 (EK, geprüft 2026): dezidierte Anamnese'
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Empf. 16.7 (EK, geprüft 2026, Starker Konsens), S. 498
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 8.1, Tab. 12 (Anamnese); Kap. 8.1 (Nachsorgeziele); Kap. 4, Tab. 1 (Symptome bei Pat.
+      mit Lungenkarzinom – Beleg für die Symptombeispiele der Definition: Husten, Dyspnoe, Thoraxschmerzen,
+      Hämoptysen, neurologische Ausfälle, Gewichtsverlust; klinisches Bild bei Diagnose, nicht nachsorgespezifisch,
+      auf die Rezidiverkennung übertragen)'
+    accessed: '2026-10-15'
+    locator: Kap. 4, Tab. 1; Kap. 8.1, Tab. 12
+  - source: onkopedia-sclc-2026-08
+    section: Kap. 10.2, Tab. 9 (Anamnese)
+    accessed: '2026-10-15'
+    locator: Kap. 10.2, Tab. 9
+  - source: mihub-erhebung-nachsorge-wg-2026-07
+    section: DE-019 Anamnese (Onkologische Nachsorge, Kategorie Prozedur)
+    locator: docs/reviews/2026-10-13-erhebungen.md#wg-de-019
+    quote: Anamnese … Erstvorstellung innerhalb von 8 Wochen nach Abschluss der multimodalen Therapie
+      (inklusive OP oder CTx/RTx … S3-LL Lungenkarzinom … 16.7 Apr. 2026
+    accessed: '2026-10-15'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - followup
+  authors:
+  - Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
+  - MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-13'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: expert-erhebung
+    description: Aus der Excel-Erhebung Nachsorge-WG eines Lungenkrebszentrums (2026-07-30), Zeile(n)
+      DE-019; Wortlaut der Mappe in evidence (quote/locator)
+    date: '2026-10-13'
+    reference: docs/audit-log.md §13.4; docs/reviews/2026-10-13-erhebungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-10-13'
+    changes:
+    - date: '2026-10-13'
+      change: Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
+        Mapping-Audit geprüft und korrigiert
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Gegenrichtung der Beziehung ergänzt (specializes historyTakingPrimaryCare)'
+    - date: '2026-12-20'
+      change: 'Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-,
+        Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
+    reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32;
+      docs/audit-log.md §33
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 5 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: 3 Mapping-Operationen
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 9 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 4/4 Zitate gefunden
+  - run: 2026-11-28-06c-mappings-nachsorge
+    scope: standard_mappings
+    result: 1 korrigiert
+  - run: 2026-12-20-audit-log-21
+    scope: related_elements
+    result: Gegenrichtung ergänzt
+  - run: 2026-12-20-audit-log-22
+    scope: Hinweis-, Mapping- und Prüftexte
+    result: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz)
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: 'followUpHistoryFinding value_set: Element-Code und Antwortwerte trennen. Element- bzw. Sektionsebene:
+    LOINC 10164-2 „History of Present illness Narrative“ (Narrativ) bzw. SNOMED 84100007 (Tätigkeit „History
+    taking“), konsistent mit historyTakingPrimaryCare, das diese Codes bereits auf Element-Ebene führt.
+    Antwortwerte nur Clinical findings (Symptome und „unauffällig“). KDL AU010101 nur als DocumentReference.type
+    führen. Im standard_mappings-Pfad Encounter.reasonCode nicht streichen, sondern auf ungeplante, symptomgetriggerte
+    Vorstellungen beschränken (dann Encounter auch als resource führen); bei geplanten Nachsorgeterminen
+    ist der Anlass die Nachsorge selbst, der Befund gehört in Observation.code (Symptom) mit Wert bzw.
+    in Condition.code. Die Rollentrennung katalogweit als Schema-Konvention festlegen (vgl. den offenen
+    Punkt zu followUpVisitDate), nicht nur in diesem Element.'
+- id: I2
+  type: scope
+  status: open
+  text: 'Surveillance-Asymmetrie: physicalExaminationFinding ist an surveillanceVisit gekoppelt, followUpHistoryFinding
+    nicht, obwohl S3-LL Lungenkarzinom 5.1 Empf. 16.9 Anamnese und körperliche Untersuchung gemeinsam
+    als Basis der Evaluation einen Monat nach Abschluss der Behandlung nennt (für die folgenden Wiedervorstellungen
+    nur „geeignete Untersuchungsverfahren“) und die Expert:innen-Erhebung DE-042 (Anamnese, Surveillance)
+    kein Befundelement hat. Zu entscheiden: followUpHistoryFinding phasenübergreifend nutzen (isPartOf
+    surveillanceVisit und postInductionEvaluationDate, Trigger und Label erweitern) oder ein eigenes Surveillance-Anamnese-Element
+    anlegen. In beiden Fällen die Abgrenzung zu adverseEventCtcae, patientReportedSymptomWeb und weightChangePercent
+    prüfen, die Teile des Beschwerdebilds bereits abdecken, um Dubletten zu vermeiden.'
+- id: I3
+  type: mapping
+  status: open
+  text: Repräsentation der Symptome in followUpHistoryFinding festlegen (ergänzt den offenen Punkt zur
+    Rollentrennung). Möglich sind (a) Observation.code = LOINC 75325-1 'Symptom' mit dem Symptomcode als
+    Observation.valueCodeableConcept, (b) der Symptomcode als Observation.code mit einem Wert für vorhanden
+    bzw. nicht vorhanden oder (c) eine Condition je Symptom (Condition.code). Der offene Punkt zur Rollentrennung
+    sieht (b) bzw. (c) vor; das MII-Symptom-Ballot lässt (a) und (b) zu (Beispiele chestpain bzw. arachnodactyly
+    mit LOINC LA9633-4 'Present'). Zu entscheiden ist das Muster; außerdem, wie 'unauffällig' (84387000
+    'Asymptomatic') im gewählten Muster dargestellt wird.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.followup.followUpVisitDate.v0.1
+- relation: specializes
+  target: mihub.lung.primarycare.historyTakingPrimaryCare.v0.1

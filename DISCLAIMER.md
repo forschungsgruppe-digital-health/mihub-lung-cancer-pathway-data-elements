@@ -84,10 +84,38 @@ implementation guides evolve; the content may not reflect the most recent guidan
 ### 8. Third-party content and attribution
 
 This work reuses and builds on third-party material under their respective terms (see the
-"Vorarbeiten und Grundlagen" and "Lizenz" sections of [`README.md`](README.md), incl. the INA
-Journey Onkologie and CraNE Joint Action WP6 attributions). The CC BY 4.0 licence grants **no**
-trademark or endorsement rights; the names and logos of TU Dresden, BMFTR, MiHUB, and other
-parties may not be used to imply endorsement without separate permission.
+"Vorarbeiten und Grundlagen" and "Lizenz und Drittinhalte" sections of [`README.md`](README.md),
+incl. the INA Journey Onkologie and CraNE Joint Action WP6 attributions, and
+[`NOTICE.md`](NOTICE.md)).
+
+The CC BY 4.0 licence covers only the authors' own content. It does **not** cover
+
+- codes and display names from third-party terminologies (SNOMED CT, LOINC, ICD-10-GM, OPS,
+  ICD-O-3, ICF, ATC, KDL, UCUM, and in `docs/screening/` also RadLex, NCI Thesaurus, DICOM, openEHR
+  archetypes, RadElement and EBM),
+  which remain subject to the terms of their owners — SNOMED CT entries, for example, are reused
+  from the SNOMED CT Global Patient Set under CC BY-ND 4.0;
+- titles, headings and names from guidelines and other third-party sources that are given as part
+  of a reference; the catalogue contains no verbatim quotations from third-party sources (since
+  2026-12-21 they are replaced by the reference location; earlier versions in the Git history
+  still contain them), and the rights remain with the publishers of the sources;
+- names and trademarks of measurement instruments and organisations.
+
+Anyone who reuses the catalog must keep the third-party notices in [`NOTICE.md`](NOTICE.md) and is
+responsible for holding any further licences they need, for example a SNOMED CT licence (in
+Germany: the free Affiliate Licence via the National Release Center at BfArM) for content beyond
+the codes and English preferred terms included here, or a MedDRA subscription for MedDRA codes,
+which this catalog no longer contains. The catalog contains no questionnaire item texts; using an
+instrument is subject to the terms of its owner, which often require permission.
+
+For some third-party content (KDL and the German editions of ICD-O-3 and ICF) the basis for
+publishing codes together with their display names in this repository is still being clarified;
+for SNOMED CT the comparison with the Global Patient Set file itself is outstanding. This repository claims no licence and no permission from the rights holders for
+that content; details per rights holder are in [`NOTICE.md`](NOTICE.md).
+
+The CC BY 4.0 licence grants **no** trademark or endorsement rights; the names and logos of
+TU Dresden, BMFTR, MiHUB, and other parties may not be used to imply endorsement without separate
+permission.
 
 ---
 
@@ -160,8 +188,35 @@ möglicherweise nicht den aktuellsten Stand ab.
 ### 8. Drittinhalte und Namensnennung
 
 Diese Arbeit nutzt und baut auf Materialien Dritter zu deren jeweiligen Bedingungen auf (siehe
-Abschnitte „Vorarbeiten und Grundlagen" und „Lizenz" in [`README.md`](README.md), inkl. der
-Attributionen zu INA Journey Onkologie und CraNE Joint Action WP6). Die CC-BY-4.0-Lizenz
-gewährt **keine** Marken- oder Empfehlungsrechte; Namen und Logos der TU Dresden, des BMFTR,
-von MiHUB und weiterer Beteiligter dürfen ohne gesonderte Erlaubnis nicht zur Andeutung einer
-Befürwortung verwendet werden.
+Abschnitte „Vorarbeiten und Grundlagen" und „Lizenz und Drittinhalte" in [`README.md`](README.md),
+inkl. der Attributionen zu INA Journey Onkologie und CraNE Joint Action WP6, sowie
+[`NOTICE.md`](NOTICE.md)).
+
+Die CC-BY-4.0-Lizenz gilt nur für die eigenen Inhalte der Autor:innen. Sie gilt **nicht** für
+
+- Codes und Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, ICD-O-3, ICF,
+  ATC, KDL, UCUM, in `docs/screening/` außerdem RadLex, NCI Thesaurus, DICOM,
+  openEHR-Archetypen, RadElement und EBM); für sie gelten die
+  Bedingungen der Rechteinhaber, für SNOMED CT zum Beispiel CC BY-ND 4.0 (Global Patient Set);
+- Titel, Überschriften und Bezeichnungen aus Leitlinien und anderen fremden Quellen, die als Teil
+  einer Fundstelle genannt sind; wörtliche Zitate aus fremden Quellen enthält der Katalog nicht
+  (seit 2026-12-21 durch Fundstellen ersetzt; ältere Fassungen in der Git-Historie enthalten sie
+  noch), die Rechte liegen bei den Herausgebern der Quellen;
+- Namen und Marken von Messinstrumenten und Organisationen.
+
+Wer den Katalog weiterverwendet, muss die Hinweise Dritter aus [`NOTICE.md`](NOTICE.md) mitgeben und
+weitere nötige Lizenzen selbst halten, zum Beispiel eine SNOMED-CT-Lizenz (in Deutschland die
+kostenfreie Affiliate-Lizenz über das National Release Center beim BfArM) für Inhalte über die hier
+enthaltenen Codes und englischen Vorzugsbezeichnungen hinaus, oder eine MedDRA-Subskription für
+MedDRA-Codes, die der Katalog nicht mehr enthält. Der Katalog enthält keine Fragebogentexte; für
+den Einsatz eines Instruments gelten die Bedingungen des Rechteinhabers, oft ist eine Erlaubnis
+nötig.
+
+Für einige Drittinhalte (KDL sowie die deutschen Ausgaben von ICD-O-3 und ICF) wird noch
+geklärt, auf welcher Grundlage die Codes mit ihren Anzeigetexten in diesem Repository veröffentlicht
+werden; für SNOMED CT steht der Abgleich mit der Datei des Global Patient Set selbst aus. Dieses Repository behauptet dafür keine Lizenz und keine
+Erlaubnis der Rechteinhaber; Einzelheiten je Rechteinhaber stehen in [`NOTICE.md`](NOTICE.md).
+
+Die CC-BY-4.0-Lizenz gewährt **keine** Marken- oder Empfehlungsrechte; Namen und Logos der
+TU Dresden, des BMFTR, von MiHUB und weiterer Beteiligter dürfen ohne gesonderte Erlaubnis nicht
+zur Andeutung einer Befürwortung verwendet werden.

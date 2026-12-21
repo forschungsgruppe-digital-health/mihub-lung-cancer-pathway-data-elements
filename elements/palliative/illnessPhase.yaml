@@ -1,51 +1,85 @@
 id: mihub.lung.palliative.illnessPhase.v0.1
 uuid: 0df5c457-d366-5c12-b0f4-73d61c24393b
+schema_version: '2.0'
 name: illnessPhase
 label_de: Krankheitsphase
-definition_de: 'Phase im Krankheitsverlauf gemäß Australian Palliative Care Phases: stabil, instabil,
-  verschlechternd, sterbend.'
+definition_de: 'Krankheitsphase im Sinne des australischen, für Deutschland adaptierten Palliative-Care-Phasen-Konzepts
+  (S3-LL Palliativmedizin Kap. 5.3, Tab. 6): klinisch bedeutsamer Zeitraum im Krankheitsverlauf von Patient:in
+  und betreuenden Angehörigen, der anzeigt, ob der Versorgungsplan angemessen ist oder geändert werden
+  muss – stabil, instabil, verschlechternd, sterbend (terminal).'
 phase: palliative
 tumor_entity:
 - NSCLC
 - SCLC
+category: versorgungskontext
 datatype: code
-cardinality: 1..1
+cardinality: 1..*
 value_set:
   binding_strength: example
   standard_binding_status: no-standard-found
-  notes: Krankheitsphasen-Konzept der Australian Palliative Care Phases (stable / unstable / deteriorating
-    / dying / bereaved), in der deutschen S3-LL Palliativ Kap. 5.3 + Tab. 6 übernommen. SNOMED CT International
-    hat keine entsprechenden Codes; die Australian SNOMED-CT-Edition pflegt eigene Codes (z. B. Stable
-    phase, Unstable phase) — Migration auf Australian-Edition oder Refset-Vorschlag in nachgelagerter
-    Iteration.
+  notes: Krankheitsphasen-Konzept der Australian Palliative Care Phases (Eagar et al. 2004), für Deutschland
+    adaptiert (Lehmann et al. 2021) und in der S3-LL Palliativmedizin 3.0 Kap. 5.3/Tab. 6 mit vier Phasen
+    übernommen (stabil, instabil, verschlechternd, sterbend); eine fünfte Phase 'bereaved' gehört nicht
+    zu den Krankheitsphasen in Tab. 6 (die Trauer der Angehörigen behandelt die Leitlinie gesondert in
+    Kap. 7.7). SNOMED CT International (MII TermServ, Stand 2026-10-14) enthält keine entsprechenden Konzepte.
+    Ob eine Australian SNOMED-CT-Edition eigene Phasen-Codes führt, ist nicht verifiziert (UNSICHER) –
+    Edition-/Refset-Prüfung in nachgelagerter Iteration.
   codings:
   - system: local-no-standard-binding
     code: stable
     display: stabil
+    role: value
   - system: local-no-standard-binding
     code: unstable
     display: instabil
+    role: value
   - system: local-no-standard-binding
     code: deteriorating
     display: verschlechternd
+    role: value
   - system: local-no-standard-binding
     code: dying
     display: sterbend (terminal)
+    role: value
   - system: kdl
     code: SD110105
-    display: Palliativmedizinische Komplexbehandlungsdokumentation
+    role: document-class
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.valueCodeableConcept (stable | unstable | deteriorating | dying)
+  notes: 'FHIR R4 (4.0.1). Kein Standard-Ziel: Die Krankheitsphase nach S3-LL Palliativmedizin kommt weder
+    in MII KDS (Onkologie 2026.0.3, PRO 2026.7.0, Basismodule 2026.0.1) noch in oBDS 3.1.0, ISiK 6.0.0,
+    KBV-Basisprofilen 1.10.0, KBV PIO Überleitungsbogen 1.0.0 oder mCODE STU4 vor. SNOMED CT International
+    20260701 enthält kein Konzept „phase of illness“ bzw. „palliative care phase“ (Textsuche ohne Treffer).
+    Code und Wertebereich bleiben projekt-lokal.'
+instruction_de: 'Phasen nach S3-LL Palliativmedizin 3.0, Kap. 5.3, Tab. 6: stabil = Probleme sind durch
+  den Behandlungsplan kontrolliert, keine neuen Probleme, Angehörige relativ stabil; instabil = der Plan
+  muss dringend geändert oder eine Notfallmaßnahme ergriffen werden, weil ein neues, unerwartetes Problem
+  auftritt oder ein bestehendes unerwartet rasch zunimmt; verschlechternd = zu erwartende, zunehmende
+  Probleme sind im Plan berücksichtigt und werden regelmäßig überprüft; sterbend = der Tod ist innerhalb
+  der nächsten Tage wahrscheinlich. Je Erhebung ein Eintrag mit Zeitpunkt.'
 care_process:
   trigger: bei jeder Visite
-  frequency_pattern: per-encounter (täglich in Sterbephase)
-  responsible_role: Palliativ-Team
+  frequency:
+    patterns:
+    - per-encounter
+    - scheduled
+    schedules:
+    - condition: Sterbephase
+      intervals:
+      - every: P1D
+  responsible_roles:
+  - palliative-team
 evidence:
   guideline_references:
-  - source: S3-LL Palliativmedizin
-    version: 3.01 (Konsultationsfassung 03/2026)
-    url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
-    section: Kap. 5.3 / Tab. 6 (Krankheitsphasen)
-    recommendation_grade: Statement
-    evidence_level: n/a
+  - source: s3-palliativmedizin-3.0
+    section: 'Kap. 5.3, Empf. 5.4 (modifiziert 2026: Krankheitsphase als Faktor der Komplexitätseinschätzung);
+      Tab. 6 Zeile 4 Krankheitsphase a) stabil – d) sterbend (terminal)'
+    recommendation_grade: EK
+    accessed: '2026-10-15'
+    locator: Kap. 5.3, Empf. 5.4 (S. 55) und Hintergrund; Tab. 6 Zeile 4 (S. 56)
 iso13972_metadata:
   type: evaluation
   keywords:
@@ -54,15 +88,103 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
   language:
   - de
-  - en
   license: CC-BY-4.0
 provenance:
-  created_by: MiHUB Konsortium AP8 — Datenelement-Erhebung
   reviewers: []
-  git_commit: ''
+  origin:
+    type: erstbefuellung-leitlinien
+    description: Erstbefüllung des Katalogs aus den Nachsorge-, Verlaufs- und Palliativ-Kapiteln der S3-LL
+      Lungenkarzinom, der S3-LL Palliativmedizin, Onkopedia NSCLC/SCLC und dem OCP Lung (Projektstart
+      AP8)
+    date: '2026-05-04'
+    reference: docs/audit-log.md §1–§2
+  history:
+  - version: 0.1.0
+    date: '2026-05-04'
+    changes:
+    - date: '2026-05-04'
+      change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
+    reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
+  - version: 0.1.1
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL
+        Palliativmedizin 3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen,
+        Mappings, Hinweise'
+    - date: '2026-11-25'
+      change: 'Abgleich: offener Punkt aus Reviewer-Kommentar der Nachsorge-WG (2026-06-12) ergänzt'
+    - date: '2026-11-28'
+      change: 'Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor)'
+    - date: '2026-12-03'
+      change: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03)
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Kardinalität 1..1 → 1..* (wiederholte Erhebung); Beschreibung der Phasen
+        als Ausfüllhilfe; Gegenrichtung der Beziehung ergänzt (generalizes dyingPhaseDiagnosed)'
+    - date: '2026-12-21'
+      change: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+        (Lizenz und Datenschutz, ohne inhaltliche Änderung)
+    - date: '2026-12-21'
+      change: 'Migration auf Schema 2.0 (nur Struktur, ohne inhaltliche Änderung): Rolle je Coding, Frequenz,
+        Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
+    - date: '2026-12-21'
+      change: 'Anzeigetexte von KDL, ICD-O-3 und ICF vorläufig entfernt, Codes unverändert (Lizenz: Klärung
+        mit DVMD und BfArM offen; ohne inhaltliche Änderung)'
+    reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §32;
+      docs/audit-log.md §33
+  verification:
+  - run: 2026-10-13-terminologie-verifikation
+    scope: value_set.codings
+    result: Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-10-14-zweitpruefung
+    scope: Referenzen, Codings, Definition, Prozessangaben
+    result: 4 Änderungen übernommen, 0 Vorschläge verworfen
+  - run: 2026-10-15-zweitpruefung
+    scope: standard_mappings
+    result: keine Änderung nötig
+  - run: 2026-10-15-audit-log-14-5
+    scope: value_set.codings
+    result: 4 LOCAL, 1 OK
+  - run: 2026-10-15-audit-log-14-8
+    scope: evidence.guideline_references
+    result: 1/1 Zitate gefunden
+  - run: 2026-11-25-audit-log-16-7
+    scope: issues
+    result: 1 Änderung(en) übernommen
+  - run: 2026-11-28-06a-mappings-palliativ
+    scope: standard_mappings
+    result: 1 ergänzt
+  - run: 2026-12-20-audit-log-21
+    scope: cardinality, instruction_de, issues, related_elements
+    result: Kardinalität an die wiederholte Erhebung angeglichen, Beschreibung der Phasen als Ausfüllhilfe;
+      Gegenrichtung ergänzt
+issues:
+- id: I1
+  type: terminology
+  status: open
+  text: 'KDL SD110105 (Dokumentklasse) ist kein Phasenwert (datatype code 1..*: stable/unstable/deteriorating/dying),
+    steht aber als valueSet.coding im Wertebereich. Katalogweite Entscheidung zur Rolle der KDL-Codings
+    bei code-Elementen nötig (siehe complexityLevel).'
+- id: I2
+  type: scope
+  status: open
+  text: 'Reviewer-Kommentar der Nachsorge-WG (Word-Fassung der Phasen-Übersicht, 2026-06-12; von der WG
+    in die Erhebungsmappe übernommen, docs/reviews/2026-10-13-erhebungen.md#wg-de-047; docs/audit-log.md
+    §16.7) zur Phase Palliativversorgung („Datenerhebung vs. Respekt vor dem Sterbenden“) betrifft auch
+    dieses Element: frequency_pattern sieht in der Sterbephase eine tägliche Erfassung vor. „Täglich in
+    Sterbephase“ meint laut GLOSSARY.md §11 die i. d. R. tägliche Überprüfung des Betreuungsplans (S3-LL
+    Palliativmedizin 3.0, Tab. 6 d; Zitat in dyingPhaseDiagnosed), nicht die tägliche Dokumentation des
+    Phasenwerts; das Zitat dieses Elements (Kap. 5.3, Tab. 6) nennt keine Frequenz. Zu entscheiden: tägliche
+    Dokumentation beibehalten oder ab dyingPhaseDiagnosed = true nur Phasenänderungen dokumentieren (dyingPhaseDiagnosed:
+    Re-Evaluation spätestens nach 72 h); gemeinsam mit dem Minimaldatensatz Sterbephase (offener Punkt
+    in dyingPhaseDiagnosed) entscheiden.'
+related_elements:
+- relation: generalizes
+  target: mihub.lung.palliative.dyingPhaseDiagnosed.v0.1
