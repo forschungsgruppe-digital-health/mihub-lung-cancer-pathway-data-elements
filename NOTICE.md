@@ -3,8 +3,9 @@
 Lungenkrebs-Datenelemente – MiHUB (Datenelement-Katalog)\
 Forschungsgruppe Digital Health (FGDH), Technische Universität Dresden (2026)
 
-> **Stand: 2026-12-20.** Überarbeitet nach der Lizenzprüfung vom 2026-12-20
-> ([`docs/reviews/2026-12-20-lizenzpruefung.md`](docs/reviews/2026-12-20-lizenzpruefung.md)). Die
+> **Stand: 2026-12-21.** Überarbeitet nach der Lizenzprüfung vom 2026-12-20
+> ([`docs/reviews/2026-12-20-lizenzpruefung.md`](docs/reviews/2026-12-20-lizenzpruefung.md)) und
+> der dritten Gesamtprüfung vom 2026-12-21 (`docs/audit-log.md` §23). Die
 > Quellen wurden am 2026-11-28 gelesen und am 2026-12-20 erneut geprüft, soweit nichts anderes
 > dabeisteht.
 > **Entwurf:** KI-gestützt zusammengestellt (siehe [`AI_USAGE.md`](AI_USAGE.md)), noch nicht
@@ -14,10 +15,12 @@ Forschungsgruppe Digital Health (FGDH), Technische Universität Dresden (2026)
 
 ## Eigene Inhalte
 
-- Inhalte (YAML-Datenelemente, Markdown-Dokumentation, Glossar, Catalog):
-  CC BY 4.0, Text in [`LICENSE`](LICENSE).
+- Inhalte (YAML-Datenelemente, Markdown-Dokumentation, Glossar, Catalog, Schema, Vorlagen, Agent
+  Skills unter `skills/`): CC BY 4.0, Text in [`LICENSE`](LICENSE).
 - Skripte (`scripts/*.py`): Apache License 2.0, Text in
-  [`LICENSE-APACHE-2.0.txt`](LICENSE-APACHE-2.0.txt).
+  [`LICENSE-APACHE-2.0.txt`](LICENSE-APACHE-2.0.txt). Die SNOMED-CT-Codes mit Bezeichnung in
+  `scripts/_elicitation.py` (Beispielwerte der Erhebungsmappe) stehen nicht unter Apache 2.0,
+  sondern unter den Bedingungen in Abschnitt 1.
 - Zuordnung je Ordner und Namensnennung: Abschnitt „Lizenz und Drittinhalte“ in
   [`README.md`](README.md).
 
@@ -29,8 +32,8 @@ Codesystem: [`catalog/statistics.md`](catalog/statistics.md).
 
 Betroffen sind die Einträge in `value_set.codings[]` der Datenelemente, die daraus erzeugten
 Sichten in `catalog/` und `docs/phases-overview.md` sowie Codes mit Bezeichnung in Hinweis-,
-Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `GLOSSARY.md`) und in den
-Excel-Mappen.
+Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs/audit-log.md`,
+`GLOSSARY.md`, `scripts/_elicitation.py`) und in den Excel-Mappen.
 
 ### SNOMED CT
 
@@ -41,7 +44,8 @@ Excel-Mappen.
 - **Im Katalog:** Identifier und englische Vorzugsbezeichnungen einzelner Konzepte der International
   Edition, unverändert. Stand: SNOMED CT International Edition 2026-07-01; zusätzlich geprüft gegen
   die Germany Edition 2026-11-15. Die am 2026-12-20 ergänzten Codes 767659008 und 719509001 sind gegen
-  die International Edition 2026-12-01 geprüft. Keine deutschen Bezeichnungen, keine Hierarchien,
+  die International Edition 2026-12-01 geprüft, der Beispielcode 1406968007 im Glossar (irAE) gegen
+  die International Edition 2026-09-01 (tx.fhir.de). Keine deutschen Bezeichnungen, keine Hierarchien,
   keine Synonyme.
 - **Grundlage der Veröffentlichung:** das SNOMED CT Global Patient Set (GPS). Pflichtvermerk:
 
@@ -94,7 +98,8 @@ Excel-Mappen.
 - **Im Katalog:** LOINC-Codes mit dem Long Common Name, unverändert. Stand: LOINC 2.83
   (veröffentlicht 2026-08-19). Seit 2026-12-20 geben auch die erzeugten Sichten (`catalog/`,
   `docs/phases-overview.md`) und die Hinweis-, Mapping- und Prüftexte der Elemente zu jedem LOINC-Code
-  den Long Common Name an.
+  den Long Common Name an; seit 2026-12-21 auch `docs/audit-log.md` und das Screening-Prüfprotokoll
+  (dort bei LOINC-Parts der Part-Name).
 - **Bedingungen für die Weiterverwendung:** kostenfrei nach der LOINC-Lizenz. Der Hinweis oben
   muss auf der Seite stehen, von der das Material heruntergeladen wird. Jede entnommene Angabe muss
   den LOINC-Code tragen und einen LOINC-Namen enthalten („include the corresponding LOINC display
@@ -354,7 +359,10 @@ Excel-Mappen.
 ### RadLex, NCI Thesaurus und DICOM (nur `docs/screening/`)
 
 Diese drei Systeme kommen bisher nur in den Entwürfen und der Erhebungsmappe der Phase `screening`
-vor, nicht in `elements/`. Die Anzeigetexte dort sind noch nicht gegen die Quellen verglichen.
+vor, nicht in `elements/`. Die Anzeigetexte sind am 2026-12-21 verglichen und stimmen: 13 RadLex-RIDs
+(12 mit tx.fhir.org, RadLex 4.1.0; RID50142 „incidental imaging finding“ mit dem RadLex Term
+Browser, Version 4.4, Name seit 4.0 so), 2 NCIt-Codes mit den NCI EVS und 23 DICOM-Codes mit
+tx.fhir.org.
 
 - **RadLex®:** © The Radiological Society of North America (RSNA). Genutzt nach der RadLex License,
   Version 2.1 (2025-01-06):
@@ -387,8 +395,15 @@ oben (tx.fhir.de: https://tx.fhir.de/de/terms ; MII TermServ: https://mii-termse
 
 - **Rechteinhaber:** Health Level Seven International (HL7).
 - **Vermerk:** HL7® und FHIR® sind eingetragene Marken von Health Level Seven International.
-- **Im Katalog:** nur Adressen und Pfade von FHIR-Ressourcen, Profilen und ValueSets, keine
-  kopierten Inhalte.
+- **Im Katalog:** Adressen und Pfade von FHIR-Ressourcen, Profilen und ValueSets. In den
+  Screening-Entwürfen und der Screening-Mappe außerdem einzelne Codes mit Anzeigetext aus HL7
+  Terminology (THO), z. B. `v3-ParticipationMode`, `v3-ActReason`, `consentscope`. Vermerk der
+  Codesysteme: „This material derives from the HL7 Terminology THO. THO is copyright ©1989+ Health
+  Level Seven International and is made available under the CC0 designation.“
+  (https://terminology.hl7.org/license.html, gelesen 2026-12-21 über tx.fhir.org).
+- **MII-Consent-Codes:** Die Screening-Entwürfe nennen Codes des CodeSystems
+  `urn:oid:2.16.840.1.113883.3.1937.777.24.5.3` (MII Kerndatensatz Modul Consent, MII Task Force
+  Consent Umsetzung). Im FHIR-Paket 2026.0.0 ist keine Lizenz angegeben (geprüft 2026-12-21).
 - **Bedingungen für die Weiterverwendung:** Die FHIR-Spezifikation steht unter CC0 („No Rights
   Reserved“). Die Nutzung von SNOMED CT ist davon nicht gedeckt.
 - **Quelle (gelesen 2026-11-28):** https://www.hl7.org/fhir/R4/license.html
@@ -397,10 +412,16 @@ oben (tx.fhir.de: https://tx.fhir.de/de/terms ; MII TermServ: https://mii-termse
 
 Die Texte in `evidence.guideline_references[].quote` (in `elements/` und in den Entwürfen unter
 `docs/reviews/` und `docs/screening/entwuerfe/`) und die gleichlautenden Stellen in den Berichten,
-im Screening-Dossier und in `docs/screening/quellen.json` stammen überwiegend aus fremden Quellen. Dieses Repository führt sie als Zitate
+im Screening-Dossier und in `docs/screening/quellen.json` stammen überwiegend aus fremden Quellen. In der
+Quellen-Extraktion `docs/reviews/2026-12-03-quellen-extraktion/` stehen seit 2026-12-21 nur noch
+Fundstellen; wörtlich sind dort nur Gesetze und Verordnungen (§ 5 UrhG) und die eigenen
+Erhebungen geblieben. Dieses Repository führt sie als Zitate
 nach § 51 UrhG. Ob diese Einordnung trägt, ist noch nicht juristisch geprüft. Die Zitate aus
 fremden Quellen sind **nicht** von der CC-BY-4.0-Lizenz dieses Repositorys erfasst.
-Quelle, Version, Abschnitt, Fundstelle und Abrufdatum stehen bei jedem Zitat. Auslassungen sind
+Quelle, Version, Abschnitt, Fundstelle und Abrufdatum stehen bei jedem Zitat in den Elementen und
+Entwürfen. Im Screening-Prüfprotokoll (`docs/screening/pruefprotokoll.json`) stehen bei jedem
+Zitat Quelle und Abschnitt; Version, Adresse und Abrufdatum der Quelle stehen in
+`docs/screening/quellen.json`. Auslassungen sind
 mit „…“ gekennzeichnet. Die Rechte liegen bei den Herausgebern. Wer die Zitate weitergibt,
 braucht einen eigenen Zitatzweck oder die Erlaubnis des Herausgebers. Dieses Repository beruft
 sich auf keine Erlaubnis der Herausgeber; ob sie zusätzlich eingeholt wird, ist in Klärung.
@@ -425,7 +446,7 @@ sich auf keine Erlaubnis der Herausgeber; ob sie zusätzlich eingeholt wird, ist
 | Nur in `docs/screening/`: ERS/ESTS/ESTRO/ESR/ESTI/EFOMP-Statement, ESTI-Empfehlungen 2026 | Autor:innen; European Journal of Cardio-Thoracic Surgery, European Radiology | Lizenz der Artikel nicht geprüft (Abruf über PubMed Central) |
 | Nur in `docs/screening/`: NHS England Lung Cancer Screening Programme | NHS England | Open Government Licence v3.0, laut Nutzungsbedingungen von NHS England (gelesen 2026-12-20). Vermerk: Contains public sector information licensed under the Open Government Licence v3.0. |
 | Nur in `docs/screening/`: Ratsempfehlung 2022/C 473/01 | Rat der Europäischen Union (EUR-Lex) | Weiterverwendung von EU-Dokumenten mit Quellenangabe erlaubt (Beschluss 2011/833/EU); nicht im Einzelnen geprüft |
-| LuKrFrühErkV, StrlSchG, StrlSchV, SGB V (nur `docs/screening/`) | Bund | amtliche Werke nach § 5 Abs. 1 UrhG, kein Urheberrechtsschutz |
+| LuKrFrühErkV, StrlSchG, StrlSchV, SGB V, SGB VII, BKRG, BGB (`docs/screening/`, Quellen-Extraktion); Sächsisches Krebsregistergesetz (Quellen-Extraktion) | Bund; Freistaat Sachsen | amtliche Werke nach § 5 Abs. 1 UrhG, kein Urheberrechtsschutz |
 | BPMN-Modell und Quellenlisten des Pfad-Repositorys (nur `docs/screening/`) | Forschungsgruppe Digital Health, TU Dresden | eigenes Projekt |
 | Expert:innen-Erhebung MiHUB | Beitragende der Erhebung | eigene Projektinhalte, keine fremde Quelle; Beiträge erfolgen laut `templates/README.md` unter CC BY 4.0. Ob die Zustimmung der Beitragenden dokumentiert ist, wurde nicht geprüft |
 
@@ -485,8 +506,10 @@ Quellen (gelesen 2026-11-28):
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md): angepasst aus dem Contributor Covenant,
   Version 2.1 (https://www.contributor-covenant.org/version/2/1/code_of_conduct.html). Eine
   Lizenzangabe für den Text der Vorlage wurde auf der Seite zu Version 2.1 nicht gefunden (Stand
-  2026-11-28). Die Datei ist deshalb von der CC-BY-4.0-Zuordnung der Markdown-Dateien
-  ausgenommen, bis das geklärt ist.
+  2026-11-28). Das Repository des Herausgebers (https://github.com/EthicalSource/contributor_covenant)
+  steht unter der Hippocratic License 3.0 (`LICENSE.md`, gelesen 2026-12-21); ob sie den Text von
+  Version 2.1 erfasst, ist offen. Die Datei ist deshalb von der CC-BY-4.0-Zuordnung der
+  Markdown-Dateien ausgenommen, bis das geklärt ist.
 - INA Fachanwender Journey Onkologie (gematik) und CraNE Joint Action WP6: siehe Abschnitt
   „Verwandte MiHUB-Artefakte“ in [`README.md`](README.md).
 - Profile und Spezifikationen (MII-Kerndatensatz, mCODE, gematik, KBV, oBDS und andere): Der

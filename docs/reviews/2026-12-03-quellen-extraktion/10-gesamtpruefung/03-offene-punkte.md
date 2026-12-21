@@ -676,7 +676,7 @@ Vier Themen. Innerhalb eines Themas stehen abhängige Punkte hintereinander. Wic
 - **Elemente:** `goalOfCare`, `artificialNutritionHydration`, Kopie `treatmentDecisionDocumentation`.
 - **Frage:** Sollen die Teilangaben den Hinweis zu Einwilligung und Zugriff erhalten, obwohl die Kandidaten nicht als sensibel markiert sind?
 - **Optionen:** a) Hinweis in `goalOfCare` und `artificialNutritionHydration`, ohne „als sensibel markiert“; b) ohne Hinweis.
-- **Empfehlung:** a). Wortlaut: „Schutzbedürftige Angabe als Teilangabe von treatmentDecisionDocumentation (Kandidat nicht als sensibel markiert; Schutz wie beim Sammelelement): Einwilligung und Zugriffsregeln (Rechte- und Consent-Konzept) vor der Nutzung festlegen; die Auswertung von QI 9 darf dadurch nicht verhindert werden.“
+- **Empfehlung:** a). Wortlaut: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Begründung:** Beide Entwürfe sind Teilangaben von `treatmentDecisionDocumentation` und halten Inhalte der Sterbephase fest, die `docs/methodology.md` als sensibel nennt; der Satz der Kopie („als sensibel markiert“) stimmt für sie nicht.
 
 #### D69 – Späterer Verzicht auf tumorspezifische Therapie (`reasonForNoAnticancerTreatment-spaeterer-verzicht`)

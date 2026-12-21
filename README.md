@@ -268,8 +268,8 @@ Das Repository folgt etablierten Mustern der klinischen Modellierung:
 | Repository / Quelle | Bezug |
 | --- | --- |
 | [`mihub-lung-cancer-pathway`](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway) | BPMN-Modell der übergreifenden Patient Journey (AP3) — strukturelle Klammer dieses Repositorys |
-| [INA Arbeitskreis Fachanwender Journey Onkologie (gematik)](https://www.ina.gematik.de/community-hub/vernetzen-mitwirken/arbeitskreise/fachanwender-journey-onkologie) | Vorarbeit zu Datenflüssen und Schnittstellen entlang der onkologischen Versorgung (CC-Lizenz) |
-| [CraNE Joint Action WP6](https://crane4health.eu/wp6-organization-of-comprehensive-high-quality-cancer-care-in-comprehensive-cancer-care-networks-cccns/) | EU-Standard für Lungenkrebsversorgung in Comprehensive Cancer Care Networks (EU4Health, CC BY 4.0) |
+| [INA Arbeitskreis Fachanwender Journey Onkologie (gematik)](https://www.ina.gematik.de/community-hub/vernetzen-mitwirken/arbeitskreise/fachanwender-journey-onkologie) | Vorarbeit zu Datenflüssen und Schnittstellen entlang der onkologischen Versorgung. Nur genannt und verlinkt; dieses Repository übernimmt keine Inhalte daraus. Die BPMNs der Teiljourneys dürfen laut der verlinkten Seite unter Creative Commons mit Namensnennung („Interop Council“) und unter gleichen Bedingungen weitergegeben werden (Version dort nicht angegeben; gelesen 2026-12-21). |
+| [CraNE Joint Action WP6](https://crane4health.eu/wp6-organization-of-comprehensive-high-quality-cancer-care-in-comprehensive-cancer-care-networks-cccns/) | EU-Standard für Lungenkrebsversorgung in Comprehensive Cancer Care Networks (EU4Health). Nur genannt und verlinkt; dieses Repository übernimmt keine Inhalte daraus. Eine Lizenzangabe steht auf der verlinkten Seite nicht (gelesen 2026-12-21). |
 
 > **Attribution INA:** Interop Council / INA – Interoperabilitäts-Navigator der gematik (2023). Fachanwender Journey Onkologie.
 >
@@ -294,8 +294,9 @@ Die eigenen Inhalte dieses Repositorys stehen unter zwei abgestimmten Lizenzen. 
 | `schemas/` | CC BY 4.0 (Entscheidung der Maintainer:in, 2026-12-20) |
 | `templates/` (Erhebungsmappe und Anleitung) | CC BY 4.0 (Entscheidung der Maintainer:in, 2026-12-20); Beiträge, die mit der Mappe eingehen, ebenfalls unter CC BY 4.0 |
 | `scripts/` | Apache 2.0 (Kopfzeile `SPDX-License-Identifier: Apache-2.0` in jeder Datei) |
+| `skills/` (Agent Skills, `SKILL.md`) | CC BY 4.0 (Entscheidung der Maintainer:in, 2026-12-21) |
 
-Noch nicht festgelegt (Entscheidung der Maintainer:in offen): Für `skills/`, `.github/`, `CITATION.cff`, die Konfigurationsdateien im Wurzelverzeichnis und die Ausgabe von `scripts/build-fhir-logical-models.py` (Ordner `derived/`, nicht eingecheckt) gibt es noch keine ausdrückliche Zuordnung. Das Python-Skript `.github/scripts/validate-agent-skills.py` trägt wie die Skripte unter `scripts/` die Kopfzeile `SPDX-License-Identifier: Apache-2.0`.
+Noch nicht festgelegt (Entscheidung der Maintainer:in offen): Für `.github/`, `CITATION.cff`, die Konfigurationsdateien im Wurzelverzeichnis und die Ausgabe von `scripts/build-fhir-logical-models.py` (Ordner `derived/`, nicht eingecheckt) gibt es noch keine ausdrückliche Zuordnung. Das Python-Skript `.github/scripts/validate-agent-skills.py` trägt wie die Skripte unter `scripts/` die Kopfzeile `SPDX-License-Identifier: Apache-2.0`.
 
 [![CC BY 4.0](https://licensebuttons.net/l/by/4.0/88x31.png)](https://creativecommons.org/licenses/by/4.0/)
 
@@ -308,7 +309,7 @@ Der Katalog nennt Codes fremder Terminologien mit ihren Anzeigetexten und belegt
 Nicht unter CC BY 4.0 stehen:
 
 - **Codes und Anzeigetexte fremder Terminologien:** Einträge in `value_set.codings[]` mit einem anderen `system` als `local-no-standard-binding`, außerdem Codes und Bezeichnungen fremder Terminologien in Hinweis-, Mapping- und Prüftexten (auch in `catalog/`, `docs/` und `GLOSSARY.md`).
-- **Wörtliche Zitate aus Leitlinien und anderen fremden Quellen:** die Texte in `evidence.guideline_references[].quote`, soweit sie aus fremden Quellen stammen, und gleichlautende Stellen in `docs/reviews/`. Das Repository führt sie als Zitate nach § 51 UrhG mit Quellenangabe; diese Einordnung ist noch nicht juristisch geprüft. Die Zitate sind **nicht** von CC BY 4.0 erfasst. Die Rechte bleiben bei den Herausgebern der Quellen. Wer die Zitate weitergibt, braucht einen eigenen Zitatzweck oder die Erlaubnis des Herausgebers. Für Zitate aus Quellen, die selbst unter CC BY 4.0 stehen, gilt die Lizenz der Quelle (in `NOTICE.md` genannt).
+- **Wörtliche Zitate aus Leitlinien und anderen fremden Quellen:** die Texte in `evidence.guideline_references[].quote`, soweit sie aus fremden Quellen stammen, und gleichlautende Stellen in `docs/reviews/` und `docs/screening/`. Die Quellen-Extraktion unter `docs/reviews/2026-12-03-quellen-extraktion/` enthält seit 2026-12-21 nur noch Fundstellen; wörtlich stehen dort nur Gesetze und Verordnungen (§ 5 UrhG) und die eigenen Erhebungen. Das Repository führt sie als Zitate nach § 51 UrhG mit Quellenangabe; diese Einordnung ist noch nicht juristisch geprüft. Die Zitate sind **nicht** von CC BY 4.0 erfasst. Die Rechte bleiben bei den Herausgebern der Quellen. Wer die Zitate weitergibt, braucht einen eigenen Zitatzweck oder die Erlaubnis des Herausgebers. Für Zitate aus Quellen, die selbst unter CC BY 4.0 stehen, gilt die Lizenz der Quelle (in `NOTICE.md` genannt).
 - **Namen und Marken** von Messinstrumenten und Organisationen sowie Logos.
 
 | Terminologie | Rechteinhaber | Was für die Weiterverwendung gilt |
@@ -330,11 +331,11 @@ LOINC-Hinweis (Wortlaut von Regenstrief vorgeschrieben):
 
 SNOMED-CT-Vermerk (Global Patient Set, CC BY-ND 4.0):
 
-> Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus dem SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons Attribution-NoDerivatives 4.0 International (https://creativecommons.org/licenses/by-nd/4.0/). Quelle: https://www.snomed.org/gps. SNOMED CT is © and ® SNOMED International. SNOMED CT® was originally created by the College of American Pathologists. Diese Einträge stehen nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt weitergegeben werden.
+> Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus dem SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0, https://creativecommons.org/licenses/by-nd/4.0/). Quelle: https://www.snomed.org/gps. Es gilt der Gewährleistungs- und Haftungsausschluss dieser Lizenz. SNOMED CT is © and ® SNOMED International. SNOMED CT® was originally created by the College of American Pathologists. Diese Einträge stehen nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt weitergegeben werden. SNOMED International hat diesen Katalog weder geprüft noch empfohlen.
 
 Weitere Vermerke: HL7® und FHIR® sind eingetragene Marken von Health Level Seven International. RadLex® ist eine Marke der RSNA, NCI Thesaurus™ des National Cancer Institute, DICOM® der NEMA.
 
-Enthaltene Stände: SNOMED CT International Edition 2026-07-01 (zusätzlich geprüft gegen die Germany Edition 2026-11-15; die am 2026-12-20 ergänzten Codes 767659008 und 719509001 gegen die International Edition 2026-12-01), LOINC 2.83, ICD-10-GM, OPS und ATC 2026. KDL 2026.0.0. Für ICD-O-3 und ICF nennt der Katalog keinen Ausgabestand.
+Enthaltene Stände: SNOMED CT International Edition 2026-07-01 (zusätzlich geprüft gegen die Germany Edition 2026-11-15; die am 2026-12-20 ergänzten Codes 767659008 und 719509001 gegen die International Edition 2026-12-01, der Glossar-Beispielcode 1406968007 gegen die International Edition 2026-09-01), LOINC 2.83, ICD-10-GM, OPS und ATC 2026. KDL 2026.0.0. Für ICD-O-3 und ICF nennt der Katalog keinen Ausgabestand.
 
 **In Klärung (Stand 2026-12-20, Lizenzprüfung [`docs/reviews/2026-12-20-lizenzpruefung.md`](docs/reviews/2026-12-20-lizenzpruefung.md)):** Für ATC ist offen, ob die Genehmigungspflicht der amtlichen deutschen Fassung auch einzelne Codes mit Wirkstoffnamen erfasst; für KDL gibt es keine veröffentlichten Nutzungsbedingungen. Für ICD-O-3 und ICF ist offen, ob der Hinweis auf die Verwendung in Deutschland bei weltweitem Abruf genügt und ob akademische Einrichtungen eine Genehmigung des BfArM brauchen. Für SNOMED CT steht der Abgleich mit der GPS-Datei selbst aus. Dieses Repository behauptet für diese Punkte keine Erlaubnis der Rechteinhaber. Einzelheiten je Rechteinhaber: [`NOTICE.md`](./NOTICE.md).
 

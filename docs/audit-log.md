@@ -1062,7 +1062,7 @@ Bilanz: Codings 437 → 434 (`catalog/statistics.md`).
 2. Anfragen an Rechteinhaber: AOK-Bundesverband/WIdO (ATC), DVMD (KDL), BfArM (ICD-O-3, ICF: weltweiter Abruf, Genehmigung für akademische Einrichtungen). Nur durch die Maintainer:in.
 3. ~~LOINC-Namen und Dritthinweise in `docs/reviews/` und `docs/screening/`~~ erledigt 2026-12-20, siehe §21.6.
 4. ~~Screening-Erhebungsmappe: Hinweis auf Drittinhalte und LOINC-Vermerk~~ erledigt 2026-12-20, siehe §21.6.
-5. RadLex: ~~Link oder Kopie der Lizenz~~ Kopie beigelegt 2026-12-20 (§21.8). Offen: Anzeigetexte von RadLex, NCIt und DICOM in den Entwürfen gegen die Quellen prüfen; EBM, RadElement und openEHR nicht geprüft.
+5. RadLex: ~~Link oder Kopie der Lizenz~~ Kopie beigelegt 2026-12-20 (§21.8). ~~Anzeigetexte von RadLex, NCIt und DICOM in den Entwürfen gegen die Quellen prüfen~~ erledigt 2026-12-21, siehe §23. Offen: EBM, RadElement und openEHR nicht geprüft.
 6. Veröffentlichte Stände (`main`, `v0.1.0-rc.1`, `-rc.2`, Zenodo): Text „Drittinhalte“ in die Zenodo-Beschreibungen und GitHub-Release-Notizen übernehmen, Zugang zu den Dateien von rc.1/rc.2 sperren; korrigierter Stand mit dem nächsten Release. Git-Historie nicht umschreiben. Schritte jetzt in der Release-Checkliste `docs/releases/v0.2.0-rc.1.md` Nr. 4–8 (§21.8). Nur durch die Maintainer:in.
 7. ~~Glossar, inhaltlich: 4 SNOMED-CT-Codes, 7 LOINC-Codes mit ungültiger Prüfziffer, 2 LOINC-Codes mit falscher Bedeutung~~ erledigt 2026-12-20, siehe §21.7.
 8. ~~`AI_USAGE.md`: diesen Lauf nachtragen~~ erledigt 2026-12-20, siehe §22.
@@ -1121,7 +1121,7 @@ Nachprüfung, in Ordnung befunden (Auszug): keine MedDRA-Codes im heutigen Baum;
 
 Offen (nur Maintainer:in, Justiziariat oder Rechteinhaber):
 
-1. Umfang der Leitlinienzitate: 1 306 Zitate mit zusammen rund 77 800 Zeichen aus der S3-LL Lungenkarzinom, deren Rechtevermerk jede Vervielfältigung an die Zustimmung der OL-Redaktion bindet. Ob § 51 UrhG das trägt, juristisch prüfen oder die Erlaubnis einholen; hilfsweise kürzen.
+1. Umfang der Leitlinienzitate (Stand 2026-12-21: aus der Quellen-Extraktion entfernt, siehe §23; offen für `elements/`, Berichte und `docs/screening/`): 1 306 Zitate mit zusammen rund 77 800 Zeichen aus der S3-LL Lungenkarzinom, deren Rechtevermerk jede Vervielfältigung an die Zustimmung der OL-Redaktion bindet. Ob § 51 UrhG das trägt, juristisch prüfen oder die Erlaubnis einholen; hilfsweise kürzen.
 2. ICD-O-3 und ICF bei weltweitem Abruf (BfArM), ATC (WIdO), KDL (DVMD), SNOMED International zum öffentlichen Archiv: Anfragen wie §21.5 Nr. 2.
 3. ~~LOINC-Antwortcodes ohne Antworttext in `smokingStatus`, `functionalStatus`, `treatmentStatus` und `recistResponse`~~ erledigt 2026-12-20, siehe §21.9.
 4. Bedingungen der Herausgeber in NOTICE §2, die als „nicht geprüft“ markiert sind (u. a. ACR, Thieme, KBV, DKG, Fachartikel).
@@ -1152,3 +1152,77 @@ Freigabe der Maintainer:in (Chat, 2026-12-20, Antwort „Ja“ auf die Frage, di
 
 Danach tragen alle LOINC-Antwortcodes und -listen in `elements/` ihren Antworttext. Prüfungen: `validate.py` 112/112 OK; `build-catalog.py --check`: alle 8 Sichten aktuell.
 
+## 23 Dritte Gesamtprüfung der Lizenzen (2026-12-21)
+
+**Auftrag der Maintainer:in (Chat, 2026-12-21):** „Prüfe nochmals das komplette Repo nach Lizenzproblemen.“ Unabhängige, nur lesende Prüfung aller 545 eingecheckten Dateien durch einen allgemeinen Sub-Agenten (Claude Code, Opus 5.5). Er hat alle LOINC- und SNOMED-artigen Codes per `$lookup` an tx.fhir.org geprüft, die deutschen Klassifikationen an tx.fhir.de, dazu die Primärquellen Contributor-Covenant-Repository, NCI-EVS-Nutzungsbedingungen und RadLex-Lizenz. Die Befunde habe ich gegengeprüft. Freigabe der Maintainer:in per Rückfrage am 2026-12-21: alle vorgeschlagenen Korrekturen, `skills/` unter CC BY 4.0.
+
+### 23.1 Änderungen
+
+| Element-ID / Ort | Änderungstyp | Quelle | Begründung |
+| --- | --- | --- | --- |
+| `docs/reviews/2026-12-03-quellen-extraktion/` (JSON, 184 Entwürfe, Berichte) | 2 072 Zitate aus den JSON-Dateien und Entwürfen und 718 Zitatstellen aus den Berichten entfernt; Fundstellen bleiben; Hinweis in der README des Ordners | S3-LL Lungenkarzinom Kap. 1.5/1.7; Onkopedia-Nutzungsbedingungen | Sammlung von rund 13 000 Wörtern Leitlinientext ohne eigenen Zitatzweck; wörtlich bleiben nur Gesetze und Verordnungen (§ 5 UrhG) und die eigenen Erhebungen |
+| `mihub.lung.followup.curativeTreatmentModality.v0.1` | Zitat einer Zeile aus Onkopedia Tab. 12 auf den Satz aus dem Text gekürzt, Tabellenzeilen als Fundstelle (`section`); Vermerk im Versionsverlauf; keine Versionsänderung | Onkopedia NSCLC, Stand April 2025, Kap. 8.1 | Onkopedia erlaubt Kopien nur zum privaten Gebrauch |
+| `mihub.lung.followup.physicalExaminationFinding.v0.1` | offener Punkt: 282332003 mit der SNOMED-Vorzugsbezeichnung statt der eigenen deutschen Umschreibung; Vermerk im Versionsverlauf | tx.fhir.org (SNOMED CT INT) | GPS deckt nur unveränderte englische Bezeichnungen |
+| `NOTICE.md` | Stand; `skills/`, Schema, Vorlagen bei den eigenen Inhalten; SNOMED-Codes in `scripts/_elicitation.py`; `docs/audit-log.md` und `scripts/_elicitation.py` unter „Betroffen“; LOINC-Geltungsbereich; Edition des Glossar-Codes 1406968007; HL7-THO-Vermerk (CC0) und MII-Consent-Codes; Ergebnis des Vergleichs RadLex/NCIt/DICOM; Zitat-Absatz (Extraktion, Prüfprotokoll); Gesetzeszeile (SGB VII, BKRG, BGB, SächsKRegG); Code of Conduct (Hippocratic License 3.0 im Upstream-Repository) | tx.fhir.org; FHIR-Paket MII Consent 2026.0.0; github.com/EthicalSource/contributor_covenant | Befunde 3, 4, 5, 6, 10, 12, 14, 15, 17 |
+| `README.md` | SNOMED-Vermerk wortgleich mit NOTICE; INA und CraNE: nur verlinkt, Lizenzangaben laut den Seiten; `skills/` CC BY 4.0; Zitate auch in `docs/screening/`, Extraktion nur Fundstellen; Edition 1406968007 | ina.gematik.de, crane4health.eu (gelesen 2026-12-21) | Befunde 8, 9, 13 |
+| `CODE_OF_CONDUCT.md` | Hinweis korrigiert: Datei nicht unter CC BY 4.0, Lizenzlage der Vorlage offen | wie oben | Befund 5 |
+| `scripts/build-catalog.py`, `catalog/data-dictionary.md`, `catalog/statistics.md`, `catalog/README.md`, `docs/phases-overview.md` | SNOMED-GPS-Vermerk als Konstante `SNOMED_GPS_NOTE` in allen Markdown-Sichten | SNOMED GPS | Befund 13 |
+| `scripts/build-elicitation-workbook.py`, `templates/datenelement-erhebung.xlsx`, `docs/screening/datenelement-erhebung-screening.xlsx` | Blatt „Anleitung“: SNOMED-GPS-Vermerk; Screening-Mappe zusätzlich RadLex-Vermerk mit Hinweis, beim Versand die Lizenz beizulegen | SNOMED GPS; RadLex License 2.1 §3(a) | Befund 7 |
+| `GLOSSARY.md` | Drittinhalte-, LOINC- und SNOMED-GPS-Vermerk im Kopf | LOINC-Lizenz; SNOMED GPS | Befund 13 |
+| `.github/ISSUE_TEMPLATE/change-data-element.yml`, `.github/PULL_REQUEST_TEMPLATE.md` | Bestätigung der Lizenz eingehender Beiträge | CC BY 4.0 | Befund 16 |
+| `docs/screening/pruefprotokoll.json`, `docs/screening/entwuerfe/noduleMalignancyProbability.yaml` | LOINC-Namen bzw. Part-Namen zu 42349-1, 44697-1, 63924-5, 64004-5, LP248771-0, LP405112-6, LP416790-6, LP416850-8, 101444-8; SNOMED 1217294009 mit Vorzugsbezeichnung | tx.fhir.org (LOINC 2.83, SNOMED CT INT) | Befunde 10, 11 |
+| `docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md`, `ng2.md` | SNOMED-Bezeichnungen 1148692008, 183948000, 171001002 durch die Vorzugsbezeichnung ersetzt | tx.fhir.org | Befund 11 |
+
+### 23.2 Geprüft, ohne Änderung
+
+- RadLex RID50142: Der Name „incidental imaging finding“ ist richtig. Der RadLex Term Browser zeigt ihn in Version 4.4, mit dem Vermerk, dass der Name seit Version 4.0 so lautet; tx.fhir.org führt mit RadLex 4.1.0 noch den alten Namen. Die übrigen 12 RIDs, 2 NCIt- und 23 DICOM-Codes stimmen mit den Servern.
+- `docs/reviews/2026-10-13-terminologie-verifikation.md`, Spalte „Display alt“: alte, eigene Anzeigetexte als Protokoll der Korrektur; bleiben stehen. `ng3.md` nennt FSNs (vom GPS gedeckt).
+- 89283-6 in `dyspneaIntensityNrs` steht nur im Verlauf eines entfernten Fehlcodes (wie §21.8).
+- `CITATION.cff`, `.zenodo.json`, `LICENSE`, `LICENSE-APACHE-2.0.txt`, SPDX-Kopfzeilen (11/11), `license: CC-BY-4.0` in allen YAML: in Ordnung.
+
+### 23.3 LOINC-Namen der in diesem Protokoll genannten Codes
+
+Das Protokoll nennt diese Codes ohne Namen im Text; die Long Common Names (bei LL/LP-Codes der Listen- bzw. Part-Name) stehen hier (LOINC 2.83, tx.fhir.org).
+
+| LOINC | Name |
+| --- | --- |
+| 101807-6 | Malnutrition risk screen results indicator |
+| 107453-3 | Circulating tumor DNA [Interpretation] Narrative |
+| 21665-5 | EGFR gene mutations found [Identifier] in Blood or Tissue by Targeted gene mutation analysis Nominal |
+| 21702-6 | KRAS gene mutations found [Identifier] in Blood or Tissue by Targeted gene mutation analysis Nominal |
+| 24590-2 | MR Brain |
+| 24627-2 | CT Chest |
+| 45670-7 | Emphysema or COPD [Minimum Data Set] |
+| 52495-9 | Confusion Assessment Method (CAM) |
+| 55757-9 | Patient Health Questionnaire 2 item (PHQ-2) [Reported] |
+| 55758-7 | Patient Health Questionnaire 2 item (PHQ-2) total score [Reported] |
+| 70274-6 | Generalized anxiety disorder 7 item (GAD-7) total score [Reported.PHQ] |
+| 70726-5 | Functional Assessment of Chronic Illness Therapy-Fatigue Questionnaire - version 4 (FACIT-F) |
+| 8341-0 | Dry body weight Measured |
+| 89200-0 | Phenotypic lab test method used to determine resistance [Identifier] in Isolate |
+| 89204-2 | Patient Health Questionnaire-9: Modified for Teens total score [Reported.PHQ.Teen] |
+| 89283-6 | CT Neck+Chest+Abdomen+Pelvis W contrast IV |
+| 96761-2 | Total score Barthel Index |
+| 98130-8 | Diffusion capacity.carbon monoxide/Predicted |
+| LA18976-3 | Current every day smoker |
+| LA18977-1 | Current some day smoker |
+| LA18978-9 | Never smoker |
+| LA18979-7 | Smoker, current status unknown |
+| LA18980-5 | Unknown if ever smoked |
+| LA18981-3 | Heavy tobacco smoker |
+| LA18982-1 | Light tobacco smoker |
+| LA9622-7 | Fully active, able to carry on all pre-disease performance without restriction |
+| LA9626-8 | Completely disabled. Cannot carry on any selfcare. Totally confined to bed or chair |
+| LL4721-8 | Complete&#124;Partial&#124;Stable&#124;Progressive&#124;Not assessed |
+| LL529-9 | ECOG_Performance status |
+| LL916-8 | NAACCR_1285 |
+
+### 23.4 Offen
+
+1. Wie Tabelle 12 aus Onkopedia NSCLC in `docs/reviews/2026-10-13-leitlinien-abgleich/onkopedia-nsclc-2025-04.md` („wörtlich rekonstruiert“) und das Tabellenzitat in `ctThoraxScan` behandelt werden sollen (Rückfrage an die Maintainer:in).
+2. Zitate in `elements/`, den übrigen Berichten und `docs/screening/` weiter wie §21.8 Nr. 1.
+3. Lizenz der Contributor-Covenant-2.1-Vorlage (Hippocratic License 3.0?) und Bedingungen von INA und CraNE.
+4. MII-Consent-Codes: im Paket keine Lizenz angegeben, bei der MII nachfragen.
+5. Personenbezug, nur zur Kenntnis: Dritt-Adresse `ai@wido.bv.aok.de` und ein Mappen-Dateiname mit Initialen (`docs/reviews/2026-10-13-erhebungen.md`, `catalog/references.csv`).
+
+Prüfungen: siehe Commit.

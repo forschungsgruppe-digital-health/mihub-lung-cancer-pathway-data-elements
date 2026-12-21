@@ -6,6 +6,8 @@
 
 > This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
 
+> Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus dem SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0, https://creativecommons.org/licenses/by-nd/4.0/). Quelle: https://www.snomed.org/gps. Es gilt der Gewährleistungs- und Haftungsausschluss dieser Lizenz. SNOMED CT is © and ® SNOMED International. SNOMED CT® was originally created by the College of American Pathologists. Diese Einträge stehen nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt weitergegeben werden. SNOMED International hat diesen Katalog weder geprüft noch empfohlen.
+
 > **Zielgruppe:** technische Nutzer:innen (flache Sicht, eine Zeile je Datenelement, 33 Spalten). Listenfelder (Codings, Mappings, Quellen) sind vollständig und mit ` | ` getrennt; Einzelheiten je Eintrag stehen im Langformat in `codings.csv`, `mappings.csv` und `references.csv`, Kennzahlen in `statistics.md`. Wörtliche Zitate, Versionshistorie und offene Punkte im Wortlaut stehen nur im YAML. Lesefreundliche Phasen-Übersicht: `docs/phases-overview.md`.
 
 Marker im Header gelten für die Katalog-Spalten, nicht für das Datenelement: `*` = im Schema Pflichtangabe · `+` = empfohlen · (kein Suffix) = optional oder berechnet. Ob ein Datenelement bei der Erhebung Pflicht ist, sagt die Spalte `cardinality*`. Stand: 112 Datenelemente.

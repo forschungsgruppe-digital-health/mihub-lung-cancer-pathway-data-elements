@@ -156,9 +156,9 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 3.7, Empf. 3.1 (EK, Starker Konsens, modifiziert 2026), S. 42. Grad: EK; Evidenzlevel: n/a. „Bei jedem Patienten mit Lungenkarzinom sollen anamnestisch die Risikofaktoren (Rauchen, berufliche Noxen und Familienanamnese bezüglich maligner Erkrankungen) erfragt werden. Die Erhebung einer umfassenden Arbeitsanamnese ist erforderlich.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 3.7, Hintergrund und Tab. 9, S. 42. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Die Anamnese sollte chronologisch-tabellarisch erfolgen und kann sich an folgendem Muster orientieren“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Empf. 6.1 (EK, Starker Konsens, geprüft 2026), S. 112. Grad: EK; Evidenzlevel: n/a. „Bei Patienten mit vermutetem oder nachgewiesenem Lungenkarzinom soll eine sorgfältige klinische Evaluation inkl. Anamnese/Arbeitsanamnese und körperlicher Untersuchung durchgeführt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 3.7, Empf. 3.1 (EK, Starker Konsens, modifiziert 2026), S. 42. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 3.7, Hintergrund und Tab. 9, S. 42. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Empf. 6.1 (EK, Starker Konsens, geprüft 2026), S. 112. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Verwandt: socialSituation (primarycare) nennt nur die „berufliche Situation“. Sensibel, weil Arbeitgeber genannt werden und die Angaben Grundlage eines Berufskrankheiten-Verfahrens sein können.
 
 ### 2 `occupationalCarcinogenExposure` — Berufliche Exposition gegenüber Lungenkarzinogenen
@@ -170,8 +170,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 3.7.16, Tab. 10, S. 52. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Zusammenstellung derjenigen Noxen, die nach deutschem Berufskrankheitenrecht als Auslöser für Lungenkarzinome in Frage kommen, jeweils unter der entsprechenden Berufskrankheiten-Nummer subsumiert“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund, S. 112. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „sowie die berufliche Schadstoffexposition (z.B. Asbest, Arsenverbindungen, Chrom, Nickel etc.)“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 3.7.16, Tab. 10, S. 52. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund, S. 112. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Könnte auch als Teil von occupationalHistory geführt werden (Spalte „Arbeitsstoffe“). Als eigenes kodiertes Element erleichtert es die Verdachtsanzeige. Die BK-Nummern für Asbest und PAK stehen in Kap. 3.7.7/3.7.8; sie wurden hier nicht einzeln geprüft.
 
 ### 3 `occupationalDiseaseSuspicionReport` — Verdachtsanzeige einer Berufskrankheit
@@ -183,7 +183,7 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 4.3, Hintergrund, S. 69. Grad: keine (Hintergrundtext; gesetzliche Pflicht); Evidenzlevel: n/a. „Bei begründetem Verdacht auf eine Berufskrankheit sind Ärzte und Ärztinnen verpflichtet, eine Verdachtsanzeige über eine Berufskrankheit an den Träger der Gesetzlichen Unfallversicherung (Berufsgenossenschaft, Unfallkasse) oder an den Staatlichen Gewerbearzt / Landesgewerbearzt zu übermitteln.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 4.3, Hintergrund, S. 69. Grad: keine (Hintergrundtext; gesetzliche Pflicht); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
   - SGB VII, § 202, geltende Fassung laut gesetze-im-internet.de am 2026-12-03: § 202 Anzeigepflicht von Ärzten bei Berufskrankheiten, § 202 Satz 1. Grad: Gesetz; Evidenzlevel: n/a. „Haben Ärzte oder Zahnärzte den begründeten Verdacht, daß bei Versicherten eine Berufskrankheit besteht, haben sie dies dem Unfallversicherungsträger oder der für den medizinischen Arbeitsschutz zuständigen Stelle … unverzüglich anzuzeigen.“ — <https://www.gesetze-im-internet.de/sgb_7/__202.html>, Abruf 2026-12-03
 - **Hinweise:** Die Pflicht steht im Hintergrundtext der Leitlinie, nicht in einer Empfehlung. Die Gegenprüfung hat § 202 SGB VII im Wortlaut gelesen; das Zitat ist wörtlich. Das Gesetz nennt als Empfänger den Unfallversicherungsträger oder die für den medizinischen Arbeitsschutz zuständige Stelle.
 
@@ -196,8 +196,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 3.7, Empf. 3.1 (EK, Starker Konsens, modifiziert 2026), S. 42. Grad: EK; Evidenzlevel: n/a. „Bei jedem Patienten mit Lungenkarzinom sollen anamnestisch die Risikofaktoren (Rauchen, berufliche Noxen und Familienanamnese bezüglich maligner Erkrankungen) erfragt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 3.7.17, S. 60. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Eine positive Familienanamnese für das Lungenkarzinom ist ein Risikofaktor für das Auftreten eines Lungenkarzinoms.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 3.7, Empf. 3.1 (EK, Starker Konsens, modifiziert 2026), S. 42. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 3.7.17, S. 60. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Sensibel, weil Angaben über Dritte (Verwandte) erfasst werden. Im Screening-Dossier wurde die Familienanamnese für Inkrement 1 zurückgestellt.
 
 ### 5 `smokingStatus` — Rauchstatus
@@ -209,7 +209,7 @@
 - **Bezug zum Katalog:** vorhanden `smokingStatus`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 4.2, Empf. 4.2 (A, Starker Konsens, modifiziert 2026), S. 61. Grad: A; Evidenzlevel: 1. „Bei Patienten mit Lungenkarzinom soll der Konsum von Tabak- und E-Zigaretten sowie verwandter Produkte regelmäßig erfragt und dokumentiert werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 4.2, Empf. 4.2 (A, Starker Konsens, modifiziert 2026), S. 61. Grad: A; Evidenzlevel: 1. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Das Bestandselement liegt in der Phase followup. Die Empfehlung gilt ab der Diagnose in allen Abschnitten. Für die Früherkennung gibt es den Screening-Entwurf smokingStatusScreening.
 
 ### 6 `packYears` — Packungsjahre (Raucheranamnese in der Diagnostik)
@@ -221,7 +221,7 @@
 - **Bezug zum Katalog:** ergaenzt `packYearsCalculated` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund, S. 112. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Zu erfragen sind außerdem die Rauchgewohnheiten (Bestimmung der sog. Packungsjahre; Konsum von 20 Zigaretten pro Tag für 1 Jahr entspricht 1 Packungsjahr“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund, S. 112. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Der Screening-Entwurf packYearsCalculated rechnet jahrweise nach § 1 Abs. 2 LuKrFrühErkV mit Unterbrechungsregel und nur für Zigaretten. Kap. 6.2 nennt nur die einfache Formel. Gegenprüfung: deshalb „ergaenzt“ statt „vorhanden“. Zu klären: ein Element mit zwei Rechenwegen oder zwei Elemente. Im Bestand nennt smokingStatus Packungsjahre nur im Mapping als Komponente eines Ballot-Profils, nicht als eigenes Element.
 
 ### 7 `tobaccoCessationCounselling` — Raucherentwöhnungsangebot
@@ -233,8 +233,8 @@
 - **Bezug zum Katalog:** vorhanden `tobaccoCessationCounselling`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 4.2, Empf. 4.3 (A, Starker Konsens, modifiziert 2026), S. 62. Grad: A; Evidenzlevel: 1. „Rauchende Patienten mit Lungenkarzinom sollen strukturiert (z.B. nach ABC-Schema) beraten und an ein professionelles Angebot zur Tabakentwöhnung vermittelt werden (z.B. Tabakentwöhnungskurse, Telefonberatung oder DiGA).“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 4.2, Empf. 4.4 (A, Starker Konsens, modifiziert 2026), S. 62. Grad: A; Evidenzlevel: 1. „Allen rauchenden Patienten mit Lungenkarzinom soll eine pharmakologische Therapie (z.B. eine Nikotinersatztherapie oder Vareniclin) angeboten werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 4.2, Empf. 4.3 (A, Starker Konsens, modifiziert 2026), S. 62. Grad: A; Evidenzlevel: 1. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 4.2, Empf. 4.4 (A, Starker Konsens, modifiziert 2026), S. 62. Grad: A; Evidenzlevel: 1. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Das Bestandselement (followup) deckt Beratung, Vermittlung und Pharmakotherapie bereits ab. Die Empfehlungen gelten ab der Diagnose, nicht erst in der Nachsorge.
 
 ### 8 `tobaccoDependenceSeverity` — Schweregrad der Tabakabhängigkeit (Fagerström-Test)
@@ -246,7 +246,7 @@
 - **Bezug zum Katalog:** ergaenzt `standardizedAssessmentScore`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 4.2.1, Hintergrund, S. 64. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Ferner müssen die Abhängigkeitskriterien nach ICD-10 erfüllt sein und eine schwere Tabakabhängigkeit (mindestens 6 Punkte im Fagerström-Test) oder ein fortgesetzter Konsum trotz Tabak-assoziierter chronischer Lungen- oder Herzerkrankung vorliegen.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 4.2.1, Hintergrund, S. 64. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Nur als Erstattungsvoraussetzung genannt, keine Empfehlung. Das Bestandselement standardizedAssessmentScore (primarycare) erfasst Score-Ergebnisse mit Angabe des Instruments; der Fagerström-Wert wäre dort ein weiteres Instrument. Gegenprüfung: deshalb „ergaenzt“ statt „neu“. tobaccoCessationCounselling nennt die Schwelle von 6 Punkten bereits als Text. Im Screening-Dossier wurde der gleichartige Kandidat nicotineDependenceScore verworfen.
 
 ### 9 `eligibilityCheckResult` — Ergebnis der Zulässigkeitsprüfung (Alter, Raucheranamnese, Karenz)
@@ -258,7 +258,7 @@
 - **Bezug zum Katalog:** vorhanden `eligibilityCheckResult` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Statement 5.2 (ST, Starker Konsens, geprüft 2026), S. 75. Grad: ST; Evidenzlevel: 1. „ein Alter zwischen 50 und höchstens 75 Jahren … einer Raucheranamnese von ≥ 15 Zigaretten/Tag für mindestens 25 Jahre oder ≥ 10 Zigaretten pro Tag für mindestens 30 Jahre“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Statement 5.2 (ST, Starker Konsens, geprüft 2026), S. 75. Grad: ST; Evidenzlevel: 1. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf. Die Fußnote zu 5.2 verweist auf die gesetzlichen Zulässigkeitsvoraussetzungen der LuKrFrühErkV (25 Jahre und 15 Packungsjahre). Zugehörige Entwürfe: cigarettesPerDayInPeriod, creditableSmokingDurationYears, packYearsCalculated, smokingInterruptionPeriod.
 
 ### 10 `medicalSuitabilityProfile` — Medizinisches Eignungsprofil
@@ -270,8 +270,8 @@
 - **Bezug zum Katalog:** vorhanden `medicalSuitabilityProfile` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.4 (EK, Starker Konsens, geprüft 2026), S. 76. Grad: EK; Evidenzlevel: n/a. „Die Erfassung des Lungenkrebs-Risikos und des medizinischen Eignungsprofils bei potenziellen Teilnehmern einer Niedrigdosis-CT-Lungenkrebs-Früherkennungsmaßnahme sollte niederschwellig (z. B. auch telemedizinisch) auf der Basis der Anamnese und schon bekannter Vorerkrankungen erfolgen.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.5 (EK, Starker Konsens, geprüft 2026), S. 76. Grad: EK; Evidenzlevel: n/a. „sollten die qualifizierten Ärzte bei der Eignungsprüfung Personen mit einem höheren Lebensalter (Alter ≥70 Jahre) und/oder einer hohen Komorbiditätslast auf das erhöhte Risiko durch Überdiagnosen und Übertherapien hinweisen“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.4 (EK, Starker Konsens, geprüft 2026), S. 76. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.5 (EK, Starker Konsens, geprüft 2026), S. 76. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf. Die Erfassung ist laut Empf. 5.4 nach § 2 und § 6 Abs. 3 LuKrFrühErkV gesetzlich verbindlich.
 
 ### 11 `eligibilityProfileReviewDueDate` — Fälligkeit der erneuten Prüfung des Eignungsprofils
@@ -283,7 +283,7 @@
 - **Bezug zum Katalog:** vorhanden `eligibilityProfileReviewDueDate` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.6 (EK, Starker Konsens, geprüft 2026), S. 77. Grad: EK; Evidenzlevel: n/a. „bis zu einem Alter von 70 Jahren alle 5 Jahre sowie im Alter von 70 bis 75 Jahren mindestens alle 3 Jahre eine erneute Überprüfung des medizinischen Eignungsprofils“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.6 (EK, Starker Konsens, geprüft 2026), S. 77. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf.
 
 ### 12 `tobaccoCessationOfferScreening` — Angebot einer Tabakentwöhnung im Screening (Opt-out)
@@ -295,8 +295,8 @@
 - **Bezug zum Katalog:** vorhanden `tobaccoCessationOfferScreening` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 4.2.2, Empf. 4.5 (A, Starker Konsens, neu 2026), S. 65. Grad: A; Evidenzlevel: 1. „Rauchenden, die sich einem Lungenkarzinom-Screening unterziehen, soll eine Tabakentwöhnung mit Beratung (z.B. ABC-Ansatz) und pharmakologischer Unterstützung angeboten werden (opt out Ansatz).“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.7 (A, Starker Konsens, geprüft 2026), S. 77. Grad: A; Evidenzlevel: 1. „Rauchenden Patientinnen und Patienten, die sich einem Screening auf Lungenkarzinom unterziehen, soll eine Tabakentwöhnung mit psychosozialer und medikamentöser Unterstützung angeboten werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 4.2.2, Empf. 4.5 (A, Starker Konsens, neu 2026), S. 65. Grad: A; Evidenzlevel: 1. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.7 (A, Starker Konsens, geprüft 2026), S. 77. Grad: A; Evidenzlevel: 1. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf.
 
 ### 13 `screeningReadingEvent` — Befundungsvorgang der Niedrigdosis-CT (Erst-/Zweitbefund, ohne/mit CAD)
@@ -308,7 +308,7 @@
 - **Bezug zum Katalog:** vorhanden `screeningReadingEvent` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.8 (EK, Starker Konsens, geprüft 2026), S. 78. Grad: EK; Evidenzlevel: n/a. „soll die LDCT-Befundung durch einen Erstbefunder sowie bei kontroll- und abklärungsbedürftigen Befunden zusätzlich und unabhängig vom Erstbefunder durch einen Zweitbefunder erfolgen, jeweils zunächst ohne und anschließend unter Nutzung einer Software zur computerassistierten Detektion“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.8 (EK, Starker Konsens, geprüft 2026), S. 78. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf. Zugehörige Entwürfe: secondReadingRequest, cadAnalysisReport, readerAssessmentCategory.
 
 ### 14 `lungRadsCategory` — Lung-RADS-Kategorie (V-Lung-RADS 2022)
@@ -320,7 +320,7 @@
 - **Bezug zum Katalog:** vorhanden `lungRadsCategory` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.9 (EK, Starker Konsens, geprüft 2026), S. 78. Grad: EK; Evidenzlevel: n/a. „soll in Deutschland einheitlich die modifizierte Lung-RADS Klassifikation von 2022 mit integrierter Volumenverdopplungszeit (V-Lung-RADS 2022) verwendet werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.9 (EK, Starker Konsens, geprüft 2026), S. 78. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf. Die Folgerungen aus der Kategorie (Kontrolle nach 12, 6 oder 3 Monaten, Abklärung) liegen in den Entwürfen recommendedManagement, recommendedControlInterval und screeningResultCategory.
 
 ### 15 `clarificationReferral` — Überweisung zur Abklärung an eine spezialisierte Einrichtung
@@ -332,7 +332,7 @@
 - **Bezug zum Katalog:** vorhanden `clarificationReferral` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.11 (EK, Starker Konsens, geprüft 2026), S. 79. Grad: EK; Evidenzlevel: n/a. „soll zeitnah in einer auf die Untersuchung und Behandlung von Lungenkrebs spezialisierten Einrichtung“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.11 (EK, Starker Konsens, geprüft 2026), S. 79. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf.
 
 ### 16 `screeningCaseConference` — Interdisziplinäre Fallkonferenz zum abklärungsbedürftigen Screening-Befund
@@ -344,8 +344,8 @@
 - **Bezug zum Katalog:** vorhanden `screeningCaseConference` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.12 (EK, Starker Konsens, geprüft 2026), S. 79. Grad: EK; Evidenzlevel: n/a. „in einem Thorax-Onkologischen Tumorboard einer auf die Untersuchung und Behandlung von Lungenkrebs spezialisierten Einrichtung entschieden werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.9 (EK, Starker Konsens, geprüft 2026), S. 78. Grad: EK; Evidenzlevel: n/a. „mit initialer Fallvorstellung in einer interdisziplinären Fallkonferenz“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.12 (EK, Starker Konsens, geprüft 2026), S. 79. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.9 (EK, Starker Konsens, geprüft 2026), S. 78. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf.
 
 ### 17 `screeningDataUseConsent` — Einwilligung in zentrale Speicherung, Registerabgleich und Forschung
@@ -357,7 +357,7 @@
 - **Bezug zum Katalog:** vorhanden `screeningDataUseConsent` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.13 (EK, Starker Konsens, geprüft 2026), S. 80. Grad: EK; Evidenzlevel: n/a. „Hierzu sollte eine Einwilligung der Teilnehmer für … eine zentrale Speicherung der im Rahmen des Lungenkrebs-Screenings und nachfolgender Behandlungen erhobenen Daten, … Abgleiche mit Einwohnermeldeämtern und Krebsregistern“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.13 (EK, Starker Konsens, geprüft 2026), S. 80. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf.
 
 ### 18 `workupOutcome` — Ergebnis der Abklärung eines abklärungsbedürftigen Befunds
@@ -369,7 +369,7 @@
 - **Bezug zum Katalog:** vorhanden `workupOutcome` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.13 (EK, Starker Konsens, geprüft 2026), S. 80. Grad: EK; Evidenzlevel: n/a. „Anteil der Patienten mit einem malignen Befund an allen endoskopisch oder CT-gesteuert bioptierten Patienten“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.13 (EK, Starker Konsens, geprüft 2026), S. 80. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf. Die Leitlinie nennt die Erfassung „wünschenswert“ und meint Kennzahlen je Screening-Einheit; das Element liefert die Einzelwerte dafür. Verwandt: invasiveWorkupProcedure.
 
 ### 19 `ldctExamination` — Niedrigdosis-CT zur Früherkennung (mit Datum für Fristen)
@@ -381,7 +381,7 @@
 - **Bezug zum Katalog:** vorhanden `ldctExamination` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.13 (EK, Starker Konsens, geprüft 2026), S. 80. Grad: EK; Evidenzlevel: n/a. „Zeitintervall von Datum der Niedrigdosis-CT bis Datum des endgültigen Niedrigdosis-CT-Befundes aller Teilnehmer in der Screeningeinheit pro Kalenderjahr“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 5.1.3, Empf. 5.13 (EK, Starker Konsens, geprüft 2026), S. 80. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf. Die zwei Zeitintervalle sind laut Leitlinie „wünschenswert“. Die nötigen Daten stehen in ldctExamination, screeningResultCategory bzw. structuredScreeningReport und screeningCaseConference.
 
 ### 20 `presentingSymptom` — Symptome bei Erstdiagnose (Initialsymptome)
@@ -393,7 +393,7 @@
 - **Bezug zum Katalog:** ergaenzt `reasonForEncounter`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.1.1, Tab. 18, S. 110. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Folgende Symptome und klinische Zeichen treten initial beim Lungenkarzinom auf“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.1.1, Tab. 18, S. 110. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** reasonForEncounter (primarycare) erfasst den Beratungsanlass in der Hausarztpraxis nach der Erkrankung. Hier geht es um die Symptome vor der Diagnose. Verwandt: Screening-Entwurf symptomAndLungCancerCareStatus.
 
 ### 21 `initialClinicalEvaluation` — Klinische Erstevaluation (Anamnese und körperliche Untersuchung)
@@ -405,8 +405,8 @@
 - **Bezug zum Katalog:** ergaenzt `physicalExaminationFinding`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Empf. 6.1 (EK, Starker Konsens, geprüft 2026), S. 112. Grad: EK; Evidenzlevel: n/a. „Bei Patienten mit vermutetem oder nachgewiesenem Lungenkarzinom soll eine sorgfältige klinische Evaluation inkl. Anamnese/Arbeitsanamnese und körperlicher Untersuchung durchgeführt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund, S. 113. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Die physikalische Untersuchung beinhaltet neben einer allgemeinen internistischen Untersuchung schwerpunktmäßig die Beurteilung der thorakalen Organe und die verschiedenen Lymphknotenstationen.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Empf. 6.1 (EK, Starker Konsens, geprüft 2026), S. 112. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund, S. 113. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** physicalExaminationFinding und followUpHistoryFinding sind an den Nachsorgetermin gebunden, historyTakingPrimaryCare an die Hausarztpraxis. Zu entscheiden: bestehende Elemente phasenübergreifend öffnen oder ein Element für die Erstdiagnostik anlegen.
 
 ### 22 `paraneoplasticSyndrome` — Paraneoplastisches Syndrom
@@ -418,8 +418,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Empf. 6.2 (EK, Starker Konsens, geprüft 2026), S. 112. Grad: EK; Evidenzlevel: n/a. „Ein Patient mit Lungenkarzinom und einem paraneoplastischen Syndrom soll aufgrund der Symptome nicht von einem potenziell kurativem Therapieansatz ausgeschlossen werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund und Tab. 20, S. 115. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Bei ca. 10 % der Patienten mit Lungenkarzinom treten entsprechende Veränderungen auf“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Empf. 6.2 (EK, Starker Konsens, geprüft 2026), S. 112. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund und Tab. 20, S. 115. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Die Empfehlung verlangt keine Dokumentation; sie setzt aber voraus, dass das Syndrom erkannt und in der Therapieentscheidung berücksichtigt wird.
 
 ### 23 `ecogPerformanceStatus` — ECOG Performance Status (bei Erstdiagnose)
@@ -431,8 +431,8 @@
 - **Bezug zum Katalog:** vorhanden `ecogPerformanceStatus`
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Feld 12.1 Allgemeiner Leistungszustand; MII KDS Onkologie 2026.0.3: mii-pr-onko-allgemeiner-leistungszustand-ecog; mCODE 4.0.0: mcode-ecog-performance-status
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund und Tab. 19, S. 113. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Der Allgemeinzustand eines Patienten und seine Leistungsfähigkeit kann anhand des Karnofsky-Index und des ECOG/WHO Performance Status quantifiziert werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 2 (Nenner), S. 505. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. „Alle Patienten mit Erstdiagnose eines NSCLC Stadium IV, typischer aktivierender EGFR-Mutation (del 19, L858R) und ECOG 0-2“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund und Tab. 19, S. 113. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 2 (Nenner), S. 505. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Der ECOG-Wert steht im Nenner von QI 2, 6, 7, 12 und 14. Die QI brauchen den Wert bei Erstdiagnose. Das Bestandselement liegt in followup (dazu ecogPerformanceStatusSurveillance); der Zeitpunkt „Erstdiagnose“ ist dort nicht vorgesehen.
 
 ### 24 `karnofskyPerformanceStatus` — Karnofsky-Index
@@ -444,7 +444,7 @@
 - **Bezug zum Katalog:** vorhanden `functionalStatus`
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Feld 12.1 Allgemeiner Leistungszustand; MII KDS Onkologie 2026.0.3: mii-pr-onko-allgemeiner-leistungszustand-karnofsky; mCODE 4.0.0: mcode-karnofsky-performance-status
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Tab. 19, S. 114. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Allgemeinzustand und Leistungsfähigkeit eines Patienten“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Tab. 19, S. 114. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** functionalStatus (palliative) nennt den Karnofsky-Index bereits mit Verweis auf Tab. 19. Die Leitlinie stellt ihn als Alternative zum ECOG dar.
 
 ### 25 `baselineLaboratoryPanel` — Basislabor bei Erstdiagnostik
@@ -456,7 +456,7 @@
 - **Bezug zum Katalog:** ergaenzt `laboratoryPanelSurveillance`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund, S. 113. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Die Basislaboruntersuchungen umfassen das Blutbild inkl. Differenzialblutbild, die Elektrolyte, die Leber- und Nierenparameter und die Gerinnungswerte.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund, S. 113. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Verwandt auch laboratoryTestFollowUp. Die routinemäßige Bestimmung von Tumormarkern (CEA, NSE, CYFRA 21-1) empfiehlt die Leitlinie nicht (S. 113).
 
 ### 26 `comorbidity` — Komorbiditäten (bei Diagnostik und Therapieplanung)
@@ -468,8 +468,8 @@
 - **Bezug zum Katalog:** vorhanden `comorbidity`
 - **Standardziele (geprüft):** mCODE 4.0.0: mcode-comorbidities
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund, S. 112. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Neben der eigentlichen Krankheitsvorgeschichte sind Begleiterkrankungen und die Familienanamnese zu berücksichtigen.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.1, Empf. 6.67 (B, Konsens, ausgesetzt 2026), S. 180. Grad: B (ausgesetzt 2026); Evidenzlevel: im Kasten nicht angegeben. „Bei Patienten im höheren Lebensalter (>70 Jahre) sollte eine besonders sorgfältige Diagnostik und klinische Bewertung von Komorbiditäten erfolgen.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.2, Hintergrund, S. 112. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.1, Empf. 6.67 (B, Konsens, ausgesetzt 2026), S. 180. Grad: B (ausgesetzt 2026); Evidenzlevel: im Kasten nicht angegeben. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Das Bestandselement liegt in primarycare. Kap. 6.7 ist ausgesetzt.
 
 ### 27 `weightLossAtDiagnosis` — Gewichtsverlust vor Therapiebeginn
@@ -481,7 +481,7 @@
 - **Bezug zum Katalog:** ergaenzt `weightChangePercent`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.6.1 (Kapitel ausgesetzt 2026), S. 188. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Ein Gewichtsverlust von mehr als 10 % innerhalb von 6 bis 8 Wochen wird oftmals als klinisch und prognostisch relevant angegeben.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.6.1 (Kapitel ausgesetzt 2026), S. 188. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** weightChangePercent (surveillance) misst gegenüber dem Therapiebeginn. Hier liegt der Bezugszeitraum vor der Diagnose.
 
 ### 28 `chestXRayAtDiagnosis` — Röntgen Thorax in zwei Ebenen (Erstdiagnostik)
@@ -493,7 +493,7 @@
 - **Bezug zum Katalog:** ergaenzt `chestXRayFollowUp`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.1, Empf. 6.3 (0, Starker Konsens, geprüft 2026), S. 117. Grad: 0; Evidenzlevel: 2. „Die Röntgenuntersuchung der Thoraxorgane (Strahlengang posterior-anterior und seitlich) kann als initiales radiologisches Verfahren eingesetzt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.1, Empf. 6.3 (0, Starker Konsens, geprüft 2026), S. 117. Grad: 0; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** chestXRayFollowUp ist an die Nachsorge gebunden.
 
 ### 29 `stagingCtThoraxAbdomen` — Staging-CT von Thorax und Abdomen mit Kontrastmittel
@@ -505,8 +505,8 @@
 - **Bezug zum Katalog:** ergaenzt `ctThoraxScan`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.1, Empf. 6.4 (EK, Starker Konsens, geprüft 2026), S. 117. Grad: EK; Evidenzlevel: n/a. „Bei Patienten mit Verdacht auf ein Lungenkarzinom und absehbarer Therapieoption soll eine CT-Untersuchung der Thoraxorgane durchgeführt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.5 (A, Starker Konsens, geprüft 2026), S. 121. Grad: A; Evidenzlevel: 2. „Volldiagnostisches CT des Thorax und Abdomen (Oberbauch und Becken) mit Kontrastmittel, ggfs. im Rahmen eines PET-CT“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.1, Empf. 6.4 (EK, Starker Konsens, geprüft 2026), S. 117. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.5 (A, Starker Konsens, geprüft 2026), S. 121. Grad: A; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** ctThoraxScan und ctAbdomenFollowUp sind an die Nachsorge gebunden. Der Hintergrundtext fordert eine Schichtdicke von höchstens 2 mm (S. 118).
 
 ### 30 `stagingBrainImaging` — MRT des Hirnschädels im Staging
@@ -518,7 +518,7 @@
 - **Bezug zum Katalog:** ergaenzt `brainMriHighRisk`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.5 (A, Starker Konsens, geprüft 2026), S. 121. Grad: A; Evidenzlevel: 2. „MRT des Hirnschädels, bei Kontraindikation gegen MRT ersatzweise CT des Hirnschädels mit Kontrastmittel“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.5 (A, Starker Konsens, geprüft 2026), S. 121. Grad: A; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Bestehend: brainMriHighRisk (Nachsorge), brainMriUnderTherapy (Surveillance), Befund in brainMriFinding. Die Untersuchung im Erststaging fehlt.
 
 ### 31 `stagingPetCt` — Ganzkörper-FDG-PET/CT zum Staging
@@ -530,9 +530,9 @@
 - **Bezug zum Katalog:** ergaenzt `petCtFollowUp`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.6 (A, Starker Konsens, geprüft 2026), S. 122. Grad: A; Evidenzlevel: 2. „Bei vermutetem oder nachgewiesenem nicht-kleinzelligen Lungenkarzinom und bestehender Therapieoption im klinischen Stadium IB–IIIB und im oligometastasierten Stadium IV soll zum Staging eine Ganzkörper-FDG-PET/CT erfolgen.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 9 (neu 2022; Zähler), S. 507. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 2a. „Patienten des Nenners mit Ganzkörper-FDG-PET/CT zum Staging“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.8 (B, Starker Konsens, geprüft 2026), S. 124. Grad: B; Evidenzlevel: 2. „Bei nachgewiesenem kleinzelligem Lungenkarzinom sollte eine FDG-PET/CT zur Bestimmung des Tumorstadiums einschließlich der Detektion von Fernmetastasen eingesetzt werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.6 (A, Starker Konsens, geprüft 2026), S. 122. Grad: A; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 9 (neu 2022; Zähler), S. 507. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 2a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.8 (B, Starker Konsens, geprüft 2026), S. 124. Grad: B; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** petCtFollowUp ist an die Nachsorge gebunden. QI 9 zählt die PET/CT im klinischen Stadium IB–IIIB. Der Evidenzlevel steht im Empfehlungskasten als „2“, in der QI-Tabelle als „LoE 2a“. Weitere Empfehlungen: 6.7 (Stadium IA, kann), 6.9 (SCLC M1, kann).
 
 ### 32 `extrathoracicStagingAlternative` — Ersatzuntersuchung auf extrathorakale Metastasen
@@ -544,7 +544,7 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.6 (A, Starker Konsens, geprüft 2026), S. 122. Grad: A; Evidenzlevel: 2. „ist eine Untersuchung auf extrathorakale Metastasen entweder mittels Ganzkörper-MRT oder Knochenszintigrafie plus CT Abdomen oder Knochenszintigrafie plus Sonografie Abdomen indiziert“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.6 (A, Starker Konsens, geprüft 2026), S. 122. Grad: A; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Verwandt: abdominalUltrasoundFollowUp und ctAbdomenFollowUp (Nachsorge). Gegenprüfung: Priorität A statt B, weil der Satz im Kasten einer Empfehlung mit Grad A steht („ist … indiziert“).
 
 ### 33 `chestMriLocalExtent` — MRT des Thorax zur lokalen Tumorausbreitung (Pancoast-Tumor)
@@ -556,7 +556,7 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.10 (EK, Starker Konsens, geprüft 2026), S. 125. Grad: EK; Evidenzlevel: n/a. „Bei einem Sulcus-superior-Tumor (Pancoast-Tumor) und kurativer Behandlungsintention sollte die MRT zur Beurteilung der lokalen Tumorausbreitung eingesetzt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.10 (EK, Starker Konsens, geprüft 2026), S. 125. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 
 ### 34 `somatostatinReceptorImaging` — Somatostatin-Rezeptor-Diagnostik bei neuroendokrinem Tumor
 
@@ -567,7 +567,7 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.11 (EK, Starker Konsens, geprüft 2026), S. 125. Grad: EK; Evidenzlevel: n/a. „Bei einem nachgewiesenen gut differenzierten, neuroendokrinen Tumor der Lunge kann zur Klärung der Behandlungsoptionen eine nuklearmedizinische Somatostatin-Rezeptor-Diagnostik erfolgen.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.11 (EK, Starker Konsens, geprüft 2026), S. 125. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Seltene Konstellation.
 
 ### 35 `mediastinalLymphNodeImagingFinding` — Bildgebender Befund mediastinaler Lymphknoten
@@ -579,8 +579,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.3, Hintergrund, S. 126. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Nichtsdestotrotz sind vergrößerte Lymphknoten in den Befundberichten zu erwähnen und ihre Lokalisation gemäß UICC“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Empf. 6.17 (EK, Starker Konsens, geprüft 2026), S. 129. Grad: EK; Evidenzlevel: n/a. „soll bei mediastinalen Lymphknotenvergrößerung in der CT (kurze Achse >10 mm) oder malignitätssuspekter Traceranreicherung in mediastinalen Lymphknoten in der PET eine pathologische Evaluation des mediastinalen Lymphknotenstatus erfolgen“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.3, Hintergrund, S. 126. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Empf. 6.17 (EK, Starker Konsens, geprüft 2026), S. 129. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Priorität A, weil der Hintergrundtext die Angabe im Befundbericht ausdrücklich verlangt. Die Stationsbezeichnung folgt der IASLC-Lymphknotenkarte (Tab. 24, Abb. 9).
 
 ### 36 `diagnosticReferenceLevelExceedance` — Begründung bei Überschreitung der diagnostischen Referenzwerte
@@ -592,7 +592,7 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.1, Hintergrund (Strahlenbelastung), S. 121. Grad: keine (Hintergrundtext; gesetzliche Pflicht laut Quelle); Evidenzlevel: n/a. „Überschreitung der DRW ist der Grund dafür zu dokumentieren (§85 Abs. 1a StrlSchG)“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.1, Hintergrund (Strahlenbelastung), S. 121. Grad: keine (Hintergrundtext; gesetzliche Pflicht laut Quelle); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
   - StrlSchG, § 85, geltende Fassung laut gesetze-im-internet.de am 2026-12-03: § 85 Aufzeichnungs-, Aufbewahrungs- und behördliche Mitteilungspflichten von Daten und Bilddokumenten bei der Anwendung am Menschen; Verordnungsermächtigung, § 85 Abs. 1a. Grad: Gesetz; Evidenzlevel: n/a. „Der Strahlenschutzverantwortliche hat dafür zu sorgen, dass eine Überschreitung diagnostischer Referenzwerte sowie die Gründe für diese Überschreitung aufgezeichnet werden.“ — <https://www.gesetze-im-internet.de/strlschg/__85.html>, Abruf 2026-12-03
 - **Hinweise:** Die Pflicht trifft den Strahlenschutzverantwortlichen und betrifft die Aufzeichnungen der Radiologie; ob sie in den Pfad-Katalog gehört, ist zu entscheiden. Die Gegenprüfung hat § 85 Abs. 1a StrlSchG im Wortlaut gelesen; die Leitlinie gibt ihn zutreffend wieder. Verwandt: Screening-Entwürfe ctdiVol und ldctAcquisitionParameters (Dosiswerte der Niedrigdosis-CT). Gegenprüfung: „neu“ statt „ergaenzt ctdiVol“, weil ein Dosiswert keine Begründung trägt.
 
@@ -605,7 +605,7 @@
 - **Bezug zum Katalog:** vorhanden `justifyingIndication` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.1, Hintergrund, S. 117. Grad: keine (Hintergrundtext; gesetzliche Pflicht laut Quelle); Evidenzlevel: n/a. „wenn ein im Strahlenschutz entsprechend fachkundiger Arzt vor der Untersuchung die rechtfertigende Indikation für den Einsatz ionisierender Strahlung nach § 83 des Strahlenschutzgesetzes (StrlSchG) gestellt hat“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.1, Hintergrund, S. 117. Grad: keine (Hintergrundtext; gesetzliche Pflicht laut Quelle); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf, dort auf die Niedrigdosis-CT zugeschnitten. Die Leitlinie nennt die Pflicht für alle Untersuchungen mit ionisierender Strahlung.
 
 ### 38 `diagnosticBronchoscopy` — Bronchoskopie zur Diagnosesicherung
@@ -617,8 +617,8 @@
 - **Bezug zum Katalog:** ergaenzt `bronchoscopyFollowUp`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Empf. 6.14 (EK, Starker Konsens, geprüft 2026), S. 128. Grad: EK; Evidenzlevel: n/a. „Die Bronchoskopie (BRSK) stellt die wichtigste Methode zur Diagnosesicherung dar. Zur Bronchoskopie soll eine aktuelle CT-Untersuchung der Thoraxorgane vorliegen.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Empf. 6.15 (A, Starker Konsens, geprüft 2026), S. 128. Grad: A; Evidenzlevel: 2. „Bei einem zentralen Tumor soll die BRSK mit verschiedenen Methoden der Probenentnahme als primäre Methode der Diagnosesicherung durchgeführt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Empf. 6.14 (EK, Starker Konsens, geprüft 2026), S. 128. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Empf. 6.15 (A, Starker Konsens, geprüft 2026), S. 128. Grad: A; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** bronchoscopyFollowUp ist an die Nachsorge gebunden. Abgrenzung: tissueSamplingProcedure beschreibt die Probenentnahme mit jedem Verfahren, dieser Kandidat die Untersuchung Bronchoskopie. Soll es nur ein Verfahrens-Element geben, geht dieser Kandidat darin auf.
 
 ### 39 `tissueSamplingProcedure` — Verfahren der Gewebe- oder Zellgewinnung
@@ -630,9 +630,9 @@
 - **Bezug zum Katalog:** ergaenzt `invasiveWorkupProcedure` (Screening-Entwurf)
 - **Standardziele (geprüft):** MII KDS Onkologie 2026.0.3: mii-pr-onko-specimen (Profilname geprüft, Passung nicht)
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Empf. 6.16 (B, Starker Konsens, geprüft 2026), S. 128. Grad: B; Evidenzlevel: 2. „Bei einem peripheren Lungentumor ≥ 2 cm Durchmesser sollten die TTLB oder die BRSK mit verschiedenen Methoden der Probenentnahme unter radiologischer Kontrolle, wie z.B. Röntgendurchleuchtung, durchgeführt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.4, Empf. 6.23 (EK, Starker Konsens, geprüft 2026), S. 133. Grad: EK; Evidenzlevel: n/a. „Bei einem nicht pleuraständigen peripheren Lungentumor soll im Falle einer negativen bronchoskopischen Biopsie die CT-gesteuerte TTLB erfolgen.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.4, Empf. 6.13 (EK, Starker Konsens, geprüft 2026), S. 127. Grad: EK; Evidenzlevel: n/a. „Im Falle eines metastasenverdächtigen Befundes in einem bildgebenden Verfahren soll dieser histologisch gesichert werden und das Staging komplettiert werden, bevor Patienten von einer potenziell kurativen Behandlung ausgeschlossen werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Empf. 6.16 (B, Starker Konsens, geprüft 2026), S. 128. Grad: B; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.4, Empf. 6.23 (EK, Starker Konsens, geprüft 2026), S. 133. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.4, Empf. 6.13 (EK, Starker Konsens, geprüft 2026), S. 127. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf invasiveWorkupProcedure beschreibt dieselben Maßnahmen nach einem Screening-Befund (Datentyp string). Weitere Empfehlungen: 6.22, 6.24, 6.27. Überschneidung mit diagnosticBronchoscopy (Bronchoskopie als Untersuchung) und mediastinalNodalStagingProcedure (Lymphknoten-Staging mit Ergebnis je Station). Vor der Aufnahme ist zu entscheiden, ob ein Verfahrens-Element genügt.
 
 ### 40 `mediastinalNodalStagingProcedure` — Pathologische Abklärung der mediastinalen Lymphknoten (invasives Staging)
@@ -644,8 +644,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Empf. 6.18 (A, Starker Konsens, geprüft 2026), S. 129. Grad: A; Evidenzlevel: 2. „Zur pathologischen Evaluation des mediastinalen Lymphknotenstatus sollen als Methoden der ersten Wahl endoskopische Untersuchungsverfahren mit Ultraschall-gesteuerter Probenentnahme“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Empf. 6.19 (EK, Konsens, geprüft 2026), S. 129. Grad: EK; Evidenzlevel: n/a. „soll eine Mediastinoskopie, eine VATS oder ein anderes geeignetes chirurgisches Verfahren durchgeführt werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Empf. 6.18 (A, Starker Konsens, geprüft 2026), S. 129. Grad: A; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Empf. 6.19 (EK, Konsens, geprüft 2026), S. 129. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Auslöser ist der bildgebende Befund (Empf. 6.17). Das Ergebnis geht in die klinische N-Kategorie ein (S. 150: Lymphknotenbiopsie ohne Untersuchung des Primärtumors entspricht einer klinischen Klassifikation). Die Verfahren überschneiden sich mit tissueSamplingProcedure; eigenständig ist hier das Ergebnis je Lymphknotenstation.
 
 ### 41 `diagnosisConfirmationMethod` — Art der Diagnosesicherung (histologisch, zytologisch)
@@ -657,8 +657,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Feld 5.7 Primärtumor Diagnosesicherung
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.2, Empf. 6.20 (0, Starker Konsens, geprüft 2026), S. 130. Grad: 0; Evidenzlevel: 2. „Die zytologische Diagnose eines nicht-kleinzelligen Lungenkarzinoms (z.B. Bronchoskopie, Nadelpunktionsverfahren) kann für das therapeutische Management“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Hintergrund zu Empf. 6.45 (Grundregeln der TNM-Klassifikation), S. 149. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Alle Fälle sollen mikroskopisch bestätigt sein.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.2, Empf. 6.20 (0, Starker Konsens, geprüft 2026), S. 130. Grad: 0; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Hintergrund zu Empf. 6.45 (Grundregeln der TNM-Klassifikation), S. 149. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Empf. 6.20 endet auf S. 131: Die zytologische Diagnose wird akzeptiert, wenn die vollständige molekulare Analytik möglich ist. Empf. 6.21 (EK) verlangt bei untypischem Verlauf eines zytologisch diagnostizierten SCLC eine Biopsie.
 
 ### 42 `pleuralEffusionWorkup` — Pleurapunktion mit Zytologie (Thorakozentese)
@@ -670,8 +670,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.4, Empf. 6.25 (EK, Konsens, geprüft 2026), S. 133. Grad: EK; Evidenzlevel: n/a. „Bei Vorliegen eines Pleuraergusses soll eine Thorakozentese (Pleurapunktion) zur ätiologischen Abklärung durchgeführt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.4, Empf. 6.26 (EK, Starker Konsens, geprüft 2026), S. 133. Grad: EK; Evidenzlevel: n/a. „Im Falle einer höchstens zweimaligen negativen zytologischen Untersuchung des Pleurapunktats sollte eine Thorakoskopie durchgeführt werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.4, Empf. 6.25 (EK, Konsens, geprüft 2026), S. 133. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.4, Empf. 6.26 (EK, Starker Konsens, geprüft 2026), S. 133. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Das Ergebnis entscheidet über M1a (maligner Pleuraerguss, Tab. 25).
 
 ### 43 `diagnosticProcedureComplication` — Komplikation der invasiven Diagnostik
@@ -683,7 +683,7 @@
 - **Bezug zum Katalog:** ergaenzt `invasiveWorkupProcedure` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Hintergrund, S. 130. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Die Hauptkomplikationen, insbesondere bei peripheren Läsionen, sind Pneumothorax mit einer Häufigkeit von 1-4 % und leichte Hämorrhagien“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.3.1, Hintergrund, S. 130. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf invasiveWorkupProcedure führt Komplikationen bereits mit. Die Leitlinie nennt nur Häufigkeiten, keine Dokumentationspflicht.
 
 ### 44 `pulmonaryNoduleFinding` — Lungenrundherd (Einzelbefund), auch als Zufallsbefund
@@ -695,7 +695,7 @@
 - **Bezug zum Katalog:** vorhanden `pulmonaryNoduleFinding` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.29 (A, Starker Konsens, geprüft 2026), S. 136. Grad: A; Evidenzlevel: 2. „Dazu sollen folgende Parameter berücksichtigt werden: Alter, Raucherstatus, bekannte Malignom-Erkrankung, sowie Größe, Lokalisation und Radiomorphologie des Rundherdes.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.29 (A, Starker Konsens, geprüft 2026), S. 136. Grad: A; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf, dort nur für Screening-Befunde beschrieben. Kap. 6.4 gilt für Rundherde außerhalb eines Früherkennungsprogramms; der Geltungsbereich des Entwurfs wäre zu erweitern.
 
 ### 45 `priorImagingComparison` — Vergleich mit Voraufnahmen
@@ -707,7 +707,7 @@
 - **Bezug zum Katalog:** ergaenzt `priorScreeningImagesAvailability` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.28 (A, Starker Konsens, geprüft 2026), S. 136. Grad: A; Evidenzlevel: 2. „Bei jedem Patienten mit einem oder mehreren neu aufgetretenen, isolierten Lungenrundherd(en) soll ein Vergleich mit früher durchgeführten Röntgen- und CT-Untersuchungen durchgeführt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.28 (A, Starker Konsens, geprüft 2026), S. 136. Grad: A; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf priorScreeningImagesAvailability erfasst nur, ob Voraufnahmen der Früherkennung vorliegen.
 
 ### 46 `noduleMalignancyProbability` — Malignitätswahrscheinlichkeit des Lungenrundherds
@@ -719,8 +719,8 @@
 - **Bezug zum Katalog:** vorhanden `noduleMalignancyProbability` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.29 (A, Starker Konsens, geprüft 2026), S. 136. Grad: A; Evidenzlevel: 2. „Bei jedem Patienten mit neu aufgetretenem, isoliertem Lungenrundherd < 3cm Durchmesser soll die Wahrscheinlichkeit für Malignität des Lungenherdes abgeschätzt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.30 (0, Starker Konsens, geprüft 2026), S. 136. Grad: 0; Evidenzlevel: 3. „kann auf ein validiertes Online-Wahrscheinlichkeits-Rechenmodell (z.B Mayo-Clinic, Herder, Brock) zurückgegriffen werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.29 (A, Starker Konsens, geprüft 2026), S. 136. Grad: A; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.30 (0, Starker Konsens, geprüft 2026), S. 136. Grad: 0; Evidenzlevel: 3. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf. Schwellenwerte stehen in Empf. 6.41 (> 10 %, PET-CT anbieten), 6.42 (≥ 10 %, pathologische Klärung) und 6.43 (≥ 70 %, direkte Resektion möglich). Empf. 6.38 (A, Evidenzlevel 2, S. 139) verlangt die Abschätzung auch bei persistierendem subsolidem Rundherd.
 
 ### 47 `noduleSizeMeasurement` — Rundherdgröße (Durchmesser, Volumen)
@@ -732,7 +732,7 @@
 - **Bezug zum Katalog:** vorhanden `noduleSizeMeasurement` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.33 (B, Starker Konsens, geprüft 2026), S. 137. Grad: B; Evidenzlevel: 2. „sollten CT-Verlaufskontrollen durchgeführt werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.33 (B, Starker Konsens, geprüft 2026), S. 137. Grad: B; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf. Die Volumenschwellen der Empfehlungen 6.33 (< 300 mm³) und 6.42 (≥ 250 mm³) passen nicht nahtlos zusammen; so steht es in der Quelle.
 
 ### 48 `noduleVolumeDoublingTime` — Volumenverdopplungszeit (VDT) des Rundherds
@@ -744,8 +744,8 @@
 - **Bezug zum Katalog:** vorhanden `noduleVolumeDoublingTime` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.36 (B, Starker Konsens, geprüft 2026), S. 138. Grad: B; Evidenzlevel: 2. „Im Falle einer radiologisch dokumentierten Größenprogredienz (VDT < 400 Tage) eines isolierten Lungenrundherdes sollte eine definitive pathologische Klärung angestrebt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.35 (0, Starker Konsens, geprüft 2026), S. 138. Grad: 0; Evidenzlevel: 2. „wenn die Volumenzunahme des Rundherdes <25% in einem Jahr beträgt, oder die Volumen-Verdoppelungszeit (VDT) > 600 Tage beträgt“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.36 (B, Starker Konsens, geprüft 2026), S. 138. Grad: B; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.35 (0, Starker Konsens, geprüft 2026), S. 138. Grad: 0; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf.
 
 ### 49 `noduleFollowUpPlan` — CT-Verlaufskontrolle eines Lungenrundherds (Intervalle, Abschluss)
@@ -757,8 +757,8 @@
 - **Bezug zum Katalog:** ergaenzt `recommendedControlInterval` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.34 (B, Starker Konsens, geprüft 2026), S. 138. Grad: B; Evidenzlevel: 2. „sollten nach 3, 6-12 und 18-24 Monaten durchgeführt werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.39 (B, Starker Konsens, geprüft 2026), S. 139. Grad: B; Evidenzlevel: 3, 3. „sollten CT-Verlaufskontrollen über eine Dauer von 3-5 Jahren durchgeführt werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.34 (B, Starker Konsens, geprüft 2026), S. 138. Grad: B; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.39 (B, Starker Konsens, geprüft 2026), S. 139. Grad: B; Evidenzlevel: 3, 3. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwurf recommendedControlInterval gibt das Intervall in Monaten bei kontrollbedürftigem Screening-Befund an. Empf. 6.32 nennt Fälle ohne Kontrolle, Empf. 6.35 das Ende der Kontrollen.
 
 ### 50 `noduleWorkupDecision` — Interdisziplinäre Entscheidung zur Abklärung eines Lungenrundherds
@@ -770,8 +770,8 @@
 - **Bezug zum Katalog:** ergaenzt `recommendedManagement` (Screening-Entwurf)
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.37 (EK, Starker Konsens, geprüft 2026), S. 139. Grad: EK; Evidenzlevel: n/a. „sollte interdisziplinär (Pneumologie, Radiologie, Thoraxchirurgie) entschieden werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.43 (EK, Starker Konsens, geprüft 2026), S. 141. Grad: EK; Evidenzlevel: n/a. „kann ohne vorangegangene Biopsie direkt eine chirurgische Resektion mit intraoperativer Schnellschnittdiagnostik und ggf. kurativer chirurgischer Erweiterung angeboten werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.37 (EK, Starker Konsens, geprüft 2026), S. 139. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.4, Empf. 6.43 (EK, Starker Konsens, geprüft 2026), S. 141. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Screening-Entwürfe recommendedManagement und screeningCaseConference decken das für Screening-Befunde ab. Empf. 6.44 erlaubt bei nicht operablen Patient:innen unter Bedingungen die Strahlentherapie ohne Biopsie.
 
 ### 51 `clinicalTnmClassification` — Klinische TNM-Klassifikation (cTNM) mit Zusätzen und Auflage
@@ -783,9 +783,9 @@
 - **Bezug zum Katalog:** ergaenzt `tnmStage`
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 8.1 TNM Datum, 8.2 TNM Version, 8.3 y-Symbol, 8.4 r-Symbol, 8.5 a-Symbol, 8.6–8.8 c/p-Präfix, 8.9 T-Kategorie, 8.10 m-Symbol, 8.11 N-Kategorie, 8.12 M-Kategorie, 8.17 UICC Stadium; MII KDS Onkologie 2026.0.3: mii-pr-onko-tnm-klassifikation, mii-pr-onko-tnm-t-kategorie, mii-pr-onko-tnm-n-kategorie, mii-pr-onko-tnm-m-kategorie, mii-pr-onko-tnm-y-symbol, mii-pr-onko-tnm-r-symbol, mii-pr-onko-tnm-a-symbol, mii-pr-onko-tnm-m-symbol; mCODE 4.0.0: mcode-tnm-stage-group, mcode-tnm-primary-tumor-category, mcode-tnm-regional-nodes-category, mcode-tnm-distant-metastases-category
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Empf. 6.45 (EK, Starker Konsens, geprüft 2026), S. 148. Grad: EK; Evidenzlevel: n/a. „Die Diagnose Lungenkarzinom soll immer mit einer exakten TNM-Klassifikation begleitet werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5, Einleitung, S. 147. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Eine Stadieneinteilung soll zur prognostischen Abschätzung, zur Therapieplanung und aus Gründen der Qualitätssicherung bei allen Patienten erfolgen.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Hintergrund zu Empf. 6.45 (Grundregeln), S. 150. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „TNM-Klassifikation und Stadien müssen, einmal festgesetzt, in den medizinischen Aufzeichnungen unverändert bleiben.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Empf. 6.45 (EK, Starker Konsens, geprüft 2026), S. 148. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5, Einleitung, S. 147. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Hintergrund zu Empf. 6.45 (Grundregeln), S. 150. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** tnmStage (primarycare) bündelt T, N, M, Präfixe, Stadiengruppe und Auflage in einem CodeableConcept; ein offener Punkt im Element schlägt bereits Teilelemente vor. Für Tumorboard, Qualitätsindikatoren und Register werden die Kategorien einzeln gebraucht. Die 9. Auflage gilt laut Leitlinie auch für SCLC.
 
 ### 52 `pathologicalTnmClassification` — Pathologische TNM-Klassifikation (pTNM, ypTNM)
@@ -797,8 +797,8 @@
 - **Bezug zum Katalog:** ergaenzt `tnmStage`
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 8.1–8.12, 8.17 (wie cTNM, mit c/p-Präfix); MII KDS Onkologie 2026.0.3: mii-pr-onko-tnm-klassifikation, mii-ex-onko-tnm-cp-praefix; mCODE 4.0.0: mcode-tnm-stage-group
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.6, Empf. 6.52 (EK, Starker Konsens, geprüft 2026), S. 170. Grad: EK; Evidenzlevel: n/a. „Das pathologisch-anatomische Staging soll nach den Definitionen der jeweils gültigen TNM-Klassifikation vorgenommen werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.2, Tab. 47 (Stand 03/2025), S. 516. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. „TNM-Klassifikation 9. Auflage“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.6, Empf. 6.52 (EK, Starker Konsens, geprüft 2026), S. 170. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.2, Tab. 47 (Stand 03/2025), S. 516. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Siehe clinicalTnmClassification. Laut S. 150 wird pTNM für die Indikation zur adjuvanten Therapie verwendet.
 
 ### 53 `stageIIIAN2Subgroup` — Untergruppe des Stadiums IIIA(N2) nach Robinson
@@ -810,9 +810,9 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1.1.2, Tab. 23, S. 155. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Klassifikation von Untergruppen des Stadiums IIIA(N2)“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 12 (neu 2022; Nenner), S. 508. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. „Alle Patienten mit Erstdiagnose NSCLC Stad IIIA3 ECOG 0-1“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 7 (modifiziert 2022; Nenner), S. 507. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. „Alle Patienten mit Erstdiagnose NSCLC Stadium IIIA4, IIIB oder IIIC und ECOG 0/1“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1.1.2, Tab. 23, S. 155. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 12 (neu 2022; Nenner), S. 508. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 7 (modifiziert 2022; Nenner), S. 507. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Die Untergruppe steht im Nenner von QI 6 (IIIA1/A2), QI 7 (IIIA4) und QI 12 (IIIA3). In der 9. TNM-Auflage liegt T1 N2a im Stadium IIB (Tab. 26); wie die Untergruppen dazu passen, sagt die Quelle nicht.
 
 ### 54 `distantMetastasisSite` — Lokalisation der Fernmetastasen
@@ -824,8 +824,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 11.1 Lokalisation von Fernmetastase(n), 11.2 Datum der diagnostischen Sicherung von Fernmetastasen; MII KDS Onkologie 2026.0.3: mii-pr-onko-fernmetastasen; mCODE 4.0.0: mcode-secondary-cancer-condition
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1.1.4, Erläuterung zu Tab. 25, S. 159. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „ist es wichtig, alle Lokalisationen der Fernmetastasierung zu dokumentieren und anzugeben, ob nur eine einzige Lokalisation oder multiple Lokalisationen befallen sind“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Hintergrund zu Empf. 6.45, S. 148. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „M: beschreibt den Fernmetastasen-Status“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1.1.4, Erläuterung zu Tab. 25, S. 159. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Hintergrund zu Empf. 6.45, S. 148. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Nötig, um M1b, M1c1 und M1c2 zu unterscheiden. Die Kürzel stehen auf S. 148. Im Bestand bildet brainMriFinding Hirnmetastasen auf das Fernmetastasen-Profil ab; recurrenceOrSecondPrimary verweist für die Lokalisation neuer Fernmetastasen in der Nachsorge ebenfalls auf dieses Profil. Ein Element für die Lokalisation bei Erstdiagnose fehlt. Das oBDS-XML-Schema 3.1.0 führt dieselben Kürzel und zusätzlich den Wert GEN (Gegenprüfung).
 
 ### 55 `oligometastaticDiseaseStatus` — Oligometastasierung (ja/nein)
@@ -837,7 +837,7 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.6 (A, Starker Konsens, geprüft 2026), S. 122. Grad: A; Evidenzlevel: 2. „im klinischen Stadium IB–IIIB und im oligometastasierten Stadium IV soll zum Staging eine Ganzkörper-FDG-PET/CT erfolgen“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.2.1, Empf. 6.6 (A, Starker Konsens, geprüft 2026), S. 122. Grad: A; Evidenzlevel: 2. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Die Kriterien der Oligometastasierung stehen in den Therapiekapiteln, die nicht zu diesem Teilauftrag gehören. Die Angabe steuert die PET/CT-Indikation (Empf. 6.6) und den Nachsorgeplan (Empf. 16.1).
 
 ### 56 `residualTumorClassification` — Residualtumor-Klassifikation (R)
@@ -849,10 +849,10 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 10.1 Beurteilung des lokalen Residualstatus nach Abschluss der Operation, 10.2 Gesamtbeurteilung des Residualstatus; MII KDS Onkologie 2026.0.3: mii-pr-onko-residualstatus
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.7, Hintergrund zu Empf. 6.54, S. 171. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Anhand der gewonnenen Resultate ist zusammenfassend die R-Klassifikation anzugeben“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.7, Empf. 6.54 (EK, Starker Konsens, geprüft 2026), S. 171. Grad: EK; Evidenzlevel: n/a. „Bei der Beurteilung von Resektionspräparaten sollen standardmäßig die Resektionsränder histologisch untersucht werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Hintergrund zu Empf. 6.45 (R-Klassifikation), S. 152. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „ist ebenfalls eine R1-Resektion zu dokumentieren. Diese Dokumentation ist vom Operateur vorzunehmen.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 10 (neu 2022; Nenner), S. 508. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. „kurativer Tumorresektion (anatomische Lungenresektion [OPS-Code 5-323 – 5-328] und R0-Resektion)“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.7, Hintergrund zu Empf. 6.54, S. 171. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.7, Empf. 6.54 (EK, Starker Konsens, geprüft 2026), S. 171. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Hintergrund zu Empf. 6.45 (R-Klassifikation), S. 152. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 10 (neu 2022; Nenner), S. 508. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** R0-Resektion steht im Nenner von QI 6 und QI 10. R2 braucht die Angabe der Operateur:in (S. 171). Die Schreibweise schwankt in der Quelle zwischen R1(cy+) und R1(cyt+). Das oBDS-XML-Schema 3.1.0 kennt R0, R1, R2, R1(is), R1(cy+), RX und U; R0(un) führt es nicht (Gegenprüfung).
 
 ### 57 `lymphovascularPerineuralInvasion` — Lymphgefäß-, Venen- und Perineuralinvasion (L, V, Pn)
@@ -864,8 +864,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 8.13 TNM L-Kategorie, 8.14 TNM V-Kategorie, 8.15 TNM Pn-Kategorie; MII KDS Onkologie 2026.0.3: mii-pr-onko-tnm-l-kategorie, mii-pr-onko-tnm-v-kategorie, mii-pr-onko-tnm-pn-kategorie
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Hintergrund zu Empf. 6.45, S. 149. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Pn: perineurale Invasion (PnX, Pn0, Pn1)“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Hintergrund zu Empf. 6.45 (T-Klassifikation), S. 150. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „kann separat als Pn1 dokumentiert werden, da diese Invasion ein unabhängiger prognostischer Faktor sein kann“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Hintergrund zu Empf. 6.45, S. 149. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.5.1, Hintergrund zu Empf. 6.45 (T-Klassifikation), S. 150. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Das Glossar des Repos führt zusätzlich LV (lymphvaskuläre Invasion) als oBDS-Feld ab XML-Schema 3.1.0; die Leitlinie nennt LV nicht.
 
 ### 58 `examinedAndInvolvedLymphNodes` — Anzahl untersuchter und befallener Lymphknoten
@@ -877,8 +877,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 6.7 Anzahl der untersuchten Lymphknoten, 6.8 Anzahl der befallenen Lymphknoten; MII KDS Onkologie 2026.0.3: mii-pr-onko-anzahl-untersuchte-lymphknoten, mii-pr-onko-anzahl-befallene-lymphknoten
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.3, Hintergrund zu Empf. 6.48/6.49, S. 165. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Die Anzahl der befallenen und der untersuchten Lymphknoten soll – soweit möglich – angegeben werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.2, Tab. 47 (Stand 03/2025), S. 516. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. „Angabe (getrennt nach intrapulmonal, hilär und mediastinal; Bezeichnung mediastinaler LK-Stationen nach klinischen Angaben)“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.3, Hintergrund zu Empf. 6.48/6.49, S. 165. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.2, Tab. 47 (Stand 03/2025), S. 516. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Die UICC empfiehlt laut S. 154 mindestens 6 entfernte Lymphknoten bzw. Stationen für pN0. Empf. 6.48 regelt die Aufarbeitung (vollständige Einbettung, mindestens 2 Schnittstufen).
 
 ### 59 `tumorClonalityAnalysis` — Klonalitätsanalyse bei multiplen Lungentumoren
@@ -890,7 +890,7 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.6, Empf. 6.53 (EK, Starker Konsens, geprüft 2026), S. 170. Grad: EK; Evidenzlevel: n/a. „Bei multiplen Lungentumoren sollte zur Klärung der Frage einer kurativen lokalen Therapie eine Analyse zur Klonalität durchgeführt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.6, Empf. 6.53 (EK, Starker Konsens, geprüft 2026), S. 170. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Sensibel wegen der molekularen Tumordaten.
 
 ### 60 `structuredPathologyReport` — Pathologiebericht Lungenkarzinom (Biopsie / Resektionspräparat)
@@ -902,8 +902,8 @@
 - **Bezug zum Katalog:** ergaenzt `diagnosticReportDocument`
 - **Standardziele (geprüft):** MII KDS Onkologie 2026.0.3: mii-pr-onko-befund (Profilname geprüft, Passung nicht)
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.1, Einleitung zu Tab. 46 und 47 (Stand 03/2025), S. 514. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. „Die nachfolgenden Tabellen fassen zusammen, welche Angaben in einem Pathologiebericht enthalten sein sollen.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Hintergrund zu Empf. 6.46/6.47, S. 164. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Ein Template für die Pathologiebefunde von Biopsie und Resektionspräparat kann den Anlagen Kapitel 19.1 und Kapitel 19.2 entnommen werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.1, Einleitung zu Tab. 46 und 47 (Stand 03/2025), S. 514. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Hintergrund zu Empf. 6.46/6.47, S. 164. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** diagnosticReportDocument (primarycare) führt den Histologiebefund als Dokument aus hausärztlicher Sicht. Die Templates verweisen für die Ausprägungen auf den Basisdatensatz der Krebsregister. Die Einzelangaben stehen als eigene Kandidaten in dieser Liste.
 
 ### 61 `tumorHistology` — Histologie (WHO-Typisierung)
@@ -915,7 +915,7 @@
 - **Bezug zum Katalog:** vorhanden `tumorHistology`
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 6.3 Morphologie-Code, 6.4 Morphologie ICD-O/Blue Book Version; MII KDS Onkologie 2026.0.3: mii-pr-onko-histologie-icdo3; mCODE 4.0.0: mcode-histologic-behavior-and-type
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.4, Empf. 6.50 (EK, Starker Konsens, geprüft 2026), S. 165. Grad: EK; Evidenzlevel: n/a. „Die histologische Typisierung von Lungentumoren an Resektionspräparaten wie auch anhand kleiner Biopsien und zytologischer Präparate soll nach den Kriterien der jeweils gültigen WHO-Klassifikation vorgenommen werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.4, Empf. 6.50 (EK, Starker Konsens, geprüft 2026), S. 165. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Das Bestandselement liegt in primarycare. Laut S. 169 soll „NSCLC-NOS“ so selten wie möglich verwendet werden; die Templates verlangen zusätzlich den ICD-O-3-Code.
 
 ### 62 `pathologySpecimen` — Untersuchungsmaterial (Art, Größe, Lokalisation)
@@ -927,8 +927,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** MII KDS Onkologie 2026.0.3: mii-pr-onko-specimen; mCODE 4.0.0: mcode-human-specimen
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026), S. 162. Grad: EK; Evidenzlevel: n/a. „Art und Größe des Präparates (z. B. Pneumonektomie, Lobektomie, Segmentresektion)“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.2, Tab. 47 (Stand 03/2025), S. 515. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. „Angabe Größe Präparat in 3 Dimensionen in mm“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026), S. 162. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.2, Tab. 47 (Stand 03/2025), S. 515. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 
 ### 63 `pathologicalTumorSize` — Tumorgröße am Präparat
 
@@ -939,8 +939,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** MII KDS Onkologie 2026.0.3: mii-pr-onko-tumorgroesse; mCODE 4.0.0: mcode-tumor-size
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026), S. 162. Grad: EK; Evidenzlevel: n/a. „sollen die folgenden Parameter erfasst werden: … Tumorlokalisation, … Tumorgröße/Tumorausdehnung“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.2, Tab. 47 (Stand 03/2025), S. 515. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. „größter invasiver Durchmesser in mm“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026), S. 162. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.2, Tab. 47 (Stand 03/2025), S. 515. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Für die T-Kategorie zählt laut S. 150 die invasive Komponente. Die Tumorlokalisation im Resektat (zentral, subpleural, Segment) kann als Zusatz zu tumorLocalisation geführt werden.
 
 ### 64 `tumorExtentAndPleuralInvasion` — Tumorausdehnung und Infiltration (Pleura, Thoraxwand, Nachbarstrukturen)
@@ -952,8 +952,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026), S. 162. Grad: EK; Evidenzlevel: n/a. „Beziehung des Tumors zur Pleura visceralis/Thoraxwand“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Hintergrund zu Empf. 6.46/6.47, S. 163. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Bei der histologischen Untersuchung ist auch die für die TNM-Klassifikation relevante Beziehung des Tumors zur Pleura visceralis zu erfassen (EvG-Färbung erforderlich).“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026), S. 162. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Hintergrund zu Empf. 6.46/6.47, S. 163. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Die Angabe bestimmt die T-Kategorie mit.
 
 ### 65 `resectionMarginDistance` — Abstand des Tumors zu den Resektionsrändern
@@ -965,8 +965,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026), S. 162. Grad: EK; Evidenzlevel: n/a. „Beziehung/Abstand des Tumors zu den Resektionsrändern, insbesondere zum Bronchusresektionsrand“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.2, Tab. 47 (Stand 03/2025), S. 515. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. „Angabe Abstand zu Resektionsrändern in mm“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026), S. 162. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.2, Tab. 47 (Stand 03/2025), S. 515. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Grundlage der R-Klassifikation (residualTumorClassification).
 
 ### 66 `additionalTumorFoci` — Weitere Tumorherde im Resektat
@@ -978,8 +978,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026), S. 162. Grad: EK; Evidenzlevel: n/a. „Erfassung ggf. vorhandener weiterer Tumorherde“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.2, Tab. 47 (Stand 03/2025), S. 515. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. „sind weitere Tumorherde vorhanden? J/N?“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026), S. 162. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.2, Tab. 47 (Stand 03/2025), S. 515. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Weitere Herde beeinflussen die T- bzw. M-Kategorie; bei multiplen Tumoren folgt die Klonalitätsanalyse (tumorClonalityAnalysis).
 
 ### 67 `nonNeoplasticLungFinding` — Veränderungen des tumorfreien Lungengewebes
@@ -991,8 +991,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.47 (EK, Starker Konsens, geprüft 2026), S. 163. Grad: EK; Evidenzlevel: n/a. „Das tumorfreie Lungengewebe soll hinsichtlich der Frage tumorbedingter und tumorunabhängiger Veränderungen histologisch untersucht werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026), S. 162. Grad: EK; Evidenzlevel: n/a. „Veränderungen des tumorfreien Lungengewebes“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.47 (EK, Starker Konsens, geprüft 2026), S. 163. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.2, Empf. 6.46 (EK, Starker Konsens, geprüft 2026), S. 162. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Das asservierte tumorfreie Gewebe eignet sich laut S. 164 auch für Lungenstaubanalysen; das berührt die Berufskrankheiten-Abklärung.
 
 ### 68 `histologicGrade` — Histopathologisches Grading
@@ -1004,8 +1004,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Feld 6.6 Grading; MII KDS Onkologie 2026.0.3: mii-pr-onko-grading; mCODE 4.0.0: mcode-histologic-grade
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.8, Empf. 6.55 (EK, Starker Konsens, geprüft 2026), S. 172. Grad: EK; Evidenzlevel: n/a. „Bei der Beurteilung von Resektionspräparaten pulmonaler Adenokarzinome soll der Differenzierungsgrad (Grading) gemäß den Empfehlungen der aktuellen WHO-Klassifikation (5. Auflage, 2021) angegeben werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.8, Empf. 6.56 (EK, Konsens, geprüft 2026), S. 172. Grad: EK; Evidenzlevel: n/a. „Bei diesen Tumoren soll daher ein histopathologisches Grading nicht gesondert angegeben werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.8, Empf. 6.55 (EK, Starker Konsens, geprüft 2026), S. 172. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.8, Empf. 6.56 (EK, Konsens, geprüft 2026), S. 172. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Für Plattenepithel- und adenosquamöse Karzinome nennt die Quelle ein dreistufiges System bei unzureichender Datenlage (S. 172).
 
 ### 69 `tumorRegressionGrade` — Regressionsgrading nach Junker
@@ -1017,8 +1017,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.9, Empf. 6.57 (EK, Starker Konsens, geprüft 2026), S. 173. Grad: EK; Evidenzlevel: n/a. „Nach vorausgegangener Radio- und/oder Chemotherapie sollte im Resektat das Ausmaß der therapieinduzierten Tumorregression mikroskopisch ermittelt und entsprechend dem Regressionsgrading nach Junker angegeben werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.9, Hintergrund zu Empf. 6.57, S. 174. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „komplette therapieinduzierte Tumorregression ohne Nachweis vitalen Tumorgewebes im Bereich des Primärtumors und der regionären Lymphknoten“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.9, Empf. 6.57 (EK, Starker Konsens, geprüft 2026), S. 173. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.9, Hintergrund zu Empf. 6.57, S. 174. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Tab. 47 nennt „RG I-III“. Aus RG IIb und RG III ergeben sich laut S. 173 die Studienendpunkte MPR und pCR.
 
 ### 70 `proliferationIndexKi67` — Proliferationsfraktion (Ki67/MiB1) bei neuroendokrinen Lungentumoren
@@ -1030,8 +1030,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.5, Empf. 6.51 (EK, Konsens, geprüft 2026), S. 169. Grad: EK; Evidenzlevel: n/a. „soll die Diagnose immunhistochemisch bestätigt und die Proliferationsfraktion des Tumorgewebes immunhistochemisch bestimmt werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.5, Hintergrund zu Empf. 6.51, S. 169. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „die Proliferationsfraktion des Tumorgewebes immunhistochemisch zu bestimmen (Ki67, MiB1) und in dem Befundbericht anzugeben“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.5, Empf. 6.51 (EK, Konsens, geprüft 2026), S. 169. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.5, Hintergrund zu Empf. 6.51, S. 169. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Betrifft typisches und atypisches Karzinoid, kleinzelliges und großzelliges neuroendokrines Karzinom. Die WHO unterscheidet Karzinoide nach Mitosen pro 2 mm², nicht nach Ki67 (S. 169).
 
 ### 71 `pdl1TumorProportionScore` — PD-L1-Expression: Tumour Proportion Score (TPS)
@@ -1043,9 +1043,9 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** mCODE 4.0.0: mcode-tumor-marker-test (Profilname geprüft, Eignung für PD-L1 nicht)
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.60 (EK, Starker Konsens, geprüft 2026), S. 175. Grad: EK; Evidenzlevel: n/a. „Das Ergebnis ist als Prozentsatz membranös positiver Tumorzellen (Tumour Proportion Score, TPS) anzugeben.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.62 (EK, Starker Konsens, geprüft 2026), S. 176. Grad: EK; Evidenzlevel: n/a. „In den Gewebeproben von Therapie-naiven Patienten im Stadium IV soll parallel zu den molekularpathologischen Untersuchungen eine immunhistochemische Untersuchung auf PD-L1-Expression durchgeführt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 13 (neu 2022; Nenner), S. 509. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. „Alle Patienten nach definitiver Radiochemotherapie ohne Progress und mit PD-L1-Expression von ≥ 1% auf Tumorzellen“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.60 (EK, Starker Konsens, geprüft 2026), S. 175. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.62 (EK, Starker Konsens, geprüft 2026), S. 176. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 13 (neu 2022; Nenner), S. 509. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Gefordert für NSCLC im Stadium IB–III (Empf. 6.60) und im Stadium IV vor Erstlinientherapie (Empf. 6.62). Im Bestand kommt PD-L1 nur in Texten von systemicTherapyRegimen und immuneRelatedAdverseEvent vor. Im geprüften MII-Onkologie-Release 2026.0.3 gibt es kein eigenes PD-L1-Profil.
 
 ### 72 `pdl1ImmuneCellScore` — PD-L1-Expression: Immune Cell Score (IC-Score)
@@ -1057,8 +1057,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.62 (EK, Starker Konsens, geprüft 2026), S. 176. Grad: EK; Evidenzlevel: n/a. „und als Prozentsatz positiver Immunzellen (Immun Cell Score, IC-Score) anzugeben“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Hintergrund (Testung auf PD-L1-Expression), S. 178. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „ist seine Angabe bei zytologischen Präparaten und vielen EBUS-TBNA-Präparaten allerdings nicht möglich“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.62 (EK, Starker Konsens, geprüft 2026), S. 176. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Hintergrund (Testung auf PD-L1-Expression), S. 178. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Ein Wert „nicht bestimmbar“ ist nötig (zytologisches Material).
 
 ### 73 `molecularPathologyTesting` — Molekularpathologische Untersuchung (Durchführung und Umfang)
@@ -1070,11 +1070,11 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.61 (EK, Starker Konsens, geprüft 2026), S. 175. Grad: EK; Evidenzlevel: n/a. „von allen NSCLC im Stadium IV sollen molekularpathologische Untersuchungen hinsichtlich aller therapeutisch relevanten molekularen Veränderungen“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 1 (modifiziert 2022; Zähler), S. 504. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. „Pat. im Nenner mit Untersuchung von mind. EGFR-Mutationen in den Exonen 18-21 und BRAF V600-Mutationen und ALK-Fusionen und ROS1-Fusionen und RET-Fusionen und NTRK1-3 Fusionen“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 10 (neu 2022; Zähler), S. 508. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. „Patienten des Nenners mit Testung auf EGFR-Mutationen in den Exonen 19 und 21“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.59 (EK, Starker Konsens, geprüft 2026), S. 174. Grad: EK; Evidenzlevel: n/a. „Bei allen nicht resezierbaren NSCLC im Stadium III sollen anhand des zur Verfügung stehenden Tumorgewebes/der Tumorzellen molekularpathologische Untersuchungen“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.63 (EK, Starker Konsens, geprüft 2026), S. 176. Grad: EK; Evidenzlevel: n/a. „Bei den molekularpathologischen Untersuchungen soll eine Methodik eingesetzt werden, die innerhalb von 10 Arbeitstagen zu einer definitiven Diagnose kommt“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.61 (EK, Starker Konsens, geprüft 2026), S. 175. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 1 (modifiziert 2022; Zähler), S. 504. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 10 (neu 2022; Zähler), S. 508. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.59 (EK, Starker Konsens, geprüft 2026), S. 174. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.63 (EK, Starker Konsens, geprüft 2026), S. 176. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** QI 1 zählt sechs Zielstrukturen, Empf. 6.61 nennt zehn als Mindestanforderung. Im Bestand gibt es nur die erneute Testung bei Progress (molecularRetestingCtdna). Sensibel wegen der genetischen Tumordaten. Die Gegenprüfung hat den Kandidaten molecularReportTurnaround (Dauer bis zum Befund) gestrichen: Die Dauer ist ein Rechenwert aus Eingangs- und Befunddatum und kein eigenes Datenelement. Die Fundstelle Empf. 6.63 steht jetzt hier.
 
 ### 74 `driverAlterationFinding` — Ergebnis der Testung auf therapierelevante molekulare Veränderungen
@@ -1086,9 +1086,9 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 23.1 Genetische Variante Name, 23.2 Genetische Variante Ausprägung; MII KDS Onkologie 2026.0.3: mii-pr-onko-genetische-variante; mCODE 4.0.0: mcode-genomic-variant
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.58 (EK, Starker Konsens, geprüft 2026), S. 174. Grad: EK; Evidenzlevel: n/a. „Eine Testung auf EGFR-Mutationen in den Exonen 19 und 21 und ALK-Fusionen soll anhand des zur Verfügung stehenden Tumorgewebes/der Tumorzellen bei NSCLC in frühen Tumorstadien (IB – IIIA, hinsichtlich ALK bei Tumoren ≥ 4 cm) vorgenommen werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 3 (modifiziert 2022; Nenner), S. 505. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. „Alle Patienten mit Erstdiagnose NSCLC Stadium IV, ALK pos.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.1, Tab. 46 (Stand 03/2025), S. 514. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. „Molekularpathologische Untersuchungen: Mindestens: von allen NSCLC Stadium IV vor Erstlinientherapie“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.58 (EK, Starker Konsens, geprüft 2026), S. 174. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 3 (modifiziert 2022; Nenner), S. 505. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 19.1, Tab. 46 (Stand 03/2025), S. 514. Grad: keine (Anlage, Template ohne Empfehlungsgrad); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Die Ergebnisse stehen im Nenner von QI 2 (EGFR del 19, L858R) und QI 3 (ALK positiv). molecularResistanceFinding (surveillance) hat dieselbe Struktur für den Zeitpunkt der Resistenz. Zu entscheiden: ein Element für beide Zeitpunkte oder zwei.
 
 ### 75 `tumorCellContent` — Tumorzellanteil der untersuchten Probe
@@ -1100,7 +1100,7 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.63 (EK, Starker Konsens, geprüft 2026), S. 176. Grad: EK; Evidenzlevel: n/a. „und die sensitiv genug ist, um Mutationen auch in Geweben mit nur 10 % Tumoranteil nachweisen zu können“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.63 (EK, Starker Konsens, geprüft 2026), S. 176. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Die Quelle verlangt die Angabe im Befund nicht ausdrücklich.
 
 ### 76 `liquidBiopsyAtDiagnosis` — Liquid Biopsy bei unzureichendem Gewebe (Erstdiagnostik)
@@ -1112,7 +1112,7 @@
 - **Bezug zum Katalog:** ergaenzt `molecularRetestingCtdna`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.64 (EK, Starker Konsens, geprüft 2026), S. 177. Grad: EK; Evidenzlevel: n/a. „Bei nicht ausreichendem Gewebe für eine molekulare Diagnostik, und wenn eine erneute Biopsie nicht mit vertretbarem Risiko durchgeführt werden kann, soll eine Liquid Biopsy durchgeführt werden, vorausgesetzt eine histologische/zytologische Diagnosesicherung ist gegeben.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.64 (EK, Starker Konsens, geprüft 2026), S. 177. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** molecularRetestingCtdna (surveillance) beschreibt die Liquid Biopsy nur bei Progress unter zielgerichteter Therapie.
 
 ### 77 `molecularRetestingCtdna` — Molekulares Retesting bei erworbener Resistenz
@@ -1124,8 +1124,8 @@
 - **Bezug zum Katalog:** vorhanden `molecularRetestingCtdna`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.65 (EK, Starker Konsens, geprüft 2026), S. 177. Grad: EK; Evidenzlevel: n/a. „Bei akquirierter EGFR-TKI-Resistenz sowie akquirierter Resistenz nach ALK-, ROS1- oder RET-Inhibitor-Therapie sollte eine Gewinnung von Tumorzellmaterial zur umfassenden Testung auf Resistenzmechanismen durchgeführt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.66 (EK, Konsens, geprüft 2026), S. 177. Grad: EK; Evidenzlevel: n/a. „sollte ergänzend eine Liquid Biopsy zur Bestimmung von Resistenzmechanismen durchgeführt werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.65 (EK, Starker Konsens, geprüft 2026), S. 177. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.6.10, Empf. 6.66 (EK, Konsens, geprüft 2026), S. 177. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Das Ergebnis liegt im Bestandselement molecularResistanceFinding.
 
 ### 78 `preoperativeFev1Absolute` — FEV1 postbronchodilatatorisch, Absolutwert (vor Therapie)
@@ -1137,8 +1137,8 @@
 - **Bezug zum Katalog:** ergaenzt `fev1PercentPredicted`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2, Empf. 6.69 (B, Konsens, ausgesetzt 2026), S. 181. Grad: B (ausgesetzt 2026); Evidenzlevel: im Kasten nicht angegeben. „Bei einer geplanten Lobektomie sollte bei einem postbronchodilatatorischen FEV1 >1,5 l und einer Diffusionskapazität (TLCO) >60 % des Sollwertes“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2.1 (Kapitel ausgesetzt 2026), S. 181. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Daher werden die Werte des FEV1 als Absolutwerte angegeben.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2, Empf. 6.69 (B, Konsens, ausgesetzt 2026), S. 181. Grad: B (ausgesetzt 2026); Evidenzlevel: im Kasten nicht angegeben. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2.1 (Kapitel ausgesetzt 2026), S. 181. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** fev1PercentPredicted (followup) führt nur den Prozentwert vom Soll. Kap. 6.7 ist wegen Überarbeitung ausgesetzt; die Schwellen können sich ändern.
 
 ### 79 `dlcoPercentPredicted` — DLCO/TLCO (% vom Soll) vor Therapie
@@ -1150,7 +1150,7 @@
 - **Bezug zum Katalog:** vorhanden `dlcoPercentPredicted`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2.1 (Kapitel ausgesetzt 2026), S. 181. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „soll eine präoperative Lungenfunktionsprüfung primär die Bestimmung der TLCO beinhalten“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2.1 (Kapitel ausgesetzt 2026), S. 181. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Das Bestandselement liegt in followup und ist als Ergebnis der Nachsorge-Lungenfunktion beschrieben.
 
 ### 80 `predictedPostoperativeLungFunction` — Prädiktive postoperative Lungenfunktion (ppoFEV1, ppoTLCO)
@@ -1162,8 +1162,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2.3, Tab. 28 (Kapitel ausgesetzt 2026), S. 183. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Das kalkulierte postoperative FEV1 wird in Litern angegeben.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2.4 (Kapitel ausgesetzt 2026), S. 184. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Für das postoperative FEV1 wird ein Wert von größer 800 ml bzw. über 30 % Soll als untere Grenze empfohlen“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2.3, Tab. 28 (Kapitel ausgesetzt 2026), S. 183. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2.4 (Kapitel ausgesetzt 2026), S. 184. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Kap. 6.7 ist ausgesetzt.
 
 ### 81 `lungPerfusionScintigraphy` — Quantitative Lungenperfusionsszintigrafie
@@ -1175,8 +1175,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2, Empf. 6.70 (B, Konsens, ausgesetzt 2026), S. 181. Grad: B (ausgesetzt 2026); Evidenzlevel: im Kasten nicht angegeben. „sollten eine Ganzkörperplethysmographie, eine Blutgasanalyse in Ruhe, eine quantitative Lungenperfusionsszintigrafie und eine Spiroergometrie durchgeführt werden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.1, Hintergrund (Lungenperfusionsszintigraphie), S. 120. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „liefert den regionalen Anteil der Perfusion des zu resezierenden oder zu bestrahlenden Anteils an der Gesamtperfusion“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2, Empf. 6.70 (B, Konsens, ausgesetzt 2026), S. 181. Grad: B (ausgesetzt 2026); Evidenzlevel: im Kasten nicht angegeben. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.1, Hintergrund (Lungenperfusionsszintigraphie), S. 120. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Kap. 6.7 ist ausgesetzt. Eingangsgröße für predictedPostoperativeLungFunction.
 
 ### 82 `bloodGasAnalysisAtRest` — Blutgasanalyse und Sauerstoffsättigung in Ruhe
@@ -1188,8 +1188,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2, Empf. 6.70 (B, Konsens, ausgesetzt 2026), S. 181. Grad: B (ausgesetzt 2026); Evidenzlevel: im Kasten nicht angegeben. „sollten eine Ganzkörperplethysmographie, eine Blutgasanalyse in Ruhe“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.3 (Kapitel ausgesetzt 2026), S. 184. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „eine Sauerstoffsättigung (SaO2) unter 90 % in Ruhe“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.2, Empf. 6.70 (B, Konsens, ausgesetzt 2026), S. 181. Grad: B (ausgesetzt 2026); Evidenzlevel: im Kasten nicht angegeben. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.3 (Kapitel ausgesetzt 2026), S. 184. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Kap. 6.7 ist ausgesetzt.
 
 ### 83 `maximalOxygenUptake` — Maximale Sauerstoffaufnahme (VO2max, Spiroergometrie)
@@ -1201,8 +1201,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.4, Empf. 6.71 (B, Konsens, ausgesetzt 2026), S. 184. Grad: B (ausgesetzt 2026); Evidenzlevel: im Kasten nicht angegeben. „Zur Beurteilung des Operationsrisikos im Zusammenhang mit einer Lungenresektion sollte die Spiroergometrie als standardisierter Belastungstest eingesetzt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.4 (Kapitel ausgesetzt 2026), S. 185. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Als Risikoindikator dient die maximale Sauerstoffaufnahme (VO2max).“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.4, Empf. 6.71 (B, Konsens, ausgesetzt 2026), S. 184. Grad: B (ausgesetzt 2026); Evidenzlevel: im Kasten nicht angegeben. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.4 (Kapitel ausgesetzt 2026), S. 185. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Kap. 6.7 ist ausgesetzt.
 
 ### 84 `preoperativeCardiacAssessment` — Präoperative kardiovaskuläre Abklärung (EKG, Echokardiografie)
@@ -1214,7 +1214,7 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.5, Empf. 6.72 (A, Konsens, ausgesetzt 2026), S. 185. Grad: A (ausgesetzt 2026); Evidenzlevel: im Kasten nicht angegeben. „Vor einer geplanten Lungenresektion soll ein EKG aufgezeichnet werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.5, Empf. 6.72 (A, Konsens, ausgesetzt 2026), S. 185. Grad: A (ausgesetzt 2026); Evidenzlevel: im Kasten nicht angegeben. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Wegen der Aussetzung des Kapitels trotz Grad A nur Priorität B. Empf. 6.73 und 6.74 regeln die Abklärung nach Myokardinfarkt und bei Karotisstenose.
 
 ### 85 `functionalOperability` — Funktionelle Operabilität (Gesamtbeurteilung)
@@ -1226,8 +1226,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7, Abb. 11 (Kapitel ausgesetzt 2026), S. 189. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Algorithmus zur Beurteilung der Operabilität für lungenresezierende Eingriffe“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 11 (neu 2022; Titel), S. 508. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. „Stereotaktische Strahlentherapie bei allgemein oder funktionell inoperablen Patienten NSCLC I/IIA“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7, Abb. 11 (Kapitel ausgesetzt 2026), S. 189. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 11 (neu 2022; Titel), S. 508. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** tumorBoardDecision (primarycare) nennt „Therapiebarkeit“ nur als Freitext. Der Nenner von QI 11 stützt sich auf die Tumorkonferenz-Empfehlung gegen eine Resektion, nicht auf dieses Element.
 
 ### 86 `geriatricAssessment` — Geriatrisches Screening und Basis-Assessment
@@ -1239,7 +1239,7 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.7 (Kapitel ausgesetzt 2026), S. 189. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. „Bei Hinweisen auf das Vorliegen eines Alterssyndroms (Intelligenzabbau, Immobilität, Instabilität, Inkontinenz und Impairment) besteht die Indikation für ein geriatrisches Screening - und Basis-Assessment“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.7.7 (Kapitel ausgesetzt 2026), S. 189. Grad: keine (Hintergrundtext); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Kap. 6.7 ist ausgesetzt. Die Leitlinie nennt kein Instrument. Sobald ein Instrument feststeht, wäre der Wert ein Fall für das Bestandselement standardizedAssessmentScore.
 
 ### 87 `pretherapeuticTumorBoard` — Prätherapeutische Vorstellung in der Tumorkonferenz
@@ -1251,8 +1251,8 @@
 - **Bezug zum Katalog:** ergaenzt `tumorBoardDecision`
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 18.1 Tumorkonferenz Therapieplanung Datum, 18.2 Tumorkonferenz Therapieplanung Typ; MII KDS Onkologie 2026.0.3: mii-pr-onko-tumorkonferenz
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 17, Empf. 17.1 (EK, Starker Konsens, geprüft 2026), S. 501. Grad: EK; Evidenzlevel: n/a. „Jeder neu diagnostizierte Patient mit Lungenkarzinom soll in einem Thorax-Onkologischen Tumorboard vorgestellt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 5 (modifiziert 2022; Zähler), S. 506. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. „Patienten im Nenner, die prätherapeutisch in der interdisziplinären Tumorkonferenz vorgestellt wurden“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 17, Empf. 17.1 (EK, Starker Konsens, geprüft 2026), S. 501. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 5 (modifiziert 2022; Zähler), S. 506. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** tumorBoardDecision (primarycare, Datentyp text) beschreibt den Beschluss. Sein Mapping nennt oBDS 18.1/18.2 und mii-pr-onko-tumorkonferenz bereits, und ein offener Punkt im Element schlägt kodierte Teilelemente vor (Konferenztyp, Empfehlungstyp, Abweichung). QI 5 braucht Datum und Zeitpunkt der Vorstellung als auswertbare Angabe.
 
 ### 88 `tumorBoardTherapyRecommendation` — Therapieempfehlung der Tumorkonferenz (kodiert)
@@ -1264,7 +1264,7 @@
 - **Bezug zum Katalog:** ergaenzt `tumorBoardDecision`
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Feld 19.1 Tumorkonferenz Therapieempfehlung Typ; MII KDS Onkologie 2026.0.3: mii-pr-onko-therapieempfehlung-operation, mii-pr-onko-therapieempfehlung-medikation, mii-pr-onko-therapieempfehlung-kombinationstherapie
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 11 (neu 2022; Nenner), S. 508. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. „Alle Patienten mit Erstdiagnose NSCLC Stad I/IIA mit Tumorkonferenz-Empfehlung gegen eine Resektion“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 11 (neu 2022; Nenner), S. 508. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Der Freitext in tumorBoardDecision reicht für die Berechnung von QI 11 nicht aus; das Mapping des Bestandselements nennt oBDS 19.1 bereits. Die Werteliste ist ein Vorschlag aus den QI; die Leitlinie gibt keine Liste vor. Das oBDS-XML-Schema 3.1.0 führt als Empfehlungstypen CH, HO, IM, ZS, SZ, CI, CZ, CIZ, IZ, WW, AS, WS, OP, ST, SO und KW; einen Wert „gegen Resektion“ gibt es dort nicht (Gegenprüfung).
 
 ### 89 `guidelineDeviationReason` — Begründung einer leitlinienabweichenden Therapieentscheidung
@@ -1276,7 +1276,7 @@
 - **Bezug zum Katalog:** ergaenzt `tumorBoardDecision`
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Feld 19.2 Tumorkonferenz/Therapieempfehlung Therapieabweichung auf Wunsch des Patienten (deckt nur einen Grund ab)
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 17, Empf. 17.2 (EK, Starker Konsens, geprüft 2026), S. 501. Grad: EK; Evidenzlevel: n/a. „Abweichende Therapieentscheidungen sollen im Tumorboardprotokoll begründet und dokumentiert werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 17, Empf. 17.2 (EK, Starker Konsens, geprüft 2026), S. 501. Grad: EK; Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Das Mapping des Bestandselements tumorBoardDecision nennt oBDS 19.2 bereits. Das Feld erfasst nur die Abweichung auf Wunsch der Patient:in (J, N, U laut oBDS-XML-Schema 3.1.0), keine Begründung (Gegenprüfung).
 
 ### 90 `cancerDiagnosis` — Krebsdiagnose mit Datum der Erstdiagnose
@@ -1288,7 +1288,7 @@
 - **Bezug zum Katalog:** vorhanden `cancerDiagnosis`
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 5.1 Primärtumor Tumordiagnose ICD Code, 5.6 Primärtumor Diagnosedatum; MII KDS Onkologie 2026.0.3: mii-pr-onko-diagnose-primaertumor; mCODE 4.0.0: mcode-primary-cancer-condition
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 5 (modifiziert 2022; Nenner), S. 506. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. „Alle Patienten mit Erstdiagnose Lungenkarzinom“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 5 (modifiziert 2022; Nenner), S. 506. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Fast alle QI-Nenner beginnen mit „Erstdiagnose“. Das Bestandselement liegt in primarycare.
 
 ### 91 `systemicTherapyRegimen` — Systemtherapie-Regime (Erstlinie für die Qualitätsindikatoren)
@@ -1300,9 +1300,9 @@
 - **Bezug zum Katalog:** vorhanden `systemicTherapyRegimen`
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 16.4 Systemische Therapie Protokoll, 16.6 Systemische Therapie Substanz; MII KDS Onkologie 2026.0.3: mii-pr-onko-systemische-therapie, mii-pr-onko-systemische-therapie-medikation; mCODE 4.0.0: mcode-cancer-related-medication-request
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 14 (modifiziert 2023; Zähler), S. 509. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. „Patienten des Nenners mit (Chemo)-Immuntherapie“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 3 (modifiziert 2022; Zähler), S. 505. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. „Patienten im Nenner mit Beginn ZNS-wirksamer ALK-spezifischer TKI-Therapie“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 16 (neu 2022; Zähler), S. 513. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. „Patienten des Nenners mit Kombination mit PD-L1-Antikörper-Therapie (Atezolizumab oder Durvalumab)“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 14 (modifiziert 2023; Zähler), S. 509. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 3 (modifiziert 2022; Zähler), S. 505. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 16 (neu 2022; Zähler), S. 513. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Das Bestandselement (surveillance) beschreibt das „aktuelle“ Regime. Die QI brauchen das Regime der Erstlinie bei Therapiebeginn; dazu gehört therapyLineNumber (vorhanden). In QI 14 steht bei der ersten Referenz-Empfehlung ein defekter Verweis („8.72[BROKEN_LINK …“).
 
 ### 92 `systemicTherapyStartDate` — Beginn der Systemtherapie
@@ -1314,8 +1314,8 @@
 - **Bezug zum Katalog:** ergaenzt `systemicTherapyRegimen`
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Feld 16.5 Systemische Therapie Beginn; MII KDS Onkologie 2026.0.3: mii-pr-onko-systemische-therapie
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 2 (modifiziert 2022; Zähler), S. 505. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. „Patienten im Nenner mit Beginn einer Erstlinientherapie mit EGFR-TKI“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 6 (geprüft 2022; Referenz-Empfehlung 8.42), S. 506. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. „Die Chemotherapie soll nach Abschluss der Wundheilung innerhalb von 60 Tagen nach Resektion erfolgen.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 2 (modifiziert 2022; Zähler), S. 505. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 6 (geprüft 2022; Referenz-Empfehlung 8.42), S. 506. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Im Bestand gibt es kein eigenes Element für den Therapiebeginn. Das Mapping von cancerTreatmentHistory (primarycare) nennt den Beginn (oBDS 16.5) bereits; ein offener Punkt dort hält fest, dass der Datentyp CodeableConcept den Zeitraum nicht trägt (Gegenprüfung). Die Therapiekapitel selbst gehören nicht zu diesem Teilauftrag; die Fundstelle ist die QI-Tabelle.
 
 ### 93 `systemicTherapySetting` — Stellung der Systemtherapie zur Lokaltherapie
@@ -1327,8 +1327,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 16.1 Intention der systemischen Therapie, 16.2 Systemische Therapie Stellung zu operativer Therapie; MII KDS Onkologie 2026.0.3: mii-ex-onko-systemische-therapie-stellungzurop, mii-ex-onko-systemische-therapie-intention
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 6 (geprüft 2022; Zähler), S. 506. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a (8.25, 8.27, 8.41), LoE 1b (8.42). „Patienten im Nenner mit einer adjuvanten Chemotherapie mit Cisplatin-basierter Kombination“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 13 (neu 2022; Zähler), S. 509. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. „Patienten des Nenners mit begonnener Durvalumab-Therapie“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 6 (geprüft 2022; Zähler), S. 506. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a (8.25, 8.27, 8.41), LoE 1b (8.42). [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 13 (neu 2022; Zähler), S. 509. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Verwandt: treatmentIntent (kurativ/palliativ). In QI 6 nennt die Spalte „Referenz-Empfehlung“ 8.20 und 8.42, die Spalte „Evidenzgrundlage“ 8.25, 8.27, 8.41 und 8.42. QI 13 nennt keine Referenz-Empfehlung.
 
 ### 94 `lungResectionProcedure` — Lungenresektion (Art, OPS-Kode, Datum, Lymphknotendissektion)
@@ -1340,8 +1340,8 @@
 - **Bezug zum Katalog:** ergaenzt `cancerTreatmentHistory`
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 13.1 Intention der Operation, 13.2 OP Datum, 13.3 OPS; MII KDS Onkologie 2026.0.3: mii-pr-onko-operation; mCODE 4.0.0: mcode-cancer-related-surgical-procedure
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 10 (neu 2022; Nenner), S. 508. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. „Alle Patienten mit Erstdiagnose NSCLC IB–IIIA u. kurativer Tumorresektion (anatomische Lungenresektion [OPS-Code 5-323 – 5-328] und R0-Resektion)“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 6 (geprüft 2022; Nenner), S. 506. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a (8.25, 8.27, 8.41), LoE 1b (8.42). „IIIA1/A2, ECOG 0/1, R0-Resektion und Lymphknotendissektion“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 10 (neu 2022; Nenner), S. 508. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 6 (geprüft 2022; Nenner), S. 506. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a (8.25, 8.27, 8.41), LoE 1b (8.42). [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** cancerTreatmentHistory (primarycare) führt die Operation als Therapieart; sein Mapping nennt OP-Datum und OPS (oBDS 13.2, 13.3) und das Profil mii-pr-onko-operation bereits. curativeTreatmentModality (followup) führt die OPS-Kodes 5-323, 5-324 und 5-327 als Werte. Es fehlen die Lymphknotendissektion und ein Datentyp, der Datum und Kode trägt. Gegenprüfung: deshalb „ergaenzt“ statt „neu“. Die Operationskapitel gehören nicht zu diesem Teilauftrag; die Fundstelle ist die QI-Tabelle.
 
 ### 95 `radiotherapyCourse` — Strahlentherapie (Art, Zielgebiet, Zeitraum, Dosis)
@@ -1353,8 +1353,8 @@
 - **Bezug zum Katalog:** ergaenzt `cancerTreatmentHistory`
 - **Standardziele (geprüft):** oBDS-Feldliste 2021: Felder 14.1 Intention der Strahlentherapie, 14.3 Strahlentherapie Zielgebiet, 14.5 Strahlentherapie Beginn, 14.6 Strahlentherapie Ende, 14.9 Strahlentherapie Gesamtdosis (Dosis), 14.10 Strahlentherapie Einzeldosis pro Tag (Dosis); MII KDS Onkologie 2026.0.3: mii-pr-onko-strahlentherapie, mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie; mCODE 4.0.0: mcode-radiotherapy-course-summary
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 11 (neu 2022; Zähler), S. 508. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. „Patienten des Nenners mit stereotaktischer Strahlentherapie“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 15 (neu 2022; Referenz-Empfehlung 9.17), S. 513. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. „Bevorzugt soll eine GHD bis 25 Gy in Einzeldosen von 2,5 Gy oder 30 Gy in Einzeldosen von 2 Gy täglich eingesetzt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 11 (neu 2022; Zähler), S. 508. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 15 (neu 2022; Referenz-Empfehlung 9.17), S. 513. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** cancerTreatmentHistory (primarycare) führt die Strahlentherapie als Therapieart; sein Mapping nennt Zielgebiet, Beginn und Ende (oBDS 14.3, 14.5, 14.6) und das Profil mii-pr-onko-strahlentherapie bereits. Es fehlen die Art (z. B. stereotaktisch) und die Dosis. Daneben gibt es prophylacticCranialIrradiationStatus und die zusammenfassende curativeTreatmentModality. Gegenprüfung: deshalb „ergaenzt“ statt „neu“. Die Strahlentherapiekapitel gehören nicht zu diesem Teilauftrag; die Fundstelle ist die QI-Tabelle.
 
 ### 96 `chemoradiotherapyTiming` — Radiochemotherapie: simultan oder sequenziell
@@ -1366,8 +1366,8 @@
 - **Bezug zum Katalog:** neu
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 8 (modifiziert 2022; Zähler), S. 507. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. „Pat. im Nenner mit simultaner Radiochemotherapie (Cisplatin/Etoposid)“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 7 (modifiziert 2022; Referenz-Empfehlung 8.63), S. 507. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. „Die Chemotherapie soll bei definitiver Radiochemotherapie simultan und nur bei medizinischer Kontraindikation allein sequentiell durchgeführt werden.“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 8 (modifiziert 2022; Zähler), S. 507. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 7 (modifiziert 2022; Referenz-Empfehlung 8.63), S. 507. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** QI 7 zählt jede Radiochemotherapie im Stadium IIIA4/IIIB/IIIC, QI 8 nur die simultane beim SCLC. Der Titel von QI 8 nennt „Limited disease“, das Qualitätsziel „SCLC Stadium IIB-IIIC, ECOG 0/1“.
 
 ### 97 `prophylacticCranialIrradiationStatus` — Prophylaktische Schädelbestrahlung (PCI) — Status
@@ -1379,7 +1379,7 @@
 - **Bezug zum Katalog:** vorhanden `prophylacticCranialIrradiationStatus`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 15 (neu 2022; Zähler), S. 513. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. „Patienten des Nenners mit prophylaktischer Schädelbestrahlung nach Ende Chemo-Strahlentherapie“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 15 (neu 2022; Zähler), S. 513. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Das Bestandselement liegt in followup.
 
 ### 98 `responseAfterChemoradiotherapy` — Ansprechen nach Radiochemotherapie (Remission, kein Progress)
@@ -1391,8 +1391,8 @@
 - **Bezug zum Katalog:** ergaenzt `recistResponse`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 13 (neu 2022; Nenner), S. 509. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. „Alle Patienten nach definitiver Radiochemotherapie ohne Progress“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 15 (neu 2022; Nenner), S. 513. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. „und Remission nach Chemo-Strahlentherapie“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 13 (neu 2022; Nenner), S. 509. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 15 (neu 2022; Nenner), S. 513. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** recistResponse (surveillance) beschreibt das Ansprechen unter Systemtherapie nach RECIST 1.1. Verwandt: postInductionEvaluationDate und Empf. 16.6 (CT-Thorax vor Durvalumab, bereits im Bestand zitiert). Die QI nennen kein Kriteriensystem.
 
 ### 99 `curativeTreatmentModality` — Kurative Therapiemodalität (multimodales Konzept)
@@ -1404,7 +1404,7 @@
 - **Bezug zum Katalog:** vorhanden `curativeTreatmentModality`
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
-  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 12 (neu 2022; Zähler), S. 508. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. „Patienten des Nenners mit multimodaler Therapie (definitive Radiochemotherapie oder neoadjuvante Therapie + OP)“ — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
+  - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 12 (neu 2022; Zähler), S. 508. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
 - **Hinweise:** Das Bestandselement (followup) ist als Eingangsgröße des Nachsorgeplans beschrieben. Für QI 12 lässt sich der Wert auch aus den Einzeltherapien ableiten.
 
 ## Offene Punkte

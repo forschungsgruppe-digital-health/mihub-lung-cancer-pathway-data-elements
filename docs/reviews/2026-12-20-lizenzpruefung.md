@@ -504,3 +504,7 @@ Am 2026-12-20 wurden in `docs/reviews/` und `docs/screening/` an 764 Stellen die
 
 Am 2026-12-20 hat ein zweiter KI-Sub-Agent den ganzen Baum unabhängig nachgeprüft, ein dritter die Veröffentlichung bei Zenodo recherchiert. Befunde, Umsetzung (u. a. `.zenodo.json`, `catalog/README.md`, RadLex-Lizenz, Zitatquellen in NOTICE §2) und verbleibende Punkte: `docs/audit-log.md` §21.8.
 
+
+### 9.6 Nachtrag: dritte Gesamtprüfung (2026-12-21)
+
+Am 2026-12-21 hat ein weiterer KI-Sub-Agent alle 545 eingecheckten Dateien nur lesend geprüft. Stärkster Befund war die Zitatsammlung in der Quellen-Extraktion: rund 13 000 Wörter aus der S3-LL Lungenkarzinom und Onkopedia. Diese Zitate sind entfernt; dort stehen jetzt nur noch Fundstellen. Weitere Befunde betrafen unvollständige oder falsche Angaben in `NOTICE.md` und `README.md`, fehlende Pflichtvermerke in den Markdown-Sichten, den Excel-Mappen und im Glossar, den Hinweis im Code of Conduct, die Lizenz von `skills/`, einzelne LOINC-Namen und SNOMED-Bezeichnungen. Alles umgesetzt nach Freigabe der Maintainer:in; Einzelheiten und offene Punkte in `docs/audit-log.md` §23.

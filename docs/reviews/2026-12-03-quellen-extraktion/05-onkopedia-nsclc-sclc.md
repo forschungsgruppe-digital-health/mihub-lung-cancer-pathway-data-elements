@@ -119,7 +119,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 2.4 Risikofaktoren; letzter Absatz; Druckfassung S. 9; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Als Berufskrankheit ist Lungenkrebs in Deutschland bei beruflicher Exposition durch Arsen, Asbest, Beryllium, Cadmium, Chrom, Kokerei-Rohgase, Nickel, polyzyklische aromatische Kohlenwasserstoffe (PAK), Siliziumdioxid [10], und durch Passivrauchen anerkannt.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Onkopedia verlangt keine Dokumentation. Die ärztliche Anzeigepflicht bei Verdacht auf eine Berufskrankheit steht nicht in der Quelle (hier nicht bestätigt). riskFactorAndAlert im Katalog meint Allergien und Warnhinweise, nicht die Berufsanamnese. Das erweiterte Vorsorgeangebot der DGUV (Niedrigdosis-CT) wird in Kap. 2.4 nur erwähnt. Gegenprüfung: Der Katalog führt die fehlende Arbeitsanamnese schon als offenen Punkt bei patientContactMasterData, mit Fundstelle aus der S3-Leitlinie (Empf. 3.1) und dem Hinweis auf die Verdachtsanzeige. Für eine Aufnahme ist die S3-Leitlinie die tragende Quelle, nicht Onkopedia.
 
@@ -132,7 +132,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 2.4 Risikofaktoren; Aufzählung „genetisch, endogen“; Druckfassung S. 9; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Personen mit einer positiven Lungenkrebs-Anamnese bei einem oder mehreren Verwandten ersten Grades haben ein erhöhtes Erkrankungsrisiko.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Sensibel, weil Angaben über Dritte und ein mögliches erbliches Risiko betroffen sind. Gegenprüfung: Datentyp von boolean auf code gesetzt, weil drei Ausprägungen vorgeschlagen sind. Die Familienanamnese ist im Katalog als offener Punkt bei patientContactMasterData vermerkt (S3 Empf. 3.1); ein Element gibt es noch nicht.
 
@@ -145,10 +145,10 @@
 - **Bezug zum Katalog:** ergaenzt reasonForEncounter
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 4 Klinisches Bild; Text vor Tabelle 1 und Tabelle 1; Druckfassung S. 11; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Charakteristische Symptome sind in Tabelle 1 zusammengefasst. Im frühen Stadium ist das Lungenkarzinom oft asymptomatisch.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 4 Klinisches Bild; Satz nach Tabelle 1; Druckfassung S. 11; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei einem Teil der Pat. wird das Lungenkarzinom zufällig im Rahmen bildgebender Thoraxdiagnostik aus anderer Indikation entdeckt.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** reasonForEncounter erfasst den hausärztlichen Beratungsanlass, followUpHistoryFinding zitiert Tab. 1 schon für die Nachsorge. Neu wäre die Erfassung zum Zeitpunkt der Erstdiagnose mit der Ausprägung „Zufallsbefund“.
 
@@ -161,10 +161,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 4 Klinisches Bild; Absatz vor Tabelle 1 und Tabelle 1; Druckfassung S. 9; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Eine Besonderheit des kleinzelligen Lungenkarzinoms ist das häufigere Auftreten paraneoplastischer Syndrome, am häufigsten mit endokrinen Krankheitsbildern.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.1.4.1.2 Immuntherapie; Absatz vor Tabelle 8; Druckfassung S. 22; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei Pat. mit humoral bedingten Paraneoplasien (Lambert-Eaton, andere Neuropathien) ist die Indikation zur Immuncheckpoint-Inhibitor-Therapie zurückhaltend zu sehen, ggf. Beginn erst nach Abklingen der Paraneoplasie.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** SCLC Kap. 4 nennt Antikörper zur Bestätigung eines neurologischen Syndroms (z. B. Anti-Hu, Anti-Ri, Anti-CRMP5). Sie sind hier nicht als eigene Elemente vorgeschlagen.
 
@@ -177,10 +177,10 @@
 - **Bezug zum Katalog:** ergaenzt laboratoryPanelSurveillance
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.2.1 Erstdiagnose; Tabelle 2, Zeile „Labor“; Druckfassung S. 12; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Empfehlung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Blutbild, Elektrolyte, Nierenparameter, Leberparameter, LDH, Gerinnung“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 5.2.1 Erstdiagnose; Tabelle 2, Stufe 1, Zeile „Labor“; Druckfassung S. 11; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Empfehlung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Blutbild, Elektrolyte, Harnsäure, Nierenparameter, Leberparameter, LDH, Gerinnung, NSE ± CEA“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** laboratoryPanelSurveillance beschreibt dasselbe Panel unter Systemtherapie und zitiert NSCLC Tab. 2 bereits. Neu sind der Zeitpunkt Erstdiagnose und die SCLC-Zusätze Harnsäure und NSE ± CEA. Einzelne Laborwerte sind bewusst nicht als Elemente vorgeschlagen.
 
@@ -193,10 +193,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.2.1 Erstdiagnose; Tabelle 2, Zeile „CT Thorax / Oberbauch mit Kontrastmittel, oder FDG-PET-CT“; Druckfassung S. 12; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Empfehlung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Thorax / Oberbauch mit Kontrastmittel, oder FDG-PET-CT … Methode der ersten Wahl“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 5.2.1 Erstdiagnose; Tabelle 2, Stufe 1, Zeile „CT Thorax / Abdomen mit KM / FDG-PET-CT“; Druckfassung S. 11; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Empfehlung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Thorax / Abdomen mit KM … Methode der ersten Wahl“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Geschwister im Katalog: ctThoraxScan und ctAbdomenFollowUp (Nachsorge), restagingImagingDate (Verlauf). Der Befund gehört in ein eigenes Element oder in diagnosticReportDocument. Gegenprüfung: diagnosticReportDocument (Hausarztsicht) führt die Befunddokumente dieser Untersuchungen schon und zitiert dieselben Tabellen (NSCLC Tab. 2 und 3, SCLC Tab. 2). Neu wäre die strukturierte Angabe von Verfahren und Datum für die Diagnostik bei Erstdiagnose.
 
@@ -209,10 +209,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.2.1 Erstdiagnose; Tabelle 3, Zeile „FDG-PET-CT“; Druckfassung S. 13; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Anmerkung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „FDG-PET-CT … bei kurativem Therapiekonzept“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 5.2.1 Erstdiagnose; Absatz nach Tabelle 2; Druckfassung S. 11; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Dies rechtfertigt die Durchführung der PET-CT vor geplanter kurativer Therapie mittels simultaner Chemostrahlentherapie oder Operation [9, 66].“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Geschwister im Katalog: petCtFollowUp (Nachsorge). SCLC Tab. 2 ergänzt: PET-positive Befunde sollten histologisch oder zytologisch gesichert werden, wenn sie das Behandlungskonzept ändern. NSCLC Kap. 5.3.1.3 warnt vor falsch positiven PET-Befunden bei Retentionspneumonie, hoher Entzündung oder Sarkoidose. Gegenprüfung: diagnosticReportDocument (Hausarztsicht) führt die Befunddokumente dieser Untersuchungen schon und zitiert dieselben Tabellen (NSCLC Tab. 2 und 3, SCLC Tab. 2). Neu wäre die strukturierte Angabe von Verfahren und Datum für die Diagnostik bei Erstdiagnose.
 
@@ -225,10 +225,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.2.1 Erstdiagnose; Tabelle 3, Zeile „MRT Schädel“; Druckfassung S. 13; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Anmerkung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Methode der ersten Wahl zur Diagnostik zerebraler Metastasen“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 5.2.1 Erstdiagnose; Tabelle 2, Stufe 3; Druckfassung S. 11; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Empfehlung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „MRT Schädel … alternativ CT Schädel bei zweifelsfreiem Nachweis einer intrazerebralen Metastasierung“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Geschwister im Katalog: brainMriHighRisk (Nachsorge), brainMriUnderTherapy (Verlauf; zitiert schon die MRT bei Diagnosestellung für ALK-positive Tumoren, NSCLC Kap. 6.1.6.2.1.1). Gegenprüfung: diagnosticReportDocument (Hausarztsicht) führt die Befunddokumente dieser Untersuchungen schon und zitiert dieselben Tabellen (NSCLC Tab. 2 und 3, SCLC Tab. 2). Neu wäre die strukturierte Angabe von Verfahren und Datum für die Diagnostik bei Erstdiagnose.
 
@@ -241,10 +241,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.2.1 Erstdiagnose; Tabelle 3, Zeile „MRT Ganzkörper“; Druckfassung S. 13; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Anmerkung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Alternative, falls FDG-PET-CT nicht möglich; … bei fehlendem kurativen Therapieanspruch nicht indiziert“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.5 Pancoast-Tumor; erster Absatz; Druckfassung S. 30; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Entscheidend für die Therapieplanung ist die optimale lokale Bildgebung mittels MRT Thorax.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Sammel-Element. Der Katalog führt Bildgebung sonst je Verfahren (z. B. abdominalUltrasoundFollowUp, chestXRayFollowUp). Ob hier ein Sammel-Element oder Einzel-Elemente passen, ist zu entscheiden. SCLC Tab. 2 nennt zusätzlich Röntgen Thorax in 2 Ebenen als Stufe 1. Gegenprüfung: diagnosticReportDocument (Hausarztsicht) führt die Befunddokumente dieser Untersuchungen schon und zitiert dieselben Tabellen (NSCLC Tab. 2 und 3, SCLC Tab. 2). Neu wäre die strukturierte Angabe von Verfahren und Datum für die Diagnostik bei Erstdiagnose.
 
@@ -257,10 +257,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.2.1 Erstdiagnose; Tabelle 2, Zeile „Transthorakale Biopsie“; Druckfassung S. 12; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Empfehlung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „bei bildgebendem Verdacht und peripherem Rundherd, ohne Möglichkeit der endoskopischen Sicherung der Diagnose“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 5.2.1 Erstdiagnose; Tabelle 2, Stufe 2 „Histologische oder zytologische Sicherung“; Druckfassung S. 11; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Empfehlung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Transthorakale Biopsie, Mediastinoskopie, Thorakoskopie … bei negativer Bronchoskopie ggf. Alternative zur Histologiegewinnung“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Human Specimen Profile (für die Probe, nicht für das Verfahren); MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Specimen (Specimen; für die Probe, nicht für das Verfahren)
 - **Hinweise:** Überschneidung mit dem Screening-Entwurf invasiveWorkupProcedure (Abklärung nach Screeningbefund, Datentyp string) und mit bronchoscopyFollowUp (Nachsorge). Für die Diagnostik bei Symptomen fehlt ein Element. Gegenprüfung: diagnosticReportDocument (Hausarztsicht) führt die Befunddokumente dieser Untersuchungen schon und zitiert dieselben Tabellen (NSCLC Tab. 2 und 3, SCLC Tab. 2). Neu wäre die strukturierte Angabe von Verfahren und Datum für die Diagnostik bei Erstdiagnose.
 
@@ -273,10 +273,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.3.1.3 Stadium IIIA N2 nach Robinson; Absatz nach Tabelle 8; Druckfassung S. 18; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „soll“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „In der kurativen Situation und zur Stratifizierung für neoadjuvante Therapie soll zum präzisen N Staging, … eine histologische oder zytologische Sicherung mittels systematischem EBUS/EUS, oder - falls dies nicht gelingt - mittels chirurgischer Biopsie, … durchgeführt werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 5.2.1 Erstdiagnose; Tabelle 2, Stufe 4, Zeile „Mediastinoskopie“; Druckfassung S. 11; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Empfehlung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Stellenwert beim SCLC nicht mehr gegeben (EBUS-Diagnostik ist adäquat und verlässlich)“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Onkopedia formuliert mit „soll“, vergibt aber keinen Grad. Ob die S3-Leitlinie dazu eine graduierte Empfehlung oder einen Qualitätsindikator hat, ist im S3-Auszug zu prüfen; dann wäre Priorität A zu erwägen. Gegenprüfung: Überschneidung mit tissueSamplingProcedure (EUS/EBUS mit Biopsie und Mediastinoskopie stehen in beiden Wertelisten). Bei Aufnahme beider ist die Abgrenzung nach Zweck festzulegen: Sicherung der Diagnose oder Staging der Lymphknoten.
 
@@ -289,13 +289,13 @@
 - **Bezug zum Katalog:** vorhanden tnmStage
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.3.1 Stadien; erster Absatz; Druckfassung S. 13; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Mit Januar 2025 tritt die neue Klassifikation nach IASLC/UICC9 in Kraft“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.4 Stadium III – Übersicht; erster Absatz; Druckfassung S. 26; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die neue TNM-Klassifikation sieht nun die Einteilung in N2a (singuläre LK-Metastase in ipsilateralen mediastinalen und / oder subkarinalen Lymphknoten) und N2b (multiple N2 LK Metastasen (ipsilateral mediastinal und / oder subkarinal)) vor.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 3:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 5.3.2 Stadien; erster Satz, Tabellen 3 und 4; Druckfassung S. 12; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Seit dem 1.1.2025 sind die Kriterien der 9. Auflage der TNM-Klassifikation für Lungenkarzinome in Kraft [53, 54], siehe Tabellen 3 und 4.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_TNM_Klassifikation (Observation; TNM-Version in Observation.method, die Werteliste enthält „9. Auflage“); MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_TNM_N_Kategorie (Observation); MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_TNM_M_Kategorie (Observation); mCODE STU4 (hl7.fhir.us.mcode 4.0.0): TNM Stage Group Profile; mCODE STU4 (hl7.fhir.us.mcode 4.0.0): TNM Regional Nodes Category Profile; mCODE STU4 (hl7.fhir.us.mcode 4.0.0): TNM Distant Metastases Category Profile
 - **Hinweise:** Gegenprüfung: tnmStage führt T-, N- und M-Kategorie, UICC-Stadiengruppe und TNM-Auflage schon in einem Element (Definition und oBDS-Zuordnung; dort ist vermerkt, dass TNM-Version 9 meldbar ist). N2a/N2b und M1c1/M1c2 sind Ausprägungen der N- und M-Kategorie in der 9. Auflage, kein neues Element; der Bezug wurde deshalb von „ergaenzt“ auf „vorhanden“ gesetzt. Offen bleibt nur, ob Wertebereich und Kodierung von tnmStage diese Ausprägungen tragen. Die NSCLC-Leitlinie führt UICC 8 (Tab. 4/5) und UICC 9 (Tab. 6/7) nebeneinander; die Therapiekapitel sprechen teils noch in UICC-7/8-Stadien.
 
@@ -308,7 +308,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.3.1.3 Stadium IIIA N2 nach Robinson; erster Absatz und Tabelle 8; Druckfassung S. 18; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Aufgrund der therapeutischen Relevanz wird das sehr heterogene Stadium IIIA mit ipsilateralem, mediastinalem Lymphknotenbefall zusätzlich nach Robinson eingeteilt [114], siehe Tabelle 8.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Weitere_Klassifikationen (Observation; möglicher Träger, aber die Liste der Klassifikationen im Paket nennt Robinson nicht – Passung nicht bestätigt)
 - **Hinweise:** Die Therapiekapitel 6.1.4.2 bis 6.1.4.4 sind nach dieser Einteilung gegliedert. Kap. 6.1.4 merkt an, dass sie vor PET und neoadjuvanter Chemoimmuntherapie entstanden ist und in UICC 9 teilweise durch N2a/N2b ersetzt wird.
 
@@ -321,10 +321,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.1 Erstlinientherapie; erster Absatz; Druckfassung S. 16; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die herkömmliche Einteilung in Very Limited, Limited und Extensive Disease (VLD, LD und ED) wird bei der Beschreibung der Therapieoptionen jedoch weitergeführt“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 5.3.2 Stadien; Tabellen 5 und 6; Druckfassung S. 15; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die Zuordnung von TNM-Merkmalen zur Klassifikation der Veterans Administration Lung Study ist in Tabelle 6 zusammengefasst.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Weitere_Klassifikationen (Observation; die Liste der Klassifikationen im Paket enthält den NCIt-Eintrag „Veterans Administration Lung Study Group Clinical Classification“; Ausprägungen VLD/LD/ED dort nicht geprüft)
 - **Hinweise:** Gegenprüfung: Die Zuordnung der Werteliste steht in Tab. 6 und gleichlautend im Bildtext von SCLC Abbildung 4. Die Quelle empfiehlt zusätzlich die TNM/UICC-Klassifikation (Kap. 5.3.2). Das Stadium lässt sich aus TNM ableiten, wird in Befunden und Tumorboard-Protokollen aber meist direkt genannt. Mehrere Katalog-Elemente nutzen LD/ED schon als Bedingung (z. B. prophylacticCranialIrradiationStatus).
 
@@ -337,7 +337,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.2.1 Erstdiagnose; Absatz vor Tabelle 3; Druckfassung S. 12; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die häufigsten Lokalisationen sind Lymphknoten, ipsi- oder kontralaterale Lunge, Skelett, Leber, Nebennieren und ZNS.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Fernmetastasen (Observation; Lokalisation PUL | OSS | HEP | BRA | LYM | MAR | PLE | PER | ADR | SKI | OTH | GEN); mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Secondary Cancer Condition Profile
 - **Hinweise:** Die Lokalisation steuert in der Quelle mehrere Entscheidungen: Hirn- und Nebennierenmetastasen (Kap. 6.3.4, 6.3.6), Knochenmetastasen (Kap. 6.3.3), Lebermetastasen bei der Wahl der Immunchemotherapie (Kap. 6.1.6.2.2.1.2.1). currentTumorStatus kennt nur „Metastasen“ ohne Ort.
 
@@ -350,10 +350,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.1 Stadium IVA mit oligometastatischer Erkrankung; erster Absatz; Druckfassung S. 31; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Laut EORTC-Konsensus kann als OMD eine Situation mit bis zu 5 Metastasen in 3 Organen bezeichnet werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.1 Stadium IVA mit oligometastatischer Erkrankung; zweiter Absatz; Druckfassung S. 31; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Voraussetzungen hierzu sind ein komplettes Staging einschl. FDG-PET und Schädel MRT, die Abwesenheit von Knochenmark- oder Serosa-Befall (Pleura, Perikard, Mesenterium und Meningen) sowie eine lokal kurativ behandelbare Erkrankung“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Die Quelle nennt die Definition selbst umstritten. Der Wertebereich braucht deshalb die Angabe, nach welcher Definition eingestuft wurde.
 
@@ -366,10 +366,10 @@
 - **Bezug zum Katalog:** ergaenzt brainMriFinding
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.3.4 Hirnmetastasen; vorletzter Satz; Druckfassung S. 65; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei Pat. mit kleinen und asymptomatischen Hirnmetastasen ist ein abwartendes Verhalten mit MRI-Kontrollen unter Systemtherapie eine Alternative zur primären Lokaltherapie [113].“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.1.4.1.3 Pat. mit ZNS-Metastasen; letzter Satz; Druckfassung S. 24; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollten“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Symptomatische Pat. mit multiplen intracerebralen Herden sollten hingegen weiterhin eine frühzeitige Ganzhirnbestrahlung erhalten.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Gegenprüfung: brainMriFinding erfasst den Hirnmetastasen-Status schon (neu, stabil, regredient, progredient, kein Nachweis, unklar), aber nur als MRT-Befund in Nachsorge und Verlauf; der Bezug wurde deshalb von „neu“ auf „ergaenzt“ gesetzt. Es fehlen dort Anzahl und Symptomatik als auswertbare Angaben und der Zeitpunkt Erstdiagnose.
 
@@ -382,7 +382,7 @@
 - **Bezug zum Katalog:** ergaenzt tumorHistology
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.3.2 Histologie; Tabelle 9, Zeilen zum Adenokarzinom; Druckfassung S. 19; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „G1 lepidisch … G2 azinär, papillär … G3 mikropapillär, solide“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Grading (Observation); mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Histologic Grade
 - **Hinweise:** tumorHistology kodiert den Typ nach ICD-O-3. Das Grading nach Wachstumsmuster ist dort nicht enthalten. Die Quelle zieht daraus keine Therapiefolge.
 
@@ -395,13 +395,13 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 2.5 Pathologie und molekulare Subgruppen; zweiter Absatz; Druckfassung S. 8; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „erforderlich“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Für die Diagnose eines kleinzellig-neuroendokrinen Lungenkarzinoms aus Biopsien, EBUS oder Zytologien ist der immunhistochemische Nachweis von mindestens zwei neuroendokrinen Markern (TTF-1, CD 56, Synaptophysin, Chromogranin) erforderlich.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2 Stadium IVB mit multiplen Metastasen; Abbildung 7, Fußnote 4; Druckfassung S. 35; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Abbildungsfußnote) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „TTF1 Negativität ist ein negativer Prädiktor für die Wirksamkeit von Pemetrexed“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 3:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2.2.1.2.1 Nicht-Plattenepithelkarzinom; Abschnitt „Pembrolizumab“; Druckfassung S. 47; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „In der Subgruppe der TTF1 negativen Pat. sollte der Einsatz anderer Zytostatika anstelle von Pemetrexed berücksichtigt werden [40].“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Tumor Marker Test Profile
 - **Hinweise:** Gegenprüfung: zusammengeführt aus neuroendocrineMarkerExpression (SCLC, Diagnosesicherung) und ttf1Expression (NSCLC, Prädiktor für Pemetrexed), weil TTF-1 in beiden Kandidaten stand. TTF-1 dient auch der Typisierung (NSCLC Tab. 9: Plattenepithelkarzinom p40+, TTF1-); p40 ist hier nicht vorgeschlagen. Die molekularen SCLC-Subtypen (SCLC-A, -N, -P, -Y, -I) sind nicht vorgeschlagen: Laut SCLC Kap. 2.5 kann die Klassifikation „bislang nicht für eine Therapieentscheidung herangezogen werden“.
 
@@ -414,7 +414,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 2.5 Pathologie und molekulare Subgruppen; zweiter Absatz; Druckfassung S. 8; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“ (diagnostisches Kriterium)) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die Proliferationsrate mit Ki67 sollte über 70% Ki67 positiven Zellen liegen.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Tumor Marker Test Profile
 - **Hinweise:** Dient der Abgrenzung des SCLC von Karzinoiden und anderen Differenzialdiagnosen.
 
@@ -427,10 +427,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.2.1 Erstdiagnose; Absatz vor Tabelle 3; Druckfassung S. 12; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „unverzichtbar“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die Testung auf molekulare Marker sowie auf die Expression von PD-L1 ist ab Stadium IB unverzichtbar für die weitere Therapiestratifizierung.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2 Stadium IVB mit multiplen Metastasen; Abbildung 7, Fußnote 1; Druckfassung S. 35; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Abbildungsfußnote) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „PD-L1 TPS - Expression von PD-L1 auf Tumorzellen, quantifiziert nach dem Tumor Proportion Score (TPS)“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Tumor Marker Test Profile
 - **Hinweise:** Onkopedia formuliert „unverzichtbar“, vergibt aber keinen Grad; Priorität A ist zu erwägen, wenn S3-Leitlinie oder Register das Feld verlangen. Beim SCLC ist PD-L1 laut SCLC Kap. 6.1.1.4.1.5 nicht prädiktiv; das Element gilt also nur für NSCLC. Antikörperklon und Testverfahren nennt die Quelle nicht.
 
@@ -443,13 +443,13 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.3.3.2 Stadium IV; erster Absatz mit Aufzählung; Druckfassung S. 20; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „soll“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die Diagnostik Therapie-relevanter Alterationen soll bei allen Pat. im Stadium IV vor Beginn einer medikamentösen Erstlinientherapie erfolgen.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.3.3.1 Operable Stadien; erster Absatz mit Aufzählung; Druckfassung S. 19; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „erforderlich“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Erforderlich sind Testung auf Marker, die steuernd für die perioperative, systemische Therapie sind.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 3:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2 Stadium IVB mit multiplen Metastasen; Abbildung 6, Fußnote 3; Druckfassung S. 34; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Abbildungsfußnote) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „UC I – EGFR TKI-sensitive Punktmutationen oder Duplikationen in den Exonen 18-21 … UCII – Mutation T790M im Exon 20 allein oder in Kombination mit anderen Mutationen; UC III – nicht EGFR TKI-sensitive Exon 20 Insertionen“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Genetische_Variante (Observation); mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Genomic Variant Profile; mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Genomics Report Profile
 - **Hinweise:** Der Katalog hat bisher nur das Ergebnis der erneuten Testung bei Resistenz (molecularResistanceFinding), nicht das Ausgangsergebnis. Tab. 3 nennt für Stadium IV „BRAF V600 Mutation“, Kap. 5.3.3.2 „BRAF V600E Mutation“. Onkopedia formuliert „soll“, vergibt aber keinen Grad; Priorität A ist zu erwägen, wenn S3-Leitlinie oder Register das Feld verlangen. Genetische Daten: sensibel. Gegenprüfung: Der Kandidat egfrMutationSubtype ist hier eingegliedert (dritte Fundstelle): Die Mutationsgruppe folgt aus der kodierten Variante und braucht kein eigenes Element.
 
@@ -462,7 +462,7 @@
 - **Bezug zum Katalog:** ergaenzt molecularRetestingCtdna
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.3.3.2 Stadium IV; Absatz nach der Aufzählung; Druckfassung S. 20; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „soll“ / „empfohlen“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die Diagnostik soll am Gewebe erfolgen. Falls nicht genügend Material vorhanden oder die Biopsie einer informativen Läsion aufgrund des Punktionsrisikos nicht vertretbar ist, wird die Durchführung einer Liquid Biopsy empfohlen.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Specimen (Specimen); mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Human Specimen Profile
 - **Hinweise:** molecularRetestingCtdna unterscheidet ctDNA und Re-Biopsie schon, aber nur bei Progress. Für die Erstdiagnostik fehlt die Angabe.
 
@@ -475,7 +475,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.3.3.2 Stadium IV; vorletzter Absatz; Druckfassung S. 20; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die RNA Sequenzierung hat für Genfusionen (ALK, RET, ROS, NTRK) sowie für die c-MET Exon 14 Skipping Mutationen im Vergleich zu einer DNA-basierten Diagnostik eine höhere Sensitivität und sollte deswegen ergänzend bzw. parallel durchgeführt werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Andere Verfahren (z. B. Immunhistochemie, FISH) nennt die Quelle in diesem Kapitel nicht. Ein negatives Ergebnis ist nur mit der Methode richtig zu lesen.
 
@@ -488,7 +488,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.3.3.2 Stadium IV; vorletzter Absatz; Druckfassung S. 20; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „soll“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die molekularbiologische Diagnostik soll zielgerichtet, umfassend, gewebesparend, integriert, qualitätsgesichert und zeitnah (≤10 Arbeitstage) erfolgen.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Als Datenelemente genügen Auftragsdatum und Befunddatum; die Dauer ist dann berechnet. Start- und Endpunkt der Frist legt die Quelle nicht fest.
 
@@ -501,10 +501,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2.1.3.1 EGFR Mutationen del19 und L858R (Common Mutations); Absatz zum Progress unter TKI; Druckfassung S. 39; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Das Ergebnis der Resistenzbiopsie sollte in einem molekularen Tumorboard besprochen werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2.1.3.2 Atypische EGFR Mutationen (Uncommon Mutations, UC); erster Absatz; Druckfassung S. 40; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollten“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Diese Einzelfallentscheidungen sollten in interdisziplinären molekularen Tumorboards getroffen werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Tumorkonferenz (CarePlan; das Profil hat einen eigenen Abschnitt für die Empfehlung eines molekularen Tumorboards, „activity:extended“; Inhalt nicht geprüft)
 - **Hinweise:** Kap. 6.1.6.2.1.2 nennt denselben Schritt für BRAF-Mutationen außerhalb V600: „Hier sollte ein molekulares Tumorboard konsultiert werden.“ tumorBoardDecision im Katalog meint das allgemeine Tumorboard. Gegenprüfung: Die MII führt ein eigenes Modul „Molekulares Tumorboard“; es wurde nicht gelesen.
 
@@ -517,10 +517,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.1 Stadium IA; zweiter Absatz; Druckfassung S. 23; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die ablative Strahlentherapie (SABR oder SBRT) ist eine potenzielle Alternative als primäre Therapiemaßnahme, vor allem bei funktionell inoperablen Pat.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.4.3 Stadium IIIA3, Stadium IIIB T3N2; erste Option der Aufzählung; Druckfassung S. 28; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die Entscheidung im Tumorboard wird wesentlich von der funktionellen Operabilität, dem Allgemeinzustand, den vorhandenen Komorbiditäten und der lokalen Expertise des multimodalen Behandlungsteams bestimmt.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Verwandt: Screening-Entwurf medicalSuitabilityProfile (Eignung für eine kurative Behandlung vor Teilnahme am Screening) und tumorBoardDecision (Freitext).
 
@@ -533,10 +533,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.6.2 Geriatrisches Assessment; erster Satz; Druckfassung S. 21; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „empfohlen“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Zur objektiven Erfassung des Allgemeinzustands wird die Verwendung von Instrumenten des Geriatrischen Assessment empfohlen, siehe Wissensdatenbank Geriatrisches Assessment.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 5.6 Allgemeinzustand und Komorbidität; zweiter Absatz; Druckfassung S. 15; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „empfohlen“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Zur objektiven Erfassung des Allgemeinzustands wird bei älteren Pat. die Verwendung von Instrumenten des Geriatrischen Assessment empfohlen, siehe Wissensdatenbank Geriatrisches Assessment.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Die Instrumente stehen in der Onkopedia-Wissensdatenbank „Geriatrisches Assessment“ (nicht gelesen). Verwandt: standardizedAssessmentScore (Hausarztpraxis) und functionalStatus (Palliativ).
 
@@ -549,10 +549,10 @@
 - **Bezug zum Katalog:** ergaenzt tumorBoardDecision
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1 Therapiestruktur; Abbildung 4, Fußnote 2; Druckfassung S. 22; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „soll“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die Festlegung der individuellen Therapie soll in einem interdisziplinären Tumorboard unter Beteiligung aller diagnostisch und therapeutische tätigen Disziplinen erfolgen.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.4.3 Stadium IIIA3, Stadium IIIB T3N2; zweiter Absatz; Druckfassung S. 28; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Das Vorgehen wird prätherapeutisch im Rahmen interdisziplinärer Tumorkonferenzen festgelegt.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Tumorkonferenz (CarePlan; Typ der Therapieplanung: praeth | postop | postth | ther)
 - **Hinweise:** tumorBoardDecision hält den Beschluss als Text für die Hausarztpraxis fest. Datum, Zeitpunkt im Verlauf und Disziplinen fehlen dort als eigene Angaben. Onkopedia formuliert „soll“, vergibt aber keinen Grad; Priorität A ist zu erwägen, wenn S3-Leitlinie oder Register das Feld verlangen. Gegenprüfung: Die MII-Werteliste kennt prätherapeutisch, postoperativ, posttherapeutisch und „Therapieplanung ohne Tumorkonferenz“; „nach Induktion“ und „bei Rezidiv oder Progress“ stehen dort nicht.
 
@@ -565,10 +565,10 @@
 - **Bezug zum Katalog:** ergaenzt tumorBoardDecision
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1 Therapiestruktur; Abbildung 4, Fußnote 6; Druckfassung S. 22; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Abbildungsfußnote) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „In der Regel wird die Resektabilität vor Beginn der Therapie festgelegt.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.4.1.2 Adjuvante systemische Therapie im resektablen Stadium III; zweiter Satz; Druckfassung S. 27; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Grundvoraussetzung der interdisziplinären Diskussion und kritischen Bewertung unter aktiver Beteiligung der Thoraxchirurgie sollte immer die Wahrscheinlichkeit des operativen Erreichens einer kompletten Tumorresektion (R0) sein.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Gegenprüfung: tumorBoardDecision nennt die Resektabilität in der Definition, aber nur als Freitext; der Bezug wurde deshalb von „neu“ auf „ergaenzt“ gesetzt. Neu wäre die kodierte Angabe. Abbildung 4 trennt die Pfade „resektabel“ und „nicht resektabel“ (im Bildtext geprüft); „potentiell resektabel“ steht in Tab. 8 (Stadium IIIA3).
 
@@ -581,10 +581,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1 Therapiestruktur; zweiter Absatz; Druckfassung S. 22; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollen“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Wenn möglich und wann immer möglich, sollen Pat. im Rahmen klinischer Studien behandelt werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.1 Erstlinientherapie; dritter Absatz (vor Abbildung 5); Druckfassung S. 16; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollen“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Wenn immer möglich, sollen Pat. im Rahmen klinischer Studien behandelt werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Studienteilnahme (Observation; Werte J | N | U, Verweis auf die Studie)
 - **Hinweise:** Onkopedia formuliert „sollen“, vergibt aber keinen Grad; Priorität A ist zu erwägen, wenn Register oder Zertifizierung das Feld verlangen (dort zu prüfen).
 
@@ -597,10 +597,10 @@
 - **Bezug zum Katalog:** ergaenzt ecogPerformanceStatusSurveillance
 - **Fundstelle 1:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.2.2 Systemischer Progress – Zweitlinientherapie; Absatz zur disseminierten Progression; Druckfassung S. 29; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei disseminierter Progression bzw. Rezidiv besteht bei Pat. mit ECOG PS 0-2 und mit krankheitsbedingtem ECOG PS 3 die Indikation zu einer systemischen Zweitlinientherapie.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.1.4.1.4 Ältere Pat. mit Performance Score 2; Absatz zu Pat. mit Performance Score 2; Druckfassung S. 24; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Im Falle einer durch Tumorlast bedingten PS2-Situation ist die Gabe einer zusätzlichen Immuntherapie trotz fehlender Studiendaten gerechtfertigt.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Allgemeiner_Leistungszustand_ECOG (Observation; nur der ECOG-Wert, nicht die Ursache); mCODE STU4 (hl7.fhir.us.mcode 4.0.0): ECOG Performance Status Profile (nur der ECOG-Wert, nicht die Ursache)
 - **Hinweise:** Der ECOG-Wert selbst ist vorhanden (ecogPerformanceStatus, ecogPerformanceStatusSurveillance). Neu ist die Ursache als Attribut. Ein eigenes Element für den ECOG-Status bei Erstdiagnose fehlt im Katalog; NSCLC Kap. 5.6 nennt ihn als übliche Angabe.
 
@@ -613,7 +613,7 @@
 - **Bezug zum Katalog:** ergaenzt pulmonaryFunctionTest
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.6.1 Klinische und funktionelle Operabilität; Tabelle 10, Zeile „Spirometrie: FEV1, TLCO“ und Fußnote 2; Druckfassung S. 21; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Anmerkung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Methoden der ersten Wahl … TLCO – CO-Transferfaktor (CO-Diffusionskapazität), früher und in den USA auch als DLCO bezeichnet“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** pulmonaryFunctionTest, fev1PercentPredicted und dlcoPercentPredicted gelten bisher nur für die Nachsorge. Vorschlag: dieselben Messwerte auch präoperativ führen; Ganzkörperplethysmographie und Blutgase in Ruhe als weitere Ausprägungen. Schwellenwerte nennt Onkopedia nicht, es verweist auf den Algorithmus von ERS und ESTS. Gegenprüfung: Die Anmerkung „Methoden der ersten Wahl“ steht in Tab. 10 in der Zeile „Spirometrie: FEV1, TLCO“.
 
@@ -626,7 +626,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.6.1 Klinische und funktionelle Operabilität; Tabelle 10, Zeile „Spiroergometrie“; Druckfassung S. 21; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Anmerkung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „bei Pat. mit Einschränkung von FEV1 und / oder Diffusionskapazität (TLCO), oder anderen limitierenden kardiovaskulären Risiken bzw. Begleiterkrankungen“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Die maximale Sauerstoffaufnahme als übliche Messgröße steht nicht in Onkopedia (hier nicht bestätigt); dafür ist der S3-Auszug maßgeblich.
 
@@ -639,7 +639,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.6.1 Klinische und funktionelle Operabilität; erster Absatz; Druckfassung S. 20; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „zu berücksichtigen“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Wenn keine primären Kontraindikationen gegen eine Operation bestehen, sind vor allem die zu erwartende postoperative Lungenfunktion (siehe Tabelle 10) und das perioperative kardiovaskuläre Risiko zu berücksichtigen (siehe Tabelle 11).“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Messgrößen (z. B. erwartete FEV1 und TLCO in Prozent vom Soll) und Grenzwerte stehen nicht in Onkopedia; sie sind aus der S3-Leitlinie oder dem ERS/ESTS-Algorithmus zu übernehmen.
 
@@ -652,7 +652,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.6.1 Klinische und funktionelle Operabilität; Tabelle 11 (Titel und Zeilen); Druckfassung S. 21; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Klinische Prädiktoren eines erhöhten, perioperativen, kardiovaskulären Risikos (nach American College of Cardiology (ACC) und American Heart Association (AHA)) [66]“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Die Tabelle stützt sich auf eine ältere ACC/AHA-Quelle (Literaturstelle [66], nicht geöffnet). Ob die S3-Leitlinie ein anderes Instrument nennt, ist im S3-Auszug zu prüfen. comorbidity im Katalog führt die Diagnosen, nicht die Risikoklasse.
 
@@ -665,13 +665,13 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.2.1.1 Primärtumor; erster Absatz; Druckfassung S. 51; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „Standard“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die Operation ist die Hauptmodalität bei kurativem Anspruch, Voraussetzung ist die Durchführung einer anatomischen Lungenresektion, Standard ist die Lobektomie [82, 117].“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.2.1.1 Primärtumor; erster Absatz, zweiter Satz; Druckfassung S. 51; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei gegebener Resektabilität für ein minimal-invasives Operationsverfahren (cT1-3, cN0-1) sollte die Lobektomie videoassistiert durchgeführt werden (VATS-Lobektomie).“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 3:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.1.1 Stadium I-IIA (Very Limited Disease, VLD); Absatz zur Datenbankanalyse zum Ausmaß der Resektion; Druckfassung S. 17; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Somit sollte bei primärer Operation diese in Form einer Lobektomie mit systematischer Lymphadenektomie erfolgen.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Operation (Procedure); mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Cancer-Related Surgical Procedure Profile
 - **Hinweise:** curativeTreatmentModality (Nachsorge) und cancerTreatmentHistory (Hausarztpraxis) fassen die Operation nur als Modalität zusammen, teils mit OPS-Dreistellern. Die Art der Resektion fehlt als eigene Angabe.
 
@@ -683,8 +683,8 @@
 - **Datentyp:** code · **Werte / Einheit:** systematische Lymphknotendissektion | systematisches Lymphknotensampling | punktuelles Lymphknotensampling
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.2.1.2 Lymphknoten; Aufzählung; Druckfassung S. 52; Abruf 2026-12-03
-  - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „als Standard empfohlen“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Systematische Lymphknotendissektion: Dabei werden in vordefinierten Kompartimenten (interlobär, hilär und mediastinal) alle Lymphknotenstationen und die dort vorhandenen Lymphknoten komplett entfernt. … Es wird als Standard empfohlen [117].“
+  - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: [Wortlaut nicht wiedergegeben, siehe Fundstelle]) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Anzahl_Untersuchte_Lymphknoten und MII_PR_Onko_Anzahl_Befallene_Lymphknoten (Observation; Anzahl der Lymphknoten, nicht das Ausmaß der Dissektion – verwandt, nicht deckungsgleich)
 - **Hinweise:** Kap. 6.1.4.2 macht die Entscheidung über eine postoperative Bestrahlung davon abhängig, ob eine systematische Dissektion erfolgte, und nennt kapselüberschreitende Lymphknotenmetastasen als weiteres Kriterium.
 
@@ -697,10 +697,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.2 Stadium IB; zweiter Absatz; Druckfassung S. 23; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „nur indiziert“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Eine adjuvante Bestrahlung ist nur indiziert nach inkompletter Resektion (R1, R2), wenn eine Nachresektion nicht möglich ist.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 8.1 Operation; dritter Absatz; Druckfassung S. 33; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, Zielvorgabe) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Ziel der Operation ist die R0 Resektion.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Residualstatus (Observation; Codes R0 | R1 | R1(is) | R1(cy+) | R2 | RX | U)
 - **Hinweise:** Die Ausprägungen R0, R1 und R2 werden in der Quelle verwendet, aber nicht definiert. Die R-Klassifikation steuert adjuvante Bestrahlung und Systemtherapie (Kap. 6.1.1 bis 6.1.4).
 
@@ -713,7 +713,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1 Therapiestruktur; Abbildung 4, Fußnote 11; Druckfassung S. 22; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Abbildungsfußnote) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Der Stellenwert der Therapie mit Pembrolizumab bei Erreichen einer pathologischen Komplettremission (pCR) wird derzeit diskutiert. Möglicherweise profitieren insbesondere Pat. mit einer non-PCR von der adjuvanten CPI Therapie.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Abbildung 4 enthält die Beschriftungen „oder Non-pCR“ und „adjuvante Immuntherapie“ (Gegenprüfung: im Bildtext der Abbildung bestätigt; die Anordnung der Pfade wurde nicht ausgewertet). Weitere Abstufungen (z. B. Anteil vitaler Tumorzellen) nennt die Quelle nicht.
 
@@ -726,10 +726,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.2.2.1 Alleinige Strahlentherapie; erster Absatz mit Aufzählung; Druckfassung S. 52; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Aufzählung von Optionen) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Optionen sind: … hyperfraktioniert (CHART) … konventionell fraktioniert mit ≥60 Gy … stereotaktisch“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.1.3 PCI: prophylaktische Schädelbestrahlung im Stadium LD; Absatz zur Hippocampus-Schonung; Druckfassung S. 20; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Eine Hippocampus-Schonung reduziert somit nicht die Wirksamkeit der PCI und verschlechtert nicht das Überleben.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Strahlentherapie (Procedure); MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Strahlentherapie_Bestrahlung_Strahlentherapie (Procedure; Zielgebiet in bodySite, Applikationsart und Boost als Erweiterungen); mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Radiotherapy Course Summary Profile; mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Radiotherapy Volume Profile
 - **Hinweise:** curativeTreatmentModality kennt nur „alleinige Strahlentherapie“ und „Radiochemotherapie“ als Modalität. Technik und Zielgebiet fehlen. SCLC Kap. 8.2.3 nennt die symptomorientierte Bestrahlung, auch als Notfallmaßnahme bei oberer Einflussstauung oder Myelonkompression; die Intention (kurativ, palliativ) gehört deshalb als Attribut dazu. Gegenprüfung: Die Hippocampus-Schonung stammt aus dem aufgelösten Kandidaten pciDoseAndHippocampalSparing (zweite Fundstelle). Die Quelle empfiehlt sie nicht ausdrücklich; der Nutzen für die Kognition sei „nicht eindeutig gesichert“ (SCLC Kap. 6.1.1.3).
 
@@ -742,13 +742,13 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.1.2 Stadium IIB und III (Limited Disease, LD); dritter Absatz (Strahlentherapieoptionen, vor Tabelle 7); Druckfassung S. 18; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „bevorzugt“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die bevorzugten Strahlentherapieoptionen sind eine hyperfraktionierte, akzelerierte Strahlentherapie mit 2 x täglich 1,5 Gy bis zu einer Gesamtdosis von 45 Gy … oder eine konventionell fraktionierte, einmal tägliche Radiotherapie mit 1,8 bis 2,0 Gy ED und einer Gesamtdosis von bis zu 66 Gy.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.5 Pancoast-Tumor; dritter Absatz; Druckfassung S. 30; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die Strahlentherapie wird mit 40 – 50 Gy, konventionell dosiert oder hyperfraktioniert akzeleriert, durchgeführt.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 3:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 8.2.2 Prophylaktische Schädelbestrahlung; erster Absatz mit Aufzählung; Druckfassung S. 34; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Aufzählung von Optionen) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Mögliche Bestrahlungsschemata sind … 25 Gy in 10 Fraktionen … 30 Gy in 10-15 Fraktionen“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Strahlentherapie_Bestrahlung_Strahlentherapie (Procedure; Erweiterungen Gesamtdosis und Einzeldosis); mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Radiotherapy Dose Delivered To Volume Extension; mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Radiotherapy Number of Sessions Extension
 - **Hinweise:** SCLC Kap. 8.2.1 nennt für die konventionelle Fraktionierung 60–66 Gy, Kap. 6.1.1.2 „bis zu 66 Gy“. SCLC Kap. 8.2.1 verlangt zudem, Dosisreduktionen und Therapieabbrüche zu vermeiden; die Abweichung vom Plan wäre ein weiteres mögliches Attribut. Gegenprüfung: Das Schema der prophylaktischen Schädelbestrahlung aus dem aufgelösten Kandidaten pciDoseAndHippocampalSparing steht jetzt hier (dritte Fundstelle). Ob eine PCI erfolgte, steht in prophylacticCranialIrradiationStatus.
 
@@ -761,13 +761,13 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.1.2.2 Erläuterungen zur Simultanen Chemo-Strahlentherapie; Beginn des Kapitels; Druckfassung S. 19; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „präferiert“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die simultane Chemo-Strahlentherapie ist dem konsekutiven Vorgehen überlegen und ist daher die präferierte Therapieoption, sofern sie zeitgerecht und in der geplanten Dosierung verabreicht werden kann [68].“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.1.2 Stadium IIB und III (Limited Disease, LD); zweiter Absatz (Chemotherapie, vor Tabelle 7), letzter Satz; Druckfassung S. 17; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die Strahlentherapie sollte spätestens mit Beginn des dritten Zyklus gestartet werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 3:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.4.4 Stadium IIIA4, Stadium IIIB; erster Absatz; Druckfassung S. 29; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei der Radiochemotherapie ist die simultane Komponente der Behandlung einer alleinigen sequenziellen Applikation überlegen.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Gegenprüfung: Die MII-Erweiterung „Stellung zur OP“ (Strahlentherapie und Systemtherapie) beschreibt die Stellung zur Operation, nicht die Abfolge von Chemo- und Strahlentherapie. Ein passendes Standardziel ist nicht bestätigt.
 
@@ -780,10 +780,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.3.4 Hirnmetastasen; zweiter Satz; Druckfassung S. 65; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „empfohlen“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei isolierten, resektablen Hirnmetastasen werden die lokale chirurgische Therapie oder die gezielte lokale Bestrahlung (Gamma-Knife, Cyber-Knife, stereotaktische Bestrahlung) empfohlen.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 8.4.2 Hirnmetastasen; zweiter Satz; Druckfassung S. 39; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „Therapie der Wahl“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei symptomatischen Pat. mit multiplen Herden ist die Ganzhirnbestrahlung die Therapie der Wahl.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** NSCLC Kap. 6.1.6.1 rät bei Oligometastasierung von der Ganzhirnbestrahlung ab (kognitive und neurologische Langzeitfolgen). Die Steroidgabe bei symptomatischen Metastasen ist hier nicht als Element vorgeschlagen.
 
@@ -796,10 +796,10 @@
 - **Bezug zum Katalog:** ergaenzt recistResponse
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1 Therapiestruktur; Abbildung 4, Fußnote 4; Druckfassung S. 22; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Abbildungsfußnote) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „CR – komplette Remission, PR – partielle Remission, NC – keine Veränderung (no change)“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.4.4 Stadium IIIA4, Stadium IIIB; dritter Absatz; Druckfassung S. 30; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Der definitiven Radiochemotherapie folgt Durvalumab für 1 Jahr als konsolidierende Immuntherapie bei Pat. ohne Krankheitsprogress, ohne Zeichen einer Pneumonitis und mit einer PD-L1-Expression ≥1 %, siehe Kapitel 6.1.4.3.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** recistResponse gilt bisher für die Verlaufskontrolle unter Systemtherapie und kennt SD statt NC. Vorschlag: dasselbe Element nach Radiochemotherapie nutzen. Beim SCLC gilt dasselbe für Durvalumab nach Chemo-Strahlentherapie (SCLC Kap. 6.1.1.2.1, „fehlendem Progress“). Gegenprüfung: Die weiteren Bedingungen der Konsolidierung (keine Pneumonitis, PD-L1 ≥ 1 %) standen in der Werteliste. Sie sind eigene Angaben (postTherapyComplication, pdl1TumorProportionScore) und dort gestrichen.
 
@@ -812,7 +812,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.2.3 Medikamentöse Therapie; erster Absatz; Druckfassung S. 53; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Systemische Tumortherapie wird beim nicht-kleinzelligen Lungenkarzinom eingesetzt in der primären neoadjuvanten und der adjuvanten Situation, in Kombination mit Strahlentherapie und in der nicht-kurativ intendierten Behandlungssituation, siehe Abbildungen 4, 5, 6 und 7.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Systemische_Therapie (Procedure; Erweiterungen „Stellung zur OP“: O | A | N | I | Z | S, und „Intention“); MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Systemische_Therapie_Medikation (MedicationStatement); mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Cancer-Related Medication Request Profile; mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Procedure Intent Extension
 - **Hinweise:** treatmentIntent kennt nur kurativ und palliativ, treatmentStatus nur laufend, Erhaltung, abgeschlossen, therapiefrei. systemicTherapyRegimen nennt Erhaltung und Konsolidierung in der Definition, aber nicht als auswertbare Angabe. Gegenprüfung: Die MII-Erweiterung „Stellung zur OP“ kennt: ohne Bezug zur operativen Therapie, adjuvant, neoadjuvant, intraoperativ, additiv, Sonstiges. „Erhaltung“, „konsolidierend“ und „simultan zur Strahlentherapie“ fehlen dort.
 
@@ -825,10 +825,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2.2.1.2.3 Nicht für Platin-basierte Chemotherapie geeignet; Abschnitt „CPI“; Druckfassung S. 50; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Studienkriterium, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die fehlende Eignung war definiert durch ECOG Status 2/3, Alter ≥70 Jahre oder ECOG Status 0/1 in Kombination mit substanziellen Komorbiditäten.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.1.2 Stadium IIB und III (Limited Disease, LD); zweiter Absatz (Chemotherapie, vor Tabelle 7), vorletzter Satz; Druckfassung S. 17; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei Cisplatin-unfitten Pat. ist Carboplatin eine Alternative.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Abbildung 7 verzweigt an dieser Angabe („geeignet für Platin-basierte Therapie“ / „nicht geeignet“). Eine feste Definition gibt Onkopedia nicht; das Zitat nennt die Einschlusskriterien der IPSOS-Studie. Gegenprüfung: Die Beschriftungen „geeignet für Platin-basierte Therapie“ und „nicht geeignet für Platin-basierte Therapie“ stehen im Bildtext von Abbildung 7.
 
@@ -841,10 +841,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2.2.1.1 PD-L1 ≥50 %; erster Absatz; Druckfassung S. 45–46; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die Entscheidung über Mono- oder Kombinationstherapie wird wesentlich durch den Remissionsdruck gesteuert.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2.2.1.2 Geeignet für Platin-basierte Therapie; erster Absatz; Druckfassung S. 46; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die Kombination eines CPI mit Platin-basierter Chemotherapie ist auch eine mögliche Alternative Pat. mit hoher PD-L1-Expression und Remissionsdruck durch belastende Symptomatik, hohe Tumorlast bzw. rasches Tumorwachstum.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Der Begriff ist nicht operationalisiert. Als eigenes Element nur sinnvoll, wenn die Begründung der Therapiewahl auswertbar sein soll; sonst Teil von tumorBoardDecision. Gegenprüfung: „Remissionsdruck“ steht nur an den zwei zitierten Textstellen und ist kein Knoten in Abbildung 7 (Bildtext geprüft). Der Kandidat ist ein Grenzfall zwischen Datenelement und Begründung der Therapiewahl.
 
@@ -857,10 +857,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2.2.1.2.1 Nicht-Plattenepithelkarzinom; Abschnitt „Kein Einsatz von CPI“; Druckfassung S. 48; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“ / „sollten“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei stabiler Erkrankung (Stable Disease) sollte die Platin-basierte Erstlinientherapie nach 4 Zyklen beendet werden. Bei Ansprechen sollten Kombinationstherapien nach 4-6 Zyklen beendet werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.1.4.1.7 Durchführung der Therapie und Therapiedauer; zweiter Satz; Druckfassung S. 25; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei Ansprechen sollte die Kombinationstherapie über insgesamt 4 Zyklen durchgeführt werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Systemische_Therapie (Procedure; das Profil hat kein Feld für die Zyklenzahl); mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Cancer-Related Medication Administration Profile
 - **Hinweise:** SCLC Kap. 6.1.1.4.1.1 nennt das Erreichen der vollen Platin-Zieldosis einen wichtigen prognostischen Faktor; die Dosisintensität wäre ein weiteres mögliches Attribut.
 
@@ -873,10 +873,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2 Stadium IVB mit multiplen Metastasen; Abbildung 6, Fußnote 8; Druckfassung S. 34; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Abbildungsfußnote) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „PD – progrediente Erkrankung; Therapiewechsel auch bei Unverträglichkeit indiziert“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.1.4.1.6 Erhaltungstherapie; ganzer Absatz; Druckfassung S. 25; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Nach kombinierter Chemo-Immuntherapie sollte die Immuntherapie als Erhaltung gemäß Zulassung für mindestens 2 Jahre oder bis zum Progress weitergeführt werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Systemische_Therapie (Procedure.outcome = Grund des Therapieendes: E | R | W | A | P | S | V | T | U); mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Treatment Termination Reason Extension (in STU4 als „deprecated“ geführt)
 - **Hinweise:** Begrenzte Therapiedauern in der Quelle: Durvalumab 1 Jahr nach Radiochemotherapie (NSCLC), Durvalumab 2 Jahre (SCLC LD), Alectinib adjuvant 2 Jahre, Osimertinib adjuvant 3 Jahre. Gegenprüfung: Die MII-Werteliste zum Therapieende (reguläres Ende, Abbruch wegen Nebenwirkungen, Abbruch wegen Progress, Patient verweigert, verstorben u. a.) deckt die vorgeschlagenen Ausprägungen ab.
 
@@ -889,10 +889,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.2.2 Systemischer Progress – Zweitlinientherapie; Absatz zur disseminierten Progression; Druckfassung S. 29; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, Definition) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Während Daten aus der Zeit vor PD-L1-Inhibition in der Erstlinientherapie auf einen Chemotherapie-sensitiven Progress nach 60 Tagen platinfreiem Intervall (Zeitraum zwischen letzter Gabe platinhaltiger Chemotherapie und detektiertem Progress) hindeuten, …“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 8 Indikation zur Therapie und Differenzialtherapie; vierter Absatz; Druckfassung S. 32; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text mit Handlungsfolge) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei Therapierefrakterität mit Progress unter Therapie oder innerhalb von 3 Monaten nach Therapieende ist Topotecan die einzige geprüfte Substanz mit einem Vorteil gegenüber best supportive care.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Die Quelle nennt mehrere, nicht deckungsgleiche Schwellen (60 oder 75 Tage; 3 Monate; 4–12 Monate; über 12 Monate). Gespeichert werden sollte deshalb das Intervall selbst; die Einstufung ist abgeleitet. Berechenbar aus Datum der letzten Platingabe und Datum des Progresses. Gegenprüfung: SCLC Abbildung 8 (Bildtext geprüft) verzweigt nach „Chemofreie Zeit 0-3 Mo.“, „4-12 Mo.“ und „> 12 Mo.“; die Abbildung spricht von chemofreier Zeit, der Text von platinfreiem und therapiefreiem Intervall.
 
@@ -905,13 +905,13 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2.1.1 ALK Translokationen; Absatz zum Progress unter ALK-Inhibitor; Druckfassung S. 37; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „soll“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei deutlicher (symptomatischer) Polyprogression soll die Systemtherapie gewechselt werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2.2.2 Zweitlinientherapie; Absatz zur Oligoprogression; Druckfassung S. 51; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „kann“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei einer Oligoprogression unter einer laufenden Erhaltungstherapie mit einem CPI (Pembrolizumab, Atezolizumab, Cemiplimab, Nivolumab+Ipilimumab) kann eine Fortsetzung des ICI und eine Bestrahlung der oligoprogredienten Metastase angeboten werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 3:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 6.1.2 Zweitlinientherapie; erster Absatz, Abbildungen 7 und 8; Druckfassung S. 26; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, Gliederung der Algorithmen) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „wobei zwischen lokalem Progress (Abbildung 7) und systemischem Progress (Abbildung 8) unterschieden wird“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** recistResponse kennt nur „PD“. Die Therapiewahl der Quelle hängt aber am Muster. Schwellen für „Oligo“ nennt die Quelle hier nicht.
 
@@ -923,11 +923,11 @@
 - **Datentyp:** text · **Werte / Einheit:** Freitext oder Dokumentverweis; Antrag auf Kostenübernahme: gestellt | bewilligt | abgelehnt (Vorschlag; die Quelle nennt nur „Antrag … erforderlich“)
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 8.3.1.14 Tarlatamab; zweiter Absatz; Druckfassung S. 38; Abruf 2026-12-03
-  - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „wird empfohlen … zu dokumentieren“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bis zur Klärung mit der European Medicines Agency wird empfohlen, die Begründung für den späteren Einsatz von Tarlatamab in den Krankenunterlagen zu dokumentieren“
+  - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: [Wortlaut nicht wiedergegeben, siehe Fundstelle]) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.4.4 Stadium IIIA4, Stadium IIIB; vierter Absatz; Druckfassung S. 30; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „erforderlich“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Der Einsatz erfolgt im Off-Label-Use, für den Einzelfall ist ein Antrag auf Kostenübernahme bei der Krankenkasse erforderlich.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Einzige Stelle beider Leitlinien, die ausdrücklich eine Dokumentation in den Krankenunterlagen empfiehlt (Tarlatamab ab der dritten Linie). Die NSCLC-Aussage betrifft Osimertinib nach Radiochemotherapie und widerspricht Abbildung 4, Fußnote 7 derselben Leitlinie („Osimertinib ist zugelassen bei Pat., die nach definitiver Radiochemotherapie nicht progredient sind“); der Zulassungsstand ist vor einer Aufnahme zu prüfen.
 
@@ -940,7 +940,7 @@
 - **Bezug zum Katalog:** vorhanden adverseEventCtcae
 - **Fundstelle 1:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 8.3.1.14 Tarlatamab; erster Absatz; Druckfassung S. 38; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Studienbeschreibung, keine Empfehlung) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Mit zunehmender Therapiedauer unter Tarlatamab nahm das CRS in Stärke und Frequenz sukzessive ab, ein Großteil der Pat. wurde im Rahmen der Studie während der ersten zwei Gaben stationär überwacht.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Gegenprüfung: Das Ereignis lässt sich mit adverseEventCtcae und adverseEventCtcaeGrade abbilden; der Bezug wurde von „ergaenzt“ auf „vorhanden“ gesetzt, der Name von cytokineReleaseSyndromeMonitoring gekürzt. Das vom Autor vorgeschlagene Attribut „Überwachung der ersten zwei Gaben: stationär | ambulant“ ist gestrichen: Die Quelle beschreibt an dieser Stelle nur die Studie und empfiehlt keine stationäre Überwachung. Zu prüfen bleibt, ob die Werteliste von adverseEventCtcae das CRS trägt; Onkopedia SCLC Kap. 8.3.1.14 kann dort als weitere Quelle dienen.
 
@@ -953,7 +953,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.3.7 HIV-assoziierte Lungenkarzinome; dritter Absatz; Druckfassung S. 66; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Während der onkologischen Therapie sollte in regelmäßigen Abständen die Zahl der CD4 positiven Helferzellen sowie der HIV-Viruslast erfolgen.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Satzbau wie in der Quelle. Betrifft eine kleine Gruppe; die Werte liegen in der Regel in der HIV-Schwerpunktversorgung vor. HIV-Status: besonders sensibel. Gegenprüfung: Der Kandidat bündelt zwei Laborwerte und eine Angabe zur Medikation; Datentyp deshalb von Quantity auf CodeableConcept (Panel) gesetzt. Nach der Arbeitsdefinition („nicht jeder Laborwert“) ist er ein Grenzfall.
 
@@ -966,7 +966,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.6.3 Ernährungszustand; zweiter Satz; Druckfassung S. 21; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Allen Pat. sollte im Verlauf wiederholt ein Screening auf Mangelernährung mit einem validierten Tool [63] angeboten werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** bodyMassIndex und weightChangePercent zitieren dasselbe Kapitel, bilden aber kein Screening-Instrument ab. Das Instrument steht nur in Literaturstelle [63] (nicht geöffnet). Gegenprüfung: bodyMassIndex nennt Screening und Ernährungsberatung aus demselben Absatz schon in einem Hinweis.
 
@@ -979,7 +979,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.6.3 Ernährungszustand; dritter Satz; Druckfassung S. 21; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollten“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei Risikokonstellation im Screening sollten eine weitergehende Diagnostik und eine professionelle Ernährungsberatung angeboten werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Im selben Absatz: „Alle Pat. sollten zur Unterstützung der Körperzellmasse zu regelmäßigem Muskeltraining motiviert und angeleitet werden.“ Die Anleitung zum Training ist hier nicht als eigenes Element vorgeschlagen. Verwandt: ongoingSupportiveServices.
 
@@ -992,10 +992,10 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2.1.3.1 EGFR Mutationen del19 und L858R (Common Mutations); Absatz zu Amivantamab + Lazertinib; Druckfassung S. 39; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „empfohlen“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Für die ersten 4 Monate der Therapie wird eine medikamentöse Thromboseprophylaxe mit einem oralen DOAK oder niedermolekularem Heparin empfohlen.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2.1.9 ROS1-Translokationen; Absatz zu thromboembolischen Ereignissen; Druckfassung S. 44; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Insbesondere bei Pat. mit Risikofaktoren wie Übergewicht, Einnahme von Kontrazeptiva und fehlender Bewegung sollte eine prophylaktische Antikoagulation empfohlen werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Kap. 6.1.6.2.1.1 nennt auch für ALK-positive Tumoren eine thrombotische Diathese, „die frühzeitig erkannt und behandelt werden sollte“. Das thromboembolische Ereignis selbst lässt sich mit adverseEventCtcae abbilden. Verwandt: currentMedicationPlan.
 
@@ -1008,7 +1008,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.2.3.1 Zytostatika; erster Absatz; Druckfassung S. 53; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollen“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Pat. mit nicht abgeschlossener Familienplanung sollen auf Maßnahmen zum Fertilitätserhalt hingewiesen werden, siehe Onkopedia Leitlinie - Fertilitätserhalt.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Sensibel, weil Familienplanung und Sexualleben berührt sind. Die verwiesene Onkopedia-Leitlinie Fertilitätserhalt wurde nicht gelesen.
 
@@ -1021,7 +1021,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.3.3 Knochenmetastasen; zweiter Absatz; Druckfassung S. 65; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, Option) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Systemische Maßnahmen sind die kausale Therapie und die Gabe von Knochen-modifizierenden Substanzen (Bisphosphonate, RANKL Antikörper).“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Sinngleich in SCLC Kap. 8.4.1. Als Medikation auch über currentMedicationPlan abbildbar. Lokale Maßnahmen (Bestrahlung, Operation bei Fraktur oder spinaler Kompression) fallen unter die Strahlentherapie- und Operations-Elemente.
 
@@ -1034,7 +1034,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.3.1 Bronchus- und Trachealstenose; erster Absatz; Druckfassung S. 64; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „geeignet“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Je nach Befund sind tumorabtragende Methoden wie die Nd-YAG-Laser, Argon-Beamer- oder Kryotherapie, endoluminale Kleinraumbestrahlung oder prothetische Methoden (endoluminale Stents) zur Symptomlinderung geeignet.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Die Quelle nennt keine Rangfolge der Verfahren; Vergleichsstudien fehlen laut Kap. 6.3.1.
 
@@ -1047,7 +1047,7 @@
 - **Bezug zum Katalog:** neu
 - **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.3.2 Maligner Pleuraerguss; Absatz nach der Aufzählung der Voraussetzungen; Druckfassung S. 65; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „Standard“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Basierend auf einer Metaanalyse von 36 randomisierten Studien mit insgesamt 1499 Pat. hat sich die thorakoskopische Talkumpleurodese als Standard etabliert [127].“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** Der Erguss selbst ist als Befund im Staging enthalten (M1a) und über die Pleurapunktion in tissueSamplingProcedure.
 
@@ -1059,11 +1059,11 @@
 - **Datentyp:** code · **Werte / Einheit:** Best Supportive Care ja | nein; Grund: stark reduzierter Allgemeinzustand | ausgeprägte Komorbidität | Wunsch der Patient:in (letzterer nicht in der Quelle)
 - **Bezug zum Katalog:** ergaenzt treatmentDecisionDocumentation
 - **Fundstelle 1:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 8 Indikation zur Therapie und Differenzialtherapie; letzter Absatz vor Kap. 8.1; Druckfassung S. 32; Abruf 2026-12-03
-  - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „in der Regel angezeigt“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Bei stark reduziertem Allgemeinzustand ist in der Regel ein Best-Supportive-Care-Vorgehen angezeigt.“
+  - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: [Wortlaut nicht wiedergegeben, siehe Fundstelle]) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 6.1.6.2.2.1.2.3 Nicht für Platin-basierte Chemotherapie geeignet; letzter Punkt der Aufzählung; Druckfassung S. 50; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Text, Option) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Best Supportive Care: Die supportive Behandlung erfolgt Symptom-orientiert.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** treatmentDecisionDocumentation hält die Entscheidung als Dokumentverweis fest. Neu wäre eine kodierte Ausprägung. Gegenprüfung: im Bildtext bestätigt – NSCLC Abbildung 5 enthält die Beschriftungen „stark reduzierter Allgemeinzustand, ausgeprägte Komorbidität“ und „patientenindividuelles Therapiekonzept einschl. Best Supportive Care“.
 
@@ -1076,7 +1076,7 @@
 - **Bezug zum Katalog:** vorhanden earlyPalliativeReferral
 - **Fundstelle 1:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 8.4 Palliative Therapie - symptomorientiert; erster Absatz; Druckfassung S. 39; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollen“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
-  - Zitat: „Die Notwendigkeit und die Möglichkeiten der Palliativtherapie sollen frühzeitig und umfassend mit allen Betroffenen besprochen werden.“
+  - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
 - **Hinweise:** earlyPalliativeReferral deckt den Inhalt ab, zitiert bisher aber nur die S3-Leitlinien. Onkopedia SCLC Kap. 8.4 könnte dort als weitere Quelle ergänzt werden. Kein neues Element nötig.
 

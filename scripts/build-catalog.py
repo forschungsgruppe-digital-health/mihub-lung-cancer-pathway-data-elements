@@ -137,6 +137,17 @@ LOINC_NOTE = ("> This material contains content from LOINC (http://loinc.org). L
               "available at no cost under the license at http://loinc.org/license. LOINC® is a registered United "
               "States trademark of Regenstrief Institute, Inc.")
 
+# Pflichtvermerk des SNOMED CT Global Patient Set (CC BY-ND 4.0), wortgleich mit NOTICE.md und README.md;
+# steht in jeder Markdown-Sicht und in catalog/README.md
+SNOMED_GPS_NOTE = ("> Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus "
+                   "dem SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons "
+                   "Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0, "
+                   "https://creativecommons.org/licenses/by-nd/4.0/). Quelle: https://www.snomed.org/gps. Es gilt der "
+                   "Gewährleistungs- und Haftungsausschluss dieser Lizenz. SNOMED CT is © and ® SNOMED International. "
+                   "SNOMED CT® was originally created by the College of American Pathologists. Diese Einträge stehen "
+                   "nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt weitergegeben werden. SNOMED "
+                   "International hat diesen Katalog weder geprüft noch empfohlen.")
+
 
 def mappings_of(doc: dict[str, Any]) -> list[dict]:
     return doc.get("standard_mappings") or []
@@ -307,6 +318,8 @@ def render_mirror(rows: list[dict], total: int) -> str:
     lines.append("")
     lines.append(LOINC_NOTE)
     lines.append("")
+    lines.append(SNOMED_GPS_NOTE)
+    lines.append("")
     lines.append(f"> **Zielgruppe:** technische Nutzer:innen (flache Sicht, eine Zeile je Datenelement, {len(HEADER)} "
                  "Spalten). Listenfelder (Codings, Mappings, Quellen) sind vollständig und mit ` | ` getrennt; "
                  "Einzelheiten je Eintrag stehen im Langformat in `codings.csv`, `mappings.csv` und `references.csv`, "
@@ -342,6 +355,8 @@ def render_overview(docs_by_dir: dict[str, list[dict]], total: int) -> str:
     out.append(THIRD_PARTY_NOTE)
     out.append("")
     out.append(LOINC_NOTE)
+    out.append("")
+    out.append(SNOMED_GPS_NOTE)
     out.append("")
     for phase_dir, _phase, title, desc in PHASES:
         docs = docs_by_dir.get(phase_dir, [])
@@ -429,6 +444,8 @@ def render_statistics(docs: list[dict]) -> str:
     lines.append(THIRD_PARTY_NOTE)
     lines.append("")
     lines.append(LOINC_NOTE)
+    lines.append("")
+    lines.append(SNOMED_GPS_NOTE)
     lines.append("")
     lines.append("## Überblick")
     lines.append("")
@@ -540,14 +557,7 @@ def render_catalog_readme(total: int) -> str:
         "",
         LOINC_NOTE,
         "",
-        "> Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus "
-        "dem SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons "
-        "Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0, "
-        "https://creativecommons.org/licenses/by-nd/4.0/). Quelle: https://www.snomed.org/gps. Es gilt der "
-        "Gewährleistungs- und Haftungsausschluss dieser Lizenz. SNOMED CT is © and ® SNOMED International. "
-        "SNOMED CT® was originally created by the College of American Pathologists. Diese Einträge stehen "
-        "nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt weitergegeben werden. SNOMED "
-        "International hat diesen Katalog weder geprüft noch empfohlen.",
+        SNOMED_GPS_NOTE,
         "",
         "Alle weiteren Pflichtvermerke (BfArM für ICD-10-GM, OPS, ICD-O-3 und ICF; Hinweise Dritter zu "
         "einzelnen LOINC-Begriffen; UCUM): `NOTICE.md`.",

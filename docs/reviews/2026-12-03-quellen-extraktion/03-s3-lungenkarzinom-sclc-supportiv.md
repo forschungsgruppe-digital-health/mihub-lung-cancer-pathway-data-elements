@@ -109,8 +109,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** VLD = Very Limited Disease (UICC T1-2 N0-1 M0) | LD = Limited Disease (UICC T3-4 N0-1 und T1-4 N2-3 M0) | ED = Extensive Disease (UICC M1)
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 9.2 Prognoseparameter, Hintergrundtext (Definition LD/ED/VLD); S. 411. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: »Nahezu alle bisher publizierten Daten basieren auf der VALG (Veterans Administration Lung Cancer Study Group)-Unterscheidung in limited und extensive disease. … Den nachfolgenden Therapieempfehlungen liegen daher in der Regel die Stadien der VALG zugrunde.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.1 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.2, S. 410. Grad: EK; Evidenz: n/a. Zitat: »Die Klassifikation der Tumorausbreitung des SCLC sollte nach TNM-Merkmalen und dem aktuellen Stagingsystem der UICC erfolgen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 9.2 Prognoseparameter, Hintergrundtext (Definition LD/ED/VLD); S. 411. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.1 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.2, S. 410. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Priorität B: Die Definition steht im Hintergrundtext, und die Einteilung ist aus TNM ableitbar (verwandt: tnmStage). Die Leitlinie führt sie aber als eigene Größe. Fußnote der Quelle: supraklavikuläre Lymphknoten und maligner Pleuraerguss werden von einigen Gruppen der Extensive Disease zugerechnet – eine Erfassungsregel ist nötig. Das oBDS-Schema 3.1.0 enthält die Begriffe „limited disease“ und „extensive disease“ nicht (Textsuche 2026-12-03). Gegenprüfung: Der Bestand nutzt LD und ED bereits als Steuerbedingung in der Definition von prophylacticCranialIrradiationStatus, führt aber kein Element dafür.
 
@@ -121,7 +121,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** wie im Bestand (cTNM/pTNM, UICC-Stadiengruppe, TNM-Version)
 - **Bezug zum Katalog:** vorhanden tnmStage
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.1 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.2, S. 410. Grad: EK; Evidenz: n/a. Zitat: »Die Klassifikation der Tumorausbreitung des SCLC sollte nach TNM-Merkmalen und dem aktuellen Stagingsystem der UICC erfolgen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.1 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.2, S. 410. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Element liegt in der Phase primarycare. Empf. 9.1 ist dort noch nicht als Quelle geführt.
 
@@ -132,8 +132,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Messwert; Einheit und Grenzwert nennt die Quelle nicht
 - **Bezug zum Katalog:** ergaenzt laboratoryPanelSurveillance
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Statement 9.2 (evidenzbasiert, geprüft 2026, Konsens); Kap. 9.2, S. 410. Grad: ST (Statement, Formulierung „sollen“); Evidenz: 2. Zitat: »Aufgrund besonderer prognostischer Bedeutung beim SCLC sollen ECOG Performance Status, Geschlecht und LDH erhoben werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 9.2 Hintergrundtext; S. 411. Grad: n/a (Hintergrundtext); Evidenz: 2c (im Text für [1464]). Zitat: »Der wesentliche Laborparameter mit prognostischer Aussagekraft ist die LDH. Die Prognose verschlechtert sich stetig mit steigendem LDH-Wert.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Statement 9.2 (evidenzbasiert, geprüft 2026, Konsens); Kap. 9.2, S. 410. Grad: ST (Statement, Formulierung „sollen“); Evidenz: 2. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 9.2 Hintergrundtext; S. 411. Grad: n/a (Hintergrundtext); Evidenz: 2c (im Text für [1464]). Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Einzelner Laborwert – aufgenommen, weil ein Statement ihn ausdrücklich verlangt. Gegenprüfung: laboratoryPanelSurveillance (surveillance, Basislabor unter Systemtherapie im Stadium IV) nennt die LDH bereits in seiner Parameterliste. Neu wären der Zeitpunkt Erstdiagnose beim SCLC und Statement 9.2 als Quelle; deshalb „ergaenzt“ statt „neu“. Die beiden anderen Größen des Statements sind vorhanden (ecogPerformanceStatus, administrativeGender).
 
@@ -144,7 +144,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** 0–4 (wie im Bestand)
 - **Bezug zum Katalog:** vorhanden ecogPerformanceStatus
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Statement 9.2 (evidenzbasiert, geprüft 2026, Konsens); Kap. 9.2, S. 410. Grad: ST (Statement, Formulierung „sollen“); Evidenz: 2. Zitat: »Aufgrund besonderer prognostischer Bedeutung beim SCLC sollen ECOG Performance Status, Geschlecht und LDH erhoben werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Statement 9.2 (evidenzbasiert, geprüft 2026, Konsens); Kap. 9.2, S. 410. Grad: ST (Statement, Formulierung „sollen“); Evidenz: 2. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): Element Allgemeiner_Leistungszustand an zwei Stellen des Schemas vorhanden.
 - **Hinweise:** Im Bestand dreifach (ecogPerformanceStatus/followup, ecogPerformanceStatusSurveillance, functionalStatus/palliative), aber ohne den Zeitpunkt Erstdiagnose und ohne Statement 9.2 als Quelle.
@@ -156,7 +156,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Verfahren: FDG-PET/CT | EBUS | Mediastinoskopie; Ergebnis: mediastinaler Befall ausgeschlossen | nachgewiesen
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.5 (evidenzbasiert, geprüft 2026, Starker Konsens); Kap. 9.4.1, S. 414. Grad: A/0 (gedruckt; „soll“-Teil = A); Evidenz: 2. Zitat: »Zudem soll ein mediastinaler Lymphknotenbefall präoperativ durch das Staging unter Einbeziehung von FDG-PET/CT und ggf. EBUS und Mediastinoskopie ausgeschlossen werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.5 (evidenzbasiert, geprüft 2026, Starker Konsens); Kap. 9.4.1, S. 414. Grad: A/0 (gedruckt; „soll“-Teil = A); Evidenz: 2. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Überschneidung mit dem Diagnostik-Teil (invasives mediastinales Staging beim NSCLC) wahrscheinlich – bei der Zusammenführung zu einem Element verbinden. Dieselbe Empfehlung verlangt, Pneumonektomie und nicht anatomische Resektionen zu vermeiden (Resektionsart: Teil Operation).
 
@@ -167,8 +167,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** ≥ 1; Sollwerte der Quelle: 4 (adjuvant), ≥ 4 (simultane Radiochemotherapie), 4 bis 6 (Hintergrundtext Kap. 9.3.2)
 - **Bezug zum Katalog:** ergaenzt systemicTherapyRegimen
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.6 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.4.2, S. 416. Grad: EK; Evidenz: n/a. Zitat: »Das Protokoll Cisplatin/Etoposid über 4 Zyklen stellt die Therapie der ersten Wahl dar.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.12 (evidenzbasiert, geprüft 2026, Starker Konsens); Kap. 9.5.1, S. 421. Grad: B; Evidenz: 1. Zitat: »Die Therapie sollte über zumindest 4 Zyklen durchgeführt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.6 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.4.2, S. 416. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.12 (evidenzbasiert, geprüft 2026, Starker Konsens); Kap. 9.5.1, S. 421. Grad: B; Evidenz: 1. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** systemicTherapyRegimen führt das Regime, nicht die Zyklenzahl. Das oBDS-Schema 3.1.0 enthält kein Element mit „Zykl“ im Namen (gelesen 2026-12-03).
 
@@ -179,9 +179,9 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Zielgebiet (Primärtumorregion, Mediastinum, Ganzhirn, Hirnmetastase stereotaktisch, sonstige); Gesamtdosis und Einzeldosis in Gy; Fraktionierung: konventionell | hyperfraktioniert-akzeleriert | stereotaktisch. Werte der Quelle: mind. 45 Gy hyperfraktioniert-akzeleriert oder 60-66 Gy konventionell (9.16); 50-60 Gy Mediastinum postoperativ (9.9); PCI 25 Gy/2,5 Gy oder 30 Gy/2 Gy (9.17); Ganzhirn 30 Gy/3 Gy (9.28)
 - **Bezug zum Katalog:** ergaenzt cancerTreatmentHistory
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.13 (evidenzbasiert, geprüft 2026, Starker Konsens); Kap. 9.5.2, S. 423. Grad: A; Evidenz: 1. Zitat: »Patienten mit SCLC Stadium III mit bestrahlungsfähiger Primärtumorausdehnung sollen eine Bestrahlung der Primärtumorregion erhalten.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.16 (evidenzbasiert, geprüft 2026, Konsens); Kap. 9.5.2.3, S. 425. Grad: B; Evidenz: 2. Zitat: »Patienten mit bestrahlungsfähiger Primärtumorausdehnung des SCLC Stadium III sollten entweder eine hyperfraktionierte akzelerierte Strahlentherapie mit einer GD von mind. 45 Gy oder eine konventionell fraktionierte frühe Strahlentherapie mit 60-66 Gy erhalten.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.9 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.4.3, S. 417. Grad: EK; Evidenz: n/a. Zitat: »Diese sollte in einer Dosis von 50-60 Gy in konventioneller Fraktionierung durchgeführt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.13 (evidenzbasiert, geprüft 2026, Starker Konsens); Kap. 9.5.2, S. 423. Grad: A; Evidenz: 1. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.16 (evidenzbasiert, geprüft 2026, Konsens); Kap. 9.5.2.3, S. 425. Grad: B; Evidenz: 2. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.9 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.4.3, S. 417. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): ST/Menge_Bestrahlung/Bestrahlung mit Beginn, Ende und Applikationsart/Perkutan/{Zielgebiet, Seite_Zielgebiet, Strahlenart, Gesamtdosis, Einzeldosis, Boost}; Zielgebiet-Werte „Ganzhirn (Neurokranium, inklusive Meningen)“ und „Mediastinum“ vorhanden. Feldnummern nicht geprüft.
 - **Hinweise:** Die Werteliste von cancerTreatmentHistory führt die Strahlentherapie nur als Modalität. Das oBDS-Mapping dieses Elements nennt aber schon Beginn, Ende und Zielgebiet der Bestrahlung; Gesamt- und Einzeldosis fehlen dort (Gegenprüfung). Der Teil Strahlentherapie des NSCLC dürfte dasselbe Element vorschlagen – zusammenführen. Gesamtdosis und Einzeldosis sind im oBDS-Schema optional (minOccurs 0).
@@ -193,8 +193,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** simultan | sequenziell (konsekutiv) | alleinige Strahlentherapie
 - **Bezug zum Katalog:** ergaenzt curativeTreatmentModality
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.15 (evidenzbasiert, geprüft 2026, Starker Konsens); Kap. 9.5.2.1, S. 424. Grad: A; Evidenz: 2. Zitat: »Die Applikation der Strahlentherapie beim SCLC in den Tumorstadien T3-4 N0-1 und T1-4N2-3M0 (Limited disease) soll simultan zur Chemotherapie mit Cisplatin und Etoposid erfolgen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), QI 8 Kombinierte Radiochemotherapie bei SCLC … (Limited disease) (modifiziert 2022), Zähler; Kap. 18, Tab. 45, S. 507. Grad: Qualitätsindikator (Tab. 45 nennt: EG A, LoE 1b, Starker Konsens); Evidenz: 1b (laut Tab. 45; Empfehlungskasten 9.15: 2). Zitat: »Pat. im Nenner mit simultaner Radiochemotherapie (Cisplatin/Etoposid)« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.15 (evidenzbasiert, geprüft 2026, Starker Konsens); Kap. 9.5.2.1, S. 424. Grad: A; Evidenz: 2. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), QI 8 Kombinierte Radiochemotherapie bei SCLC … (Limited disease) (modifiziert 2022), Zähler; Kap. 18, Tab. 45, S. 507. Grad: Qualitätsindikator (Tab. 45 nennt: EG A, LoE 1b, Starker Konsens); Evidenz: 1b (laut Tab. 45; Empfehlungskasten 9.15: 2). Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): ST/Menge_Bestrahlung/Bestrahlung/Applikationsart/Perkutan/Radiochemo mit RCJ = „mit Chemotherapie/Sensitizer“, RCN = „ohne Chemotherapie/Sensitizer“.
 - **Hinweise:** curativeTreatmentModality kennt „Radiochemotherapie“, unterscheidet aber simultan und sequenziell nicht. Für QI 8 ist die Unterscheidung nötig. Abweichung in der Quelle: Tab. 45 nennt LoE 1b, der Empfehlungskasten 9.15 Evidenzlevel 2.
@@ -206,8 +206,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Vollremission | Teilremission | keine Änderung | Progress (Quelle spricht von „Remission“, „Teil- oder Vollremission“, „ohne Progress“)
 - **Bezug zum Katalog:** ergaenzt recistResponse
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.17 (evidenzbasiert, geprüft 2026, Konsens); Kap. 9.5.2.4, S. 427. Grad: A; Evidenz: 1. Zitat: »Bei allen Patienten mit SCLC Stadium III mit Remission nach Abschluss der Chemo-Strahlentherapie soll eine prophylaktische Schädelbestrahlung angeboten werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), QI 15 Prophylaktische Schädelbestrahlung bei SCLC T3-4 N0-1 M0 und T1-4 N2-3 M0 (neu 2022), Nenner; Kap. 18, Tab. 45, S. 513. Grad: Qualitätsindikator (Tab. 45 nennt: EG A, LoE 1a, Konsens); Evidenz: 1a (laut Tab. 45; Empfehlungskasten 9.17: 1). Zitat: »Alle Patienten mit SCLC in den Tumorstadien T3-4 N0-1 M0 und T1-4 N2-3 M0 (Limited disease) und Remission nach Chemo-Strahlentherapie« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.17 (evidenzbasiert, geprüft 2026, Konsens); Kap. 9.5.2.4, S. 427. Grad: A; Evidenz: 1. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), QI 15 Prophylaktische Schädelbestrahlung bei SCLC T3-4 N0-1 M0 und T1-4 N2-3 M0 (neu 2022), Nenner; Kap. 18, Tab. 45, S. 513. Grad: Qualitätsindikator (Tab. 45 nennt: EG A, LoE 1a, Konsens); Evidenz: 1a (laut Tab. 45; Empfehlungskasten 9.17: 1). Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): Element Gesamtbeurteilung_Tumorstatus vorhanden (Werteliste hier nicht erneut geprüft).
 - **Hinweise:** recistResponse liegt in der Phase surveillance (Stadium IV unter Systemtherapie). Hier geht es um den Zeitpunkt nach kurativ intendierter Chemo-Strahlentherapie. Ob ein eigenes Element oder eine Erweiterung des Geltungsbereichs sinnvoller ist, bleibt zu entscheiden. Gegenprüfung: Auch currentTumorStatus (primarycare, Gesamtbeurteilung) und postInductionEvaluationDate (surveillance, Datum der Evaluation) berühren diese Angabe.
@@ -219,7 +219,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** wie im Bestand (4 Ausprägungen)
 - **Bezug zum Katalog:** vorhanden prophylacticCranialIrradiationStatus
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.17 (evidenzbasiert, geprüft 2026, Konsens); QI 15 (Tab. 45, S. 513); Kap. 9.5.2.4, S. 427. Grad: A; Evidenz: 1. Zitat: »Bevorzugt soll eine GHD bis 25 Gy in Einzeldosen von 2,5 Gy oder 30 Gy in Einzeldosen von 2 Gy täglich eingesetzt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.17 (evidenzbasiert, geprüft 2026, Konsens); QI 15 (Tab. 45, S. 513); Kap. 9.5.2.4, S. 427. Grad: A; Evidenz: 1. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): Zielgebiet-Wert „Ganzhirn (Neurokranium, inklusive Meningen)“ vorhanden; zur Intention der Strahlentherapie vermerkt das Schema: „Prophylaktisch/Salvage kann als kurativ oder palliativ kodiert werden.“
 - **Hinweise:** Der Bestand zitiert bereits Empf. 9.7, 9.17, 9.26, 9.37 und QI 15. Kein Änderungsbedarf aus dieser Quelle. Dosis und Technik siehe radiotherapyCourse und hippocampalSparingWholeBrainRadiotherapy.
@@ -231,8 +231,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** ja | nein
 - **Bezug zum Katalog:** ergaenzt prophylacticCranialIrradiationStatus
 - **Quellen:**
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 11.141 (evidenzbasiert, neu 2025, Starker Konsens); Kap. 11.13.1.4 Hippocampus-schonende Bestrahlung, S. 577. Grad: B; Evidenz: 1. Zitat: »Bei prophylaktischer Ganzhirnbestrahlung sollte eine bilaterale Schonung der Hippocampi durch den Einsatz einer intensitätsmodulierten Strahlentherapie erfolgen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 9.5.2.4 Prophylaktische Schädelbestrahlung, Hintergrundtext; S. 428. Grad: n/a (Hintergrundtext, „kann“); Evidenz: n/a. Zitat: »Daher kann diese Technik im Rahme einer PCI angeboten werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 11.141 (evidenzbasiert, neu 2025, Starker Konsens); Kap. 11.13.1.4 Hippocampus-schonende Bestrahlung, S. 577. Grad: B; Evidenz: 1. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 9.5.2.4 Prophylaktische Schädelbestrahlung, Hintergrundtext; S. 428. Grad: n/a (Hintergrundtext, „kann“); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Technik-Merkmal der prophylaktischen Schädelbestrahlung. Es lässt sich als Attribut von prophylacticCranialIrradiationStatus oder radiotherapyCourse führen; ein eigenes Element ist dafür kaum nötig (Gegenprüfung: deshalb „ergaenzt“ statt „neu“). Die beiden Leitlinien gewichten unterschiedlich: Supportive Therapie „sollte“ (B), Lungenkarzinom „kann“ im Hintergrundtext. Tippfehler „Rahme“ steht so in der Quelle.
 
@@ -243,7 +243,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** zerebrovaskuläre Risikofaktoren ja/nein; kognitive Einschränkung ja/nein; Allgemeinzustand (ECOG); ein Testinstrument nennt die Quelle nicht
 - **Bezug zum Katalog:** ergaenzt prophylacticCranialIrradiationStatus
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.37 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 9.7.2, S. 450. Grad: 0; Evidenz: 3. Zitat: »Zerebrovaskuläre Risikofaktoren sowie der allgemeine neurologische Zustand sollten bei der Entscheidung jedoch adäquat berücksichtigt werden. Bei Patienten mit schlechtem Allgemeinzustand oder kognitiven Einschränkungen wird eine PCI nicht empfohlen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.37 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 9.7.2, S. 450. Grad: 0; Evidenz: 3. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Der Bestand zitiert 9.37 bei prophylacticCranialIrradiationStatus mit demselben Satz. Als offener Punkt ist dort vermerkt, dass ein Status „PCI nicht indiziert“ fehlt, unter anderem bei schlechtem Allgemeinzustand oder kognitiven Einschränkungen. Die Entscheidungsgrundlage selbst wird nicht erfasst (Gegenprüfung: deshalb „ergaenzt“ statt „neu“). Gedruckter Empfehlungsgrad 0, obwohl der Text „sollten“ enthält.
 
@@ -254,7 +254,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Intervall laut Quelle: alle 3 Monate im 1. Jahr, danach alle 6 Monate
 - **Bezug zum Katalog:** vorhanden brainMriUnderTherapy
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.26 (evidenzbasiert, geprüft 2026, Konsens); Kap. 9.6.3.1, S. 443. Grad: A; Evidenz: 2. Zitat: »Bei SCLC-Patienten mit Ansprechen auf die Erstlinienchemotherapie soll die prophylaktische Schädelbestrahlung oder eine active surveillance mit 3-monatiger MRT- Kontrolle des Gehirns im 1. Jahr, anschließend aller 6 Monate, angeboten werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.26 (evidenzbasiert, geprüft 2026, Konsens); Kap. 9.6.3.1, S. 443. Grad: A; Evidenz: 2. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Der Bestand zitiert 9.26 bereits bei brainMriUnderTherapy, brainMriFinding und prophylacticCranialIrradiationStatus. Kein Änderungsbedarf aus dieser Quelle.
 
@@ -265,8 +265,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Substanz(en): Durvalumab (nach Chemo-Strahlentherapie, 24 Monate) | Atezolizumab + Lurbinectedin (Stadium IV nach 4 Zyklen Chemo-Immuntherapie); geplante Dauer in Monaten; Beginn/Ende
 - **Bezug zum Katalog:** ergaenzt systemicTherapyRegimen
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.18 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.5.3, S. 428. Grad: EK; Evidenz: n/a. Zitat: »Allen Patienten mit SCLC Stadium III ohne Progress nach Abschluss der Chemo-Strahlentherapie soll eine 24-monatige Erhaltungstherapie mit Durvalumab angeboten werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.20 (evidenzbasiert, neu 2026, Starker Konsens); Kap. 9.6.1, S. 434. Grad: B; Evidenz: ⊕⊕⊕⊕ (GRADE). Zitat: »Bei Patienten mit SCLC Stadium IV, welche nach 4 Zyklen einer Chemo-Immuntherapie mit Carboplatin/Etoposid und Atezolizumab keinen Progress haben, sollte eine Erhaltungstherapie mit Atezolizumab und Lurbinectedin angeboten werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.18 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.5.3, S. 428. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.20 (evidenzbasiert, neu 2026, Starker Konsens); Kap. 9.6.1, S. 434. Grad: B; Evidenz: ⊕⊕⊕⊕ (GRADE). Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): Elemente Therapieart und Protokoll (SYST) vorhanden; das Schema enthält kein Element mit „Dauer“ oder „Zykl“ im Namen.
 - **Hinweise:** systemicTherapyRegimen schließt Erhaltung und Konsolidierung laut Definition ein, führt aber weder die Therapiephase noch die geplante Dauer. Empf. 9.11 (S. 418) überträgt die Durvalumab-Erhaltung auf inoperable Stadien I/II. Version 5.1 betrifft laut Kap. 1.6 genau die Zulassungsangaben zu Lurbinectedin und Tarlatamab. Gegenprüfung: Als Kategorie führt der Bestand die Erhaltung schon in cancerTreatmentHistory (Wert „Maintenance antineoplastic therapy“) und in treatmentStatus („Erhaltungstherapie laufend“).
@@ -278,8 +278,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** wie im Bestand (ATC-Codes je Substanz)
 - **Bezug zum Katalog:** vorhanden systemicTherapyRegimen
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.19 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 9.6.1, S. 431. Grad: A; Evidenz: ⊕⊕⊕⊕ (GRADE). Zitat: »Patienten mit fernmetastasiertem kleinzelligen Lungenkarzinom soll, sofern keine Kontraindikationen bestehen, primär eine Chemo-Immuntherapie mit Platin/Etoposid und einem PD-L1-Antikörper (Atezolizumab oder Durvalumab) oder PD-1 Antikörper (Serplulimab oder Tislelizumab) angeboten werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), QI 16 Chemo-Immuntherapie SCLC Stadium IV (neu 2022), Zähler; Kap. 18, Tab. 45, S. 513. Grad: Qualitätsindikator (Tab. 45 nennt: EG A, LoE 1b, Starker Konsens); Evidenz: 1b (laut Tab. 45). Zitat: »Patienten des Nenners mit Kombination mit PD-L1-Antikörper-Therapie (Atezolizumab oder Durvalumab)« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.19 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 9.6.1, S. 431. Grad: A; Evidenz: ⊕⊕⊕⊕ (GRADE). Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), QI 16 Chemo-Immuntherapie SCLC Stadium IV (neu 2022), Zähler; Kap. 18, Tab. 45, S. 513. Grad: Qualitätsindikator (Tab. 45 nennt: EG A, LoE 1b, Starker Konsens); Evidenz: 1b (laut Tab. 45). Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): Elemente Therapieart und Protokoll (SYST) vorhanden.
 - **Hinweise:** Der Bestand zitiert 9.19 und 9.23, aber nicht QI 16. Auffällig: Der Zähler von QI 16 nennt nur Atezolizumab und Durvalumab, die 2026 geänderte Empfehlung 9.19 auch Serplulimab und Tislelizumab.
@@ -291,8 +291,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Monate; Schwelle der Quelle: weniger als 6 Monate | mehr als 6 Monate (abgeleitet aus Therapieende und Rezidivdatum)
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.25 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.6.2, S. 438. Grad: EK; Evidenz: n/a. Zitat: »1. Bei sensitiver Progression des SCLC mit weniger als 6-monatiger Zeit nach Chemotherapie und ECOG 0-1 soll die Zweitlinientherapie angeboten werden. 2. Bei Progression des SCLC mit mehr als 6-monatiger Zeit nach Chemotherapie soll eine Wiederholung der Erstlinienchemotherapie angeboten werden« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 9.6.2 Rezidivtherapie, Zusammenfassung und Wertung (Hintergrundtext); S. 440. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: »Bei systemischem Progress ist die Prognose der Patienten umso besser je länger das therapiefreie Intervall ist.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.25 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.6.2, S. 438. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 9.6.2 Rezidivtherapie, Zusammenfassung und Wertung (Hintergrundtext); S. 440. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Priorität B (Gegenprüfung, vorher A): abgeleitete Größe, nach der Regel dieses Teils also B; die Empfehlung verlangt die Therapiewahl nach dem Intervall, nicht dessen Dokumentation. Setzt ein Datum des Therapieendes voraus (siehe localTherapyCompletionDate, oBDS SYST-Ende). Die Quelle trennt außerdem lokales und systemisches Rezidiv (S. 436) – das deckt recurrenceOrSecondPrimary ab. Therapielinie: therapyLineNumber vorhanden.
 
@@ -303,8 +303,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** vorhanden ja/nein; Anzahl: einzelne (bis zu 3) | multilokulär; symptomatisch | asymptomatisch
 - **Bezug zum Katalog:** ergaenzt brainMriFinding
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.28 (evidenzbasiert, geprüft 2026, Starker Konsens); Kap. 9.6.3.2, S. 444. Grad: B; Evidenz: 3. Zitat: »Bei SCLC-Patienten mit multilokulärer symptomatischer Hirnmetastasierung sollte die Ganzhirnbestrahlung, z.B. mit 30 Gy in Einzeldosen von 3 Gy, zeitnah nach Diagnosestellung erfolgen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Statement 9.30 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.6.3.2, S. 444. Grad: EK; Evidenz: n/a. Zitat: »Eine stereotaktische Bestrahlung von einzelnen Hirnmetastasen (bis zu 3) beim SCLC kann angeboten werden, ist aber mit hoher Rezidiv-Wahrscheinlichkeit verbunden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.28 (evidenzbasiert, geprüft 2026, Starker Konsens); Kap. 9.6.3.2, S. 444. Grad: B; Evidenz: 3. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Statement 9.30 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.6.3.2, S. 444. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** brainMriFinding kategorisiert den MRT-Befund in der Nachsorge, ohne Anzahl und Symptomatik. Empf. 9.27 (EK, S. 444) verlangt bei Hirnmetastasierung das Angebot einer Hirnbestrahlung.
 
@@ -315,7 +315,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** geprüft am (Datum); Indikation ja/nein; Lokalisation, z. B. thorakal, ossär
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.32 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.6.3.4, S. 446. Grad: EK; Evidenz: n/a. Zitat: »Die Indikationen zur palliativen Bestrahlung an „Orten der Not“, z.B. thorakal oder ossär sollen im Erkrankungsverlauf beim SCLC Stadium IV regelmäßig symptom- und befundbezogen geprüft werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.32 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 9.6.3.4, S. 446. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Priorität B (Gegenprüfung, vorher A): Die Empfehlung verlangt die Prüfung, nicht deren Dokumentation; es ist eher ein Prozessschritt als eine eigene Angabe. Eine durchgeführte palliative Bestrahlung steht in radiotherapyCourse. Denkbar als Punkt im structuredSurveillancePlan statt als eigenes Element.
 
@@ -326,7 +326,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** wie im Bestand
 - **Bezug zum Katalog:** vorhanden smokingStatus
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.14 (evidenzbasiert, geprüft 2026, Starker Konsens); Kap. 9.5.2, S. 424. Grad: B; Evidenz: 3. Zitat: »Patienten unter simultaner Chemo-Strahlentherapie sollten das Rauchen einstellen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.14 (evidenzbasiert, geprüft 2026, Starker Konsens); Kap. 9.5.2, S. 424. Grad: B; Evidenz: 3. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** smokingStatus und tobaccoCessationCounselling liegen in der Phase followup. Empf. 9.14 ist dort nicht zitiert; sie belegt den Erhebungszeitpunkt „unter Therapie“.
 
@@ -337,8 +337,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** maligne (Zellen/Gewebe nachgewiesen) ja/nein; rezidivierend ja/nein; symptomatisch ja/nein; Lunge ausdehnungsfähig | nicht ausdehnungsfähig (trapped lung)
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.1 (evidenzbasiert, modifiziert 2026, Starker Konsens), Fußnote; Kap. 10.1, S. 453. Grad: B; Evidenz: 1. Zitat: »Ein Pleuraerguss wird dann als maligne bezeichnet, wenn darin bösartige Zellen oder Gewebe nachgewiesen werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.2 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.1, S. 453. Grad: B; Evidenz: 1. Zitat: »Bei Patienten mit Lungenkarzinom und rezidivierendem, symptomatischem, malignen Pleuraerguss* und fehlender Ausdehnungsfähigkeit der Lunge … sollte die Implantation eines dauerhaften, getunnelten Pleurakatheters erfolgen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.1 (evidenzbasiert, modifiziert 2026, Starker Konsens), Fußnote; Kap. 10.1, S. 453. Grad: B; Evidenz: 1. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.2 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.1, S. 453. Grad: B; Evidenz: 1. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Befund-Element; die Maßnahme steht in interventionalSymptomProcedure. Empf. 10.3 (EK, neu 2026, S. 454) nimmt zusätzlich die geplante Systemtherapie als Kriterium.
 
@@ -349,9 +349,9 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** leicht | mäßig/rezidivierend | massiv (mindestens 200 ml Blut in 24 Stunden) | diffuse Sickerblutung
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 10.2 Hämoptysen, Hintergrundtext; S. 455. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: »Eine massive Hämoptoe mit Expektoration von mindestens 200 ml Blut in 24 Stunden ist mit einer hohen Letalität von ca. 40 % behaftet [1640].« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.4 (evidenzbasiert, neu 2026, Starker Konsens); Kap. 10.2.1, S. 456. Grad: B; Evidenz: 3. Zitat: »Bei einem Lungentumor mit Hämoptysen sollte eine kontrastverstärkte CT des Thorax zur Identifikation der Ursache und der Lokalisation der Blutungsquelle durchgeführt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.6 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.2.2, S. 457. Grad: B; Evidenz: 3. Zitat: »Die Bronchialarterienembolisation sollte als eine effektive und sichere Methode zur Therapie massiver oder mäßiger, rezidivierender Hämoptysen angeboten werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 10.2 Hämoptysen, Hintergrundtext; S. 455. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.4 (evidenzbasiert, neu 2026, Starker Konsens); Kap. 10.2.1, S. 456. Grad: B; Evidenz: 3. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.6 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.2.2, S. 457. Grad: B; Evidenz: 3. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** followUpHistoryFinding nennt Hämoptysen als Anamnese-Symptom der Nachsorge, ohne Schweregrad. Die Stufen „leicht“ und „mäßig“ grenzt die Quelle nicht in ml ab.
 
@@ -362,8 +362,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** vorhanden ja/nein; therapienaiv | therapierefraktär | rezidivierend
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.8 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.3, S. 458. Grad: B; Evidenz: 3. Zitat: »Zur Palliation des Vena- cava-superior-Syndroms kann die perkutane intravasale Stentimplantation angeboten werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 10.3 Hintergrundtext; S. 459. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: »Die Diagnose gründet sich auf die Symptomatik mit Zunahme des Hals- und/oder Armumfanges, Kopfschmerzen, Dyspnoe, Heiserkeit, Schluckstörungen und das Computertomogramm.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.8 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.3, S. 458. Grad: B; Evidenz: 3. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 10.3 Hintergrundtext; S. 459. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Laut Hintergrundtext werden bis zu 40 % der Fälle durch ein SCLC verursacht. Empf. 10.9 (EK, neu 2026, S. 458) regelt die Bestrahlung.
 
@@ -374,8 +374,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Lokalisation: Trachea | Hauptbronchus | sonstige zentrale Atemwege; symptomatisch ja/nein; exophytisches Tumorgewebe ja/nein
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.10 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.4, S. 460. Grad: B; Evidenz: 3. Zitat: »Tumorpatienten mit tracheobronchialer Tumorobstruktion sollten die palliativen, endoskopischen Methoden zur Behandlung angeboten werden, auch wenn die primär behandlungsführende Abteilung diese nicht im eigenen Haus vorhält leisten kann.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.18 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.4.6, S. 466. Grad: 0; Evidenz: 3. Zitat: »Die Implantation bronchialer, trachealer und tracheobronchialer Stents kann zur palliativen Behandlung symptomatischer zentraler Atemwegsstenosen angeboten werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.10 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.4, S. 460. Grad: B; Evidenz: 3. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.18 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.4.6, S. 466. Grad: 0; Evidenz: 3. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Der Satzbau „vorhält leisten kann“ steht so in der Quelle.
 
@@ -386,9 +386,9 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Talkumpleurodese (Poudrage | Slurry) | getunnelter Pleurakatheter | bronchoskopische Blutstillung | Bronchialarterienembolisation | Stent Vena cava superior | endobronchiale Abtragung (Laser, Elektroverfahren, Kryotherapie) | Atemwegsstent | endoluminale Brachytherapie | photodynamische Therapie; Datum
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 8.78 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 8.6.1, S. 287. Grad: EK; Evidenz: n/a. Zitat: »Im gesamten Krankheitsverlauf sollen bei Bedarf lokale Maßnahmen rasch eingeleitet werden, z.B. bei Hirnmetastasen, Pleuraerguss, drohender Querschnittslähmung, Bronchialobstruktion.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.2 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.1, S. 453. Grad: B; Evidenz: 1. Zitat: »… sollte die Implantation eines dauerhaften, getunnelten Pleurakatheters erfolgen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.6 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.2.2, S. 457. Grad: B; Evidenz: 3. Zitat: »Bei Rezidivblutung sollte sie wiederholt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 8.78 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 8.6.1, S. 287. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.2 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.1, S. 453. Grad: B; Evidenz: 1. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 10.6 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 10.2.2, S. 457. Grad: B; Evidenz: 3. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Verwandt mit cancerTreatmentHistory (dort nur tumorspezifische Therapie). Weitere Empfehlungen des Kapitels 10 zu einzelnen Verfahren: 10.1, 10.5, 10.7, 10.9, 10.11–10.20 (S. 453–467). Die Bestrahlung als Maßnahme gehört zu radiotherapyCourse. OPS-Codes wurden nicht geprüft.
 
@@ -399,7 +399,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Wertebereich in der Quelle nicht vorgegeben (denkbar: zu Hause, Hospiz, Palliativstation, Krankenhaus, Pflegeeinrichtung)
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 7.8 (evidenzbasiert, geprüft 2026, Konsens); Kap. 7.3.4, S. 197. Grad: A; Evidenz: 4. Zitat: »individuelle Präferenzen hinsichtlich der Versorgung in der letzten Lebensphase, des Betreuungs- und Sterbeortes sowie ggf. der Bestattung« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 7.8 (evidenzbasiert, geprüft 2026, Konsens); Kap. 7.3.4, S. 197. Grad: A; Evidenz: 4. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Der Bestand zitiert 7.8 bei advanceDirectiveDocument (Vorsorgebevollmächtigte:r); advanceCarePlanning ist ein Ja/Nein-Element. Der Betreuungs- und Sterbeort fehlt. Der Teil S3 Palliativmedizin dürfte dasselbe vorschlagen – zusammenführen.
 
@@ -410,10 +410,10 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Instrument: Distress-Thermometer (DT) | HADS | FBK | PHQ-9 | GAD-7; Ergebnis: auffällig | unauffällig (Cut-off je Instrument); Datum
 - **Bezug zum Katalog:** ergaenzt distressThermometerScore
 - **Quellen:**
-  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 7.2 (konsensbasiert, modifiziert 2023, Starker Konsens); Kap. 7.2, S. 50. Grad: EK; Evidenz: n/a. Zitat: »Alle Krebspatient*innen sollen ein Screening auf psychosoziale Belastungen erhalten.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
-  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 7.4 (evidenzbasiert, modifiziert 2023, Konsens); Kap. 7.3.1, S. 52. Grad: A; Evidenz: 1b. Zitat: »Zur Erfassung der psychosozialen Belastung sollen validierte und standardisierte Screeninginstrumente eingesetzt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
-  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 7.3 (konsensbasiert, modifiziert 2023, Starker Konsens); Referenz-Empfehlung von QI 3 (Kap. 13, Tab. 12, S. 170); Kap. 7.2, S. 50. Grad: EK; Qualitätsindikator QI 3; Evidenz: n/a. Zitat: »Ein psychoonkologisches Screening sollte frühestmöglich in angemessenen Abständen, wenn klinisch indiziert oder bei Veränderung des Erkrankungsstatus eines*einer Patient*in (z. B. Wiederauftreten oder Fortschreiten der Erkrankung) wiederholt im Krankheitsverlauf durchgeführt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 11 Psychoonkologische Versorgung (Verweis, keine eigene Empfehlung); S. 469. Grad: n/a (Verweis); Evidenz: n/a. Zitat: »Zur psychoonkologischen Versorgung liegt ebenfalls eine S3-Leitlinie des Leitlinienprogramms Onkologie vor, die auch für Patienten mit Lungenkarzinom gültig ist« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 7.2 (konsensbasiert, modifiziert 2023, Starker Konsens); Kap. 7.2, S. 50. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
+  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 7.4 (evidenzbasiert, modifiziert 2023, Konsens); Kap. 7.3.1, S. 52. Grad: A; Evidenz: 1b. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
+  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 7.3 (konsensbasiert, modifiziert 2023, Starker Konsens); Referenz-Empfehlung von QI 3 (Kap. 13, Tab. 12, S. 170); Kap. 7.2, S. 50. Grad: EK; Qualitätsindikator QI 3; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 11 Psychoonkologische Versorgung (Verweis, keine eigene Empfehlung); S. 469. Grad: n/a (Verweis); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Der Bestand führt Einzelinstrumente (distressThermometerScore, anxietyHadsScore, phq9DepressionScore), aber kein instrumentenneutrales Screening-Ergebnis mit Datum; FBK und GAD-7 fehlen. QI 3 zählt die psychoonkologisch gescreenten Patient:innen (Tab. 12, S. 170).
 
@@ -424,7 +424,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** ja | nein (ggf. mit Datum)
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 7.5 (konsensbasiert, neu 2023, Konsens); Kap. 7.3.1, S. 52. Grad: EK; Evidenz: n/a. Zitat: »Zusätzlich zum Belastungsscreening soll der subjektive psychosoziale Unterstützungsbedarf erfragt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
+  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 7.5 (konsensbasiert, neu 2023, Konsens); Kap. 7.3.1, S. 52. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Löst zusammen mit dem Screening-Ergebnis das diagnostische Gespräch aus (Empf. 7.6).
 
@@ -435,8 +435,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Datum; Status: angeboten | durchgeführt | abgelehnt
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 7.6 (konsensbasiert, geprüft 2023, Konsens); Kap. 7.3, S. 53. Grad: EK; Evidenz: n/a. Zitat: »Bei positivem Screening und/oder subjektivem Unterstützungsbedarf soll ein diagnostisches Gespräch zur Abklärung psychosozialer Belastungen, psychischer Komorbidität sowie dem Unterstützungs- und Behandlungsbedarf angeboten werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
-  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), QI 4 Diagnostik: Diagnostische Verfahren (seit 2014), Zähler; Kap. 13, Tab. 12, S. 170. Grad: Qualitätsindikator (EK); Evidenz: n/a. Zitat: »Patient*innen des Nenners mit einem diagnostischen Gespräch zur Abklärung psychosozialer Belastungen und psychischer Komorbidität« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
+  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 7.6 (konsensbasiert, geprüft 2023, Konsens); Kap. 7.3, S. 53. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
+  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), QI 4 Diagnostik: Diagnostische Verfahren (seit 2014), Zähler; Kap. 13, Tab. 12, S. 170. Grad: Qualitätsindikator (EK); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Verwandt mit psychoOncologyContact (durchgeführte Gespräche, hausärztliche Sicht) und psychoOncologyReferral (Vermittlung). Das diagnostische Gespräch ist dort nicht abgegrenzt.
 
@@ -447,9 +447,9 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Datum; informiert ja/nein
 - **Bezug zum Katalog:** ergaenzt psychoOncologyReferral
 - **Quellen:**
-  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 4.10 (konsensbasiert, geprüft 2023, Starker Konsens); Kap. 4.5, S. 36. Grad: EK; Evidenz: n/a. Zitat: »Eine patient*innenorientierte Information über psychoonkologische Unterstützungsangebote soll frühzeitig und krankheitsbegleitend sichergestellt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
-  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), QI 1 Sektorenübergreifende Koordination der psychoonkologischen Versorgung (seit 2014), Zähler; Kap. 13, Tab. 12, S. 169. Grad: Qualitätsindikator (EK); Evidenz: n/a. Zitat: »Patient*innen des Nenners, die Informationen über psychoonkologische Unterstützungsangebote erhalten« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 8.77 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 8.6.1, S. 287. Grad: EK; Evidenz: n/a. Zitat: »Neben der medizinischen Behandlung sollten die Möglichkeiten zur Rehabilitation, psychoonkologischen Unterstützung, Sozialberatung bzw. Unterstützung durch Selbsthilfegruppen und der frühen palliativen Therapie angesprochen werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 4.10 (konsensbasiert, geprüft 2023, Starker Konsens); Kap. 4.5, S. 36. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
+  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), QI 1 Sektorenübergreifende Koordination der psychoonkologischen Versorgung (seit 2014), Zähler; Kap. 13, Tab. 12, S. 169. Grad: Qualitätsindikator (EK); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 8.77 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 8.6.1, S. 287. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): Modul_Allgemein/Psychoonkologiekontakt (Datum oder N) vorhanden – erfasst den Kontakt, nicht die Information.
 - **Hinweise:** psychoOncologyReferral dokumentiert die Vermittlung nach erkanntem Bedarf. QI 1 zählt die Information aller Patient:innen mit Erstdiagnose, Rezidiv oder erster Fernmetastase.
@@ -461,9 +461,9 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Datum; informiert ja/nein
 - **Bezug zum Katalog:** ergaenzt rehabilitationAndSocialCounselling
 - **Quellen:**
-  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 4.7 (konsensbasiert, geprüft 2023, Starker Konsens); Kap. 4.4, S. 35. Grad: EK; Evidenz: n/a. Zitat: »Krebspatient*innen und ihre Angehörigen sollen über qualifizierte Unterstützungsangebote der Krebs-Selbsthilfe (Gespräche mit Gleichbetroffenen, Hilfestellungen zum Umgang mit Erkrankung, Therapien und Therapiefolgen im Alltag) in jeder Phase des Versorgungsprozesses informiert werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
-  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), QI 2 Selbsthilfe (modifiziert 2023), Zähler; Kap. 13, Tab. 12, S. 169. Grad: Qualitätsindikator (EK); Evidenz: n/a. Zitat: »Patient*innen des Nenners, die Informationen über Unterstützungsangebote der Krebs-Selbsthilfe erhalten haben« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 7.3.2 Aufklärung über Behandlungsmaßnahmen, Hintergrundtext; S. 196. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: »… wie auch vorhandene Angebote psychoonkologischer, spiritueller und sozialrechtlicher Unterstützung sowie Leistungen durch Selbsthilfegruppen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 4.7 (konsensbasiert, geprüft 2023, Starker Konsens); Kap. 4.4, S. 35. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
+  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), QI 2 Selbsthilfe (modifiziert 2023), Zähler; Kap. 13, Tab. 12, S. 169. Grad: Qualitätsindikator (EK); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 7.3.2 Aufklärung über Behandlungsmaßnahmen, Hintergrundtext; S. 196. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Die Lungenleitlinie nennt Selbsthilfegruppen auch in Empf. 8.77 (EK, S. 287). Gegenprüfung: Der Bestand zitiert diese Stellen schon – Empf. 8.77 bei rehabilitationAndSocialCounselling, psychoOncologyReferral und psychoOncologyContact, den Satz aus Kap. 7.3.2 bei psychoOncologyReferral. Keines dieser Elemente hat aber einen Wert für die Selbsthilfe. Deshalb „ergaenzt“ statt „neu“.
 
@@ -474,8 +474,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** angeboten | vermittelt | abgelehnt; durch Sozialdienst | psychoonkologische Fachkraft; Datum
 - **Bezug zum Katalog:** ergaenzt psychoOncologyContact
 - **Quellen:**
-  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 8.2 (konsensbasiert, modifiziert 2023, Starker Konsens); Kap. 8.1, S. 59. Grad: EK; Evidenz: n/a. Zitat: »Patient*innen mit keiner oder geringer Belastung (festgestellt über Screening und durch weiterführende Diagnostik) sollen eine patient*innenorientierte Information und eine psychosoziale Beratung angeboten oder vermittelt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
-  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), QI 6 Psychoonkologische Interventionen … psychosoziale Beratung (modifiziert 2023), Zähler; Kap. 13, Tab. 12, S. 171. Grad: Qualitätsindikator (EK); Evidenz: n/a. Zitat: »Patient*innen des Nenners mit Angebot einer psychosozialen Beratung mit psychologischer und sozialer Schwerpunktsetzung« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
+  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Empf. 8.2 (konsensbasiert, modifiziert 2023, Starker Konsens); Kap. 8.1, S. 59. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
+  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), QI 6 Psychoonkologische Interventionen … psychosoziale Beratung (modifiziert 2023), Zähler; Kap. 13, Tab. 12, S. 171. Grad: Qualitätsindikator (EK); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): Modul_Allgemein/Sozialdienstkontakt und Modul_Allgemein/Psychoonkologiekontakt (jeweils Datum oder N) vorhanden – erfassen den Kontakt, nicht das Angebot.
 - **Hinweise:** Überschneidung mit rehabilitationAndSocialCounselling (Beratung zu Reha und sozialrechtlichen Ansprüchen). Abgrenzung bei der Zusammenführung klären. Gegenprüfung: Auch psychoOncologyReferral (Vermittlung; Wert „Psychosocial counseling about cancer“) liegt nahe.
@@ -487,7 +487,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Indikation inkl. Belastungswerte | Präferenz zu weiterführenden Angeboten | Art der Diagnostik | Art der Intervention | Dauer und Anzahl der Kontakte | Ergebnis | Art der Beendigung bzw. weiterführende Vermittlung
 - **Bezug zum Katalog:** ergaenzt psychoOncologyContact
 - **Quellen:**
-  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Kap. 12.2.4 Dokumentation (Prozessqualität), Hintergrundtext; S. 166. Grad: n/a (Hintergrundtext, „sollte“); Evidenz: n/a. Zitat: »Die Dokumentation sollte eine systematische Basis- und Verlaufsdokumentation der Kernmerkmale psychoonkologischer Interventionen enthalten und regelhaft geführt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
+  - S3-LL Psychoonkologie 2.1 (August 2023, AWMF 032-051OL), Kap. 12.2.4 Dokumentation (Prozessqualität), Hintergrundtext; S. 166. Grad: n/a (Hintergrundtext, „sollte“); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/psychoonkologie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** psychoOncologyContact kodiert nur, dass Gespräche stattfanden. Die sieben Kernmerkmale könnten Attribute dieses Elements werden statt eines neuen Elements. Gegenprüfung: Sammelkandidat, gröber als die Elemente des Bestands. Vier der sieben Kernmerkmale decken sich mit den Kandidaten 26 bis 28 und 31 dieses Teils (Belastungswerte, Präferenz, Diagnostik, Intervention). Eigenständig neu wären nur Dauer und Zahl der Kontakte, Ergebnis und Art der Beendigung.
 
@@ -498,9 +498,9 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Risikoklasse 1: ≥ 20 % | Risikoklasse 2: < 20 % und ≥ 10 % mit individuellen Risikofaktoren | Risikoklasse 3: < 20 % und ≥ 10 % | Risikoklasse 4: < 10 %
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 4.3 (konsensbasiert, geprüft 2025, Starker Konsens); Kap. 4, S. 94. Grad: EK; Evidenz: n/a. Zitat: »Patient*innenindividuelle Risikofaktoren sollen vor jedem Zyklus einer systemischen Tumortherapie zur Abschätzung des Gesamtrisikos der febrilen Neutropenie evaluiert werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Statement 4.5 (konsensbasiert, modifiziert 2025, Starker Konsens); Kap. 4, S. 97. Grad: EK; Evidenz: n/a. Zitat: »Risikoklasse 1: ≥ 20 % … Risikoklasse 4: < 10 %« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 12 Supportive Behandlung (Verweis, keine eigene Empfehlung); S. 471. Grad: n/a (Verweis); Evidenz: n/a. Zitat: »Zur supportiven Therapie von onkologischen Patienten gibt es eine S3-Leitlinie des Leitlinienprogramms Onkologie, die auch für Patienten mit Lungenkarzinom gültig ist« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 4.3 (konsensbasiert, geprüft 2025, Starker Konsens); Kap. 4, S. 94. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Statement 4.5 (konsensbasiert, modifiziert 2025, Starker Konsens); Kap. 4, S. 97. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 12 Supportive Behandlung (Verweis, keine eigene Empfehlung); S. 471. Grad: n/a (Verweis); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Die Folgeentscheidung (prophylaktische G-CSF-Gabe, Empf. 4.6: A, LoE 1, S. 99; Empf. 4.7: A, LoE 1, S. 99) ließe sich als Medikation oder als Attribut führen. Für das Lungenkarzinom einschlägig sind laut Lungenleitlinie S. 447 u. a. Patient:innen über 75 Jahre (höhere Hämatotoxizität, Empf. 9.33).
 
@@ -511,8 +511,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** intravenös: hoch (≥ 90 %) | moderat (> 30 - 90 %) | gering (10 - 30 %) | minimal (≤ 10 %); oral: hoch/moderat (≥ 30 %) | gering/minimal (< 30 %)
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Statement 5.2 (evidenzbasiert, modifiziert 2025, Starker Konsens); Kap. 5, S. 120. Grad: ST; Evidenz: 3. Zitat: »Der Grad der Emetogenität bestimmt das Ausmaß der antiemetischen Prophylaxe.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), QI 1 Antiemese bei hochemtogener Tumortherapie, Nenner; Kap. 15, Tab. 161, S. 814. Grad: Qualitätsindikator (EG A, LoE 1); Evidenz: 1. Zitat: »Alle Patienten mit hoch-emetogener Tumortherapie« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Statement 5.2 (evidenzbasiert, modifiziert 2025, Starker Konsens); Kap. 5, S. 120. Grad: ST; Evidenz: 3. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), QI 1 Antiemese bei hochemtogener Tumortherapie, Nenner; Kap. 15, Tab. 161, S. 814. Grad: Qualitätsindikator (EG A, LoE 1); Evidenz: 1. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Priorität B: Statement ohne „soll“, und die Risikogruppe ist aus dem Regime ableitbar. Gebraucht wird sie für den Nenner von QI 1. Die Anmerkung zu QI 1 zählt Cisplatin zu den hoch emetogenen Therapien; Cisplatin/Etoposid ist beim SCLC laut Lungenleitlinie Therapie der ersten Wahl (Empf. 9.6, 9.12). Schreibweise „hochemtogener“ steht so in der Quelle.
 
@@ -523,8 +523,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** 5-HT3-Rezeptorantagonist | NK1-Rezeptorantagonist | Dexamethason | Olanzapin (Off-Label laut Quelle); Phase: akut | verzögert (Tage 2 - 4)
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 5.4 (evidenzbasiert, modifiziert 2025, Starker Konsens); Kap. 5, S. 131. Grad: A; Evidenz: 1. Zitat: »Bei einer eintägigen medikamentösen Tumortherapie mit einem Emesis-Risiko ≥ 90 % soll vor der medikamentösen Tumortherapie eine Prophylaxe mit einem 5-HT3-Rezeptorantagonisten, einem NK1-Rezeptorantagonisten* und Dexamethason erfolgen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), QI 1 Antiemese bei hochemtogener Tumortherapie, Zähler (Referenz-Empf. 5.4 und 5.6); Kap. 15, Tab. 161, S. 814. Grad: Qualitätsindikator (EG A, LoE 1); Evidenz: 1. Zitat: »Pat. des Nenners mit Gabe von einem 5-HT3-Rezeptroantagonisten und einem NK1- Rezeptorantagonisten und Dexamethason vor medikamentöser Tumortherapiegabe« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 5.4 (evidenzbasiert, modifiziert 2025, Starker Konsens); Kap. 5, S. 131. Grad: A; Evidenz: 1. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), QI 1 Antiemese bei hochemtogener Tumortherapie, Zähler (Referenz-Empf. 5.4 und 5.6); Kap. 15, Tab. 161, S. 814. Grad: Qualitätsindikator (EG A, LoE 1); Evidenz: 1. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Verwandt mit currentMedicationPlan (hausärztliche Gesamtmedikation). Laut Quelle ist keiner der fünf QI mit dem onkologischen Basisdatensatz berechenbar (S. 813, Stand 11/2025). Schreibweise „Rezeptroantagonisten“ steht so in der Quelle.
 
@@ -535,8 +535,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Datum; Zeitpunkt: vor Therapiebeginn | bei Beschwerden; Befund (Wertebereich nennt die Quelle nicht)
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 9.1 (evidenzbasiert, neu 2025, Starker Konsens); Kap. 9 Neurotoxizität, S. 331. Grad: A; Evidenz: 4. Zitat: »Zur Beurteilung einer möglichen Ototoxizität soll bei Patient*innen, die eine cisplatinbasierte Chemotherapie erhalten, vor Start der Therapie und bei Auftreten subjektiver Beschwerden eine Tonaudiometrie mit dem Frequenzspektrums 500 – 8.000 Hz erfolgen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), QI 4 Tonaudiometrie vor cisplatinbasierter Chemotherapie, Zähler; Kap. 15, Tab. 161, S. 816. Grad: Qualitätsindikator (EG A, LoE 4); Evidenz: 4. Zitat: »Alle Pat. des Nenners mit Tonaudiometrie (500–8000 Hz) vor Therapiebeginn« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 9.1 (evidenzbasiert, neu 2025, Starker Konsens); Kap. 9 Neurotoxizität, S. 331. Grad: A; Evidenz: 4. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), QI 4 Tonaudiometrie vor cisplatinbasierter Chemotherapie, Zähler; Kap. 15, Tab. 161, S. 816. Grad: Qualitätsindikator (EG A, LoE 4); Evidenz: 4. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Für das Lungenkarzinom einschlägig, weil Cisplatin/Etoposid beim SCLC Therapie der ersten Wahl ist (Lungenleitlinie Empf. 9.6, 9.12) und QI 6 der Lungenleitlinie die adjuvante cisplatinbasierte Chemotherapie beim NSCLC misst.
 
@@ -547,7 +547,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Zeitpunkt: vor Therapiebeginn | vor Zyklus n; Polyneuropathie vorbestehend ja/nein; Befund auffällig/unauffällig; Graduierung nennt die Empfehlung nicht
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 9.15 (konsensbasiert, modifiziert 2025, Starker Konsens); Kap. 9 Neurotoxizität, S. 351. Grad: EK; Evidenz: n/a. Zitat: »Eine Untersuchung des neurologischen Status zur Frage einer vorliegenden Polyneuropathie soll vor Einleitung einer potentiell neurotoxischen Tumortherapie zur Erhebung des Ausgangsbefundes und Identifizierung von Risikopatienten erfolgen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 9.15 (konsensbasiert, modifiziert 2025, Starker Konsens); Kap. 9 Neurotoxizität, S. 351. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Verwandt mit adverseEventCtcae (dort das eingetretene Ereignis). Statement 9.16 (ST, LoE 2, S. 351) nennt ergänzend patientenberichtete Angaben (PRO).
 
@@ -558,8 +558,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Datum; durchgeführt ja/nein; Sanierung erforderlich ja/nein
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 10.12 (evidenzbasiert, geprüft 2025, Starker Konsens); Kap. 10 Ossäre Komplikationen, S. 406. Grad: A; Evidenz: 1. Zitat: »Zur Prävention von Kieferosteonekrosen sollen vor der Gabe von Bisphosphonaten oder Denosumab … eine zahnärztliche Untersuchung und die ggf. erforderliche zahnärztliche Sanierung sowie … stattfinden« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), QI 2 Zahnärztliche Untersuchung vor Bisphosphonaten/ Denosumab, Zähler; Kap. 15, Tab. 161, S. 814. Grad: Qualitätsindikator (EG A, LoE 1a); Evidenz: 1a (laut Tab. 161; Empfehlungskasten: 1). Zitat: »Pat. des Nenners mit zahnärztlicher Untersuchung vor Beginn der Bisphosphonat- oder Denosumab-Therapie« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 10.12 (evidenzbasiert, geprüft 2025, Starker Konsens); Kap. 10 Ossäre Komplikationen, S. 406. Grad: A; Evidenz: 1. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), QI 2 Zahnärztliche Untersuchung vor Bisphosphonaten/ Denosumab, Zähler; Kap. 15, Tab. 161, S. 814. Grad: Qualitätsindikator (EG A, LoE 1a); Evidenz: 1a (laut Tab. 161; Empfehlungskasten: 1). Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Betrifft Patient:innen mit Knochenmetastasen. Die Lungenleitlinie verweist nur über Kap. 12 (Themenliste „Ossäre Komplikationen“).
 
@@ -570,8 +570,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Substanz: Bisphosphonat | RANK-Ligand-Antikörper (Denosumab); Beginn; Calcium-Kontrolle erfolgt ja/nein
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 10.9 (evidenzbasiert, modifiziert 2025, Starker Konsens); Kap. 10 Ossäre Komplikationen, S. 396. Grad: B; Evidenz: 2 (für andere solide Tumoren; 1 für Multiples Myelom, Mamma- und Prostatakarzinom). Zitat: »Zur Prävention von Komplikationen bei ossären Manifestationen sollte eine osteoprotektive Therapie mit Bisphosphonaten/ RANK- Ligand Antikörper unter Berücksichtigung der unterschiedlichen Daten für die verschiedenen Entitäten erfolgen (siehe Organleitlinien).« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 10.37 (konsensbasiert, geprüft 2025, Starker Konsens); Kap. 10, S. 436. Grad: EK; Evidenz: n/a. Zitat: »Bei antiresorptiver Therapie soll eine regelmäßige Kontrolle der Calcium-Werte erfolgen, um eine Hypokalzämie zu vermeiden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 10.9 (evidenzbasiert, modifiziert 2025, Starker Konsens); Kap. 10 Ossäre Komplikationen, S. 396. Grad: B; Evidenz: 2 (für andere solide Tumoren; 1 für Multiples Myelom, Mamma- und Prostatakarzinom). Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 10.37 (konsensbasiert, geprüft 2025, Starker Konsens); Kap. 10, S. 436. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Verwandt mit currentMedicationPlan. Die Empfehlung verweist für die Entität auf die Organleitlinie; ob die Lungenleitlinie dazu im NSCLC-Teil etwas sagt, gehört zu einem anderen Teil. Gegenprüfung: Konsensstärke von Empf. 10.9 nachgetragen (Starker Konsens, S. 396).
 
@@ -582,7 +582,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** gering | mäßig | hoch/sehr hoch; Instrument (optional): HFA-ICOS-Risikoscore
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 14.2 (evidenzbasiert, neu 2025, Starker Konsens); Kap. 14 Kardiotoxizität, S. 767. Grad: A; Evidenz: 4. Zitat: »Vor Beginn einer potentiell kardiotoxischen Tumortherapie soll eine Basis-Risikobewertung erfolgen, die eine Stratifizierung der Patient*innen in geringes, mäßiges oder hohes/sehr hohes kardiovaskulärem Risiko ermöglicht.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 14.2 (evidenzbasiert, neu 2025, Starker Konsens); Kap. 14 Kardiotoxizität, S. 767. Grad: A; Evidenz: 4. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Priorität A (Gegenprüfung, vorher B): Empfehlungsgrad A mit „soll“, zugleich Referenz-Empfehlung von QI 5 der Quelle (Tab. 161, S. 816). Der Nenner von QI 5 beschränkt sich allerdings auf Anthrazyklintherapien; das geprüfte SCLC-Kapitel nennt sie nur als Option der Zweitlinie (Lungenleitlinie Empf. 9.24, Grad 0). Für das Lungenkarzinom ist die Empfehlung trotzdem einschlägig: Kap. 14.1.1 der Quelle behandelt unter den therapiebezogenen Risikofaktoren auch dort übliche Substanzgruppen – Immuncheckpoint-Inhibitoren (Kap. 14.1.1.9, S. 753; Myokarditis) und EGFR-Inhibitoren (Kap. 14.1.1.7, S. 751; kardiales Risiko dort als „eher gering“ eingestuft). Empf. 14.3 (EK, S. 767) nennt als Basisdiagnostik u. a. das 12-Kanal-EKG.
 
@@ -593,7 +593,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Datum und Zeit; Zugang/Kanülenposition; Zytostatikum (Name, Volumen); vermutetes Paravasat-Volumen; Beschreibung der Stelle; Maßnahmen (Antidot, Thermotherapie); chirurgische Vorstellung; Verlauf (15 Punkte der Empfehlung)
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 12.20 (konsensbasiert, geprüft 2025, Starker Konsens); Kap. 12 Paravasate, S. 624. Grad: EK; Evidenz: n/a. Zitat: »Nach Akutversorgung der Paravasatstelle soll eine ausführliche, unverzügliche Dokumentation auf einem standardisierten Dokumentationsbogen erfolgen« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 12.20 (konsensbasiert, geprüft 2025, Starker Konsens); Kap. 12 Paravasate, S. 624. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Einzige Empfehlung im geprüften Ausschnitt der Leitlinie Supportive Therapie, die eine Dokumentation Punkt für Punkt vorschreibt. Verwandt mit adverseEventCtcae.
 
@@ -604,7 +604,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** laut Tab. 98 der Quelle: Medikation und Vorerkrankungen, Allgemeinzustand, Gewicht, BMI, Vitalparameter inkl. SpO2; Differenzialblutbild, Elektrolyte, Blutglukose, HbA1c, Kreatinin, GFR, Bilirubin, AST, ALT, yGT, AP, CRP, CK, hochsensitives Troponin, TSH, fT4, Cortisol; EKG
 - **Bezug zum Katalog:** ergaenzt laboratoryPanelSurveillance
 - **Quellen:**
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 13.1 (evidenzbasiert, neu 2025, Starker Konsens); Tab. 98 (S. 628); Kap. 13.1.1.1, S. 627. Grad: B; Evidenz: 5. Zitat: »Vor Einleitung einer ICI-basierten Therapie sollten die in Tabelle 98 aufgelisteten Befunde erhoben werden« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 13.1 (evidenzbasiert, neu 2025, Starker Konsens); Tab. 98 (S. 628); Kap. 13.1.1.1, S. 627. Grad: B; Evidenz: 5. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** laboratoryPanelSurveillance beschreibt das Basislabor unter laufender Therapie im Stadium IV. Der Zeitpunkt „vor Therapiebeginn“ und die endokrinen und kardialen Parameter der Tab. 98 wären zu prüfen. Kein eigenes Element je Laborwert vorgeschlagen. Gegenprüfung: laboratoryPanelSurveillance führt als offenen Punkt bereits das ICI-Monitoring unter Therapie (Empf. 13.3 und Tab. 99 derselben Leitlinie). Der Ausgangsbefund nach Empf. 13.1 und Tab. 98 gehört in dieselbe Entscheidung.
 
@@ -615,7 +615,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Datum; aufgeklärt ja/nein; Adressat: Patient:in | Angehörige | Pflegende
 - **Bezug zum Katalog:** ergaenzt immuneRelatedAdverseEvent
 - **Quellen:**
-  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 13.2 (konsensbasiert, neu 2025, Starker Konsens); Kap. 13.1.1.2, S. 629. Grad: EK; Evidenz: n/a. Zitat: »Patient*innen, Angehörige und Pflegende sollen über Zeichen und Symptome von irAE, die jederzeit während, aber auch nach Beendigung einer ICI-basierten Behandlung auftreten können, aufgeklärt und für eine niedrigschwellige Kommunikation sensibilisiert werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
+  - S3-LL Supportive Therapie bei onkologischen PatientInnen 2.1 (Juni 2026, AWMF 032-054OL), Empf. 13.2 (konsensbasiert, neu 2025, Starker Konsens); Kap. 13.1.1.2, S. 629. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/supportive-therapie> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Gegenprüfung: Der Bestand zitiert Empf. 13.2 mit demselben Satz bereits bei immuneRelatedAdverseEvent und bei treatmentSideEffectOrComplication. Beide erfassen das Ereignis, nicht die Aufklärung; deshalb „ergaenzt“ statt „neu“. Verwandt auch mit treatmentInformedConsent; die Aufklärung könnte dort als Inhalt geführt werden.
 
@@ -626,7 +626,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** ausgeprägte Folgestörungen ja/nein; Kontextfaktoren: berufliche Situation | häusliche Versorgung | Freizeitgestaltung
 - **Bezug zum Katalog:** ergaenzt rehabilitationMeasure
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 15.5 (evidenzbasiert, ausgesetzt 2026, Konsens); Kap. 15, S. 490. Grad: D (Graduierung von 2010); Evidenz: n/a (2010: Expertenmeinung). Zitat: »Operierte Patienten und jene nach eingreifenden anderen Therapien (kombinierte Radiochemotherapie) und mit ausgeprägten Folgestörungen sollten in Bezug auf die Kontextfaktoren (berufliche Situation, häusliche Versorgung, Freizeitgestaltung) einer Rehabilitation zugeführt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 15.5 (evidenzbasiert, ausgesetzt 2026, Konsens); Kap. 15, S. 490. Grad: D (Graduierung von 2010); Evidenz: n/a (2010: Expertenmeinung). Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Das ganze Kapitel 15 ist „derzeit wegen laufender Überarbeitung ausgesetzt“. Der Bestand zitiert 15.5 bei rehabilitationMeasure (die Maßnahme), nicht den Bedarf. Die einzige Quelle dieses Kandidaten ist also schon dort verankert (Gegenprüfung: deshalb „ergaenzt“ statt „neu“). Bis zur Neufassung nur vormerken.
 
@@ -637,7 +637,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Reintegration in den Alltag | „Reha vor Rente“ | „Reha vor Pflege“ | weitere (Freitext)
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 15.3 (evidenzbasiert, ausgesetzt 2026, Konsens); Kap. 15, S. 489. Grad: C (Graduierung von 2010); Evidenz: n/a. Zitat: »Die Rehabilitationsdauer sollte flexibel und auf den Einzelfall bezogen sein und sich an den mit dem Patienten gemeinsam besprochenen Therapiezielen (Reintegration in den Alltag, „Reha vor Rente“, „Reha vor Pflege“) orientieren.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 15.3 (evidenzbasiert, ausgesetzt 2026, Konsens); Kap. 15, S. 489. Grad: C (Graduierung von 2010); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Kapitel ausgesetzt; Grad C stammt aus dem Schema von 2010. Verwandt mit patientGoalsAndPreferences (Freitext, hausärztliche Sicht).
 
@@ -648,8 +648,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** ärztliche Beratung | sozialmedizinische Beurteilung | Gesundheitstraining | strukturierte Raucherentwöhnung | medizinische Trainingstherapie | Physio-/Atemtherapie | Atemmuskeltraining | Ernährungsberatung | psychologische Betreuung | Entspannung | Sozialberatung | Nachsorge (z. B. Lungensportgruppe) | Ergotherapie
 - **Bezug zum Katalog:** ergaenzt rehabilitationMeasure
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 15 Rehabilitation, Hintergrundtext (Kapitel ausgesetzt); S. 487. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: »… sind ärztliche Beratung und Betreuung, sozialmedizinische Beurteilung, medikamentöse Therapie, Gesundheitsbildung / Gesundheitstraining, strukturierte Raucherentwöhnung, medizinische Trainingstherapie (Ausdauer, Kraft, Koordination, Beweglichkeit), Physiotherapie / Atemtherapie …« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 15.1 (evidenzbasiert, ausgesetzt 2026, Konsens); Kap. 15, S. 488. Grad: B; Evidenz: 1a. Zitat: »Einzelne Rehabilitationsmaßnahmen (nicht-medikamentöse und pflegerische) weisen positive Effekte in Bezug auf Lebensqualität (unter Einbeziehung der psychischen Befindlichkeit) oder Luftnot bei Lungenkrebspatienten auf« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 15 Rehabilitation, Hintergrundtext (Kapitel ausgesetzt); S. 487. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 15.1 (evidenzbasiert, ausgesetzt 2026, Konsens); Kap. 15, S. 488. Grad: B; Evidenz: 1a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Kapitel ausgesetzt. rehabilitationMeasure erfasst Setting und Status, nicht den Inhalt. Die sozialmedizinische Beurteilung wäre der für die Weitergabe wichtigste Teil.
 
@@ -660,8 +660,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** aufgeklärt über: Diagnose | Verlauf/Prognose | Therapieziel (kurativ/palliativ); Datum; aufklärende Person; Vorwissen und Erwartungen erfragt ja/nein; Angehörige einbezogen ja/nein
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 7.3 (konsensbasiert, geprüft 2026, Konsens); Kap. 7.3.1, S. 193. Grad: EK; Evidenz: n/a. Zitat: »Dazu soll der Stand des Aufklärungsprozesses nachvollziehbar dokumentiert werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 7.4 (konsensbasiert, geprüft 2026, Konsens); Kap. 7.3.1, S. 193–194. Grad: EK; Evidenz: n/a. Zitat: »Vor der Informationsübermittlung soll erfragt werden, mit welchem Wissen, mit welchen Vorstellungen, Hoffnungen und Befürchtungen im Zusammenhang mit seiner Erkrankung der Patient in das Gespräch geht.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 7.3 (konsensbasiert, geprüft 2026, Konsens); Kap. 7.3.1, S. 193. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 7.4 (konsensbasiert, geprüft 2026, Konsens); Kap. 7.3.1, S. 193–194. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Einzige Empfehlung des Kapitels 7, die eine Dokumentation ausdrücklich verlangt. Der Bestand zitiert 7.4 bei patientGoalsAndPreferences; historyTakingPrimaryCare nennt den Wissensstand. Ein strukturierter Aufklärungsstand fehlt. Abschnitt „register-uebergreifend“ gewählt, weil keiner der vorgegebenen Abschnitte passt.
 
@@ -683,7 +683,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** hingewiesen ja/nein; Zweitmeinung eingeholt ja/nein
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 7.3.2 Aufklärung über Behandlungsmaßnahmen, Hintergrundtext; S. 196. Grad: n/a (Hintergrundtext, „soll“); Evidenz: n/a. Zitat: »Auf das Recht, eine zweite Meinung einzuholen, soll hingewiesen werden und die Realisation unterstützt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 7.3.2 Aufklärung über Behandlungsmaßnahmen, Hintergrundtext; S. 196. Grad: n/a (Hintergrundtext, „soll“); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Formulierung „soll“, aber außerhalb eines Empfehlungskastens.
 
@@ -694,7 +694,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Studienoption erläutert ja/nein; Teilnahme: ja (mit Datum) | nein | unbekannt
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 7.3.2 Aufklärung über Behandlungsmaßnahmen, Hintergrundtext; S. 196. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: »Alternativen in der Behandlung, z.B. im Rahmen einer Teilnahme an klinischen Studien, sind zu erklären.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 7.3.2 Aufklärung über Behandlungsmaßnahmen, Hintergrundtext; S. 196. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): Modul_Allgemein/Studienteilnahme (Typ Datum_NU_Typ, optional) vorhanden.
 - **Hinweise:** Der Register-Teil dürfte dasselbe Feld aus dem oBDS vorschlagen – zusammenführen.
@@ -706,7 +706,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** erfragt ja/nein; Bedürfnisse (Freitext oder Kategorien); Unterstützungsangebot angenommen ja/nein
 - **Bezug zum Katalog:** ergaenzt caregiverBurden
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 7.6 (konsensbasiert, geprüft 2026, Konsens); Kap. 7.3.1, S. 194. Grad: EK; Evidenz: n/a. Zitat: »Sie sollen nach ihren Bedürfnissen gefragt und bei Bedarf zum Annehmen von Unterstützungsangeboten ermutigt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 7.6 (konsensbasiert, geprüft 2026, Konsens); Kap. 7.3.1, S. 194. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** caregiverBurden erfasst die Belastung mit einem validierten Instrument in der Palliativphase. Empf. 7.6 gilt ab der Diagnosemitteilung und ohne Instrument. Der Bestand zitiert 7.6 bisher nur bei psychoOncologyContact.
 
@@ -717,9 +717,9 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Entscheidung gemeinsam getroffen ja/nein; gewählte Option; Bedenkzeit eingeräumt ja/nein; Datum
 - **Bezug zum Katalog:** ergaenzt treatmentDecisionDocumentation
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 7.1 (konsensbasiert, geprüft 2026, Konsens); Kap. 7.2, S. 191. Grad: EK; Evidenz: n/a. Zitat: »Die Art der Vermittlung von Informationen und der Aufklärung der Patientin soll nach folgenden Grundprinzipien einer patientenzentrierten Kommunikation, die eine partizipative Entscheidungsfindung ermöglicht, erfolgen« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.37 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 9.7.2, S. 450. Grad: 0; Evidenz: 3. Zitat: »Für Patienten > 70 Jahre sowie für Patienten mit Komorbiditäten kann die Entscheidung im Rahmen eines partizipativen Prozesses getroffen werden« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 7.3.1 Diagnosemitteilung, Hintergrundtext; S. 195. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: »Es kann erforderlich sein, zwischen das Aufklärungsgespräch über Diagnose und ersten Therapievorschlag ein zeitliches Intervall für die partizipative Entscheidung einzuräumen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 7.1 (konsensbasiert, geprüft 2026, Konsens); Kap. 7.2, S. 191. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 9.37 (evidenzbasiert, modifiziert 2026, Starker Konsens); Kap. 9.7.2, S. 450. Grad: 0; Evidenz: 3. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 7.3.1 Diagnosemitteilung, Hintergrundtext; S. 195. Grad: n/a (Hintergrundtext); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** treatmentDecisionDocumentation ist auf die palliative Behandlung zugeschnitten; patientGoalsAndPreferences ist Freitext aus hausärztlicher Sicht. Die Leitlinie verlangt die Kommunikationsweise, nicht die Dokumentation der gemeinsamen Entscheidung – daher B.
 
@@ -730,9 +730,9 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Datum; Typ: prätherapeutisch | postoperativ | posttherapeutisch | Therapieplanung ohne Tumorkonferenz; beteiligte Fachdisziplinen (optional)
 - **Bezug zum Katalog:** ergaenzt tumorBoardDecision
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 17.1 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 17, S. 501. Grad: EK; Evidenz: n/a. Zitat: »Jeder neu diagnostizierte Patient mit Lungenkarzinom soll in einem Thorax-Onkologischen Tumorboard vorgestellt werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), QI 5 Prätherapeutische Vorstellung Tumorkonferenz (modifiziert 2022), Zähler; Kap. 18, Tab. 45, S. 505–506. Grad: Qualitätsindikator (EK, Starker Konsens); Evidenz: n/a. Zitat: »Patienten im Nenner, die prätherapeutisch in der interdisziplinären Tumorkonferenz vorgestellt wurden« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 8.79 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 8.6.1, S. 288. Grad: EK; Evidenz: n/a. Zitat: »Bei prätherapeutischer Vorstellung in einem interdisziplinären Zentrum sollte eine zeitnahe Entscheidungsfindung (möglichst innerhalb 10 Arbeitstagen nach Diagnosestellung) und -Umsetzung (interdisziplinäre Tumorkonferenz; Dokumentation der empfohlenen Therapie) gewährleistet sein.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 17.1 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 17, S. 501. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), QI 5 Prätherapeutische Vorstellung Tumorkonferenz (modifiziert 2022), Zähler; Kap. 18, Tab. 45, S. 505–506. Grad: Qualitätsindikator (EK, Starker Konsens); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 8.79 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 8.6.1, S. 288. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): Tumorkonferenz (Tumorkonferenz_Typ) mit Datum und Typ (praeth = prätherapeutisch, postop = postoperativ, postth = posttherapeutisch, ther = „Therapieplanung ohne Tumorkonferenz“) sowie Therapieempfehlung/Menge_Typ_Therapieempfehlung/Typ_Therapieempfehlung vorhanden. Feldnummern nicht geprüft.
 - **Hinweise:** tumorBoardDecision (Freitext, Phase primarycare) zitiert 17.1, 17.2 und QI 5 bereits. Für QI 5 und für die 10-Arbeitstage-Frist aus 8.79 braucht es aber Datum und Typ als eigene, auswertbare Angaben. Tab. 45 nennt die Teilnehmenden der Konferenz (S. 506). Gegenprüfung: tumorBoardDecision führt genau das als offenen Punkt – kodierte Teil-Elemente (Konferenztyp, Empfehlungstyp, Abweichung) ergänzen oder beim Freitext bleiben – und ist dort schon auf die oBDS-Tumorkonferenz (Datum, Typ) abgebildet.
@@ -744,8 +744,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Abweichung ja/nein; Grund: Alter | Komorbidität | individuelle Behandlungssituation | wirtschaftliche Aspekte | sonstiges (Freitext); Patientenwunsch (nur im oBDS, nicht in der Leitlinie genannt)
 - **Bezug zum Katalog:** ergaenzt tumorBoardDecision
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 17.2 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 17, S. 501. Grad: EK; Evidenz: n/a. Zitat: »Abweichende Therapieentscheidungen sollen im Tumorboardprotokoll begründet und dokumentiert werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 17.4 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 17, S. 501. Grad: EK; Evidenz: n/a. Zitat: »Deshalb sollten, entsprechend der individuellen Behandlungssituation, Therapiemodifikationen zum Vorteil des Patienten vorgenommen werden können.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 17.2 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 17, S. 501. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 17.4 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 17, S. 501. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): Tumorkonferenz/Therapieempfehlung/Abweichung_Patientenwunsch (JNU_Typ) vorhanden; das Schema enthält kein Element mit „Leitlinie“ oder einer weiteren „Abweichung“ im Namen.
 - **Hinweise:** Der Bestand zitiert 17.2 bei tumorBoardDecision, führt die Abweichung aber nicht als auswertbare Angabe. Die Gründe Alter und Komorbidität nennt der Hintergrundtext (S. 502). Gegenprüfung: Derselbe offene Punkt bei tumorBoardDecision nennt die Abweichung als mögliches kodiertes Teil-Element.
@@ -757,7 +757,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** ja/nein; Einrichtung (Organisation); Art: zertifiziertes Krebszentrum | sonstiges interdisziplinäres Zentrum
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 8.76 (konsensbasiert, geprüft 2026, Konsens); Kap. 8.6.1, S. 287. Grad: EK; Evidenz: n/a. Zitat: »Dafür sollte auch der unmittelbare Zugang zu einem interdisziplinären Betreuungskonzept (z. B. in zertifizierten Krebszentren) ermöglicht werden.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 8.76 (konsensbasiert, geprüft 2026, Konsens); Kap. 8.6.1, S. 287. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): Meldung/Zertifizierung (Zertifizierung_Typ, optional) mit 1 = „Zentrumsfall/Primärfall“, 2 = „Zentrumsfall/kein Primärfall“, 3 = „nicht Zentrumsfall“.
 - **Hinweise:** Die Empfehlung steht im Kapitel NSCLC Stadium IV. Ein eigenes Kapitel zu zertifizierten Lungenkrebszentren hat die Leitlinie nicht; Strukturanforderungen an Zentren stehen im Früherkennungskapitel (S. 96–98, anderer Teil); Kap. 18 stützt die Qualitätsindikatoren auf Ergebnisse der zertifizierten Lungenkrebszentren (S. 504). Verwandt mit coTreatingProviderContact.
@@ -769,8 +769,8 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Datum (bei mehreren Modalitäten das Ende der letzten)
 - **Bezug zum Katalog:** ergaenzt cancerTreatmentHistory
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 16.5 (evidenzbasiert, geprüft 2026, Konsens); Kap. 16.3, S. 497. Grad: A/B (gedruckt; „soll“-Teil = A); Evidenz: 2. Zitat: »Die erste klinische Vorstellung nach Abschluss der Strahlentherapie soll innerhalb von 8 Wochen erfolgen.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 16.7 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 16.3, S. 498. Grad: EK; Evidenz: n/a. Zitat: »Diese Intervalle beginnen mit der Erstvorstellung innerhalb von 8 Wochen nach Abschluss der Therapie.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 16.5 (evidenzbasiert, geprüft 2026, Konsens); Kap. 16.3, S. 497. Grad: A/B (gedruckt; „soll“-Teil = A); Evidenz: 2. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Empf. 16.7 (konsensbasiert, geprüft 2026, Starker Konsens); Kap. 16.3, S. 498. Grad: EK; Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):**
   - oBDS 3.1.0 (XSD „3.1.0 vom 14.10.2026“, https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd, gelesen 2026-12-03): ST/Menge_Bestrahlung/Bestrahlung/Ende (Datum_Tag_genau_Typ) vorhanden; OP-Datum und SYST-Ende nicht erneut geprüft.
 - **Hinweise:** Lücke aus dem Abgleich mit den 34 followup-Elementen: firstFollowUpVisitDate, followUpInterval und structuredFollowUpPlan beziehen sich auf den Therapieabschluss, kein followup-Element führt das Datum. Gegenprüfung: Ganz fehlt es im Bestand nicht. cancerTreatmentHistory (primarycare) verlangt in seiner Definition den Zeitraum der Behandlung und ist auf oBDS Beginn und Ende abgebildet; als offener Punkt ist dort vermerkt, dass der Datentyp den Zeitraum nicht aufnehmen kann. Deshalb „ergaenzt cancerTreatmentHistory“ statt „neu“. Priorität B (vorher A): Die Empfehlungen verlangen die Vorstellung binnen 8 Wochen, nicht die Dokumentation des Abschlussdatums; im oBDS-Schema ist Bestrahlung/Ende optional (minOccurs 0). Für die Prüfung der Frist aus Empf. 16.5 (Grad A) bleibt das Datum unverzichtbar. Auch Bezugsgröße für treatmentFreeInterval.
@@ -782,7 +782,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Datum; untersuchte Region
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Tab. 44 Indikationen zu diagnostischen Maßnahmen in der Nachsorge des Lungenkarzinoms; Kap. 16.4, S. 499. Grad: n/a (Tabelle ohne Empfehlungsgrad); Evidenz: n/a. Zitat: »MRT … Hirn- und Knochenmetastasen« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Tab. 44 Indikationen zu diagnostischen Maßnahmen in der Nachsorge des Lungenkarzinoms; Kap. 16.4, S. 499. Grad: n/a (Tabelle ohne Empfehlungsgrad); Evidenz: n/a. Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Einzige Zeile der Tab. 44 ohne vollständiges Gegenstück im Bestand: brainMriHighRisk und brainMriFinding decken nur den Schädel ab. Ob ein eigenes Element lohnt oder eine Erweiterung des MRT-Elements genügt, ist offen.
 

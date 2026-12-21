@@ -11,6 +11,12 @@ Strukturierte Auflistung der medizinischen Terminologie, Akronyme, Klassifikatio
 
 **Verifikations-Hinweis (siehe §18):** Alphanumerische Codes (SNOMED-IDs, LOINC-Nummern, ICD-O-3-Codes) sollten gegen Terminologie-Server validiert werden — die Codings der Datenelemente selbst sind gegen den MII TermServ geprüft (Ausnahmen und Stand in §18); Codes in diesem Glossar dienen der Erläuterung.
 
+> **Drittinhalte:** Codes und Bezeichnungen fremder Terminologien in diesem Glossar stehen nicht unter CC BY 4.0, sondern unter den Bedingungen ihrer Rechteinhaber; alle Hinweise in [`NOTICE.md`](NOTICE.md).
+>
+> This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
+>
+> Enthält ausgewählte, unveränderte Einträge (Identifier und englische Vorzugsbezeichnungen) aus dem SNOMED CT Global Patient Set, © SNOMED International, lizenziert unter Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0, https://creativecommons.org/licenses/by-nd/4.0/). Quelle: https://www.snomed.org/gps. Es gilt der Gewährleistungs- und Haftungsausschluss dieser Lizenz. SNOMED CT is © and ® SNOMED International. SNOMED CT® was originally created by the College of American Pathologists. Diese Einträge stehen nicht unter CC BY 4.0 und dürfen nicht verändert oder übersetzt weitergegeben werden. SNOMED International hat dieses Glossar weder geprüft noch empfohlen.
+
 > **Pflege-Verantwortung:** Der `data-element-analyzer`-Sub-Agent (siehe `AGENTS.md`) prüft bei jedem Lauf, ob neue Begriffe in den YAMLs auftauchen, und schlägt Erweiterungen vor.
 
 ---

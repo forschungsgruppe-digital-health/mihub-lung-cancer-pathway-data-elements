@@ -35,6 +35,7 @@
 - [ ] Klinische:r Reviewer:in markiert (CODEOWNERS)
 - [ ] Bei Statuswechsel: `next_revision_date` gesetzt
 - [ ] Bei sensitiven Inhalten (z. B. Todeswunsch, Sterbephase): Hinweis in `issues[]`
+- [ ] Lizenz: Ich stelle meinen Beitrag unter CC BY 4.0 (Inhalte) bzw. Apache 2.0 (Skripte) bereit. Fremde Inhalte (Zitate, Codes mit Anzeigetext) sind nur im nötigen Umfang übernommen und nach [`NOTICE.md`](../NOTICE.md) gekennzeichnet (LOINC-Code immer mit LOINC-Namen, SNOMED CT nur mit englischer Vorzugsbezeichnung)
 
 ## KI-Nutzung (EU AI Act Art. 50 — siehe [`AI_USAGE.md`](../AI_USAGE.md))
 
