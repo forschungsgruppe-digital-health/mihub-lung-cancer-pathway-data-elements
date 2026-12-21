@@ -91,7 +91,8 @@ incl. the INA Journey Onkologie and CraNE Joint Action WP6 attributions, and
 The CC BY 4.0 licence covers only the authors' own content. It does **not** cover
 
 - codes and display names from third-party terminologies (SNOMED CT, LOINC, ICD-10-GM, OPS,
-  ICD-O-3, ICF, ATC, KDL, UCUM, and in `docs/screening/` also RadLex, NCI Thesaurus and DICOM),
+  ICD-O-3, ICF, ATC, KDL, UCUM, and in `docs/screening/` also RadLex, NCI Thesaurus, DICOM, openEHR
+  archetypes, RadElement and EBM),
   which remain subject to the terms of their owners — SNOMED CT entries, for example, are reused
   from the SNOMED CT Global Patient Set under CC BY-ND 4.0;
 - titles, headings and names from guidelines and other third-party sources that are given as part
@@ -194,7 +195,8 @@ inkl. der Attributionen zu INA Journey Onkologie und CraNE Joint Action WP6, sow
 Die CC-BY-4.0-Lizenz gilt nur für die eigenen Inhalte der Autor:innen. Sie gilt **nicht** für
 
 - Codes und Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, ICD-O-3, ICF,
-  ATC, KDL, UCUM, in `docs/screening/` außerdem RadLex, NCI Thesaurus und DICOM); für sie gelten die
+  ATC, KDL, UCUM, in `docs/screening/` außerdem RadLex, NCI Thesaurus, DICOM,
+  openEHR-Archetypen, RadElement und EBM); für sie gelten die
   Bedingungen der Rechteinhaber, für SNOMED CT zum Beispiel CC BY-ND 4.0 (Global Patient Set);
 - Titel, Überschriften und Bezeichnungen aus Leitlinien und anderen fremden Quellen, die als Teil
   einer Fundstelle genannt sind; wörtliche Zitate aus fremden Quellen enthält der Katalog nicht

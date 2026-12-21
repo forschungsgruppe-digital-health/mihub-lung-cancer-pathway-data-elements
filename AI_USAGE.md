@@ -171,6 +171,12 @@ KI-Agenten setzen kein `Signed-off-by:`; das zeichnet nur die verantwortliche Pe
 git log -i --grep="Co-Authored-By: Claude" --grep="Assisted-by:"
 ```
 
+**`.mailmap` (seit 2026-12-21, Wunsch der Maintainer:in):** ordnet die Co-Autor-Adresse
+`noreply@anthropic.com` in `git shortlog` und `git log --use-mailmap` der verantwortlichen
+Maintainer:in zu, damit Statistiken nur Personen zählen. Der Trailer in der Commit-Nachricht bleibt
+unverändert, die Filterung oben funktioniert weiter. GitHub wertet `.mailmap` nicht aus und zeigt
+den Co-Autor weiterhin an.
+
 ### 5.2 Dateiebene
 
 Für Nicht-Code-Artefakte (z. B. Markdown, XML, JSON, SVG) wird KI-Nutzung

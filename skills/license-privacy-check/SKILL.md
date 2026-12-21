@@ -23,7 +23,11 @@ ein Justiziariat oder der Rechteinhaber klären kann, benennst du als offene Fra
 
 1. **Automatische Prüfung:** `python scripts/check-license-privacy.py` (Venv mit PyYAML,
    openpyxl). FEHLER sind immer zu beheben. WARNUNGEN von Hand prüfen; zulässige nach Zustimmung
-   mit `--write-baseline` als geprüft speichern. Zusätzlich:
+   mit `--write-baseline` als geprüft speichern. Die Warnung „Zitat? (Text in YAML/JSON)“
+   meldet Passagen ab sechs Wörtern in Anführungszeichen in Notizen, offenen Punkten und
+   Prüfvermerken; ausgenommen sind Anzeigetexte von Codings, `quote` der eigenen Erhebung und
+   Namensfelder. Namen (LOINC-Langnamen, Antworttexte, Archetyp-Elemente) und eigene Texte sind
+   zulässig, Sätze aus fremden Quellen nicht. Zusätzlich:
    `python scripts/validate.py` (Schema verbietet `quote` bei fremden Quellen) und
    `python scripts/build-catalog.py --check` (Pflichtvermerke in den Sichten).
 2. **Terminologien je System** (nur für geänderte oder neue Codings, sonst stichprobenartig):
@@ -36,7 +40,8 @@ ein Justiziariat oder der Rechteinhaber klären kann, benennst du als offene Fra
      der BfArM-Downloadbedingungen.
    - **ATC:** englische Namen des WHO-Zentrums in dessen Schreibweise; keine Namen der
      amtlichen deutschen Fassung (WIdO).
-   - **KDL, MII-Consent, RadLex, NCIt, DICOM, UCUM:** Bedingungen laut `NOTICE.md`.
+   - **KDL, MII-Consent, RadLex, NCIt, DICOM, UCUM, openEHR, RadElement, EBM:** Bedingungen
+     laut `NOTICE.md`.
    - **MedDRA:** nicht verwenden.
    Codes und Namen gegen die Terminologieserver prüfen: MII TermServ (mTLS, Zertifikat nie
    ausgeben) und tx.fhir.de, für die Suche zusätzlich tx.fhir.org.

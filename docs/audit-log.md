@@ -1383,7 +1383,7 @@ Danach tragen alle LOINC-Antwortcodes und -listen in `elements/` ihren Antwortte
 | `scripts/build-elicitation-workbook.py`, `templates/datenelement-erhebung.xlsx`, `docs/screening/datenelement-erhebung-screening.xlsx` | Blatt „Anleitung“: SNOMED-GPS-Vermerk; Screening-Mappe zusätzlich RadLex-Vermerk mit Hinweis, beim Versand die Lizenz beizulegen | SNOMED GPS; RadLex License 2.1 §3(a) | Befund 7 |
 | `GLOSSARY.md` | Drittinhalte-, LOINC- und SNOMED-GPS-Vermerk im Kopf | LOINC-Lizenz; SNOMED GPS | Befund 13 |
 | `.github/ISSUE_TEMPLATE/change-data-element.yml`, `.github/PULL_REQUEST_TEMPLATE.md` | Bestätigung der Lizenz eingehender Beiträge | CC BY 4.0 | Befund 16 |
-| `docs/screening/pruefprotokoll.json`, `docs/screening/entwuerfe/noduleMalignancyProbability.yaml` | LOINC-Namen bzw. Part-Namen zu 42349-1, 44697-1, 63924-5, 64004-5, LP248771-0, LP405112-6, LP416790-6, LP416850-8, 101444-8; SNOMED 1217294009 mit Vorzugsbezeichnung | tx.fhir.org (LOINC 2.83, SNOMED CT INT) | Befunde 10, 11 |
+| `docs/screening/pruefprotokoll.json`, `docs/screening/entwuerfe/noduleMalignancyProbability.yaml` | LOINC-Namen bzw. Part-Namen zu 42349-1 „Reason for referral (narrative)“, 44697-1 „Lesion size.maximum dimension in Skin“, 63924-5 „What was the longest length of time you stopped smoking because you were trying to quit [PLCO]“, 64004-5 „Tobacco product [PhenX]“, LP248771-0 „Clinical terms not yet categorized“, LP405112-6 „Chest | Computed tomography | Radiology“, LP416790-6 „Consent | {Setting} | Document ontology“, LP416850-8 „Note | {Setting} | Document ontology“, 101444-8 „Solitary lung nod malignancy risk [Scale] Qualitative by Calculated.Nodify XL2“; SNOMED 1217294009 mit Vorzugsbezeichnung | tx.fhir.org (LOINC 2.83, SNOMED CT INT) | Befunde 10, 11 |
 | `docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md`, `ng2.md` | SNOMED-Bezeichnungen 1148692008, 183948000, 171001002 durch die Vorzugsbezeichnung ersetzt | tx.fhir.org | Befund 11 |
 
 ### 24.2 Geprüft, ohne Änderung
@@ -1560,3 +1560,104 @@ Prüfungen: `validate.py` 112/112 OK, `build-catalog.py --check` 8/8 aktuell,
 **Prüfungen:** `validate.py` 112/112 OK; `build-catalog.py --check` 8/8 aktuell; `build-fhir-logical-models.py` OK; `validate-agent-skills.py` OK; `check-license-privacy.py` ohne Fehler (BEKANNT=153). Terminologie: 440 Codings (443 der Tiefenprüfung abzüglich der 3 entfernten MedDRA-Codings); MII TermServ OK=410, lokal 30; tx.fhir.de OK=397, ICD-O-3 9 nicht gefunden (Server unvollständig), ICF 4 nicht prüfbar.
 
 **Offen:** keine neuen Punkte; die Befunde des Laufs von `license-privacy-check` vom selben Tag (`.zenodo.json`, LOINC-Namen im Audit-Log §24.1 und in `dyspneaIntensityNrs`, ECOG-Vermerk in `NOTICE.md`, ältere Releases) warten auf die Entscheidung der Maintainer:in.
+
+## 28 Befunde des Laufs von `license-privacy-check` behoben (2026-12-21)
+
+Lauf des Skills über das ganze Repository am 2026-12-21 (nur lesend); Freigabe der Maintainer:in für die Befunde 1–3 im Chat („Ja“). Befund 4 (Zenodo-Einträge und GitHub-Releases von `v0.1.0-rc.1`/`-rc.2` ohne Hinweis auf Drittinhalte und LOINC-Vermerk) bleibt bei der Maintainer:in, siehe §22.5 Nr. 6.
+
+| Änderungstyp | Ort | Quelle | Begründung |
+| --- | --- | --- | --- |
+| Beschreibung berichtigt | `.zenodo.json` (`description`, Absatz Licences) | Zitat-Regel (§25) | nannte noch wörtliche Zitate aus Leitlinien als Drittinhalt; der Katalog enthält keine mehr |
+| LOINC-Namen ergänzt | dieses Log §24.1 (9 Codes), `dyspneaIntensityNrs` (`provenance.history`, 89283-6) | tx.fhir.de, LOINC 2.83 | LOINC-Lizenz: Code nur mit LOINC-Namen; Text ohne Bedeutungsänderung, keine Versionsänderung |
+| Abschnitt ergänzt | `NOTICE.md` §3: Ausnahme LOINC-Namen und -Antworttexte mit Fragen- bzw. Stufenwortlaut (PROMIS 75261-8, ECOG LA9622-7 bis LA9626-8); Angaben zur ECOG Performance Status Scale (Name, Originalquelle Oken et al. 1982, PMID 7165009, Urhebervermerk) | ECOG-ACRIN, ECOG Performance Status (gelesen 2026-12-21) | der Satz „keine Fragebogentexte“ traf nicht ganz zu; ECOG-ACRIN erbittet die Angaben bei gedruckten Materialien |
+
+**Prüfungen:** `validate.py` 112/112 OK; `build-catalog.py --check` 8/8 aktuell; `validate-agent-skills.py` OK; `check-license-privacy.py` ohne Fehler.
+
+## 29 Risiko-Issues, Abgleich SNOMED CT, Prüfung weiterer Bedingungen (2026-12-21)
+
+Auftrag der Maintainer:in (Chat, 2026-12-21) zu den offenen Punkten der Lizenzprüfung: Anleitung zum Zurückziehen der älteren Releases (nur im Chat, keine Änderung), Abgleich der SNOMED-CT-Bezeichnungen, neue Issue-Vorlage „Risiko“, offene Punkte als Risiko-Issues mit Entwurf, Prüfung der Terminologieserver und der Systeme EBM, RadElement und openEHR.
+
+| Änderungstyp | Ort | Quelle | Begründung |
+| --- | --- | --- | --- |
+| Abgleich SNOMED CT | alle 942 Codes, 1 485 Codings in `elements/`, `docs/` (YAML, JSON) | tx.fhir.org, International Edition 20260701, `$lookup` mit Bezeichnungen | Ersatz für den Abgleich mit der GPS-Datei: Elemente 213/213 und weitere 1 185 Codings tragen die englische Vorzugsbezeichnung; 69 ohne Anzeigetext, 16 Nennungen inaktiver und 1 Code einer nationalen Erweiterung nur als verworfene Kandidaten im Screening-Prüfprotokoll |
+| Anzeigetext berichtigt | `docs/screening/pruefprotokoll.json` (1290027009: Synonym „Consultation for smoking cessation“ → Vorzugsbezeichnung „Smoking cessation consultation“) | wie oben | GPS deckt nur Vorzugsbezeichnung und FSN; die Gegenprüfung im Protokoll hatte die Korrektur schon verlangt |
+| Issue-Vorlage neu | `.github/ISSUE_TEMPLATE/risk.yml`, Label `risiko`; Hinweis in `docs/github-workflow.md` | Auftrag | Risiken mit Einstufung, Maßnahmen und Entwurf verfolgen; ohne personenbezogene Daten und Lizenznummern |
+| Risiko-Issues | #38 ATC (WIdO), #39 ICD-O-3/ICF (BfArM), #40 KDL (DVMD), #41 Terminologieserver, #42 Contributor Covenant/INA/CraNE/MII-Consent, #43 openEHR/RadElement/EBM in den Screening-Entwürfen; Verweise in `docs/reviews/2026-12-21-anfragen-rechteinhaber.md` | Lizenzprüfung §9.7, Prüfung vom 2026-12-21 | offene Punkte nachverfolgbar; Entwürfe der Anfragen im Issue |
+| Prüfung Terminologieserver | — (Ergebnis in #41) | mii-termserv.de/licenses und Zugangsseite, tx.fhir.de/de/terms und /de/licenses, tx.fhir.org (gelesen 2026-12-21) | kein Server gibt ein eigenes Veröffentlichungsrecht; MII: Nutzungsvereinbarung nicht im Repo; tx.fhir.de: kein Bulk-Download, Absprache bei hohem Volumen; tx.fhir.org: keine Bedingungen gefunden |
+| Prüfung EBM, RadElement, openEHR | — (Ergebnis in #43) | openehr.org/governance (klinische Modelle CC BY-SA), radelement.org/about/license (CC BY-ND 4.0), kbv.de/impressum | Vermerke in `NOTICE.md` fehlen; 5 wörtliche Textstellen aus Archetypen in 4 Screening-Entwürfen |
+
+Die Prüfung der SNOMED-CT-Affiliate-Lizenz der Maintainer:in ist nur im Chat berichtet; Lizenznummer und Kontaktdaten gehören nicht in das Repository.
+
+**Prüfungen:** `validate.py` 112/112 OK; `build-catalog.py --check` 8/8 aktuell; `check-license-privacy.py` ohne Fehler; JSON des Prüfprotokolls lesbar.
+
+## 30 GPS-Abgleich mit der RF2-Datei, Vermerke openEHR/RadElement/EBM, Rückzug der alten Releases vorbereitet (2026-12-21)
+
+Auftrag der Maintainer:in (Chat, 2026-12-21): Abgleich mit der heruntergeladenen GPS-Datei, Vermerke aus Issue #43 umsetzen, Schritte zum Rückzug der älteren Releases vorbereiten.
+
+| Änderungstyp | Ort | Quelle | Begründung |
+| --- | --- | --- | --- |
+| Abgleich SNOMED CT GPS | — (Ergebnis in `NOTICE.md`, SNOMED CT) | GPS RF2 Refset package, Oktober 2025 (International Edition 2025-07-01), aus dem MLDS; SNOMED International, Meldung vom 2026-03-11 | Das Paket enthält nur die Mitgliederliste (29 577 aktive Konzepte), keine Bezeichnungen. 80 der 175 Codes der Elemente stehen darin, 95 erst im erweiterten GPS, das seit 2026-03-11 alle Inhalte der International Edition umfasst. Die Bezeichnungen waren schon gegen die International Edition 2026-07-01 geprüft (§29). Die Datei bleibt außerhalb des Repositorys. |
+| Vermerke ergänzt | `NOTICE.md` (openEHR-Archetypen, RadElement, EBM; Satz „Nicht geprüft …“ gestrichen; Überschrift erweitert), `DISCLAIMER.md` (EN/DE), `.zenodo.json` (Beschreibung) | Issue #43; openehr.org/governance, radelement.org/about/license, kbv.de/impressum; EBA 87. Sitzung | Pflicht zur Namensnennung bei CC BY-SA und CC BY-ND, Quellenangabe EBM |
+| Anleitung neu | `docs/releases/v0.1-zurueckziehen.md`; Verweise in `docs/releases/v0.2.0-rc.1.md` (Checkliste Nr. 7, Abschnitt „Drittinhalte“) | Zenodo-Hilfe (manage records, files, versions) | Reihenfolge, Texte für Zenodo, Befehle für GitHub; Ausführung durch die Maintainer:in |
+| Release-Notes berichtigt | `docs/releases/v0.2.0-rc.1.md`, Zeile „Herkunft“ | §25, §27 | sprach noch von wörtlichen Zitaten je Quellenangabe |
+
+Die alten Stände enthalten keine personenbezogenen Daten Dritter (geprüft an den Tags: nur Adressen der Gruppe und von Autor:innen). Offen aus #43: 5 wörtliche Textstellen aus Archetypen in 4 Screening-Entwürfen.
+
+### 30.1 Zitate aus openEHR-Archetypen und Lung-RADS ersetzt (2026-12-21)
+
+Auftrag der Maintainer:in (Chat, 2026-12-21: „Ja, ersetzen“), Maßnahme aus Issue #43, Zitat-Regel in `CONTRIBUTING.md`.
+
+| Ort | Ersetzt | Neu |
+| --- | --- | --- |
+| `docs/screening/entwuerfe/creditableSmokingDurationYears.yaml` (openEHR `tobacco_smoking_summary.v2`, at0093) | Elementbeschreibung (en) | Fundstelle at0093 und eigene Umschreibung |
+| `docs/screening/entwuerfe/otherTobaccoNicotineProductUse.yaml` (`tobacco_smoking_summary.v2` misuse; `smokeless_tobacco_summary.v1` purpose/use) | 2 Textstellen (en) | Fundstelle und eigene Umschreibung |
+| `docs/screening/entwuerfe/priorScreeningImagesAvailability.yaml` (`imaging_exam_result.v1` at0093; ACR Lung-RADS v2022 Note 9) | 2 Textstellen (en) | Fundstelle und eigene Umschreibung; Kategoriename bleibt als Bezeichnung |
+| `docs/screening/entwuerfe/tobaccoCessationOfferScreening.yaml` (`health_education.v1` purpose, de) | Zweckangabe | Fundstelle und eigene Umschreibung |
+| `docs/screening/pruefprotokoll.json` (6 Prüfvermerke) | dieselben Textstellen | eigene Umschreibung |
+
+Bezeichnungen von Archetyp-Elementen (z. B. „Comparison study details“) bleiben als Namen stehen. Neben den 5 Stellen aus #43 fand sich eine Textstelle aus ACR Lung-RADS. Die Erweiterung von `scripts/check-license-privacy.py` um wörtliche Textstellen in Mapping-Notizen bleibt offen (#43).
+
+### 30.2 Prüfskript: Zitate in YAML- und JSON-Texten (2026-12-21)
+
+Auftrag der Maintainer:in (Chat, 2026-12-21: „Ja, erweitern“), Maßnahme aus Issue #43.
+
+| Änderungstyp | Ort | Begründung |
+| --- | --- | --- |
+| Prüfung neu | `scripts/check-license-privacy.py`: Warnung „Zitat? (Text in YAML/JSON)“ für Passagen ab sechs Wörtern in Anführungszeichen; ausgenommen Anzeigetexte von Codings, `quote`, Namensfelder, LOINC-Langnamen, SNOMED-FSN, `.github/` | wörtliche Textstellen in Notizen wurden bisher nicht erkannt; Gegenprobe: alle 6 Stellen aus §30.1 in der alten Fassung erkannt |
+| Doku | `skills/license-privacy-check/SKILL.md` (Ablauf Nr. 1; openEHR, RadElement, EBM in Nr. 2) | Skill beschreibt die neue Warnung |
+| Zitate ersetzt | `docs/screening/pruefprotokoll.json`: 6 weitere Stellen aus openEHR-Archetypen (`tobacco_smoking_summary.v2` at0023, at0017, at0074; `substance_use_screening.v1` purpose; Rest der Zweckangabe von `health_education.v1`) | vom neuen Check gefunden; gleicher Auftrag wie §30.1 |
+| Bestandsaufnahme | `docs/reviews/2026-12-21-zitatpruefung-yaml-json.md` | 252 Treffer in 76 Dateien, gruppenweise eingeordnet; nicht in die Baseline übernommen |
+
+Offen (Zustimmung nötig, im Katalog datenelementweise): Sätze aus Onkopedia in der Quellen-Extraktion, aus Gesetzen, Richtlinien und Spezifikationen sowie aus ACR, NCIt, DICOM und FHIR in Screening-Entwürfen und Prüfprotokoll durch Fundstellen ersetzen; danach Namen und eigene Texte als geprüft speichern.
+
+### 30.3 Zitate außerhalb des Katalogs ersetzt (2026-12-21)
+
+Auftrag der Maintainer:in (Chat, 2026-12-21: „Ja, ersetzen“) zur Bestandsaufnahme `docs/reviews/2026-12-21-zitatpruefung-yaml-json.md`.
+
+| Änderungstyp | Ort | Quelle der Zitate | Begründung |
+| --- | --- | --- | --- |
+| 76 Zitate durch Umschreibung mit Fundstelle ersetzt | `docs/screening/pruefprotokoll.json`; `docs/screening/entwuerfe/` (eligibilityReport, incidentalFinding, ldctReferral, noduleVolumeDoublingTime, participationDecision, pulmonaryNoduleFinding, resultTransmissionConsentReferrer, structuredScreeningReport); `docs/reviews/2026-12-03-quellen-extraktion/` (03-…, 05-onkopedia-nsclc-sclc.json, kandidaten.json, Entwürfe prophylacticCranialIrradiationStatus, recistResponse) | Onkopedia, oBDS, KFE-RL, LuKrFrühErkV, EBM, G-BA-Versicherteninformation, S3-LL, KDL, IHE-D, NCIt, RadLex, ACR, DICOM, HL7, OMOP CDM, IHE AIR, openEHR | Zitat-Regel in `CONTRIBUTING.md` |
+| Baseline | `.github/license-privacy-baseline.json` (178 neue Einträge, 1 nicht mehr auftretender entfernt) | — | verbleibende Treffer sind Namen, Titel, Werte, eigene Texte und Aussagen der eigenen Erhebung |
+
+YAML und JSON wurden geparst, geändert und mit unveränderter Formatierung zurückgeschrieben (Round-Trip vorher geprüft). Die Screening-Erhebungsmappe enthält keine der Stellen. Offen: `mihub.lung.followup.prophylacticCranialIrradiationStatus`, `notes` (oBDS-XSD-Annotation), Zustimmung für das Element ausstehend.
+
+### 30.4 oBDS-Satz im Element ersetzt (2026-12-21)
+
+Zustimmung der Maintainer:in für dieses Element (Chat, 2026-12-21: „Ja, ersetzen“).
+
+| Element-ID | Änderungstyp | Quelle | Begründung |
+| --- | --- | --- | --- |
+| `mihub.lung.followup.prophylacticCranialIrradiationStatus.v0.1` | `standard_mappings[oBDS].notes`: Satz aus der XSD-Annotation zur Intention der Strahlentherapie durch eigene Umschreibung mit Fundstelle ersetzt; Eintrag in `provenance.history` (Version 0.1.0 unverändert, keine inhaltliche Änderung) | oBDS 3.1.0, XSD | Zitat-Regel in `CONTRIBUTING.md`; letzte Meldung der Prüfung „Zitat? (Text in YAML/JSON)“ |
+
+`catalog/` neu erzeugt (`mappings.csv`). Damit meldet `check-license-privacy.py` keine Warnung mehr.
+
+## 31 `.mailmap`, Schema-Prüfung, Release-Vorbereitung (2026-12-21)
+
+Auftrag der Maintainer:in (Chat, 2026-12-21). Keine Änderung an Elementen oder am Schema.
+
+| Bereich | Änderungstyp | Datei | Begründung |
+| --- | --- | --- | --- |
+| Autorenangaben | neu: `.mailmap` ordnet die Adresse `noreply@anthropic.com` und die GitHub-noreply-Adresse der Maintainer:in zu; Hinweis in `AI_USAGE.md` §5.1 | `.mailmap`, `AI_USAGE.md` | Wunsch der Maintainer:in; `git shortlog` zählt danach nur Personen. GitHub wertet `.mailmap` nicht aus, der Trailer bleibt sichtbar |
+| Schema | kritische Prüfung des Schemas gegen die 112 Elemente; 12 Befunde mit Vorschlägen (u. a. Konzeptcode und Werte vermischt, `frequency_pattern` und `responsible_role` als Freitext mit mehreren Angaben, Versionshistorie und `issues` ohne Struktur, `license` im Element missverständlich) | `docs/reviews/2026-12-21-schema-pruefung.md` | Auftrag; Umsetzung nur nach Zustimmung, empfohlen als gebündelter Schemasprung nach `v0.2.0-rc.1` |
+| Release | Release-Notes: Verweis auf §30 und die neue Zitatprüfung; Texte zum Einfügen für die GitHub-Release-Seite, die Zenodo-Rechteangaben und die Nacharbeiten nach dem Zurückziehen | `docs/releases/v0.2.0-rc.1.md` | Auftrag; `.zenodo.json` und `CITATION.cff` geprüft (Titel, Autor:innen, Schlagwörter gleich) |
+| Alte Releases | **nicht ausgeführt**: Sperre auf Zenodo und Löschung auf GitHub setzen das neue Release voraus (Reihenfolge in `docs/releases/v0.1-zurueckziehen.md`); das neue Release braucht den Merge von PR #37, `dev` → `main` und den Release-PR (Maintainer:in) | — | Reihenfolge laut Auftrag |

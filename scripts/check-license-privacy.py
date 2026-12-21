@@ -12,6 +12,8 @@ erzeugt wird, und ohne `CHANGELOG.md`):
   FEHLER   fehlender LOINC- oder SNOMED-GPS-Pflichtvermerk in `NOTICE.md` bzw. den Markdown-Sichten
   WARNUNG  Telefonnummern, Initialen-Muster („Kontakt AB“, Dateinamen mit `_ab.xlsx`)
   WARNUNG  lange Passagen in Anführungszeichen in Markdown (mögliches Zitat, von Hand prüfen)
+  WARNUNG  Passagen in Anführungszeichen in YAML/JSON-Texten, z. B. Mapping-Notizen (mögliches
+           Zitat; ausgenommen Anzeigetexte von Codings und `quote` der eigenen Erhebung)
   WARNUNG  SNOMED-CT-Anzeigetext mit deutschen Umlauten (das GPS deckt nur englische Bezeichnungen)
   WARNUNG  ATC-Anzeigetext, der nicht wie ein Name des WHO-Zentrums aussieht (Umlaute, deutsche Endungen)
 
@@ -61,6 +63,13 @@ INITIALS = re.compile(r"Kontakt [A-ZÄÖÜ]{2,3}\b|_[a-z]{2,3}\.(?:xlsx|docx|pdf
 INITIALS_OK = {"Kontakt PS"}  # oBDS-Feld „Kontakt Psychoonkologie/Psychosozial“, keine Person
 LONGQUOTE = re.compile(r"„([^“„]{80,}?)“|»([^«»]{80,}?)«")
 MARKER = re.compile(r"Zitat entfernt|Wortlaut nicht wiedergegeben")
+QUOTED = re.compile(
+    r"(?:^|(?<=[\s(\[:;,–—=]))(?:'(?P<a>[^'\s][^'\n]{38,}?[^'\s])'|\"(?P<b>[^\"\s][^\"\n]{38,}?[^\"\s])\""
+    r"|„(?P<c>[^“„\n]{40,}?)“|‘(?P<d>[^’\n]{40,}?)’|»(?P<e>[^«»\n]{40,}?)«)(?=$|[\s).,;:\]!?–—])")
+# Namen statt Sätze: LOINC-Langnamen mit [Eigenschaft], SNOMED-FSN mit (Semantic Tag)
+NAME_LIKE = re.compile(r"\[[^\]]+\]|\((?:[a-z]+(?:[ /][a-z]+)*)\)$")
+NAME_KEYS = {"quote", "display", "source", "title", "section", "path", "resource", "label",
+             "name", "profile_or_url"}
 KEEP_QUOTE = re.compile(r"(?i)copyright|©|this material contains|this product includes|LOINC|SNOMED CT Global")
 
 
@@ -112,6 +121,43 @@ def strings(obj):
         yield obj
 
 
+def keyed_strings(obj, key=""):
+    """Liefert (schlüssel, text) für jeden Text; `key` ist der letzte Schlüssel davor."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from keyed_strings(v, str(k))
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from keyed_strings(v, key)
+    elif isinstance(obj, str):
+        yield key, obj
+
+
+def display_corpus(files: list[str]) -> set[str]:
+    """Anzeigetexte aller Codings: in Anführungszeichen genannt sind sie Namen, keine Zitate."""
+    out: set[str] = set()
+    for f in files:
+        if f.endswith((".yaml", ".yml", ".json")) and not f.startswith(STRUCT_SKIP):
+            try:
+                t = (ROOT / f).read_text(encoding="utf-8")
+                d = json.loads(t) if f.endswith(".json") else yaml.safe_load(t)
+            except Exception:
+                continue
+            out |= {norm(str(c.get("display"))) for c in walk_codings(d) if c.get("display")}
+    return out
+
+
+def quoted_passages(text: str):
+    """Passagen in Anführungszeichen, die nach Satz und nicht nach Name aussehen."""
+    for m in QUOTED.finditer(text):
+        q = next(g for g in m.groups() if g).strip()
+        if len(q.split()) < 6 or q.count("(") != q.count(")") or "://" in q or "`" in q or "mihub.lung." in q:
+            continue
+        if MARKER.search(q) or KEEP_QUOTE.search(q) or NAME_LIKE.search(q):
+            continue
+        yield q
+
+
 def own_corpus(files: list[str]) -> str:
     """Eigene Texte und Anzeigetexte der Codings: ein Zitat daraus ist kein fremdes Zitat."""
     parts = []
@@ -142,6 +188,7 @@ def main() -> int:
 
     files = tracked()
     corpus = own_corpus(files)
+    displays = display_corpus(files)
     for f in files:
         p = ROOT / f
         if f.endswith(".xlsx"):
@@ -193,6 +240,14 @@ def main() -> int:
             for path, r in walk_refs(doc):
                 if r.get("source") != SURVEY and r.get("quote"):
                     add("FEHLER", f, path, "Zitat aus fremder Quelle", str(r.get("quote")))
+            seen = set()
+            for k, v in ([] if f.startswith(".github/") else keyed_strings(doc)):
+                if k in NAME_KEYS:
+                    continue
+                for q in quoted_passages(v):
+                    if norm(q) not in displays and q not in seen:
+                        seen.add(q)
+                        add("WARNUNG", f, k, "Zitat? (Text in YAML/JSON)", q)
             for c in walk_codings(doc):
                 sys_ = str(c.get("system", "")).lower()
                 disp = str(c.get("display") or "")
