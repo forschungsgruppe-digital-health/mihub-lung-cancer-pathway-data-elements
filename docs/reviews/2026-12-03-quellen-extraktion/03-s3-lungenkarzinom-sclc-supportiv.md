@@ -672,7 +672,7 @@ Die Spalte „Fundstelle“ nennt die erste Quelle; „(+n)“ zeigt weitere Fun
 - **Wertebereich / Einheit:** Maßnahme; Datum, Ort und Dauer des Gesprächs; wesentlicher Inhalt; Aufklärungsbogen (Dokument); Verzicht auf Aufklärung ja/nein
 - **Bezug zum Katalog:** neu
 - **Quellen:**
-  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 7.1 Einleitung, Hintergrundtext (Verweis auf § 630e und § 630f BGB); S. 190. Grad: n/a (Hintergrundtext; gesetzliche Pflicht laut Quelle); Evidenz: n/a. Zitat: »Inhalte, Zeitpunkt und Dauer der Aufklärungsgespräche sind in der Krankenakte zu dokumentieren.« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
+  - S3-LL Lungenkarzinom 5.1 (Juli 2026, AWMF 020-007OL), Kap. 7.1 Einleitung, Hintergrundtext (Verweis auf § 630e und § 630f BGB); S. 190. Grad: n/a (Hintergrundtext; gesetzliche Pflicht laut Quelle); Evidenz: n/a. Zitat: »[Zitat entfernt, siehe Fundstelle]« — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom> (Abruf 2026-12-03)
 - **Standard-Ziele (geprüft):** keine geprüft
 - **Hinweise:** Kein Empfehlungsgrad; die Quelle beruft sich auf das Patientenrechtegesetz. Entspricht für die Früherkennung dem Screening-Entwurf ldctInformedConsent. Die Gesetzesstellen selbst wurden nicht nachgelesen.
 

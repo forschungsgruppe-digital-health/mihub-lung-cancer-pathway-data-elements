@@ -290,7 +290,7 @@ Zwei weitere Wörter sind doppelt belegt:
 - **„palliativ“** meint im Katalog einmal die Therapieintention („palliative Systemtherapie“, Phase `surveillance`) und einmal die Palliativversorgung (Phase `palliative`). Beides kann gleichzeitig laufen.
 - **„Follow-up“**: Die S3-Leitlinie nennt auch den Plan im Stadium IV „Verlaufsplan/Follow-up-Plan“ (Empf. 16.2, zitiert in `elements/surveillance/structuredSurveillancePlan.yaml`). Und im Nachsorge-Modell des Pfad-Repos heißt eine Gruppe „Verlaufsbeobachtung“, obwohl sie Teil der Nachsorge ist.
 
-Die S3-Leitlinie selbst zieht die Grenze sauber, und der Katalog folgt ihr: Empf. 16.1 gilt „nach Abschluss einer multimodalen Therapie (Stadium I–IIIC, OMD)“ mit lokal ablativem Verfahren, Empf. 16.2 „im Verlauf einer systemischen Therapie (Stadium IVA, IVB)“ (Zitate in `structuredFollowUpPlan.yaml` und `structuredSurveillancePlan.yaml`). Diese Grenze steht bisher nirgends in der Doku.
+Die S3-Leitlinie selbst zieht die Grenze sauber, und der Katalog folgt ihr: Empf. 16.1 gilt „[Zitat entfernt, siehe Fundstelle]“ mit lokal ablativem Verfahren, Empf. 16.2 „[Zitat entfernt, siehe Fundstelle]“ (Zitate in `structuredFollowUpPlan.yaml` und `structuredSurveillancePlan.yaml`). Diese Grenze steht bisher nirgends in der Doku.
 
 ### 3.2 Entwurf für `GLOSSARY.md`
 

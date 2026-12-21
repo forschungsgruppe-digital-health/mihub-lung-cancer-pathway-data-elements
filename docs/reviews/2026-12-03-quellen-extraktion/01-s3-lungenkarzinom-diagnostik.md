@@ -184,7 +184,7 @@
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
   - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 4.3, Hintergrund, S. 69. Grad: keine (Hintergrundtext; gesetzliche Pflicht); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - SGB VII, § 202, geltende Fassung laut gesetze-im-internet.de am 2026-12-03: § 202 Anzeigepflicht von Ärzten bei Berufskrankheiten, § 202 Satz 1. Grad: Gesetz; Evidenzlevel: n/a. „Haben Ärzte oder Zahnärzte den begründeten Verdacht, daß bei Versicherten eine Berufskrankheit besteht, haben sie dies dem Unfallversicherungsträger oder der für den medizinischen Arbeitsschutz zuständigen Stelle … unverzüglich anzuzeigen.“ — <https://www.gesetze-im-internet.de/sgb_7/__202.html>, Abruf 2026-12-03
+  - SGB VII, § 202, geltende Fassung laut gesetze-im-internet.de am 2026-12-03: § 202 Anzeigepflicht von Ärzten bei Berufskrankheiten, § 202 Satz 1. Grad: Gesetz; Evidenzlevel: n/a. „[Zitat entfernt, siehe Fundstelle]“ — <https://www.gesetze-im-internet.de/sgb_7/__202.html>, Abruf 2026-12-03
 - **Hinweise:** Die Pflicht steht im Hintergrundtext der Leitlinie, nicht in einer Empfehlung. Die Gegenprüfung hat § 202 SGB VII im Wortlaut gelesen; das Zitat ist wörtlich. Das Gesetz nennt als Empfänger den Unfallversicherungsträger oder die für den medizinischen Arbeitsschutz zuständige Stelle.
 
 ### 4 `familyHistoryOfCancer` — Familienanamnese maligner Erkrankungen
@@ -593,7 +593,7 @@
 - **Standardziele (geprüft):** keine geprüft
 - **Fundstellen:**
   - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 6.3.1, Hintergrund (Strahlenbelastung), S. 121. Grad: keine (Hintergrundtext; gesetzliche Pflicht laut Quelle); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-  - StrlSchG, § 85, geltende Fassung laut gesetze-im-internet.de am 2026-12-03: § 85 Aufzeichnungs-, Aufbewahrungs- und behördliche Mitteilungspflichten von Daten und Bilddokumenten bei der Anwendung am Menschen; Verordnungsermächtigung, § 85 Abs. 1a. Grad: Gesetz; Evidenzlevel: n/a. „Der Strahlenschutzverantwortliche hat dafür zu sorgen, dass eine Überschreitung diagnostischer Referenzwerte sowie die Gründe für diese Überschreitung aufgezeichnet werden.“ — <https://www.gesetze-im-internet.de/strlschg/__85.html>, Abruf 2026-12-03
+  - StrlSchG, § 85, geltende Fassung laut gesetze-im-internet.de am 2026-12-03: § 85 Aufzeichnungs-, Aufbewahrungs- und behördliche Mitteilungspflichten von Daten und Bilddokumenten bei der Anwendung am Menschen; Verordnungsermächtigung, § 85 Abs. 1a. Grad: Gesetz; Evidenzlevel: n/a. „[Zitat entfernt, siehe Fundstelle]“ — <https://www.gesetze-im-internet.de/strlschg/__85.html>, Abruf 2026-12-03
 - **Hinweise:** Die Pflicht trifft den Strahlenschutzverantwortlichen und betrifft die Aufzeichnungen der Radiologie; ob sie in den Pfad-Katalog gehört, ist zu entscheiden. Die Gegenprüfung hat § 85 Abs. 1a StrlSchG im Wortlaut gelesen; die Leitlinie gibt ihn zutreffend wieder. Verwandt: Screening-Entwürfe ctdiVol und ldctAcquisitionParameters (Dosiswerte der Niedrigdosis-CT). Gegenprüfung: „neu“ statt „ergaenzt ctdiVol“, weil ein Dosiswert keine Begründung trägt.
 
 ### 37 `justifyingIndication` — Rechtfertigende Indikation (§ 83 StrlSchG)
@@ -1368,7 +1368,7 @@
 - **Fundstellen:**
   - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 8 (modifiziert 2022; Zähler), S. 507. Grad: EG A (QI-Tabelle); Evidenzlevel: LoE 1b. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
   - S3-LL Lungenkarzinom, 5.1 (Juli 2026, AWMF 020-007OL): Kap. 18, Tab. 45, QI 7 (modifiziert 2022; Referenz-Empfehlung 8.63), S. 507. Grad: EK (QI-Tabelle); Evidenzlevel: n/a. [Wortlaut nicht wiedergegeben, siehe Fundstelle] — <https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom>, Abruf 2026-12-03
-- **Hinweise:** QI 7 zählt jede Radiochemotherapie im Stadium IIIA4/IIIB/IIIC, QI 8 nur die simultane beim SCLC. Der Titel von QI 8 nennt „Limited disease“, das Qualitätsziel „SCLC Stadium IIB-IIIC, ECOG 0/1“.
+- **Hinweise:** QI 7 zählt jede Radiochemotherapie im Stadium IIIA4/IIIB/IIIC, QI 8 nur die simultane beim SCLC. Der Titel von QI 8 nennt „Limited disease“, das Qualitätsziel „[Zitat entfernt, siehe Fundstelle]“.
 
 ### 97 `prophylacticCranialIrradiationStatus` — Prophylaktische Schädelbestrahlung (PCI) — Status
 

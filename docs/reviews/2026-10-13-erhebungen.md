@@ -49,7 +49,7 @@ Mappe `datenelement-erhebung (1)-Amed.xlsx`, Stand 2026-10-13, 38 ausgefüllte Z
 
 ## Nachsorge-WG eines Lungenkrebszentrums
 
-Mappe `datenelement-erhebung_Nachsorge_WG_ak.xlsx`, Stand 2026-07-30, 78 ausgefüllte Zeilen.
+Mappe Erhebungsmappe der Nachsorge-WG, Stand 2026-07-30, 78 ausgefüllte Zeilen.
 
 | Zeile | Bezeichnung DE | Kategorie (optional) | Versorgungsphase | Datentyp | Häufigkeit | Wann erfasst Trigger | Erhebungsfrequenz | Verantwortliche Rolle | Leitlinien-Quelle | Kapitel/Empfehlung/Tabelle | Anmerkungen/Beziehungen |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

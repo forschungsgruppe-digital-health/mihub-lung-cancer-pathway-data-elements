@@ -17,7 +17,7 @@ Geprüfte Repo-Artefakte: `catalog/data-dictionary.csv` (51 Elemente), `docs/pha
 | **Leitlinienreport 5.0** (PDF, 199 S., 2026-06-15) | **heruntergeladen** | belegt Konsultationsphase 03.04.–02.05.2026 der „Konsultationsfassung Version 5.01" |
 | AWMF-Register-Asset `020-007OLl_…_2026-07.pdf` | **online verifiziert** (HTTP 200, 10,3 MB, 691 S., identischer PDF-Zeitstempel 2026-07-17, Titelseite „Version 5.1 - Juli 2026") | Kurzversion-/Report-/Patientenleitlinien-Assets mit Suffix `2026-07` nicht vorhanden (HTTP 500) |
 | AWMF-Register-Detailseite (SPA) | **UNSICHER** | rendert ohne JavaScript nur die Hülle; Register-Metadaten (Status, „gültig bis") nicht auslesbar. Die Langversion selbst nennt Gültigkeit „maximal 5 Jahre (Mai 2031)" |
-| Konsultationsfassung **5.01** (04/2026) | **nicht mehr online — UNSICHER** | Aussagen über 5.01 nur indirekt (Leitlinienreport 5.0: Konsultation ergab „redaktionelle Korrekturen, keine erneute Abstimmung nötig") und über die Repo-Zitate in `audit-log.md` §8 |
+| Konsultationsfassung **5.01** (04/2026) | **nicht mehr online — UNSICHER** | Aussagen über 5.01 nur indirekt (Leitlinienreport 5.0: Konsultation ergab „[Zitat entfernt, siehe Fundstelle]“) und über die Repo-Zitate in `audit-log.md` §8 |
 | Deutsches Ärzteblatt 22.06.2026 „S3-Leitlinie zum Lungenkarzinom aktualisiert" | online verifiziert | Sekundärbestätigung der Veröffentlichung (DGP + DKG, 29 weitere Organisationen); nennt keine Versionsnummer |
 | Repo-Zitate (`audit-log.md` §2) zu Empf. 16.1/16.4/16.5/16.7/16.8 und 16.3 | **gegen 5.1 gegengeprüft** | Wortlaut stimmt überein; **die Grad-Annotationen „B, geprüft 2025" stimmen nicht** (s. § 1.4) |
 
@@ -27,8 +27,8 @@ Alle Zitate in § 2 stammen aus der Textextraktion der Langversion 5.1 (Juli 202
 
 ### 1.1 Aktuelle Version (Oktober 2026)
 
-- **Aktuell publiziert: Langversion 5.1 – Juli 2026** (final, keine Konsultationsfassung). Offizielle Zitierweise (Kap. 1.5): „Leitlinienprogramm Onkologie (Deutsche Krebsgesellschaft, Deutsche Krebshilfe, AWMF): Prävention, Diagnostik, Therapie und Nachsorge des Lungenkarzinoms, Langversion 5.1, 2026, AWMF-Registernummer: 020-007OL, https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom/".
-- Gültigkeit (Kap. 2.1.3): „bis zur nächsten Aktualisierung gültig, maximal jedoch 5 Jahre (Mai 2031)"; Living Guideline mit jährlicher Überprüfung.
+- **Aktuell publiziert: Langversion 5.1 – Juli 2026** (final, keine Konsultationsfassung). Offizielle Zitierweise (Kap. 1.5): „[Zitat entfernt, siehe Fundstelle]“.
+- Gültigkeit (Kap. 2.1.3): „[Zitat entfernt, siehe Fundstelle]“; Living Guideline mit jährlicher Überprüfung.
 - Federführung: DGP + DKG; Methodik: Oxford 2009 (Altbestand), Oxford 2011 und seit 2025 bevorzugt GRADE (Tab. 4); Empfehlungsgrade A/B/0 (Tab. 5), EK ohne Buchstaben (Kap. 2.2.4).
 - Zusatzdokumente zur Version 5: Leitlinienreport 5.0 (Juni 2026), Evidenzbericht AMNOG, 2 Methodenberichte. **Keine Kurzversion** zur Version 5 auffindbar (Kap. 1.9 kündigt sie an; letzte publizierte Kurzversion ist 2.2 vom Juli 2023) — UNSICHER, ob sie unter anderem Datum existiert.
 
@@ -36,8 +36,8 @@ Alle Zitate in § 2 stammen aus der Textextraktion der Langversion 5.1 (Juli 202
 
 | Schritt | Datum | Beleg |
 | --- | --- | --- |
-| Konsultationsfassung **5.01** | 04/2026, Kommentierung 03.04.–02.05.2026 | Leitlinienreport 5.0 Kap. 7 („Konsultationsfassungen … innerhalb von 4 Wochen (03.04.2026 – 02.05.2026) … kommentiert"; Kommentartabelle verweist mehrfach auf „Konsultationsfassung Version 5.01") |
-| Bearbeitung der Kommentare | Mai 2026 | Leitlinienreport 5.0 Tab. Prozess: „redaktionelle Korrekturen — keine erneute Abstimmung nötig" |
+| Konsultationsfassung **5.01** | 04/2026, Kommentierung 03.04.–02.05.2026 | Leitlinienreport 5.0 Kap. 7 („[Zitat entfernt, siehe Fundstelle]“; Kommentartabelle verweist mehrfach auf „Konsultationsfassung Version 5.01") |
+| Bearbeitung der Kommentare | Mai 2026 | Leitlinienreport 5.0 Tab. Prozess: „[Zitat entfernt, siehe Fundstelle]“ |
 | **Finale Langversion 5.0** | Juni 2026 (PDF 29.06.2026; Dateiname `…_5.0_16.062026.pdf`) | Archiv der LL-Programm-Seite; Ärzteblatt 22.06.2026 |
 | **Langversion 5.1** | Juli 2026 (PDF 17.07.2026) | Download-Box LL-Programm; AWMF-Asset `…_2026-07.pdf`. Kap. 1.6 „Versionsänderungen — Version 5.1 – Juli 2026: Änderungen zum Medikament Lurbinectedin bezüglich EU-Zulassung; Änderungen zum Medikament Tarlatamab bezüglich EU-Zulassung; Korrektur veralteter URL's" |
 
@@ -49,13 +49,13 @@ Da 5.01 nicht mehr abrufbar ist, wird der Wandel über (a) Tab. 48 „Übersicht
 
 1. **Kap. 16 Nachsorge/Verlauf/Follow-Up: inhaltlich unverändert seit v4.0.** Tab. 48 enthält **keine** Zeile zu 15.x oder 16.x. Alle neun Empfehlungen tragen in 5.x den Stempel „geprüft 2026" (v4.0: „geprüft 2025", 16.9 „modifiziert 2025"). Wortlaut identisch (gegengeprüft).
 2. **Evidenzlevel-Notation in Kap. 16 geändert** (einzige Abweichung zu v4.0): 16.3 „2b" → „**3**", 16.5 „1a" → „**2**", 16.6 „1a" → „**2**". Lesart: Umstellung von Oxford-2009-Buchstaben auf die Oxford-2011-Ziffernskala (Tab. 4 „1-5 (Oxford 2011)") — die Leitlinie erläutert die Umstellung für Kap. 16 nicht explizit → Interpretation **UNSICHER**, die Werte selbst sind verifiziert.
-3. **Tabellen-Umnummerierung:** die Nachsorge-Indikationstabelle ist in v4.0 „Tabelle 42", in 5.0/5.1 „**Tabelle 44**: Indikationen zu diagnostischen Maßnahmen in der Nachsorge des Lungenkarzinoms" (S. 499). „Tabelle 42" bezeichnet in 5.x „Dimensionen und Outcomes von Atemnot und ihre Erfassungsinstrumente" (Kap. 14). Tab. 48 bleibt die Änderungsübersicht (in v4.0 war das Tab. 46). Inhalt der Tabelle unverändert.
-4. **Kap. 15 Rehabilitation: „Kapitel derzeit wegen laufender Überarbeitung ausgesetzt"** (Überschrift); Empf. 15.1–15.5 tragen den Stempel „**ausgesetzt 2026**" (Altgraduierung 2010: B/B/C/D/D).
+3. **Tabellen-Umnummerierung:** die Nachsorge-Indikationstabelle ist in v4.0 „Tabelle 42"[Zitat entfernt, siehe Fundstelle]" (S. 499). „Tabelle 42"[Zitat entfernt, siehe Fundstelle]" (Kap. 14). Tab. 48 bleibt die Änderungsübersicht (in v4.0 war das Tab. 46). Inhalt der Tabelle unverändert.
+4. **Kap. 15 Rehabilitation: „[Zitat entfernt, siehe Fundstelle]“** (Überschrift); Empf. 15.1–15.5 tragen den Stempel „**ausgesetzt 2026**" (Altgraduierung 2010: B/B/C/D/D).
 5. **Kap. 4.2 Tabakrauchen komplett überarbeitet:** 4.1–4.4 „modifiziert 2026", 4.5 „neu 2026"; alle Grad **A, Evidenzlevel 1**. Inhalte: E-Zigarette + Passivrauch (4.1), regelmäßige Erfassung/Dokumentation des Konsums von Tabak-/E-Zigaretten „sowie verwandter Produkte" (4.2), ABC-Schema + Vermittlung (Kurse, Telefonberatung, DiGA) (4.3), Pharmakotherapie für alle Rauchenden (4.4), Screening-Opt-out (4.5). Die Repo-Beschreibung in `methodology.md` Z. 233 trifft für 5.1 zu.
 6. **Weitere 2026-Änderungen mit Nachsorge-Bezug:** Empf. 3.1 (EK, modifiziert 2026: Risikofaktoren inkl. Familienanamnese „sollen" erfragt werden); Statement 8.6 (EK, modifiziert 2026: standardisiertes Symptomassessment regelmäßig + frühzeitige Palliativberatung); Empf. 8.77 (EK, geprüft 2026: Reha, Psychoonkologie, Sozialberatung, Selbsthilfe, frühe palliative Therapie ansprechen); Kap. 7 „Aktualisierung Kommunikation" (Empf. 7.1–7.10, alle „geprüft 2026").
 7. **Empfehlungsnummern in Kap. 16 haben sich in v5 NICHT verschoben** (die in `audit-log.md` §8 erwähnte Verschiebung 8.11→8.10 betrifft Kap. 8).
 
-### 1.4 Befund zur Repo-Annotation „Empfehlungen 16.1–16.9 Aufwertung EK→B (2025)"
+### 1.4 Befund zur Repo-Annotation „[Zitat entfernt, siehe Fundstelle]“
 
 `audit-log.md` §8 (Analyzer-Lauf 2026-05-05) hat für 16.1, 16.4, 16.7, 16.8, 16.9 eine „Aufwertung EK → B" in 5.01 angenommen und `recommendation_grade` in 7 Elementen auf B gesetzt. Befund:
 
@@ -70,15 +70,15 @@ Da 5.01 nicht mehr abrufbar ist, wird der Wandel über (a) Tab. 48 „Übersicht
 
 | Nr. | Typ · Status | Wortlaut (Kurzzitat) | Grad | Evidenzlevel (5.1 / v4.0) | Population | Konsens |
 | --- | --- | --- | --- | --- | --- | --- |
-| 16.1 | Konsensbasierte Empf. · geprüft 2026 | „Nach Abschluss einer multimodalen Therapie (Stadium I-IIIC, OMD), die ein lokal ablatives Verfahren (OP, RTx, CTx/RTx) beinhaltet, sollte für jeden Patienten ein strukturierter Nachsorgeplan erstellt werden. Der strukturierte Nachsorgeplan sollte geeignet sein, Rezidive, Zweitkarzinome, Komplikationen und Toxizitäten der Therapie und den Bedarf an Psychoonkologie und Sozialberatung zu erkennen" | EK | — | kurativ/lokal-ablativ behandelt, Stadium I–IIIC + OMD | starker Konsens |
-| 16.2 | Konsensbasierte Empf. · geprüft 2026 | „Im Verlauf einer systemischen Therapie (Stadium IVA, IVB) sollte für jeden Patienten ein strukturierter Verlaufsplan/Follow-up-Plan erstellt werden … geeignet sein, Progression/Rezidive, Zweitkarzinome, Komplikationen und Toxizitäten der Therapie und den Bedarf an Psychoonkologie, Palliativmedizin und Sozialberatung zu erkennen." | EK | — | Stadium IVA/IVB unter Systemtherapie | starker Konsens |
-| 16.3 | Evidenzbasierte Empf. · geprüft 2026 | „Patienten mit Lungenkarzinom sollten nachhaltig motiviert werden, mit dem Tabakrauchen aufzuhören. Zur Unterstützung sollten die Patienten wirksame Hilfen zur Raucherentwöhnung erhalten." | **B** | **3** / 2b | alle Patienten mit Lungenkarzinom | starker Konsens |
-| 16.4 | Konsensbasierte Empf. · geprüft 2026 | „Bei Patienten nach ablativer lokaler Therapie (Operation im Stadium I-II und III, Strahlentherapie/Strahlenchemotherapie im Stadium I und II) sollten die posttherapeutischen Komplikationen … erfasst und behandelt werden. Typischerweise erfolgt dies im Rahmen einer Vorstellung innerhalb von 8 Wochen nach Abschluss der lokalen Therapie." | EK | — | nach OP (I–III) bzw. RT/RCT (I–II) | starker Konsens |
-| 16.5 | Evidenzbasierte Empf. · geprüft 2026 | „Bei Patienten mit NSCLC im Stadium III nach ablativer lokaler Therapie (Strahlentherapie/Strahlenchemotherapie) sollten die posttherapeutischen Komplikationen … erfasst und behandelt werden. Die erste klinische Vorstellung nach Abschluss der Strahlentherapie soll innerhalb von 8 Wochen erfolgen." | **A/B** | **2** / 1a | NSCLC Stadium III nach RT/RCT | Konsens |
-| 16.6 | Evidenzbasierte Empf. · geprüft 2026 | „Nach lokal ablativer Therapie des NSCLC im Stadium III soll zum Ausschluss einer Progression ein CT-Thorax durchgeführt werden (zwecks Beginn des Einsatzes von Durvalumab)." | **A** | **2** / 1a | NSCLC Stadium III (vor Durvalumab-Konsolidierung) | starker Konsens |
-| 16.7 | Konsensbasierte Empf. · geprüft 2026 | „Nach abgeschlossener multimodaler Therapie (inklusive OP oder CTx/RTx) sollten die Patienten in den ersten 2 Jahren vierteljährlich (alle 3 Monate), ab dem 3. Jahr halbjährlich untersucht und nach 5 Jahren in ein Screeningprogramm eingeschlossen werden. Diese Intervalle beginnen mit der Erstvorstellung innerhalb von 8 Wochen nach Abschluss der Therapie. Bei diesen Nachsorgeterminen sind eine dezidierte Anamnese, eine körperliche Untersuchung und geeignete bildgebende Verfahren (Röntgen Thorax, Sonografie Abdomen oder CT-Untersuchungen) durchzuführen." | EK | — | nach multimodaler Therapie (kurativ) | starker Konsens |
-| 16.8 | Konsensbasierte Empf. · geprüft 2026 | „Bei Hochrisikopatienten (z.B. EGF-R+, ALK+, ROS-1+, Adenokarzinome mit Stadium III) sollte, nach Maßgabe des interdisziplinären Behandlungsteams, regelmäßig ein Schädel-MRT durchgeführt werden." | EK | — | Hochrisiko (EGFR/ALK/ROS1, Adeno Stadium III) | starker Konsens |
-| 16.9 | Konsensbasierte Empf. · geprüft 2026 (v4.0: modifiziert 2025) | „Unter einer Systemtherapie im Stadium IVA/B sollten Ansprechen, Nebenwirkungen und Beschwerdebild einen Monat nach Abschluss der Behandlung durch das den Patienten betreuende Team evaluiert werden. Als Basis sind dabei Anamnese, körperliche Untersuchung, CT-Thorax/Abdomen/Becken und je nach Beschwerdebild geeignete bildgebende Verfahren (MRT Schädel bei Verdacht auf Hirnmetastasen) durchzuführen. Danach sollten festgelegte Wiedervorstellungen bei laufender Erhaltungstherapie (NSCLC, SCLC) mindestens alle 3-6 Wochen erfolgen. Bei Patienten unter laufender Systemtherapie sind CT Kontrollen im Verlaufsintervall von 6 bis 9 Wochen sinnvoll." | EK | — | Stadium IVA/B unter Systemtherapie (NSCLC, SCLC) | starker Konsens |
+| 16.1 | Konsensbasierte Empf. · geprüft 2026 | „[Zitat entfernt, siehe Fundstelle]“ | EK | — | kurativ/lokal-ablativ behandelt, Stadium I–IIIC + OMD | starker Konsens |
+| 16.2 | Konsensbasierte Empf. · geprüft 2026 | „[Zitat entfernt, siehe Fundstelle]“ | EK | — | Stadium IVA/IVB unter Systemtherapie | starker Konsens |
+| 16.3 | Evidenzbasierte Empf. · geprüft 2026 | „[Zitat entfernt, siehe Fundstelle]“ | **B** | **3** / 2b | alle Patienten mit Lungenkarzinom | starker Konsens |
+| 16.4 | Konsensbasierte Empf. · geprüft 2026 | „[Zitat entfernt, siehe Fundstelle]“ | EK | — | nach OP (I–III) bzw. RT/RCT (I–II) | starker Konsens |
+| 16.5 | Evidenzbasierte Empf. · geprüft 2026 | „[Zitat entfernt, siehe Fundstelle]“ | **A/B** | **2** / 1a | NSCLC Stadium III nach RT/RCT | Konsens |
+| 16.6 | Evidenzbasierte Empf. · geprüft 2026 | „[Zitat entfernt, siehe Fundstelle]“ | **A** | **2** / 1a | NSCLC Stadium III (vor Durvalumab-Konsolidierung) | starker Konsens |
+| 16.7 | Konsensbasierte Empf. · geprüft 2026 | „[Zitat entfernt, siehe Fundstelle]“ | EK | — | nach multimodaler Therapie (kurativ) | starker Konsens |
+| 16.8 | Konsensbasierte Empf. · geprüft 2026 | „[Zitat entfernt, siehe Fundstelle]“ | EK | — | Hochrisiko (EGFR/ALK/ROS1, Adeno Stadium III) | starker Konsens |
+| 16.9 | Konsensbasierte Empf. · geprüft 2026 (v4.0: modifiziert 2025) | „[Zitat entfernt, siehe Fundstelle]“ | EK | — | Stadium IVA/B unter Systemtherapie (NSCLC, SCLC) | starker Konsens |
 
 ### 2.2 Statements und tragende Hintergrundaussagen in Kap. 16
 
@@ -88,13 +88,13 @@ Kap. 16 enthält **keine formalen Statements** (nur Empfehlungen). Nachsorge-rel
 | --- | --- | --- |
 | 16.1 Nr. 1 (S. 491) | Ziel der Nachsorge kurativ Behandelter: frühzeitige Diagnose von Rezidiv-/Zweittumoren zur Erhaltung der Heilungschance; Rezidiv-/Fernmetastasenraten nach Stadium (IA LR 10 %/FM 15 % … III LR 15 %/FM 60 %); Rezidivrisiko in den ersten 2 Jahren am höchsten, Zweitkarzinome nehmen mit Abstand zur OP zu | 2b / 1a / 1b |
 | 16.1 Nr. 2 (S. 491 f.) | Stadium IV: Begriff „Follow-up/Verlaufsbeobachtung" statt Nachsorge; real-world-Ergebnisse signifikant ungünstiger als in Studien mit festen Bildgebungskontrollen („Formal: Evidencegrad IIa") | IIa |
-| 16.3 (S. 493) | Nachsorge umfasst Erfassung posttherapeutischer Komplikationen (Post-Pneumonektomiesyndrom, Strahlenfibrose, **immun-bezogene Komplikationen**), Nachsorgeintervall, Kosten-Nutzen, Untersuchungsintensität; „Survivorship-Analysen … bisher extrem selten … dringend zu fordern" | — |
+| 16.3 (S. 493) | Nachsorge umfasst Erfassung posttherapeutischer Komplikationen (Post-Pneumonektomiesyndrom, Strahlenfibrose, **immun-bezogene Komplikationen**), Nachsorgeintervall, Kosten-Nutzen, Untersuchungsintensität; „[Zitat entfernt, siehe Fundstelle]“ | — |
 | 16.3.1 (S. 493) | Komplikationen nach OP (Schmerz, Infektion, Lungenfunktionsverlust) und RT (Ösophagitis, Pneumonitis, Haut, Herz, Rückenmark) | 1b |
 | 16.3.2 (S. 494) | Fester Zeitplan vs. symptomorientiert kontrovers; IFCT-Studie: nach 4–5 Jahren signifikant mehr Zweittumoren entdeckt; LDCT-Screening-Daten (NLST, NELSON) übertragbar | 2b / 1a |
 | 16.3.3 (S. 494 f.) | Röntgen-Thorax „nicht die relevante Untersuchung"; LDCT im randomisierten Vergleich effektiv; keine deutschen Kosten-Nutzen-Analysen | 2b |
-| 16.3.4 (S. 495 f.) | Intensive Nachsorge (Labor, Rö-Thorax, jährliche Bronchoskopie + CT) ohne Überlebensvorteil (Virgo); **Tumormarker in der Nachsorge nicht empfohlen** (1a); **Hirnmetastasen-Screening ohne Risikoindikation nicht empfohlen**; ED-SCLC bei Watch-and-Wait statt PCI: „MUSS … ein MRT Schädel alle drei Monate durchgeführt werden"; NSCLC IV mit EGFR/ALK/ROS1: hohes kumulatives Hirnmetastasenrisiko | 2b / 1a |
+| 16.3.4 (S. 495 f.) | Intensive Nachsorge (Labor, Rö-Thorax, jährliche Bronchoskopie + CT) ohne Überlebensvorteil (Virgo); **Tumormarker in der Nachsorge nicht empfohlen** (1a); **Hirnmetastasen-Screening ohne Risikoindikation nicht empfohlen**; ED-SCLC bei Watch-and-Wait statt PCI: „[Zitat entfernt, siehe Fundstelle]“; NSCLC IV mit EGFR/ALK/ROS1: hohes kumulatives Hirnmetastasenrisiko | 2b / 1a |
 | 16.4 (S. 498) | Stadium IV: Standard Chemoimmuntherapie 4–5 Zyklen + Erhaltung; in Studien CT-Thorax und CT Abdomen/Becken alle 6–9 Wochen — in der Praxis „so eng wie möglich adaptieren" | — |
-| 16.5 (S. 500) | Pflege-geleitetes Follow-up (Moore): gleiche OS/Kosten, bessere Zufriedenheit, weniger Arztkontakte/Bildgebung — „eher als supportiv und nicht als alternativ" | RCT |
+| 16.5 (S. 500) | Pflege-geleitetes Follow-up (Moore): gleiche OS/Kosten, bessere Zufriedenheit, weniger Arztkontakte/Bildgebung — „[Zitat entfernt, siehe Fundstelle]“ | RCT |
 | 16.6 (S. 500) | Forschungsbedarf: a) Integration LDCT nach 3–4 Jahren, b) Intervalle in den ersten 3 Jahren, c) Kosteneffektivität inkl. Langzeittoxizität unter Checkpoint-Inhibitoren, d) **Lebensqualität bei verschiedenen Nachsorgestrategien**, e) Vereinfachung des Follow-up im Stadium IV | — |
 
 ### 2.3 Tabelle 44 (= Tab. 42 in v4.0 / 5.01): Indikationen zu diagnostischen Maßnahmen in der Nachsorge
@@ -128,15 +128,15 @@ Kap. 16 enthält **keine formalen Statements** (nur Empfehlungen). Nachsorge-rel
 
 | Nr. | Status | Wortlaut (Kurzzitat) | Grad | LoE | Population |
 | --- | --- | --- | --- | --- | --- |
-| 4.1 | modifiziert 2026 | „Aktives Tabakrauchen, das Rauchen der E-Zigarette und eine Passivrauchexposition sollen konsequent vermieden werden." | A | 1 | allgemein |
-| 4.2 | modifiziert 2026 | „Bei Patienten mit Lungenkarzinom soll der Konsum von Tabak- und E-Zigaretten sowie verwandter Produkte regelmäßig erfragt und dokumentiert werden." | A | 1 | Patienten mit Lungenkarzinom |
-| 4.3 | modifiziert 2026 | „Rauchende Patienten mit Lungenkarzinom sollen strukturiert (z.B. nach ABC-Schema) beraten und an ein professionelles Angebot zur Tabakentwöhnung vermittelt werden (z.B. Tabakentwöhnungskurse, Telefonberatung oder DiGA)." | A | 1 | rauchende Patienten |
-| 4.4 | modifiziert 2026 | „Allen rauchenden Patienten mit Lungenkarzinom soll eine pharmakologische Therapie (z.B. eine Nikotinersatztherapie oder Vareniclin) angeboten werden." | A | 1 | rauchende Patienten |
-| 4.5 | neu 2026 | „Rauchenden, die sich einem Lungenkarzinom-Screening unterziehen, soll eine Tabakentwöhnung mit Beratung (z.B. ABC-Ansatz) und pharmakologischer Unterstützung angeboten werden (opt out Ansatz)." | A | 1 | Screening-Teilnehmende (Phase `screening`, nicht Nachsorge) |
+| 4.1 | modifiziert 2026 | „[Zitat entfernt, siehe Fundstelle]“ | A | 1 | allgemein |
+| 4.2 | modifiziert 2026 | „[Zitat entfernt, siehe Fundstelle]“ | A | 1 | Patienten mit Lungenkarzinom |
+| 4.3 | modifiziert 2026 | „[Zitat entfernt, siehe Fundstelle]“ | A | 1 | rauchende Patienten |
+| 4.4 | modifiziert 2026 | „[Zitat entfernt, siehe Fundstelle]“ | A | 1 | rauchende Patienten |
+| 4.5 | neu 2026 | „[Zitat entfernt, siehe Fundstelle]“ | A | 1 | Screening-Teilnehmende (Phase `screening`, nicht Nachsorge) |
 
-Hintergrund 4.2.1: ABC = Ask (Rauchstatus erfragen + dokumentieren) – Brief Advice – Cessation Support; Befragung „im Sinne eines opt-out-Ansatzes – vor allem bei Erstkontakt, aber auch wiederholt im Verlauf"; E-Zigarette „weder zur Tabakentwöhnung noch … Harm Reduction empfohlen"; G-BA-Erstattung NET/Vareniclin seit 20.08.2025 (Fagerström ≥ 6 bzw. tabakassoziierte chronische Lungen-/Herzerkrankung; 3 Monate, Wiederholung erst nach 3 Jahren); Cytisin in Deutschland nicht vertrieben. Ergänzend Empf. 3.1 (EK, modifiziert 2026): Risikofaktoren (Rauchen, berufliche Noxen, Familienanamnese) „sollen" erfragt werden.
+Hintergrund 4.2.1: ABC = Ask (Rauchstatus erfragen + dokumentieren) – Brief Advice – Cessation Support; Befragung „[Zitat entfernt, siehe Fundstelle]“; E-Zigarette „[Zitat entfernt, siehe Fundstelle]“; G-BA-Erstattung NET/Vareniclin seit 20.08.2025 (Fagerström ≥ 6 bzw. tabakassoziierte chronische Lungen-/Herzerkrankung; 3 Monate, Wiederholung erst nach 3 Jahren); Cytisin in Deutschland nicht vertrieben. Ergänzend Empf. 3.1 (EK, modifiziert 2026): Risikofaktoren (Rauchen, berufliche Noxen, Familienanamnese) „sollen" erfragt werden.
 
-### 2.5 Kap. 15 Rehabilitation — „Kapitel derzeit wegen laufender Überarbeitung ausgesetzt" (S. 487–490)
+### 2.5 Kap. 15 Rehabilitation — „[Zitat entfernt, siehe Fundstelle]“ (S. 487–490)
 
 | Nr. | Status | Kernaussage | Grad (Altschema 2010) | LoE |
 | --- | --- | --- | --- | --- |
@@ -146,13 +146,13 @@ Hintergrund 4.2.1: ABC = Ask (Rauchstatus erfragen + dokumentieren) – Brief Ad
 | 15.4 | ausgesetzt 2026 | Ambulante Reha nur bei vergleichbaren Anforderungen; pneumologische Fachkompetenz; Primärbehandler bei Klinikauswahl beteiligen | D | — |
 | 15.5 | ausgesetzt 2026 | Operierte und Patienten nach eingreifender Therapie (RCT) mit ausgeprägten Folgestörungen sollten in Bezug auf Kontextfaktoren (berufliche Situation, häusliche Versorgung, Freizeit) einer Reha zugeführt werden | D | — |
 
-Nachsorge-relevante Reha-Bausteine (Kapiteltext): sozialmedizinische Beurteilung, strukturierte Raucherentwöhnung, „Initiierung von Nachsorgemaßnahmen (u.a. ambulante Lungensportgruppen, Fortführung der Raucherentwöhnung)", Anregung berufsfördernder Leistungen. Ferner Empf. 8.77 (EK, geprüft 2026): „Neben der medizinischen Behandlung sollten die Möglichkeiten zur Rehabilitation, psychoonkologischen Unterstützung, Sozialberatung bzw. Unterstützung durch Selbsthilfegruppen und der frühen palliativen Therapie angesprochen werden." Kap. 7.3.2 (Hintergrund): Nachsorge- und Reha-Möglichkeiten „sollen ebenfalls angesprochen werden … Bei Bedarf sind entsprechende Kontakte zu vermitteln."
+Nachsorge-relevante Reha-Bausteine (Kapiteltext): sozialmedizinische Beurteilung, strukturierte Raucherentwöhnung, „[Zitat entfernt, siehe Fundstelle]“[Zitat entfernt, siehe Fundstelle]" Kap. 7.3.2 (Hintergrund): Nachsorge- und Reha-Möglichkeiten „sollen ebenfalls angesprochen werden … Bei Bedarf sind entsprechende Kontakte zu vermitteln."
 
 ### 2.6 Psychoonkologie/Distress, Sozialberatung, Survivorship/Übergabe an Hausärzt:innen
 
-- **Kap. 11 Psychoonkologische Versorgung (S. 469 f.)**: reiner Verweis auf die S3-LL Psychoonkologie (Themen u.a. „Diagnostik → Screening", „Sektorenübergreifende Koordination der psychoonkologischen Versorgung"). Das Wort „Distress" kommt in der Lungenkarzinom-LL nicht vor; **kein eigenes Screening-Instrument empfohlen**. Operativer Anker: Empf. 16.1/16.2 („Bedarf an Psychoonkologie [, Palliativmedizin] und Sozialberatung zu erkennen"), 8.77 (EK), Statement 8.6 (EK, modifiziert 2026: standardisiertes Symptomassessment regelmäßig), Empf. 7.7/7.8 (A: Advance Care Planning bei nicht heilbarer Erkrankung).
+- **Kap. 11 Psychoonkologische Versorgung (S. 469 f.)**: reiner Verweis auf die S3-LL Psychoonkologie (Themen u.a. „Diagnostik → Screening", „Sektorenübergreifende Koordination der psychoonkologischen Versorgung"). Das Wort „Distress"[Zitat entfernt, siehe Fundstelle]"), 8.77 (EK), Statement 8.6 (EK, modifiziert 2026: standardisiertes Symptomassessment regelmäßig), Empf. 7.7/7.8 (A: Advance Care Planning bei nicht heilbarer Erkrankung).
 - **Kap. 12 Supportive Behandlung (S. 471)**: Verweis auf S3-LL Supportive Therapie; Themenliste ohne Impfungen.
-- **Survivorship / Übergabe an die Hausarztpraxis: keine Empfehlung.** „Survivorship" nur als Forschungsdesiderat (16.3, 16.3.1); „Hausarzt" nur in Früherkennung/Diagnoseverzögerung (Kap. 5/6). Kein Survivorship Care Plan, kein Abschlussbericht, kein Medikations-/Impfplan, keine AU-Regelung (Begriff „Arbeitsunfähig" nur in der Karnofsky-Tabelle Kap. 6.2). Kontext aus v4.0 Tab. 46: die bis v3 in Empf. 16.1 enthaltene Formulierung „In diesen Nachsorgeplan sollten alle im stationären und ambulanten Sektor Verantwortlichen eingebunden sein" wurde 2024 gestrichen — die sektorenübergreifende Komponente ist seitdem nicht mehr Gegenstand einer Empfehlung.
+- **Survivorship / Übergabe an die Hausarztpraxis: keine Empfehlung.** „Survivorship" nur als Forschungsdesiderat (16.3, 16.3.1); „Hausarzt" nur in Früherkennung/Diagnoseverzögerung (Kap. 5/6). Kein Survivorship Care Plan, kein Abschlussbericht, kein Medikations-/Impfplan, keine AU-Regelung (Begriff „Arbeitsunfähig" nur in der Karnofsky-Tabelle Kap. 6.2). Kontext aus v4.0 Tab. 46: die bis v3 in Empf. 16.1 enthaltene Formulierung „[Zitat entfernt, siehe Fundstelle]“ wurde 2024 gestrichen — die sektorenübergreifende Komponente ist seitdem nicht mehr Gegenstand einer Empfehlung.
 
 ### 2.7 Qualitätsindikatoren (Kap. 18, Tab. 45)
 
@@ -223,7 +223,7 @@ Finales Set 15 QI (QI 4 unbesetzt): **kein QI zu Nachsorge, Tabakentwöhnung ode
 | `immuneRelatedAdverseEvent` | Kap. 16.3.1 (immun-bezogene Komplikationen) · EK · 1b | Kap. 16.3 (Einleitung) / 16.3.1 · EK · n/a (UNSICHER) |
 | `brainMriFinding`, `adverseEventCtcae`, `adverseEventCtcaeGrade`, `ecogPerformanceStatusSurveillance`, `systemicTherapyRegimen`, `psychoOncologyReferral`, `brainMriUnderTherapy`, `therapyLineNumber`, `qolEortcQlqC30` | Grad/Sektion stimmen | nur Versions-String (§ 6) |
 
-Dokumente: `README.md` Z. 233 („Empfehlungen 16.1–16.9 Aufwertung EK→B", „Tab. 42, Tab. 48"), `docs/methodology.md` Z. 215/233 (dto.), `GLOSSARY.md` Z. 182–185 („Empf. 16.7 (B)"), Z. 22–118 („v5.01") → anpassen (§ 6).
+Dokumente: `README.md` Z. 233 („[Zitat entfernt, siehe Fundstelle]“, „Tab. 42, Tab. 48"), `docs/methodology.md` Z. 215/233 (dto.), `GLOSSARY.md` Z. 182–185 („Empf. 16.7 (B)"), Z. 22–118 („v5.01") → anpassen (§ 6).
 
 ## 4 Vorgeschlagene neue oder zu ändernde Datenelemente
 
@@ -277,7 +277,7 @@ Konventionen wie im Katalog (`frequency_pattern`-Vokabular, Rollen). `version` i
 
 ### 4.3 Dokumentationsänderungen (ohne Elementbezug)
 
-`README.md` Z. 233, `docs/methodology.md` Z. 215/233: Versionsstring, Streichung „Aufwertung EK→B", „Tab. 42" → „Tab. 44", Hinweis „Kap. 15 ausgesetzt 2026". `GLOSSARY.md`: „v5.01" → „v5.1" (17 Stellen), Z. 182–185 „Empf. 16.7 (B)" → „(EK)". `docs/audit-log.md`: neuer Abschnitt (z.B. §14) als Erratum zu §8 (Grad-Rückkorrektur, Versionsablösung), §13 Limitationen um „Konsultationsfassungen sind nach Finalisierung nicht mehr abrufbar" ergänzen. `derived/fhir-logical-model/` und `catalog/*` nach dem Validator-Lauf regenerieren.
+`README.md` Z. 233, `docs/methodology.md` Z. 215/233: Versionsstring, Streichung „Aufwertung EK→B", „Tab. 42" → „Tab. 44", Hinweis „Kap. 15 ausgesetzt 2026". `GLOSSARY.md`: „v5.01" → „v5.1" (17 Stellen), Z. 182–185 „Empf. 16.7 (B)" → „(EK)". `docs/audit-log.md`: neuer Abschnitt (z.B. §14) als Erratum zu §8 (Grad-Rückkorrektur, Versionsablösung), §13 Limitationen um „[Zitat entfernt, siehe Fundstelle]“ ergänzen. `derived/fhir-logical-model/` und `catalog/*` nach dem Validator-Lauf regenerieren.
 
 ## 5 Bewertung der Kliniker-Kandidaten (gegen Empf. 16.7/16.9 und Tab. 44 der Langversion 5.1)
 
@@ -299,7 +299,7 @@ Konventionen wie im Katalog (`frequency_pattern`-Vokabular, Rollen). `version` i
 | Survivorship Care Plan / Abschlussbericht | Übergabe | **nein** (keine S3-Empfehlung) | nächstliegend Empf. 16.1 (EK, strukturierter Nachsorgeplan); „Survivorship" nur Forschungsbedarf (16.3/16.3.1) | COVERED `survivorshipCarePlan` (AG LONKO / Klein 2026 / OCP) | Fremdquellen beibehalten; sektorenübergreifende Formulierung 2024 aus 16.1 gestrichen |
 | Impfstatus | Übergabe | **nein** | 0 Treffer „Impf" in 5.1; Kap. 12 verweist auf S3-LL Supportive Therapie (Themenliste ohne Impfungen) | MISSING | mögliche Quellen STIKO/Onkopedia „Impfungen" — nicht geprüft (UNSICHER) |
 | Medikationsplan | Übergabe | **nein** | 0 Treffer | MISSING | Rechtsgrundlage bundeseinheitlicher Medikationsplan (§ 31a SGB V) außerhalb der LL |
-| Kontaktdaten Mitbehandler | Übergabe | **nein** (nur indirekt) | Kap. 7.3.2 Hintergrund („Bei Bedarf sind entsprechende Kontakte zu vermitteln"); Empf. 8.77 (EK); Kap. 11 → S3-LL Psychoonkologie „sektorenübergreifende Koordination" | MISSING | eher FHIR `CareTeam`/Verwaltungsdatum als klinisches Datenelement |
+| Kontaktdaten Mitbehandler | Übergabe | **nein** (nur indirekt) | Kap. 7.3.2 Hintergrund („[Zitat entfernt, siehe Fundstelle]“); Empf. 8.77 (EK); Kap. 11 → S3-LL Psychoonkologie „sektorenübergreifende Koordination" | MISSING | eher FHIR `CareTeam`/Verwaltungsdatum als klinisches Datenelement |
 | Arbeitsunfähigkeit | Übergabe | **nein** (bedingt über Reha-Kontext) | „Arbeitsunfähig" nur in Karnofsky-Tabelle (Kap. 6.2); Kap. 15 (ausgesetzt): sozialmedizinische Beurteilung, „Reha vor Rente", berufsfördernde Leistungen | MISSING | Quelle wäre DRV/BAR-Rahmenempfehlung; Element nur mit `rehabilitationReferral`-Kontext sinnvoll |
 
 ## 6 Versions-Pin-Empfehlung
@@ -310,7 +310,7 @@ Konventionen wie im Katalog (`frequency_pattern`-Vokabular, Rollen). `version` i
 5.1 (Juli 2026, AWMF 020-007OL)
 ```
 
-Quellenliste (`README.md` Z. 233, `docs/methodology.md` Z. 233, `GLOSSARY.md`): „S3-Leitlinie Lungenkarzinom, Langversion **5.1** (Juli 2026, final; AWMF 020-007OL) — löst die Konsultationsfassung 5.01 (04/2026, Konsultation 03.04.–02.05.2026) und die Erstfassung 5.0 (Juni 2026) ab; 5.0 → 5.1 nur Arzneimittelzulassungen (Lurbinectedin, Tarlatamab) und URL-Korrekturen, Kap. 15/16 unverändert. Kap. 4.2 (Empf. 4.1–4.5, A/1, modifiziert/neu 2026), Kap. 15 (ausgesetzt 2026), Kap. 16 (Empf. 16.1–16.9, geprüft 2026; 16.1/16.2/16.4/16.7/16.8/16.9 EK, 16.3 B/3, 16.5 A/B/2, 16.6 A/2), **Tab. 44** (Nachsorge-Indikationen), Tab. 48 (Änderungsübersicht v5). Zitierweise nach Kap. 1.5." Die Kurzversion zur Version 5 ist nicht publiziert und darf nicht zitiert werden. Für die Konsultationsgeschichte den Leitlinienreport 5.0 (Juni 2026) als Beleg führen.
+Quellenliste (`README.md` Z. 233, `docs/methodology.md` Z. 233, `GLOSSARY.md`): „[Zitat entfernt, siehe Fundstelle]“ Die Kurzversion zur Version 5 ist nicht publiziert und darf nicht zitiert werden. Für die Konsultationsgeschichte den Leitlinienreport 5.0 (Juni 2026) als Beleg führen.
 
 **Welche Referenzen sich über den Versionsstring hinaus ändern:**
 

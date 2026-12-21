@@ -82,13 +82,38 @@ python scripts/verify-terminology.py --cert <crt> --key <key> <neu.yaml>   # opt
 - **Drittinhalte:** Codes fremder Terminologien nur mit dem offiziellen Anzeigetext, unverändert
   (bei LOINC immer mit dem LOINC-Namen); keine SNOMED-CT-Übersetzungen, keine MedDRA-Codes. Was
   wofür gilt: [`NOTICE.md`](NOTICE.md).
+- **Zitate:** siehe den folgenden Abschnitt.
+
+## Zitate und Fundstellen
+
+Aus fremden Quellen werden **keine wörtlichen Zitate** übernommen, weder in Datenelementen noch in
+Berichten, Entwürfen, Excel-Mappen, Issues oder Pull Requests. Das gilt für Leitlinien,
+Onkopedia, Publikationen, Websites, Formulare, Lizenztexte und auch für Gesetze und Richtlinien.
+
+Stattdessen gilt:
+
+1. **Fundstelle angeben:** Quelle (`source`), Version oder Stand (`version`), Kapitel, Empfehlung,
+   Tabelle oder Paragraf (`section`), wenn vorhanden Seite oder Zeile, Adresse (`url`) und das
+   Datum der Prüfung (`accessed`).
+2. **Inhalt in eigenen Worten:** Was die Quelle sagt, steht in eigenen Sätzen in Definition,
+   Hinweis oder Bericht, mit Verweis auf die Fundstelle. Keine Satzfolgen nachbilden und keine
+   Tabellen abschreiben; Termine oder Zahlen aus einer Tabelle als eigene Darstellung.
+3. **Erlaubt sind** kurze Bezeichnungen, ohne die eine Fundstelle nicht auffindbar ist: Titel,
+   Kapitel- und Tabellenüberschriften, Namen von Feldern, Skalen und Instrumenten, Codes mit dem
+   Anzeigetext, den die Lizenz der Terminologie vorschreibt (z. B. LOINC-Name), und
+   Pflichtvermerke der Rechteinhaber (siehe [`NOTICE.md`](NOTICE.md)).
+4. **Eigene Erhebungen:** Der Wortlaut aus den MiHUB-Erhebungsmappen darf im Feld `quote` stehen
+   (nur bei `source: Expert:innen-Erhebung MiHUB`). Namen, Initialen und Kontaktdaten der
+   Teilnehmenden werden nicht übernommen.
+
+`python scripts/validate.py` weist ein `quote` bei jeder anderen Quelle als Fehler aus.
 
 ## Verhaltenskodex & Lizenz
 
 Es gilt der [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Beiträge erfolgen unter **CC BY 4.0**
 (Inhalte) bzw. **Apache 2.0** (Skripte unter `scripts/`); Codes und Anzeigetexte fremder
-Terminologien und wörtliche Zitate sind davon ausgenommen (siehe [`NOTICE.md`](NOTICE.md)). Bitte **keine** personenbezogenen oder
-realen Patientendaten eintragen — nur die abstrakte Datenelement-Definition. Sensible klinische
+Terminologien und Bezeichnungen aus fremden Quellen sind davon ausgenommen (siehe [`NOTICE.md`](NOTICE.md)). Bitte **keine** personenbezogenen oder
+realen Patientendaten eintragen, auch keine Namen, Initialen oder E-Mail-Adressen Dritter — nur die abstrakte Datenelement-Definition. Sensible klinische
 Sachverhalte (z. B. Todeswunsch, Sterbephase, Suizidalität) werden mit besonderer Sorgfalt und
 vertraulich behandelt. Zweckbestimmung/Haftung: [`DISCLAIMER.md`](DISCLAIMER.md).
 

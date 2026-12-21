@@ -103,8 +103,8 @@ Außerdem enthält `docs/screening/datenelement-erhebung-screening.xlsx` (Blatt 
 **Zwei mögliche Grundlagen**
 
 1. **Global Patient Set (GPS), CC BY-ND 4.0.** Seit 2026 umfasst es alle Konzepte der International Edition: Codes, Fully Specified Names und englische Vorzugsbezeichnungen.
-   - Umfang: „The scope of the GPS contains all concepts included within the SNOMED CT International Edition.“ (https://ihtsdo.freshdesk.com/support/solutions/articles/4000146248-what-is-the-scope-of-the-gps-)
-   - Lizenz: gilt für „the set of materials included in the GPS tab-separated values file“ (https://ihtsdo.freshdesk.com/support/solutions/articles/4000146025-how-is-the-gps-licensed-)
+   - Umfang: „[Zitat entfernt, siehe Fundstelle]“ (https://ihtsdo.freshdesk.com/support/solutions/articles/4000146248-what-is-the-scope-of-the-gps-)
+   - Lizenz: gilt für „[Zitat entfernt, siehe Fundstelle]“ (https://ihtsdo.freshdesk.com/support/solutions/articles/4000146025-how-is-the-gps-licensed-)
    - Nicht enthalten: Beziehungen, Hierarchien, weitere Bezeichnungen, Erweiterungen, Übersetzungen. Übersetzen geht nur mit Zustimmung (https://ihtsdo.freshdesk.com/support/solutions/articles/4000227329-what-does-the-gps-not-include-).
    - Weltweit und ohne Lizenzvertrag nutzbar, auch kommerziell.
 2. **Affiliate-Lizenz** (Fassung April 2023, https://www.snomed.org/_files/ugd/b17a0e_eb9ad064a1774ccaa7e53000b108afd5.pdf). Sie ist in Deutschland kostenfrei, gilt laut BfArM aber nur für die Nutzung in Deutschland und verlangt eine jährliche Meldung (https://www.bfarm.de/DE/Kodiersysteme/Terminologien/SNOMED-CT/Lizenz/_node.html). Klausel 2.4 verbietet Übersetzungen ohne Zustimmung, 8.3.1 schreibt einen Hinweistext vor, 8.3.2 die Angabe von Version und Datum. Für ein weltweit abrufbares Repository passt sie schlecht.
@@ -145,7 +145,7 @@ Außerdem enthält `docs/screening/datenelement-erhebung-screening.xlsx` (Blatt 
 **Bedingungen**
 
 - Kostenfreie Nutzung, auch kommerziell. Auszüge in Datenkatalogen sind ausdrücklich vorgesehen.
-- Pflichthinweis mit festem Wortlaut. Bei Verbreitung im Internet muss er „accessible on the same Internet page from which the product is available for download“ sein.
+- Pflichthinweis mit festem Wortlaut. Bei Verbreitung im Internet muss er „[Zitat entfernt, siehe Fundstelle]“ sein.
 - Urheberrechtshinweise Dritter (Feld `EXTERNAL_COPYRIGHT_NOTICE`) sind mitzugeben.
 - Jede entnommene Information muss den Code tragen und „include the corresponding LOINC display name“.
 - Feldinhalte dürfen nicht geändert werden. Übersetzungen brauchen vorherigen Kontakt.
@@ -191,7 +191,7 @@ Außerdem enthält `docs/screening/datenelement-erhebung-screening.xlsx` (Blatt 
 
 **Behebung**
 
-1. **Empfohlen:** Quellenangabe vervollständigen und beim BfArM (klassi@bfarm.de) nachfragen.
+1. **Empfohlen:** Quellenangabe vervollständigen und beim BfArM (Kontaktweg laut BfArM-Website) nachfragen.
 2. Falls das BfArM ablehnt: deutsche Titel entfernen und nur die Codes behalten. Das Schema erlaubt das, denn `display` ist kein Pflichtfeld.
 
 ### 3.5 ICF (deutsche Ausgabe)
@@ -216,8 +216,8 @@ b280 „Schmerz“ ist richtig. Die falschen Texte stehen auch in `catalog/codin
 
 **Zwei Rechteinhaber**
 
-- **WHO Collaborating Centre, Oslo** (https://atcddd.fhi.no/copyright_disclaimer/): Quelle nennen. „Copying and distribution for commercial purposes is not allowed. Changing or manipulating the material is not allowed.“
-- **Amtliche deutsche Fassung 2026** (https://www.bfarm.de/SharedDocs/Downloads/DE/Kodiersysteme/ATC/atc-ddd-amtlich-2026.pdf?__blob=publicationFile): Urheber ist das WIdO. Nachdruck und öffentliche Wiedergabe, „auch von Teilen der Datenbank oder des Werkes, bedürfen der ausdrücklichen Genehmigung des AOK-Bundesverbandes“.
+- **WHO Collaborating Centre, Oslo** (https://atcddd.fhi.no/copyright_disclaimer/): Quelle nennen. „[Zitat entfernt, siehe Fundstelle]“
+- **Amtliche deutsche Fassung 2026** (https://www.bfarm.de/SharedDocs/Downloads/DE/Kodiersysteme/ATC/atc-ddd-amtlich-2026.pdf?__blob=publicationFile): Urheber ist das WIdO. Nachdruck und öffentliche Wiedergabe, „[Zitat entfernt, siehe Fundstelle]“.
 
 **Befund:** Alle 11 Einträge (und alle 39 verschiedenen der Entwürfe) sind wortgleich mit der deutschen Fassung. Neun der elf Namen in `elements/` sind internationale Freinamen. Eigene Schreibweisen der deutschen Fassung sind „Etoposid“ und „OPIOIDE“ (N02A). In den Entwürfen kommen deutsche Gruppennamen dazu, zum Beispiel „Osmotisch wirkende Laxanzien“.
 
@@ -229,7 +229,7 @@ b280 „Schmerz“ ist richtig. Die falschen Texte stehen auch in `catalog/codin
 
 **Behebung**
 
-1. **Empfohlen:** Genehmigung für einen nicht-kommerziellen Forschungskatalog anfragen (AOK-Bundesverband/WIdO, laut Impressum ai@wido.bv.aok.de). Bis zur Antwort behalten und deutlich von CC BY 4.0 ausnehmen.
+1. **Empfohlen:** Genehmigung für einen nicht-kommerziellen Forschungskatalog anfragen (AOK-Bundesverband/WIdO, Kontakt laut Impressum). Bis zur Antwort behalten und deutlich von CC BY 4.0 ausnehmen.
 2. Code mit dem englischen Namen des WHO-Zentrums verwenden. Damit entfällt die deutsche Fassung als Quelle. Das Verbot der kommerziellen Verbreitung bleibt.
 3. Nur Codes ohne Namen.
 
@@ -249,13 +249,13 @@ b280 „Schmerz“ ist richtig. Die falschen Texte stehen auch in `catalog/codin
 
 **Bedingungen**
 
-- Nutzungsbedingungen Nr. 2 (https://www.meddra.org/node/2773): „Subscriber shall not grant any sublicense, publish, or otherwise distribute MedDRA Terminology to a third party.“ Das bindet Abonnenten.
+- Nutzungsbedingungen Nr. 2 (https://www.meddra.org/node/2773): „[Zitat entfernt, siehe Fundstelle]“ Das bindet Abonnenten.
 - Erklärung der MSSO vom 2026-05-20 (https://files.meddra.org/www/Website%20Files/Welcome%20Pages/001418%20Statement%20on%20MedDRA%20Data%20Sharing.pdf): Textbegriffe dürfen in Publikationen als Beispiele stehen, weniger als 1 000. Akademische Einrichtungen, die kodierte Daten mit wenig oder keiner Hierarchie erhalten, brauchen kein Abonnement. MedDRA in KI-Werkzeugen ist nur intern oder unter Abonnenten erlaubt; öffentlich zugängliche Datensätze gelten als Verstoß.
 - Eigene Seiten zu Sonderlizenzen und FAQ ließen sich nicht lesen: **nicht bestätigt**.
 
 **Befund:** Im Element stehen 3 Codes mit Begriff (`elements/surveillance/adverseEventCtcae.yaml:17-25`), im Hinweis ein vierter ([MedDRA-Code entfernt] „Pneumonia“, Zeile 28-33), in einem Entwurf ein fünfter ([MedDRA-Code entfernt] „Peripheral sensory neuropathy“, `docs/reviews/2026-12-03-quellen-extraktion/entwuerfe/neu/treatment/adverseEventCtcaeTreatment.yaml:23`). Es sind also **fünf** verschiedene Begriffe mit Code, nicht drei. Weitere Fundstellen: `catalog/codings.csv:367-369`, `catalog/data-dictionary.csv:94`, `catalog/data-dictionary.md:103`, `catalog/mappings.csv:189`, `docs/phases-overview.md:85`, `docs/reviews/2026-10-13-erhebungen.md:82`, `docs/reviews/2026-10-14-zweitpruefung.md:149`, `docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md:181` und `:187`, `docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/ng1.md:90`, `:138`, `:187` sowie der Entwurf `entwuerfe/ergaenzungen/surveillance/adverseEventCtcae.yaml`.
 
-**CTCAE als Alternative:** Das National Cancer Institute gibt seine Texte frei, „unless otherwise indicated“, und bittet um Nennung (https://www.cancer.gov/policies/copyright-reuse). Die CTCAE sagen aber selbst: „CTCAE incorporates elements of the MedDRA terminology.“ Jeder CTCAE-v6.0-Begriff ist ein MedDRA-Begriff. Die veröffentlichten PDF-Fassungen v5.0 und v6.0 enthalten die Begriffe, aber keine MedDRA-Codes. Ob die Freigabe des NCI die MedDRA-Anteile umfasst, steht dort nicht.
+**CTCAE als Alternative:** Das National Cancer Institute gibt seine Texte frei, „unless otherwise indicated“, und bittet um Nennung (https://www.cancer.gov/policies/copyright-reuse). Die CTCAE sagen aber selbst: „[Zitat entfernt, siehe Fundstelle]“ Jeder CTCAE-v6.0-Begriff ist ein MedDRA-Begriff. Die veröffentlichten PDF-Fassungen v5.0 und v6.0 enthalten die Begriffe, aber keine MedDRA-Codes. Ob die Freigabe des NCI die MedDRA-Anteile umfasst, steht dort nicht.
 
 **Einstufung: RISIKO**
 
@@ -447,7 +447,7 @@ Nach dem Entfernen ändern sich die Zähler (437 auf 434 Codings) in README, `do
 
 | Frage | An wen |
 | --- | --- |
-| Ist der Katalog mit GPS-Auszügen eine Sammlung oder abgeleitetes Material nach CC BY-ND 4.0? | Justiziariat, SNOMED International (gps@snomed.org) |
+| Ist der Katalog mit GPS-Auszügen eine Sammlung oder abgeleitetes Material nach CC BY-ND 4.0? | Justiziariat, SNOMED International (Kontaktweg laut SNOMED-Website) |
 | Brauchen ICD-O-3- und ICF-Titel in einem Forschungskatalog eine Genehmigung, und genügt der Deutschland-Hinweis bei weltweitem Abruf? | BfArM |
 | Dürfen 11 ATC-Codes (später bis zu etwa 40) mit Namen veröffentlicht werden? | AOK-Bundesverband/WIdO, WHO-Zentrum Oslo |
 | Ist die amtliche ATC-Fassung nach § 5 Abs. 2 UrhG frei? | Justiziariat |
@@ -479,7 +479,7 @@ Nach dem Entfernen ändern sich die Zähler (437 auf 434 Codings) in README, `do
 | SNOMED CT GPS: CC BY-ND 4.0, Identifier, FSN und englische Vorzugsbezeichnungen, ohne Beziehungen und Übersetzungen | bestätigt (https://www.snomed.org/gps, Meldung vom 2026-03-11). Die Seiten sagen nicht wörtlich „alle aktiven Konzepte“; der Abgleich mit der GPS-Datei bleibt offen |
 | CC BY-ND 4.0: Weitergabe „in whole or in part“, keine Weitergabe von Adapted Material | bestätigt (Legal Code, Abschnitte 1, 2(a)(1), 3(a), 4) |
 | UCUM-Lizenz Version 1.2, Dezember 2026; Hinweispflicht nur für das vollständige Werk | bestätigt (https://ucum.org/license, 3(b)(i)) |
-| BfArM: Quellenangaben ICD-10-GM, OPS, ICD-O-3, ICF | aus dem PDF der Downloadbedingungen (Stand 2025-08-01) wörtlich abgeglichen. **Abweichung vom Bericht:** Der Anhang lautet „Die Erstellung bzw. der Druck erfolgt …“, und bei ICD-O-3 und ICF steht der Satz zum Generaldirektor der WHO vor dem Satz zu den Kodes. `NOTICE.md` folgt dem PDF |
+| BfArM: Quellenangaben ICD-10-GM, OPS, ICD-O-3, ICF | aus dem PDF der Downloadbedingungen (Stand 2025-08-01) wörtlich abgeglichen. **Abweichung vom Bericht:** Der Anhang lautet „[Zitat entfernt, siehe Fundstelle]“, und bei ICD-O-3 und ICF steht der Satz zum Generaldirektor der WHO vor dem Satz zu den Kodes. `NOTICE.md` folgt dem PDF |
 | BfArM: akademische Institutionen „mit Genehmigung des BfArM“; Einsatz „innerhalb der Landesgrenzen“ | bestätigt im PDF (Teil V und VI, § 1) |
 
 Nicht selbst gegengeprüft: ATC-Impressum, KDL, MedDRA-Erklärung der MSSO, RadLex-, NCIt- und DICOM-Bedingungen; dort gilt der Bericht.
@@ -508,3 +508,40 @@ Am 2026-12-20 hat ein zweiter KI-Sub-Agent den ganzen Baum unabhängig nachgepr�
 ### 9.6 Nachtrag: dritte Gesamtprüfung (2026-12-21)
 
 Am 2026-12-21 hat ein weiterer KI-Sub-Agent alle 545 eingecheckten Dateien nur lesend geprüft. Stärkster Befund war die Zitatsammlung in der Quellen-Extraktion: rund 13 000 Wörter aus der S3-LL Lungenkarzinom und Onkopedia. Diese Zitate sind entfernt; dort stehen jetzt nur noch Fundstellen. Weitere Befunde betrafen unvollständige oder falsche Angaben in `NOTICE.md` und `README.md`, fehlende Pflichtvermerke in den Markdown-Sichten, den Excel-Mappen und im Glossar, den Hinweis im Code of Conduct, die Lizenz von `skills/`, einzelne LOINC-Namen und SNOMED-Bezeichnungen. Alles umgesetzt nach Freigabe der Maintainer:in; Einzelheiten und offene Punkte in `docs/audit-log.md` §23.
+
+### 9.7 Nachtrag: Einträge, deren Lizenz die Veröffentlichung einschränkt (2026-12-21)
+
+**Betroffen** (Stand `elements/`, 112 Elemente). Ein ausdrückliches Verbot gibt es bei keiner
+Terminologie, die heute im Katalog steht; MedDRA ist entfernt. Es gibt aber Genehmigungsvorbehalte
+und fehlende Bedingungen:
+
+| Terminologie | Einträge (Elemente) | Hindernis | Schwere |
+| --- | --- | --- | --- |
+| ATC, deutsche amtliche Fassung (WIdO) | 11 (2), in den Entwürfen 39 | Öffentliche Wiedergabe auch von Teilen nur mit Genehmigung des AOK-Bundesverbands; WHO-Zentrum: keine kommerzielle Verbreitung | höchste |
+| ICD-O-3, deutsche Ausgabe (BfArM) | 11 (2) | Einsatz in Deutschland vorgesehen, bei weltweitem Abruf offen; Genehmigungsvorbehalt für akademische Anwendungen (zwei Lesarten) | klein |
+| ICF, deutsche Ausgabe (WHO/BfArM) | 4 (3) | wie ICD-O-3 | klein |
+| KDL (DVMD) | 58 (43) | keine veröffentlichten Nutzungsbedingungen | klein |
+| LOINC-Codes mit Hinweisen Dritter (PHQ, PROMIS, FACIT, MRC) | einzelne | LOINC erlaubt die Codes und Namen; die Instrumente selbst brauchen eigene Erlaubnisse | gering für den Katalog |
+
+Bereits veröffentlicht sind dieselben Terminologien in `main`, `v0.1.0-rc.1`, `v0.1.0-rc.2` und
+den beiden Zenodo-Versionen (Abschnitt 5).
+
+**Optionen**
+
+| | Option | Wirkung | Aufwand | Nachteil |
+| --- | --- | --- | --- | --- |
+| A | Nur Codes ohne Anzeigetext für die betroffenen Systeme (Schema erlaubt `display` als optional); Anzeigetexte zur Laufzeit vom Terminologieserver holen | Entfernt die geschützten Texte; einzelne Codes sind kaum schutzfähig (Einschätzung, keine Rechtsauskunft) | gering (Skript, Katalog neu) | Katalog schlechter lesbar; Prüfskripte brauchen einen Server |
+| B | ATC mit den englischen Namen des WHO-Zentrums statt der deutschen Fassung | Genehmigungsvorbehalt des WIdO entfällt | gering | Verbot kommerzieller Verbreitung bleibt (für Terminologien ohnehin von CC BY 4.0 ausgenommen) |
+| C | Genehmigung bzw. Bedingungen schriftlich anfragen: AOK-Bundesverband/WIdO (ATC), BfArM (ICD-O-3, ICF), DVMD (KDL) | Rechtssicherheit, wenn die Antwort positiv ist | mittel, Antwortzeit offen | bis zur Antwort keine Änderung der Lage |
+| D | Eingeschränkte Einträge in eine eigene Datei auslagern, die nicht im öffentlichen Repository und nicht im Zenodo-Archiv liegt (oder bei Zenodo mit eingeschränktem Zugriff) | Öffentlicher Katalog ohne diese Inhalte | hoch (Build, Schema, zwei Ablagen) | Das GitHub-Repository bleibt öffentlich; nur ein getrenntes, nicht öffentliches Repository hilft wirklich |
+| E | Durch frei lizenzierte Codes ersetzen oder ergänzen: SNOMED CT (Global Patient Set) für Wirkstoffe, Morphologien und Dokumenttypen, wo es passt | Beseitigt die Abhängigkeit dauerhaft | hoch, je Element mit Zustimmung | Nicht für jeden Code gibt es eine gleichwertige Entsprechung; ICD-O-3 und KDL sind in der deutschen Versorgung gefordert |
+| F | Behalten, mit Hinweisen in `NOTICE.md` (heutiger Stand) und dokumentierter Risikoabwägung | keine Änderung | keiner | Restrisiko bleibt, vor allem bei ATC |
+
+**Empfehlung:** C für alle vier Systeme sofort; bis zur Antwort B für ATC (bzw. A, falls auch die
+englischen Namen nicht gewünscht sind) und F für ICD-O-3, ICF und KDL. E nur dort, wo eine
+gleichwertige SNOMED-CT-Entsprechung ohnehin fachlich sinnvoll ist. Für die bereits
+veröffentlichten Stände gilt Abschnitt 5 unverändert: neues Release, Hinweise in den
+Zenodo-Beschreibungen, keine Umschreibung der Git-Historie.
+
+**Nicht umgesetzt.** Die Entscheidung liegt bei der Maintainer:in; jede Änderung an Elementen
+braucht die Zustimmung je Element.

@@ -94,10 +94,10 @@ The CC BY 4.0 licence covers only the authors' own content. It does **not** cove
   ICD-O-3, ICF, ATC, KDL, UCUM, and in `docs/screening/` also RadLex, NCI Thesaurus and DICOM),
   which remain subject to the terms of their owners — SNOMED CT entries, for example, are reused
   from the SNOMED CT Global Patient Set under CC BY-ND 4.0;
-- verbatim quotations from guidelines and other third-party sources
-  (`evidence.guideline_references[].quote`), which are included as quotations under Section 51 of
-  the German Copyright Act (UrhG) with source attribution (this classification has not yet been
-  legally reviewed); the rights remain with the publishers of the sources;
+- titles, headings and names from guidelines and other third-party sources that are given as part
+  of a reference; the catalogue contains no verbatim quotations from third-party sources (since
+  2026-12-21 they are replaced by the reference location; earlier versions in the Git history
+  still contain them), and the rights remain with the publishers of the sources;
 - names and trademarks of measurement instruments and organisations.
 
 Anyone who reuses the catalog must keep the third-party notices in [`NOTICE.md`](NOTICE.md) and is
@@ -196,10 +196,10 @@ Die CC-BY-4.0-Lizenz gilt nur für die eigenen Inhalte der Autor:innen. Sie gilt
 - Codes und Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, ICD-O-3, ICF,
   ATC, KDL, UCUM, in `docs/screening/` außerdem RadLex, NCI Thesaurus und DICOM); für sie gelten die
   Bedingungen der Rechteinhaber, für SNOMED CT zum Beispiel CC BY-ND 4.0 (Global Patient Set);
-- wörtliche Zitate aus Leitlinien und anderen fremden Quellen
-  (`evidence.guideline_references[].quote`); sie sind als Zitate nach § 51 UrhG mit Quellenangabe
-  aufgenommen (diese Einordnung ist noch nicht juristisch geprüft), die Rechte liegen bei den
-  Herausgebern der Quellen;
+- Titel, Überschriften und Bezeichnungen aus Leitlinien und anderen fremden Quellen, die als Teil
+  einer Fundstelle genannt sind; wörtliche Zitate aus fremden Quellen enthält der Katalog nicht
+  (seit 2026-12-21 durch Fundstellen ersetzt; ältere Fassungen in der Git-Historie enthalten sie
+  noch), die Rechte liegen bei den Herausgebern der Quellen;
 - Namen und Marken von Messinstrumenten und Organisationen.
 
 Wer den Katalog weiterverwendet, muss die Hinweise Dritter aus [`NOTICE.md`](NOTICE.md) mitgeben und

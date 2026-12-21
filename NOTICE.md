@@ -408,23 +408,31 @@ oben (tx.fhir.de: https://tx.fhir.de/de/terms ; MII TermServ: https://mii-termse
   Reserved“). Die Nutzung von SNOMED CT ist davon nicht gedeckt.
 - **Quelle (gelesen 2026-11-28):** https://www.hl7.org/fhir/R4/license.html
 
-## 2 Wörtliche Zitate aus Leitlinien und anderen Quellen
+## 2 Zitate und Fundstellen
 
-Die Texte in `evidence.guideline_references[].quote` (in `elements/` und in den Entwürfen unter
-`docs/reviews/` und `docs/screening/entwuerfe/`) und die gleichlautenden Stellen in den Berichten,
-im Screening-Dossier und in `docs/screening/quellen.json` stammen überwiegend aus fremden Quellen. In der
-Quellen-Extraktion `docs/reviews/2026-12-03-quellen-extraktion/` stehen seit 2026-12-21 nur noch
-Fundstellen; wörtlich sind dort nur Gesetze und Verordnungen (§ 5 UrhG) und die eigenen
-Erhebungen geblieben. Dieses Repository führt sie als Zitate
-nach § 51 UrhG. Ob diese Einordnung trägt, ist noch nicht juristisch geprüft. Die Zitate aus
-fremden Quellen sind **nicht** von der CC-BY-4.0-Lizenz dieses Repositorys erfasst.
-Quelle, Version, Abschnitt, Fundstelle und Abrufdatum stehen bei jedem Zitat in den Elementen und
-Entwürfen. Im Screening-Prüfprotokoll (`docs/screening/pruefprotokoll.json`) stehen bei jedem
-Zitat Quelle und Abschnitt; Version, Adresse und Abrufdatum der Quelle stehen in
-`docs/screening/quellen.json`. Auslassungen sind
-mit „…“ gekennzeichnet. Die Rechte liegen bei den Herausgebern. Wer die Zitate weitergibt,
-braucht einen eigenen Zitatzweck oder die Erlaubnis des Herausgebers. Dieses Repository beruft
-sich auf keine Erlaubnis der Herausgeber; ob sie zusätzlich eingeholt wird, ist in Klärung.
+Seit 2026-12-21 enthält das Repository **keine wörtlichen Zitate aus fremden Quellen** mehr, auch
+nicht aus Gesetzen und Richtlinien. In `elements/`, in den Entwürfen, in
+`docs/screening/pruefprotokoll.json` und in den Berichten unter `docs/reviews/` und
+`docs/screening/` stehen stattdessen die Fundstellen (Quelle, Version, Kapitel, Empfehlung,
+Tabelle oder Paragraf, Adresse, Prüfdatum) und der Inhalt in eigenen Worten. Ersetzte Stellen in
+Berichten tragen den Vermerk „[Zitat entfernt, siehe Fundstelle]“ oder „[Wortlaut nicht
+wiedergegeben, siehe Fundstelle]“. Ältere Fassungen in der Git-Historie enthalten die Zitate
+noch.
+
+Geblieben sind:
+
+- kurze Bezeichnungen, ohne die eine Fundstelle nicht auffindbar ist (Titel, Kapitel- und
+  Tabellenüberschriften, Namen von Feldern, Skalen und Instrumenten);
+- Codes mit den Anzeigetexten, die die Lizenzen der Terminologien vorschreiben, und die
+  Pflichtvermerke der Rechteinhaber (§ 1);
+- Zeitpläne aus Tabellen (z. B. Onkopedia NSCLC Tab. 12, SCLC Tab. 9) als eigene Darstellung der
+  Termine, ohne Wortlaut der Tabelle;
+- der Wortlaut der eigenen MiHUB-Erhebungen (`quote` bei `source: Expert:innen-Erhebung MiHUB`,
+  `docs/reviews/2026-10-13-erhebungen.md`); er steht unter CC BY 4.0.
+
+Die Regel für neue Beiträge steht in [`CONTRIBUTING.md`](CONTRIBUTING.md), Abschnitt „Zitate und
+Fundstellen“; das Schema lässt `quote` nur bei der eigenen Erhebung zu. Die Rechte an den Quellen
+liegen bei den Herausgebern:
 
 | Quelle im Katalog | Herausgeber | Rechte |
 | --- | --- | --- |
@@ -435,8 +443,8 @@ sich auf keine Erlaubnis der Herausgeber; ob sie zusätzlich eingeholt wird, ist
 | AG LONKO (Nationaler Krebsplan) | Bundesministerium für Gesundheit | Bedingungen nicht geprüft |
 | G-BA Krebsfrüherkennungs-Richtlinie | Gemeinsamer Bundesausschuss | Bedingungen nicht geprüft |
 | EORTC QLQ-C30 Scoring Manual | EORTC Quality of Life Group | © EORTC; Vervielfältigung nur mit Erlaubnis |
-| Klein A-A et al., Die Onkologie 32(1):91–99, 2026, doi:10.1007/s00761-025-01867-1 | Autor:innen; Springer | CC BY 4.0 laut Crossref-Metadaten des Artikels; Zitate gekürzt |
-| STIKO-Empfehlungen 2026, Epidemiologisches Bulletin 4/2026 | Robert Koch-Institut | CC BY 4.0; Zitat gekürzt |
+| Klein A-A et al., Die Onkologie 32(1):91–99, 2026, doi:10.1007/s00761-025-01867-1 | Autor:innen; Springer | CC BY 4.0 laut Crossref-Metadaten des Artikels |
+| STIKO-Empfehlungen 2026, Epidemiologisches Bulletin 4/2026 | Robert Koch-Institut | CC BY 4.0 |
 | DKG-Erhebungsbogen Lungenkrebszentren (Quelle „andere“ in `elements/`) | Deutsche Krebsgesellschaft (DKG), OnkoZert | Bedingungen nicht geprüft |
 | Nur in `docs/screening/`: ACR Lung-RADS v2022 und Data Dictionary | American College of Radiology | Bedingungen nicht geprüft |
 | Nur in `docs/screening/`: DRG/DGP/DGT-Positionspapier, Whitepaper Blum et al. | Autor:innen; Georg Thieme Verlag (Pneumologie, RöFo) | Bedingungen nicht geprüft |
@@ -453,7 +461,7 @@ sich auf keine Erlaubnis der Herausgeber; ob sie zusätzlich eingeholt wird, ist
 Zitierweise der S3-Leitlinie Lungenkarzinom: Leitlinienprogramm Onkologie (Deutsche
 Krebsgesellschaft, Deutsche Krebshilfe, AWMF): Prävention, Diagnostik, Therapie und Nachsorge des
 Lungenkarzinoms, Langversion 5.1, 2026, AWMF-Registernummer: 020-007OL,
-https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom/ (Abrufdatum je Zitat im
+https://www.leitlinienprogramm-onkologie.de/leitlinien/lungenkarzinom/ (Prüfdatum je Fundstelle im
 Feld `accessed`).
 
 Zitierweise OCP: Cancer Council Victoria and Department of Health Victoria 2021, Optimal care

@@ -430,8 +430,8 @@ Umgesetzt (Bestandselemente): quellenspezifische Intervalle statt eines gemischt
 
 | Mappe | Zeilen | Bestand bestätigt | zusammengeführt (Dublette) | neu |
 | --- | --- | --- | --- | --- |
-| Nachsorge-WG (`datenelement-erhebung_Nachsorge_WG_ak.xlsx`, 2026-07-30; Vorlage um Spalte »Kategorie (optional)« erweitert, Definitionsspalte entfernt) | 78 | 51 (DE-001…018, 027…041, 047…064 — Labels identisch mit dem Katalog; Zusatzreferenzen waren bereits vorhanden; Kategorie je Element übernommen) | DE-044/045/046 → `restagingImagingDate` (CT Thorax/Abdomen/Becken), DE-067 → `painIntensityNrs`, DE-068 → `dyspneaIntensityNrs` (je S3-LL-Lungenkarzinom-Referenz Kap. 14 ergänzt, Wortlaut-Verifikation ausstehend), DE-011 → Label-Ergänzung „Schmerz“ bereits in `definition_de` enthalten | 22 Zeilen → 22 Elemente (DE-019/020 + DE-042/043 → Visite/Anamnese/Untersuchung je Phase; DE-021…026 → 6 konditionale Untersuchungen; DE-065/066 → 2 Palliativ-Elemente; DE-069…078 „Übergreifende Datenelemente — LoTeCaS-GP“ → Phase `primarycare`) |
-| Allgemeinmedizin (`datenelement-erhebung (1)-Amed.xlsx`, 2026-10-13, Kontakt AK) | 38 (DE-001…039 ohne DE-024) | — (hausärztliche Perspektive, bislang nicht im Katalog) | Befund/Bildgebung/Diagnostik → `diagnosticReportDocument`; Therapiebarkeit/Tumorboard/Therapieplanung → `tumorBoardDecision` + `treatmentIntent`; Komplikationen/Nebenwirkungen → `treatmentSideEffectOrComplication`; Laborwerte/Auffälligkeiten → `laboratoryResultsReport`; Stammdaten/Kontakt → 4 Stammdaten-Elemente (gemeinsam mit LoTeCaS-GP) | 38 Elemente in `elements/primary-care/` |
+| Nachsorge-WG (Erhebungsmappe der Nachsorge-WG, 2026-07-30; Vorlage um Spalte »Kategorie (optional)« erweitert, Definitionsspalte entfernt) | 78 | 51 (DE-001…018, 027…041, 047…064 — Labels identisch mit dem Katalog; Zusatzreferenzen waren bereits vorhanden; Kategorie je Element übernommen) | DE-044/045/046 → `restagingImagingDate` (CT Thorax/Abdomen/Becken), DE-067 → `painIntensityNrs`, DE-068 → `dyspneaIntensityNrs` (je S3-LL-Lungenkarzinom-Referenz Kap. 14 ergänzt, Wortlaut-Verifikation ausstehend), DE-011 → Label-Ergänzung „Schmerz“ bereits in `definition_de` enthalten | 22 Zeilen → 22 Elemente (DE-019/020 + DE-042/043 → Visite/Anamnese/Untersuchung je Phase; DE-021…026 → 6 konditionale Untersuchungen; DE-065/066 → 2 Palliativ-Elemente; DE-069…078 „Übergreifende Datenelemente — LoTeCaS-GP“ → Phase `primarycare`) |
+| Allgemeinmedizin (`datenelement-erhebung (1)-Amed.xlsx`, 2026-10-13) | 38 (DE-001…039 ohne DE-024) | — (hausärztliche Perspektive, bislang nicht im Katalog) | Befund/Bildgebung/Diagnostik → `diagnosticReportDocument`; Therapiebarkeit/Tumorboard/Therapieplanung → `tumorBoardDecision` + `treatmentIntent`; Komplikationen/Nebenwirkungen → `treatmentSideEffectOrComplication`; Laborwerte/Auffälligkeiten → `laboratoryResultsReport`; Stammdaten/Kontakt → 4 Stammdaten-Elemente (gemeinsam mit LoTeCaS-GP) | 38 Elemente in `elements/primary-care/` |
 
 Tooling-Befund: beide Mappen wichen von der Vorlage ab (eingefügte Spalte, fehlende Definitionsspalte, leere Definitionen) → Importer und Dubletten-Check ordnen Spalten jetzt **über die Kopfzeile** zu (robust gegen eingefügte/umsortierte Spalten; Klammerzusätze wie „(optional)“ ignoriert) und erzeugen bei fehlender Definition einen Entwurf mit Platzhalter + `issues`-Hinweis statt die Zeile zu verwerfen. Round-trip verifiziert: WG-Mappe → 78 Entwürfe (Kategorien erkannt), Allgemeinmedizin → 38 Entwürfe, Vorlage → 0 (nur Beispielzeile).
 
@@ -526,7 +526,7 @@ Alle neuen Elemente: `publication_status: AuthorDraft`, `version_number: 0.1.0`,
 5. Röntgen Thorax / Sonografie Abdomen in der Nachsorge: S3-Option (Empf. 16.7), von Onkopedia nicht vorgesehen — Aufnahme auf Wunsch der Nachsorge-WG, klinisch zu bestätigen.
 6. Kodierungslücken (Distress-Thermometer, Zarit, Atemnot-NRS, AKPS, oMME, Mischschmerz, PCI, „verwandte Tabakprodukte“) → SNOMED-CT-/LOINC-Anträge oder lokales ValueSet im `mihub`-Namensraum.
 7. Dubletten-Heuristik gewichtet gemeinsame KDL-Dokumentklassen-Codes hoch (viele NAH-DUBLETTE-Treffer im Self-Mode) — Gewichtung prüfen.
-8. Die 38 `primarycare`-Elemente stammen aus einer Einzelerhebung (Allgemeinmedizin, Kontakt AK) — Konsentierung mit weiteren Hausärzt:innen / LoTeCaS-GP ausstehend; Datenschutz-Hinweis für Stammdaten (personenbezogen) ist als `constraints_de` vermerkt.
+8. Die 38 `primarycare`-Elemente stammen aus einer Einzelerhebung (Allgemeinmedizin) — Konsentierung mit weiteren Hausärzt:innen / LoTeCaS-GP ausstehend; Datenschutz-Hinweis für Stammdaten (personenbezogen) ist als `constraints_de` vermerkt.
 
 ## 14 v0.2.0 (Fortsetzung) — Zweitprüfung gegen die Primärquellen, Mapping-Audit, Konsistenzprüfungen
 
@@ -700,7 +700,7 @@ Nicht als Issue angelegt (Entscheidung der Maintainer:in bzw. geringe Tragweite)
 
 ### 16.7 Abgleich der Erhebungsunterlagen (TU-Datashare)
 
-**Auftrag (2026-11-25):** prüfen, inwieweit die Elemente und Kommentare der auf dem TU-Datashare abgelegten Unterlagen im Katalog berücksichtigt sind. Geprüft (read-only, Kopie nur im Sitzungs-Scratchpad): `datenelement-erhebung (1)-Amed.xlsx`, `datenelement-erhebung_Nachsorge_WG_ak.xlsx` und `Datenelemente Nachsorge_WG_ak.docx` (kommentierte Fassung der Phasen-Übersicht v0.1 mit nachverfolgten Ergänzungen und fünf Reviewer-Kommentaren vom 2026-06-12; die Word-Datei selbst war im Repo nicht erwähnt, ihre Inhalte hat die WG in die Erhebungsmappe übernommen).
+**Auftrag (2026-11-25):** prüfen, inwieweit die Elemente und Kommentare der auf dem TU-Datashare abgelegten Unterlagen im Katalog berücksichtigt sind. Geprüft (read-only, Kopie nur im Sitzungs-Scratchpad): `datenelement-erhebung (1)-Amed.xlsx`, Erhebungsmappe der Nachsorge-WG und kommentiertes Word-Dokument der Nachsorge-WG (kommentierte Fassung der Phasen-Übersicht v0.1 mit nachverfolgten Ergänzungen und fünf Reviewer-Kommentaren vom 2026-06-12; die Word-Datei selbst war im Repo nicht erwähnt, ihre Inhalte hat die WG in die Erhebungsmappe übernommen).
 
 | Befund | Ergebnis |
 | --- | --- |
@@ -1223,6 +1223,65 @@ Das Protokoll nennt diese Codes ohne Namen im Text; die Long Common Names (bei L
 2. Zitate in `elements/`, den übrigen Berichten und `docs/screening/` weiter wie §21.8 Nr. 1.
 3. Lizenz der Contributor-Covenant-2.1-Vorlage (Hippocratic License 3.0?) und Bedingungen von INA und CraNE.
 4. MII-Consent-Codes: im Paket keine Lizenz angegeben, bei der MII nachfragen.
-5. Personenbezug, nur zur Kenntnis: Dritt-Adresse `ai@wido.bv.aok.de` und ein Mappen-Dateiname mit Initialen (`docs/reviews/2026-10-13-erhebungen.md`, `catalog/references.csv`).
+5. Personenbezug: erledigt 2026-12-21 (§24.1).
 
 Prüfungen: siehe Commit.
+
+## 24 Personenbezug und Zitate entfernt, Zitat-Regel (2026-12-21)
+
+**Auftrag (2026-12-21, Maintainer:in):** E-Mail-Adressen und personenbezogene Daten außer denen
+der Maintainer:in und der Autor:innen entfernen; Zitate immer und überall durch Fundstellen oder
+eigenen Text ersetzen; Regel für Zitate in die Beitragsregeln aufnehmen; prüfen, wie mit
+Katalogeinträgen umzugehen ist, deren Lizenz die Veröffentlichung einschränkt, und Optionen
+vorlegen. Die Anweisung „immer und überall“ gilt als Zustimmung für alle betroffenen Elemente.
+KI-gestützt (Claude Opus 5.5), Branch `docs/terminology-license-compliance`, PR #35.
+
+### 24.1 Personenbezug
+
+| Was | Wo | Änderung |
+| --- | --- | --- |
+| Dritt-E-Mail-Adressen (WIdO, BfArM-Klassifikationen, SNOMED International) | `docs/audit-log.md`, `docs/reviews/2026-12-20-lizenzpruefung.md` | durch „Kontakt laut Impressum“ bzw. „Kontaktweg laut Website“ ersetzt |
+| Initialen einer Erhebungsteilnehmerin („Kontakt AK“, 34-mal) | `elements/primary-care/` u. a., `docs/audit-log.md` | entfernt |
+| Dateiname mit Initialen (`…_WG_ak.xlsx`, `…_WG_ak.docx`) | Elemente (Herkunft), `docs/audit-log.md`, `docs/reviews/2026-10-13-erhebungen.md`, `catalog/` | „Erhebungsmappe der Nachsorge-WG“ bzw. „kommentiertes Word-Dokument der Nachsorge-WG“ |
+
+Geblieben: die Team-Adresse `digital-health@tu-dresden.de`, die Adresse der Maintainer:in, die
+Autor:innen nach `CITATION.cff`, `noreply@anthropic.com` im Commit-Trailer, der Platzhalter
+`vorname.nachname@…` und bibliografische Autorennamen veröffentlichter Quellen. Keine weiteren
+Namen, Telefonnummern oder Adressen Dritter gefunden (Suche über alle Text-, JSON-, YAML- und
+Excel-Dateien). Die Git-Historie enthält die alten Angaben weiter; sie wird nicht umgeschrieben.
+
+### 24.2 Zitate durch Fundstellen ersetzt
+
+| Bereich | Änderung |
+| --- | --- |
+| `elements/` (112), Entwürfe, `docs/screening/pruefprotokoll.json`, `quellen.json`, Extraktions-JSON | Feld `quote` bei allen Quellen außer `Expert:innen-Erhebung MiHUB` entfernt: 982 Zitate in 192 Dateien. Fundstelle (`source`, `version`, `section`, `url`, `accessed`, `locator`) unverändert |
+| Text der Elemente (Definitionen, Hinweise, Offene Punkte) | wörtliche Wendungen aus Leitlinien in rund 35 Elementen in eigene Worte gefasst, ohne inhaltliche Änderung |
+| `provenance.history` aller 112 Elemente | Vermerk ergänzt („wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen“, Verweis §24); keine Versionsänderung |
+| Berichte unter `docs/reviews/`, `docs/screening/dossier.md` | 508 Zitate in 51 Dateien durch „[Zitat entfernt, siehe Fundstelle]“ ersetzt (Abgleich mit den 1.129 bekannten Zitaten des Katalogs, dazu die Leitlinien-Abgleiche, Lizenztexte und Extraktionsberichte) |
+| Onkopedia NSCLC Tab. 12 und SCLC Tab. 9 | als „eigene Darstellung der Termine“ gekennzeichnet; Legenden, Fußnoten und Einleitungstexte nicht mehr wörtlich |
+
+Geblieben, weil sie Teil der Fundstelle oder lizenzrechtlich vorgeschrieben sind: Titel,
+Überschriften, Namen von Feldern, Skalen und Instrumenten, LOINC-Namen und andere amtliche
+Anzeigetexte, Pflichtvermerke der Rechteinhaber, der Wortlaut der eigenen Erhebungen.
+
+### 24.3 Regel und Prüfung
+
+- `CONTRIBUTING.md`: neuer Abschnitt „Zitate und Fundstellen“; Hinweis zu Namen, Initialen und
+  E-Mail-Adressen Dritter.
+- `schemas/data-element.schema.json`: `quote` nur bei `source: Expert:innen-Erhebung MiHUB`
+  (if/then-Regel; `validate.py` meldet einen Verstoß als Fehler, getestet); Beschreibung von
+  `accessed` angepasst.
+- `schemas/TEMPLATE.element.yaml`, Issue-Formulare, PR-Vorlage: Regel ergänzt.
+- `scripts/verify-quotes.py`: meldet Zitate aus fremden Quellen als UNZULAESSIG; `--history` für
+  ältere Fassungen.
+- `NOTICE.md` §2, `README.md` (Drittinhalte, Dateiliste), `DISCLAIMER.md` (EN/DE), `AI_USAGE.md`:
+  auf den neuen Stand gebracht.
+
+### 24.4 Einträge mit eingeschränkter Lizenz
+
+Optionen A–F mit Empfehlung in `docs/reviews/2026-12-20-lizenzpruefung.md` §9.7. Nicht umgesetzt;
+Entscheidung der Maintainer:in offen.
+
+Prüfungen: `validate.py` 112/112 OK, `build-catalog.py --check` 8/8 aktuell,
+`validate-agent-skills.py` OK, `check-duplicates.py` ohne Befund, alle geänderten JSON/YAML lesbar,
+`verify-quotes.py` ohne UNZULAESSIG.

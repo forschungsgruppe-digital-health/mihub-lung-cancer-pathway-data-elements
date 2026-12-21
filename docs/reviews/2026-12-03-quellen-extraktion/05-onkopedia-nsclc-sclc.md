@@ -36,7 +36,7 @@
 - **Schwerpunkt:** Angaben, an denen die Therapiealgorithmen der Leitlinien verzweigen: Staging-Untersuchungen, Stadien-Zusätze (Robinson, VLD/LD/ED), Biomarker (PD-L1, Treiberalterationen mit EGFR-Gruppe, immunhistochemische Marker), funktionelle Operabilität, Resektabilität, Art und Ergebnis der Operation, Bestrahlungsschema, Stellung und Ende der Systemtherapie, platinfreies Intervall, Muster des Progresses.
 - **Einzige ausdrückliche Dokumentationsempfehlung:** SCLC Kap. 8.3.1.14 empfiehlt, die Begründung für einen späteren Einsatz von Tarlatamab in den Krankenunterlagen festzuhalten (Kandidat `offLabelUseJustification`).
 - **Was die Quelle nicht liefert:** Grade und Evidenzlevel; Datendefinitionen, Kodes oder Wertelisten; Grenzwerte der funktionellen Operabilität (Verweis auf ERS/ESTS); Namen der Instrumente für geriatrisches Assessment und Ernährungsscreening; Angaben zu Psychoonkologie, Tabakentwöhnung, Symptomerfassung in der Palliativversorgung und Tumordokumentation.
-- **Veraltet in der Quelle:** NSCLC Kap. 3.2 und die Zusammenfassung beschreiben die Früherkennung noch als geplant („Der Start ist für 2025 geplant“).
+- **Veraltet in der Quelle:** NSCLC Kap. 3.2 und die Zusammenfassung beschreiben die Früherkennung noch als geplant („[Zitat entfernt, siehe Fundstelle]“).
 - **Widerspruch in der Quelle:** NSCLC Kap. 6.1.4.4 nennt Osimertinib nach Radiochemotherapie einen Off-Label-Einsatz, Abbildung 4 (Fußnote 7) nennt es zugelassen. Die NSCLC-Leitlinie führt außerdem UICC 8 und UICC 9 nebeneinander.
 
 ## Alle Kandidaten
@@ -191,7 +191,7 @@
 - **Abschnitt:** diagnostik-staging · **Priorität:** B · **Sensibel:** nein
 - **Datentyp:** dateTime · **Werte / Einheit:** Datum; Alternative laut Quelle: MRT Thorax/Oberbauch mit Kontrastmittel, falls CT nicht durchführbar
 - **Bezug zum Katalog:** neu
-- **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.2.1 Erstdiagnose; Tabelle 2, Zeile „CT Thorax / Oberbauch mit Kontrastmittel, oder FDG-PET-CT“; Druckfassung S. 12; Abruf 2026-12-03
+- **Fundstelle 1:** [Onkopedia NSCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html), Stand April 2025, Kap. 5.2.1 Erstdiagnose; Tabelle 2, Zeile „[Zitat entfernt, siehe Fundstelle]“; Druckfassung S. 12; Abruf 2026-12-03
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: Tabelle, Spalte „Empfehlung“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
   - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Fundstelle 2:** [Onkopedia SCLC](https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html), Stand August 2026, Kap. 5.2.1 Erstdiagnose; Tabelle 2, Stufe 1, Zeile „CT Thorax / Abdomen mit KM / FDG-PET-CT“; Druckfassung S. 11; Abruf 2026-12-03
@@ -403,7 +403,7 @@
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
   - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** mCODE STU4 (hl7.fhir.us.mcode 4.0.0): Tumor Marker Test Profile
-- **Hinweise:** Gegenprüfung: zusammengeführt aus neuroendocrineMarkerExpression (SCLC, Diagnosesicherung) und ttf1Expression (NSCLC, Prädiktor für Pemetrexed), weil TTF-1 in beiden Kandidaten stand. TTF-1 dient auch der Typisierung (NSCLC Tab. 9: Plattenepithelkarzinom p40+, TTF1-); p40 ist hier nicht vorgeschlagen. Die molekularen SCLC-Subtypen (SCLC-A, -N, -P, -Y, -I) sind nicht vorgeschlagen: Laut SCLC Kap. 2.5 kann die Klassifikation „bislang nicht für eine Therapieentscheidung herangezogen werden“.
+- **Hinweise:** Gegenprüfung: zusammengeführt aus neuroendocrineMarkerExpression (SCLC, Diagnosesicherung) und ttf1Expression (NSCLC, Prädiktor für Pemetrexed), weil TTF-1 in beiden Kandidaten stand. TTF-1 dient auch der Typisierung (NSCLC Tab. 9: Plattenepithelkarzinom p40+, TTF1-); p40 ist hier nicht vorgeschlagen. Die molekularen SCLC-Subtypen (SCLC-A, -N, -P, -Y, -I) sind nicht vorgeschlagen: Laut SCLC Kap. 2.5 kann die Klassifikation „[Zitat entfernt, siehe Fundstelle]“.
 
 ### 20. `ki67ProliferationIndex`
 
@@ -506,7 +506,7 @@
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollten“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
   - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** MII KDS Modul Onkologie 2026.0.3: MII_PR_Onko_Tumorkonferenz (CarePlan; das Profil hat einen eigenen Abschnitt für die Empfehlung eines molekularen Tumorboards, „activity:extended“; Inhalt nicht geprüft)
-- **Hinweise:** Kap. 6.1.6.2.1.2 nennt denselben Schritt für BRAF-Mutationen außerhalb V600: „Hier sollte ein molekulares Tumorboard konsultiert werden.“ tumorBoardDecision im Katalog meint das allgemeine Tumorboard. Gegenprüfung: Die MII führt ein eigenes Modul „Molekulares Tumorboard“; es wurde nicht gelesen.
+- **Hinweise:** Kap. 6.1.6.2.1.2 nennt denselben Schritt für BRAF-Mutationen außerhalb V600: „[Zitat entfernt, siehe Fundstelle]“ tumorBoardDecision im Katalog meint das allgemeine Tumorboard. Gegenprüfung: Die MII führt ein eigenes Modul „Molekulares Tumorboard“; es wurde nicht gelesen.
 
 ### 27. `functionalOperabilityAssessment`
 
@@ -929,7 +929,7 @@
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „erforderlich“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
   - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
-- **Hinweise:** Einzige Stelle beider Leitlinien, die ausdrücklich eine Dokumentation in den Krankenunterlagen empfiehlt (Tarlatamab ab der dritten Linie). Die NSCLC-Aussage betrifft Osimertinib nach Radiochemotherapie und widerspricht Abbildung 4, Fußnote 7 derselben Leitlinie („Osimertinib ist zugelassen bei Pat., die nach definitiver Radiochemotherapie nicht progredient sind“); der Zulassungsstand ist vor einer Aufnahme zu prüfen.
+- **Hinweise:** Einzige Stelle beider Leitlinien, die ausdrücklich eine Dokumentation in den Krankenunterlagen empfiehlt (Tarlatamab ab der dritten Linie). Die NSCLC-Aussage betrifft Osimertinib nach Radiochemotherapie und widerspricht Abbildung 4, Fußnote 7 derselben Leitlinie („[Zitat entfernt, siehe Fundstelle]“); der Zulassungsstand ist vor einer Aufnahme zu prüfen.
 
 ### 54. `cytokineReleaseSyndrome`
 
@@ -997,7 +997,7 @@
   - Grad: keine – Onkopedia vergibt keine Empfehlungsgrade (Wortlaut: „sollte“) · Evidenz: keine Angabe – Onkopedia weist keine Evidenzlevel aus
   - Zitat: [Wortlaut nicht wiedergegeben, siehe Fundstelle]
 - **Standards (Profilname geprüft):** keine geprüft
-- **Hinweise:** Kap. 6.1.6.2.1.1 nennt auch für ALK-positive Tumoren eine thrombotische Diathese, „die frühzeitig erkannt und behandelt werden sollte“. Das thromboembolische Ereignis selbst lässt sich mit adverseEventCtcae abbilden. Verwandt: currentMedicationPlan.
+- **Hinweise:** Kap. 6.1.6.2.1.1 nennt auch für ALK-positive Tumoren eine thrombotische Diathese, „[Zitat entfernt, siehe Fundstelle]“. Das thromboembolische Ereignis selbst lässt sich mit adverseEventCtcae abbilden. Verwandt: currentMedicationPlan.
 
 ### 59. `fertilityPreservationCounselling`
 
