@@ -111,7 +111,7 @@ Texte, Aussagen der eigenen Erhebung und eine Passage aus der oBDS-Feldbeschreib
 
 Nach Zustimmung der Maintainer:in („Ja, ersetzen“) außerhalb des Katalogs umgesetzt (Audit-Log §30.3):
 
-- **70 Ersetzungen** in 15 Dateien: Sätze aus Onkopedia, oBDS (Schema und XSD-Annotation), Gesetzen
+- **76 Ersetzungen** in 14 Dateien: Sätze aus Onkopedia, oBDS (Schema und XSD-Annotation), Gesetzen
   und Richtlinien (KFE-RL, LuKrFrühErkV, EBM-Leistungslegende, Versicherteninformation),
   S3-LL Lungenkarzinom, Definitionen aus KDL, IHE-D, NCIt, RadLex, ACR Lung-RADS und LCSR, DICOM,
   HL7 (v3, FHIR, EU Imaging, mCODE), OMOP CDM, IHE AIR und openEHR, jeweils durch eigene
