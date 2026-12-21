@@ -5,7 +5,7 @@ Forschungsgruppe Digital Health (FGDH), Technische Universität Dresden (2026)
 
 > **Stand: 2026-12-21.** Überarbeitet nach der Lizenzprüfung vom 2026-12-20
 > ([`docs/reviews/2026-12-20-lizenzpruefung.md`](docs/reviews/2026-12-20-lizenzpruefung.md)) und
-> der dritten Gesamtprüfung vom 2026-12-21 (`docs/audit-log.md` §23). Die
+> der dritten Gesamtprüfung vom 2026-12-21 (`docs/audit-log.md` §24). Die
 > Quellen wurden am 2026-11-28 gelesen und am 2026-12-20 erneut geprüft, soweit nichts anderes
 > dabeisteht.
 > **Entwurf:** KI-gestützt zusammengestellt (siehe [`AI_USAGE.md`](AI_USAGE.md)), noch nicht
@@ -273,7 +273,7 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
   wie die Klassifikation es beschreibt.
 - **In Klärung:** die weltweite Abrufbarkeit und die Frage der Genehmigung nach Teil VI § 1 Nr. 4 d
   (beides wie bei ICD-O-3). Drei Anzeigetexte, die vom amtlichen Titel abwichen, sind seit
-  2026-12-20 berichtigt (`dyspneaIntensityNrs`, `functionalStatus`; Audit-Log §21). Bis zur Antwort bleiben die Einträge mit diesen Hinweisen stehen (Risikoabwägung: `docs/reviews/2026-12-20-lizenzpruefung.md` §9.7; Anfrage vorbereitet: `docs/reviews/2026-12-21-anfragen-rechteinhaber.md`).
+  2026-12-20 berichtigt (`dyspneaIntensityNrs`, `functionalStatus`; Audit-Log §22). Bis zur Antwort bleiben die Einträge mit diesen Hinweisen stehen (Risikoabwägung: `docs/reviews/2026-12-20-lizenzpruefung.md` §9.7; Anfrage vorbereitet: `docs/reviews/2026-12-21-anfragen-rechteinhaber.md`).
 - **Quellen (gelesen 2026-11-28):**
   - BfArM, Downloadbedingungen, Stand 2025-08-01, Teil VI mit Anhang (Adresse wie bei
     ICD-10-GM)
@@ -324,7 +324,7 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
   trademark is registered by ICH.
 - **Im Katalog:** keine MedDRA-Codes mehr. Die drei Beispiel-Codings in `adverseEventCtcae` und
   zwei weitere Codes in Hinweisen und Entwürfen sind am 2026-12-20 entfernt worden (Entscheidung der
-  Maintainer:in, Audit-Log §21). Das Element nennt Ereignisse als CTCAE-Begriffe des National
+  Maintainer:in, Audit-Log §22). Das Element nennt Ereignisse als CTCAE-Begriffe des National
   Cancer Institute und verweist für MedDRA-Codes auf das ValueSet `mii-vs-onko-nebenwirkung-art` der
   Medizininformatik-Initiative. Ältere Fassungen (Git-Historie, Releases bis `v0.1.0-rc.2`) enthalten
   die Codes noch. Die CTCAE beruhen nach Angabe des NCI auf MedDRA-Begriffen.

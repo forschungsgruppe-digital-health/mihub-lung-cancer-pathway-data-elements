@@ -4,7 +4,7 @@
 >
 > **KI-Unterstützung:** Claude Code (Opus 5.5) mit einem KI-Sub-Agenten für Recherche und Bericht (Abschnitte 1–8) und einer Gegenprüfung der tragenden Klauseln an den Primärquellen (Abschnitt 9). Keine Person hat die rechtlichen Einordnungen geprüft. Offenlegung: `AI_USAGE.md`. **Keine Rechtsberatung.**
 >
-> **Umsetzung:** Abschnitt 9 und `docs/audit-log.md` §21. MedDRA-Codes sind in diesem Bericht entfernt (Entscheidung der Maintainer:in).
+> **Umsetzung:** Abschnitt 9 und `docs/audit-log.md` §22. MedDRA-Codes sind in diesem Bericht entfernt (Entscheidung der Maintainer:in).
 
 Stand: 2026-12-20. Geprüft: Branch `dev`, Commit `dbe4172`; dazu `main` und die Tags `v0.1.0-rc.1` und `v0.1.0-rc.2`.
 Alle Webquellen wurden am 2026-12-20 gelesen, sofern nichts anderes dabeisteht.
@@ -491,23 +491,23 @@ Nicht selbst gegengeprüft: ATC-Impressum, KDL, MedDRA-Erklärung der MSSO, RadL
 - Freigegeben je Element: `dyspneaIntensityNrs` und `functionalStatus` (ICF-Titel), `palliativeCareTier` (deutscher SNOMED-Begriff), LOINC-Namen in den Hinweistexten.
 - Glossar: GPS, CC BY-ND 4.0, RadLex, NCIt.
 
-### 9.3 Inhaltliche Befunde nebenbei (nicht lizenzbezogen; im Glossar korrigiert am 2026-12-20, `docs/audit-log.md` §21.7)
+### 9.3 Inhaltliche Befunde nebenbei (nicht lizenzbezogen; im Glossar korrigiert am 2026-12-20, `docs/audit-log.md` §22.7)
 
 - `GLOSSARY.md` nennt SNOMED-CT-Codes, die nicht in der International Edition stehen (271879005, 1217138004, 713600000, 252464004; Bericht 3.1).
 - `GLOSSARY.md` nennt sieben LOINC-Codes mit ungültiger Prüfziffer (65488-5, 62106-6, 21678-9, 81238-6, 84141-0, 30688-4, 17129-7) und zwei gültige Codes, die etwas anderes bezeichnen: 73831-0 beim EORTC QLQ-C30 („Adolescent depression screening assessment“) und 89200-0 beim IPOS („Phenotypic lab test method used to determine resistance [Identifier] in Isolate“).
 
 ### 9.4 Nachtrag: LOINC-Namen in Berichten und Screening-Unterlagen
 
-Am 2026-12-20 wurden in `docs/reviews/` und `docs/screening/` an 764 Stellen die LOINC-Namen ergänzt, die Screening-Erhebungsmappe bekam den Hinweis auf Drittinhalte, und `NOTICE.md` nennt die Hinweise Dritter für 8 weitere Codes. Einzelheiten: `docs/audit-log.md` §21.6.
+Am 2026-12-20 wurden in `docs/reviews/` und `docs/screening/` an 764 Stellen die LOINC-Namen ergänzt, die Screening-Erhebungsmappe bekam den Hinweis auf Drittinhalte, und `NOTICE.md` nennt die Hinweise Dritter für 8 weitere Codes. Einzelheiten: `docs/audit-log.md` §22.6.
 
 ### 9.5 Nachtrag: unabhängige Nachprüfung und Zenodo
 
-Am 2026-12-20 hat ein zweiter KI-Sub-Agent den ganzen Baum unabhängig nachgeprüft, ein dritter die Veröffentlichung bei Zenodo recherchiert. Befunde, Umsetzung (u. a. `.zenodo.json`, `catalog/README.md`, RadLex-Lizenz, Zitatquellen in NOTICE §2) und verbleibende Punkte: `docs/audit-log.md` §21.8.
+Am 2026-12-20 hat ein zweiter KI-Sub-Agent den ganzen Baum unabhängig nachgeprüft, ein dritter die Veröffentlichung bei Zenodo recherchiert. Befunde, Umsetzung (u. a. `.zenodo.json`, `catalog/README.md`, RadLex-Lizenz, Zitatquellen in NOTICE §2) und verbleibende Punkte: `docs/audit-log.md` §22.8.
 
 
 ### 9.6 Nachtrag: dritte Gesamtprüfung (2026-12-21)
 
-Am 2026-12-21 hat ein weiterer KI-Sub-Agent alle 545 eingecheckten Dateien nur lesend geprüft. Stärkster Befund war die Zitatsammlung in der Quellen-Extraktion: rund 13 000 Wörter aus der S3-LL Lungenkarzinom und Onkopedia. Diese Zitate sind entfernt; dort stehen jetzt nur noch Fundstellen. Weitere Befunde betrafen unvollständige oder falsche Angaben in `NOTICE.md` und `README.md`, fehlende Pflichtvermerke in den Markdown-Sichten, den Excel-Mappen und im Glossar, den Hinweis im Code of Conduct, die Lizenz von `skills/`, einzelne LOINC-Namen und SNOMED-Bezeichnungen. Alles umgesetzt nach Freigabe der Maintainer:in; Einzelheiten und offene Punkte in `docs/audit-log.md` §23.
+Am 2026-12-21 hat ein weiterer KI-Sub-Agent alle 545 eingecheckten Dateien nur lesend geprüft. Stärkster Befund war die Zitatsammlung in der Quellen-Extraktion: rund 13 000 Wörter aus der S3-LL Lungenkarzinom und Onkopedia. Diese Zitate sind entfernt; dort stehen jetzt nur noch Fundstellen. Weitere Befunde betrafen unvollständige oder falsche Angaben in `NOTICE.md` und `README.md`, fehlende Pflichtvermerke in den Markdown-Sichten, den Excel-Mappen und im Glossar, den Hinweis im Code of Conduct, die Lizenz von `skills/`, einzelne LOINC-Namen und SNOMED-Bezeichnungen. Alles umgesetzt nach Freigabe der Maintainer:in; Einzelheiten und offene Punkte in `docs/audit-log.md` §24.
 
 ### 9.7 Nachtrag: Einträge, deren Lizenz die Veröffentlichung einschränkt (2026-12-21)
 
@@ -555,4 +555,4 @@ Zenodo-Beschreibungen, keine Umschreibung der Git-Historie.
   Risikoabwägung je System vermerkt. Restrisiko: gering, weil die Titel unverändert und mit
   Quellenangabe stehen und die Inhalte zur breiten Nutzung angeboten werden (Einschätzung, keine
   Rechtsauskunft). Neu bewerten, sobald eine Antwort vorliegt.
-- Audit-Log §25.
+- Audit-Log §26.
