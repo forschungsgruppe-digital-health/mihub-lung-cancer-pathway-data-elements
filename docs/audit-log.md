@@ -1383,7 +1383,7 @@ Danach tragen alle LOINC-Antwortcodes und -listen in `elements/` ihren Antwortte
 | `scripts/build-elicitation-workbook.py`, `templates/datenelement-erhebung.xlsx`, `docs/screening/datenelement-erhebung-screening.xlsx` | Blatt „Anleitung“: SNOMED-GPS-Vermerk; Screening-Mappe zusätzlich RadLex-Vermerk mit Hinweis, beim Versand die Lizenz beizulegen | SNOMED GPS; RadLex License 2.1 §3(a) | Befund 7 |
 | `GLOSSARY.md` | Drittinhalte-, LOINC- und SNOMED-GPS-Vermerk im Kopf | LOINC-Lizenz; SNOMED GPS | Befund 13 |
 | `.github/ISSUE_TEMPLATE/change-data-element.yml`, `.github/PULL_REQUEST_TEMPLATE.md` | Bestätigung der Lizenz eingehender Beiträge | CC BY 4.0 | Befund 16 |
-| `docs/screening/pruefprotokoll.json`, `docs/screening/entwuerfe/noduleMalignancyProbability.yaml` | LOINC-Namen bzw. Part-Namen zu 42349-1, 44697-1, 63924-5, 64004-5, LP248771-0, LP405112-6, LP416790-6, LP416850-8, 101444-8; SNOMED 1217294009 mit Vorzugsbezeichnung | tx.fhir.org (LOINC 2.83, SNOMED CT INT) | Befunde 10, 11 |
+| `docs/screening/pruefprotokoll.json`, `docs/screening/entwuerfe/noduleMalignancyProbability.yaml` | LOINC-Namen bzw. Part-Namen zu 42349-1 „Reason for referral (narrative)“, 44697-1 „Lesion size.maximum dimension in Skin“, 63924-5 „What was the longest length of time you stopped smoking because you were trying to quit [PLCO]“, 64004-5 „Tobacco product [PhenX]“, LP248771-0 „Clinical terms not yet categorized“, LP405112-6 „Chest | Computed tomography | Radiology“, LP416790-6 „Consent | {Setting} | Document ontology“, LP416850-8 „Note | {Setting} | Document ontology“, 101444-8 „Solitary lung nod malignancy risk [Scale] Qualitative by Calculated.Nodify XL2“; SNOMED 1217294009 mit Vorzugsbezeichnung | tx.fhir.org (LOINC 2.83, SNOMED CT INT) | Befunde 10, 11 |
 | `docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/n6.md`, `ng2.md` | SNOMED-Bezeichnungen 1148692008, 183948000, 171001002 durch die Vorzugsbezeichnung ersetzt | tx.fhir.org | Befund 11 |
 
 ### 24.2 Geprüft, ohne Änderung
@@ -1560,3 +1560,15 @@ Prüfungen: `validate.py` 112/112 OK, `build-catalog.py --check` 8/8 aktuell,
 **Prüfungen:** `validate.py` 112/112 OK; `build-catalog.py --check` 8/8 aktuell; `build-fhir-logical-models.py` OK; `validate-agent-skills.py` OK; `check-license-privacy.py` ohne Fehler (BEKANNT=153). Terminologie: 440 Codings (443 der Tiefenprüfung abzüglich der 3 entfernten MedDRA-Codings); MII TermServ OK=410, lokal 30; tx.fhir.de OK=397, ICD-O-3 9 nicht gefunden (Server unvollständig), ICF 4 nicht prüfbar.
 
 **Offen:** keine neuen Punkte; die Befunde des Laufs von `license-privacy-check` vom selben Tag (`.zenodo.json`, LOINC-Namen im Audit-Log §24.1 und in `dyspneaIntensityNrs`, ECOG-Vermerk in `NOTICE.md`, ältere Releases) warten auf die Entscheidung der Maintainer:in.
+
+## 28 Befunde des Laufs von `license-privacy-check` behoben (2026-12-21)
+
+Lauf des Skills über das ganze Repository am 2026-12-21 (nur lesend); Freigabe der Maintainer:in für die Befunde 1–3 im Chat („Ja“). Befund 4 (Zenodo-Einträge und GitHub-Releases von `v0.1.0-rc.1`/`-rc.2` ohne Hinweis auf Drittinhalte und LOINC-Vermerk) bleibt bei der Maintainer:in, siehe §22.5 Nr. 6.
+
+| Änderungstyp | Ort | Quelle | Begründung |
+| --- | --- | --- | --- |
+| Beschreibung berichtigt | `.zenodo.json` (`description`, Absatz Licences) | Zitat-Regel (§25) | nannte noch wörtliche Zitate aus Leitlinien als Drittinhalt; der Katalog enthält keine mehr |
+| LOINC-Namen ergänzt | dieses Log §24.1 (9 Codes), `dyspneaIntensityNrs` (`provenance.history`, 89283-6) | tx.fhir.de, LOINC 2.83 | LOINC-Lizenz: Code nur mit LOINC-Namen; Text ohne Bedeutungsänderung, keine Versionsänderung |
+| Abschnitt ergänzt | `NOTICE.md` §3: Ausnahme LOINC-Namen und -Antworttexte mit Fragen- bzw. Stufenwortlaut (PROMIS 75261-8, ECOG LA9622-7 bis LA9626-8); Angaben zur ECOG Performance Status Scale (Name, Originalquelle Oken et al. 1982, PMID 7165009, Urhebervermerk) | ECOG-ACRIN, ECOG Performance Status (gelesen 2026-12-21) | der Satz „keine Fragebogentexte“ traf nicht ganz zu; ECOG-ACRIN erbittet die Angaben bei gedruckten Materialien |
+
+**Prüfungen:** `validate.py` 112/112 OK; `build-catalog.py --check` 8/8 aktuell; `validate-agent-skills.py` OK; `check-license-privacy.py` ohne Fehler.

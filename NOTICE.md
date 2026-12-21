@@ -487,12 +487,26 @@ Quellen der Rechteangaben (gelesen 2026-11-28):
 
 ## 3 Messinstrumente und Klassifikationen, die nur genannt werden
 
-Der Katalog nennt Instrumente nur mit Namen, Wertebereich und Fundstelle. Er enthält keine
-Fragebogentexte. Die Rechte an den Instrumenten liegen bei ihren Inhabern, unter anderem: EORTC
+Der Katalog nennt Instrumente nur mit Namen, Wertebereich und Fundstelle; eigene Fragebogentexte
+enthält er nicht. Ausnahme sind LOINC-Namen und LOINC-Antworttexte, die teils den Wortlaut einer
+Frage oder einer Stufe wiedergeben, z. B. 75261-8 (PROMIS, Hinweis in Abschnitt LOINC) und die
+Antwortcodes LA9622-7 bis LA9626-8 der ECOG-Skala; sie stehen unter der LOINC-Lizenz und den dort
+genannten Hinweisen Dritter. Die Rechte an den Instrumenten liegen bei ihren Inhabern, unter anderem: EORTC
 (QLQ-C30, QLQ-C15-PAL), NCCN (Distress Thermometer), Pfizer Inc. (PHQ-9), NCS Pearson, Inc.
 (BDI-II), MedChi (Barthel Index). Für den Einsatz eines Instruments gelten die Bedingungen des
 jeweiligen Inhabers; viele verlangen eine Erlaubnis. Nicht geprüft sind die Bedingungen für
 HADS, ESAS-r, IPOS/POS, MIDOS 2, Zarit Burden Interview, CAREPAL und die Häusliche Pflegeskala.
+
+ECOG Performance Status: Laut ECOG-ACRIN ist die Skala gemeinfrei und ohne Erlaubnis nutzbar.
+Für gedruckte Materialien erbittet ECOG-ACRIN den formalen Namen der Skala über der Skala, die
+Originalquelle und einen Urhebervermerk darunter. Wer die Grade aus dem Katalog druckt, gibt an:
+
+- Name: ECOG Performance Status Scale
+- Quelle: Oken MM, Creech RH, Tormey DC, Horton J, Davis TE, McFadden ET, Carbone PP. Toxicity
+  and response criteria of the Eastern Cooperative Oncology Group. Am J Clin Oncol.
+  1982;5(6):649-655. PMID: 7165009
+- Vermerk: The ECOG Performance Status Scale was developed by the Eastern Cooperative Oncology
+  Group (ECOG), now the ECOG-ACRIN Cancer Research Group, and published in 1982.
 
 CTCAE (Common Terminology Criteria for Adverse Events) stammt vom National Cancer Institute
 (NCI). Der Katalog nennt nur den Namen und die Grade.
@@ -503,7 +517,7 @@ Quellen (gelesen 2026-11-28):
 - NCCN, Permission to Cite or Use NCCN Content:
   https://www.nccn.org/guidelines/permission-to-cite-or-use-nccn-content
 - PHQ Screeners, Terms: https://www.phqscreeners.com/terms
-- ECOG-ACRIN, ECOG Performance Status Scale:
+- ECOG-ACRIN, ECOG Performance Status Scale (gelesen 2026-12-21):
   https://ecog-acrin.org/resources/ecog-performance-status/
 - NCI, CTCAE: https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events
 - NCI, Reuse of NCI Information: https://www.cancer.gov/policies/copyright-reuse
