@@ -7,9 +7,9 @@
 
 | Nr. | Rechteinhaber | Gegenstand | Kontaktweg | Versandt am | Antwort |
 | --- | --- | --- | --- | --- | --- |
-| 1 | AOK-Bundesverband / WIdO | ATC, amtliche deutsche Fassung | Impressum der amtlichen Fassung 2026 | — | — |
-| 2 | BfArM | ICD-O-3 und ICF, deutsche Ausgaben | Kontaktseite Klassifikationen auf bfarm.de | — | — |
-| 3 | DVMD e. V. | KDL | KDL-Seite auf dvmd.de | — | — |
+| 1 | AOK-Bundesverband / WIdO | ATC, amtliche deutsche Fassung (Issue #38) | Impressum der amtlichen Fassung 2026 | — | — |
+| 2 | BfArM | ICD-O-3 und ICF, deutsche Ausgaben (Issue #39) | Kontaktseite Klassifikationen auf bfarm.de | — | — |
+| 3 | DVMD e. V. | KDL (Issue #40) | KDL-Seite auf dvmd.de | — | — |
 
 Gemeinsame Angaben für alle Anfragen:
 

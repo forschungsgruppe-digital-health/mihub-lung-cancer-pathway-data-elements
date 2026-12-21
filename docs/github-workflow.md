@@ -7,7 +7,7 @@
   **`dev`**; Freigabe in eine Release erfolgt via PR `dev` → `main`. Nicht direkt auf `main` pushen.
 - **CODEOWNERS** je Phase (klinisch-fachliche Reviewer:innen), siehe [`.github/CODEOWNERS`](../.github/CODEOWNERS).
   Die Teams `@mihub-ap8/*` sind Platzhalter und auf GitHub noch nicht angelegt (Issue #26).
-- **Issue-Formulare** (`.github/ISSUE_TEMPLATE/`): „Neues Datenelement vorschlagen“, „Änderung / Rückmeldung zu bestehendem Element“ und „Frage“; Pflichtfelder u. a. Phase, Bezeichnung und Quellen-Bezug bzw. betroffenes Element und gewünschte Änderung.
+- **Issue-Formulare** (`.github/ISSUE_TEMPLATE/`): „Neues Datenelement vorschlagen“, „Änderung / Rückmeldung zu bestehendem Element“, „Frage“ und „Risiko (Lizenz, Datenschutz, Recht)“; Pflichtfelder u. a. Phase, Bezeichnung und Quellen-Bezug bzw. betroffenes Element und gewünschte Änderung. Risiko-Issues (Label `risiko`) halten offene Lizenz- und Rechtsfragen mit Einstufung, Maßnahmen und Entwurf einer Anfrage fest; personenbezogene Daten und Lizenznummern gehören nicht hinein.
 - **PR-Template**: Checkliste (Schema valid, CSV neu generiert, LL-Referenz angegeben, Klinik-Reviewer markiert).
 
 ## 2 Branching-/Commit-Konvention

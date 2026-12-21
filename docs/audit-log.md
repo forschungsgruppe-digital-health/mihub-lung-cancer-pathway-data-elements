@@ -1572,3 +1572,20 @@ Lauf des Skills über das ganze Repository am 2026-12-21 (nur lesend); Freigabe 
 | Abschnitt ergänzt | `NOTICE.md` §3: Ausnahme LOINC-Namen und -Antworttexte mit Fragen- bzw. Stufenwortlaut (PROMIS 75261-8, ECOG LA9622-7 bis LA9626-8); Angaben zur ECOG Performance Status Scale (Name, Originalquelle Oken et al. 1982, PMID 7165009, Urhebervermerk) | ECOG-ACRIN, ECOG Performance Status (gelesen 2026-12-21) | der Satz „keine Fragebogentexte“ traf nicht ganz zu; ECOG-ACRIN erbittet die Angaben bei gedruckten Materialien |
 
 **Prüfungen:** `validate.py` 112/112 OK; `build-catalog.py --check` 8/8 aktuell; `validate-agent-skills.py` OK; `check-license-privacy.py` ohne Fehler.
+
+## 29 Risiko-Issues, Abgleich SNOMED CT, Prüfung weiterer Bedingungen (2026-12-21)
+
+Auftrag der Maintainer:in (Chat, 2026-12-21) zu den offenen Punkten der Lizenzprüfung: Anleitung zum Zurückziehen der älteren Releases (nur im Chat, keine Änderung), Abgleich der SNOMED-CT-Bezeichnungen, neue Issue-Vorlage „Risiko“, offene Punkte als Risiko-Issues mit Entwurf, Prüfung der Terminologieserver und der Systeme EBM, RadElement und openEHR.
+
+| Änderungstyp | Ort | Quelle | Begründung |
+| --- | --- | --- | --- |
+| Abgleich SNOMED CT | alle 942 Codes, 1 485 Codings in `elements/`, `docs/` (YAML, JSON) | tx.fhir.org, International Edition 20260701, `$lookup` mit Bezeichnungen | Ersatz für den Abgleich mit der GPS-Datei: Elemente 213/213 und weitere 1 185 Codings tragen die englische Vorzugsbezeichnung; 69 ohne Anzeigetext, 16 Nennungen inaktiver und 1 Code einer nationalen Erweiterung nur als verworfene Kandidaten im Screening-Prüfprotokoll |
+| Anzeigetext berichtigt | `docs/screening/pruefprotokoll.json` (1290027009: Synonym „Consultation for smoking cessation“ → Vorzugsbezeichnung „Smoking cessation consultation“) | wie oben | GPS deckt nur Vorzugsbezeichnung und FSN; die Gegenprüfung im Protokoll hatte die Korrektur schon verlangt |
+| Issue-Vorlage neu | `.github/ISSUE_TEMPLATE/risk.yml`, Label `risiko`; Hinweis in `docs/github-workflow.md` | Auftrag | Risiken mit Einstufung, Maßnahmen und Entwurf verfolgen; ohne personenbezogene Daten und Lizenznummern |
+| Risiko-Issues | #38 ATC (WIdO), #39 ICD-O-3/ICF (BfArM), #40 KDL (DVMD), #41 Terminologieserver, #42 Contributor Covenant/INA/CraNE/MII-Consent, #43 openEHR/RadElement/EBM in den Screening-Entwürfen; Verweise in `docs/reviews/2026-12-21-anfragen-rechteinhaber.md` | Lizenzprüfung §9.7, Prüfung vom 2026-12-21 | offene Punkte nachverfolgbar; Entwürfe der Anfragen im Issue |
+| Prüfung Terminologieserver | — (Ergebnis in #41) | mii-termserv.de/licenses und Zugangsseite, tx.fhir.de/de/terms und /de/licenses, tx.fhir.org (gelesen 2026-12-21) | kein Server gibt ein eigenes Veröffentlichungsrecht; MII: Nutzungsvereinbarung nicht im Repo; tx.fhir.de: kein Bulk-Download, Absprache bei hohem Volumen; tx.fhir.org: keine Bedingungen gefunden |
+| Prüfung EBM, RadElement, openEHR | — (Ergebnis in #43) | openehr.org/governance (klinische Modelle CC BY-SA), radelement.org/about/license (CC BY-ND 4.0), kbv.de/impressum | Vermerke in `NOTICE.md` fehlen; 5 wörtliche Textstellen aus Archetypen in 4 Screening-Entwürfen |
+
+Die Prüfung der SNOMED-CT-Affiliate-Lizenz der Maintainer:in ist nur im Chat berichtet; Lizenznummer und Kontaktdaten gehören nicht in das Repository.
+
+**Prüfungen:** `validate.py` 112/112 OK; `build-catalog.py --check` 8/8 aktuell; `check-license-privacy.py` ohne Fehler; JSON des Prüfprotokolls lesbar.
