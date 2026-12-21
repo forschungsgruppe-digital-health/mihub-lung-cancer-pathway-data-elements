@@ -28,14 +28,12 @@ value_set:
   - system: snomed-ct
     code: '709503007'
     display: Assessment of quality of life
-  - system: snomed-ct
-    code: '273446001'
-    display: European Organisation for Research and Treatment of Cancer - Quality of Life questionnaire
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-score-instance
   resource: Observation
-  path: Observation.valueQuantity ({score}); Observation.code; Observation.derivedFrom -> QuestionnaireResponse
+  path: Observation.valueQuantity ({score}); Observation.code; Observation.derivedFrom -> QuestionnaireResponse;
+    Observation.method = SNOMED CT 273446001 (nur bei EORTC-Fragebögen)
   notes: 'MII KDS PRO 2026.7.0 (stabil), generische Score-Instanz. value[x] erlaubt nur Quantity, CodeableConcept
     oder string, kein integer. Der Wert kommt daher als valueQuantity mit UCUM {score}. Der Code folgt
     dem MII-Muster aus https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/CodeSystem/mii-cs-pro-score-catalogue.
@@ -47,10 +45,15 @@ standard_mappings:
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
   resource: Observation
-  path: Observation.code; Observation.valueQuantity (UCUM {score}); Observation.derivedFrom -> QuestionnaireResponse
+  path: Observation.code; Observation.valueQuantity (UCUM {score}); Observation.derivedFrom -> QuestionnaireResponse;
+    Observation.method = SNOMED CT 273446001 (nur bei EORTC-Fragebögen)
   notes: 'FHIR R4 (4.0.1). valueQuantity statt valueInteger: EORTC-Skalenwerte sind nach der linearen
     Transformation auf 0–100 meist nicht ganzzahlig, und Observation.value[x] kennt kein decimal (siehe
     offenen Punkt zum Datentyp). Die Einzelantworten stehen in einer eigenen QuestionnaireResponse (http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse).'
+constraints_de: Instrument und Skala immer mit angeben (Observation.method bzw. verknüpfter Fragebogen).
+  Wertebereich und Richtung richten sich nach dem Instrument; bei der globalen Lebensqualitätsskala der
+  EORTC-Fragebögen linear transformierter Wert 0–100, höher = bessere Lebensqualität. Werte verschiedener
+  Instrumente nicht miteinander vergleichen.
 care_process:
   trigger: Aufnahme in die Palliativversorgung und im Verlauf (bei Phasenwechsel)
   frequency_pattern: per-encounter / Q1M in SPV
@@ -147,10 +150,13 @@ provenance:
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
       liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt,
-      Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+      Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): Einschränkung zu Instrument, Wertebereich und
+      Richtung ergänzt; Beziehung zu qolEortcQlqC30 specializes → generalizes; Instrument-Code 273446001
+      aus value_set.codings in das Mapping (Observation.method) verschoben (extensible, nicht brechend);
+      2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne
+      Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -186,6 +192,12 @@ provenance:
     scope: standard_mappings
     result: 1 korrigiert
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: constraints_de, related_elements, value_set.codings, standard_mappings
+    result: constraints_de ergänzt; Beziehungsrichtung berichtigt, Instrument-Code verschoben
+    report: docs/audit-log.md §21
 issues:
 - 'frequency_pattern „Q1M in SPV“ ist keine Leitlinienempfehlung und durch die Leitlinienreferenzen des
   Elements (S3-LL Lungenkarzinom 5.1, Empf. 14.8; S3-LL Palliativmedizin 3.0, Tab. 9) nicht gedeckt. Die
@@ -215,7 +227,7 @@ issues:
   Zur Wertdarstellung (valueQuantity {score} statt integer, 2 Nachkommastellen) siehe das Issue zu datatype
   integer.'
 related_elements:
-- relation: specializes
+- relation: generalizes
   target: mihub.lung.surveillance.qolEortcQlqC30.v0.2
 - relation: dependsOn
   target: mihub.lung.palliative.symptomAssessmentInstrument.v0.1

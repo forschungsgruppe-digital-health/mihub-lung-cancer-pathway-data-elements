@@ -13,13 +13,14 @@ tumor_entity:
 - SCLC
 category: assessment
 datatype: boolean
-cardinality: 0..1
+cardinality: 0..*
 value_set:
   binding_strength: preferred
   codings:
   - system: snomed-ct
     code: '105408001'
     display: Spiritual assessment
+  standard_binding_status: mapped
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
@@ -42,8 +43,8 @@ constraints_de: Dokumentation dieses Ja/Nein-Merkmals sowie spiritueller/existen
   bzw. Einsichtnahme außerhalb des Betreuungsteams (z. B. in elektronischen Systemen) vorab mit der Patient:in
   abstimmen (S3-LL Palliativmedizin 3.0, Kap. 19.5, Empf. 19.8).
 care_process:
-  trigger: Aufnahme + bei Phasenwechsel
-  frequency_pattern: per-encounter
+  trigger: bei Aufnahme und im Verlauf, insbesondere bei Phasenwechsel
+  frequency_pattern: per-encounter-if-indicated
   responsible_role: Palliativ-Team / Seelsorge
 evidence:
   guideline_references:
@@ -113,10 +114,13 @@ provenance:
       Anliegen“ zur Prozedur „Erfassung“; „nein“ bedeutet jetzt „nicht erfasst“. Zudem Leitlinien-Resync,
       Terminologie- und Mapping-Korrekturen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
       liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
-      Freigabe 2026-12-03); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt,
-      Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+      Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): Kardinalität 0..1 → 0..* (wiederholte Erhebung);
+      Auslöser „bei Aufnahme und im Verlauf, insbesondere bei Phasenwechsel“, Takt per-encounter → per-encounter-if-indicated
+      (S3-LL Palliativmedizin 3.0, Empf. 19.3); standard_binding_status mapped erstmals angegeben; 2026-12-21:
+      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -152,3 +156,10 @@ provenance:
     scope: standard_mappings
     result: 2 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: cardinality, care_process.trigger, care_process.frequency_pattern, value_set.standard_binding_status
+    result: Kardinalität an die wiederholte Erhebung angeglichen; Erfassungstakt an die Quelle angeglichen;
+      Bindungsstatus angegeben
+    report: docs/audit-log.md §21

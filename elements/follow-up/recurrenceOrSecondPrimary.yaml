@@ -28,9 +28,6 @@ value_set:
   - system: snomed-ct
     code: '878806005'
     display: Second primary cancer
-  - system: icd-10-gm
-    code: C34.9
-    display: 'Bösartige Neubildung: Bronchus oder Lunge, nicht näher bezeichnet'
   - system: kdl
     code: SD150103
     display: Tumorkonferenzprotokoll
@@ -89,6 +86,19 @@ care_process:
   trigger: Detektion in Nachsorge
   frequency_pattern: ad-hoc
   responsible_role: MDT (Tumorboard)
+  data_flows:
+  - system: kis
+    actor_role: Onkolog:in / Pneumolog:in
+    usage_type: capture
+    sector: stationaer
+  - system: tumordokumentation
+    actor_role: Tumordokumentar:in
+    usage_type: store
+    sector: sektorenuebergreifend
+  - system: pvs
+    actor_role: Hausärzt:in
+    usage_type: read
+    sector: ambulant
 evidence:
   guideline_references:
   - source: S3-LL Lungenkarzinom
@@ -188,12 +198,17 @@ provenance:
       korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-20: Kardinalität von 0..1
       auf 0..* gelockert (ein Eintrag je Ereignis mit Datum), Zweitkarzinom jeder Entität mit Verweis
       auf cancerDiagnosis, S3-Fundstelle in Empfehlung und Hintergrund getrennt, DKG EB 10.6.1 und 10.3.2
-      ergänzt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20: Lizenzprüfung der Terminologien:
-      offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
-      der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt,
-      Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+      ergänzt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung): ICD-10-GM
+      C34.9 aus value_set.codings entfernt (trennt Rezidiv und Zweitkarzinom nicht; bleibt Beispiel im
+      Mapping, ICD-Code aus cancerDiagnosis), offener Punkt angepasst; data_flows ergänzt (KIS capture,
+      Tumordokumentation store, PVS read; DKG EB 10.3.2); offener Punkt um Verweis auf den Reviewer-Kommentar
+      der Nachsorge-WG ergänzt (Issue #31); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen
+      zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21:
+      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §22; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22;
+      docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -236,6 +251,12 @@ provenance:
       ergänzt
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
   - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.codings, issues, care_process.data_flows
+    result: C34.9 entfernt (nicht brechend, extensible), Datenflüsse ergänzt
+    report: docs/audit-log.md §21
+  - date: '2026-12-20'
     method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
       an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
     scope: Hinweis-, Mapping- und Prüftexte
@@ -250,11 +271,13 @@ issues:
   (Lokalisation unter 11); 1259237005 → Gesamtbeurteilung bzw. 17.2 = Y (Lokalisation offen). Bei 314954002
   und 399409002 zusätzlich Gesamtbeurteilung 17.2 = Y (im MII-Verlauf Observation.valueCodeableConcept
   = Y): 17.2 ist Pflichtfeld der Verlaufsmeldung, und Y umfasst laut oBDS-XSD Lokalrezidiv und/oder Metastasierung
-  nach vorheriger kompletter Tumorfreiheit. 878806005 und ICD-10-GM C34.9 → neue Condition bzw. Diagnosemeldung.
-  Für ein regionäres Lymphknotenrezidiv (17.4 = R) hat das Element keinen eigenen Code. KDL SD150103 ''Tumorkonferenzprotokoll''
-  ist eine Dokumentklasse, kein Befundwert. Zu entscheiden: Element aufteilen oder Transformationsregeln
-  festschreiben; außerdem, ob das kbv-mio-Mapping (Patientenkurzakte = Notfalldaten, kein Onko-Übergabeformat)
-  beibehalten wird.'
+  nach vorheriger kompletter Tumorfreiheit. 878806005 → neue Condition (ICD-10-GM-Code aus cancerDiagnosis)
+  bzw. Diagnosemeldung. Für ein regionäres Lymphknotenrezidiv (17.4 = R) hat das Element keinen eigenen
+  Code. KDL SD150103 ''Tumorkonferenzprotokoll'' ist eine Dokumentklasse, kein Befundwert. Zu entscheiden:
+  Element aufteilen oder Transformationsregeln festschreiben (Reviewer-Kommentar der Nachsorge-WG: getrennt
+  auflisten, Lokalisation relevant; docs/reviews/2026-10-13-erhebungen.md#wg-de-014; GitHub-Issue #31);
+  außerdem, ob das kbv-mio-Mapping (Patientenkurzakte = Notfalldaten, kein Onko-Übergabeformat) beibehalten
+  wird.'
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.bronchoscopyFollowUp.v0.1

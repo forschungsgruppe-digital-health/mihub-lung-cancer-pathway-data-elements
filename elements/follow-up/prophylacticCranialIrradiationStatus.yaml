@@ -3,9 +3,10 @@ uuid: fc877f9f-2c14-51b2-ab7d-4bf9c47e34f2
 name: prophylacticCranialIrradiationStatus
 label_de: Prophylaktische Schädelbestrahlung (PCI) — Status
 definition_de: Dokumentiert, ob nach Abschluss der Erstlinientherapie beim SCLC eine prophylaktische Schädelbestrahlung
-  durchgeführt wurde, nicht durchgeführt wurde (zugunsten einer MRT-Überwachung bzw. ohne Überwachung)
-  oder abgelehnt wurde. Steuerbedingung für das Schädel-MRT bei LD ohne PCI (Onkopedia SCLC Tab. 9) und
-  die MRT-Überwachung bei ED (Watch-and-Wait).
+  durchgeführt oder nicht durchgeführt wurde (zugunsten einer MRT-Überwachung bzw. ohne Überwachung).
+  Eine Ablehnung durch die Patient:in ist kein eigener Status, sondern der Grund der Nicht-Durchführung
+  (Procedure.statusReason). Steuerbedingung für das Schädel-MRT bei LD ohne PCI (Onkopedia SCLC Tab. 9)
+  und die MRT-Überwachung bei ED (Watch-and-Wait).
 phase: followup
 tumor_entity:
 - SCLC
@@ -17,7 +18,9 @@ value_set:
   standard_binding_status: no-standard-found
   notes: Kein SNOMED-CT-Prozedurkonzept für die prophylaktische Schädelbestrahlung auf dem MII TermServ
     (SNOMED CT 20260701) gefunden; OPS 8-52x codiert nur die Bestrahlungstechnik. Projekt-lokale Statuscodes;
-    perspektivisch FHIR Procedure (PCI) + Procedure.status.
+    perspektivisch FHIR Procedure (PCI) + Procedure.status. Der Wert declined (abgelehnt) wurde am 2026-12-20
+    entfernt, weil er sich mit den beiden Werten der Nicht-Durchführung überschnitt; die Ablehnung wird
+    als Grund erfasst.
   codings:
   - system: local-no-standard-binding
     code: performed
@@ -28,9 +31,6 @@ value_set:
   - system: local-no-standard-binding
     code: not-performed-no-surveillance
     display: PCI nicht durchgeführt — keine strukturierte MRT-Überwachung
-  - system: local-no-standard-binding
-    code: declined
-    display: PCI von der Patient:in abgelehnt
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -59,6 +59,9 @@ standard_mappings:
     trägt das Zielgebiet in bodySite (extensible https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-strahlentherapie-zielgebiet;
     Code 1.1 'Ganzhirn (Neurokranium, inklusive Meningen)' aus mii-cs-onko-strahlentherapie-zielgebiet).
     Abbildung der lokalen Statuscodes siehe offener Punkt.
+instruction_de: Lehnt die Patient:in die PCI ab, den Status nach der tatsächlichen Überwachung wählen
+  (not-performed-mri-surveillance oder not-performed-no-surveillance) und die Ablehnung als Grund angeben
+  (Procedure.statusReason).
 care_process:
   trigger: 'PCI-Entscheidung nach der Erstlinientherapie: nach kurativer Resektion und adjuvanter Chemotherapie
     (VLD: S3 Empf. 9.7; operierte LD: Onkopedia SCLC Kap. 8.1); nach Abschluss der (simultanen) Chemo-Strahlentherapie
@@ -153,7 +156,7 @@ evidence:
     recommendation_grade: '0'
     evidence_level: '3'
     accessed: '2026-10-15'
-    locator: Empf. 9.37 (evidenzbasiert, modifiziert 2026, Starker Konsens), Kap. 9.7, S. 450
+    locator: Empf. 9.37 (evidenzbasiert, modifiziert 2026, Starker Konsens), Kap. 9.7.2, S. 450
 iso13972_metadata:
   type: procedure
   keywords:
@@ -187,10 +190,14 @@ provenance:
       abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
       vor); 2026-12-20: Trigger mit VLD-/LD-Definition und PCI nach operierter LD, Referenz S3 Empf. 9.11,
       Seite zu Empf. 9.26 korrigiert, S3-Aussage zur MRT nach PCI, offener Punkt zu N1/Stadium IIB (Nachprüfung
-      gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die
-      Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+      gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung): Wert declined entfernt, Ablehnung
+      als Grund der Nicht-Durchführung (Procedure.statusReason); Definition, Ausfüllhilfe und offener
+      Punkt angepasst; QI-15-Nenner im offenen Punkt auf das Ansprechen nach Chemo-Strahlentherapie umgestellt
+      (recistResponse deckt den Anlass nicht ab); Fundort Empf. 9.37 Kap. 9.7 → Kap. 9.7.2; 2026-12-21:
+      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -231,6 +238,13 @@ provenance:
     scope: care_process.trigger, evidence, issues
     result: 3 Befunde und 1 Zusatzhinweis eingearbeitet, dabei 1 offener Punkt aufgenommen
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: definition_de, value_set, instruction_de, issues, evidence.guideline_references.locator
+    result: 1 lokaler Wert entfernt, Regel zur Ablehnung festgelegt; QI-15-Nenner präzisiert; Fundort
+      9.37 präzisiert
+    report: docs/audit-log.md §21
 issues:
 - 'Wertebereich/Kardinalität: Bei cardinality 1..1 fehlt ein Status „PCI nicht indiziert“. Er betrifft
   (a) fehlende Remission bzw. fehlendes Ansprechen oder Progress nach der Erstlinientherapie (S3-LL Lungenkarzinom
@@ -241,15 +255,18 @@ issues:
   aber nicht. Lokalen Code ergänzen oder Kardinalität 0..1 mit Anwendbarkeitsbedingung (SCLC nach kurativer
   Resektion oder mit Remission/Ansprechen nach Erstlinientherapie) festlegen und mit care_process.trigger
   abstimmen. Den Nenner von QI 15 (S3 Kap. 18, Tab. 45: LD mit Remission nach Chemo-Strahlentherapie)
-  über das Ansprechen (recistResponse) ableiten, nicht über diesen Status.'
+  über das Ansprechen nach Chemo-Strahlentherapie ableiten, nicht über diesen Status; recistResponse deckt
+  diesen Anlass nicht ab (Entwurf responseAfterChemoradiotherapy, Phase treatment, noch nicht freigegeben;
+  dependsOn erst nach dessen Freigabe ergänzen). Der Bezug zu recistResponse bleibt für das ED-SCLC.'
 - 'Lokale Statuscodes von prophylacticCranialIrradiationStatus auf MII und oBDS abbilden. MII mii-pr-onko-strahlentherapie:
-  performed → Procedure.status completed; not-performed-mri-surveillance, not-performed-no-surveillance
-  und declined → status not-done mit statusReason (example-gebunden, lokale Gründe möglich). Das Profil
-  verlangt aber auch bei not-done performed[x] (Period) 1..1 und eine Intention (K, P, S, X, O). oBDS:
-  Meldbar ist nur die durchgeführte PCI (14.3 Zielgebiet 1.1, 14.1 Intention K oder P); eine Ablehnung
-  nur über 19.2 bei vorliegender Therapieempfehlung; für die MRT-Überwachung käme allenfalls 19.1 Therapieempfehlung
-  AS (Active Surveillance) in Frage. Zu entscheiden: Nicht-Durchführung, Ablehnung und MRT-Überwachung
-  als Procedure not-done oder als eigene Observation führen und die Intention der PCI (K oder P) festlegen.'
+  performed → Procedure.status completed; not-performed-mri-surveillance und not-performed-no-surveillance
+  → status not-done mit statusReason (z. B. Ablehnung durch die Patient:in; example-gebunden, lokale Gründe
+  möglich). Das Profil verlangt aber auch bei not-done performed[x] (Period) 1..1 und eine Intention (K,
+  P, S, X, O). oBDS: Meldbar ist nur die durchgeführte PCI (14.3 Zielgebiet 1.1, 14.1 Intention K oder
+  P); eine Ablehnung nur über 19.2 bei vorliegender Therapieempfehlung; für die MRT-Überwachung käme allenfalls
+  19.1 Therapieempfehlung AS (Active Surveillance) in Frage. Zu entscheiden: Nicht-Durchführung, Ablehnung
+  und MRT-Überwachung als Procedure not-done oder als eigene Observation führen und die Intention der
+  PCI (K oder P) festlegen.'
 - 'T1–2 N1 M0 (Stadium IIB) ist nicht eindeutig zugeordnet: S3 und Onkopedia SCLC Tab. 6 zählen N0–1 zur
   VLD, Onkopedia SCLC Kap. 6.1.1.2 zählt Stadium IIB und N1 zur LD. Welche Gruppe erhält ohne PCI das
   MRT-Raster „LD ohne PCI“ (Onkopedia SCLC Tab. 9): (a) nur LD nach Tab. 6, (b) zusätzlich N1 bzw. Stadium

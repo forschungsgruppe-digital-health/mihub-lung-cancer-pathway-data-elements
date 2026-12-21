@@ -2,8 +2,8 @@ id: mihub.lung.surveillance.brainMriUnderTherapy.v0.2
 uuid: 3accdd74-433b-5f83-ae6a-c7f266f3a50b
 name: brainMriUnderTherapy
 label_de: Schädel-MRT unter Systemtherapie (Verdacht oder Überwachung)
-definition_de: MRT Schädel unter bzw. nach Systemtherapie im Stadium IV – bei klinischem Verdacht auf
-  Hirnmetastasen oder als regelmäßige Überwachung auch asymptomatischer Patient:innen bei onkogen-getriebenem
+definition_de: Datum einer MRT Schädel unter bzw. nach Systemtherapie im Stadium IV – bei klinischem Verdacht
+  auf Hirnmetastasen oder als regelmäßige Überwachung auch asymptomatischer Patient:innen bei onkogen-getriebenem
   NSCLC (EGFR, ALK, ROS1, NTRK, RET, MET Exon 14) sowie bei SCLC ED mit active surveillance anstelle einer
   prophylaktischen Schädelbestrahlung (PCI).
 phase: surveillance
@@ -43,7 +43,9 @@ standard_mappings:
     71388002 Procedure. Bei OPS-Kodierung verlangt die Invariante proc-mii-1 zusätzlich eine SNOMED-CT-kodierte
     Procedure.category (bevorzugt aus dem ValueSet procedures-category-sct, hier 363679005 Imaging). Das
     ist der Weg über die OPS-Kodierung; die OPS-Codes des Elements (3-800, 3-820) sind in OPS 2027 unverändert
-    vorhanden. Ob 241601008 im SNOMED-ValueSet liegt, ist nicht am Terminologieserver geprüft.
+    vorhanden. 241601008 ist an beiden Terminologieservern ein aktives Prozedur-Konzept (Stand 2026-12-20)
+    und erfüllt damit die Bedingung „Nachfahren von 71388002“; eine Abfrage gegen das ValueSet selbst
+    steht aus.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
   resource: ImagingStudy
@@ -119,8 +121,9 @@ evidence:
     recommendation_grade: EK
     evidence_level: n/a
     accessed: '2026-10-15'
-    locator: Kap. 8.6.4.2, Empf. 8.120, S. 355; Kap. 8.6.5.5, Empf. 8.132, S. 370 (alle EK, Starker Konsens,
-      geprüft 2026)
+    locator: Kap. 8.6.4.2, Empf. 8.120, S. 355; Kap. 8.6.5.5, Empf. 8.132, S. 370; Kap. 8.6.6.2, Empf.
+      8.139, S. 374; Kap. 8.6.8, Empf. 8.143, S. 379; Kap. 8.6.9, Empf. 8.145, S. 381; Kap. 8.6.10, Empf.
+      8.147, S. 382 (alle EK, Starker Konsens, geprüft 2026)
 iso13972_metadata:
   type: procedure
   keywords:
@@ -158,11 +161,14 @@ provenance:
     change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): Geltungsbereich auf Systemtherapie
       im Stadium IV eingeengt; Treiberliste erweitert. Zudem Leitlinien-Resync, Terminologie- und Mapping-Korrekturen;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-21:
-      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
-      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
+      (Tiefenprüfung): Definition nennt das Datum; Vermerk zur SNOMED-Prüfung aktualisiert; Seitenangaben
+      der Empf. 8.139/8.143/8.145/8.147 ergänzt; hasPart brainMriFinding (Regel Ergebnis isPartOf Untersuchung);
+      Gegenrichtung der Beziehung ergänzt (isPartOf postInductionEvaluationDate); 2026-12-21: wörtliche
+      Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und
+      Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -198,6 +204,13 @@ provenance:
     scope: standard_mappings
     result: 2 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: definition_de, standard_mappings, evidence.guideline_references, related_elements
+    result: Definition präzisiert, Mapping-Notiz aktualisiert, 4 Seitenangaben ergänzt, 1 Beziehung; Gegenrichtung
+      ergänzt
+    report: docs/audit-log.md §21
 issues:
 - 'SNOMED-Kodierung der Schädel-MRT gemeinsam mit brainMriHighRisk entscheiden: Beide Elemente führen
   denselben Coding-Satz mit 241601008 ''MRI of head'', einem Gruppierungskonzept, das weitere Kopf-MRT-Untersuchungen
@@ -212,3 +225,7 @@ issues:
 related_elements:
 - relation: dependsOn
   target: mihub.lung.followup.prophylacticCranialIrradiationStatus.v0.1
+- relation: hasPart
+  target: mihub.lung.followup.brainMriFinding.v0.2
+- relation: isPartOf
+  target: mihub.lung.surveillance.postInductionEvaluationDate.v0.1

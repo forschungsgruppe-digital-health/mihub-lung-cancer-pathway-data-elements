@@ -19,6 +19,7 @@ value_set:
     display: OPIOIDS
   notes: Für das orale Morphinäquivalent (oMME) existiert auf dem MII TermServ kein SNOMED-CT-/LOINC-Konzept
     (Stand 2026-10-13); Einheit UCUM mg/d, Umrechnung projektseitig.
+  standard_binding_status: mapped
 standard_mappings:
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
@@ -105,13 +106,15 @@ provenance:
     date: '2026-10-15'
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
-      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-21:
-      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
-      (Lizenz und Datenschutz, ohne inhaltliche Änderung); 2026-12-21: ATC-Anzeigetexte von der deutschen
-      amtlichen Fassung (WIdO) auf die englischen Namen des WHO Collaborating Centre umgestellt (Lizenz,
-      ohne Bedeutungsänderung)'
+      2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-20
+      (Tiefenprüfung): offener Punkt zur Rechenregel; dependsOn currentMedicationPlan ergänzt (Datengrundlage
+      der oMME); offener Punkt zu Observation.code um standard_binding_status ergänzt; standard_binding_status
+      mapped erstmals angegeben; 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
+      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung); 2026-12-21:
+      ATC-Anzeigetexte von der deutschen amtlichen Fassung (WIdO) auf die englischen Namen des WHO Collaborating
+      Centre umgestellt (Lizenz, ohne Bedeutungsänderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §25; docs/audit-log.md §26
+      §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §26
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -141,6 +144,12 @@ provenance:
     scope: evidence.guideline_references
     result: 2/2 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: issues, related_elements, value_set.standard_binding_status
+    result: 1 offener Punkt; dependsOn ergänzt; offener Punkt erweitert; Bindungsstatus angegeben
+    report: docs/audit-log.md §21
 issues:
 - 'Typ und Kategorie prüfen: Die oMME ist im Mapping als eigene, abgeleitete Observation abgebildet (valueQuantity
   mg/d; Bezug zu den zugrunde liegenden MedicationStatement/MedicationAdministration über die R4-Core-Extension
@@ -150,4 +159,16 @@ issues:
 - 'Observation.code für opioidDailyOmme festlegen: Für die oMME gibt es kein LOINC- oder SNOMED-CT-Konzept
   (siehe value_set.notes). Einen lokalen Code mit eigener CodeSystem-URL festlegen oder nur code.text
   verwenden? Außerdem klären, ob ATC N02A aus value_set in der Observation mitgeführt wird: N02A bezeichnet
-  die Wirkstoffgruppe der Opioide, nicht die Messgröße oMME, und gehört eher zu den referenzierten MedicationStatements.'
+  die Wirkstoffgruppe der Opioide, nicht die Messgröße oMME, und gehört eher zu den referenzierten MedicationStatements.
+  Danach standard_binding_status festlegen: no-standard-found mit binding_strength example, sobald N02A
+  aus value_set.codings entfernt und ein lokaler Code festgelegt ist (Schema; Issue #23).'
+- 'Rechenregel der oMME festlegen: Für Morphin s.c./i.v. nennt constraints_de nur die Spanne 3:1 bis 2:1
+  (S3-LL Palliativmedizin 3.0, Empf. 10.17) und überlässt den Faktor dem Projekt; für nicht abgedeckte
+  Opioide heißt es „nicht einrechnen bzw. gesondert kennzeichnen“. Aus denselben Daten entstehen so verschiedene
+  Werte (30 mg Morphin i.v. = 60 oder 90 mg/d). Zu entscheiden: (1) den Faktor parenteral → oral katalogweit
+  festlegen; (2) eine Regel für nicht abgedeckte Opioide (z. B. nicht einrechnen und die oMME als unvollständig
+  kennzeichnen, Wirkstoff und Dosis in Observation.note). Die spätere Festlegung in constraints_de kann
+  gegenüber 0.1.0 brechend sein (dann Version 0.2.0).'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.primarycare.currentMedicationPlan.v0.1

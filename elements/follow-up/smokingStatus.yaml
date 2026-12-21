@@ -84,17 +84,17 @@ care_process:
     Lungenkarzinom 5.1 Empf. 4.2 'regelmäßig' + Hintergrundtext Kap. 4.2.1; S3-LL Rauchen und Tabakabhängigkeit
     Empf. 3.2.3.1)
   frequency_pattern: per-encounter
-  responsible_role: Onkologe / Hausarzt / Pflege
+  responsible_role: Onkolog:in / Hausärzt:in / Pflege
   data_flows:
   - system: pvs
-    actor_role: Hausarzt:ärztin
+    actor_role: Hausärzt:in
     usage_type: capture
     sector: ambulant
     mandatory: false
     notes: Tabakanamnese im Rahmen der hausärztlichen Vorstellung
   - system: kis
     actor_role: Onkolog:in
-    usage_type: read
+    usage_type: capture
     sector: stationaer
   - system: kis
     actor_role: Pflege
@@ -194,14 +194,19 @@ provenance:
       entfernt bzw. ersetzt: [''snomed-ct|722498003'']. Zudem Leitlinien-Resync, Terminologie- und Mapping-Korrekturen;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-20:
       Bezug von „ehemals“ klargestellt (ohne Bedeutungsänderung), Fundstelle DKG-EB 2.1.2, offene Punkte
-      zu Konsummenge und Produktart (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20: Lizenzprüfung
-      der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten
-      ergänzt (Pflicht der LOINC-Lizenz); Antworttexte zu den LOINC-Antwortcodes bzw. -listen LA18976-3,
-      LA18977-1, LA18978-9, LA18979-7, LA18980-5, LA18981-3, LA18982-1 ergänzt (docs/audit-log.md §22.9).;
-      2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne
-      Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+      zu Konsummenge und Produktart (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung):
+      data_flows: KIS / Onkolog:in read → capture (passend zu responsible_role und Auslöser); offener
+      Punkt 1 um die geprüften Ergebnisse (1388653002 Tabakerhitzer, kein Nutzercode für Nikotinbeutel)
+      gekürzt; Rollenbezeichnung vereinheitlicht (geschlechtsneutrale Form); offener Punkt zur fachlichen
+      Bestätigung des Datenflusses; 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen
+      zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); Antworttexte
+      zu den LOINC-Antwortcodes bzw. -listen LA18976-3 „Current every day smoker“, LA18977-1 „Current
+      some day smoker“, LA18978-9 „Never smoker“, LA18979-7 „Smoker, current status unknown“, LA18980-5
+      „Unknown if ever smoked“, LA18981-3 „Heavy tobacco smoker“, LA18982-1 „Light tobacco smoker“ ergänzt
+      (docs/audit-log.md §22.9).; 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
+      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -238,6 +243,12 @@ provenance:
       Definition präzisiert
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
   - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: care_process.data_flows, issues, care_process.data_flows.actor_role, care_process.responsible_role
+    result: Onkologie erfasst; offener Punkt 1 aktualisiert; Rollenname vereinheitlicht
+    report: docs/audit-log.md §21
+  - date: '2026-12-20'
     method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
       an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
     scope: Hinweis-, Mapping- und Prüftexte
@@ -245,11 +256,12 @@ provenance:
       der LOINC-Lizenz)
     report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- „Verwandte Produkte“ (z. B. Tabakerhitzer, Nikotinbeutel) gemäß S3 Empf. 4.2 bislang ohne Coding — SNOMED-CT-Kandidaten
-  prüfen; dazu gehört auch rauchloser Tabak (S3-LL Rauchen und Tabakabhängigkeit 3.1 Kap. 3.2.5, S. 41,
-  Hintergrundtext). Shisha, Pfeife, Zigarre und Zigarillo sind dagegen Tabakrauchen und im Status schon
-  enthalten, aber nicht unterscheidbar. Soll diese Produktart als eigene Angabe erfasst werden (ebd. Kap.
-  3.3.5, S. 48, Hintergrundtext; Anhang 2, S. 242)?
+- „Verwandte Produkte“ (z. B. Tabakerhitzer, Nikotinbeutel) gemäß S3 Empf. 4.2 bislang ohne Coding; für
+  Tabakerhitzer ist 1388653002 geprüft, für Nikotinbeutel gibt es keinen Nutzercode (siehe Achsenmischung).
+  Offen bleibt rauchloser Tabak (S3-LL Rauchen und Tabakabhängigkeit 3.1 Kap. 3.2.5, S. 41, Hintergrundtext).
+  Shisha, Pfeife, Zigarre und Zigarillo sind dagegen Tabakrauchen und im Status schon enthalten, aber
+  nicht unterscheidbar. Soll diese Produktart als eigene Angabe erfasst werden (ebd. Kap. 3.3.5, S. 48,
+  Hintergrundtext; Anhang 2, S. 242)?
 - 'Achsenmischung im Wertebereich: Der 1..1-required-CodeableConcept vereint Tabakrauchstatus (266919005/8517006/77176002/428041000124106),
   E-Zigarette (722499006; Parent ''Finding related to substance use'') und Passivrauch (43381005). Diese
   Merkmale schließen sich nicht aus, z. B. Ex-Raucher:in + E-Zigarette + Passivrauch. Vorschlag: getrennte
@@ -279,3 +291,5 @@ issues:
   Quellen: DKG-EB K1 2.1.2 (Empfehlung; u. a. „ex heavy smoker“ und „light smoker“), S3-LL Lungenkarzinom
   5.1 Kap. 6.2, S. 112 (Packungsjahre, Hintergrundtext), S3-LL Rauchen und Tabakabhängigkeit 3.1 Anhang
   2, S. 242 (Lebensjahr bei Rauchbeginn, Raucherjahre, Zahl pro Tag, Packungsjahre; kein Jahr des Endes).'
+- Erfassung durch die Onkolog:in im KIS (usage_type capture, 2026-12-20) fachlich bestätigen; erhebt die
+  Onkologie den Status nicht selbst, zurück auf read.

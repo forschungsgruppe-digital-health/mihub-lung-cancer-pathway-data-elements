@@ -887,7 +887,7 @@ Ohne Umsetzung, je Dokument mit Kurzfassung, Entscheidungen und Belegen unter `d
 
 1. Abschnitt, Elemente und Berichte verweisen aufeinander: `docs/reviews/2026-11-28-nutzbarkeit-umsetzung/` und `NOTICE.md` müssen mit eingecheckt werden.
 2. Schema unter `https://mihub.digital/schemas/data-element.schema.json` ablegen oder weiterleiten (derzeit HTTP 404).
-3. ICF: Die System-URI `http://fhir.de/CodeSystem/bfarm/icf` ist nicht gegen ein Paket belegt; HL7 Terminology nennt `http://hl7.org/fhir/sid/icf` (4 Codings in 3 Elementen).
+3. ~~ICF: Die System-URI `http://fhir.de/CodeSystem/bfarm/icf` ist nicht gegen ein Paket belegt; HL7 Terminology nennt `http://hl7.org/fhir/sid/icf` (4 Codings in 3 Elementen).~~ Erledigt 2026-12-20, siehe §19.6 Nr. 9.
 4. `definition_en` fehlt im Schema (das Logical Model kennt `definitionEn`); Entscheidung der Maintainer:in.
 5. Lizenz für `schemas/`, `templates/`, `skills/`, `.github/` und Konfigurationsdateien festlegen; Rechtsfragen aus §17.5 an das Justiziariat.
 6. ~~`AI_USAGE.md`: Modell Fable 5.2 und die Läufe vom 2026-11-27/28 nachtragen; Liste der generierten Sichten angleichen~~ erledigt 2026-12-20, siehe §23.
@@ -976,7 +976,7 @@ Auf Anweisung der Maintainer:in, Umfang „nur PR-Stand“: #15 (`8aa6012`), #33
 
 `GLOSSARY.md`: DKG-EB (§17) und Motivational Interviewing (§7), je mit Freigabe. Die neue Quelle DKG-EB und die Zähler in `README.md`, `docs/methodology.md` (§9 und Iterations-Log) und `docs/releases/v0.2.0-rc.1.md`; SNOMED-Stand in `README.md` und `NOTICE.md`; generierte Sichten neu erzeugt. `docs/phases-overview.md` und `catalog/statistics.md` zeigen jetzt auch die im Schema angelegten, noch leeren Phasen `diagnostics` und `treatment`.
 
-**Terminologiequelle:** Die Maintainer:in hat tx.fhir.de am 2026-12-20 als weitere Quelle bestimmt, die Verankerung im Repo freigegeben und die Querprüfung jedes Codes an beiden Servern zur Regel gemacht. Eingetragen in den Skills `data-element-validator` und `data-element-analyzer`, `AGENTS.md`, `CONTRIBUTING.md`, `docs/howto-add-element.md` (B6.6), `docs/methodology.md` (§2 Nr. 4, §9, Iterations-Log), `README.md`, `GLOSSARY.md` (KDL, §18), den Release-Notes und der Hilfe von `scripts/verify-terminology.py` (nur Text, kein geändertes Verhalten).
+**Terminologiequelle:** Die Maintainer:in hat tx.fhir.de am 2026-12-20 als weitere Quelle bestimmt, die Verankerung im Repo freigegeben und die Querprüfung jedes Codes an beiden Servern zur Regel gemacht. Eingetragen in den Skills `data-element-validator` und `data-element-analyzer`, `AGENTS.md`, `CONTRIBUTING.md`, `docs/howto-add-element.md` (B6.6), `docs/methodology.md` (§2 Nr. 4, §9, Iterations-Log), `README.md`, `GLOSSARY.md` (KDL, §18), den Release-Notes und der Hilfe von `scripts/verify-terminology.py` (nur Text, kein geändertes Verhalten). Am selben Tag hat die Maintainer:in nach dem Merge von PR #34 **tx.fhir.org** (HL7 International) als dritten Server für die Code-Suche bestimmt; eingetragen an denselben Stellen außer `CONTRIBUTING.md`. Die Querprüfung bleibt beim MII TermServ und tx.fhir.de.
 
 ### 19.5 Prüfungen
 
@@ -984,18 +984,19 @@ Auf Anweisung der Maintainer:in, Umfang „nur PR-Stand“: #15 (`8aa6012`), #33
 - Zitate der 34 Nachsorge-Elemente und der 2 Geschwister-Elemente maschinell geprüft: 108 gefunden, darunter alle neuen; 15 ohne Textfassung; 3 nicht wörtlich gefunden (unverändert; 2 S3-LL Palliativmedizin, weil nur die Kurzversion vorlag, 1 Onkopedia NSCLC wegen der Tabellentrennung).
 - Neue Codes 767659008, 1255831008 und 719509001 am MII TermServ geprüft (SNOMED CT International 20261201): vorhanden, aktiv, in der erwarteten Hierarchie.
 - Gegenprüfung nach der Übernahme (2 KI-Agenten, nur lesend): Die 24 Dateien entsprechen der Freigabe. Gefundene Fehler in der Doku sind korrigiert; der Vermerk in `postTherapyComplication` nennt jetzt auch die neutral gefassten 6–24 Monate.
-- **Querprüfung aller 437 Codings** am MII TermServ (SNOMED CT International 20261201, LOINC 2.83, ICD-10-GM/OPS/ATC 2026, ICD-O-3, KDL 2025) und an `https://tx.fhir.de/fhir` (HL7 Deutschland, öffentlich; SNOMED CT Germany Edition 20261115, LOINC 2.83, ICD-10-GM/OPS/ATC 2026, KDL 2026.0.0): 390 an beiden vorhanden und aktiv, 9 ICD-O-3-Codes nur am MII TermServ (auf tx.fhir.de unvollständig), 31 lokal, 7 an keinem der beiden prüfbar (ICF 4, MedDRA 3); kein Code fehlt oder ist inaktiv, jeder Anzeigetext entspricht dem eines Servers. **Die KDL ist auf dem MII TermServ wieder abrufbar** (§16: am 2026-11-25 nicht), als Jahrgang 2025; alle 58 KDL-Codings stimmen an beiden Servern überein.
+- **Querprüfung aller 437 Codings** am MII TermServ (SNOMED CT International 20261201, LOINC 2.83, ICD-10-GM/OPS/ATC 2026, ICD-O-3, KDL 2025) und an `https://tx.fhir.de/fhir` (HL7 Deutschland, öffentlich; SNOMED CT Germany Edition 20261115, LOINC 2.83, ICD-10-GM/OPS/ATC 2026, KDL 2026.0.0): 390 an beiden vorhanden und aktiv, 9 ICD-O-3-Codes nur am MII TermServ (auf tx.fhir.de unvollständig), 31 lokal, 7 an keinem der beiden prüfbar (ICF 4, MedDRA 3); kein Code fehlt oder ist inaktiv, jeder Anzeigetext entspricht dem eines Servers. Die 4 ICF-Codes (b280, b440, d4, d5) sind an tx.fhir.org vorhanden (ICF 2017a), dort nur unter `http://hl7.org/fhir/sid/icf`; nicht prüfbar bleiben die 3 MedDRA-Codes. **Die KDL ist auf dem MII TermServ wieder abrufbar** (§16: am 2026-11-25 nicht), als Jahrgang 2025; alle 58 KDL-Codings stimmen an beiden Servern überein.
 
 ### 19.6 Offene Punkte
 
 1. Lücken ohne Element (Bericht, Abschnitt 2), am wichtigsten Vitalstatus und Tumorstatus in der Nachsorge; entscheiden zusammen mit der Quellen-Extraktion.
 2. Entwürfe der Quellen-Extraktion an DKG-Erhebungsbogen K1 und Datenblatt K1.1 anpassen (46 Dateien zitieren noch ältere Fassungen) und die 9 Korrekturen aus Abschnitt 3 des Berichts einarbeiten.
-3. `screeningProgramEnrolment`: KFE-RL-Fundstelle auf `source: G-BA KFE-RL` umstellen (Wert kommt mit PR #16 ins Schema; Freigabe je Element); danach Issue #27 schließen.
+3. ~~`screeningProgramEnrolment`: KFE-RL-Fundstelle auf `source: G-BA KFE-RL` umstellen~~ Erledigt 2026-12-20 (§21.5, quer-23); Issue #27 schließt die Maintainer:in.
 4. MII melden: Die ConceptMap `mii-cm-onko-allgemeiner-leistungszustand-ecog-loinc` (MII KDS Onkologie 2026.0.3) führt LOINC-Antwortcodes mit falschen Prüfziffern.
 5. Die 228 Entwürfe und Kopien der Quellen-Extraktion nennen `docs/audit-log.md` §18 als ihren Abschnitt. Diese Nummer trägt auf `dev` die Phase `screening`: bei der Übernahme auf §20 umstellen.
 6. Elf Ergänzungskopien der Quellen-Extraktion beruhen auf dem Stand vor dieser Nachprüfung: `brainMriFinding`, `curativeTreatmentModality`, `distressThermometerScore`, `ecogPerformanceStatus`, `ecogPerformanceStatusSurveillance`, `postTherapyComplication`, `prophylacticCranialIrradiationStatus`, `psychoOncologyReferral`, `recurrenceOrSecondPrimary`, `rehabilitationAndSocialCounselling`, `smokingStatus`. Vor der Übernahme die Änderungen aus §19.2 dort nachziehen, sonst gehen sie verloren.
 7. ~~`AI_USAGE.md`: Lauf vom 2026-12-20 und tx.fhir.de als Prüfwerkzeug nachtragen~~ erledigt 2026-12-20, siehe §23.
 8. Issue #19 (KDL nicht mehr auf dem MII TermServ) ist durch die Querprüfung erledigt und kann geschlossen werden; Entscheidung der Maintainer:in.
+9. ICF-Kennung (§17.9 Nr. 3): Keiner der drei Server kennt `http://fhir.de/CodeSystem/bfarm/icf`; tx.fhir.org und HL7 Terminology führen `http://hl7.org/fhir/sid/icf`. **Erledigt 2026-12-20** nach Freigabe der Maintainer:in: `scripts/_codesystems.py` verwendet jetzt die HL7-Kennung. Sie wirkt auf FHIR-Ausgabe und Prüfskript, nicht auf die YAML-Dateien.
 
 ## 20 Quellen-Extraktion (2026-12-03/04) — Arbeitsstand, nicht freigegeben
 
@@ -1004,6 +1005,218 @@ Auf Anweisung der Maintainer:in, Umfang „nur PR-Stand“: #15 (`8aa6012`), #33
 **Stand:** 451 Kandidaten aus acht Teilen, daraus 186 Entwürfe neuer Elemente und 42 Ergänzungen bestehender Elemente. Die Maintainer:in hat am 2026-12-04 über Zuschnitt und Regeln entschieden (`10-gesamtpruefung/01-entscheidungen.md`), die Entwürfe selbst aber **nicht freigegeben**; die Fragen D1–D86 und F1–F5 (`10-gesamtpruefung/03-offene-punkte.md`) sind offen. Am Datenbestand unter `elements/` wurde nichts geändert. Im Schema sind die Phasen `diagnostics` und `treatment` angelegt, noch ohne Elemente.
 
 **Ablage:** Am 2026-12-20 auf Wunsch der Maintainer:in als Arbeitsstand unter `docs/reviews/2026-12-03-quellen-extraktion/` aufgenommen; die `README.md` dort nennt, was vor einer Übernahme zu tun ist.
+
+## 21 v0.2.0 (Fortsetzung) — Tiefenprüfung aller Elemente (2026-12-20)
+
+**Auftrag der Maintainer:in (2026-12-20):** Nach dem Merge in `dev` alle Elemente des Katalogs auf Probleme, Inkonsistenzen, Widersprüche und Unvollständigkeiten prüfen, alle Codes erneut an beiden Terminologieservern querprüfen und abschließend prüfen, was im Repo aufgeräumt werden kann.
+
+**Vorgehen:** Sechs KI-Prüfer für je eine Elementgruppe, ein Prüfer für den ganzen Katalog und einer für das Aufräumen, jeder mit einer KI-Gegenprüfung (nur lesend). Grundlage: Textfassungen der S3-LL Lungenkarzinom 5.1, S3-LL Palliativmedizin 3.0 (nur Kurzversion), S3-LL Tabak 3.1, Onkopedia NSCLC/SCLC, DKG-Erhebungsbogen K1 und Datenblatt K1.1; Codestatus aus der Querprüfung vom selben Tag (§19.5). Nicht am Wortlaut prüfbar: u. a. OCP Lung, Klein et al. 2026, AG-LONKO-Papiere, S3-LL Supportive Therapie und Psychoonkologie, Langversion der S3-LL Palliativmedizin. Die Prüfung wurde durch einen Sitzungswechsel unterbrochen und mit den gesicherten Ergebnissen fortgesetzt.
+
+**Ergebnis:** 173 Befunde und 3 Nachträge der Gegenprüfung; keiner ganz widerlegt, 52 teilweise bestätigt (Schwere oder Vorschlag berichtigt), 13 bereits bekannt. Nach der Gegenprüfung: 0 hoch, 24 mittel (davon 5 Aufräumen), 118 niedrig im Katalog, 24 Aufräumpunkte. Keines der 112 Elemente ist doppelt, abgelöst oder ungültig.
+
+### 21.1 Freigegeben und umgesetzt (Freigabe je Befund am 2026-12-20)
+
+| Befund | Element(e) | Änderung | brechend |
+| --- | --- | --- | --- |
+| palliativ-01 | `earlyPalliativeReferral` | Regel wahr/falsch: wahr = Mitbetreuung angefordert oder begonnen; Angebot allein oder abgelehnt = falsch; `authoredOn` = Zeitpunkt der Anforderung; `instruction_de` neu; Ergänzungskopie und Verweis im Entwurf `palliativeCareOfferDate` angeglichen | nein |
+| palliativ-02 | `wishToDie`, `spiritualNeedsAssessment`, `dyingPhaseDiagnosed` | Kardinalität 0..1 → 0..* | nein |
+| palliativ-02 | `complexityLevel`, `illnessPhase`, `palliativeCareTier` | Kardinalität 1..1 → 1..* | nein |
+| palliativ-04 | `complexityLevel`, `illnessPhase` | Kriterien der Stufen bzw. Phasen nach S3-LL Palliativmedizin 3.0, Kap. 5.3 in `instruction_de` | nein |
+| assessment-02/-03 | `psychoOncologyReferral` | 428997004 (Beratung) entfernt, nur 309625004; Kardinalität 0..1 → 0..*; Bedeutung von „nein“ in `instruction_de` (im unveröffentlichten Sprung auf v0.2 enthalten); Ergänzungskopie und Entwurf `psychosocialCounsellingOffer` angeglichen | nein |
+| assessment-05 | `qualityOfLifeScore` | `constraints_de`: Instrument und Skala angeben, Richtung nach Instrument | nein |
+| assessment-06 | `mentalHealthStatus` | ICD-10-GM F32.9 entfernt; offener Punkt zu den Antwortwerten | nein |
+| therapie-01 | `systemicTherapyRegimen` | Trigger und Häufigkeit um den Regimewechsel innerhalb der Linie ergänzt | nein |
+| therapie-02 | `adverseEventCtcae`, `postInductionEvaluationDate` | Trigger um die Evaluation einen Monat nach Therapieende (S3 Empf. 16.9); `hasPart` → `adverseEventCtcae` | nein |
+| therapie-03 | `opioidDailyOmme` | offener Punkt zur Rechenregel (Faktor parenteral, nicht abgedeckte Opioide) | nein |
+| therapie-06 | `treatmentIntent` | offener Punkt zu Symptomlinderung und „unbekannt“ | nein |
+| therapie-07 | `treatmentStatus` | offener Punkt um fehlende Werte erweitert | nein |
+| bildgebung-01/-04 | `ctThoraxFinding` | 445150007 kein Rezidivnachweis und 314954002 Lokalrezidiv neu; 359746009 nur noch unveränderter Restbefund; 128462008 → 399409002 wie in `recurrenceOrSecondPrimary`; Zuordnung je Kategorie in `instruction_de`; offener Punkt 2 angepasst. Engere Bedeutung von 359746009, im unveröffentlichten Sprung auf v0.2 enthalten | gegenüber 0.1.0 ja, Version bleibt 0.2.0 |
+| bildgebung-02 | `prophylacticCranialIrradiationStatus` | Wert `declined` entfernt; Ablehnung als Grund der Nicht-Durchführung (`Procedure.statusReason`); Definition, `instruction_de`, `value_set.notes`, offener Punkt angepasst (Element unveröffentlicht) | nein |
+| visiten-02 | `surveillanceVisit`, `postInductionEvaluationDate` | Regel: Evaluation einen Monat nach Induktion zählt als Visite und wird zusätzlich als eigenes Datum erfasst | nein |
+| diagnose-01 | `tnmStage` | oBDS-Pfad um y-, r-, a-, m-Symbol (8.3, 8.4, 8.5, 8.10; Namen gegen XSD 3.1.0 geprüft), MII-Pfad um die Symbol-Profile (MII Onkologie 2026.0.3 geprüft) | nein |
+| diagnose-03 | `cancerDiagnosis` | offener Punkt zu C34.x und Z85.1 | nein |
+| diagnose-05 | `molecularResistanceFinding` | offener Punkt zum Negativergebnis erweitert; Hinweis auf `tumorHistology` bei Transformation | nein |
+| diagnose-06 | `molecularRetestingCtdna` | `category` laborbefund → prozedur; `value_set.notes`; offener Punkt zum Wert | nein |
+| quer-01 (mit assessment-01, palliativ-x1, therapie-08, quer-18) | `GLOSSARY.md` | 13 Zeilen mit 14 veralteten Codes auf die Codes der Elemente umgestellt (KRAS ohne Code, irAE mit Verweis auf das Element); CTCAE v6.0 als veröffentlicht (NCI, 22.07.2025) | — |
+| quer-19 | `survivorshipCarePlan`, `docs/methodology.md` | offener Punkt: kein passendes KBV-MIO (siehe 21.2); Methodik berichtigt | nein |
+| quer-02 | `treatmentDecisionDocumentation` | LOINC 56447-6 als veraltet gekennzeichnet, einziger Kandidat 74156-1; Ergänzungskopie angeglichen | nein |
+
+Alle neuen Codes (445150007, 314954002, 399409002) sind am MII TermServ und an tx.fhir.de aktiv (§19.5); 314954002 und 399409002 nutzt `recurrenceOrSecondPrimary` schon. Jedes geänderte Element hat einen Vermerk in `provenance.history` und `provenance.verification`. Zähler danach: 436 Codings (390 an beiden Servern, 9 ICD-O-3 nur am MII TermServ, 30 lokal, 4 ICF, 3 MedDRA), 141 offene Punkte; README und Release-Notes nachgezogen.
+
+### 21.2 Anders entschieden
+
+- therapie-12 (niedrig): nicht übernommen; `cancerTreatmentHistory` behält generalizes `systemicTherapyRegimen`.
+- quer-19 (`docs/methodology.md` nennt für `survivorshipCarePlan` ein KBV-MIO-Mapping, das es nicht gibt): Die Maintainer:in wünschte statt der bloßen Textkorrektur eine Recherche nach einem `kbv-mio`-Mapping. Ergebnis (Pakete auf Simplifier und mio.kbv.de, 2026-12-20): kein passendes MIO. Patientenkurzakte 1.0.0 nur NFD/DPE; KH-Entlassbrief 1.0.0 (kbv.mio.kh-entlassbrief 1.0.0-update) alle Profile im Status draft und fest auf die Krankenhausentlassung; Telemedizinisches Monitoring 1.0.0 nur Herzinsuffizienz. Entscheidung: kein Mapping, offener Punkt in `survivorshipCarePlan` mit Wiedervorlage; Satz in `docs/methodology.md` ersetzt.
+
+### 21.3 Prüfungen
+
+- Gegenprüfung der Umsetzung (2 KI-Agenten, nur lesend): 14 Befunde zu eigenen Umsetzungsfehlern, behoben: Trigger von `adverseEventCtcae` war ungewollt auf Systemtherapie eingeengt (zurückgenommen); Prüfvermerke verwiesen auf einen nicht abgelegten Bericht (jetzt §21, `scope` je Element); zwei nicht freigegebene Zusatzsätze mit Verweisen auf Entwürfe entfernt (`earlyPalliativeReferral`, `treatmentStatus`); Zuordnung von 1259237005 in `ctThoraxFinding` an `recurrenceOrSecondPrimary` angeglichen; zwei Kriterien in `complexityLevel` näher an der Leitlinie; „1..1“ in drei offenen Punkten auf „1..*“; CT-Zeile im Glossar präzisiert; Kommafehler. Belassen und hiermit vermerkt: KRAS im Glossar ohne Code (kein Element führt einen KRAS-Code); im Entwurf `psychosocialCounsellingOffer` auch der offene Punkt zur Abgrenzung an den neuen Code angepasst; die Erhebungsmappe ist neu erzeugt (nur Zeitstempel geändert).
+
+- `validate.py` 112/112 OK; Sichten, FHIR Logical Model und Erhebungsmappe neu erzeugt; `validate-agent-skills.py` OK.
+- `verify-terminology.py --base-url https://tx.fhir.de/fhir` für `ctThoraxFinding`, `psychoOncologyReferral`, `mentalHealthStatus`: 13/13 OK.
+
+### 21.4 Offen
+
+1. ~~118 Befunde niedriger Schwere~~ entschieden und umgesetzt, siehe §21.5; offen bleiben die dort als zurückgestellt oder offener Punkt markierten Teile sowie die 7 bereits bekannten Punkte. Die Maintainer:in hat entschieden, keinen eigenen Bericht abzulegen; die vollständige Befundliste liegt nur als Arbeitsdatei der Sitzung vor.
+2. 24 Aufräumpunkte (Branches, Issues, Dateien, `.gitignore`, `export-ignore` für die nicht freigegebenen Entwürfe vor dem nächsten Release, Dubletten-Skript); nichts gelöscht oder geschlossen.
+3. Diese Ergänzungskopien der Quellen-Extraktion enthalten die Änderungen aus §21.1 noch nicht (vgl. §19.6 Nr. 6): `wishToDie`, `spiritualNeedsAssessment`, `palliativeCareTier` (Kardinalität), `prophylacticCranialIrradiationStatus` (Wert `declined`), `adverseEventCtcae` und `systemicTherapyRegimen` (Trigger), `opioidDailyOmme`, `cancerDiagnosis`, `treatmentIntent` (neue offene Punkte). Nach §21.5 weichen außerdem ab (nicht mitgezogen, weil die Vorschläge es nicht verlangten): `brainMriFinding` (709137006, isPartOf), `recurrenceOrSecondPrimary` (C34.9), `recistResponse` (Fundstelle, Trigger, Q6-8W), `coTreatingProviderContact` (Datenfluss PVS), `tumorHistology` (dependsOn), `adverseEventCtcae` (frequency_pattern), `systemicTherapyRegimen` (Fundstellen S. 498/499), `curativeTreatmentModality`, `laboratoryPanelSurveillance`, `qolEortcQlqC30` (273446001), `prophylacticCranialIrradiationStatus` (Kap. 9.7.2); in allen Kopien die Rollennamen (quer-15) und `standard_binding_status` (quer-09). Bei Übernahme einer Kopie mit dem Bestand zusammenführen.
+4. Begründung von D80 in `docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/03-offene-punkte.md` stützt sich auf die alte Mapping-Notiz von `earlyPalliativeReferral`; bei der Entscheidung über D80 berücksichtigen.
+
+### 21.5 Niedrige Befunde (Entscheidung in neun Themenrunden am 2026-12-20)
+
+Die Maintainer:in hat die 118 niedrigen Befunde in neun Themenrunden entschieden (fachlich gekoppelte Befunde je Frage, sonst einzeln) und danach angewiesen, alles nach Empfehlung ohne weitere Rückfragen umzusetzen, abschließend gegen die Primärquellen zu validieren und Abweichungen selbst zu beheben. Umsetzung durch fünf KI-Agenten mit getrennten Dateien und einen Agenten für die querschnittlichen Befunde; alle Änderungen nicht brechend, Versionen unverändert. Jedes geänderte Element hat einen Vermerk in `provenance.history` und `provenance.verification` (Verweis §21).
+
+**Grundsatzentscheidungen:** Teil-Ganzes- und Ober-/Unterbegriff-Beziehungen werden beidseitig gepflegt (quer-03/-04; 27 Gegenrichtungen in 21 Elementen ergänzt; `scripts/validate.py` meldet fehlende Gegenrichtungen als Fehler, zwei begründete Ausnahmen in `RECIPROCITY_PENDING`). Ergebnis-Elemente stehen mit `isPartOf` an ihrer Untersuchung (quer-05/diagnose-08; löst die Festlegung in §4 ab, Regel in `docs/methodology.md` §3.2). Rollennamen sind vereinheitlicht (quer-15, 20 Elemente, Vorlage und Schema-Texte). `standard_binding_status` ist in 13 Elementen ergänzt (quer-09). Die Phase Nachsorge schließt die OMD nach lokal ablativer Therapie ein (visiten-06; Definition `followUpVisitDate`, Phasenbeschreibung in `scripts/build-catalog.py`; Phasentitel unverändert).
+
+**Neue Codes**, alle an MII TermServ und tx.fhir.de geprüft: SNOMED CT 1284857008, 410082002, 223433009, 709137006 (in `brainMriFinding` statt 419984006); LOINC 58410-2, 24326-1, 75773-2 (Mapping); OPS 3-202, 3-206, 3-207, 5-325, 5-328. **Entfernt:** 419984006, ICD-10-GM C34.9 aus `recurrenceOrSecondPrimary` (bleibt Beispiel im Mapping), 273446001 aus `qualityOfLifeScore` und `qolEortcQlqC30` (jetzt Observation.method). palliativ-06 löst den Vorschlag aus §17.6 ein.
+
+| Befund | Elemente | Thema | Umsetzung |
+| --- | --- | --- | --- |
+| assessment-04 | qualityOfLifeScore | Beziehung „specializes“ zu qolEortcQlqC30 ist verkehrt herum | umgesetzt wie vorgeschlagen |
+| assessment-07 | standardizedAssessmentScore | Instrumentenangabe wird verlangt, ist im Element aber nicht vorgesehen | umgesetzt wie vorgeschlagen |
+| assessment-08 | ecogPerformanceStatus, ecogPerformanceStatusSurveillance | ECOG-Elemente erklären die Grade 0 bis 4 nicht | umgesetzt wie vorgeschlagen |
+| assessment-09 | socialSituation | Für den aktuellen Aufenthalt ist nur das Heim kodiert | nur offener Punkt; Codes erst nach Serverprüfung und Entscheidung zur Aufteilung |
+| assessment-10 | rehabilitationAndSocialCounselling | Kein Code für die Information über Rehabilitation; offener Punkt ist jetzt lösbar | umgesetzt wie vorgeschlagen |
+| assessment-12 | qualityOfLifeScore, qolEortcQlqC30 | Instrument-Code steht in der Werteliste, obwohl die eigene Notiz das ausschließt | umgesetzt wie vorgeschlagen |
+| assessment-13 | ecogPerformanceStatus | Offener Punkt fordert eine Mapping-Korrektur, die schon umgesetzt ist | umgesetzt wie vorgeschlagen |
+| assessment-14 | workIncapacityCertificate | Hinweis „eAU lokal nicht verifiziert“ ist durch das geprüfte Mapping überholt | umgesetzt wie vorgeschlagen |
+| assessment-15 | patientReportedSymptomWeb | Definition enthält eine Wirksamkeitsaussage und passt nicht zum eigenen Trigger | umgesetzt wie vorgeschlagen |
+| assessment-16 | patientReportedSymptomWeb | Element hat keine Beziehung zu den anderen Symptom- und PROM-Elementen | umgesetzt wie vorgeschlagen |
+| assessment-17 | distressThermometerScore | Leere Werteliste mit Bindung required und falschem Status pending-mapping | umgesetzt wie vorgeschlagen |
+| assessment-18 | anxietyHadsScore | HADS-A ohne Schwellenwert, obwohl PHQ-9 und Distress-Thermometer einen nennen | Schwellen nach der Originalarbeit präzisiert (0–7 / 8–10 grenzwertig / ≥ 11 auffällig), Glossar ebenso |
+| assessment-19 | ecogPerformanceStatus, distressThermometerScore | Empfehlungen 5.4 und 5.2 sind zitiert, aber der Grad steht auf n/a | umgesetzt wie vorgeschlagen |
+| assessment-20 | standardizedAssessmentScore | Geltungsbereich der Palliativ-Empfehlungen ist nicht genannt | umgesetzt wie vorgeschlagen |
+| assessment-21 | rehabilitationMeasure | § 9 SGB IX ohne den Hinweis auf die heutige Fundstelle § 8 SGB IX | umgesetzt wie vorgeschlagen |
+| bildgebung-03 | brainMriFinding, ctThoraxFinding | 'Unklarer Befund' ist in den beiden Befund-Elementen verschieden kodiert | umgesetzt wie vorgeschlagen |
+| bildgebung-05 | brainMriFinding, ctThoraxFinding | Codes zum Patientenzustand stehen als Bildbefund im Befundbericht | umgesetzt wie vorgeschlagen |
+| bildgebung-06 | prophylacticCranialIrradiationStatus, recistResponse | Nenner von QI 15 wird auf das falsche Ansprechen-Element verwiesen | umgesetzt wie vorgeschlagen |
+| bildgebung-07 | recurrenceOrSecondPrimary | ICD-Code C34.9 trennt Rezidiv und Zweitkarzinom nicht | umgesetzt wie vorgeschlagen |
+| bildgebung-09 | recistResponse, brainMriFinding | Notiz rechnet 260415000 zum mCODE-ValueSet, das eigene Mapping verneint das | umgesetzt wie vorgeschlagen |
+| bildgebung-10 | recistResponse, restagingImagingDate | Beurteilung einen Monat nach Behandlungsende fehlt in Auslöser bzw. Rhythmus | umgesetzt wie vorgeschlagen |
+| bildgebung-11 | brainMetastasisRiskProfile | Keine Regel, wenn beide Hochrisiko-Kriterien zutreffen | umgesetzt wie vorgeschlagen |
+| bildgebung-12 | ctThoraxFinding | Prüfauftrag zu Clinical findings ist beantwortbar | umgesetzt wie vorgeschlagen |
+| bildgebung-13 | restagingImagingDate, brainMriUnderTherapy | Vermerk 'nicht am Terminologieserver geprüft' ist überholt | umgesetzt wie vorgeschlagen |
+| bildgebung-14 | ctThoraxScan, brainMriHighRisk, brainMriUnderTherapy | Datumselemente, deren Definition kein Datum nennt | umgesetzt wie vorgeschlagen |
+| bildgebung-15 | ctThoraxScan | Verweis auf den Nachsorgetermin fehlt | zurückgestellt bis zur Entscheidung zu Issue #21 (dependsOn als Auslöser), kein dependsOn eingetragen |
+| bildgebung-16 | chestXRayFollowUp | '2 Ebenen' ist nicht durch die zitierten Nachsorge-Stellen belegt | umgesetzt wie vorgeschlagen |
+| bildgebung-17 | brainMriUnderTherapy, prophylacticCranialIrradiationStatus, curativeRecurrencePotential | Seitenangaben fehlen oder das Kapitel ist zu grob | umgesetzt wie vorgeschlagen |
+| bildgebung-18 | abdominalUltrasoundFollowUp, petCtFollowUp, diagnosticReportDocument | Verantwortliche Rollen kommen in den Datenflüssen nicht als erfassend vor | Datenflüsse ergänzt; ob Sonografie hausärztlich/pneumologisch erbracht wird, als offener Punkt zu bestätigen |
+| bildgebung-19 | recurrenceOrSecondPrimary | Datenfluss zur Tumordokumentation fehlt trotz zitierter DKG-Anforderung | umgesetzt wie vorgeschlagen |
+| bildgebung-20 | diagnosticReportDocument | Definition nennt Sonografie und Zytologie nicht, die Werteliste schon | umgesetzt wie vorgeschlagen |
+| bildgebung-21 | restagingImagingDate | Nur OPS-Codes mit Kontrastmittel, anders als bei den Nachsorge-CTs | OPS 3-202, 3-206, 3-207 ergänzt (an beiden Servern geprüft); Gültigkeit in OPS 2027 noch zu prüfen |
+| diagnose-02 | administrativeGender | Pflichtbindung an administrative-gender, gelistet sind aber nur Fragecodes | umgesetzt wie vorgeschlagen |
+| diagnose-04 | tumorHistology | Werteliste ohne Karzinoide, LCNEC, adenosquamöse und kombinierte Karzinome | Notiz ergänzt; zusätzliche ICD-O-3-Beispiele erst nach $lookup an beiden Servern (nicht aufgenommen) |
+| diagnose-07 | molecularRetestingCtdna | Rückverweis auf das Ergebnis, Empf. 6.65 und eine Indikation fehlen | umgesetzt wie vorgeschlagen |
+| diagnose-08 | fev1PercentPredicted, dlcoPercentPredicted, pulmonaryFunctionTest, … | „specializes“ verbindet Messwerte und Befunde mit Datum oder Untersuchung | umgesetzt wie vorgeschlagen |
+| diagnose-09 | bodyMassIndex, weightChangePercent | BMI hängt angeblich von der Gewichtsänderung ab; Gewicht und Größe fehlen | umgesetzt wie vorgeschlagen |
+| diagnose-10 | weightChangePercent | Bezugswert „Therapiebeginn“ ist bei mehreren Therapielinien mehrdeutig | umgesetzt wie vorgeschlagen |
+| diagnose-11 | historyTakingPrimaryCare | Überschneidung mit Beratungsanlass und Patientenzielen ohne Abgrenzung | umgesetzt wie vorgeschlagen |
+| diagnose-12 | tumorHistology | Histologie hängt angeblich vom molekularen Resistenzbefund ab | umgesetzt wie vorgeschlagen |
+| diagnose-13 | molecularResistanceFinding | Grad EK steht bei einem Zitat aus dem Hintergrundtext | umgesetzt wie vorgeschlagen |
+| diagnose-14 | molecularResistanceFinding | LOINC 82155-3 hat nur Versuchsstatus; die Notes sagen das nicht | umgesetzt wie vorgeschlagen |
+| diagnose-15 | tumorLocalisation | Häufigkeit „once“ passt nicht zu 0..* und zu Zweittumoren | umgesetzt wie vorgeschlagen |
+| diagnose-16 | cancerDiagnosis, comorbidity, patientName | Herkunft nennt Zeilen der falschen Erhebungsmappe | umgesetzt wie vorgeschlagen |
+| diagnose-17 | patientName | Zweite Fundstelle DE-035 nennt keinen Namen | umgesetzt wie vorgeschlagen |
+| diagnose-18 | patientContactMasterData | Label ohne Beruf/Arbeitgeber; Dolmetschbedarf ist nicht erfassbar | umgesetzt wie vorgeschlagen |
+| diagnose-19 | comorbidity | Bindung „extensible“, Text verlangt aber ICD-10-GM; Fundstelle nennt fremde Datei | umgesetzt wie vorgeschlagen |
+| diagnose-20 | riskFactorAndAlert, historyTakingPrimaryCare, acuteIntercurrentIllness | Mappings ohne Pfad und mit mehreren Ressourcen in einem Eintrag | umgesetzt wie vorgeschlagen |
+| diagnose-21 | riskFactorAndAlert | Werte decken „schwere“ Allergie und junge Patient:innen nicht ab | umgesetzt wie vorgeschlagen |
+| diagnose-23 | smokingStatus | Onkologie soll erheben, liest laut Datenfluss aber nur; offener Punkt 1 überholt | capture für die Onkologie gesetzt; fachliche Bestätigung als offener Punkt |
+| diagnose-24 | tobaccoCessationCounselling | 719509001 Bupropion therapy drückt allein keine Tabakentwöhnung aus | umgesetzt wie vorgeschlagen |
+| diagnose-25 | dlcoPercentPredicted | „Bei Strahlentherapie verlaufsentscheidend“ ist nicht belegt | umgesetzt wie vorgeschlagen |
+| palliativ-03 | treatmentDecisionDocumentation | Zurückgezogener LOINC-Code 56447-6 wird als Kandidat vorgeschlagen | bereits in §21.1 erledigt |
+| palliativ-05 | dyspneaIntensityNrs, painIntensityNrs | Verbindliche Bindung an Codes, die das Messergebnis nicht bezeichnen | umgesetzt wie vorgeschlagen |
+| palliativ-06 | painIntensityNrs | SNOMED 1284857008 für die Schmerz-NRS kann jetzt ergänzt werden | umgesetzt wie vorgeschlagen |
+| palliativ-08 | caregiverBurdenScore | Label nennt CAREPAL, die Definition sieht dort keinen Summenscore | umgesetzt wie vorgeschlagen |
+| palliativ-09 | caregiverBurdenScore, dyspneaIntensityNrs, GLOSSARY.md | Status „pending-mapping“ trotz Aussage, dass es keinen Code gibt | umgesetzt wie vorgeschlagen |
+| palliativ-10 | palliativeCareTier, spiritualNeedsAssessment | Erfassungstakt passt nicht zur eigenen Anweisung und zur Leitlinie | umgesetzt wie vorgeschlagen |
+| palliativ-11 | symptomAssessmentInstrument | POS und Distress-Thermometer stehen in der Definition, aber nicht in der Werteliste | umgesetzt wie vorgeschlagen |
+| palliativ-12 | treatmentDecisionDocumentation, advanceDirectiveDocument | Offene Prüffragen zum SNOMED-Dokumenttyp sind jetzt weitgehend beantwortet | advanceDirectiveDocument: Prüfauftrag erledigt; treatmentDecisionDocumentation: 307851007 liegt nicht unter 229059009 ($subsumes MII TermServ: not-subsumed), SNOMED-Code im Dokumenttyp weggelassen |
+| palliativ-13 | advanceCarePlanning, palliativeCareTier | Offene Punkte beschreiben Inhalte, die es im Bestand nicht mehr gibt | umgesetzt wie vorgeschlagen |
+| palliativ-14 | functionalStatus | Kein Verweis auf die beiden ECOG-Elemente, obwohl der ECOG dreifach erfassbar ist | umgesetzt wie vorgeschlagen |
+| palliativ-15 | patientGoalsAndPreferences | Mapping auf Goal hat keinen Platz für die angegebenen Codes | umgesetzt wie vorgeschlagen |
+| palliativ-16 | dyingPhaseDiagnosed, docs/methodology.md | Sterbephase ist nicht als schutzbedürftig markiert, obwohl die Methodik das behauptet | umgesetzt wie vorgeschlagen |
+| quer-03 | adverseEventCtcaeGrade, coTreatingProviderContact, followUpInterval, … | 13 Teil-Ganzes-Beziehungen stehen nur in einem der beiden Elemente | umgesetzt wie vorgeschlagen |
+| quer-04 | cancerTreatmentHistory, currentTumorStatus, dischargeOrVisitReport, … | 15 Beziehungen zwischen Ober- und Unterbegriff ohne Gegenrichtung | umgesetzt wie vorgeschlagen |
+| quer-05 | brainMriFinding, ctThoraxFinding, dlcoPercentPredicted, fev1PercentPredicted, … | Ergebnis-Elemente sind als Spezialfall der Untersuchung verknüpft statt als deren Teil | umgesetzt wie vorgeschlagen |
+| quer-06 | qualityOfLifeScore, qolEortcQlqC30 | Richtung verkehrt: allgemeine Lebensqualität als Spezialfall des QLQ-C30 | umgesetzt wie vorgeschlagen |
+| quer-07 | laboratoryTestFollowUp, laboratoryResultsReport | Laborbefund der Hausarztpraxis gilt als Spezialfall des Nachsorge-Labors, ist aber weiter | umgesetzt wie vorgeschlagen |
+| quer-08 | functionalStatus, ecogPerformanceStatus | Funktionsstatus enthält den ECOG, ist mit den ECOG-Elementen aber nicht verknüpft | umgesetzt wie vorgeschlagen |
+| quer-09 | ecogPerformanceStatus, firstFollowUpVisitDate, psychoOncologyReferral, … | 13 Elemente mit Standard-Codes haben keinen standard_binding_status | umgesetzt wie vorgeschlagen |
+| quer-10 | dyspneaIntensityNrs, distressThermometerScore | Verbindliche Bindung „required“, obwohl das Mapping offen ist | umgesetzt wie vorgeschlagen |
+| quer-11 | schemas/data-element.schema.json; diagnosticReportDocument, adverseEventCtcae | Schema zählt KDL und MedDRA nicht zu den Terminologien, die „mapped“ begründen | umgesetzt wie vorgeschlagen |
+| quer-12 | postTherapyComplication, adverseEventCtcae, immuneRelatedAdverseEvent, … | Komplikationen und Nebenwirkungen stehen teils unter „befund“, teils unter „diagnose“ | nur offener Punkt in `treatmentSideEffectOrComplication` und Glossar „Komplikation, wenn als Diagnose notiert“; Kategorie mit der Nachsorge-WG klären |
+| quer-14 | GLOSSARY.md; phq9DepressionScore, caregiverBurden, caregiverBurdenScore, … | Frequenz-Codes im Glossar fehlen oder passen nicht zur Verwendung | umgesetzt wie vorgeschlagen |
+| quer-15 | distressThermometerScore, ecogPerformanceStatus, firstFollowUpVisitDate, … | Dieselbe Rolle heißt „Onkologe“ und „Onkolog:in“, „Hausarzt“ und „Hausärzt:in“ | umgesetzt wie vorgeschlagen |
+| quer-16 | therapyLineNumber, curativeRecurrencePotential | Evidenzgrad zitierter Literatur steht als Evidenzlevel der Leitlinienstelle | umgesetzt wie vorgeschlagen |
+| quer-17 | functionalStatus, painIntensityNrs, dyspneaIntensityNrs | ICF-Codes gelten als nicht prüfbar, sind inzwischen aber an tx.fhir.org bestätigt | umgesetzt wie vorgeschlagen |
+| quer-18 | GLOSSARY.md | Glossar nennt CTCAE v6.0 „geplant“, die Elemente verwenden sie als veröffentlicht | bereits in §21.1 erledigt |
+| quer-20 | docs/methodology.md | Lückenanalyse zum MII-Kerndatensatz passt nicht mehr zu den Mappings der Elemente | umgesetzt wie vorgeschlagen |
+| quer-21 | README.md | README nennt Mappings auf openEHR, im Katalog gibt es keines | umgesetzt wie vorgeschlagen |
+| quer-22 | docs/methodology.md | Methodik: Stand, angelegte Phasen und Screening-Angabe nicht nachgezogen | umgesetzt wie vorgeschlagen |
+| quer-23 | screeningProgramEnrolment | KFE-RL-Fundstelle kann jetzt von „andere“ auf „G-BA KFE-RL“ umgestellt werden | umgesetzt wie vorgeschlagen |
+| therapie-04 | immuneRelatedAdverseEvent | Codes für neurologische und rheumatische irAE fehlen, Sammelcode zeigt keine Immunursache | umgesetzt wie vorgeschlagen |
+| therapie-05 | laboratoryTestFollowUp | Wertebereich enthält nach eigener Angabe keinen einzigen Antwortwert | umgesetzt wie vorgeschlagen |
+| therapie-08 | GLOSSARY.md (Eintrag irAE), immuneRelatedAdverseEvent | Glossar nennt für irAE einen SNOMED-Code, den der Server nicht kennt | bereits in §21.1 erledigt |
+| therapie-09 | currentMedicationPlan, opioidDailyOmme | Abhängigkeit zwischen Medikationsplan und oMME zeigt in die falsche Richtung | umgesetzt wie vorgeschlagen |
+| therapie-10 | laboratoryTestFollowUp, laboratoryResultsReport | Laboruntersuchung „generalisiert“ Laborbefund, obwohl der Befund der weitere Begriff ist | umgesetzt wie vorgeschlagen |
+| therapie-11 | treatmentSideEffectOrComplication | Definition „nach einer Tumorbehandlung“ schließt Ereignisse während der Therapie aus | umgesetzt wie vorgeschlagen |
+| therapie-12 | cancerTreatmentHistory, systemicTherapyRegimen | „Erfolgte Tumortherapie“ ist kein Oberbegriff des „aktuellen“ Regimes | nicht übernommen (Entscheidung der Maintainer:in); `cancerTreatmentHistory` behält generalizes `systemicTherapyRegimen` |
+| therapie-13 | treatmentStatus | Mapping setzt LOINC 59557-9 fest, die eigenen Hinweise halten ihn für kaum geeignet | umgesetzt wie vorgeschlagen |
+| therapie-14 | immuneRelatedAdverseEvent, adverseEventCtcaeGrade | Verweis auf den CTCAE-Grad fehlt bei der irAE | umgesetzt wie vorgeschlagen |
+| therapie-15 | adverseEventCtcae, immuneRelatedAdverseEvent, adverseEventCtcaeGrade | Ereignis und zugehöriger Grad haben verschiedene Frequenzen | umgesetzt wie vorgeschlagen |
+| therapie-17 | laboratoryPanelSurveillance | Offener Punkt diskutiert ein Mapping, das längst ersetzt ist | umgesetzt wie vorgeschlagen |
+| therapie-18 | laboratoryPanelSurveillance | Laborpanel gilt auch für SCLC, ist aber nur mit der NSCLC-Leitlinie belegt | umgesetzt wie vorgeschlagen |
+| therapie-19 | systemicTherapyRegimen, therapyLineNumber | Grad und Evidenzstufe stehen an Zitaten, die nur Hintergrundtext sind | umgesetzt wie vorgeschlagen |
+| therapie-20 | curativeTreatmentModality | OPS-Codes für erweiterte Lobektomie und erweiterte Pneumonektomie fehlen | umgesetzt wie vorgeschlagen |
+| therapie-21 | curativeTreatmentModality | Wert „Immuntherapie“ hat keine eigene Fundstelle, zielgerichtete Therapie schon | umgesetzt wie vorgeschlagen |
+| therapie-22 | laboratoryResultsReport | S3 Kap. 6.2 wird in constraints_de genutzt, fehlt aber als Fundstelle | umgesetzt wie vorgeschlagen |
+| therapie-23 | tumorBoardDecision | Empf. 8.26 ist genannt, aber ohne Seite und Zitat | umgesetzt wie vorgeschlagen |
+| therapie-24 | immuneRelatedAdverseEvent | Offene Frage zur Zulässigkeit der SNOMED-Codes ist inzwischen beantwortbar | umgesetzt wie vorgeschlagen |
+| therapie-26 | opioidDailyOmme | Angabe zum Standardbezug des Wertebereichs fehlt | umgesetzt wie vorgeschlagen |
+| therapie-27 | currentMedicationPlan | Apotheke ist als verantwortlich genannt, kommt im Datenfluss aber nicht vor | umgesetzt wie vorgeschlagen |
+| visiten-01 | structuredSurveillancePlan, structuredFollowUpPlan | Verlaufsplan Stadium IV ist als Spezialfall des kurativen Nachsorgeplans modelliert | umgesetzt wie vorgeschlagen |
+| visiten-03 | surveillanceVisit (ebenso recistResponse, restagingImagingDate) | 6–8-Wochen-Intervall: Abweichung von der aktuellen S3-LL ist nicht vermerkt | umgesetzt wie vorgeschlagen |
+| visiten-04 | postInductionEvaluationDate | Onkopedia-SCLC-Quelle belegt eine Kontrolle, die das Element selbst ausschließt | umgesetzt wie vorgeschlagen |
+| visiten-05 | postInductionEvaluationDate | Kardinalität 0..1 passt nicht zur Häufigkeit „einmal je Therapielinie“ | umgesetzt wie vorgeschlagen |
+| visiten-06 | followUpVisitDate | followUpVisitDate verlangt kurative Absicht, Nachsorgeplan und Erstvorstellung nicht | umgesetzt wie vorgeschlagen |
+| visiten-07 | firstFollowUpVisitDate | Abweichung > 8 Wochen soll dokumentiert werden, es gibt aber kein Feld dafür | umgesetzt wie vorgeschlagen |
+| visiten-08 | followUpInterval | frequency_pattern nennt den Visitenrhythmus statt der Erhebungshäufigkeit | umgesetzt wie vorgeschlagen |
+| visiten-09 | consultationModality | Definition enthält ein Studienergebnis statt nur die Kontaktform zu beschreiben | Definition neu; Profil-URL bei fhir-r4-base nicht ergänzt (laut Vorschlag nur einheitlich für alle 17 Elemente) |
+| visiten-10 | coTreatingProviderContact, responsiblePrimaryCarePhysician | Hausarztpraxis wird in zwei Elementen erfasst, ohne Regel, welches führt | umgesetzt wie vorgeschlagen |
+| visiten-11 | coTreatingProviderContact, responsiblePrimaryCarePhysician | Hausarztpraxis ist verantwortlich, darf laut Datenfluss aber nur lesen | umgesetzt wie vorgeschlagen |
+| visiten-12 | coTreatingProviderContact (ebenso cancerDiagnosis, cancerTreatmentHistory, comorbidity, … | Herkunftsangabe ordnet eine Zeile der falschen Erhebungsmappe zu | umgesetzt wie vorgeschlagen |
+| visiten-13 | survivorshipCarePlan | Abschlussbericht ist mit keinem der Elemente verknüpft, die er enthalten soll | umgesetzt wie vorgeschlagen |
+| visiten-14 | plannedFollowUpAppointment | Termine unter Systemtherapie sind zitiert, aber nicht verknüpft | umgesetzt wie vorgeschlagen |
+| visiten-15 | docs/methodology.md (followUpInterval) | Methodik nennt Onkopedia als Quelle für den S3-Code Q3M-Y1-Y2 | umgesetzt wie vorgeschlagen |
+| visiten-16 | docs/methodology.md (survivorshipCarePlan) | Methodik nennt ein KBV-MIO-Mapping, das survivorshipCarePlan nicht hat | Z. 183 bereits in §21.1/§21.2 erledigt; Z. 88 mit quer-22 |
+
+**Validierungslauf gegen die Primärquellen** (4 KI-Agenten, nur lesend; S3-LL Lungenkarzinom 5.1, S3-LL Palliativmedizin 3.0, Onkopedia NSCLC/SCLC, S3-LL Tabak 3.1, DKG-EB K1; Codes an tx.fhir.de, tx.fhir.org und MII TermServ): 20 Hinweise, behoben: ICF-Hinweise in drei Elementen und Doku berichtigt (ICF liegt seit der URI-Umstellung auch am MII TermServ vor, BfArM-ICF 2005 ohne Anzeigetexte); HADS-Schwellen nach der Originalarbeit; Anzeigetext 74156-1 „Oncology Plan of Care and Summary Note“; Fundstelle Kap. 8.5.2 in `curativeTreatmentModality`; Fundstelle S3 Kap. 6.2 in `laboratoryPanelSurveillance`; zwei bedingte Datenflüsse als offene Punkte (`abdominalUltrasoundFollowUp`, `smokingStatus`); Glossarzeilen CR, Distress-Thermometer, Q1M; Zähler. Vollständige Terminologie-Querprüfung danach: MII TermServ OK=410, LOCAL=30, UNVERIFIABLE=3 (MedDRA); tx.fhir.de OK=397, NOT-FOUND=9 (ICD-O-3, bekannt), UNVERIFIABLE=7 (ICF, MedDRA); kein Code inaktiv. Zähler danach: 443 Codings, 157 offene Punkte.
+
+**Für die Maintainer:in (GitHub, nicht von Agenten ausgeführt):** #20 um `painIntensityNrs` und die Beispielwerte in `laboratoryTestFollowUp` ergänzen; #21 Kommentar zu den geänderten dependsOn-Kanten und zu bildgebung-15; #23 Zahlen berichtigen (pending-mapping nur noch `symptomAssessmentInstrument`); #27 schließen (quer-23 umgesetzt, vgl. §19.6 Nr. 3); #28 Vermerk zu visiten-08/-15; #31 Vermerk zu bildgebung-07. Nachsorge-WG: Abweichung von DE-032 (therapie-15), Kategorie befund/diagnose (quer-12), OMD und Phasentitel (visiten-06). Allgemeinmedizin-Gruppe: Abgrenzung `historyTakingPrimaryCare` (diagnose-11).
+
+### 21.6 Offene GitHub-Issues geprüft (2026-12-20)
+
+Alle 16 offenen Issues (#17 bis #32) lesend gegen den lokalen Stand geprüft (KI-Agent; keine GitHub-Aktion, keine Kommentare gepostet). Umgesetzt wurden nur Änderungen ohne fachliche Entscheidung, die die Maintainer:in am 2026-12-20 freigegeben hat. Je Issue: Status · lokal geändert · offen.
+
+- **#17** (offen, Entscheidung nötig) · nichts geändert · klinisches Review zu „Nachbehandlung“ nach KFE-RL § 38 Abs. 3 und Modellierung von `screeningProgramEnrolment`; Stand-Kommentar auf GitHub durch die Maintainer:in.
+- **#18** (offen, Entscheidung nötig) · nichts geändert · Option 1 bis 3 für das ICI-Monitoring in `laboratoryPanelSurveillance` (klinisches Review).
+- **#19** (teilweise erledigt) · `scripts/verify-terminology.py`: ein sonst geführtes Codesystem, das ganz fehlt (alle Codes NOT-FOUND), meldet das Skript jetzt als SYSTEM-MISSING mit Exit-Code 1; als fehlend erwartet sind MedDRA überall und ICF an tx.fhir.de (weiter UNVERIFIABLE); ein nur teilweise vorhandenes System (ICD-O-3 an tx.fhir.de) bleibt NOT-FOUND. Kontrolllauf an tx.fhir.de unverändert: OK=397, NOT-FOUND=9 (ICD-O-3), UNVERIFIABLE=7, LOCAL=30. `AI_USAGE.md` (Werkzeugtabelle, Abschnitt Grenzen) und `docs/methodology.md` (MII TermServ) zur Verfügbarkeit von KDL und ICF berichtigt: KDL am 2026-11-25 nicht abrufbar, seit 2026-12-20 wieder als Jahrgang 2025 (tx.fhir.de: KDL 2026.0.0); ICF am MII TermServ seit dem URI-Wechsel auf `http://hl7.org/fhir/sid/icf` als BfArM-ICF 2005 ohne Anzeigetexte, an tx.fhir.de nicht, an tx.fhir.org als ICF 2017a; MedDRA an keinem Server. Der historische Eintrag §15 bleibt unverändert. · **Kann geschlossen werden** (§19.6 Nr. 8); der vollständige Curator-Lauf zu `AI_USAGE.md` (§19.6 Nr. 7) steht weiter aus.
+- **#20** (offen, Entscheidung nötig) · `structuredSurveillancePlan`: offener Punkt zur Rolle des KDL-Codings SD150101 (Dokument- statt Wertebene) ergänzt · Konvention für KDL-Codings (Option 1 bis 5) durch die Maintainer:in; auf GitHub `painIntensityNrs` und `laboratoryTestFollowUp` im Issue ergänzen (§21.5).
+- **#21** (offen, Entscheidung nötig) · `docs/methodology.md` §3.2 nennt jetzt alle sieben Relationen; `scripts/validate.py` meldet Zyklen über `dependsOn` als Hinweis (heute 3: bronchoscopyFollowUp ↔ recurrenceOrSecondPrimary; petCtFollowUp ↔ recurrenceOrSecondPrimary; ctAbdomenFollowUp → followUpVisitDate → followUpInterval → curativeRecurrencePotential → recurrenceOrSecondPrimary → ctAbdomenFollowUp) · Bedeutung von `dependsOn` (Option 1 bis 4); danach Zyklenprüfung auf Fehler umstellen und `RECIPROCITY_PENDING` (tumorBoardDecision) klären.
+- **#22** (offen, Entscheidung nötig) · nichts geändert · Form der Standards-Beobachtungsliste (Option 1 bis 4).
+- **#23** (offen, Entscheidung nötig) · `scripts/validate.py` meldet einen lokalen Code (`local-no-standard-binding`) bei `standard_binding_status` ungleich `no-standard-found` als Hinweis (heute 1: `symptomAssessmentInstrument`/MIDOS2 bei pending-mapping) · Strategie (Option 1 bis 5) und Regel für gemischte Wertebereiche; danach ggf. zum Fehler hochstufen; Zahlen im Issue-Text auf GitHub berichtigen.
+- **#24** (teilweise erledigt) · nichts geändert · Freigabe von Option 3 (open-issues.md, Feldreferenz) und ggf. Spalten in `phases-overview`.
+- **#25** (offen, Entscheidung nötig) · nichts geändert · Governance-Entscheidung zu git-Befehlen der Agenten (AGENTS.md Regel 6, Option 1 bis 3).
+- **#26** (offen, Entscheidung nötig) · Doku berichtigt: `docs/howto-add-element.md` (Zuweisung über `needs-triage`, CODEOWNERS nur bei PRs), `docs/github-workflow.md` §1 (Branch-Protection vorgesehen, noch nicht aktiv; CODEOWNERS-Teams `@mihub-ap8/*` sind Platzhalter), `CONTRIBUTING.md` (Direktkontakt über CODEOWNERS erst nach Anlage der Teams), `docs/methodology.md` §4.2 (Governance noch nicht eingerichtet) · Benennung des Review-Boards durch das Konsortium, Option 1 bis 3, Branch-Protection auf GitHub einrichten.
+- **#27** (erledigt) · nichts weiter geändert (quer-23 in §21.5) · **Schließen, sobald die Änderung an `screeningProgramEnrolment` in `dev` liegt.**
+- **#28** (offen, Entscheidung nötig) · nichts geändert · Nachsorge-WG zu Kontakten, Raster und Kardinalität von `followUpInterval`.
+- **#29** (offen, Entscheidung nötig) · `treatmentSideEffectOrComplication`: offener Punkt zur nicht erfassbaren auslösenden Therapie ergänzt (gemeinsam mit `postTherapyComplication`) · Option 1 bis 3 und Erfassungsrolle der Hausarztpraxis (Nachsorge-WG, Allgemeinmedizin).
+- **#30** (offen, Entscheidung nötig) · nichts geändert · Ergebnis der WG-Diskussion zur Sterbephase, Option 1 bis 3.
+- **#31** (teilweise erledigt) · `recurrenceOrSecondPrimary`: 1. offener Punkt verweist auf den Reviewer-Kommentar der Nachsorge-WG (getrennt auflisten, Lokalisation relevant; `docs/reviews/2026-10-13-erhebungen.md#wg-de-014`) · Aufteilung (Option 1 bis 3), danach `RECIPROCITY_PENDING` (currentTumorStatus) auflösen.
+- **#32** (offen, Entscheidung nötig) · `socialSituation`: offener Punkt zum Pflegegrad nach § 15 SGB XI (HL7-DE-Basisprofil observation-de-pflegegrad) ergänzt, ohne Codes oder Bindung (Zwischenlösung nach Option 2) · eigenes Element oder Teilaspekt (Klinik, Maintainer:in).
+
+**Element-Änderungen** (`structuredSurveillancePlan`, `treatmentSideEffectOrComplication`, `recurrenceOrSecondPrimary`, `socialSituation`): je Vermerk in `provenance.history[-1].change`, Versionen unverändert (nur offene Punkte). Zähler danach: 443 Codings, 160 offene Punkte (vorher 157; +3 aus #20, #29, #32). Prüfungen: `validate.py` 112/112 OK (neue Hinweise: 3 dependsOn-Zyklen, 1 lokaler Code bei pending-mapping), `build-catalog.py --check` aktuell, `build-fhir-logical-models.py` und `validate-agent-skills.py` ohne Fehler.
 
 ## 22 Lizenzprüfung der Terminologien (2026-12-20)
 
@@ -1330,3 +1543,20 @@ oBDS-Feld „Kontakt PS“) sind im Skript ausgenommen.
 Prüfungen: `validate.py` 112/112 OK, `build-catalog.py --check` 8/8 aktuell,
 `validate-agent-skills.py` OK (5 Skills, 5 Agenten), `check-duplicates.py` ohne Befund,
 `check-license-privacy.py` ohne Fehler und ohne neue Warnungen.
+
+## 27 Merge von `dev` (Tiefenprüfung, PR #36) in den Lizenz-Branch (2026-12-21)
+
+**Anlass:** PR #36 (Tiefenprüfung, §21) ist in `dev` gemergt; PR #35 hatte danach Konflikte. Auf Bitte der Sitzung, die die offenen PRs im Auftrag der Maintainer:in mergt: `origin/dev` (`10c71b7`) in `docs/terminology-license-compliance` gemergt, beide Änderungsstränge erhalten.
+
+| Änderungstyp | Ort | Begründung |
+| --- | --- | --- |
+| Abschnitte umnummeriert | Lizenz-Abschnitte §21–§25 dieses Logs jetzt §22–§26, Verweise darauf in allen Dateien angepasst (eigener Commit vor dem Merge) | §21 ist in `dev` die Tiefenprüfung |
+| Elemente dreiwegig zusammengeführt | 103 YAML-Dateien (100 Elemente, 3 Entwürfe); Basis `dbe4172` | Feldweise: Änderungen der Tiefenprüfung übernommen, eigene Änderungen (Zitate entfernt, LOINC-Namen, Versionsvermerke, Initialen entfernt) erhalten; `provenance.history` und `provenance.verification` mit den Einträgen beider Seiten |
+| Zitate entfernt | 10 Quellenangaben in 9 Elementen (`curativeTreatmentModality`, `laboratoryResultsReport`, `tumorBoardDecision`, `laboratoryPanelSurveillance`, `molecularResistanceFinding`, `molecularRetestingCtdna`, `surveillanceVisit`, `systemicTherapyRegimen`, `therapyLineNumber`) | von der Tiefenprüfung neu gefasste Quellenangaben trugen wörtliche Zitate; Zitat-Regel (§25), Fundstelle bleibt |
+| LOINC-Namen ergänzt | 34 Stellen in 15 Elementen (Texte der Tiefenprüfung, auch in `provenance.history`), `GLOSSARY.md` (10 Einträge), `docs/methodology.md` | LOINC-Lizenz: Code nur mit LOINC-Namen; Namen aus der Abfrage an tx.fhir.de (LOINC 2.83) |
+| Doku zusammengeführt | `README.md`, `AI_USAGE.md`, `GLOSSARY.md`, `docs/methodology.md`, `docs/releases/v0.2.0-rc.1.md`, `schemas/data-element.schema.json` | Texte der Tiefenprüfung übernommen; Lizenzhinweise (MedDRA, Fundstellen statt Kurzzitat) erhalten; Zähler neu |
+| Neu erzeugt | `catalog/`, `docs/phases-overview.md`, `derived/`, `templates/datenelement-erhebung.xlsx` | generierte Dateien nicht von Hand gemergt |
+
+**Prüfungen:** `validate.py` 112/112 OK; `build-catalog.py --check` 8/8 aktuell; `build-fhir-logical-models.py` OK; `validate-agent-skills.py` OK; `check-license-privacy.py` ohne Fehler (BEKANNT=153). Terminologie: 440 Codings (443 der Tiefenprüfung abzüglich der 3 entfernten MedDRA-Codings); MII TermServ OK=410, lokal 30; tx.fhir.de OK=397, ICD-O-3 9 nicht gefunden (Server unvollständig), ICF 4 nicht prüfbar.
+
+**Offen:** keine neuen Punkte; die Befunde des Laufs von `license-privacy-check` vom selben Tag (`.zenodo.json`, LOINC-Namen im Audit-Log §24.1 und in `dyspneaIntensityNrs`, ECOG-Vermerk in `NOTICE.md`, ältere Releases) warten auf die Entscheidung der Maintainer:in.

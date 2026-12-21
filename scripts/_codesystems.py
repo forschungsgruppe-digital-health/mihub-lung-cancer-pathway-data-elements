@@ -9,8 +9,8 @@ bevorzugten URIs der Herausgeber bzw. von HL7 Terminology (THO):
   - ICD-O-3: bevorzugte URI laut THO-NamingSystem `icd-o-3`
   - MedDRA:  bevorzugte URI laut THO-NamingSystem `mdr`
   - ICD-10-GM, OPS, ATC: `http://fhir.de/CodeSystem/bfarm/…` (deutsche Basisprofile)
-  - ICF:     `http://fhir.de/CodeSystem/bfarm/icf` ist NICHT gegen ein Paket belegt; THO nennt
-             `http://hl7.org/fhir/sid/icf`. Offener Punkt (4 Codings in 3 Elementen), siehe Audit-Log §17.
+  - ICF:     bevorzugte URI laut THO; so auch auf tx.fhir.org geführt (2026-12-20, vorher
+             `http://fhir.de/CodeSystem/bfarm/icf`, auf keinem der drei Server bekannt; Audit-Log §19.6)
 
 Geprüft am 2026-11-28 gegen die Pakete dvmd.kdl.r4#2026.0.0 und hl7.terminology.r4#7.5.0:
 KDL, ICD-O-3 und MedDRA.
@@ -23,7 +23,7 @@ SYSTEM_URL: dict[str, str] = {
     "icd-10-gm": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
     "ops": "http://fhir.de/CodeSystem/bfarm/ops",
     "atc": "http://fhir.de/CodeSystem/bfarm/atc",
-    "icf": "http://fhir.de/CodeSystem/bfarm/icf",
+    "icf": "http://hl7.org/fhir/sid/icf",
     "icd-o-3": "http://terminology.hl7.org/CodeSystem/icd-o-3",
     "kdl": "http://dvmd.de/fhir/CodeSystem/kdl",
     "meddra": "https://www.meddra.org",

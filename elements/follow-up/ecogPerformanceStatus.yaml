@@ -20,6 +20,7 @@ value_set:
   - system: snomed-ct
     code: '423740007'
     display: ECOG performance status
+  standard_binding_status: mapped
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -52,11 +53,15 @@ standard_mappings:
     Observation.code ist fest LOINC 89247-1 „ECOG Performance Status score“; das Element führt LOINC 89262-0
     „ECOG Performance Status [Interpretation]“ (wie das MII-Profil). Bei einem Export nach mCODE ist der
     Code umzusetzen.
+instruction_de: 0 = uneingeschränkt aktiv; 1 = mäßig eingeschränkt, nicht bettlägerig; 2 = arbeitsunfähig,
+  meist selbstständig, weniger als 50 % bettlägerig; 3 = weitgehend unfähig, sich selbst zu versorgen,
+  mehr als 50 % bettlägerig; 4 = völlig pflegebedürftig, 100 % bettlägerig. Höher = schlechter (S3-LL
+  Lungenkarzinom 5.1, Tab. 19, S. 114).
 constraints_de: Wertebereich 0..4. Bei Sterbephase ggf. nicht erfassbar.
 care_process:
   trigger: bei jeder Visite
   frequency_pattern: per-encounter
-  responsible_role: Onkologe
+  responsible_role: Onkolog:in
 evidence:
   guideline_references:
   - source: Onkopedia NSCLC
@@ -71,9 +76,9 @@ evidence:
   - source: S3-LL Palliativmedizin
     version: 3.0 (Juli 2026, AWMF 128-001OL)
     url: https://www.leitlinienprogramm-onkologie.de/leitlinien/palliativmedizin
-    section: Tab. 6 (Funktionsstatus — ECOG neben AKPS, ADL, Barthel; Kontext Empf. 5.4, EK, modifiziert
-      2026)
-    recommendation_grade: n/a
+    section: Kap. 5.3, Empf. 5.4 (EK, Starker Konsens, modifiziert 2026); Tab. 6 (Funktionsstatus — ECOG
+      neben AKPS, ADL, Barthel)
+    recommendation_grade: EK
     evidence_level: n/a
     accessed: '2026-10-15'
     locator: S3 Palliativmedizin 3.0 Empf. 5.4 (EK, Starker Konsens, modifiziert 2026), Kap. 5.3; Tab.
@@ -126,14 +131,21 @@ provenance:
       korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt
       bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20: Kardinalität 0..1 → 0..*
       (wiederholte Erhebung), LOINC-Antwortcodes im offenen Punkt und in der Mapping-Notiz berichtigt
-      (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20: Lizenzprüfung der Terminologien:
-      offizielle LOINC-Namen zu 5 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
-      der LOINC-Lizenz); Antworttexte zu den LOINC-Antwortcodes LA9622-7 bis LA9626-8 und zur Antwortliste
+      (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung): instruction_de
+      mit den Gradtexten 0–4 nach S3 Tab. 19 ergänzt; erledigte Mapping-Korrektur aus offenem Punkt 1
+      gestrichen; Palliativ-Referenz beginnt mit Empf. 5.4, recommendation_grade EK; specializes functionalStatus
+      (Gegenrichtung zu generalizes); Gegenrichtung der Beziehung ergänzt (generalizes ecogPerformanceStatusSurveillance);
+      Rollenbezeichnung vereinheitlicht (geschlechtsneutrale Form); standard_binding_status mapped erstmals
+      angegeben; 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 5 LOINC-Code(s)
+      in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); Antworttexte zu den LOINC-Antwortcodes
+      LA9622-7 „Fully active, able to carry on all pre-disease performance without restriction“ bis LA9626-8
+      „Completely disabled. Cannot carry on any selfcare. Totally confined to bed or chair“ und zur Antwortliste
       LL529-9 ergänzt (docs/audit-log.md §22.8).; 2026-12-21: wörtliche Zitate aus fremden Quellen durch
       die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche
       Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §22; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22;
+      docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -181,6 +193,14 @@ provenance:
     result: Kardinalität gelockert; 5 LOINC-Antwortcodes berichtigt (Prüfziffern der MII-ConceptMap falsch)
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
   - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: instruction_de, issues, evidence.guideline_references, related_elements, care_process.responsible_role,
+      value_set.standard_binding_status
+    result: Gradtexte ECOG, Empf. 5.4 als EK, Beziehung zu functionalStatus; Gegenrichtung ergänzt; Rollenname
+      vereinheitlicht; Bindungsstatus angegeben
+    report: docs/audit-log.md §21
+  - date: '2026-12-20'
     method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
       an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
     scope: Hinweis-, Mapping- und Prüftexte
@@ -191,8 +211,7 @@ issues:
 - 'Abweichung vom MII-Profil mii-pr-onko-allgemeiner-leistungszustand-ecog (MII KDS Onkologie 2025.0.4,
   2026.0.3, 2027.0.0-ballot.1): Observation.value[x] ist dort CodeableConcept 1..1 mit required-Bindung
   an mii-vs-onko-allgemeiner-leistungszustand-ecog (Codes 0–4 und U „Unbekannt“; ab 2026.0.3 als Slice
-  coding:obds). Der Mapping-Pfad muss daher Observation.valueCodeableConcept.coding:obds.code statt Observation.valueInteger
-  lauten. Zu klären: datatype integer (0..4) beibehalten und beim Mapping in die Profil-Codes übersetzen
+  coding:obds). Zu klären: datatype integer (0..4) beibehalten und beim Mapping in die Profil-Codes übersetzen
   oder auf CodeableConcept umstellen und „U“ (unbekannt) zulassen.'
 - 'Trigger „bei jeder Visite“ / per-encounter ist nicht wörtlich leitlinienbelegt: S3-LL Lungenkarzinom
   5.1, Empf. 8.80: vor Therapiebeginn (NSCLC Stadium IV) und Statement 9.2 (SCLC, ohne Zeitpunkt); S3
@@ -212,3 +231,8 @@ issues:
   LA9625-5, LA9626-3); so gibt es sie in LOINC 2.83 nicht (MII TermServ, 2026-12-04). Die Codings 89262-0
   „ECOG Performance Status [Interpretation]“ und 423740007 des Elements bezeichnen das Merkmal (Observation.code),
   nicht den Wert.'
+related_elements:
+- relation: specializes
+  target: mihub.lung.palliative.functionalStatus.v0.1
+- relation: generalizes
+  target: mihub.lung.surveillance.ecogPerformanceStatusSurveillance.v0.1

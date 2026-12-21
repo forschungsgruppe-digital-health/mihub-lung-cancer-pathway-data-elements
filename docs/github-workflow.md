@@ -2,17 +2,11 @@
 
 ## 1 Repository-Setup
 
-- **Branches:** `main` (Default + **Release**-Branch, Branch-Protection: mind. 1 Review, CI grün,
-  lineare History) und `dev` (**Integrations-/Review**-Branch). Beiträge per Pull Request gegen
+- **Branches:** `main` (Default + **Release**-Branch; Branch-Protection vorgesehen: mind. 1 Review, CI grün,
+  lineare History; Stand 2026-12-20 noch nicht aktiviert, siehe Issue #26) und `dev` (**Integrations-/Review**-Branch). Beiträge per Pull Request gegen
   **`dev`**; Freigabe in eine Release erfolgt via PR `dev` → `main`. Nicht direkt auf `main` pushen.
-- **CODEOWNERS** je Phase (klinisch-fachliche Reviewer:innen):
-  ```
-  /elements/follow-up/      @<lead-onko>
-  /elements/surveillance/   @<lead-onko>
-  /elements/palliative/     @<lead-pall>
-  /elements/primary-care/   @<lead-primarycare>
-  /schemas/                 @<lead-mi>
-  ```
+- **CODEOWNERS** je Phase (klinisch-fachliche Reviewer:innen), siehe [`.github/CODEOWNERS`](../.github/CODEOWNERS).
+  Die Teams `@mihub-ap8/*` sind Platzhalter und auf GitHub noch nicht angelegt (Issue #26).
 - **Issue-Formulare** (`.github/ISSUE_TEMPLATE/`): „Neues Datenelement vorschlagen“, „Änderung / Rückmeldung zu bestehendem Element“ und „Frage“; Pflichtfelder u. a. Phase, Bezeichnung und Quellen-Bezug bzw. betroffenes Element und gewünschte Änderung.
 - **PR-Template**: Checkliste (Schema valid, CSV neu generiert, LL-Referenz angegeben, Klinik-Reviewer markiert).
 

@@ -37,8 +37,8 @@ standard_mappings:
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
   resource: 8 TNM-Klassifikation (in 5 Diagnose und in Pathologie als cTNM bzw. pTNM, ferner in OP und
     Verlauf als TNM)
-  path: 'TNM_Typ: Datum (8.1), Version (8.2), c_p_u_Praefix_T/_N/_M (8.6–8.8), T (8.9), N (8.11), M (8.12),
-    UICC_Stadium (8.17)'
+  path: 'TNM_Typ: Datum (8.1), Version (8.2), y_Symbol (8.3), r_Symbol (8.4), a_Symbol (8.5), c_p_u_Praefix_T/_N/_M
+    (8.6–8.8), T (8.9), m_Symbol (8.10), N (8.11), M (8.12), UICC_Stadium (8.17)'
   notes: 'Feldnummern nach der oBDS-Feldliste (BAnz 12.07.2021), XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd.
     TNM-Version 9 ist seit oBDS 3.0.4 meldbar. oBDS 3.1.0 (XSD vom 14.10.2026; Annahme ab 01.04.2027)
     ergänzt in TNM_Typ das optionale Feld LV (lymphvaskuläre Invasion: LVX, LV0, LV1) sowie B (peripheres
@@ -57,7 +57,8 @@ standard_mappings:
   path: 'Observation.code (REQUIRED mii-vs-onko-tnm-klassifikation-typ: 399390009, 399537006 klinisch,
     399588009 pathologisch); Observation.valueCodeableConcept (REQUIRED UICC-Stadium, mii-vs-onko-tnm-uicc-stadium);
     Observation.method (REQUIRED TNM-Version, mii-vs-onko-tnm-version); Observation.hasMember → T-, N-,
-    M-Kategorie (mii-pr-onko-tnm-t-kategorie usw.)'
+    M-Kategorie (mii-pr-onko-tnm-t-kategorie usw.) sowie y-, r-, a- und m-Symbol (mii-pr-onko-tnm-y-symbol,
+    -r-symbol, -a-symbol, -m-symbol)'
   notes: Modul Onkologie 2026.0.3, Namensraum …/fhir/ext/modul-onko/. Die Element-Codes 399390009, 399537006
     und 399588009 liegen im REQUIRED-ValueSet für Observation.code; die LOINC-Codes 21908-9 „Stage group.clinical
     Cancer“ und 21902-2 „Stage group.pathology Cancer“ sind als alleiniger Observation.code nicht zulässig,
@@ -142,12 +143,14 @@ provenance:
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; Abgleich 2026-11-25: oBDS-Mapping auf XSD 3.1.0 (14.10.2026)
       abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
-      vor); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 4 LOINC-Code(s) in
-      Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate
-      aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz,
-      ohne inhaltliche Änderung)'
+      vor); 2026-12-20 (Tiefenprüfung): Mapping oBDS und MII um y-, r-, a- und m-Symbol ergänzt (XML-Namen
+      gegen oBDS-XSD 3.1.0, Profile gegen MII Onkologie 2026.0.3 geprüft); isPartOf survivorshipCarePlan
+      (Gegenrichtung zu dessen hasPart); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen
+      zu 4 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21:
+      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §22; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -184,6 +187,12 @@ provenance:
     result: 1 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
   - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: standard_mappings, related_elements
+    result: 2 Mapping-Pfade ergänzt; Beziehung zum Abschlussbericht ergänzt
+    report: docs/audit-log.md §21
+  - date: '2026-12-20'
     method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
       an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
     scope: Hinweis-, Mapping- und Prüftexte
@@ -199,3 +208,5 @@ issues:
 related_elements:
 - relation: isPartOf
   target: mihub.lung.primarycare.cancerDiagnosis.v0.1
+- relation: isPartOf
+  target: mihub.lung.followup.survivorshipCarePlan.v0.1

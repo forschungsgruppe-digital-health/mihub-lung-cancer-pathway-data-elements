@@ -20,6 +20,7 @@ value_set:
   - system: loinc
     code: 44261-6
     display: Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]
+  standard_binding_status: mapped
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-observation-phq-9
@@ -45,7 +46,7 @@ constraints_de: Wertebereich 0..27. Cut-off ≥10 = auffälliges Screening-Ergeb
   Psychomotorik) sind bei fortgeschrittener Krebserkrankung nur eingeschränkt verwertbar (Kap. 18.3.2).
 care_process:
   trigger: Screening bei Aufnahme + Verlauf
-  frequency_pattern: per-encounter / monthly
+  frequency_pattern: per-encounter / Q1M
   responsible_role: Palliativ-Team / Psychoonkologie
 evidence:
   guideline_references:
@@ -102,13 +103,14 @@ provenance:
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20:
-      Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 5 LOINC-Code(s) in Hinweis-, Mapping-
-      und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen
-      durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche
-      Änderung)'
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
+      (Tiefenprüfung): Frequenz-Code monthly → Q1M (Glossar); Gegenrichtung der Beziehung ergänzt (specializes
+      standardizedAssessmentScore); standard_binding_status mapped erstmals angegeben; 2026-12-20: Lizenzprüfung
+      der Terminologien: offizielle LOINC-Namen zu 5 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten
+      ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
+      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -145,6 +147,12 @@ provenance:
     result: 2 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
   - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: care_process.frequency_pattern, related_elements, value_set.standard_binding_status
+    result: Frequenz-Code angeglichen; Gegenrichtung ergänzt; Bindungsstatus angegeben
+    report: docs/audit-log.md §21
+  - date: '2026-12-20'
     method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
       an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
     scope: Hinweis-, Mapping- und Prüftexte
@@ -163,3 +171,6 @@ issues:
   (für den PHQ-9 spricht seine Abbildung im MII-KDS-Modul PRO 2026.7.0 mit LOINC 44261-6 „Patient Health
   Questionnaire 9 item (PHQ-9) total score [Reported]“). „monthly“ in frequency_pattern ist nicht leitlinienbelegt
   (Kap. 18.3.3: „häufige erneute Einschätzung erforderlich“).'
+related_elements:
+- relation: specializes
+  target: mihub.lung.primarycare.standardizedAssessmentScore.v0.1

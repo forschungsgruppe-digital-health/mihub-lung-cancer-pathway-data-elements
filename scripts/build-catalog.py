@@ -50,7 +50,8 @@ PHASES = [
      "System- und Supportivtherapie (kurativ und palliativ intendiert). Die Verlaufskontrolle unter "
      "Systemtherapie liegt in surveillance."),
     ("follow-up", "followup", "Onkologische Nachsorge (kurativ behandelt)",
-     "Datenelemente nach kurativ-intendierter multimodaler Therapie. "
+     "Datenelemente nach Abschluss einer multimodalen Therapie mit lokal ablativem Verfahren (OP, RT, RCT; "
+     "Stadium I–IIIC und oligometastasierte Erkrankung (OMD); S3-LL Lungenkarzinom Empf. 16.1). "
      "Mit Ergebnis-Artefakten zu Bildgebung und Lungenfunktion."),
     ("surveillance", "surveillance", "Verlaufsbeobachtung / Surveillance (unter Systemtherapie)",
      "Datenelemente unter laufender palliativer Systemtherapie. "

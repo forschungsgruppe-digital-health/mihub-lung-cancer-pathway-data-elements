@@ -47,8 +47,9 @@ value_set:
     MII TermServ (Stand 2026-10-14). AKPS-Werte nicht mit den KPS-Codes (SNOMED CT 761869008, LOINC 89243-0
     „Karnofsky Performance Status score“) kodieren – diese bezeichnen die Original-Karnofsky-Skala (S3-LL
     Lungenkarzinom 5.1, Kap. 6.2/Tab. 19; OCP Lung Step 3.3). ADL-Index nach Katz: Instrumentkonzept SNOMED
-    CT 273547007. ICF-Codes sind nicht verifizierbar: ICF (BfArM) ist auf dem MII TermServ nicht verfügbar
-    (Stand 2026-10-13); Codes gemäß ICF-Browser belassen.'
+    CT 273547007. ICF am MII TermServ vorhanden (BfArM-ICF 2005, Code per $lookup bestätigt, ohne Anzeigetext;
+    Stand 2026-12-20), nicht auf tx.fhir.de; an tx.fhir.org ICF 2017a (nur englisch); deutsche Bezeichnung
+    gemäß ICF-Browser.'
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -174,7 +175,10 @@ provenance:
     change: 'Nicht brechende Änderungen gegenüber 0.1.0: Leitlinien-Resync (S3 5.1, Onkopedia, S3-LL Palliativmedizin
       3.0), Codings verifiziert bzw. korrigiert (ohne Bedeutungsänderung), Referenzen, Mappings, Hinweise;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20:
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
+      (Tiefenprüfung): generalizes ecogPerformanceStatus und ecogPerformanceStatusSurveillance ergänzt;
+      Beleg im offenen Punkt auf MII KDS Onkologie 2026.0.3; ICF-Hinweis auf tx.fhir.org aktualisiert;
+      ICF-Hinweis berichtigt (ICF liegt am MII TermServ vor, Validierung gegen Primärquellen); 2026-12-20:
       Lizenzprüfung der Terminologien: ICF d4/d5: Anzeigetexte auf die amtlichen Titel „Mobilität“ und
       „Selbstversorgung“ gesetzt (Zusatz „(Aktivität & Partizipation)“ entfernt); offizielle LOINC-Namen
       zu 9 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); Antworttexte
@@ -182,7 +186,7 @@ provenance:
       Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und
       Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -219,6 +223,12 @@ provenance:
     result: 7 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
   - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: related_elements, issues, value_set.notes
+    result: 2 Beziehungen ergänzt, offener Punkt und ICF-Hinweis aktualisiert; ICF-Hinweis berichtigt
+    report: docs/audit-log.md §21
+  - date: '2026-12-20'
     method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
       an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
     scope: value_set.codings; Hinweis-, Mapping- und Prüftexte
@@ -228,14 +238,19 @@ provenance:
     report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
 - 'ICF d4 ''Mobilität'' und d5 ''Selbstversorgung'' (Kapitelebene) sind Funktionsdomänen der ICF, keine
-  Messgrößen des Funktionsstatus (AKPS/ECOG/Barthel), und auf dem MII TermServ nicht verifizierbar (HTTP
-  404). Rolle klären (z. B. nur als Domänenhinweis in notes; S3-LL Palliativmedizin 3.0, Tab. 6 nennt
-  ''Selbstversorgung'' als Aspekt des Funktionsstatus) oder die Codes entfernen. Zugleich Datentyp und
-  Wertebereich klären: Die übrigen Codings sind Beobachtungscodes (Observation.code-Kandidaten), ein Wertebereich
-  fehlt. MII KDS Onkologie 2027.0.0-ballot.1 modelliert ECOG (SNOMED CT 423740007, LOINC 89262-0 „ECOG
-  Performance Status [Interpretation]“) und Karnofsky (SNOMED CT 761869008, LOINC 89243-0 „Karnofsky Performance
-  Status score“) mit Observation.value[x] CodeableConcept (oBDS-Codes 0–4/U bzw. 100 %–0 %, zusätzlich
-  LOINC-Antwortcodes); der Barthel-Index (LOINC 96761-2 „Total score Barthel Index“, Skalentyp Qn) ist
-  ein numerischer Score, für AKPS gibt es keinen Code. Optionen: instrumentspezifische Elemente oder ein
-  Instrument-/Score-Paar (analog caregiverBurden/caregiverBurdenScore); gemeinsam mit ecogPerformanceStatus
-  und ecogPerformanceStatusSurveillance (integer + LOINC 89262-0, ordinal) zentral entscheiden.'
+  Messgrößen des Funktionsstatus (AKPS/ECOG/Barthel). Rolle klären (z. B. nur als Domänenhinweis in notes;
+  S3-LL Palliativmedizin 3.0, Tab. 6 nennt ''Selbstversorgung'' als Aspekt des Funktionsstatus) oder die
+  Codes entfernen. Zugleich Datentyp und Wertebereich klären: Die übrigen Codings sind Beobachtungscodes
+  (Observation.code-Kandidaten), ein Wertebereich fehlt. MII KDS Onkologie 2026.0.3 modelliert ECOG (SNOMED
+  CT 423740007, LOINC 89262-0 „ECOG Performance Status [Interpretation]“) und Karnofsky (SNOMED CT 761869008,
+  LOINC 89243-0 „Karnofsky Performance Status score“) mit Observation.value[x] CodeableConcept (oBDS-Codes
+  0–4/U bzw. 100 %–0 %, zusätzlich LOINC-Antwortcodes); der Barthel-Index (LOINC 96761-2 „Total score
+  Barthel Index“, Skalentyp Qn) ist ein numerischer Score, für AKPS gibt es keinen Code. Optionen: instrumentspezifische
+  Elemente oder ein Instrument-/Score-Paar (analog caregiverBurden/caregiverBurdenScore); gemeinsam mit
+  ecogPerformanceStatus und ecogPerformanceStatusSurveillance (integer + LOINC 89262-0, ordinal) zentral
+  entscheiden.'
+related_elements:
+- relation: generalizes
+  target: mihub.lung.followup.ecogPerformanceStatus.v0.1
+- relation: generalizes
+  target: mihub.lung.surveillance.ecogPerformanceStatusSurveillance.v0.1

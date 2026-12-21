@@ -31,7 +31,7 @@ Im Repository **„Issues" → „New Issue" → Vorlage „📋 Neues Datenelem
 
 ### Schritt A2 — Triage durch MI-Team
 
-Das MI-Team bekommt das Issue automatisch zugewiesen (CODEOWNERS), prüft Vollständigkeit, fragt nach, sucht passende Codes (SNOMED/LOINC/ICD), legt Standard-Mappings fest.
+Das MI-Team sichtet neue Issues (Label `needs-triage`) und weist sie zu; CODEOWNERS wirkt nur bei Pull Requests. Es prüft Vollständigkeit, fragt nach, sucht passende Codes (SNOMED/LOINC/ICD), legt Standard-Mappings fest.
 
 ### Schritt A3 — Konvertierung Issue → YAML → PR
 
@@ -186,14 +186,26 @@ python scripts/verify-terminology.py --cert client.crt --key client.key elements
 
 Prüft jedes Coding per `$lookup` und zeigt nicht auffindbare/inaktive Codes sowie abweichende Anzeigetexte. Der erste Aufruf nutzt tx.fhir.de (HL7 Deutschland, öffentlich, ohne Zertifikat), der zweite den MII TermServ (mTLS; Zertifikat **nicht** ins Repo). Beide Läufe gehören zusammen (Querprüfung); ohne Zertifikat bitte im PR vermerken, dass der zweite fehlt. Konvention: `display` = Anzeigetext des Servers.
 
-| Codesystem (Stand 2026-12-20) | tx.fhir.de | MII TermServ |
-| --- | --- | --- |
-| SNOMED CT, LOINC, ICD-10-GM, OPS, ATC | ja | ja |
-| KDL | ja (2026) | ja (2025; am 2026-11-25 nicht abrufbar) |
-| ICD-O-3 | unvollständig, `NOT-FOUND` ist hier kein Fehler | ja |
-| ICF, MedDRA | nein | nein |
+| Codesystem (Stand 2026-12-20) | tx.fhir.de | MII TermServ | tx.fhir.org (nur Suche) |
+| --- | --- | --- | --- |
+| SNOMED CT, LOINC, ATC | ja | ja | ja (SNOMED CT International, englisch) |
+| ICD-10-GM, OPS | ja | ja | nein |
+| KDL | ja (2026) | ja (2025; am 2026-11-25 nicht abrufbar) | nein |
+| ICD-O-3 | unvollständig, `NOT-FOUND` ist hier kein Fehler | ja | unvollständig |
+| ICF | nein | nein | ja, als `http://hl7.org/fhir/sid/icf` |
+| RadLex, DICOM, NCIt, ICD-11 | nicht geprüft | nicht geprüft | ja |
+| MedDRA | nein | nein | nein |
 
-tx.fhir.de ist für Validierung gedacht, nicht für Massenabrufe.
+**Passenden Code suchen:** per `$expand` mit Suchwort, an tx.fhir.de auch auf Deutsch, an tx.fhir.org (HL7 International, öffentlich) auf Englisch:
+
+```bash
+curl -s -H 'Accept: application/fhir+json' 'https://tx.fhir.de/fhir/ValueSet/$expand?url=http%3A%2F%2Fsnomed.info%2Fsct%3Ffhir_vs&filter=Strahlenpneumonitis&activeOnly=true&displayLanguage=de&count=20'
+curl -s -H 'Accept: application/fhir+json' 'https://tx.fhir.org/r4/ValueSet/$expand?url=http%3A%2F%2Fsnomed.info%2Fsct%3Ffhir_vs&filter=radiation%20pneumonitis&activeOnly=true&count=20'
+```
+
+Für LOINC `url=http%3A%2F%2Floinc.org%2Fvs`. Für ICF, RadLex oder DICOM an tx.fhir.org die Werteliste per `POST` mitschicken (`compose.include[].system`). Ein gefundener Code wird vor der Aufnahme an tx.fhir.de und am MII TermServ geprüft.
+
+Die öffentlichen Server bitte schonend abfragen; tx.fhir.de ist laut Betreiber nicht für Massenabrufe gedacht.
 
 Bei Einstufung `DUBLETTE`/`NAH-DUBLETTE`: bestehendes Element verfeinern statt neu anlegen; bei
 `VERWANDT`: per `related_elements[]` verlinken — `target` ist die vollständige Element-ID

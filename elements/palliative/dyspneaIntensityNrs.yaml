@@ -15,8 +15,8 @@ datatype: integer
 cardinality: 0..*
 unit: '{score}'
 value_set:
-  binding_strength: required
-  standard_binding_status: pending-mapping
+  binding_strength: example
+  standard_binding_status: no-standard-found
   codings:
   - system: snomed-ct
     code: '267036007'
@@ -29,7 +29,9 @@ value_set:
     „ESAS shortness of breath scale“, 0–10) und nur bei ESAS-Erfassung geeignet. PROMIS dyspnea severity
     92149-4 „PROMIS dyspnea severity - version 1.0 T-score“ ist ein T-Score, MRC 98070-6 „Medical Research
     Council breathlessness scale grade“ ein Grad; das Mapping bleibt offen. SNOMED CT 267036007 ist ein
-    Befund-, kein Intensitätskonzept. ICF ist auf dem MII TermServ nicht verfügbar; Kategorie gemäß WHO-ICF-Browser.
+    Befund-, kein Intensitätskonzept. ICF am MII TermServ vorhanden (BfArM-ICF 2005, Code per $lookup
+    bestätigt, ohne Anzeigetext; Stand 2026-12-20), nicht auf tx.fhir.de; an tx.fhir.org ICF 2017a (nur
+    englisch); deutsche Bezeichnung gemäß ICF-Browser.
 standard_mappings:
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
@@ -47,7 +49,7 @@ constraints_de: Wertebereich 0..10 (ganzzahlig; nur Selbsteinschätzung). Bezugs
 care_process:
   trigger: bei jeder Visite + nach Therapie-Anpassung
   frequency_pattern: per-encounter
-  responsible_role: Palliativ-Team / Pflege / Patient (Selbsteinschätzung)
+  responsible_role: Palliativ-Team / Pflege / Patient:in (Selbsteinschätzung)
 evidence:
   guideline_references:
   - source: S3-LL Palliativmedizin
@@ -107,13 +109,17 @@ provenance:
     change: 'Brechende Änderung gegenüber 0.1.0 (neue ID-Version v0.2): Codes aus der required-Bindung
       entfernt bzw. ersetzt: [''loinc|89283-6'']. Zudem Leitlinien-Resync, Terminologie- und Mapping-Korrekturen;
       2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03:
-      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20:
-      Lizenzprüfung der Terminologien: ICF b440: Anzeigetext auf den amtlichen Titel „Atmungsfunktionen“
-      gesetzt; offizielle LOINC-Namen zu 3 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt
-      (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
-      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+      Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20
+      (Tiefenprüfung): binding_strength required → example und standard_binding_status pending-mapping
+      → no-standard-found (kein passender Code; Lockerung, nicht brechend); ICF-Hinweis auf tx.fhir.org
+      aktualisiert; Rollenbezeichnung vereinheitlicht (geschlechtsneutrale Form); ICF-Hinweis berichtigt
+      (ICF liegt am MII TermServ vor, Validierung gegen Primärquellen); 2026-12-20: Lizenzprüfung der
+      Terminologien: ICF b440: Anzeigetext auf den amtlichen Titel „Atmungsfunktionen“ gesetzt; offizielle
+      LOINC-Namen zu 3 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz);
+      2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne
+      Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -150,6 +156,13 @@ provenance:
     result: 1 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06a-mappings-palliativ.md
   - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.binding_strength, value_set.standard_binding_status, value_set.notes, issues, care_process.responsible_role
+    result: Bindung gelockert, Status berichtigt, ICF-Hinweis aktualisiert; Rollenname vereinheitlicht;
+      ICF-Hinweis berichtigt
+    report: docs/audit-log.md §21
+  - date: '2026-12-20'
     method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
       an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
     scope: value_set.codings; Hinweis-, Mapping- und Prüftexte
@@ -162,4 +175,6 @@ issues:
   and respiratory functions“, Inklusion „dyspnoea, air hunger“). Die Leitlinie versteht Atemnot als subjektives
   Erleben, für dessen Erfassung objektive Parameter nicht geeignet sind (S3-LL Palliativmedizin 3.0, Kap.
   9.2, Hintergrund). b440 durch b460 mit deutschem BfArM-ICF-Titel ersetzen; Code und Titel vorab gegen
-  die BfArM-ICF prüfen, da ICF auf dem MII TermServ nicht verfügbar ist (WHO-ICF-Browser, Stand 2026-10-14).
+  die BfArM-ICF prüfen (WHO-ICF-Browser, Stand 2026-10-14). b460 ist am MII TermServ (BfArM-ICF 2005,
+  ohne Anzeigetext) und an tx.fhir.org (ICF 2017a, nur englisch) nachzuschlagen; der deutsche Titel bleibt
+  gegen die BfArM-ICF zu prüfen.

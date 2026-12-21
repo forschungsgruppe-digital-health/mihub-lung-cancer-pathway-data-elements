@@ -47,9 +47,10 @@ standard_mappings:
     die andere Elemente liefern: seriousness 1..1 (Element adverseEventCtcaeGrade) und suspectEntity 1..*
     (auslösende Therapie als Procedure bzw. MedicationStatement).'
 care_process:
-  trigger: bei jedem Kontakt unter Therapie
-  frequency_pattern: per-encounter
-  responsible_role: Onkologe
+  trigger: bei jedem Kontakt unter Therapie sowie bei der Evaluation einen Monat nach Abschluss der (Induktions-)Behandlung
+    (S3-LL Lungenkarzinom 5.1, Empf. 16.9)
+  frequency_pattern: per-event; Abfrage bei jedem Kontakt (per-encounter)
+  responsible_role: Onkolog:in
 evidence:
   guideline_references:
   - source: S3-LL Lungenkarzinom
@@ -117,12 +118,17 @@ provenance:
       offener Punkt zur CTCAE-Version an oBDS 3.1.0 angepasst; Quelle ergänzt: S3-LL Supportive Therapie
       bei onkologischen PatientInnen 2.1 – Kap. 13.1.2.2, Hintergrundtext, S. 637; 2026-11-28: Sprachangabe
       korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt
-      bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20: Lizenzprüfung der Terminologien:
-      MedDRA-Codings und MedDRA-Codes in Hinweisen entfernt (CTCAE-Begriffe mit Quelle NCI bleiben), standard_binding_status
-      mapped → pending-mapping; 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
-      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+      bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03); 2026-12-20 (Tiefenprüfung): Trigger um
+      die Evaluation einen Monat nach Therapieende ergänzt; frequency_pattern per-encounter → per-event
+      mit Abfrage bei jedem Kontakt; offener Punkt zur Kategorie; Gegenrichtung der Beziehung ergänzt
+      (specializes treatmentSideEffectOrComplication, generalizes immuneRelatedAdverseEvent, isPartOf
+      postInductionEvaluationDate, isPartOf surveillanceVisit); Rollenbezeichnung vereinheitlicht (geschlechtsneutrale
+      Form); 2026-12-20: Lizenzprüfung der Terminologien: MedDRA-Codings und MedDRA-Codes in Hinweisen
+      entfernt (CTCAE-Begriffe mit Quelle NCI bleiben), standard_binding_status mapped → pending-mapping;
+      2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne
+      Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §22; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -166,6 +172,14 @@ provenance:
     result: 2 ergänzt
     report: docs/reviews/2026-11-28-nutzbarkeit-umsetzung/06b-mappings-surveillance.md
   - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: care_process.trigger, care_process.frequency_pattern, issues, care_process.responsible_role,
+      related_elements
+    result: Trigger ergänzt; Häufigkeit angeglichen, 1 offener Punkt; Gegenrichtung ergänzt; Rollenname
+      vereinheitlicht
+    report: docs/audit-log.md §21
+  - date: '2026-12-20'
     method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
       an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
     scope: value_set.codings, value_set.notes, standard_mappings, issues
@@ -181,6 +195,19 @@ issues:
   Standard-Mapping auf mii-pr-onko-nebenwirkung-adverse-event ergänzen (AdverseEvent.event.coding:meddra,
   required an mii-vs-onko-nebenwirkung-art); dieses ValueSet enthält nur die MedDRA-Codes der CTCAE v4.03
   (''Pneumonia'' nicht enthalten).'
+- 'Kategorie mit der Nachsorge-WG klären: Komplikationen und Nebenwirkungen stehen im Katalog teils unter
+  „befund“ (postTherapyComplication, adverseEventCtcae, immuneRelatedAdverseEvent), teils unter „diagnose“
+  (treatmentSideEffectOrComplication); alle vier haben den ISO-Typ condition, und das Glossar zählt „Komplikation“
+  zu „diagnose“. Die Kategorien stammen aus der Erhebung der Nachsorge-WG (für die irAE, DE-032, ausdrücklich
+  „Befund“) und bleiben bis zur Klärung unverändert.'
 related_elements:
 - relation: hasPart
   target: mihub.lung.surveillance.adverseEventCtcaeGrade.v0.2
+- relation: specializes
+  target: mihub.lung.primarycare.treatmentSideEffectOrComplication.v0.1
+- relation: generalizes
+  target: mihub.lung.surveillance.immuneRelatedAdverseEvent.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.postInductionEvaluationDate.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.surveillanceVisit.v0.1

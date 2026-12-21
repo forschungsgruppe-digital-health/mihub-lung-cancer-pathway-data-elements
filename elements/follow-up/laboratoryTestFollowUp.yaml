@@ -22,10 +22,19 @@ value_set:
   - system: kdl
     code: LB120107
     display: Laborbefund
+  - system: loinc
+    code: 58410-2
+    display: CBC panel - Blood by Automated count
+  - system: loinc
+    code: 24326-1
+    display: Electrolytes 1998 panel - Serum or Plasma
   notes: 'Antwortwerte (Panel/Parameter) sind LOINC-codierte Laboruntersuchungen bzw. -panels (Observation.code;
     MII-KDS-Modul Laborbefund, Profil ObservationLab: Bindung an LOINC-Codes der Laborklasse, CLASSTYPE
     1). SNOMED CT 15220000 bezeichnet nur das Element (Laborprozedur), KDL LB120107 die Dokumentklasse
-    des Laborbefunds; beide sind keine Antwortwerte.'
+    des Laborbefunds; beide sind keine Antwortwerte. LOINC 58410-2 „CBC panel - Blood by Automated count“
+    (Blutbild) und 24326-1 „Electrolytes 1998 panel - Serum or Plasma“ (Elektrolyte) sind Beispiele für
+    Antwortwerte; weitere LOINC-Codes der Laborklasse sind zulässig (CRP, Kreatinin und Leberwerte erst
+    nach Prüfung an beiden Terminologieservern aufnehmen).'
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ObservationLab
@@ -122,12 +131,15 @@ provenance:
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
       liegen nur auf Deutsch vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28,
       Freigabe 2026-12-03); 2026-12-20: constraints_de um Tumormarker in der Rezidivdiagnostik und Fundstelle
-      S3 Kap. 6.2 ergänzt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20: Lizenzprüfung
-      der Terminologien: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten
-      ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
-      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+      S3 Kap. 6.2 ergänzt (Nachprüfung gegen S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung):
+      Beispielwerte LOINC 58410-2 „CBC panel - Blood by Automated count“ und 24326-1 „Electrolytes 1998
+      panel - Serum or Plasma“ ergänzt und in value_set.notes als Beispiele gekennzeichnet; Beziehung
+      zu laboratoryResultsReport generalizes → isPartOf; 2026-12-20: Lizenzprüfung der Terminologien:
+      offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt,
+      Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §19; docs/audit-log.md §22; docs/audit-log.md §25
+      §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -169,6 +181,12 @@ provenance:
     result: 1 Befund teilweise bestätigt; Aussage zur Rezidivdiagnostik und 1 Fundstelle ergänzt
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
   - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: value_set.codings, value_set.notes, related_elements
+    result: 2 LOINC-Beispielwerte (an MII TermServ und tx.fhir.de geprüft), isPartOf statt generalizes
+    report: docs/audit-log.md §21
+  - date: '2026-12-20'
     method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
       an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
     scope: Hinweis-, Mapping- und Prüftexte
@@ -176,5 +194,5 @@ provenance:
       der LOINC-Lizenz)
     report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 related_elements:
-- relation: generalizes
+- relation: isPartOf
   target: mihub.lung.primarycare.laboratoryResultsReport.v0.1

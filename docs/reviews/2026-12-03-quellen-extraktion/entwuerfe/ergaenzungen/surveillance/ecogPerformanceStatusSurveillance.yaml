@@ -2,7 +2,7 @@ id: mihub.lung.surveillance.ecogPerformanceStatusSurveillance.v0.1
 uuid: cb09f206-ca6b-5904-a684-4a722069fb88
 name: ecogPerformanceStatusSurveillance
 label_de: ECOG Performance Status (Surveillance)
-definition_de: Funktionsstatus nach ECOG während der laufenden Systemtherapie.
+definition_de: Funktionsstatus nach ECOG (0–4) während der laufenden Systemtherapie.
 phase: surveillance
 tumor_entity:
 - NSCLC
@@ -57,6 +57,10 @@ standard_mappings:
     nicht 89262-0 „ECOG Performance Status [Interpretation]“ wie im Element; value[x] ist valueInteger
     und passt zum datatype integer. Observation.interpretation ist REQUIRED an die LOINC-Antwortliste
     LL529-9 „ECOG_Performance status“ gebunden.
+instruction_de: 0 = uneingeschränkt aktiv; 1 = mäßig eingeschränkt, nicht bettlägerig; 2 = arbeitsunfähig,
+  meist selbstständig, weniger als 50 % bettlägerig; 3 = weitgehend unfähig, sich selbst zu versorgen,
+  mehr als 50 % bettlägerig; 4 = völlig pflegebedürftig, 100 % bettlägerig. Höher = schlechter (S3-LL
+  Lungenkarzinom 5.1, Tab. 19, S. 114).
 constraints_de: Wertebereich 0–4 (ECOG/WHO-Grad, S3-LL Lungenkarzinom 5.1, Tab. 19). Grad 5 (Tod; LOINC-Antwort
   LA9627-6 „Dead“ in der Antwortliste LL529-9 „ECOG_Performance status“) wird nicht als Messwert erfasst.
 care_process:
@@ -149,9 +153,10 @@ provenance:
       ECOG bei Erstdiagnose auf den Entwurf ecogPerformanceStatusDiagnostics verwiesen, G1, ergaenzungen-10,
       -26); Folgerungen aus der Gesamtprüfung (Hinweis auf die gleiche Angabe in ecogPerformanceStatus
       der Phase followup, G1; Mapping-Notiz fhir-mii-kds: LOINC-Antwortcodes der MII-ConceptMap gibt es
-      in LOINC 2.83 nicht, richtige Codes genannt)'
+      in LOINC 2.83 nicht, richtige Codes genannt); 2026-12-20 (Tiefenprüfung): Definition um den Wertebereich
+      (0–4) ergänzt; Ausfüllhilfe mit den Graden 0–4 nach S3 Tab. 19'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §18
+      §17; docs/audit-log.md §18; docs/audit-log.md §21
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -195,6 +200,12 @@ provenance:
       verwiesen (ergaenzungen-10, -26); Hinweis auf ecogPerformanceStatus (G1) und Hinweis zu den LOINC-Antwortcodes
       der MII-ConceptMap (am MII TermServ geprüft; Folgerungen aus der Gesamtprüfung)
     report: docs/reviews/2026-12-03-quellen-extraktion/09-entwuerfe/e1.md
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: definition_de, instruction_de
+    result: Definition ergänzt, Ausfüllhilfe ergänzt
+    report: docs/audit-log.md §21
 issues:
 - 'Kandidat performanceStatusLimitationCause (Quellen-Extraktion 2026-12): Ursache eines eingeschränkten
   ECOG-Status (tumorbedingt | durch Komorbidität bedingt), entscheidet beim SCLC über die Zweitlinie (Onkopedia

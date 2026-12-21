@@ -44,6 +44,7 @@ standard_mappings:
     fix false, reportOrigin 1..1, vaccineCode.coding:snomed_CT 0..1).
 - standard: fhir-r4-base
   resource: Immunization
+  path: Immunization.vaccineCode; Immunization.occurrence[x]
 care_process:
   trigger: Anamnese; vor Beginn der Tumortherapie (sofern der Therapiebeginn nicht dringlich ist); bei
     jeder Impfung; Übergabe (onkologischer Abschlussbericht)
@@ -140,12 +141,14 @@ provenance:
       2026, Onkopedia Impfungen Tab. 5); Quelle ergänzt: STIKO-Empfehlungen 2026, Epidemiologisches Bulletin
       4/2026 – Epid Bull 4/2026, Tab. 2 (COVID-19 S. 10, Herpes zoster S. 14, Pneumokokken S. 17); RSV
       S. 33; Kap. 4.9, S. 46; offene Punkte: STIKO-Abgleich erledigt, Rest zusammengeführt; 2026-11-28:
-      Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-20: Lizenzprüfung
-      der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten
-      ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
-      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+      Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung):
+      isPartOf survivorshipCarePlan (Gegenrichtung zu dessen hasPart); Pfad im FHIR-R4-Mapping ergänzt;
+      2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen zu 2 LOINC-Code(s) in Hinweis-,
+      Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden
+      Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne
+      inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §22; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -183,6 +186,12 @@ provenance:
     result: 3 Änderung(en) übernommen
     report: docs/reviews/2026-11-25-quellen-aktualitaet.md; docs/audit-log.md §16
   - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: related_elements, standard_mappings
+    result: Beziehung zum Abschlussbericht und Mapping-Pfad ergänzt
+    report: docs/audit-log.md §21
+  - date: '2026-12-20'
     method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
       an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
     scope: Hinweis-, Mapping- und Prüftexte
@@ -204,3 +213,6 @@ issues:
   Impfungen mit Impfstoffcode (SNOMED/ATC), Zielerkrankung und Datum. Zu entscheiden: den Impfstatus als
   aus Immunization-Einträgen abgeleitete Zusammenfassung definieren oder das Element um Impfstoff, Zielerkrankung
   (z. B. Influenza, Pneumokokken, COVID-19, Herpes zoster) und Impfdatum ergänzen.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.followup.survivorshipCarePlan.v0.1

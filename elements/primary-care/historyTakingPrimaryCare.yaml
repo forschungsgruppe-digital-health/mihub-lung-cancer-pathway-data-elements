@@ -28,7 +28,11 @@ value_set:
     display: History general Narrative - Reported
 standard_mappings:
 - standard: fhir-r4-base
-  resource: Observation / Composition.section
+  resource: Observation
+  path: Observation.code = LOINC 11329-0 „History general Narrative - Reported“; Observation.valueString
+- standard: fhir-r4-base
+  resource: Composition
+  path: Composition.section.text
 care_process:
   trigger: bei jeder Konsultation
   frequency_pattern: per-encounter
@@ -83,10 +87,12 @@ provenance:
     date: '2026-10-13'
     change: 'Erstfassung; vor der ersten Veröffentlichung (Katalog 0.2.0-rc.1) durch Zweitprüfung und
       Mapping-Audit geprüft und korrigiert; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte
-      liegen nur auf Deutsch vor); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle
-      ersetzt, Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+      liegen nur auf Deutsch vor); 2026-12-20 (Tiefenprüfung): offener Punkt zur Abgrenzung von reasonForEncounter
+      und patientGoalsAndPreferences; FHIR-R4-Mapping in je eine Ressource mit Pfad aufgeteilt; 2026-12-21:
+      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
+      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §17; docs/audit-log.md §25
+      §17; docs/audit-log.md §21; docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -116,6 +122,17 @@ provenance:
     scope: evidence.guideline_references
     result: 1/1 Zitate gefunden
     report: docs/audit-log.md §14.8
+  - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: issues, standard_mappings
+    result: 1 offener Punkt; Mapping-Pfade ergänzt
+    report: docs/audit-log.md §21
+issues:
+- 'Abgrenzung festlegen: Anlass und aktuelle Symptome codiert in reasonForEncounter, Ziele und Wünsche
+  in patientGoalsAndPreferences; hier die Krankengeschichte und der Wissensstand als Freitext? Die Definition
+  erst nach Rücksprache mit der Allgemeinmedizin-Gruppe ändern, weil DE-013 Beschwerden und Anliegen ausdrücklich
+  nennt.'
 related_elements:
 - relation: generalizes
   target: mihub.lung.followup.followUpHistoryFinding.v0.1

@@ -3,8 +3,8 @@ uuid: 74231537-e826-5758-91c5-1e9bb3fa1be7
 name: ctThoraxFinding
 label_de: CT Thorax — radiologischer Befund
 definition_de: Befund-Kategorisierung des CT Thorax in der Nachsorge (Tumorkinetik und lokale Ausdehnung).
-  Ergebnisartefakt zum prozeduralen Datenelement 'ctThoraxScan'. Erfasst, ob kein Rezidivnachweis bzw.
-  ein unveränderter (stabiler) Befund, ein lokoregionäres Rezidiv, eine Metastasierung, ein Zweitkarzinom
+  Ergebnisartefakt zum prozeduralen Datenelement 'ctThoraxScan'. Erfasst, ob kein Rezidivnachweis, ein
+  unveränderter (stabiler) Restbefund, ein lokoregionäres Rezidiv, eine Metastasierung, ein Zweitkarzinom
   oder ein unklarer bzw. nicht abschließend beurteilbarer Befund (z. B. neue Läsion unklarer Dignität)
   vorliegt. Therapieassoziierte Veränderungen (Strahlenpneumonitis, Strahlenfibrose) werden im Datenelement
   'postTherapyComplication' erfasst.
@@ -20,14 +20,20 @@ value_set:
   standard_binding_status: mapped
   codings:
   - system: snomed-ct
+    code: '445150007'
+    display: Surviving free of recurrence of neoplastic disease
+  - system: snomed-ct
     code: '359746009'
     display: Patient's condition stable
+  - system: snomed-ct
+    code: '314954002'
+    display: Local recurrence of malignant neoplasm of lung
   - system: snomed-ct
     code: '1259237005'
     display: Recurrent malignant neoplasm
   - system: snomed-ct
-    code: '128462008'
-    display: Metastatic malignant neoplasm
+    code: '399409002'
+    display: Distant metastasis present
   - system: snomed-ct
     code: '878806005'
     display: Second primary cancer
@@ -51,7 +57,11 @@ standard_mappings:
     auf mii-pr-bildgebung-bildgebungsstudie der Untersuchung ctThoraxScan); DiagnosticReport.code mit
     LOINC-Slice REQUIRED mii-vs-bildgebung-diagnostic-report-code-lnc (Dokument-LOINC der Radiologie).
     Einzelbefunde (z. B. Größe der Zielläsion) optional als Observation https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
-    (code.coding:sct ebenfalls Clinical findings, value 1..1) über DiagnosticReport.result.
+    (code.coding:sct ebenfalls Clinical findings, value 1..1) über DiagnosticReport.result. Alle sieben
+    SNOMED-CT-Werte des Elements sind Clinical findings ($subsumes unter 404684003 an tx.fhir.org und
+    tx.fhir.de, 2026-12-20); bei geänderter Werteliste erneut prüfen. DiagnosticReport.code trägt einen
+    Dokument-LOINC der Radiologie (z. B. 24627-2 CT Chest), nicht den Code des Befundes. Beim Trendcode
+    359746009 den Befund zusätzlich in DiagnosticReport.conclusion als Text angeben (siehe offener Punkt).
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
   resource: 17 Verlauf
@@ -92,8 +102,14 @@ standard_mappings:
     (beide Condition) bzw. als Status 399409002. Ein Rezidiv über Condition.clinicalStatus = recurrence
     der PrimaryCancerCondition. LOINC 97509-4 „Cancer disease progression“ des Elements ist der Observation.code,
     kein Wert.
-instruction_de: Bei Mehrfachbefunden Mehrfacheintrag (Cardinality 0..*). Quantitativer Ergänzungsbefund
+instruction_de: 'Bei Mehrfachbefunden Mehrfacheintrag (Cardinality 0..*). Quantitativer Ergänzungsbefund
   (Größenmessung Zielläsion) gehört in eine separate Beobachtung; freier Befundtext gehört in das DiagnosticReport-Dokument.
+  Zuordnung der Kategorien: kein Rezidivnachweis = 445150007; unveränderter (stabiler) Restbefund = 359746009;
+  Lokalrezidiv der Lunge = 314954002; regionäres Rezidiv oder Rezidiv ohne genaue Lokalisation = 1259237005;
+  Metastasierung = 399409002; Zweitkarzinom = 878806005; unklarer oder nicht abschließend beurteilbarer
+  Befund = 709137006. Für Lokalrezidiv, Metastasierung und Zweitkarzinom dieselben Codes wie in recurrenceOrSecondPrimary;
+  dort steht 1259237005 nur für ein Rezidiv mit offener Lokalisation, ein eigener Code für das regionäre
+  Rezidiv fehlt in beiden Elementen.'
 care_process:
   trigger: nach jedem CT Thorax in der Nachsorge
   frequency_pattern: per-imaging-event
@@ -152,12 +168,19 @@ provenance:
       abgeglichen; 2026-11-28: Sprachangabe korrigiert (language: [de], Inhalte liegen nur auf Deutsch
       vor); 2026-12-03: Standard-Mappings ergänzt bzw. korrigiert (Prüfung 2026-11-28, Freigabe 2026-12-03);
       2026-12-20: offener Punkt zum CT-Befund vor Durvalumab (S3 Empf. 16.6) ergänzt (Nachprüfung gegen
-      S3, Onkopedia, S3 Tabak und DKG); 2026-12-20: Lizenzprüfung der Terminologien: offizielle LOINC-Namen
-      zu 3 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht der LOINC-Lizenz); 2026-12-21:
-      wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt, Kontaktangaben ohne Initialen
-      (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
+      S3, Onkopedia, S3 Tabak und DKG); 2026-12-20 (Tiefenprüfung): Kategorien getrennt kodiert: 445150007
+      kein Rezidivnachweis (neu), 359746009 nur unveränderter Restbefund, 314954002 Lokalrezidiv (neu),
+      128462008 durch 399409002 ersetzt wie in recurrenceOrSecondPrimary; Zuordnung in instruction_de
+      (engere Bedeutung von 359746009, im unveröffentlichten Sprung auf v0.2 enthalten); Prüfauftrag zu
+      Clinical findings erledigt (offener Punkt gestrichen, Ergebnis in der Mapping-Notiz); offener Punkt
+      und Mapping-Hinweis zum Trendcode 359746009; Beziehung zu ctThoraxScan specializes → isPartOf; Gegenrichtung
+      der Beziehung ergänzt (isPartOf diagnosticReportDocument); 2026-12-20: Lizenzprüfung der Terminologien:
+      offizielle LOINC-Namen zu 3 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
+      der LOINC-Lizenz); 2026-12-21: wörtliche Zitate aus fremden Quellen durch die Fundstelle ersetzt,
+      Kontaktangaben ohne Initialen (Lizenz und Datenschutz, ohne inhaltliche Änderung)'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
-      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §22; docs/audit-log.md §25
+      §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22;
+      docs/audit-log.md §25
   verification:
   - date: '2026-10-13'
     method: Terminologie-Verifikation aller Codings per $lookup am MII TermServ
@@ -205,6 +228,14 @@ provenance:
     result: 1 offener Punkt ergänzt, Werteliste und Auslöser unverändert
     report: docs/reviews/2026-12-20-nachsorge-nachpruefung.md
   - date: '2026-12-20'
+    method: Tiefenprüfung aller Elemente (KI-Agent mit KI-Gegenprüfung), Freigabe je Befund durch die
+      Maintainer:in
+    scope: definition_de, value_set.codings, instruction_de, issues, standard_mappings, related_elements
+    result: 2 Codes ergänzt, 1 ersetzt, Zuordnung festgelegt; alle Codes an MII TermServ und tx.fhir.de
+      aktiv; alle sieben SNOMED-Werte per $subsumes als Clinical findings bestätigt (tx.fhir.org, tx.fhir.de);
+      Trendcode-Vorbehalt; isPartOf statt specializes; Gegenrichtung ergänzt
+    report: docs/audit-log.md §21
+  - date: '2026-12-20'
     method: Lizenzprüfung der Terminologien gegen die Bedingungen der Rechteinhaber (KI-Agent, Gegenprüfung
       an den Primärquellen); Freigabe der Maintainer:in 2026-12-20
     scope: Hinweis-, Mapping- und Prüftexte
@@ -212,31 +243,36 @@ provenance:
       der LOINC-Lizenz)
     report: docs/reviews/2026-12-20-lizenzpruefung.md; docs/audit-log.md §22
 issues:
-- 'Werte für MII Bildgebung prüfen: DiagnosticReport.conclusionCode.coding:sct ist REQUIRED an Clinical
-  findings (< 404684003) gebunden (MII_VS_Bildgebung_Findings_SCT); die SNOMED-CT-Werte des Elements müssen
-  daher Clinical findings sein. DiagnosticReport.code trägt einen radiologischen Dokument-LOINC (z. B.
-  24627-2 „CT Chest“), nicht den Element-Code des Befundes.'
 - 'Befundkategorien von ctThoraxFinding auf mCODE und oBDS abbilden. (1) mCODE CancerDiseaseStatus: value[x]
   ist preferred an das Trend-ValueSet gebunden (enthält 359746009 und 709137006); das maxValueSet erlaubt
-  zusätzlich Remissionscodes und 399409002 ''Distant metastasis present''. 1259237005 (Rezidiv), 128462008
-  (Metastase) und 878806005 (Zweitkarzinom) sind keine zulässigen Statuswerte. Rezidiv über Condition.clinicalStatus
+  zusätzlich Remissionscodes und 399409002 ''Distant metastasis present''. 445150007 (kein Rezidivnachweis),
+  314954002 und 1259237005 (Rezidiv) sowie 878806005 (Zweitkarzinom) sind keine zulässigen Statuswerte;
+  399409002 (Metastasierung) ist über das maxValueSet zulässig. Rezidiv über Condition.clinicalStatus
   = recurrence der mcode-primary-cancer-condition; Metastase über mcode-secondary-cancer-condition (bzw.
   Status 399409002); Zweitkarzinom als neue mcode-primary-cancer-condition. (2) oBDS 17 (17.2 ist Pflichtfeld;
-  dort bedeutet K ''keine Änderung = stable disease'' und V ''Vollremission''), Vorschlag: 359746009 →
-  bei Tumorfreiheit (''kein Rezidivnachweis'') 17.2 V mit 17.3 bis 17.5 K, bei unverändertem Resttumor
-  17.2 K mit N in 17.3 bis 17.5 für die betroffene Lokalisation. 1259237005 → 17.2 Y mit 17.3 R bzw. 17.4
-  R je nach Lokalisation. 128462008 → nach vorheriger Tumorfreiheit 17.2 Y und 17.5 R, bei bereits bestehenden
-  Fernmetastasen 17.2 P und 17.5 P; neue Metastasen jeweils zusätzlich unter 11 Fernmetastasen. 709137006
-  → 17.2 U, für die betroffene Lokalisation ggf. 17.3 bis 17.5 F (fraglicher Befund). 878806005 → eigene
-  Diagnose-Meldung. (3) FHIR-seitig entspricht oBDS 17 dem stabilen Profil mii-pr-onko-verlauf (MII Onkologie
-  2026.0.3); offen ist, ob es zusätzlich als Mapping-Ziel aufgenommen wird. Zu entscheiden: Trend- und
-  Ereigniscodes trennen und die Transformationsregeln festschreiben.'
+  dort bedeutet K ''keine Änderung = stable disease'' und V ''Vollremission''), Vorschlag: 445150007 (kein
+  Rezidivnachweis) → 17.2 V mit 17.3 bis 17.5 K; 359746009 (unveränderter Restbefund) → 17.2 K mit N in
+  17.3 bis 17.5 für die betroffene Lokalisation. 314954002 → 17.2 Y mit 17.3 R; 1259237005 → 17.2 Y; bei
+  regionärem Rezidiv zusätzlich 17.4 R, bei offener Lokalisation nur 17.2 Y. 399409002 → nach vorheriger
+  Tumorfreiheit 17.2 Y und 17.5 R, bei bereits bestehenden Fernmetastasen 17.2 P und 17.5 P; neue Metastasen
+  jeweils zusätzlich unter 11 Fernmetastasen. 709137006 → 17.2 U, für die betroffene Lokalisation ggf.
+  17.3 bis 17.5 F (fraglicher Befund). 878806005 → eigene Diagnose-Meldung. (3) FHIR-seitig entspricht
+  oBDS 17 dem stabilen Profil mii-pr-onko-verlauf (MII Onkologie 2026.0.3); offen ist, ob es zusätzlich
+  als Mapping-Ziel aufgenommen wird. Zu entscheiden: Trend- und Ereigniscodes trennen und die Transformationsregeln
+  festschreiben.'
 - 'CT-Befund vor Durvalumab: S3-LL Lungenkarzinom 5.1, Empf. 16.6 (A, S. 497) verlangt beim NSCLC Stadium
   III nach lokal ablativer Therapie ein CT Thorax zum Ausschluss einer Progression; für eine lokale Progression
   hat das Element keinen Befundwert (97509-4 „Cancer disease progression“ ist der Merkmalscode). Wo wird
   dieser Befund geführt: (a) im Entwurf responseAfterChemoradiotherapy (Phase treatment), sobald er übernommen
   ist, und hier nur Befunde nach Abschluss der gesamten Therapie (Trigger entsprechend begrenzen; empfohlen)
   oder (b) hier mit einem zusätzlichen Wert für Progression?'
+- 'Trendcode: 359746009 beschreibt den Patientenzustand (Patient condition finding), nicht den Bildbefund;
+  brainMriFinding nutzt dazu auch 268910001 und 271299001. Gemeinsam mit dem Wertebereich von recistResponse
+  entscheiden. Kandidaten: 1371415000 Malignant neoplastic disease progression (progredient); 399204005
+  und 399178002 nur unter Therapie. Bis zur Entscheidung den Befund im MII-Bildgebungs-Mapping zusätzlich
+  als Text in DiagnosticReport.conclusion angeben.'
 related_elements:
-- relation: specializes
+- relation: isPartOf
   target: mihub.lung.followup.ctThoraxScan.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.diagnosticReportDocument.v0.1
