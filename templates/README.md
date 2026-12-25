@@ -1,13 +1,18 @@
-# Erhebungs-Vorlagen (Klinik-Spur ohne Git/YAML)
+# Excel-Vorlagen (Klinik-Spur ohne Git/YAML)
 
-Dieses Verzeichnis enthält die **Excel-Vorlage**, mit der klinische Expert:innen neue
-Datenelemente für den Lungenkrebs-Patientenpfad vorschlagen können — **ohne GitHub und
+Dieses Verzeichnis enthält zwei Excel-Dateien: die **Erhebungs-Vorlage** für neue Datenelemente
+und die **Abnahme-Mappe** für die vorhandenen (Abschnitt „Abnahme-Mappe“ am Ende).
+
+Mit der Erhebungs-Vorlage können klinische Expert:innen neue
+Datenelemente für den Lungenkrebs-Patientenpfad vorschlagen — **ohne GitHub und
 ohne YAML**. Sie ist eine von **drei gleichwertigen Beitrags-Spuren**; siehe
 [`../CONTRIBUTING.md`](../CONTRIBUTING.md) für den Vergleich (Issue · Excel · YAML).
 
 | Datei | Zweck |
 | --- | --- |
 | [`datenelement-erhebung.xlsx`](datenelement-erhebung.xlsx) | Ausfüll-Vorlage mit Blättern **Anleitung · Datenelemente · Datennutzung · Codes · Codelisten**. Selbsterklärend: Anleitung, Spalten-Kommentare (Mauszeiger über Kopfzeile), Pflicht-Markierung und eine **Beispielzeile**. Dropdowns sind aus dem JSON-Schema generiert. |
+| [`datenelement-abnahme.xlsx`](datenelement-abnahme.xlsx) | Gesamtdatei für die fachliche Abnahme: ein Blatt je Phase, dazu Übersicht, Stellen und Kriterien. Autogeneriert, nicht von Hand ändern. |
+| [`acceptance/`](acceptance/) | Einstellungen der Abnahme-Mappe: Stellen, Themen und Texte (`config.yaml`), Fragen je Element (`questions.yaml`) |
 
 ## Für klinische Beitragende
 
@@ -51,3 +56,11 @@ Der Import ordnet die Spalten **über die Kopfzeile** zu — eingefügte, entfer
 Die importierten YAMLs sind **Entwürfe** (`publication_status: AuthorDraft`): Codes,
 Standard-Mappings und die finale Definition ergänzt das MI-Team, bevor die Datei nach
 `elements/<phase>/` wandert und per Pull Request auf `dev` geht.
+
+## Abnahme-Mappe
+
+Mit `datenelement-abnahme.xlsx` prüfen die beteiligten Stellen die vorhandenen Datenelemente. Zum Ausfüllen erhält jede Stelle von der Koordination eine eigene
+Kopie, die nur ihre Zeilen zeigt. Ablauf, Kriterien und Befehle: [`../docs/acceptance-procedure.md`](../docs/acceptance-procedure.md)
+(Vorschlag, noch nicht bestätigt).
+
+Die Mappe enthält Einträge fremder Terminologien. Es gelten deren Bedingungen, siehe Blatt „Rechte Dritter“ und [`../NOTICE.md`](../NOTICE.md).
