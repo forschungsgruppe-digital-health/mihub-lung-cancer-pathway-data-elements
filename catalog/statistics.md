@@ -21,7 +21,7 @@
 | davon nur mit generischem FHIR-R4-Ziel (alle Einträge `fhir-r4-base`) | 35 |
 | Elemente ohne Standard-Mapping | 0 |
 | Quellenangaben | 690 |
-| offene Punkte (`issues`) | 461 |
+| offene Punkte (`issues`) | 460 |
 | Elemente mit offenen Punkten | 154 |
 
 ## Datenelemente je Phase
@@ -32,11 +32,11 @@
 | initialentry | 12 | 12 | 5 | 0 | 90 | 54 | 49 |
 | diagnostics | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | treatment | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| followup | 34 | 34 | 6 | 0 | 149 | 121 | 60 |
+| followup | 34 | 34 | 6 | 0 | 149 | 121 | 59 |
 | surveillance | 20 | 20 | 3 | 0 | 71 | 78 | 26 |
 | palliative | 20 | 20 | 9 | 0 | 52 | 50 | 31 |
 | primarycare | 38 | 38 | 10 | 0 | 168 | 114 | 43 |
-| gesamt | 175 | 175 | 35 | 0 | 724 | 690 | 461 |
+| gesamt | 175 | 175 | 35 | 0 | 724 | 690 | 460 |
 
 „Nur generisch“ heißt: Alle Mapping-Einträge des Elements haben den Standard `fhir-r4-base`. Ob es ein spezifisches Profil oder Feld gibt, wurde am 2026-11-28 für Nachsorge, Surveillance und Palliativ geprüft (in den geprüften Standards keines gefunden; Berichte: `docs/audit-log.md` §17.6), für die Hausarzt-Phase, die Früherkennung und den konventionellen Einstieg nicht.
 

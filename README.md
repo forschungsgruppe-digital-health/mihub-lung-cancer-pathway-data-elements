@@ -25,7 +25,7 @@
 > - **Ein neues Element vorschlagen:** Issue-Formular oder Excel-Vorlage, siehe [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 > - **Technisch mitarbeiten (YAML, Skripte, FHIR):** [`docs/howto-add-element.md`](./docs/howto-add-element.md).
 
-> 📊 **Reifegrad (Stand 2026-12-25):** 175 Datenelemente in sechs Versorgungsphasen, **alle im Status `AuthorDraft` — noch nicht klinisch reviewt.** Maschinell geprüft sind Schema und Codes (MII TermServ, tx.fhir.de); Fundstellen sind durch KI-Agenten gegengeprüft. Quellen und Standard-Mappings wurden am 2026-12-25 erneut am Original geprüft; was nicht prüfbar war, steht im Audit-Log (§37). Die klinische Bewertung steht aus. Offene Fachfragen stehen je Element unter `issues` (461 im Katalog). Diese Fassung: `v0.3.0-rc.1` ([Release-Notes](./docs/releases/v0.3.0-rc.1.md)). **Noch nicht abgedeckt:** eigene Phasen für Diagnostik/Staging und Primärtherapie; FHIR-Profile bzw. ein Implementation Guide (es gibt nur ein generiertes Logical Model).
+> 📊 **Reifegrad (Stand 2026-12-25):** 175 Datenelemente in sechs Versorgungsphasen, **alle im Status `AuthorDraft` — noch nicht klinisch reviewt.** Maschinell geprüft sind Schema und Codes (MII TermServ, tx.fhir.de); Fundstellen sind durch KI-Agenten gegengeprüft. Quellen und Standard-Mappings wurden am 2026-12-25 erneut am Original geprüft; was nicht prüfbar war, steht im Audit-Log (§37). Die klinische Bewertung steht aus. Offene Fachfragen stehen je Element unter `issues` (460 im Katalog). Diese Fassung: `v0.3.0-rc.1` ([Release-Notes](./docs/releases/v0.3.0-rc.1.md)). **Noch nicht abgedeckt:** eigene Phasen für Diagnostik/Staging und Primärtherapie; FHIR-Profile bzw. ein Implementation Guide (es gibt nur ein generiertes Logical Model).
 
 ---
 

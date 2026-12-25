@@ -1889,7 +1889,8 @@ Hinweise. Git- und GitHub-Schritte führte die Hauptsitzung in diesem Auftrag au
 1. **Prüfung** (nur lesend) der 44 Quellen im Register und der 542 Standard-Mappings durch sieben KI-Agenten, danach
    Gegenprüfung durch zwei weitere. Mappings auf FHIR-Profile wurden an den veröffentlichten Paketen geprüft, die übrigen an der
    jeweiligen Spezifikation. Ergebnis: 107 Befunde, kein Befund widerlegt; 32 Punkte waren nicht prüfbar.
-2. **Freigabe** aller Befunde durch die Maintainer:in.
+2. **Freigabe** aller Befunde durch die Maintainer:in; vier ältere Fehler, die erst bei der Gegenprüfung auffielen, gab sie am selben
+   Tag gesondert frei.
 3. **Umsetzung** als Einzeländerungen je Element durch sechs KI-Agenten mit getrennten Elementgruppen; ein Skript trug sie nur
    dann ein, wenn der bisherige Wert genau übereinstimmte. Quellenregister und Doku änderte die Hauptsitzung.
 4. **Unabhängige Gegenprüfung** der Umsetzung durch sechs weitere KI-Agenten (37.6).
@@ -1987,12 +1988,12 @@ Element in `provenance.verification[]`.
 | Element | Version | Änderung |
 | --- | --- | --- |
 | `abdominalUltrasoundFollowUp` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Bildgebung auf 2027.0.0 aktualisiert; Aussagen unverändert. |
-| `brainMriFinding` | 0.2.1 | Mapping auf MII KDS Bildgebung auf 2027.0.0 aktualisiert und ValueSet der Befundcodes ergänzt (zusätzlich Imaging observables); offener Punkt zur Abbildung der Befundkategorien angeglichen. |
+| `brainMriFinding` | 0.2.1 | Mapping auf MII KDS Bildgebung auf 2027.0.0 aktualisiert und ValueSet der Befundcodes ergänzt (zusätzlich Imaging observables); offener Punkt zur Abbildung der Befundkategorien angeglichen. Offener Punkt I1 abgeschlossen: Beide geprüften MII-Profile der Onkologie sind bereits als Mappings eingetragen. |
 | `brainMriHighRisk` | 0.1.2 | Versionsangaben in den Mappings auf MII KDS Bildgebung und MII KDS Prozedur (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
 | `bronchoscopyFollowUp` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Prozedur (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
 | `chestXRayFollowUp` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Bildgebung auf 2027.0.0 aktualisiert; Aussagen unverändert. |
 | `ctAbdomenFollowUp` | 0.1.1 | Versionsangaben in den Mappings auf MII KDS Bildgebung und MII KDS Prozedur (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
-| `ctThoraxFinding` | 0.2.1 | Mapping auf MII KDS Bildgebung auf 2027.0.0 aktualisiert und ValueSet der Befundcodes ergänzt (zusätzlich Imaging observables). |
+| `ctThoraxFinding` | 0.2.1 | Mapping auf MII KDS Bildgebung auf 2027.0.0 aktualisiert und ValueSet der Befundcodes ergänzt (zusätzlich Imaging observables). Offener Punkt I1 berichtigt: Das MII-Profil Onkologie Verlauf ist bereits als Mapping eingetragen; offen bleiben die Abbildungsregeln. |
 | `ctThoraxScan` | 0.1.3 | Versionsangaben in den Mappings auf MII KDS Bildgebung und MII KDS Prozedur (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
 | `distressThermometerScore` | 0.2.1 | Leitlinienbeleg auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt; Empfehlung, Tabelle und Seite unverändert. |
 | `dlcoPercentPredicted` | 0.1.2 | Mapping auf das stabile MII-Modul Lungenfunktion 2027.0.0 umgestellt (neue Canonical, festes Muster der Komponente, partOf); Notiz zum FHIR-R4-Mapping und offener Punkt angeglichen. |
@@ -2004,7 +2005,7 @@ Element in `provenance.verification[]`.
 | `laboratoryTestFollowUp` | 0.1.1 | Mapping auf MII KDS Laborbefund 2027.0.1 umgestellt und berichtigt: Bindung am Slice code.coding:loinc, Kategorie nur noch laboratory, effective[x] auch als Period; Hinweis zum Wertebereich angeglichen. |
 | `petCtFollowUp` | 0.1.1 | Versionsangaben in den Mappings auf MII KDS Bildgebung und MII KDS Prozedur (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
 | `postTherapyComplication` | 0.1.2 | Mapping auf MII KDS Diagnose (Paket base) auf 2027.0.0 umgestellt und berichtigt: Die auslösende Therapie ist dort über extension:Ursache abbildbar, onset[x] erlaubt auch Range. Offener Punkt zur auslösenden Therapie angeglichen. |
-| `pulmonaryFunctionTest` | 0.1.2 | Mappings auf das stabile MII-Modul Lungenfunktion 2027.0.0 (neue Canonicals) und MII KDS Prozedur im Paket base 2027.0.0 umgestellt; offener Punkt zu den Prozedurcodes angeglichen. |
+| `pulmonaryFunctionTest` | 0.1.2 | Mappings auf das stabile MII-Modul Lungenfunktion 2027.0.0 (neue Canonicals) und MII KDS Prozedur im Paket base 2027.0.0 umgestellt; offener Punkt zu den Prozedurcodes angeglichen. Verweis auf einen nicht vorhandenen offenen Punkt in I1 entfernt. |
 | `survivorshipCarePlan` | 0.1.2 | Versionsangabe im Mapping auf MII KDS Dokument auf 2027.0.1 aktualisiert; Aussagen unverändert. |
 | `tobaccoCessationCounselling` | 0.1.3 | Versionsangabe im Mapping auf MII KDS Prozedur (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
 
@@ -2016,7 +2017,7 @@ Element in `provenance.verification[]`.
 | `consultationModality` | 0.1.1 | Encounter-Mapping auf die MII-Basismodule 2027.0.0 aktualisiert. |
 | `earlyPalliativeReferral` | 0.1.2 | Drei Fundstellen auf die S3-Leitlinie Palliativmedizin 3.1 umgestellt und die Evidenzskala der Empf. 5.7 berichtigt (Oxford 2011 statt SIGN). In der Definition ändert sich nur die Versionsangabe. |
 | `immuneRelatedAdverseEvent` | 0.1.2 | Diagnose-Mapping auf die MII-Basismodule 2027.0.0 aktualisiert. |
-| `laboratoryPanelSurveillance` | 0.1.1 | Mapping auf MII Laborbefund 2027.0.1 aktualisiert; als Kategorie verlangt das Profil dort nur noch v2-0074 LAB. |
+| `laboratoryPanelSurveillance` | 0.1.1 | Mapping auf MII Laborbefund 2027.0.1 aktualisiert; als Kategorie verlangt das Profil dort nur noch v2-0074 LAB. Verweis berichtigt: baselineLaboratoryPanel ist kein Entwurf mehr, sondern ein Element des Katalogs. |
 | `postInductionEvaluationDate` | 0.1.1 | Encounter-Mapping auf die MII-Basismodule 2027.0.0 aktualisiert. |
 | `qolEortcQlqC30` | 0.2.1 | Fundstelle Tab. 9 auf die S3-Leitlinie Palliativmedizin 3.1 umgestellt (jetzt S. 157). |
 | `recistResponse` | 0.2.1 | OMOP-Mapping um den Stand der neuesten Fassung CDM v5.5 ergänzt. |
@@ -2094,6 +2095,9 @@ Element in `provenance.verification[]`.
 - **`otherTobaccoNicotineProductUse`:** Empfehlungsgrad A bleibt; die Fundstelle sagt jetzt, dass er für Tabak gilt und verwandte Produkte
   nur ein Konsenspunkt nennt. Das Schema hat keinen eigenen Wert für klinische Konsenspunkte.
 - **RadLex:** Die Angabe „RadLex 4.2“ bleibt, sie nennt den Stand der Zuordnung.
+- **Ältere Fehler, gesondert freigegeben:** `laboratoryPanelSurveillance` nannte `baselineLaboratoryPanel` noch „Entwurf“;
+  I1 in `pulmonaryFunctionTest` verwies auf einen offenen Punkt, den es nicht gibt; I1 in `ctThoraxFinding` fragte nach einem Mapping, das
+  schon eingetragen ist. I1 in `brainMriFinding` ist aus demselben Grund abgeschlossen; die Abbildungsregel für oBDS 17.5 bleibt dort unter I2 offen.
 
 ### 37.6 Prüfergebnisse
 
@@ -2106,17 +2110,14 @@ Element in `provenance.verification[]`.
 | S3-LL Palliativmedizin 3.1 | Titelseite, Gültigkeit (Kap. 2.1.3) und alle zitierten Kapitel und Empfehlungen am PDF bestätigt |
 | Lizenz und Datenschutz (`scripts/check-license-privacy.py`) | keine neuen Meldungen |
 | Zenodo-Metadaten, Agent-Skills, generierte Sichten | ohne Befund |
-| Unabhängige Gegenprüfung (sechs KI-Agenten) | 22 Punkte (2 mittel, 20 gering), keiner mit hoher Schwere; 18 behoben, 4 betreffen Altbestände außerhalb der Freigabe (37.7) |
+| Unabhängige Gegenprüfung (sechs KI-Agenten) | 22 Punkte (2 mittel, 20 gering), keiner mit hoher Schwere, alle behoben; vier davon waren ältere Fehler, siehe 37.5 |
 
 ### 37.7 Offen
 
-- **Klinische Review** aller Elemente; 461 offene Punkte stehen in den Elementen.
+- **Klinische Review** aller Elemente; 460 offene Punkte stehen in den Elementen.
 - **Nicht prüfbar** (Bot-Schutz, Anmeldung oder Wartung der Anbieter): Status der S3-LL Tabakentwöhnung im AWMF-Register; BfS-Bewertung in der
   Fassung 2023 samt Nummer; Volltext Klein et al. 2026; Volltexte zu `drg-dgp-dgt-ldct-2024`; mögliche Version 4 von NHS England; OMOP-Concept-IDs (Athena);
   Inhalt von RadLex 4.3 und 4.4; einzelne IHE-Codes in den ePA-Wertelisten; die ENCR-Empfehlung nur im Sammelband der IARC gelesen.
-- **Altbestände, bei der Gegenprüfung aufgefallen, nicht geändert (Entscheidung der Maintainer:in):** `laboratoryPanelSurveillance` nennt
-  `baselineLaboratoryPanel` noch „Entwurf“; der offene Punkt I1 in `pulmonaryFunctionTest` verweist auf einen offenen Punkt, den es nicht gibt;
-  I1 in `ctThoraxFinding` und I1 in `brainMriFinding` fragen nach Mapping-Zielen, die schon eingetragen sind.
 - **Register:** Die Kennung `acr-lcsr-dictionary-2026-05` trägt noch das alte Datum; der Eintrag nennt den Stand 21.12.2026. Kein Element zitiert sie.
 - **KFE-RL:** Fassung, Adresse und Seiten nach dem 01.01.2027 anpassen; Hinweis steht im Register.
 - **OPS 2027:** Die MII-Wertelisten führen Jahrgänge nur bis 2026.
