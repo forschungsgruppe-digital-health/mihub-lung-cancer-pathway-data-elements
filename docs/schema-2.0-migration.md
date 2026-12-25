@@ -35,7 +35,7 @@ Die Zahlen unten beschreiben den Stand der Migration vom 2026-12-21.
 | `care_process.frequency_pattern` (Freitext, z. B. `Q3M-Y1-Y2;Q6M-Y3-Y5`) | `care_process.frequency`: `patterns[]` (Enum) und bei `scheduled` die `schedules[]` mit Quelle, Abschnitt, Entität, Intervallen (`every`, `from`, `to`) oder Zeitpunkten (`at`, `at_optional`) als ISO-8601-Dauer; `notes` | 2.2 |
 | `care_process.responsible_role` (Zeichenkette) | `responsible_roles[]` (ids aus `roles.yaml`, primär verantwortliche zuerst) und `role_notes` | 2.3 |
 | `data_flows[].actor_role` (Zeichenkette) | `data_flows[].actor_roles[]` | 2.3 |
-| — | `care_process.pathway_refs[]` (`model`, `element_id`, `label`): Verweis auf den BPMN-Schritt aus AP3; noch nicht befüllt | 2.4 |
+| — | `care_process.pathway_refs[]` (`model`, `element_id`, `label`): Verweis auf den BPMN-Schritt aus AP3; bei der Migration leer, seit v0.3 befüllt (165 von 175 Elementen, `audit-log.md` §39) | 2.4 |
 | `provenance.history[]` mit `change` (alle Änderungen einer Version in einem Text) | `history[].changes[]` mit `date` und `change` je Änderung, `reference` je Version | 2.5 |
 | `issues[]` als Texte | `issues[]` als Objekte: `id` (I1 …), `type`, `status` (`open`, `decided`, `wontfix`), `text`, `ref`, `raised`, `resolved`, `resolution` | 2.6 |
 | `guideline_references[].source` (Name oder `andere`) und `version`, `url` je Angabe | `source` = id aus `sources.yaml`; Version und URL stehen dort (`url` im Element nur noch, wenn sie von der Quelle abweicht) | 2.7 |
