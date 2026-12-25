@@ -1,0 +1,212 @@
+id: mihub.lung.screening.readerAssessmentCategory.v0.1
+uuid: 8137b9d3-2e44-56b8-8e54-25c0a9a45e07
+schema_version: '2.1'
+name: readerAssessmentCategory
+label_de: Befundkategorie je Befunder:in
+definition_de: Einstufung einer Niedrigdosis-CT als unauffällig, kontrollbedürftig oder abklärungsbedürftig
+  durch eine einzelne befundende Ärzt:in, getrennt für Erst- und Zweitbefund. Kontrollbedürftig heißt,
+  dass eine erneute Untersuchung vor Ablauf von zwölf Monaten angezeigt ist, ohne dass ein konkreter Krankheitsverdacht
+  besteht; abklärungsbedürftig heißt, dass ein konkreter Verdacht auf Lungenkrebs besteht (LuKrFrühErkV
+  § 1 Abs. 4 und 5).
+phase: screening
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+cardinality_context: per-event
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Dieselben drei lokalen Werte wie in screeningResultCategory. Kontrollbedürftig und abklärungsbedürftig
+    sind in der Verordnung definiert; unauffällig ergibt sich nur im Umkehrschluss. SNOMED CT und LOINC
+    haben für keine der drei Kategorien einen passenden Code. Mögliche Mapping-Ziele, nicht in der Codeliste:
+    SNOMED CT 408573005 Imaging result normal (weiter gefasst als unauffällig) und 282290005 Imaging interpretation
+    (allgemeiner Code für die Beurteilung). Stand der Terminologie: SNOMED CT International 20260701.'
+  codings:
+  - system: local-no-standard-binding
+    code: unauffaellig
+    display: unauffällig
+    role: value
+  - system: local-no-standard-binding
+    code: kontrollbeduerftig
+    display: kontrollbedürftig
+    role: value
+  - system: local-no-standard-binding
+    code: abklaerungsbeduerftig
+    display: abklärungsbedürftig
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
+  resource: DiagnosticReport
+  path: DiagnosticReport.conclusionCode; DiagnosticReport.resultsInterpreter
+  notes: Bildgebung 2026.0.0, stabil. Je befundender Person ein Befund mit der Kategorie als lokalem Code
+    in conclusionCode. Der Zweitbefund kann über die Extension supportingInfo auf den Erstbefund verweisen;
+    ein Verweis auf den Auftrag setzt das MII-Profil der Bildgebungsanforderung voraus.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.performer; Observation.partOf
+  notes: Bildgebung 2026.0.0, stabil. Alternative als einzelne Beobachtung; partOf zeigt auf den Befundungsvorgang.
+    SNOMED CT 282290005 ist dort als Observation.code nicht zulässig, daher lokaler Code.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKBerichtSubSysteme
+  resource: Composition
+  path: Composition.section.entry
+  notes: ISiK 6.0.0, stabil. Nur für die Übermittlung im Krankenhaus. Der Status ist auf final festgelegt;
+    vorläufige Befunde sind nicht abbildbar.
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_DiagnosticReport
+  resource: DiagnosticReport
+  path: DiagnosticReport.conclusionCode; DiagnosticReport.performer
+  notes: KBV-Basisprofil 1.9.0, stabil, kein MIO. Für den vertragsärztlichen Bereich; conclusionCode ist
+    frei, eine Befundungsrolle fehlt.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/DiagnosticReportEuImaging
+  resource: DiagnosticReport
+  path: DiagnosticReport.resultsInterpreter:author; DiagnosticReport.extension:impression
+  notes: EU Imaging 1.0.0-ballot, Entwurf. Die Kategorie müsste als eigene Beobachtung vorliegen, weil
+    impression ein Verweis ist; nur Ausblick.
+- standard: openehr-archetype
+  profile_or_url: openEHR-EHR-OBSERVATION.imaging_exam_result.v1
+  resource: OBSERVATION
+  path: at0021 Overall impression; at0020 Imaging diagnosis
+  notes: Veröffentlichter Archetyp, nicht FHIR. Kategorie als kodierter Text mit lokaler Werteliste.
+instruction_de: 'Pflicht: Erst- und Zweitbefund sind mit ihrer Kategorie zu dokumentieren (KFE-RL § 44
+  S. 1; QS-Vereinbarung § 13f). Je Befundung wird eine Kategorie erfasst; wer wann in welcher Rolle befundet
+  hat, steht in screeningReadingEvent. Die Kategorie des Erstbefunds entscheidet, ob eine Zweitbefundung
+  vorgeschrieben ist (LuKrFrühErkV § 5 Abs. 2). Unauffällig ist ein Befund, der weder kontroll- noch abklärungsbedürftig
+  ist; auch gutartige Rundherde können darunter fallen. Wird Lung-RADS verwendet, folgt die Kategorie
+  der Zuordnung der S3-Leitlinie (Empf. 5.9). Das abschließende Ergebnis steht in screeningResultCategory.'
+constraints_de: Höchstens ein Wert je Befundungsvorgang.
+care_process:
+  trigger: Abschluss der Erstbefundung und, falls erforderlich, der Zweitbefundung
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - first-reader
+  - second-reader
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1mvivag
+    label: Erstbefundung mit CAD-Software (§5 Abs.1) durchführen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Gateway_0mk0bmb
+    label: Kontroll- oder abklärungsbedürftiger Befund?
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0mx6d87
+    label: Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 1 Abs. 4 und 5 (Begriffe kontrollbedürftig und abklärungsbedürftig)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: lukrfrueherkv
+    section: § 5 Abs. 1 und 2 (Erst- und Zweitbefundung)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    section: § 44 S. 1 (Dokumentation beider Befunde)
+    accessed: '2026-12-25'
+    locator: S. 29; docs/screening/quellen.json#Q02
+  - source: qs-v-strahlendiagnostik-2026-04
+    section: § 13f (Dokumentation von Erst- und Zweitbefund)
+    accessed: '2026-12-25'
+    locator: S. 15; docs/screening/quellen.json#Q07
+  - source: gba-trg-ldct-2025-06
+    section: zu § 38 Abs. 1 und § 42 Abs. 3 (Abgrenzung der Kategorien)
+    accessed: '2026-12-25'
+    locator: S. 15; docs/screening/quellen.json#Q03
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.9 (Zuordnung der Lung-RADS-Kategorien)
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 78; docs/screening/quellen.json#Q12
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Befundkategorie
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 37 der Quellenrecherche zur Früherkennung (Gruppe Befundung)
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 37)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Definition auf die Kategorie beschränkt und an die Begriffe der Verordnung angepasst; Kardinalität
+        0..* je Untersuchung; Typ evaluation
+    - date: '2026-12-25'
+      change: Werteliste mit screeningResultCategory vereinheitlicht; SNOMED CT 282290005 in die Hinweise
+        verschoben, KDL-Code des Befundberichts entfernt
+    - date: '2026-12-25'
+      change: Fundstellen § 1 Abs. 4 und 5 und § 5 der Verordnung sowie S3-Empfehlung 5.9 ergänzt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 5 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 6 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 2/2 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Definitionen und Dokumentationspflicht am Wortlaut von Verordnung, Richtlinie und QS-Vereinbarung
+      bestätigt; unauffällig ist nicht gesetzlich definiert.
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: Die Kategorie ist ein Gesundheitsdatum, das zudem einer befundenden Person zugeordnet ist. Einwilligung
+    in den Austausch zwischen Erst- und Zweitbefundung und Zugriffsrechte sind zu regeln.
+- id: I2
+  type: clinical
+  status: open
+  text: Wie wird unauffällig fachlich definiert? Die Verordnung beschreibt nur die beiden anderen Kategorien;
+    die S3-Leitlinie spricht von negativen Befunden.
+- id: I3
+  type: clinical
+  status: open
+  text: Welche Kategorie gilt bei Lung-RADS 0, und wann ist Kategorie 4A kontroll- und wann abklärungsbedürftig?
+    Die S3-Leitlinie macht das bei 4A davon abhängig, ob eine PET/CT vorgesehen ist.
+- id: I4
+  type: terminology
+  status: open
+  text: Für die drei Kategorien gibt es keinen Standardcode. Ein gemeinsames lokales CodeSystem mit screeningResultCategory
+    ist zu veröffentlichen oder ein Konzeptantrag zu stellen.
+- id: I5
+  type: mapping
+  status: open
+  text: Kein geprüftes Profil bildet eine Doppelbefundung mit getrennten Kategorien und Rollen ab.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.screeningReadingEvent.v0.1

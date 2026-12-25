@@ -1,0 +1,172 @@
+id: mihub.lung.screening.abnormalResultDiscussion.v0.1
+uuid: b185840b-d28b-5f06-85d3-62d0b4d1d1fa
+schema_version: '2.1'
+name: abnormalResultDiscussion
+label_de: Besprechung eines abklärungsbedürftigen Befunds
+definition_de: Zeitpunkt des Gesprächs mit der versicherten Person über einen abklärungsbedürftigen Befund
+  und die nötigen Schritte zur Abklärung. Das Gespräch kann persönlich, telefonisch oder per Video stattfinden.
+phase: screening
+category: kontakt-visite
+datatype: dateTime
+cardinality: 0..1
+cardinality_context: per-event
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '1304231001'
+    display: Discussion about result of investigation
+    role: concept
+  notes: 'Der Wert des Elements ist der Zeitpunkt; die Kontaktform ist ein Merkmal mit derselben Werteliste
+    wie consultationModality: SNOMED CT 1269515004 „Face to face consultation with patient“, 386472008
+    „Telephone consultation“, 719410009 „Consultation via video conference“. Für Communication.medium
+    entsprechen ihnen HL7 v3-ParticipationMode 6.0.0 FACE „face-to-face“, PHONE „telephone“ und VIDEOCONF
+    „videoconferencing“. Stand der Codes: SNOMED CT International 20260701.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-fall/StructureDefinition/KontaktGesundheitseinrichtung
+  resource: Encounter
+  path: Encounter.period.start; Encounter.class; Encounter.reasonReference
+  notes: 'MII Basismodul 2026.0.1, stabil. Nachrangig, wenn das Gespräch als eigener Kontakt dokumentiert
+    wird. Die Kontaktform lässt sich nur grob abbilden: persönlich = AMB, Telefon oder Video = VR.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.sent; Communication.medium; Communication.status; Communication.recipient; Communication.reasonReference;
+    Communication.about
+  notes: FHIR R4 (4.0.1), stabil; führendes Ziel. sent = Zeitpunkt des Gesprächs, medium = Kontaktform,
+    reasonReference = screeningResultCategory, about = structuredScreeningReport.
+instruction_de: 'Nur bei abklärungsbedürftigem Ergebnis (screeningResultCategory). Merkmale: Kontaktform
+  (persönlich, Telefon, Video) und ob über spezialisierte Einrichtungen informiert wurde (ja/nein). Verbindlichkeit:
+  Pflicht unter dieser Bedingung (KFE-RL § 42 Abs. 3 Nr. 2). Die Tragenden Gründe empfehlen, das Gespräch
+  möglichst vor dem schriftlichen Bericht zu führen. Die 14 Tage in der EBM-Ziffer 01880 sind eine Abrechnungsfrist,
+  keine Frist der Richtlinie.'
+constraints_de: Bei kontrollbedürftigem Befund ist kein Gespräch vorgeschrieben. Die Übermittlung des
+  Berichts steht in resultCommunicationToPatient, die Überweisung in clarificationReferral.
+care_process:
+  trigger: Abklärungsbedürftiges Ergebnis der gemeinsamen Beurteilung
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - first-reader
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0es6xoa
+    label: Klinische Abklärung einleiten
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    section: § 42 Abs. 3 Nr. 2
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 28; docs/screening/quellen.json#Q02
+  - source: qs-v-strahlendiagnostik-2026-04
+    section: § 13e Abs. 5
+    accessed: '2026-12-25'
+    locator: S. 15; docs/screening/quellen.json#Q07
+  - source: ebm-eba-87-2026-03
+    section: Abschnitt 1.7.2, GOP 01880
+    accessed: '2026-12-25'
+    locator: S. 6–7; docs/screening/quellen.json#Q06
+  - source: gba-trg-ldct-2025-06
+    section: zu § 42 Abs. 2 und 3
+    accessed: '2026-12-25'
+    locator: S. 20–21; docs/screening/quellen.json#Q03
+  - source: kbv-praxisinfo-ldct-2026-10
+    section: Abschnitt zu Zweitbefundung und Mitteilung des Ergebnisses; Übersicht der Leistungen, GOP
+      01880
+    accessed: '2026-12-25'
+    locator: S. 6 und 8; docs/screening/quellen.json#Q05
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 45 der Quellenrecherche zur Lungenkrebsfrüherkennung; Herleitung und Quellen
+      im Dossier
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 45)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Information über spezialisierte Einrichtungen und Kontaktform als Merkmale beschrieben;
+        Rolle auf Erstbefunder:in begrenzt
+    - date: '2026-12-25'
+      change: Codes der Kontaktform aus den Codings in die Hinweise verschoben, weil der Wert des Elements
+        ein Zeitpunkt ist
+    - date: '2026-12-25'
+      change: EBM GOP 01880 und QS-Vereinbarung § 13e Abs. 5 als Fundstellen ergänzt, Abrechnungsfrist
+        aus dem Auslöser genommen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quelle sowie Dublette und Abgrenzung geprüft, nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 7 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 2 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Alle 5 Fundstellen am Wortlaut geprüft; Pflicht nur bei abklärungsbedürftigem Ergebnis bestätigt
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Wer führt das Gespräch? KFE-RL § 42 Abs. 3 Nr. 2 nennt keine Person; die Begründung zum EBM-Beschluss
+    und die KBV nennen den/die Erstbefunder:in.
+- id: I2
+  type: scope
+  status: open
+  text: Im BPMN-Modell liegt der Schritt „Klinische Abklärung einleiten“ in der Lane Zweitbefunder. Die
+    Anmerkung am Schritt „Rückmeldung übermitteln“ weist das Gespräch dagegen dem/der Erstbefunder:in
+    zu. Das Modell ist anzugleichen. Beim Angleichen ist auch festzulegen, ob der Schritt der versicherten
+    Person „Befundbericht besprechen und Entscheidung treffen“ zu diesem Element gehört.
+- id: I3
+  type: mapping
+  status: open
+  text: 'Führende Ressource festlegen: Communication (vorgeschlagen) oder Procedure mit SNOMED CT 1304231001
+    „Discussion about result of investigation“. Ein deutsches Profil für die Besprechung eines Befunds
+    wurde nicht gefunden.'
+- id: I4
+  type: modelling
+  status: open
+  text: Braucht der konventionelle Einstieg ein eigenes Element für das Befundgespräch, oder soll dieses
+    Element beide Wege abdecken?
+- id: I5
+  type: privacy
+  status: open
+  text: Gesundheitsdaten der versicherten Person. Wer das Element lesen darf und auf welcher Grundlage
+    es über die befundende Praxis hinaus weitergegeben wird, ist festzulegen.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.screeningResultCategory.v0.1

@@ -1,0 +1,239 @@
+id: mihub.lung.screening.incidentalFinding.v0.1
+uuid: 2cb04ba7-3cf5-545b-ba8e-5622072e975a
+schema_version: '2.1'
+name: incidentalFinding
+label_de: Klinisch relevanter Nebenbefund
+definition_de: Befund der Früherkennungs-CT ohne Bezug zu Lungenkrebs, der für die Gesundheit der Person
+  wichtig ist, zum Beispiel ein Aortenaneurysma. Zum Befund kann eine Empfehlung gehören. Ein zufällig
+  entdeckter Lungenrundherd zählt nicht dazu; er steht in pulmonaryNoduleFinding.
+phase: screening
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+cardinality_context: per-event
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  notes: 'Das Element wird mit RadLex RID50142 bezeichnet, weil SNOMED CT und LOINC keinen passenden Code
+    haben. Der Name des Codes hängt von der Fassung ab: incidental imaging finding in RadLex 4.2 und im
+    Term Browser 4.4, incidental finding in RadLex 4.1.0 an tx.fhir.org. Als Wert ist jeder Befundcode
+    aus SNOMED CT unterhalb von 404684003 (Clinical finding) möglich; die drei Codes sind Beispiele. 1381861002
+    (Interstitial lung abnormality) setzt eine SNOMED-Fassung ab Dezember 2025 voraus. Zusatzangaben und
+    deshalb keine Codings: SNOMED CT 261087003 (Incidental) und RadLex RID50143 (recommendation for incidental
+    finding). Prüfstand 2026-12-25: SNOMED-Codes an tx.fhir.de und tx.fhir.org aktiv, RadLex nur an tx.fhir.org
+    verfügbar.'
+  codings:
+  - system: radlex
+    code: RID50142
+    display: incidental imaging finding
+    role: concept
+  - system: snomed-ct
+    code: '1381861002'
+    display: Interstitial lung abnormality
+    role: value
+  - system: snomed-ct
+    code: '433068007'
+    display: Aneurysm of thoracic aorta
+    role: value
+  - system: snomed-ct
+    code: '237495005'
+    display: Thyroid nodule
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
+  resource: Observation
+  path: Observation.code.coding:sct; Observation.value[x]; Observation.bodySite; Observation.interpretation;
+    Observation.note
+  notes: Hauptziel, stabil (Bildgebung 2026.0.0). Der Befundcode steht in code. 1381861002 ist in der
+    dort festgelegten SNOMED-Fassung noch nicht enthalten.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-behandlungsempfehlung
+  resource: CarePlan
+  path: CarePlan.description; CarePlan.supportingInfo; CarePlan.activity; CarePlan.addresses
+  notes: Stabil (Bildgebung 2026.0.0). Für die Empfehlung zum Nebenbefund; der Verweis geht auf den Gesamtbefund,
+    nicht auf den einzelnen Nebenbefund.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
+  resource: Condition
+  path: Condition.code.coding:sct; Condition.verificationStatus; Condition.bodySite
+  notes: Stabil (Basismodul 2026.0.1). Nur, wenn der Nebenbefund in die Diagnosenliste übernommen wird.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKDiagnose
+  resource: Condition
+  path: Condition.code.coding:SNOMED-CT; Condition.bodySite
+  notes: Stabil (ISiK 6.0.0). Nur für die Übernahme als Diagnose im Krankenhaus.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/DiagnosticReportEuImaging
+  resource: DiagnosticReport
+  path: DiagnosticReport.extension:finding (HL7IDRFinding → ObservationFindingEuImaging); DiagnosticReport.extension:recommendation
+    (HL7IDRRecommendation → CarePlan/ServiceRequest)
+  notes: Ballot-Fassung (HL7 Europe Imaging 1.0.0-ballot). Führt Befund und Empfehlung als getrennte,
+    verknüpfte Teile des Befundberichts.
+- standard: other
+  profile_or_url: http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C187663
+  resource: NCIt-Konzept 'Incidental Finding'
+  path: C187663
+  notes: Nur zum Abgleich des Elementcodes.
+- standard: other
+  profile_or_url: https://api3.rsna.org/radelement/v1/elements/RDE1704
+  resource: RSNA/ACR RadElement RDE1704 'Significant finding' (Set RDES267)
+  path: RDE1704
+  notes: Veröffentlichtes RadElement (31.05.2024). Zeigt nur an, dass ein bedeutsamer Befund vorliegt,
+    nicht welcher.
+- standard: openehr-archetype
+  profile_or_url: openEHR-EHR-CLUSTER.imaging_exam.v1
+  resource: CLUSTER (in OBSERVATION.imaging_exam_result.v1)
+  path: at0001 Body structure; at0004 Imaging findings; at0006 Impression; imaging_exam_result at0059
+    Recommendation
+  notes: Veröffentlichter Archetyp. Ein Befund-Cluster je Körperstruktur; die Empfehlung steht beim Gesamtergebnis.
+instruction_de: 'Je Nebenbefund ein Eintrag mit Befund, Ausprägung, Angabe neu oder bereits bekannt und
+  empfohlenem Vorgehen. Nur Befunde erfassen, die eine weitere Abklärung brauchen. Koronarkalk und Emphysem
+  haben eigene Elemente und werden auch ohne Abklärungsbedarf angegeben. Beispiele und Meldeschwellen
+  nennt die europäische Stellungnahme von O’Dowd et al. 2023 (Tab. 2). Gesicherte Diagnosen stehen in
+  comorbidity. Verbindlichkeit: freiwillig, Fachempfehlung. Verordnung, Richtlinie und Tragende Gründe
+  erwähnen Nebenbefunde nicht.'
+constraints_de: Keine Lungenrundherde und keine Befunde mit Verdacht auf Lungenkrebs. Kein Eintrag für
+  unbedeutende oder altersübliche Befunde; ausgenommen sind Koronarkalk und Emphysem; sie stehen in ihren
+  eigenen Elementen, auch ohne Abklärungsbedarf.
+care_process:
+  trigger: Bei der Befundung der Früherkennungs-CT fällt ein Befund ohne Bezug zu Lungenkrebs auf
+  frequency:
+    patterns:
+    - per-imaging-event
+    notes: je Nebenbefund und CT-Untersuchung
+  responsible_roles:
+  - first-reader
+  - second-reader
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1tdikdp
+    label: Erstbefundung ohne CAD-Software (§5 Abs.1) durchführen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1ww2vbt
+    label: Zweitbefundung ohne CAD (§5 Abs.2) durchführen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_12ef5s1
+    label: Rückmeldung übermitteln
+evidence:
+  guideline_references:
+  - source: drg-dgp-dgt-ldct-2024
+    section: Supplement, Tab. S1, Anm. 15
+    url: https://www.thieme-connect.de/media/roefo/202402/supmat/roefo-21782846_10-1055-a-2178-2846-s.pdf
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q16
+  - source: acr-lung-rads-2022
+    section: Note 15, 15a und 15b
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q20
+  - source: odowd-2023
+    section: Tab. 2
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q17
+  - source: bfs-35-21
+    section: Kap. 3.7.1
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 39 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Befundung;
+      zusammengeführt aus den Rohkandidaten incidentalFindingLdct, incidentalFinding, interstitialLungAbnormality,
+      incidentalFindingRecommendation, lungRadsSModifierFindings und significantIncidentalFinding
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 39)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Bezeichnung und Definition nach Freigabe gefasst; vom zufällig entdeckten Rundherd abgegrenzt
+        und auf abklärungsbedürftige Befunde begrenzt
+    - date: '2026-12-25'
+      change: Als freiwillig gekennzeichnet; Bemerkung zur Mitteilung nur nach Vereinbarung gestrichen;
+        doppelte Fundstelle zusammengeführt
+    - date: '2026-12-25'
+      change: Rollen der Codes berichtigt, Fassung des RadLex-Codes vermerkt; Mappings gekürzt
+    - date: '2026-12-25'
+      change: Definition und Auslöser geöffnet, damit Koronarkalk und Emphysem als Ausprägungen darunterfallen;
+        die Beschränkung auf abklärungsbedürftige Befunde steht in Anleitung und Einschränkungen
+    - date: '2026-12-25'
+      change: Gegenrichtung isPartOf zu structuredScreeningReport eingetragen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 6 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 8 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Fundstellen bis auf die BfS-Bewertung (Kap. 3.7.1) am Wortlaut geprüft; Definition, Datentyp
+      und Kardinalität entsprechen der Vorlage
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: Nebenbefunde können Erkrankungen zeigen, nach denen niemand gesucht hat. Einwilligung und Zugriff
+    sind zu regeln, auch ob die Person vorab auf die Mitteilung verzichten kann (Recht auf Nichtwissen).
+- id: I2
+  type: source
+  status: open
+  text: Die BfS-Bewertung (Kap. 3.7.1) war am 2026-12-25 nicht abrufbar; der Server antwortete mit einem
+    Fehler. Die Fundstelle ist noch am Wortlaut zu prüfen.
+- id: I3
+  type: clinical
+  status: open
+  text: Welche Nebenbefunde sollen in Deutschland gemeldet werden, und ab welcher Schwelle? Verordnung
+    und Richtlinie regeln das nicht.
+- id: I4
+  type: modelling
+  status: open
+  text: Koronarkalk und Emphysem sind Ausprägungen dieses Elements und werden auch dann angegeben, wenn
+    nichts abzuklären ist. Zu bestätigen ist, dass die Beschränkung auf abklärungsbedürftige Befunde nur
+    für die übrigen Nebenbefunde gilt.
+- id: I5
+  type: modelling
+  status: open
+  text: Zu entscheiden ist, ob Status (neu oder bekannt) und Empfehlung eigene Merkmale mit Codes werden.
+    Standardcode und Profilfeld fehlen für den Status.
+- id: I6
+  type: scope
+  status: open
+  text: Im konventionellen Einstieg heißt der zufällig entdeckte Rundherd „Zufallsbefund“. Zu prüfen ist,
+    ob der Elementname incidentalFinding deshalb geändert wird.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.screening.structuredScreeningReport.v0.1
+- relation: generalizes
+  target: mihub.lung.screening.coronaryArteryCalcification.v0.1
+- relation: generalizes
+  target: mihub.lung.screening.emphysemaSeverity.v0.1

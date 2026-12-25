@@ -1,0 +1,254 @@
+id: mihub.lung.screening.screeningResultCategory.v0.1
+uuid: ea55092b-bced-5f46-8e38-c867be5d8062
+schema_version: '2.1'
+name: screeningResultCategory
+label_de: Abschließendes Ergebnis der Früherkennung
+definition_de: 'Abschließende Ergebniskategorie einer Niedrigdosis-CT zur Lungenkrebsfrüherkennung: unauffällig,
+  kontrollbedürftig oder abklärungsbedürftig. Grundlage ist ein unauffälliger Erstbefund oder die gemeinsame
+  Beurteilung durch Erst- und Zweitbefunder:in.'
+phase: screening
+category: befund
+datatype: CodeableConcept
+cardinality: 1..1
+cardinality_context: per-event
+value_set:
+  binding_strength: example
+  concept_binding_strength: example
+  standard_binding_status: no-standard-found
+  codings:
+  - system: snomed-ct
+    code: '271937008'
+    display: Screening interpretation
+    role: concept
+  - system: local-no-standard-binding
+    code: unauffaellig
+    display: unauffällig
+    role: value
+  - system: local-no-standard-binding
+    code: kontrollbeduerftig
+    display: kontrollbedürftig
+    role: value
+  - system: local-no-standard-binding
+    code: abklaerungsbeduerftig
+    display: abklärungsbedürftig
+    role: value
+  notes: 'Kein geprüfter Standard (SNOMED CT, LOINC, MII, ISiK, KBV) führt die deutschen Ergebniskategorien;
+    die drei Werte sind daher projekt-lokal. Nach Veröffentlichung eines eigenen Codesystems soll die
+    Bindung verbindlich werden (required). Nur Mapping-Ziele, keine zulässigen Werte: SNOMED CT 171109003
+    „Screening - NAD“ für unauffällig (enger, weil ein unauffälliges Ergebnis gutartige Befunde enthalten
+    kann) und 712875004 „Abnormal finding on screening procedure“ als gemeinsamer Oberbegriff für kontroll-
+    und abklärungsbedürftig. Stand der Codes: SNOMED CT International 20260701.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
+  resource: Observation
+  path: Observation.code; Observation.value[x]; Observation.effective[x]; Observation.method; Observation.hasMember
+  notes: 'MII Bildgebung 2026.0.0, stabil. Notlösung, weil eine rechtliche Ergebniskategorie keine radiologische
+    Beobachtung im engeren Sinn ist: Code und Wert sind lokal, der SNOMED-Slice bleibt leer. effective
+    = Datum der abschließenden Beurteilung, method = Grundlage, hasMember = readerAssessmentCategory und
+    lungRadsCategory.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
+  resource: DiagnosticReport
+  path: DiagnosticReport.conclusionCode.coding; DiagnosticReport.conclusion
+  notes: 'MII Bildgebung 2026.0.0, stabil. Nur ergänzende Darstellung im Befundbericht: Kategorie als
+    lokales Coding außerhalb der Slices, Freitext in conclusion. Führend bleibt die Observation.'
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/HL7IDRImpression
+  resource: Extension auf DiagnosticReportEuImaging (extension:impression)
+  path: Extension.value[x] = Reference(ObservationFindingEuImaging | Condition)
+  notes: hl7.fhir.eu.imaging 1.0.0-ballot, Entwurf. Ort für die abschließende Beurteilung; die Kategorie
+    bleibt ein lokales Coding in der verwiesenen Beobachtung.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/DiagnosticReport-uv-ips
+  resource: DiagnosticReport
+  path: DiagnosticReport.conclusionCode; DiagnosticReport.conclusion
+  notes: hl7.fhir.uv.ips 2.0.1, stabil. Internationales Muster ohne Bindungszwang; ein lokales Coding
+    ist möglich.
+- standard: dicom-sr
+  profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_DiagnosticImagingReportTemplates.html
+  resource: TID 2000 Basic Diagnostic Imaging Report
+  path: 'Überschrift aus CID 7001: LOINC 19005-8 „Radiology Imaging study [Impression] (narrative)“; Inhalt
+    nach TID 2002'
+  notes: DICOM PS3.16 2026d, kein FHIR. Nur Überschrift und Freitext, keine Codes für die deutschen Kategorien.
+- standard: openehr-archetype
+  profile_or_url: openEHR-EHR-OBSERVATION.imaging_exam_result.v1
+  resource: OBSERVATION
+  path: /data[at0001]/events[at0002]/data[at0003]/items[at0021] (Overall impression)
+  notes: openEHR CKM, veröffentlicht, kein FHIR. Lokale Werte als DV_CODED_TEXT binden.
+instruction_de: 'Je Untersuchung genau eine Kategorie. Kontrollbedürftig: Person ohne Beschwerden, kein
+  konkreter Verdacht, die nächste Untersuchung ist aus medizinischen Gründen früher als nach zwölf Monaten
+  nötig. Abklärungsbedürftig: konkreter Verdacht auf Lungenkrebs, der bald klinisch abzuklären ist. Unauffällig:
+  weder das eine noch das andere. Dazu gehören als Merkmale das Datum der abschließenden Beurteilung,
+  die Grundlage (Erstbefund allein oder gemeinsame Beurteilung) und, bei abweichenden Befunden, ob eine
+  Konsensuskonferenz stattfand (ja/nein, Datum, Form). Verbindlichkeit: Pflicht. Das Ergebnis der gemeinsamen
+  Beurteilung gehört in die Patientenakte; kontroll- und abklärungsbedürftige Befunde werden für den Quartalsbericht
+  und die Evaluation gezählt.'
+constraints_de: Nicht mit den Einzelbefunden von Erst- und Zweitbefunder:in (readerAssessmentCategory)
+  oder der Lung-RADS-Kategorie (lungRadsCategory) gleichsetzen. Liegt noch kein abschließendes Ergebnis
+  vor, keine Kategorie eintragen.
+care_process:
+  trigger: Abschluss der Befundung einer Früherkennungsuntersuchung
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - first-reader
+  - second-reader
+  role_notes: Bei unauffälligem Erstbefund legt der/die Erstbefunder:in das Ergebnis allein fest, sonst
+    beide gemeinsam. Die Dokumentation in der Patientenakte liegt beim/bei der Erstbefunder:in (KFE-RL
+    § 44 S. 1).
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_10riunt
+    label: Gemeinsame Beurteilung vornehmen (§5 Abs.3), Lane Erstbefunder
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0gyncma
+    label: Gemeinsame Beurteilung vornehmen (§5 Abs.3), Lane Zweitbefunder
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Gateway_10udrva
+    label: Befundkategorie?
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 1 Abs. 4 und 5
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: lukrfrueherkv
+    section: § 5 Abs. 3 S. 1
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: lukrfrueherkv
+    section: § 7 Abs. 2 S. 1 Nr. 2
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    section: § 42 Abs. 3 Nr. 1 und 2
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 27–28; docs/screening/quellen.json#Q02
+  - source: gba-kfe-rl
+    section: § 44 S. 1 und 2
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 29–30; docs/screening/quellen.json#Q02
+  - source: qs-v-strahlendiagnostik-2026-04
+    section: § 13f
+    accessed: '2026-12-25'
+    locator: S. 15; docs/screening/quellen.json#Q07
+  - source: ebm-eba-87-2026-03
+    section: Abschnitt 1.7.2 Bestimmung 7; GOP 01881 (Konsensuskonferenz)
+    accessed: '2026-12-25'
+    locator: S. 2 und 7; docs/screening/quellen.json#Q06
+  - source: gba-trg-ldct-2025-06
+    section: zu § 42 Abs. 1 (gemeinsame Beurteilung); zu § 42 Abs. 2 und 3 (abschließender Befund)
+    accessed: '2026-12-25'
+    locator: S. 19–20; docs/screening/quellen.json#Q03
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.9
+    recommendation_grade: EK
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    accessed: '2026-12-25'
+    locator: S. 78; docs/screening/quellen.json#Q12
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 42 der Quellenrecherche zur Lungenkrebsfrüherkennung; Herleitung und Quellen
+      im Dossier
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 42)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Kardinalität 1..1 je Untersuchung statt 1..*; Datum, Grundlage und Konsensuskonferenz als
+        Merkmale beschrieben
+    - date: '2026-12-25'
+      change: Zwei SNOMED-Codes aus den Werten genommen (nur Mapping-Ziele), 271937008 als Code des Elements
+        geführt
+    - date: '2026-12-25'
+      change: Tragende Normen ergänzt (LuKrFrühErkV §§ 1, 5, 7; KFE-RL §§ 42, 44; QS-Vereinbarung § 13f;
+        EBM), Verweis auf ACR Lung-RADS gestrichen
+    - date: '2026-12-25'
+      change: Gegenrichtung isPartOf zu structuredScreeningReport eingetragen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quelle sowie Dublette und Abgrenzung geprüft, nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 6 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 6 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Alle 9 Fundstellen am Wortlaut geprüft; Datentyp und Kardinalität entsprechen der Freigabe
+issues:
+- id: I1
+  type: terminology
+  status: open
+  text: Für die drei Kategorien fehlt ein veröffentlichtes Codesystem mit eigener kanonischer URL. Die
+    Verordnung bestimmt nur kontroll- und abklärungsbedürftig; ob die dritte Kategorie unauffällig oder
+    negativ (so die S3-Leitlinie) heißen soll, ist festzulegen.
+- id: I2
+  type: clinical
+  status: open
+  text: Wie werden Lung-RADS 0 (unvollständig) und 4A auf die Kategorien abgebildet? Nach S3 Empf. 5.9
+    kann 4A kontroll- oder abklärungsbedürftig sein; bei 0 gibt es noch kein abschließendes Ergebnis.
+- id: I3
+  type: clinical
+  status: open
+  text: Zählen für Quartalsbericht und Evaluation Personen oder Untersuchungen, wenn eine Person im Zeitraum
+    mehrfach untersucht wird?
+- id: I4
+  type: modelling
+  status: open
+  text: Soll die Konsensuskonferenz ein Merkmal dieses Elements bleiben oder ein eigenes Element werden?
+    Abrechenbar ist sie als eigene Leistung (EBM GOP 01881).
+- id: I5
+  type: mapping
+  status: open
+  text: Kein geprüftes FHIR-Profil zur Lungenkrebsfrüherkennung bildet die Kategorien ab. Die Zuordnung
+    zum MII-Profil für radiologische Beobachtungen ist eine Notlösung; eine ConceptMap zu lungRadsCategory
+    fehlt.
+- id: I6
+  type: privacy
+  status: open
+  text: Gesundheitsdaten der versicherten Person. Wer das Element lesen darf und auf welcher Grundlage
+    es über die befundende Praxis hinaus weitergegeben wird, ist festzulegen. Für die Evaluation nach
+    § 7 der Verordnung sind nur anonymisierte Zahlen vorgesehen.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.readerAssessmentCategory.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.lungRadsCategory.v0.1
+- relation: isPartOf
+  target: mihub.lung.screening.structuredScreeningReport.v0.1

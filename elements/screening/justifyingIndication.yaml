@@ -1,0 +1,201 @@
+id: mihub.lung.screening.justifyingIndication.v0.1
+uuid: 3d3cf7e7-8677-54ec-b8b2-1c78daf266c5
+schema_version: '2.1'
+name: justifyingIndication
+label_de: Rechtfertigende Indikation
+definition_de: Entscheidung der erstbefundenden Ärzt:in, ob die Niedrigdosis-CT bei dieser Person gerechtfertigt
+  ist, weil der gesundheitliche Nutzen das Strahlenrisiko überwiegt. Sie fällt vor jeder Untersuchung
+  und berücksichtigt den Bericht der Praxis.
+phase: screening
+category: prozedur
+datatype: CodeableConcept
+cardinality: 1..1
+cardinality_context: per-event
+value_set:
+  binding_strength: example
+  concept_binding_strength: example
+  standard_binding_status: no-standard-found
+  codings:
+  - system: local-no-standard-binding
+    code: rechtfertigende-indikation
+    display: rechtfertigende Indikation
+    role: concept
+  - system: local-no-standard-binding
+    code: gestellt
+    display: rechtfertigende Indikation gestellt
+    role: value
+  - system: local-no-standard-binding
+    code: nicht-gestellt
+    display: rechtfertigende Indikation nicht gestellt
+    role: value
+  notes: Weder SNOMED CT noch LOINC haben ein Konzept für die rechtfertigende Indikation im Sinne des
+    Strahlenschutzrechts; Element-Code und Werte sind lokale Platzhalter. SNOMED CT 432678004 Indication
+    for procedure meint den klinischen Grund einer Maßnahme und passt nicht. Für die Befragung zu früheren
+    Strahlenanwendungen gibt es SNOMED CT 372049008 Assessment of history of previous radiation exposure;
+    sie ist ein eigener Schritt und kein Wert dieses Elements.
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (lokal); Procedure.performedDateTime (Zeitpunkt der Indikationsstellung); Procedure.performer.actor;
+    Procedure.outcome (gestellt, nicht gestellt); Procedure.partOf
+  notes: hl7.fhir.r4.core#4.0.1, stabil. Hauptziel, solange es keinen SNOMED-Code für die Indikationsstellung
+    gibt; das MII-Prozedurprofil verlangt einen SNOMED- oder OPS-Code.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsprozedur
+  resource: Procedure
+  path: Procedure.basedOn; Procedure.performed[x]
+  notes: 'de.medizininformatikinitiative.kerndatensatz.bildgebung#2026.0.0, stabil. Nur Verknüpfungsziel:
+    Die CT-Prozedur hat kein Feld für die rechtfertigende Indikation.'
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/ServiceRequestOrderEuImaging
+  resource: ServiceRequest
+  path: ServiceRequest.reasonCode; ServiceRequest.reasonReference
+  notes: 'hl7.fhir.eu.imaging#1.0.0-ballot, Entwurf. Verwandt, aber nicht gleich: Diese Felder tragen
+    die Begründung der überweisenden Stelle.'
+- standard: other
+  profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part06/chapter_6.html
+  resource: DICOM-Attribute (Requested Procedure)
+  path: (0040,1002); (0040,100A)
+  notes: DICOM PS3.6, nicht FHIR. Bringt den Untersuchungsgrund an das Gerät, nicht aber Person, Zeitpunkt
+    und Ergebnis der Indikationsstellung.
+- standard: dicom-sr
+  profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_CID_7001.html
+  resource: DICOM SR TID 2000 Basic Diagnostic Imaging Report
+  path: CONTAINER (LN 18785-6 „Radiology Reason for study (narrative)“)
+  notes: DICOM PS3.16, nicht FHIR. Im Befundbericht ist die Indikation nur als Freitext möglich.
+instruction_de: 'Verbindlichkeit: Pflicht. Die Erstbefunder:in prüft die Zulässigkeit und stellt die rechtfertigende
+  Indikation unter Berücksichtigung des Berichts (LuKrFrühErkV § 3 Nr. 2, KFE-RL § 41 Abs. 1 S. 1, StrlSchG
+  § 83 Abs. 3). Das gilt auch, wenn eine Überweisung vorliegt (StrlSchV § 119 Abs. 2).
+
+
+  Aufzuzeichnen sind Angaben zur Indikation und der Zeitpunkt, zu dem sie gestellt wurde (StrlSchG § 85
+  Abs. 1 S. 2 Nr. 1). Merkmale neben dem Ergebnis: Zeitpunkt und entscheidende Ärzt:in.
+
+
+  Vor der Untersuchung ist die Person zu früheren Strahlenanwendungen zu befragen (StrlSchV § 119 Abs.
+  3 S. 2). Das Ergebnis steht nicht hier, sondern in lastQualifyingChestCtDate und im Bericht (eligibilityReport).'
+care_process:
+  trigger: vor jeder Niedrigdosis-CT, auch vor einer Kontrolluntersuchung
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - first-reader
+  role_notes: Die strahlenschutzverantwortliche Person sorgt dafür, dass eine Ärzt:in mit den Voraussetzungen
+    nach LuKrFrühErkV § 6 Abs. 1 entscheidet.
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0l9ecr6
+    label: Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2)
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 3 Nr. 2
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    section: § 39 Nr. 3; § 41 Abs. 1 S. 1
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 26 und 27; docs/screening/quellen.json#Q02
+  - source: strlschg
+    section: § 83 Abs. 3 S. 1 und S. 2
+    accessed: '2026-12-25'
+  - source: strlschg
+    section: § 85 Abs. 1 S. 2 Nr. 1
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q09
+  - source: strlschv
+    section: § 119 Abs. 2 und Abs. 3 S. 2
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q09
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 21 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Radiologie
+      vor der CT; zusammengeführt aus den Rohkandidaten justifyingIndication, priorRadiationExposureQuery
+      und justifiedIndication
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 21)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Datentyp von Text auf CodeableConcept (gestellt, nicht gestellt) geändert; genau eine Entscheidung
+        je Untersuchung
+    - date: '2026-12-25'
+      change: Falsche Adresse bei StrlSchV § 119 entfernt; KFE-RL § 41, StrlSchG § 83 Abs. 3 und StrlSchV
+        § 119 Abs. 2 als Fundstellen ergänzt
+    - date: '2026-12-25'
+      change: Befragung zu früheren Strahlenanwendungen nur noch als Verweis, ihr Code aus der Codeliste
+        genommen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quellen und Zuschnitt in der Gegenprüfung nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 4 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 5 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 5 Fundstellen am Wortlaut geprüft, eine falsche Adresse entfernt; Definition, Datentyp und
+      Kardinalität angepasst
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Soll auch erfasst werden, dass die Indikation nicht gestellt wurde, und wenn ja, mit welchem Grund?
+    Vorgeschrieben ist nur die Aufzeichnung zur gestellten Indikation.
+- id: I2
+  type: scope
+  status: open
+  text: Eine rechtfertigende Indikation ist vor jeder Röntgen- oder CT-Untersuchung nötig, auch in Diagnostik
+    und Nachsorge. Zu entscheiden ist, ob dieses Element dafür geöffnet oder ein eigenes angelegt wird.
+- id: I3
+  type: terminology
+  status: open
+  text: Ein Standardcode fehlt. Zu entscheiden ist, ob die lokalen Codes bleiben oder ein SNOMED-Antrag
+    über das deutsche National Release Center gestellt wird.
+- id: I4
+  type: mapping
+  status: open
+  text: Kein geprüftes Profil hat Felder für Person, Zeitpunkt und Ergebnis der Indikationsstellung. Bis
+    dahin dient die unprofilierte FHIR-Prozedur.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.eligibilityReport.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.lastQualifyingChestCtDate.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.eligibilityCheckResult.v0.1

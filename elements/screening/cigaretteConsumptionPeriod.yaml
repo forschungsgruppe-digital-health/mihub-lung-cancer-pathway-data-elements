@@ -1,0 +1,174 @@
+id: mihub.lung.screening.cigaretteConsumptionPeriod.v0.1
+uuid: 51b95edf-a63b-5a49-97b3-de941082641b
+schema_version: '2.1'
+name: cigaretteConsumptionPeriod
+label_de: Konsumabschnitt Zigarettenrauchen
+definition_de: Zeitraum, in dem die Person annähernd gleich viele Zigaretten geraucht hat. Die Abschnitte
+  sind die Rohdaten für die anrechenbare Rauchdauer und die Packungsjahre.
+phase: screening
+category: sozialanamnese
+datatype: Period
+cardinality: 0..*
+value_set:
+  standard_binding_status: no-standard-found
+  notes: 'Weder SNOMED CT (20260701) noch LOINC (2.83) hat ein Konzept für einen Konsumabschnitt. Der
+    Code für die Menge, 230056004 Cigarette consumption, steht nur im Teilelement cigarettesPerDayInPeriod.
+    In FHIR bilden beide zusammen eine Observation: Der Zeitraum steht in effectivePeriod, die Menge in
+    valueQuantity.'
+standard_mappings:
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKLebensZustand
+  resource: Observation
+  path: Observation.effectivePeriod
+  notes: 'de.gematik.isik 6.0.0, stabil. Nur Grundlage für ein eigenes Profil: eine Observation je Abschnitt
+    mit Zeitraum und Menge. Das Profil verlangt einen LOINC-Code, den es für Abschnitte nicht gibt.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.effectivePeriod
+  notes: 'hl7.fhir.r4.core 4.0.1. Ausweichziel ohne LOINC-Pflicht: eine Observation je Abschnitt.'
+- standard: openehr-archetype
+  profile_or_url: https://raw.githubusercontent.com/openEHR/CKM-mirror/master/local/archetypes/entry/evaluation/openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2.adl
+  resource: openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2
+  path: /data[at0001]/items[at0029]/items[at0064] (Per episode; Beginn /items[at0013] Episode start date,
+    Ende /items[at0082] Episode end date)
+  notes: 'openEHR CKM, Revision 2.0.1, veröffentlicht. Bestes Strukturvorbild: wiederholbare Episoden
+    je Tabakart mit Beginn, Ende und typischer Menge.'
+instruction_de: 'Beginn und Ende mindestens auf das Jahr genau erfassen; bei laufendem Konsum bleibt das
+  Ende offen. Ein neuer Abschnitt beginnt, wenn sich die Zahl der Zigaretten pro Tag deutlich ändert oder
+  nach einer Unterbrechung. Hat sich der Konsum kaum verändert, genügt ein Abschnitt. Die Menge steht
+  im Teilelement cigarettesPerDayInPeriod. Verbindlichkeit: mittelbar. Die Verordnung verlangt eine Rechnung
+  für jedes Rauchjahr, schreibt aber keine Erfassung in Abschnitten vor.'
+constraints_de: Nur Zigaretten; Pfeife, Zigarre, E-Zigarette, Tabakerhitzer, rauchloser Tabak und Nikotinersatz
+  zählen nicht. Abschnitte überlappen sich nicht und liegen nicht in einer vollständigen Unterbrechung
+  (smokingInterruptionPeriod).
+care_process:
+  trigger: bei der ersten Anspruchsprüfung; Aktualisierung vor jeder weiteren Runde
+  frequency:
+    patterns:
+    - once
+    - per-update
+  responsible_roles:
+  - reporting-physician
+  role_notes: Eine Selbstauskunft der versicherten Person wird im Gespräch bestätigt.
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - reporting-physician
+    usage_type: capture
+    sector: ambulant
+  - system: patientenportal
+    actor_roles:
+    - patient
+    usage_type: patient-entered
+    sector: haeuslich
+    notes: mögliche Selbstauskunft vor dem Termin
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0ya2ob0
+    label: Zulässigkeitsvoraussetzungen prüfen (§2)
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 1 Abs. 2 S. 2–3
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: lukrfrueherkv
+    section: § 2 Abs. 1 S. 1 Nr. 3 Buchst. a Doppelbuchst. aa
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 39 Nr. 1 S. 1
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: gba-trg-ldct-2025-06
+    section: zu § 39 Nr. 1 S. 1 2. Halbs.
+    accessed: '2026-12-25'
+    locator: S. 17; docs/screening/quellen.json#Q03
+iso13972_metadata:
+  type: social
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Raucheranamnese
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 3 der Quellenrecherche zur Früherkennung (Thema Raucheranamnese), aus mehreren
+      Einzelkandidaten zusammengeführt
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 3)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Überarbeitung nach der Freigabe: Kardinalität 1..* zu 0..* geändert und Doppelnennung der
+        Fundstelle zusammengeführt. Der gemeinsame Mengen-Code steht nur noch im Teilelement. Regel ergänzt,
+        dass Abschnitte sich nicht überlappen.'
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette und Abgrenzung: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 1 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 3 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3 von 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Verordnung, Richtlinie und Tragende Gründe am Wortlaut geprüft; Kardinalität 0..* nach Freigabe
+      gesetzt.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Zu entscheiden ist, ob die Praxis Konsumabschnitte erfasst oder nur einen Durchschnitt über die
+    gesamte Rauchzeit. Offen sind auch die Genauigkeit (Jahr oder Monat) und der Umgang mit angebrochenen
+    Jahren.
+- id: I2
+  type: clinical
+  status: open
+  text: Die Verordnung sagt nichts zu selbst gedrehten Zigaretten. Zu klären ist, ob sie mitzählen und
+    wie sie umgerechnet werden.
+- id: I3
+  type: clinical
+  status: open
+  text: 'Der Stichtag für laufenden Konsum ist nicht geregelt: Prüfung in der Praxis, Indikationsstellung
+    oder Tag der Untersuchung.'
+- id: I4
+  type: mapping
+  status: open
+  text: Kein FHIR-Profil bildet wiederholte Konsumabschnitte mit Zeitraum und Menge ab, und für ein von
+    ISiK abgeleitetes Profil fehlt ein passender LOINC-Code. Ein eigenes Profil ist nötig.
+- id: I5
+  type: privacy
+  status: open
+  text: Gesundheitsdaten nach Art. 9 DSGVO. Zu klären sind Rechtsgrundlage oder Einwilligung für jede
+    Weitergabe über den Bericht hinaus und wer die Angabe außerhalb der erhebenden Praxis sehen darf.
+related_elements:
+- relation: hasPart
+  target: mihub.lung.screening.cigarettesPerDayInPeriod.v0.1

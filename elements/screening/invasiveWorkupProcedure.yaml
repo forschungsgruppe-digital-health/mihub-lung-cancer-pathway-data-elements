@@ -1,0 +1,242 @@
+id: mihub.lung.screening.invasiveWorkupProcedure.v0.1
+uuid: f9c74256-4d06-57bc-81d3-c3547bf9862b
+schema_version: '2.1'
+name: invasiveWorkupProcedure
+label_de: Invasive Abklärungsmaßnahme
+definition_de: Invasiver Eingriff zur Klärung eines abklärungsbedürftigen Befunds der Früherkennung, zum
+  Beispiel eine Bronchoskopie mit Gewebeentnahme, eine CT-gesteuerte Biopsie oder eine minimalinvasive
+  Resektion.
+phase: screening
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+cardinality_context: per-event
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '243685008'
+    display: Bronchoscopy with transbronchial lung biopsy
+    role: value
+  - system: snomed-ct
+    code: '429932001'
+    display: CT guided biopsy of lung
+    role: value
+  - system: snomed-ct
+    code: '444188003'
+    display: Thoracoscopic wedge resection of lung
+    role: value
+  - system: snomed-ct
+    code: '1366310008'
+    display: Thoracoscopic wedge resection of lung using video assistance
+    role: value
+  - system: ops
+    code: 1-430.2
+    display: 'Endoskopische Biopsie an respiratorischen Organen: Lunge'
+    role: value
+  - system: ops
+    code: 1-432.0
+    display: 'Perkutane Biopsie an respiratorischen Organen mit Steuerung durch bildgebende Verfahren:
+      Lunge'
+    role: value
+  - system: ops
+    code: 5-322.g
+    display: 'Atypische Lungenresektion: Keilresektion, einfach, thorakoskopisch'
+    role: value
+  - system: ops
+    code: 5-322.h
+    display: 'Atypische Lungenresektion: Keilresektion, mehrfach, thorakoskopisch'
+    role: value
+  notes: 'Die Werte folgen den Verfahren, die die S3-Leitlinie in Empf. 5.12 nennt. Einen Code für das
+    Element selbst gibt es nicht: SNOMED CT 78603008 „Biopsy of lung“ umfasst nur die Biopsien, nicht
+    die Resektionen. 444188003 schließt 1366310008 begrifflich ein; bei Videoassistenz gilt nur 1366310008.
+    Die OPS-Codes (Version 2026) sind Gruppen; im Einzelfall ist der endständige Code zu wählen, z. B.
+    1-430.20. Mögliche Codes für das Merkmal Komplikation (Procedure.complication): SNOMED CT 116224001
+    „Complication of procedure“, 871586006 „Pneumothorax due to and following procedure“, 12202101000119100
+    „Hemorrhage of respiratory system following procedure on respiratory system“, 130091000119103 „Postprocedural
+    fever“. Stand der Codes: SNOMED CT International 20260701.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding (sct, ops); Procedure.performed[x]; Procedure.complication; Procedure.basedOn;
+    Procedure.reasonReference; Procedure.report
+  notes: MII Basismodul 2026.0.1, stabil; führendes Ziel. basedOn = CarePlan der screeningCaseConference,
+    reasonReference = abklärungsbedürftiger Befund.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.extension:Intention; Procedure.code; Procedure.performed[x]; Procedure.complication;
+    Procedure.reasonReference
+  notes: MII Onkologie 2026.0.3, stabil. Nur für die operative Sicherung der Diagnose, wenn der Fall in
+    die oBDS-Dokumentation übergeht; Intention diagnostisch. Enthält eine Werteliste für Komplikationen.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur
+  resource: Procedure
+  path: Procedure.code; Procedure.performed[x]; Procedure.category; Procedure.note
+  notes: de.gematik.isik 6.0.0, stabil. Für die stationäre Abklärung; Komplikationen sind dort nicht profiliert.
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Procedure
+  resource: Procedure
+  path: Procedure.code.coding (ops, snomed); Procedure.performed[x]
+  notes: kbv.basis 1.9.0, stabil. Ambulantes Basisprofil; bei SNOMED CT sind Version und Anzeigetext Pflicht.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-related-surgical-procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.performed[x]; Procedure.reasonReference; Procedure.complication
+  notes: hl7.fhir.us.mcode 4.0.0, stabil. Nur internationales Muster für die operative Resektion.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips
+  resource: Procedure
+  path: Procedure.code; Procedure.performed[x]; Procedure.complication
+  notes: hl7.fhir.uv.ips 2.0.1, stabil. Internationales Muster für die Patientenkurzakte.
+- standard: other
+  profile_or_url: https://nrdrsupport.acr.org/support/solutions/articles/11000041247
+  resource: ACR LCSR & IPN Data Dictionary (28.05.2026), Formular Follow-Up
+  path: Felder 160 bis 162 und 164 (Folgeuntersuchung), Feld 120
+  notes: US-Register, kein FHIR. Ein Datensatz je Maßnahme; erfasst auch Bildgebung, die hier bewusst
+    fehlt, und keine Komplikationen.
+instruction_de: 'Je Eingriff ein Eintrag; Bildgebung wie CT oder PET/CT gehört nicht hierher. Merkmale:
+  Datum des Eingriffs und, freiwillig, Komplikationen. Verbindlichkeit: Leitlinie, keine Rechtsnorm. Die
+  S3-Leitlinie nennt die Verfahren (Empf. 5.12) und bezeichnet den Anteil bösartiger Befunde an allen
+  biopsierten oder operierten Personen als wünschenswerte Angabe (Empf. 5.13). Komplikationen invasiver
+  Abklärung führt der G-BA nur als mögliche Kennzahl des künftigen Monitorings.'
+constraints_de: Ob der Befund gut- oder bösartig ist, steht in workupOutcome. Komplikationen einer Tumortherapie
+  stehen in postTherapyComplication bzw. treatmentSideEffectOrComplication.
+care_process:
+  trigger: Invasiver Eingriff zur Abklärung eines abklärungsbedürftigen Befunds
+  frequency:
+    patterns:
+    - per-procedure
+  responsible_roles:
+  - pulmonologist
+  - radiologist
+  - thoracic-surgeon
+  role_notes: 'Je nach Verfahren: Bronchoskopie, CT-gesteuerte Biopsie oder Operation. Zuständig ist die
+    spezialisierte Einrichtung, die den Befund abklärt (KFE-RL § 43 Abs. 4: zugelassenes Krankenhaus,
+    das nach der Mindestmengenregelung Lungenkarzinome thoraxchirurgisch behandeln darf).'
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.12
+    recommendation_grade: EK
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    accessed: '2026-12-25'
+    locator: S. 79; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.13
+    recommendation_grade: EK
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    accessed: '2026-12-25'
+    locator: S. 80; docs/screening/quellen.json#Q12
+  - source: gba-trg-ldct-2025-06
+    section: zu § 42 Abs. 2 und 3 (Beispiele für Maßnahmen)
+    accessed: '2026-12-25'
+    locator: S. 21; docs/screening/quellen.json#Q03
+  - source: gba-trg-ldct-2025-06
+    section: zu § 46 Abs. 2 (Kennzahlen des künftigen Monitorings)
+    accessed: '2026-12-25'
+    locator: S. 27–28; docs/screening/quellen.json#Q03
+  - source: gba-kfe-rl
+    section: Anlage I (Versicherteninformation), Abschnitt zum Vorgehen nach auffälligem Befund
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: Richtlinien-PDF S. 34; docs/screening/quellen.json#Q04
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 52 der Quellenrecherche zur Lungenkrebsfrüherkennung; Herleitung und Quellen
+      im Dossier
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 52)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Auf invasive Eingriffe begrenzt; Bildgebung und Dignität aus Definition und Bezeichnung
+        genommen
+    - date: '2026-12-25'
+      change: Datentyp CodeableConcept statt string; Codes für Komplikationen aus den Werten in die Hinweise
+        verschoben
+    - date: '2026-12-25'
+      change: Tragende Gründe (S. 21, 27–28) ergänzt, Seitenangabe zur Anlage I berichtigt (Richtlinien-PDF
+        S. 34)
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quelle sowie Dublette und Abgrenzung geprüft, nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 13 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 7 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Alle 5 Fundstellen am Wortlaut geprüft; keine Norm verlangt die Angabe, OPS-Codes sind nicht
+      endständig
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: Der Eingriff gehört zur Krankenbehandlung und liegt an der Grenze zur Phase Diagnostik. Bleibt
+    das Element im Screening-Katalog, wenn diese Phase erhoben wird? Das Pfadmodell der Früherkennung
+    führt die Abklärung in der spezialisierten Einrichtung nicht als eigenen Schritt; deshalb fehlt ein
+    Verweis auf das Modell.
+- id: I2
+  type: clinical
+  status: open
+  text: Sollen Komplikationen erfasst werden, und mit welchem Schweregrad? Keine Quelle verlangt es; sie
+    wären ein Maß für den Schaden der Früherkennung.
+- id: I3
+  type: terminology
+  status: open
+  text: Die vier OPS-Codes sind nicht endständig. Festzulegen ist, ob die Gruppe genügt oder der endständige
+    Code verlangt wird.
+- id: I4
+  type: mapping
+  status: open
+  text: Einen strukturierten Katalog für Komplikationen diagnostischer Eingriffe gibt es außerhalb der
+    oBDS-Tumoroperationen nicht. Ein openEHR-Archetyp wurde nicht geprüft.
+- id: I5
+  type: source
+  status: open
+  text: Die Angaben zum US-Register (ACR LCSR) stammen aus der Profilrecherche vom Oktober 2026 und wurden
+    am 25.12.2026 nicht erneut am Original geprüft.
+- id: I6
+  type: privacy
+  status: open
+  text: Gesundheitsdaten aus der Krankenbehandlung. Ob und mit welcher Einwilligung sie von der abklärenden
+    Einrichtung an die Praxis der Früherkennung zurückgemeldet werden dürfen, ist ungeklärt; vorher ist
+    eine Datenschutz-Folgenabschätzung nötig.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.screeningCaseConference.v0.1

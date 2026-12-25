@@ -1,0 +1,252 @@
+id: mihub.lung.screening.lastQualifyingChestCtDate.v0.1
+uuid: 787b39e5-0e5a-5254-90fd-1d1389f5e414
+schema_version: '2.1'
+name: lastQualifyingChestCtDate
+label_de: Datum der letzten geeigneten Thorax-CT
+definition_de: Datum der letzten CT der Lunge, deren Qualität für die Beurteilung auf Lungenkrebs ausreichte,
+  gleich aus welchem Anlass. Zwischen dieser CT und einer regulären Früherkennungsuntersuchung müssen
+  mindestens zwölf Monate liegen (LuKrFrühErkV § 2 Abs. 1 S. 1 Nr. 2).
+phase: screening
+category: bildgebung
+datatype: date
+cardinality: 0..1
+cardinality_context: per-event
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Die Codes bezeichnen die CT des Thorax wie im Element ctThoraxScan; das Datum steht in Procedure.performed[x]
+    oder ImagingStudy.started. Verfahren und Anlass werden bei der Untersuchung selbst codiert, etwa 713548006
+    Low dose computed tomography of thorax, LOINC 87279-6 „CT Chest for screening“ oder OPS 3-202 und
+    3-222. Für die Eignung zur Beurteilung auf Lungenkrebs gibt es keinen Code. Wird das Datum als eigene
+    Observation geführt, passt 439272007 Date of procedure. Der Befund der früheren CT ist ein Dokument
+    der KDL-Klasse DG020103. Stand: SNOMED CT 20260701, LOINC 2.83, OPS 2026, KDL 2025.'
+  codings:
+  - system: snomed-ct
+    code: '169069000'
+    display: CT of chest
+    role: concept
+  - system: loinc
+    code: 24627-2
+    display: CT Chest
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsprozedur
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: MII-Modul Bildgebung 2026.0.0, stabil; in 2027.0.0-ballot.1 gleicher Aufbau. Hauptziel für das
+    Datum, auch bei CT aus anderem Anlass. Die Eignung der Aufnahme hat kein Feld.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
+  resource: ImagingStudy
+  path: ImagingStudy.started
+  notes: MII-Modul Bildgebung 2026.0.0, stabil. Nur, wenn die frühere CT als Bildstudie vorliegt.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
+  resource: DiagnosticReport
+  path: DiagnosticReport.effective[x]
+  notes: MII-Modul Bildgebung 2026.0.0, stabil. Ergänzend für den Befund der früheren CT, etwa um die
+    Ausnahme nach kontrollbedürftigem Befund zu belegen.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: de.gematik.isik 6.0.0, stabil. Für CT, die im Krankenhaus dokumentiert wurden; Anlass und Eignung
+    fehlen.
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Procedure
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: KBV-Basisprofile 1.9.0, stabil, kein MIO. Für die Angabe aus der Anamnese im Praxisverwaltungssystem;
+    erlaubt auch ungefähre Zeitangaben.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/ImagingStudy-uv-ips
+  resource: ImagingStudy
+  path: ImagingStudy.started
+  notes: hl7.fhir.uv.ips 2.0.1, stabil. Internationale Alternative für Bildstudien.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/ProcedureEuImaging
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: hl7.fhir.eu.imaging 1.0.0-ballot, Entwurf. Europäische Alternative; ohne Angabe zur Eignung.
+- standard: other
+  profile_or_url: https://hl7.lt/fhir/lung/Questionnaire/questionnaire-pre-ldct-lt-lung
+  resource: Questionnaire
+  path: Fragen prior-chest-ct und prior-chest-ct-date
+  notes: HL7 Litauen, Lung-IG 0.0.1, Entwurf. Fragt nach einer früheren Thorax-CT und ihrem Datum, aber
+    mit einem Zeitraum von drei Jahren statt zwölf Monaten.
+- standard: other
+  profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part06/chapter_6.html
+  resource: DICOM-Attribut
+  path: (0008,0020) Study Date (DA); (0008,0030) Study Time (TM)
+  notes: DICOM PS3.6. Quelle des Datums, wenn die frühere CT als DICOM-Studie vorliegt.
+- standard: openehr-archetype
+  profile_or_url: https://ckm.openehr.org/ckm/archetypes/1013.1.1494
+  resource: openEHR-EHR-OBSERVATION.imaging_exam_result.v1
+  path: /data[at0001]/events[at0002]/data[at0003]/items[at0070] (Study date); items[at0063] (Imaging quality)
+  notes: openEHR CKM, Revision 1.1.3, veröffentlicht. Einziges Modell mit einem Feld zur Bildqualität,
+    das die Eignung abbilden könnte.
+- standard: other
+  profile_or_url: https://nrdrsupport.acr.org/support/solutions/articles/11000041247
+  resource: ACR LCSR & IPN Data Dictionary
+  path: Item 139 (Anlass der Untersuchung)
+  notes: Register des American College of Radiology, Datenwörterbuch 2026-05-28. Erfasst nur, ob eine
+    CT aus anderem Anlass die jährliche Untersuchung ersetzt, nicht das Datum.
+instruction_de: 'Person nach früheren CT der Lunge fragen und das jüngste Datum einer geeigneten CT eintragen;
+  ist der Tag nicht bekannt, genügt der Monat. Ist keine geeignete CT bekannt, bleibt das Datum leer.
+  Auch dann ist festzuhalten, dass gefragt wurde; wie, ist noch offen (I5). Merkmale: Anlass (Früherkennung
+  oder anderer Grund), Quelle der Angabe (Befund oder Auskunft der Person) und ob die Aufnahme geeignet
+  ist. Geeignet heißt nach den Tragenden Gründen: gesamte Lunge in der nötigen Qualität abgebildet. Verbindlichkeit:
+  Pflicht sind der Mindestabstand und die Befragung zu früheren Strahlenanwendungen; befragen muss die
+  Person, die die rechtfertigende Indikation stellt. Ein eigenes Datumsfeld schreibt keine Norm vor.'
+constraints_de: Der Mindestabstand von zwölf Monaten gilt nicht nach einem kontrollbedürftigen Befund;
+  dann ist eine frühere Untersuchung zulässig (LuKrFrühErkV § 2 Abs. 2). Der Befund der Vorrunde steht
+  in screeningResultCategory. Das Datum liegt nicht in der Zukunft.
+care_process:
+  trigger: bei jeder Anspruchsprüfung und erneut vor der Indikationsstellung
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - reporting-physician
+  - first-reader
+  role_notes: Die Praxis erfragt das Datum; ob die Aufnahme geeignet war, beurteilt die Erstbefunder:in.
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - reporting-physician
+    usage_type: capture
+    sector: ambulant
+    notes: aus Anamnese und vorliegenden Befunden
+  - system: ris-pacs
+    actor_roles:
+    - first-reader
+    usage_type: validate
+    sector: ambulant
+    notes: Prüfung der Voraufnahme und ihrer Eignung
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0ya2ob0
+    label: Zulässigkeitsvoraussetzungen prüfen (§2)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1rd4qnc
+    label: Bericht lesen und Zulässigkeit prüfen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0l9ecr6
+    label: Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2)
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 2 Abs. 1 S. 1 Nr. 2
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: lukrfrueherkv
+    section: § 2 Abs. 2 (Ausnahme nach kontrollbedürftigem Befund)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 38 Abs. 1 S. 2 und Abs. 2
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: strlschv
+    url: https://www.gesetze-im-internet.de/strlschv_2018/__119.html
+    section: § 119 Abs. 3 S. 2
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q09
+  - source: gba-trg-ldct-2025-06
+    section: zu § 38 Abs. 2
+    accessed: '2026-12-25'
+    locator: S. 15–16; docs/screening/quellen.json#Q03
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Anspruchsprüfung
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 9 der Quellenrecherche zur Früherkennung (Thema Anspruchsprüfung), aus mehreren
+      Einzelkandidaten zusammengeführt
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 9)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Überarbeitung nach der Freigabe: Datentyp von Text auf Datum geändert. Ausnahme nach kontrollbedürftigem
+        Befund und Pflicht zur Befragung nach früheren Strahlenanwendungen ergänzt. Codeliste von 13 auf
+        2 Einträge gekürzt, Verfahren und Anlass stehen in den Hinweisen.'
+    - date: '2026-12-25'
+      change: Regel für den Fall ergänzt, dass keine geeignete CT bekannt ist; Abbildung als offener Punkt
+        I5
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette und Abgrenzung: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 13 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 12 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3 von 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Verordnung § 2, Richtlinie § 38, Strahlenschutzverordnung § 119 und Tragende Gründe am Wortlaut
+      geprüft; Datentyp auf date geändert.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Zu klären ist, wer die Eignung einer fremden CT beurteilt, wenn nur der Befund oder nur die Auskunft
+    der Person vorliegt, und wie eine unklare Eignung behandelt wird.
+- id: I2
+  type: clinical
+  status: open
+  text: 'Der Stichtag für die zwölf Monate ist nicht geregelt: Prüfung in der Praxis, Indikationsstellung
+    oder Tag der Untersuchung. Offen ist auch, wie eine vorgezogene Kontrolluntersuchung in den Abstand
+    zur nächsten Runde eingeht.'
+- id: I3
+  type: modelling
+  status: open
+  text: Ist nur Monat oder Jahr bekannt, lässt sich der Abstand nicht sicher prüfen. Festzulegen ist,
+    wie mit ungenauen Angaben gerechnet wird.
+- id: I4
+  type: mapping
+  status: open
+  text: Für die Eignung der Aufnahme gibt es kein FHIR-Feld. Zu entscheiden ist zwischen einer Erweiterung
+    am Prozedur-Profil und einer eigenen Observation.
+- id: I5
+  type: modelling
+  status: open
+  text: Ein leeres Datum zeigt nicht, ob nach früheren CT gefragt wurde, obwohl die Befragung Pflicht
+    ist. Festzulegen ist, wie „gefragt, keine geeignete CT bekannt“ abgebildet wird, in FHIR zum Beispiel
+    über dataAbsentReason.
+related_elements:
+- relation: specializes
+  target: mihub.lung.followup.ctThoraxScan.v0.1
+- relation: dependsOn
+  target: mihub.lung.primarycare.diagnosticReportDocument.v0.1

@@ -2,7 +2,7 @@
 
 > **Auto-generiert** durch `scripts/build-catalog.py` aus `elements/<phase>/*.yaml`. Nicht von Hand ändern. Zahlen in README, Release-Notes und Publikationen bitte von hier übernehmen.
 
-> **Drittinhalte:** Codes und Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, ICD-O-3, ICF, ATC, KDL, UCUM) stehen nicht unter CC BY 4.0, sondern unter den Bedingungen ihrer Rechteinhaber; Hinweise und Pflichtvermerke in `NOTICE.md`.
+> **Drittinhalte:** Codes und Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, ICD-O-3, ICF, ATC, KDL, UCUM, RadLex, NCI Thesaurus, DICOM, RadElement, openEHR, HL7 Terminology, EBM) stehen nicht unter CC BY 4.0, sondern unter den Bedingungen ihrer Rechteinhaber; Hinweise und Pflichtvermerke in `NOTICE.md`.
 
 > This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
 
@@ -12,98 +12,132 @@
 
 | Kennzahl | Wert |
 | --- | --- |
-| Datenelemente | 112 |
-| Codings | 440 |
-| Standard-Mappings | 241 |
-| verschiedene Mapping-Ziele mit Profil/URL (Standard + Profil/URL) | 79 |
+| Datenelemente | 175 |
+| Codings | 724 |
+| Standard-Mappings | 542 |
+| verschiedene Mapping-Ziele mit Profil/URL (Standard + Profil/URL) | 189 |
 | Mappings ohne Profil/URL (nur Ressource angegeben) | 21 |
-| Elemente mit mindestens einem Standard-Mapping | 112 |
-| davon nur mit generischem FHIR-R4-Ziel (alle Einträge `fhir-r4-base`) | 28 |
+| Elemente mit mindestens einem Standard-Mapping | 175 |
+| davon nur mit generischem FHIR-R4-Ziel (alle Einträge `fhir-r4-base`) | 38 |
 | Elemente ohne Standard-Mapping | 0 |
-| Quellenangaben | 361 |
-| offene Punkte (`issues`) | 160 |
-| Elemente mit offenen Punkten | 91 |
+| Quellenangaben | 689 |
+| offene Punkte (`issues`) | 475 |
+| Elemente mit offenen Punkten | 154 |
 
 ## Datenelemente je Phase
 
 | Phase | Elemente | mit Mapping | davon nur generisch | ohne Mapping | Codings | Quellenangaben | offene Punkte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| screening | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| screening | 51 | 51 | 2 | 0 | 194 | 272 | 264 |
+| initialentry | 12 | 12 | 8 | 0 | 90 | 54 | 51 |
 | diagnostics | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | treatment | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | followup | 34 | 34 | 6 | 0 | 149 | 121 | 60 |
 | surveillance | 20 | 20 | 3 | 0 | 71 | 78 | 26 |
 | palliative | 20 | 20 | 9 | 0 | 52 | 50 | 31 |
-| primarycare | 38 | 38 | 10 | 0 | 168 | 112 | 43 |
-| gesamt | 112 | 112 | 28 | 0 | 440 | 361 | 160 |
+| primarycare | 38 | 38 | 10 | 0 | 168 | 114 | 43 |
+| gesamt | 175 | 175 | 38 | 0 | 724 | 689 | 475 |
 
-„Nur generisch“ heißt: Alle Mapping-Einträge des Elements haben den Standard `fhir-r4-base`. Ob es ein spezifisches Profil oder Feld gibt, wurde am 2026-11-28 für Nachsorge, Surveillance und Palliativ geprüft (in den geprüften Standards keines gefunden; Berichte: `docs/audit-log.md` §17.6), für die Hausarzt-Phase nicht.
+„Nur generisch“ heißt: Alle Mapping-Einträge des Elements haben den Standard `fhir-r4-base`. Ob es ein spezifisches Profil oder Feld gibt, wurde am 2026-11-28 für Nachsorge, Surveillance und Palliativ geprüft (in den geprüften Standards keines gefunden; Berichte: `docs/audit-log.md` §17.6), für die Hausarzt-Phase, die Früherkennung und den konventionellen Einstieg nicht.
 
 ## Codings je Codesystem
 
 | Codesystem | Codings | Elemente |
 | --- | --- | --- |
-| snomed-ct | 213 | 92 |
-| loinc | 64 | 47 |
-| kdl | 58 | 43 |
-| local-no-standard-binding | 30 | 9 |
-| icd-10-gm | 26 | 10 |
-| ops | 23 | 9 |
+| snomed-ct | 358 | 137 |
+| local-no-standard-binding | 101 | 30 |
+| loinc | 94 | 66 |
+| kdl | 73 | 55 |
+| ops | 30 | 12 |
+| icd-10-gm | 28 | 11 |
 | atc | 11 | 2 |
 | icd-o-3 | 11 | 2 |
+| radlex | 5 | 3 |
+| dicom-dcm | 4 | 3 |
 | icf | 4 | 3 |
+| http://hl7.org/fhir/episode-of-care-status | 3 | 1 |
+| ncit | 2 | 2 |
 
 ## Mappings je Standard
 
 | Standard | Mappings | Elemente |
 | --- | --- | --- |
-| fhir-mii-kds | 107 | 76 |
-| fhir-r4-base | 69 | 62 |
-| obds | 28 | 28 |
-| mcode | 10 | 9 |
+| fhir-mii-kds | 188 | 122 |
+| fhir-r4-base | 110 | 101 |
+| other | 92 | 39 |
+| openehr-archetype | 32 | 30 |
+| fhir-isik | 30 | 27 |
+| obds | 29 | 29 |
+| mcode | 16 | 15 |
+| dicom-sr | 13 | 12 |
+| gematik-epa-fhir | 9 | 9 |
 | kbv-mio | 9 | 8 |
-| gematik-epa-fhir | 4 | 4 |
+| ihe-xds | 7 | 7 |
 | fhir-genomics | 3 | 2 |
-| other | 3 | 3 |
-| fhir-isik | 2 | 2 |
 | hl7-cda | 2 | 2 |
-| ihe-xds | 2 | 2 |
 | omop-cdm | 2 | 2 |
 
 ### Elemente mit Mapping je Standard und Phase
 
-| Standard | screening | diagnostics | treatment | followup | surveillance | palliative | primarycare | gesamt |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| fhir-mii-kds | 0 | 0 | 0 | 26 | 17 | 11 | 22 | 76 |
-| fhir-r4-base | 0 | 0 | 0 | 18 | 8 | 19 | 17 | 62 |
-| obds | 0 | 0 | 0 | 10 | 9 | 1 | 8 | 28 |
-| mcode | 0 | 0 | 0 | 2 | 3 | 1 | 3 | 9 |
-| kbv-mio | 0 | 0 | 0 | 1 | 0 | 2 | 5 | 8 |
-| gematik-epa-fhir | 0 | 0 | 0 | 0 | 0 | 1 | 3 | 4 |
-| fhir-genomics | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 2 |
-| other | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 3 |
-| fhir-isik | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 2 |
-| hl7-cda | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 |
-| ihe-xds | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 |
-| omop-cdm | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 2 |
+| Standard | screening | initialentry | diagnostics | treatment | followup | surveillance | palliative | primarycare | gesamt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| fhir-mii-kds | 42 | 4 | 0 | 0 | 26 | 17 | 11 | 22 | 122 |
+| fhir-r4-base | 27 | 12 | 0 | 0 | 18 | 8 | 19 | 17 | 101 |
+| other | 36 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 39 |
+| openehr-archetype | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 |
+| fhir-isik | 25 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 27 |
+| obds | 0 | 1 | 0 | 0 | 10 | 9 | 1 | 8 | 29 |
+| mcode | 5 | 1 | 0 | 0 | 2 | 3 | 1 | 3 | 15 |
+| dicom-sr | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 |
+| gematik-epa-fhir | 5 | 0 | 0 | 0 | 0 | 0 | 1 | 3 | 9 |
+| kbv-mio | 0 | 0 | 0 | 0 | 1 | 0 | 2 | 5 | 8 |
+| ihe-xds | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 7 |
+| fhir-genomics | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 2 |
+| hl7-cda | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 |
+| omop-cdm | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 2 |
 
 ## Quellenangaben je Quelle
 
 | Quelle | Quellenangaben | Elemente |
 | --- | --- | --- |
-| S3-LL Lungenkarzinom | 124 | 76 |
+| S3-LL Lungenkarzinom | 230 | 114 |
+| G-BA KFE-RL | 58 | 42 |
 | Expert:innen-Erhebung MiHUB | 55 | 50 |
 | S3-LL Palliativmedizin | 48 | 29 |
+| LuKrFrühErkV | 41 | 27 |
+| Onkopedia NSCLC | 40 | 39 |
 | OCP Lung (AU) | 34 | 34 |
-| Onkopedia NSCLC | 34 | 33 |
-| Onkopedia SCLC | 26 | 26 |
+| G-BA Tragende Gründe LDCT | 31 | 30 |
+| Onkopedia SCLC | 29 | 29 |
 | Klein et al. 2026 | 15 | 15 |
+| QS-Vereinbarung Strahlendiagnostik | 12 | 12 |
+| EBM-Beschluss LDCT | 11 | 11 |
+| DRG/DGP/DGT-Positionspapier LDCT | 9 | 9 |
+| KBV PraxisInfoSpezial LDCT | 9 | 9 |
 | S3-LL Supportive Therapie | 9 | 6 |
+| StrlSchG | 6 | 5 |
+| ACR Lung-RADS v2022 | 5 | 5 |
 | AG LONKO / Survivorship | 4 | 4 |
 | DKG-Erhebungsbogen Lunge | 4 | 3 |
-| S3-LL Tabakentwöhnung | 3 | 2 |
+| S3-LL Tabakentwöhnung | 4 | 3 |
+| BMV-Ä | 3 | 3 |
+| G-BA Tragende Gründe Versicherteninformation LDCT | 3 | 3 |
+| KVBB Musterbericht LDCT | 3 | 3 |
+| MiHUB BPMN Initialer Einstieg | 3 | 3 |
+| NHS England Lung Cancer Screening | 3 | 3 |
+| O’Dowd et al. 2023 | 3 | 3 |
+| StrlSchV | 3 | 3 |
+| BGB | 1 | 1 |
+| BKV | 1 | 1 |
+| BfS-Bewertung LDCT | 1 | 1 |
+| Blum et al. 2026 | 1 | 1 |
+| BÄK Fortbildung LDCT | 1 | 1 |
 | EORTC QLQ-C30 Scoring Manual | 1 | 1 |
-| G-BA KFE-RL | 1 | 1 |
+| ESTI-Empfehlungen 2026 | 1 | 1 |
+| EU-Ratsempfehlung Krebsfrüherkennung | 1 | 1 |
+| KVBW Berichtsvorlage LDCT | 1 | 1 |
+| MiHUB BPMN Früherkennung | 1 | 1 |
+| MiHUB BPMN Gesamtpfad | 1 | 1 |
 | Onkopedia Impfungen | 1 | 1 |
 | S3-LL Psychoonkologie | 1 | 1 |
 | STIKO 2026 | 1 | 1 |
@@ -112,48 +146,73 @@ Die Sammelquelle `andere` ist hier nach dem Kurztitel aus `version` aufgeteilt.
 
 ### Elemente mit Beleg je Quelle und Phase
 
-| Quelle | screening | diagnostics | treatment | followup | surveillance | palliative | primarycare | gesamt |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| S3-LL Lungenkarzinom | 0 | 0 | 0 | 33 | 18 | 12 | 13 | 76 |
-| Expert:innen-Erhebung MiHUB | 0 | 0 | 0 | 9 | 1 | 2 | 38 | 50 |
-| S3-LL Palliativmedizin | 0 | 0 | 0 | 2 | 2 | 20 | 5 | 29 |
-| OCP Lung (AU) | 0 | 0 | 0 | 4 | 7 | 1 | 22 | 34 |
-| Onkopedia NSCLC | 0 | 0 | 0 | 17 | 13 | 0 | 3 | 33 |
-| Onkopedia SCLC | 0 | 0 | 0 | 17 | 7 | 0 | 2 | 26 |
-| Klein et al. 2026 | 0 | 0 | 0 | 1 | 0 | 0 | 14 | 15 |
-| S3-LL Supportive Therapie | 0 | 0 | 0 | 1 | 4 | 0 | 1 | 6 |
-| AG LONKO / Survivorship | 0 | 0 | 0 | 1 | 0 | 0 | 3 | 4 |
-| DKG-Erhebungsbogen Lunge | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
-| S3-LL Tabakentwöhnung | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
-| EORTC QLQ-C30 Scoring Manual | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
-| G-BA KFE-RL | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| Onkopedia Impfungen | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
-| S3-LL Psychoonkologie | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| STIKO 2026 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| Quelle | screening | initialentry | diagnostics | treatment | followup | surveillance | palliative | primarycare | gesamt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S3-LL Lungenkarzinom | 26 | 12 | 0 | 0 | 33 | 18 | 12 | 13 | 114 |
+| G-BA KFE-RL | 40 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 42 |
+| Expert:innen-Erhebung MiHUB | 0 | 0 | 0 | 0 | 9 | 1 | 2 | 38 | 50 |
+| S3-LL Palliativmedizin | 0 | 0 | 0 | 0 | 2 | 2 | 20 | 5 | 29 |
+| LuKrFrühErkV | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 |
+| Onkopedia NSCLC | 0 | 6 | 0 | 0 | 17 | 13 | 0 | 3 | 39 |
+| OCP Lung (AU) | 0 | 0 | 0 | 0 | 4 | 7 | 1 | 22 | 34 |
+| G-BA Tragende Gründe LDCT | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 |
+| Onkopedia SCLC | 0 | 3 | 0 | 0 | 17 | 7 | 0 | 2 | 29 |
+| Klein et al. 2026 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 14 | 15 |
+| QS-Vereinbarung Strahlendiagnostik | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 |
+| EBM-Beschluss LDCT | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11 |
+| DRG/DGP/DGT-Positionspapier LDCT | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 |
+| KBV PraxisInfoSpezial LDCT | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 |
+| S3-LL Supportive Therapie | 0 | 0 | 0 | 0 | 1 | 4 | 0 | 1 | 6 |
+| StrlSchG | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
+| ACR Lung-RADS v2022 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
+| AG LONKO / Survivorship | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 3 | 4 |
+| DKG-Erhebungsbogen Lunge | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
+| S3-LL Tabakentwöhnung | 1 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 3 |
+| BMV-Ä | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| G-BA Tragende Gründe Versicherteninformation LDCT | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| KVBB Musterbericht LDCT | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| MiHUB BPMN Initialer Einstieg | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| NHS England Lung Cancer Screening | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| O’Dowd et al. 2023 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| StrlSchV | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| BGB | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| BKV | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| BfS-Bewertung LDCT | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Blum et al. 2026 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| BÄK Fortbildung LDCT | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| EORTC QLQ-C30 Scoring Manual | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| ESTI-Empfehlungen 2026 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| EU-Ratsempfehlung Krebsfrüherkennung | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| KVBW Berichtsvorlage LDCT | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| MiHUB BPMN Früherkennung | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| MiHUB BPMN Gesamtpfad | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Onkopedia Impfungen | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| S3-LL Psychoonkologie | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| STIKO 2026 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 
 ## Empfehlungsgrade
 
 | Empfehlungsgrad | Quellenangaben | Elemente |
 | --- | --- | --- |
-| ohne | 214 | 94 |
-| EK | 93 | 68 |
-| A | 32 | 20 |
-| B | 15 | 13 |
-| 0 | 5 | 5 |
-| Statement | 2 | 2 |
+| ohne | 466 | 157 |
+| EK | 132 | 96 |
+| A | 41 | 25 |
+| B | 36 | 20 |
+| 0 | 10 | 10 |
+| Statement | 4 | 4 |
 
 ## Evidenzlevel
 
 | Evidenzlevel (Notation der jeweiligen Quelle) | Quellenangaben | Elemente |
 | --- | --- | --- |
-| ohne | 307 | 110 |
-| 2 (oxford-2011) | 9 | 8 |
-| 3 (oxford-2011) | 8 | 7 |
-| 1 (oxford-2011) | 7 | 5 |
+| ohne | 598 | 173 |
+| 2 (oxford-2011) | 34 | 19 |
+| 3 (oxford-2011) | 16 | 11 |
+| 1 (oxford-2011) | 10 | 7 |
 | 3 (sign) | 7 | 7 |
+| 1a (oxford-2009) | 4 | 3 |
 | 4 (sign) | 4 | 3 |
 | 1+ (sign) | 3 | 3 |
-| 1a (oxford-2009) | 3 | 2 |
 | 1- (sign) | 2 | 1 |
 | 4 (oxford-2011) | 2 | 2 |
 | ⊕⊕⊕⊕ (grade) | 2 | 1 |
@@ -170,44 +229,45 @@ Die Evidenzlevel stammen aus verschiedenen Skalen (u. a. Oxford 2009/2011, SIGN,
 
 | Kategorie | Elemente |
 | --- | --- |
-| assessment | 17 |
-| befund | 13 |
-| versorgungsplanung | 10 |
-| prozedur | 9 |
-| bildgebung | 8 |
-| diagnose | 7 |
-| kontakt-visite | 7 |
-| dokument | 5 |
+| befund | 24 |
+| assessment | 22 |
+| versorgungsplanung | 16 |
+| prozedur | 14 |
+| bildgebung | 13 |
+| kontakt-visite | 11 |
+| sozialanamnese | 11 |
+| dokument | 9 |
+| diagnose | 8 |
+| versorgungskontext | 8 |
+| administrativ | 7 |
+| messwert | 7 |
+| mitbetreuung | 7 |
+| laborbefund | 5 |
 | medikation | 5 |
-| mitbetreuung | 5 |
-| versorgungskontext | 5 |
-| administrativ | 4 |
-| laborbefund | 4 |
-| messwert | 4 |
+| prom | 4 |
 | stammdaten | 4 |
-| prom | 3 |
-| sozialanamnese | 2 |
 
 ## Datentypen
 
 | Datentyp | Elemente |
 | --- | --- |
-| CodeableConcept | 41 |
-| dateTime | 17 |
-| integer | 11 |
-| Reference | 10 |
+| CodeableConcept | 72 |
+| dateTime | 24 |
+| Reference | 21 |
+| integer | 12 |
 | code | 10 |
+| Quantity | 9 |
 | boolean | 9 |
-| string | 6 |
+| string | 8 |
 | decimal | 5 |
-| Period | 1 |
-| Quantity | 1 |
-| date | 1 |
+| Period | 3 |
+| date | 2 |
 
 ## Herkunft der Elemente
 
 | provenance.origin.type | Elemente |
 | --- | --- |
+| quellenrecherche | 63 |
 | erstbefuellung-leitlinien | 51 |
 | expert-erhebung | 50 |
 | leitlinien-abgleich | 11 |
@@ -216,4 +276,4 @@ Die Evidenzlevel stammen aus verschiedenen Skalen (u. a. Oxford 2009/2011, SIGN,
 
 | publication_status | Elemente |
 | --- | --- |
-| AuthorDraft | 112 |
+| AuthorDraft | 175 |

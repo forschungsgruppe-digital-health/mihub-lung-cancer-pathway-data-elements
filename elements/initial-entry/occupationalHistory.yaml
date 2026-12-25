@@ -1,0 +1,147 @@
+id: mihub.lung.initialentry.occupationalHistory.v0.1
+uuid: b7cad808-476b-44b4-be7b-e27057bbe48d
+schema_version: '2.1'
+name: occupationalHistory
+label_de: Arbeitsanamnese
+definition_de: Berufliche Tätigkeiten der Person in zeitlicher Folge, jeweils mit Zeitraum, Art der Tätigkeit
+  und Umgang mit Arbeitsstoffen. Die Angaben helfen, eine berufliche Ursache eines Lungenkarzinoms zu
+  erkennen.
+phase: initialentry
+tumor_entity:
+- NSCLC
+- SCLC
+category: sozialanamnese
+datatype: string
+cardinality: 0..1
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  notes: 'Code des Elements: LOINC 11340-7 „History of Occupation Narrative“ für Freitext, 11341-5 „History
+    of Occupation“ ohne Festlegung der Form. Wird je Tätigkeit strukturiert erfasst, kommen LOINC 86188-0
+    „History of Occupation industry“ für die Branche und SNOMED CT 184104002 Patient occupation für den
+    Beruf in Frage.'
+  codings:
+  - system: loinc
+    code: 11340-7
+    display: History of Occupation Narrative
+    role: concept
+  - system: loinc
+    code: 11341-5
+    display: History of Occupation
+    role: concept
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code (LOINC 11340-7 „History of Occupation Narrative“); Observation.valueString
+  notes: FHIR R4 (4.0.1), ohne Profil. Strukturiert je Tätigkeit eine Observation mit effectivePeriod
+    und component (Tätigkeit, Branche, Arbeitsstoffe).
+instruction_de: 'Die Tätigkeiten in zeitlicher Reihenfolge eintragen, je Abschnitt Zeitraum, Bezeichnung,
+  Art der Tätigkeit, Arbeitsstoffe und Bemerkungen; Tab. 9 der S3-Leitlinie zeigt ein Muster. Verbindlichkeit:
+  Leitlinie (Empf. 6.1 bei Verdacht, Empf. 3.1 bei Erkrankten, beide Expertenkonsens); die Tabellenform
+  ist ein Vorschlag im Hintergrundtext.'
+constraints_de: Einzelne krebserzeugende Arbeitsstoffe stehen codiert in occupationalCarcinogenExposure,
+  die aktuelle berufliche Lage in socialSituation.
+care_process:
+  trigger: Anamnese bei der Erstvorstellung mit Verdacht auf Lungenkarzinom
+  frequency:
+    patterns:
+    - once
+    notes: bei der ersten Abklärung
+  responsible_roles:
+  - gp
+  - pulmonologist
+  - physician
+  role_notes: 'Ärzt:in: Arbeitsmedizin, wenn beteiligt'
+  pathway_refs:
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_1p2a6bi
+    label: Anamnese & körperl. Untersuchung durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.2, Empf. 6.1: klinische Evaluation mit Anamnese, Arbeitsanamnese und körperlicher
+      Untersuchung bei vermutetem oder nachgewiesenem Lungenkarzinom (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 112
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 3.7, Empf. 3.1: berufliche Risikofaktoren erfragen, umfassende Arbeitsanamnese bei
+      Erkrankten (starker Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 42
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 3.7 mit Tab. 9 (Hintergrundtext): Muster der tabellarischen Arbeitsanamnese'
+    accessed: '2026-12-25'
+    locator: S. 42
+iso13972_metadata:
+  type: social
+  keywords:
+  - Lungenkarzinom
+  - Arbeitsanamnese
+  - Berufskrankheit
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat occupationalHistory)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Hausärzt:in als erste Rolle; Codes für Branche und Beruf als Teilangaben in die Hinweise
+        verschoben
+    reference: docs/audit-log.md §18; docs/audit-log.md §35
+  verification:
+  - run: 2026-12-04-extraktion-codes
+    scope: value_set.codings
+    result: 4 Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-12-04-extraktion-fundstellen
+    scope: evidence.guideline_references
+    result: 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 3 Fundstellen am Wortlaut geprüft; Definition gekürzt, Datentyp und Kardinalität bestätigt
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: 'Sensible Angabe (Arbeitgeber, mögliche Grundlage eines Berufskrankheiten-Verfahrens): Einwilligung
+    oder Rechtsgrundlage klären und festlegen, wer die Angabe lesen und erhalten darf.'
+- id: I2
+  type: clinical
+  status: open
+  text: Stellt die Hausarztpraxis nur eine Kurzfrage nach Schadstoffen, oder erhebt sie schon die tabellarische
+    Arbeitsanamnese?
+- id: I3
+  type: modelling
+  status: open
+  text: Freitext oder Liste von Tätigkeiten mit den Spalten aus Tab. 9? Für eine Liste reicht der Datentyp
+    string nicht.
+- id: I4
+  type: terminology
+  status: open
+  text: Eine Berufsklassifikation (zum Beispiel KldB 2010) ist nicht geprüft.
+related_elements:
+- relation: hasPart
+  target: mihub.lung.initialentry.occupationalCarcinogenExposure.v0.1
+- relation: isPartOf
+  target: mihub.lung.initialentry.initialClinicalEvaluation.v0.1

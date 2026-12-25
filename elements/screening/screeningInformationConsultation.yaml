@@ -1,0 +1,213 @@
+id: mihub.lung.screening.screeningInformationConsultation.v0.1
+uuid: 535b35ce-df81-5cc5-8bdd-b0e39eaf6d1f
+schema_version: '2.1'
+name: screeningInformationConsultation
+label_de: Informationsgespräch (Erstberatung)
+definition_de: Zeitpunkt des mündlichen Informationsgesprächs vor der Lungenkrebs-Früherkennung. Darin
+  bespricht die berichterstellende Ärzt:in mit der Person Nutzen, Grenzen und Risiken der Untersuchung.
+phase: screening
+category: kontakt-visite
+datatype: dateTime
+cardinality: 1..*
+cardinality_context: per-episode
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '225328009'
+    display: Pre-screening counseling
+    role: concept
+  - system: snomed-ct
+    code: '410306009'
+    display: Screening education, guidance, and counseling
+    role: concept
+  notes: 'Element-Code ist SNOMED CT 225328009 Pre-screening counseling; 410306009 Screening education,
+    guidance, and counseling ist breiter und nur Rückfallcode. Kontaktform (Merkmal, kein Wert des Elements):
+    SNOMED CT 1269515004 Face to face consultation with patient, 719410009 Consultation via video conference,
+    386472008 Telephone consultation. Die Gebührenordnungsposition 01876 ist kein Code des Elements. Codes
+    geprüft an tx.fhir.org und tx.fhir.de, Stand 2026-12-25.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: 'de.medizininformatikinitiative.kerndatensatz.base#2026.0.1, stabil. Hauptziel: performed[x]
+    ist Pflicht (Zeitpunkt oder Zeitraum), code mit SNOMED CT 225328009 Pre-screening counseling, performer
+    = Ärzt:in.'
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Encounter
+  resource: Encounter
+  path: Encounter.period
+  notes: 'kbv.basis#1.9.0, stabil (KBV-Basisprofil, kein MIO). Für den vertragsärztlichen Kontakt: Beginn
+    und Ende des Gesprächs, Fachgruppe über serviceType.'
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Procedure
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: kbv.basis#1.9.0, stabil (KBV-Basisprofil, kein MIO). Prozedur-Variante für das Praxissystem mit
+    Zeitpunkt oder Zeitraum.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: de.gematik.isik#6.0.0, stabil. Abbildung wie im MII-Profil; nachrangig, weil ISiK auf Krankenhaussysteme
+    zielt.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-fall/StructureDefinition/KontaktGesundheitseinrichtung
+  resource: Encounter
+  path: Encounter.period
+  notes: de.medizininformatikinitiative.kerndatensatz.base#2026.0.1, stabil. Nachrangig, weil das Profil
+    auf Einrichtungskontakte ausgelegt ist.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: hl7.fhir.uv.ips#2.0.1, stabil; internationales Muster, performed[x] und code sind Pflicht.
+- standard: openehr-archetype
+  profile_or_url: https://ckm.openehr.org/ckm/archetypes/1013.1.1395
+  resource: openEHR-EHR-ACTION.health_education.v1
+  path: ACTION.time; /description[at0001]/items[at0002] (Thema); items[at0004] (Methode)
+  notes: openEHR CKM, Revision 1.1.3, veröffentlicht, nicht FHIR. Durchgeführte Gesundheitsinformation
+    mit Thema, Zeitpunkt und Kontaktform.
+instruction_de: 'Verbindlichkeit: Pflicht. Die Untersuchung ist nur zulässig, wenn die Person vorher mündlich
+  und in Textform informiert wurde (LuKrFrühErkV § 2 Abs. 1 S. 1 Nr. 4, KFE-RL § 40 S. 1).
+
+
+  Inhalte: Nutzen, falsch-positive und falsch-negative Ergebnisse, Abklärung auffälliger Befunde mit ihren
+  Risiken, Überdiagnose und Übertherapie.
+
+
+  Merkmale neben dem Zeitpunkt: informierende Ärzt:in, Dauer und Kontaktform (persönlich, Video, Telefon).
+  Die übergebene Versicherteninformation steht in patientInformationLeafletProvided, die Information zur
+  Tabakentwöhnung in tobaccoCessationOfferScreening. Die Ärzt:in bestätigt die Information im Bericht
+  (KFE-RL § 40 S. 3; eligibilityReport).
+
+
+  Die Aufklärung durch die Radiologie vor der CT ist ein eigener Schritt (ldctInformedConsent). Der EBM
+  vergütet die Erstberatung einmal je versicherte Person; das begrenzt nur die Abrechnung, nicht weitere
+  Gespräche.'
+care_process:
+  trigger: vor der ersten Niedrigdosis-CT der Früherkennung, bevor der Bericht ausgestellt wird; erneut
+    bei Bedarf
+  frequency:
+    patterns:
+    - once
+    - per-encounter-if-indicated
+  responsible_roles:
+  - reporting-physician
+  role_notes: Nach LuKrFrühErkV § 6 Abs. 3 aus Innerer Medizin, Allgemeinmedizin oder Arbeitsmedizin;
+    die Arbeitsmedizin kann die Leistung nach dem EBM nicht abrechnen.
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0e82ewp
+    label: Aufklärungsgespräch (§2 Abs.1 Nr.4)
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 2 Abs. 1 S. 1 Nr. 4 Buchst. a bis d
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    section: § 40 S. 1 und S. 3
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 27; docs/screening/quellen.json#Q02
+  - source: gba-trg-ldct-2025-06
+    section: zu § 39 Nr. 2 und § 40
+    accessed: '2026-12-25'
+    locator: S. 18; docs/screening/quellen.json#Q03
+  - source: ebm-eba-87-2026-03
+    section: GOP 01876
+    accessed: '2026-12-25'
+    locator: S. 4; docs/screening/quellen.json#Q06
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 14 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Information,
+      Entscheidung und Entwöhnung; zusammengeführt aus den Rohkandidaten informationProvidedConfirmation
+      und screeningCounsellingConsultation
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 14)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Datentyp von Text auf dateTime geändert, Einheit entfernt; Definition ohne den nicht belegten
+        Zusatz zur gemeinsamen Entscheidungsfindung
+    - date: '2026-12-25'
+      change: Kardinalität 1..* je Teilnahme statt 1..1, weil der EBM nur die Abrechnung begrenzt; KFE-RL
+        § 40 als Quelle ergänzt
+    - date: '2026-12-25'
+      change: Kontaktform als Merkmal beschrieben, Zuordnung zum ACR-Register gestrichen, Mapping-Hinweise
+        gekürzt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quellen und Zuschnitt in der Gegenprüfung nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 7 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 8 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 4 Fundstellen am Wortlaut geprüft; Definition, Datentyp und Kardinalität angepasst; 2 Codes
+      an zwei öffentlichen Servern bestätigt
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Muss das Informationsgespräch vor jeder Untersuchungsrunde wiederholt werden? Verordnung und Richtlinie
+    lassen das offen; der EBM vergütet es nur einmal.
+- id: I2
+  type: clinical
+  status: open
+  text: Reicht ein Gespräch per Video oder Telefon? Die Verordnung verlangt nur ein mündliches Gespräch,
+    und der EBM regelt für die Erstberatung keine Fernform.
+- id: I3
+  type: clinical
+  status: open
+  text: Welche Arztgruppen führen das Gespräch im Projekt? Arbeitsmediziner:innen dürfen es nach der Verordnung,
+    können es aber nicht nach dem EBM abrechnen.
+- id: I4
+  type: clinical
+  status: open
+  text: 'Wie genau soll dokumentiert werden: nur der Zeitpunkt oder jeder Pflichtinhalt einzeln? Kein
+    geprüftes Profil bildet die Pflichtinhalte einzeln ab.'
+- id: I5
+  type: terminology
+  status: open
+  text: SNOMED CT und LOINC haben keinen eigenen Code für ein Beratungsgespräch zur Lungenkrebs-Früherkennung.
+    Der gewählte Code gilt für jede Früherkennung.
+related_elements:
+- relation: hasPart
+  target: mihub.lung.screening.patientInformationLeafletProvided.v0.1

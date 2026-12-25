@@ -1,0 +1,223 @@
+id: mihub.lung.screening.priorScreeningImagesAvailability.v0.1
+uuid: 7362dc22-a241-567a-a5e4-860e63f5696a
+schema_version: '2.1'
+name: priorScreeningImagesAvailability
+label_de: Vorliegen von Voraufnahmen
+definition_de: Angabe, ob vor einer Niedrigdosis-CT die Aufnahmen und Befunde der letzten oder, soweit
+  vorhanden, der letzten beiden Früherkennungsuntersuchungen vorliegen oder ob begründet darauf verzichtet
+  wurde.
+phase: screening
+category: bildgebung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Fünf lokale Werte als Platzhalter. Für das Vorliegen von Voraufnahmen gibt es in SNOMED CT,
+    LOINC und den geprüften Profilen keinen Wertebereich. Die beiden Verzichtswerte entsprechen den Ausnahmen
+    der Verordnung; angefordert ist ein Zwischenstand ohne Grundlage in einer Norm. Mögliche Mapping-Ziele,
+    nicht in der Codeliste: SNOMED CT 385432009 Not applicable und 385644000 Requested. Stand der Terminologien:
+    SNOMED CT International 20260701, LOINC 2.83.'
+  codings:
+  - system: local-no-standard-binding
+    code: vorliegend
+    display: Voraufnahmen und Vorbefunde liegen vor
+    role: value
+  - system: local-no-standard-binding
+    code: nicht-zutreffend
+    display: Nicht zutreffend, keine frühere Früherkennungsuntersuchung
+    role: value
+  - system: local-no-standard-binding
+    code: angefordert
+    display: Angefordert, noch nicht eingetroffen
+    role: value
+  - system: local-no-standard-binding
+    code: verzicht-nicht-moeglich
+    display: Verzicht, Beschaffung nicht möglich
+    role: value
+  - system: local-no-standard-binding
+    code: verzicht-unverhaeltnismaessig
+    display: Verzicht, Aufwand unverhältnismäßig
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
+  resource: ImagingStudy
+  path: ImagingStudy.started
+  notes: Bildgebung 2026.0.0, stabil. Nur Ziel des Verweises auf die Voraufnahme, kein Feld für den Status.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
+  resource: DiagnosticReport
+  path: DiagnosticReport.imagingStudy
+  notes: Bildgebung 2026.0.0, stabil. Nur Ziel des Verweises auf den Vorbefund. Ein Feld für den Vergleich
+    mit Voraufnahmen oder den Status fehlt.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/CompositionEuImaging
+  resource: Composition
+  path: Composition.section:comparison; Composition.section:comparison.emptyReason
+  notes: EU Imaging 1.0.0-ballot, Entwurf. Einziges gefundenes Profil mit eigenem Abschnitt für Voruntersuchungen,
+    Code LOINC 18834-2 (Radiology Comparison study (narrative)). Über emptyReason lassen sich nicht zutreffend
+    und nicht möglich näherungsweise abbilden; die übrigen Werte bleiben lokal.
+- standard: dicom-sr
+  profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_CID_7001.html
+  resource: TID 2000 Basic Diagnostic Imaging Report
+  path: Abschnitte mit LOINC 55114-3 (Prior imaging procedure descriptions Document) und LOINC 18834-2
+    (Radiology Comparison study (narrative))
+  notes: DICOM PS3.16, nicht FHIR. Voruntersuchung und Vorbefund als eigene Abschnitte des Befunds; ein
+    Code für Vorliegen oder Verzicht fehlt.
+- standard: openehr-archetype
+  profile_or_url: https://ckm.openehr.org/ckm/archetypes/1013.1.1494
+  resource: openEHR-EHR-OBSERVATION.imaging_exam_result.v1
+  path: at0093 Comparison study details; at0056 Comparison findings; at0067 Comparison series details
+  notes: Veröffentlichter Archetyp, nicht FHIR. Betrifft den Verweis auf die Voruntersuchung und den Vergleich,
+    nicht den Status.
+- standard: other
+  profile_or_url: https://www.acr.org/-/media/ACR/Files/RADS/Lung-RADS/Lung-RADS-2022.pdf
+  resource: ACR Lung-RADS v2022
+  path: Kategorie 0, Note 9
+  notes: 'Nicht FHIR, nur Querbezug: Eine noch gesuchte Voraufnahme kann dort zur vorläufigen Kategorie
+    0 führen. Die Kategorie selbst steht in lungRadsCategory.'
+instruction_de: Pflicht ist das Vorliegen der Voraufnahmen und Vorbefunde vor der Niedrigdosis-CT (LuKrFrühErkV
+  § 4 Abs. 2 S. 1; KFE-RL § 41 Abs. 1 S. 2). Verzichtet werden darf nur im Einzelfall, wenn die Beschaffung
+  nicht möglich ist oder unverhältnismäßigen Aufwand erfordert (§ 4 Abs. 2 S. 2). Eine Dokumentation von
+  Status oder Verzicht ist nicht ausdrücklich vorgeschrieben, aber nötig, um die Einhaltung zu belegen.
+  Gab es bisher nur eine Früherkennungsuntersuchung, genügt diese; sonst zählen die letzten beiden. Merkmal
+  bei Verzicht ist der Grund in Worten; als Beispiele nennen die Tragenden Gründe abgelaufene Aufbewahrungsfristen,
+  eine fehlende Schweigepflichtentbindung, eine Untersuchung im Ausland oder eine geschlossene Praxis.
+  Der Verweis auf die Voruntersuchung selbst ist nicht Teil dieses Werts.
+constraints_de: Ein Wert je Niedrigdosis-CT. Bei einer Erstuntersuchung gilt nicht-zutreffend. Vorliegend
+  gilt nur, wenn Aufnahmen und Befunde aller verlangten Voruntersuchungen da sind; fehlt eine, gilt angefordert
+  oder der passende Verzichtswert.
+care_process:
+  trigger: Prüfung vor jeder Niedrigdosis-CT zur Früherkennung
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - first-reader
+  - radiation-protection-responsible
+  role_notes: Die Strahlenschutzverantwortlichen sorgen dafür, dass die Voraufnahmen und Vorbefunde vorliegen.
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0l9ecr6
+    label: Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2)
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 4 Abs. 2 S. 1 Nr. 1 und 2, S. 2 (Vorliegen und Verzicht im Einzelfall)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    section: § 41 Abs. 1 S. 2–3
+    accessed: '2026-12-25'
+    locator: S. 27; docs/screening/quellen.json#Q02
+  - source: qs-v-strahlendiagnostik-2026-04
+    section: § 13e Abs. 2
+    accessed: '2026-12-25'
+    locator: S. 14; docs/screening/quellen.json#Q07
+  - source: gba-trg-ldct-2025-06
+    section: zu § 41 (Beispiele für Verzichtsgründe)
+    accessed: '2026-12-25'
+    locator: S. 18; docs/screening/quellen.json#Q03
+  - source: ebm-eba-87-2026-03
+    section: GOP 01871 und 01872 (Prüfung auf Vorbefunde als Leistungsinhalt)
+    accessed: '2026-12-25'
+    locator: S. 2–4; docs/screening/quellen.json#Q06
+  - source: acr-lung-rads-2022
+    section: Note 9
+    accessed: '2026-10-14'
+    locator: docs/screening/quellen.json#Q20
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Voraufnahmen
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 22 der Quellenrecherche zur Früherkennung (Gruppe Radiologie vor der LDCT)
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 22)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Kardinalität auf 0..* geändert (ein Wert je Untersuchung); Paragrafenangabe aus der Bezeichnung
+        und Verweis auf die Voruntersuchung aus der Definition genommen
+    - date: '2026-12-25'
+      change: Pflichtstellen aus Verordnung, Richtlinie und QS-Vereinbarung ergänzt; übernommenen ACR-Text
+        aus dem Mapping entfernt
+    - date: '2026-12-25'
+      change: SNOMED-CT-Codes 385432009 und 385644000 aus der Codeliste in die Hinweise verschoben
+    - date: '2026-12-25'
+      change: Regel ergänzt, wann „vorliegend“ gilt, wenn nur eine von zwei Voruntersuchungen da ist
+    - date: '2026-12-25'
+      change: Abhängigkeiten von lastQualifyingChestCtDate und resultTransmissionConsentReferrer entfernt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 7 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 6 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Pflicht und Verzichtsgründe am Wortlaut von Verordnung, Richtlinie, QS-Vereinbarung, EBM und
+      Tragenden Gründen bestätigt; ACR-Fundstelle nicht geprüft.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Soll der Wert angefordert bleiben? Er beschreibt nur einen Zwischenstand und hat keine Grundlage
+    in einer Norm.
+- id: I2
+  type: clinical
+  status: open
+  text: Sollen die Verzichtsgründe als feinere Werteliste erfasst werden, etwa nach den Beispielen der
+    Tragenden Gründe?
+- id: I3
+  type: privacy
+  status: open
+  text: Voraufnahmen liegen oft in anderen Einrichtungen. Zu klären ist, welche Einwilligung oder Schweigepflichtentbindung
+    für ihre Anforderung nötig ist und wo sie dokumentiert wird.
+- id: I4
+  type: modelling
+  status: open
+  text: Der Verweis auf die Voruntersuchung und den Vorbefund ist getrennt zu modellieren, z. B. als eigenes
+    Element vom Typ Reference.
+- id: I5
+  type: terminology
+  status: open
+  text: Für den Status gibt es keinen Standardcode. Zu entscheiden ist, ob ein lokales CodeSystem veröffentlicht
+    oder ein deutsches ValueSet vorgeschlagen wird.
+- id: I6
+  type: source
+  status: open
+  text: Die Fundstelle ACR Lung-RADS v2022, Note 9, konnte nicht am Wortlaut geprüft werden. Sie stützt
+    nur den Querbezug zur Kategorie 0, nicht die Pflicht.

@@ -1,0 +1,245 @@
+id: mihub.lung.screening.workupOutcome.v0.1
+uuid: 9f62aa31-875c-52b0-ac3f-8f0fc1ff3172
+schema_version: '2.1'
+name: workupOutcome
+label_de: Ergebnis der Abklärung eines abklärungsbedürftigen Befunds
+definition_de: 'Endgültiges Ergebnis der Abklärung eines abklärungsbedürftigen Befunds der Früherkennung:
+  Lungenkrebs gesichert, anderer bösartiger Tumor, kein Nachweis eines bösartigen Tumors, nicht abschließend
+  geklärt oder Abklärung nicht erfolgt.'
+phase: screening
+category: diagnose
+datatype: CodeableConcept
+cardinality: 0..1
+cardinality_context: per-event
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '93880001'
+    display: Primary malignant neoplasm of lung
+    role: value
+  - system: snomed-ct
+    code: '363346000'
+    display: Malignant neoplastic disease
+    role: value
+  - system: snomed-ct
+    code: '110396000'
+    display: No evidence of malignant neoplasm
+    role: value
+  - system: snomed-ct
+    code: '442754001'
+    display: Inconclusive evaluation finding
+    role: value
+  - system: snomed-ct
+    code: '385660001'
+    display: Not done
+    role: value
+  notes: 'Zuordnung: Lungenkrebs gesichert = 93880001 (wie cancerDiagnosis); anderer bösartiger Tumor
+    = 363346000; kein Nachweis eines bösartigen Tumors = 110396000; nicht abschließend geklärt = 442754001;
+    Abklärung nicht erfolgt = 385660001. 363346000 schließt Lungenkrebs begrifflich ein und ist hier nur
+    zu verwenden, wenn 93880001 nicht zutrifft. 385660001 ist ein Zusatzwert und kein Befund. Die beiden
+    letzten Werte sind eine Festlegung des Projekts. Einen Code für das Element selbst gibt es weder in
+    SNOMED CT noch in LOINC. Stand der Codes: SNOMED CT International 20260701.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-diagnose-primaertumor
+  resource: Condition
+  path: Condition.code; Condition.verificationStatus; Condition.extension:Feststellungsdatum; Condition.recordedDate;
+    Condition.evidence.detail
+  notes: MII Onkologie 2026.0.3, stabil. Folgeressource bei gesichertem Lungenkrebs (cancerDiagnosis),
+    kein Ersatz für dieses Element. Die Diagnosesicherung zeigt, ob invasiv abgeklärt wurde.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
+  resource: Condition
+  path: Condition.code; Condition.verificationStatus; Condition.recordedDate; Condition.evidence.detail
+  notes: MII Basismodul 2026.0.1, stabil. Für einen anderen bösartigen Tumor oder einen gutartigen Befund
+    mit eigener Diagnose.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-diagnostic-conclusion-grouper
+  resource: Observation
+  path: Observation.code; Observation.value[x]; Observation.hasMember; Observation.derivedFrom; Observation.effective[x]
+  notes: MII Pathologie 2026.0.2, stabil. Liefert die Abschlussdiagnose der Pathologie; workupOutcome
+    verweist über derivedFrom darauf.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKDiagnose
+  resource: Condition
+  path: Condition.code; Condition.verificationStatus; Condition.recordedDate
+  notes: de.gematik.isik 6.0.0, stabil. Diagnose im Krankenhaus bei gesichertem Tumor.
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Condition_Diagnosis
+  resource: Condition
+  path: Condition.code; Condition.verificationStatus
+  notes: kbv.basis 1.9.0, stabil. Ambulantes Basisprofil, z. B. für die Rückmeldung an die Praxis.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.value[x]; Observation.effective[x]; Observation.focus; Observation.derivedFrom;
+    Observation.partOf; Observation.dataAbsentReason
+  notes: FHIR R4 (4.0.1), stabil; führendes Ziel, weil das Element eine Ergebniskategorie und keine Diagnose
+    ist. focus = abklärungsbedürftiger Befund, partOf = invasiveWorkupProcedure. Nicht erfolgt lässt sich
+    auch über dataAbsentReason abbilden.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-primary-cancer-condition
+  resource: Condition
+  path: Condition.code; Condition.verificationStatus; Condition.extension:assertedDate; Condition.bodySite
+  notes: hl7.fhir.us.mcode 4.0.0, stabil. Nur internationales Muster für gesicherten Lungenkrebs.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips
+  resource: Condition
+  path: Condition.code; Condition.verificationStatus; Condition.onset[x]
+  notes: hl7.fhir.uv.ips 2.0.1, stabil. Internationales Muster für die Patientenkurzakte.
+- standard: other
+  profile_or_url: https://nrdrsupport.acr.org/support/solutions/articles/11000041247
+  resource: ACR LCSR & IPN Data Dictionary (28.05.2026), Formular Follow-Up / Lung Cancer Incidence
+  path: Felder 160 und 163 bis 165
+  notes: US-Register, kein FHIR. Ähnliche, feinere Werteliste, aber je Eingriff statt je Befund; einen
+    Wert für nicht erfolgte Abklärung gibt es dort nicht.
+instruction_de: 'Je abklärungsbedürftigem Befund höchstens ein Eintrag, sobald die Abklärung abgeschlossen
+  ist oder feststeht, dass sie nicht erfolgt. Merkmal: Datum der abschließenden Beurteilung. Verbindlichkeit:
+  freiwillig. Verordnung und Richtlinie verlangen heute nur Zählwerte zu den Befunden; Krebsdiagnosen
+  sind erst für das Monitoring vorgesehen, das der G-BA bis Ende 2028 vorbereiten will. Mit dem Element
+  lassen sich zwei Kennzahlen der S3-Leitlinie berechnen (Kap. 5.1.5.3): PPV1 ist der Anteil gesicherter
+  Lungenkrebsfälle an allen positiven Früherkennungsbefunden, PPV2 der Anteil an allen invasiv abgeklärten
+  Befunden.'
+constraints_de: Histologie, Stadium und Diagnose nicht hier wiederholen, sondern in tumorHistology, tnmStage
+  und cancerDiagnosis erfassen. Ob invasiv abgeklärt wurde, zeigt invasiveWorkupProcedure.
+care_process:
+  trigger: Abschluss der Abklärung eines abklärungsbedürftigen Befunds
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - pulmonologist
+  role_notes: 'Zuständig ist die spezialisierte Einrichtung, die den Befund abklärt (KFE-RL § 43 Abs.
+    4: zugelassenes Krankenhaus, das nach der Mindestmengenregelung Lungenkarzinome thoraxchirurgisch
+    behandeln darf). Ob und wie sie das Ergebnis an die Praxis der Früherkennung zurückmeldet, ist nicht
+    geregelt.'
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    section: § 46 Abs. 2
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 30; docs/screening/quellen.json#Q02
+  - source: gba-trg-ldct-2025-06
+    section: zu § 46 Abs. 2
+    accessed: '2026-12-25'
+    locator: S. 27–28; docs/screening/quellen.json#Q03
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.13
+    recommendation_grade: EK
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    accessed: '2026-12-25'
+    locator: S. 80; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Kap. 5.1.5.3
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    accessed: '2026-12-25'
+    locator: S. 105–108; docs/screening/quellen.json#Q12
+  - source: eu-council-2022-c-473-01
+    section: Empfehlung 12
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q27
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 53 der Quellenrecherche zur Lungenkrebsfrüherkennung; Herleitung und Quellen
+      im Dossier
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 53)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Kardinalität 0..1 je abklärungsbedürftigem Befund statt 1..*; als freiwillig gekennzeichnet
+    - date: '2026-12-25'
+      change: KFE-RL § 46 Abs. 2, Tragende Gründe und S3 Empf. 5.13 ergänzt; Bezug auf LuKrFrühErkV §
+        7 entfernt
+    - date: '2026-12-25'
+      change: Regel zur Abgrenzung von Lungenkrebs und anderem bösartigen Tumor ergänzt, PPV1 und PPV2
+        in eigenen Worten erklärt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quelle sowie Dublette und Abgrenzung geprüft, nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 5 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 9 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 2/2 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Alle 5 Fundstellen geprüft, die Ratsempfehlung in der englischen Fassung bei EUR-Lex; heute
+      besteht keine Pflicht
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: Gesundheitsdaten aus der Krankenbehandlung. Ob und mit welcher Einwilligung sie von der abklärenden
+    Einrichtung an die Praxis der Früherkennung zurückgemeldet werden dürfen, ist ungeklärt; vorher ist
+    eine Datenschutz-Folgenabschätzung nötig.
+- id: I2
+  type: scope
+  status: open
+  text: Im BPMN-Modell fehlt der Weg, auf dem die spezialisierte Einrichtung das Ergebnis zurückmeldet.
+    Zu klären ist, wer das Element ausfüllt und wann.
+- id: I3
+  type: clinical
+  status: open
+  text: Ab wann gilt ein Befund ohne Gewebeentnahme als nicht bösartig, und nach welcher Zeit als Abklärung
+    nicht erfolgt?
+- id: I4
+  type: clinical
+  status: open
+  text: Beziehen sich PPV1 und PPV2 auf Personen, Untersuchungen oder Befunde? Die Leitlinie nennt die
+    Kennzahlen, legt die Zähleinheit aber nicht fest.
+- id: I5
+  type: terminology
+  status: open
+  text: Der Code für das Element (Observation.code) ist lokal festzulegen.
+- id: I6
+  type: mapping
+  status: open
+  text: Kein geprüftes Profil bildet das Ergebnis der Abklärung als eigene Kategorie ab; Diagnoseprofile
+    kennen keine Werte für ungeklärt oder nicht erfolgt. Die Angaben zum US-Register (ACR LCSR) wurden
+    am 25.12.2026 nicht erneut geprüft.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.primarycare.cancerDiagnosis.v0.1
+- relation: dependsOn
+  target: mihub.lung.primarycare.tumorHistology.v0.1
+- relation: dependsOn
+  target: mihub.lung.primarycare.tnmStage.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.invasiveWorkupProcedure.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.screeningResultCategory.v0.1

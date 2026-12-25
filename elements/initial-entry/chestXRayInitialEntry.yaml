@@ -1,0 +1,160 @@
+id: mihub.lung.initialentry.chestXRayInitialEntry.v0.1
+uuid: bbd73c78-083c-488b-96ce-051360b2866f
+schema_version: '2.1'
+name: chestXRayInitialEntry
+label_de: Röntgen-Thorax in zwei Ebenen bei erstem Verdacht
+definition_de: Datum der Röntgenaufnahme des Thorax in zwei Ebenen, die bei erstem Verdacht auf Lungenkarzinom
+  als erstes bildgebendes Verfahren gemacht wird.
+phase: initialentry
+tumor_entity:
+- NSCLC
+- SCLC
+category: bildgebung
+datatype: dateTime
+cardinality: 0..1
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Röntgen Thorax in zwei Ebenen (posterior-anterior und seitlich): SNOMED 1290963007, allgemein
+    399208008; LOINC 42272-5 „XR Chest PA and Lateral“ bzw. 36643-5 „XR Chest 2 Views“ (zwei Ebenen).'
+  codings:
+  - system: snomed-ct
+    code: '1290963007'
+    display: Plain X-ray of chest, combined posteroanterior and lateral
+    role: concept
+  - system: snomed-ct
+    code: '399208008'
+    display: Plain X-ray of chest
+    role: concept
+  - system: loinc
+    code: 42272-5
+    display: XR Chest PA and Lateral
+    role: concept
+  - system: loinc
+    code: 36643-5
+    display: XR Chest 2 Views
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (coding:sct 1290963007); Procedure.performedDateTime
+  notes: MII KDS Basismodule 2026.0.1. Röntgenaufnahmen haben keinen OPS-Kode, deshalb nur mit SNOMED
+    CT.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ImagingStudy
+  resource: ImagingStudy
+  path: ImagingStudy.started (Datum); ImagingStudy.modality; ImagingStudy.procedureCode
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: 'Das Datum der Aufnahme eintragen. Entfällt das Röntgen, weil gleich eine CT gemacht wird,
+  bleibt das Element leer. Verbindlichkeit: Leitlinie, Kann-Empfehlung (Empf. 6.3, Grad 0).'
+constraints_de: Nur die Aufnahme bei erstem Verdacht. Das Ergebnis steht in initialChestImagingFinding,
+  der Bericht in diagnosticReportDocument, Röntgen in der Nachsorge in chestXRayFollowUp.
+care_process:
+  trigger: erster Verdacht auf Lungenkarzinom, meist nach Überweisung durch die Hausarztpraxis
+  frequency:
+    patterns:
+    - once
+    notes: bei der ersten Abklärung
+  responsible_roles:
+  - radiologist
+  - gp
+  role_notes: Radiologie führt die Aufnahme durch, die Hausarztpraxis veranlasst sie.
+  pathway_refs:
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_0wyhje1
+    label: Röntgen-Thorax veranlassen
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_1sb446l
+    label: Röntgen Thorax durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.1, Empf. 6.3: Röntgen in zwei Ebenen als mögliches erstes Verfahren (starker Konsens,
+      geprüft 2026)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 117
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.1 (Hintergrundtext): Aussagekraft und Grenzen der Röntgenaufnahme'
+    accessed: '2026-12-25'
+    locator: S. 117–118
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.2 (Hintergrundtext): Röntgen als Teil der Basisdiagnostik'
+    accessed: '2026-12-25'
+    locator: S. 112
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 5.2.1 Erstdiagnose, Tab. 2, Stufe 1 (ohne Empfehlungsgrad): Röntgen in zwei Ebenen
+      bei Tumorverdacht'
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    accessed: '2026-12-25'
+    locator: Druckfassung S. 11
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Röntgen Thorax
+  - Bildgebung
+  - Erstvorstellung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat chestXRayAtDiagnosis)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Umbenannt, früherer Name chestXRayAtDiagnosis; Definition und Kontext auf den ersten Verdacht
+        umgeschrieben, Ergebnis steht in initialChestImagingFinding
+    - date: '2026-12-25'
+      change: Hausärzt:in als veranlassende Rolle, Hintergrundtexte der S3-Leitlinie und Onkopedia SCLC
+        als Fundstellen ergänzt
+    reference: docs/audit-log.md §18; docs/audit-log.md §35
+  verification:
+  - run: 2026-12-04-extraktion-codes
+    scope: value_set.codings
+    result: 4 Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-12-04-extraktion-fundstellen
+    scope: evidence.guideline_references
+    result: 1 Fundstelle geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 4 Fundstellen am Wortlaut geprüft; Definition neu gefasst, Datentyp und Kardinalität bestätigt
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Wie oft wird das Röntgen übersprungen und gleich eine CT gemacht? Davon hängt ab, wie oft das
+    Element leer bleibt.
+- id: I2
+  type: clinical
+  status: open
+  text: Zählt eine Röntgenaufnahme, die aus anderem Grund gemacht wurde und den Verdacht erst ausgelöst
+    hat, hier als erste Aufnahme?
+- id: I3
+  type: mapping
+  status: open
+  text: Für das Datum ist ImagingStudy oder Procedure möglich. Eine Festlegung für alle Bildgebungs-Elemente
+    steht aus.
+related_elements: []

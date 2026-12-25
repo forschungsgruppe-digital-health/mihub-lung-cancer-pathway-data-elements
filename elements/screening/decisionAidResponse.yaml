@@ -1,0 +1,185 @@
+id: mihub.lung.screening.decisionAidResponse.v0.1
+uuid: 9db5e8f4-32b4-53cc-b090-74507aac8d8f
+schema_version: '2.1'
+name: decisionAidResponse
+label_de: Entscheidungshilfe der Versicherteninformation (Antworten)
+definition_de: Freiwillige Antworten der Person in der Entscheidungshilfe der Versicherteninformation.
+  Sie hält darin fest, welche Option für sie infrage kommt, was dafür und dagegen spricht, wie weit ihre
+  Entscheidung ist und welche Fragen sie noch hat.
+phase: screening
+category: versorgungsplanung
+datatype: Reference
+cardinality: 0..*
+cardinality_context: per-episode
+reference_targets:
+- QuestionnaireResponse
+value_set:
+  binding_strength: example
+  concept_binding_strength: example
+  standard_binding_status: no-standard-found
+  codings:
+  - system: local-no-standard-binding
+    code: preferred-option
+    display: infrage kommende Option
+    role: concept
+  - system: local-no-standard-binding
+    code: reasons-for
+    display: Gründe dafür (je Option)
+    role: concept
+  - system: local-no-standard-binding
+    code: reasons-against
+    display: Gründe dagegen (je Option)
+    role: concept
+  - system: local-no-standard-binding
+    code: decision-stage
+    display: Stand der Entscheidung (Skala 0 bis 10)
+    role: concept
+  - system: local-no-standard-binding
+    code: own-questions
+    display: eigene Fragen für das Gespräch
+    role: concept
+  - system: local-no-standard-binding
+    code: no-screening
+    display: keine Früherkennung
+    role: value
+  - system: local-no-standard-binding
+    code: ldct-screening
+    display: Früherkennung mit Niedrigdosis-CT
+    role: value
+  notes: Für diese Entscheidungshilfe gibt es in LOINC und SNOMED CT weder ein Instrument noch passende
+    Einzelfragen; alle Codes sind lokale Platzhalter. Die ersten fünf Codes bezeichnen die Fragen, die
+    letzten beiden sind die Antworten zur infrage kommenden Option. Der Stand der Entscheidung ist eine
+    ganze Zahl von 0 bis 10 ohne Einheit, Gründe und Fragen sind Freitext. Für die Ablage als Dokument
+    kommt KDL AM170103 nur als Näherung infrage.
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-questionnaire-response
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.item.answer.value[x]
+  notes: de.medizininformatikinitiative.kerndatensatz.pros#2026.7.0, stabil. Hauptziel für die Selbsteingabe;
+    braucht einen eigenen Questionnaire. Das Modul ist für validierte Instrumente gedacht, die Entscheidungshilfe
+    ist keines.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKFormularDaten
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.item
+  notes: de.gematik.isik#6.0.0, stabil. Formularmodul für Krankenhäuser; Formular und Zeitpunkt sind Pflicht.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.item.answer.value[x]
+  notes: hl7.fhir.r4.core#4.0.1, stabil. Rückfallziel ohne Fachprofil, z. B. für ein Patientenportal.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.item.answer.value[x]
+  notes: hl7.fhir.us.core#9.0.0, stabil; nur internationales Muster.
+instruction_de: 'Verbindlichkeit: freiwillig. Der Abschnitt ist ein Arbeitsblatt für die Person; Verordnung
+  und Richtlinie verlangen weder Dokumentation noch Weitergabe.
+
+
+  Erfasst werden je Option (keine Früherkennung, Früherkennung mit Niedrigdosis-CT) die eigenen Gründe
+  dafür und dagegen, der Stand der Entscheidung von 0 (unentschieden) bis 10 (entschieden) und eigene
+  Fragen. Vorschlag des Projekts: Die Antworten bleiben privat, solange die Person sie nicht selbst an
+  die Praxis weitergibt. Die getroffene Entscheidung steht in participationDecision.'
+care_process:
+  trigger: freiwillig, vor oder nach dem Informationsgespräch; kann wiederholt werden
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - patient
+  role_notes: Die Person füllt die Entscheidungshilfe selbst aus, auf Papier oder in einem Portal.
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    section: Anlage I, Abschnitt Unterstützung Ihrer Entscheidung und Feld für eigene Fragen
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 38 bis 40; docs/screening/quellen.json#Q02
+  - source: gba-trg-ldct-versicherteninfo-2025-12
+    section: Eckpunkte der Entscheidung (Entscheidungshilfe als Unterstützung)
+    accessed: '2026-12-25'
+    locator: S. 3
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 16 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Information,
+      Entscheidung und Entwöhnung; zusammengeführt aus den Rohkandidaten decisionReadinessScale, decisionAidOptionPreference,
+      decisionStage und patientQuestionsForConsultation
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 16)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Kategorie von prom auf versorgungsplanung geändert, weil die Entscheidungshilfe kein validiertes
+        Instrument ist; als freiwillig gekennzeichnet
+    - date: '2026-12-25'
+      change: Zwei Fundstellen der Anlage I zusammengeführt und mit Seiten versehen; Fundstelle und Zuordnung
+        zum ACR-Register entfernt, da nicht belegbar
+    - date: '2026-12-25'
+      change: Rollen der lokalen Codes berichtigt (fünf Fragen, zwei Antworten)
+    - date: '2026-12-25'
+      change: Tragende Gründe vom 18.12.2025 als Fundstelle ergänzt; offener Punkt zur Quelle geschlossen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quellen und Zuschnitt in der Gegenprüfung nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 8 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 5 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 2 Fundstellen am Wortlaut geprüft (Anlage I, Seiten 38 bis 40; Tragende Gründe vom 18.12.2025);
+      ACR-Fundstelle entfernt; Definition und Kategorie angepasst
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: 'Die Antworten sind persönliche Überlegungen. Zu klären sind die Einwilligung in die Speicherung,
+    der Zugriff (Vorschlag: privat, Weitergabe nur auf Wunsch der Person) und die Datenschutz-Folgenabschätzung
+    für eine Eingabe im Portal.'
+- id: I2
+  type: clinical
+  status: open
+  text: Soll die Entscheidungshilfe überhaupt digital erfasst werden, oder bleibt sie ein Arbeitsblatt
+    auf Papier, das die Person zum Gespräch mitbringt?
+- id: I3
+  type: terminology
+  status: open
+  text: Es fehlt ein standardisierter Fragebogen. Ein projekteigener Questionnaire mit fester Adresse
+    ist zu definieren; die lokalen Codes sind bis dahin Platzhalter.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.patientInformationLeafletProvided.v0.1

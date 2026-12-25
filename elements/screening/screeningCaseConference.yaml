@@ -1,0 +1,209 @@
+id: mihub.lung.screening.screeningCaseConference.v0.1
+uuid: 25f1dbd5-73b4-5535-953b-306adc170806
+schema_version: '2.1'
+name: screeningCaseConference
+label_de: Interdisziplinäre Fallkonferenz zum abklärungsbedürftigen Befund
+definition_de: Empfehlung einer interdisziplinären thoraxonkologischen Fallkonferenz, wie ein abklärungsbedürftiger
+  Befund der Früherkennung weiter abgeklärt wird, zum Beispiel durch weitere Bildgebung oder eine Gewebeentnahme.
+phase: screening
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 0..*
+cardinality_context: per-event
+value_set:
+  binding_strength: example
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '399414003'
+    display: Multidisciplinary care conference for cancer care planning
+    role: concept
+  - system: loinc
+    code: 85231-9
+    display: Tumor Board Note
+    role: document-class
+  - system: kdl
+    code: SD150103
+    role: document-class
+  - system: snomed-ct
+    code: '1373815000'
+    display: PET-CT using fluorodeoxyglucose (18-F)
+    role: value
+  - system: snomed-ct
+    code: '78603008'
+    display: Biopsy of lung
+    role: value
+  - system: snomed-ct
+    code: '713548006'
+    display: Low dose computed tomography of thorax
+    role: value
+  notes: 'Code der Konferenz und Dokumentklassen wie in tumorBoardDecision. Die Werte stehen für die empfohlene
+    Maßnahme: weitere Bildgebung (1373815000), Sicherung der Diagnose durch Gewebeentnahme (78603008)
+    und Kontrolle (713548006). Es sind Prozedurcodes; einen eigenen Code für eine Empfehlung gibt es in
+    SNOMED CT nicht, deshalb ist die Bindung nur beispielhaft. Oberbegriff für andere PET/CT-Verfahren:
+    450436003 „Positron emission tomography with computed tomography“. Stand der Codes: SNOMED CT International
+    20260701, LOINC 2.83.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.created; CarePlan.category; CarePlan.supportingInfo; CarePlan.activity.reference; CarePlan.description;
+    CarePlan.note
+  notes: MII Onkologie 2026.0.3, stabil, wie bei tumorBoardDecision. created = Datum der Konferenz, supportingInfo
+    = Früherkennungsbefund. Diagnostische Empfehlungen als Verweis auf einen ServiceRequest, weil activity.detail
+    nur Therapieempfehlungen nach oBDS zulässt.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
+  resource: DocumentReference
+  path: DocumentReference.type.coding:KDL; DocumentReference.date; DocumentReference.content.attachment;
+    DocumentReference.context.related
+  notes: MII Dokument 2026.0.1, stabil. Für das Protokoll der Konferenz, type = KDL SD150103.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
+  resource: CarePlan
+  path: CarePlan.created; CarePlan.activity.detail.code; CarePlan.activity.reference; CarePlan.supportingInfo
+  notes: FHIR R4 (4.0.1), stabil. Rückfallebene, wenn die Konferenz vor der Diagnose nicht als oBDS-Tumorkonferenz
+    gelten soll.
+instruction_de: 'Je empfohlener Maßnahme ein Eintrag. Merkmale: Datum der Konferenz und beteiligte Fachgebiete.
+  Verbindlichkeit: Leitlinie, keine Rechtsnorm. Die S3-Leitlinie sieht die Fallvorstellung bei abklärungsbedürftigem
+  Befund als Soll-Empfehlung vor (Empf. 5.9) und empfiehlt schwächer, dort über Bildgebung und Diagnosesicherung
+  zu entscheiden (Empf. 5.12). Die Zeit von der CT bis zur Konferenz nennt sie als wünschenswerten Qualitätsindikator
+  (Empf. 5.13).'
+constraints_de: Nicht mit der Konsensuskonferenz von Erst- und Zweitbefunder:in verwechseln (EBM GOP 01881);
+  diese ist ein Merkmal von screeningResultCategory. Beschlüsse nach gesicherter Diagnose stehen in tumorBoardDecision.
+care_process:
+  trigger: Vorstellung eines abklärungsbedürftigen Befunds in der spezialisierten Einrichtung
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - tumor-board
+  role_notes: 'Zuständig ist die spezialisierte Einrichtung, die den Befund abklärt (KFE-RL § 43 Abs.
+    4: zugelassenes Krankenhaus, das nach der Mindestmengenregelung Lungenkarzinome thoraxchirurgisch
+    behandeln darf).'
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.9
+    recommendation_grade: EK
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    accessed: '2026-12-25'
+    locator: S. 78; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.12
+    recommendation_grade: EK
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    accessed: '2026-12-25'
+    locator: S. 79; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.13
+    recommendation_grade: EK
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    accessed: '2026-12-25'
+    locator: S. 80; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Tab. 15
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    accessed: '2026-12-25'
+    locator: S. 96–97; docs/screening/quellen.json#Q12
+  - source: gba-trg-ldct-2025-06
+    section: zu § 42 Abs. 2 und 3 (interdisziplinäre Sprechstunde)
+    accessed: '2026-12-25'
+    locator: S. 21; docs/screening/quellen.json#Q03
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 51 der Quellenrecherche zur Lungenkrebsfrüherkennung; Herleitung und Quellen
+      im Dossier
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 51)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Datentyp CodeableConcept statt string: Wert ist die empfohlene Maßnahme, das Datum der
+        Konferenz ist ein Merkmal'
+    - date: '2026-12-25'
+      change: Rolle tumor-board gesetzt, Codes der Maßnahmen als Werte geführt, Abgrenzung zur Konsensuskonferenz
+        ergänzt
+    - date: '2026-12-25'
+      change: S3 Tab. 15 und Tragende Gründe als Fundstellen ergänzt; Hinweis auf einen falschen Bestandscode
+        gestrichen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quelle sowie Dublette und Abgrenzung geprüft, nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 7 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 3 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Alle 5 Fundstellen am Wortlaut geprüft; Empfehlungsgrad EK bestätigt, keine Rechtsnorm
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: Die Fallkonferenz gehört schon zur Krankenbehandlung und liegt an der Grenze zur Phase Diagnostik.
+    Bleibt das Element im Screening-Katalog, wenn diese Phase erhoben wird?
+- id: I2
+  type: clinical
+  status: open
+  text: Empf. 5.12 nennt weitere Bildgebung und Diagnosesicherung, aber keine Kontrolle. Soll die Kontrolle
+    als mögliches Ergebnis der Konferenz bleiben?
+- id: I3
+  type: terminology
+  status: open
+  text: Die Werte sind Prozedurcodes und keine Empfehlungen. Für die operative Sicherung der Diagnose
+    fehlt ein eigener Wert; 78603008 „Biopsy of lung“ umfasst Resektionen nicht.
+- id: I4
+  type: mapping
+  status: open
+  text: Für eine diagnostische Fallkonferenz vor der Diagnose gibt es kein Profil; das MII-Profil zur
+    Tumorkonferenz setzt Primärtumor und Therapieempfehlung voraus.
+- id: I5
+  type: scope
+  status: open
+  text: Im BPMN-Modell fehlt der Weg von der spezialisierten Einrichtung zurück zur Früherkennung; ein
+    Verweis auf einen Prozessschritt ist deshalb nicht möglich.
+- id: I6
+  type: privacy
+  status: open
+  text: Gesundheitsdaten aus der Krankenbehandlung. Ob und mit welcher Einwilligung sie von der abklärenden
+    Einrichtung an die Praxis der Früherkennung zurückgemeldet werden dürfen, ist ungeklärt; vorher ist
+    eine Datenschutz-Folgenabschätzung nötig.
+related_elements:
+- relation: specializes
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.clarificationReferral.v0.1

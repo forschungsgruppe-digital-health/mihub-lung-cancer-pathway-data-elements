@@ -1,0 +1,215 @@
+id: mihub.lung.screening.emphysemaSeverity.v0.1
+uuid: 5b888c64-2d5e-5ec2-aeaa-a0d905944fda
+schema_version: '2.1'
+name: emphysemaSeverity
+label_de: Lungenemphysem (Ausdehnung im CT)
+definition_de: 'Ausdehnung eines Lungenemphysems auf der Früherkennungs-CT, mit bloßem Auge als betroffener
+  Anteil der Lunge geschätzt. Die Stufen folgen den Qualitätsstandards von NHS England: kein Emphysem,
+  leicht (unter 25 %), mittel (25 bis 50 %) und schwer (über 50 %). Die Angabe ist ein Bildbefund und
+  keine COPD-Diagnose.'
+phase: screening
+category: befund
+datatype: CodeableConcept
+cardinality: 0..1
+cardinality_context: per-event
+value_set:
+  binding_strength: required
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  notes: 'Das Element wird mit SNOMED CT 87433001 (Pulmonary emphysema) bezeichnet; ein eigener Code für
+    die Ausdehnung im CT fehlt in SNOMED CT und LOINC. Zuordnung der Stufen: kein Emphysem = 260413007,
+    leicht = 255604002, mittel = 6736007, schwer = 24484000. Die Prozentgrenzen sind in den Codes nicht
+    enthalten und stehen nur in der Definition; genau 25 % und genau 50 % zählen zu mittel. Der Emphysemtyp
+    ist ein eigenes Merkmal und kein Wert dieser Liste: zentrilobulär 68328006 (Centriacinar emphysema)
+    oder RadLex RID28504 (centrilobular emphysema), panazinär 4981000 (Panacinar emphysema) oder RID28519
+    (panacinar emphysema), paraseptal 31898008 (Paraseptal emphysema) oder RID28520 (paraseptal emphysema).
+    RadLex RID4799 (emphysema) ist ein mögliches Zusatz-Coding. Prüfstand 2026-12-25: SNOMED-Codes an
+    tx.fhir.de und tx.fhir.org aktiv, RadLex nur an tx.fhir.org verfügbar.'
+  codings:
+  - system: snomed-ct
+    code: '87433001'
+    display: Pulmonary emphysema
+    role: concept
+  - system: snomed-ct
+    code: '260413007'
+    display: None
+    role: value
+  - system: snomed-ct
+    code: '255604002'
+    display: Mild
+    role: value
+  - system: snomed-ct
+    code: '6736007'
+    display: Moderate severity
+    role: value
+  - system: snomed-ct
+    code: '24484000'
+    display: Severe
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
+  resource: Observation
+  path: Observation.code.coding:sct; Observation.value[x]; Observation.component; Observation.bodySite;
+    Observation.category.coding:loinc
+  notes: Hauptziel, stabil (Bildgebung 2026.0.0). 87433001 ist als Befundcode in code zulässig, die Stufe
+    steht in value. Als Observation führen, nicht als Condition.
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_AW_Observation_Befund
+  resource: Observation
+  path: Observation.value[x] (nur valueString, 1..1); Observation.code.coding:kbv_code (fixed „Befund“);
+    Observation.category (REQUIRED KBV_VS_AW_Befundart)
+  notes: Stabil (KBV-Archiv- und Wechselschnittstelle 1.2.0). Die Stufe geht dort nur als Freitext.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-radiology-uv-ips
+  resource: Observation
+  path: Observation.code; Observation.value[x]; Observation.category:radiology
+  notes: Stabil (IPS 2.0.1). 87433001 ist als Alternative zu den dort bevorzugten LOINC-Codes möglich.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/ObservationFindingEuImaging
+  resource: Observation
+  path: Observation.code; Observation.value[x]
+  notes: Ballot-Fassung (HL7 Europe Imaging 1.0.0-ballot). Ohne Werteliste für die Ausdehnung.
+- standard: other
+  profile_or_url: https://nrdrsupport.acr.org/support/solutions/articles/11000041247
+  resource: ACR LCSR & IPN Data Dictionary, Datenelemente 153/154
+  path: '#153 und #154 (Antwort für mittleres oder schweres Emphysem)'
+  notes: Stand 28.05.2026. Erfasst nur, ob ein mittleres oder schweres Emphysem vorliegt, ohne Prozentstufen.
+- standard: openehr-archetype
+  profile_or_url: openEHR-EHR-OBSERVATION.imaging_exam_result.v1
+  resource: OBSERVATION
+  path: /data[at0001]/events[at0002]/data[at0003]/items[at0044] (Structured imaging findings) bzw. items[at0008]
+    (Imaging findings)
+  notes: Veröffentlichter Archetyp ohne eigenen Baustein für das Emphysem.
+instruction_de: 'Möglichst bei jeder Früherkennungs-CT angeben, auch wenn kein Emphysem sichtbar ist.
+  Geschätzt wird der betroffene Anteil der Lunge mit bloßem Auge, nicht der gemessene Anteil dichtegeminderter
+  Bildpunkte. Der überwiegende Emphysemtyp (zentrilobulär, paraseptal, panazinär) kann als eigenes Merkmal
+  ergänzt werden. Für das Brock-Modell zur Malignitätswahrscheinlichkeit zählt nur, ob ein Emphysem vorhanden
+  ist. Bei mittlerer oder schwerer Ausdehnung nennen O’Dowd et al. 2023 (Tab. 2) eine ärztliche Beurteilung;
+  die Vermittlung in die Tabakentwöhnung gilt dort für alle Rauchenden, unabhängig von der Stufe. Verbindlichkeit:
+  freiwillig, Fachempfehlung. Das Supplement zum Positionspapier rät zur routinemäßigen Angabe; eine Rechtsnorm
+  verlangt sie nicht.'
+constraints_de: Höchstens eine Stufe je CT. Nicht als Diagnose übernehmen; COPD und gesichertes Emphysem
+  stehen in comorbidity. Werte aus einer automatischen Dichtemessung nicht in diese Stufen umrechnen.
+care_process:
+  trigger: Befundung jeder Früherkennungs-CT
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - first-reader
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1tdikdp
+    label: Erstbefundung ohne CAD-Software (§5 Abs.1) durchführen
+evidence:
+  guideline_references:
+  - source: drg-dgp-dgt-ldct-2024
+    section: Supplement, Tab. S1, Anm. 15
+    url: https://www.thieme-connect.de/media/roefo/202402/supmat/roefo-21782846_10-1055-a-2178-2846-s.pdf
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q16
+  - source: odowd-2023
+    section: Abschnitt zum Emphysem; Tab. 2
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q17
+  - source: nhs-lcs-2025
+    section: Quality assurance standards, Anhang 1 (Befunddatensatz); Anhang 2, Tab. 1; Anhang 3 (Abläufe
+      bei Nebenbefunden)
+    url: https://www.england.nhs.uk/wp-content/uploads/2019/02/2502-B1647-quality-assurance-standards-prepared-for-the-lung-cancer-screening-programme.pdf
+    accessed: '2026-12-25'
+    locator: S. 31, 39, 51
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 41 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Befundung;
+      zusammengeführt aus den Rohkandidaten emphysemaVisualGrade und emphysemaSeverity
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 41)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Schwellen an O’Dowd et al. 2023 und an den Qualitätsstandards von NHS England geprüft und
+        bestätigt; gemessen wird der visuell geschätzte Anteil der Lunge
+    - date: '2026-12-25'
+      change: Definition neu gefasst; Emphysemtyp und Zusatzcodes von den Stufen getrennt und in die Erläuterung
+        verschoben
+    - date: '2026-12-25'
+      change: Doppelte Fundstellen zusammengeführt, Supplement und NHS England ergänzt; Mappings gekürzt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 12 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 6 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Fundstellen am Wortlaut geprüft; Stufen und Schwellen stehen so bei NHS England (Fassung 3)
+      und in O’Dowd et al. 2023, 25 % und 50 % gehören zur mittleren Stufe
+issues:
+- id: I1
+  type: source
+  status: open
+  text: O’Dowd et al. 2023 zitieren eine ältere Fassung der Qualitätsstandards von NHS England, die nicht
+    mehr frei abrufbar ist. Geprüft wurde Fassung 3 vom 03.02.2025 mit denselben Grenzen.
+- id: I2
+  type: clinical
+  status: open
+  text: NHS England spricht nur von der Ausdehnung und nennt weder Bezugsgröße noch Verfahren. Dass mit
+    bloßem Auge der Anteil der betroffenen Lunge geschätzt wird, steht nur bei O’Dowd et al. Ob beide
+    Lungen zusammen oder einzelne Lappen zählen, ist festzulegen.
+- id: I3
+  type: clinical
+  status: open
+  text: O’Dowd et al. beschreiben mittel bis schwer im Text als mehr als 25 %, die Stufe selbst beginnt
+    bei genau 25 %. Der Katalog zählt 25 % zur mittleren Stufe.
+- id: I4
+  type: terminology
+  status: open
+  text: Für die Ausdehnung eines Emphysems im CT fehlt ein Standardcode. 87433001 ist ein Krankheitscode
+    und nur eine Übergangslösung.
+- id: I5
+  type: modelling
+  status: open
+  text: Zu entscheiden ist, ob der Emphysemtyp ein eigenes Element wird.
+- id: I6
+  type: scope
+  status: open
+  text: Das Element gilt als Ausprägung von incidentalFinding, erfasst aber auch den Wert „kein Emphysem“,
+    also keinen Befund. Zu entscheiden ist, ob es Unterbegriff von incidentalFinding bleibt oder nur Teil
+    des Berichts (structuredScreeningReport) ist.
+related_elements:
+- relation: specializes
+  target: mihub.lung.screening.incidentalFinding.v0.1

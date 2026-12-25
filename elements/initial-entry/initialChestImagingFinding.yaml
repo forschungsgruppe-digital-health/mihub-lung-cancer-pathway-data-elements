@@ -1,0 +1,165 @@
+id: mihub.lung.initialentry.initialChestImagingFinding.v0.1
+uuid: 40ee9377-8098-43a9-9a60-b53ae1c29589
+schema_version: '2.1'
+name: initialChestImagingFinding
+label_de: Ergebnis der ersten Thorax-Bildgebung
+definition_de: 'Ergebnis einer Röntgenaufnahme oder CT des Thorax bei erstem Verdacht als Kategorie: unauffällig,
+  Rundherd bis 3 cm, Raumforderung über 3 cm, anderer tumorverdächtiger Befund oder anderer Befund ohne
+  Tumorverdacht.'
+phase: initialentry
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+cardinality_context: per-event
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Drei Werte haben einen SNOMED-CT-Code: unauffällig 408573005, Rundherd 786838002, Raumforderung
+    309529002. Die Größengrenze von 3 cm steckt nicht im Code: In SNOMED CT ist 786838002 ein Unterbegriff
+    von 309529002. Für die beiden übrigen Kategorien wurde kein Konzept gefunden (Suche an tx.fhir.de
+    und tx.fhir.org, 2026-12-25), deshalb lokale Codes. Wer das Zeichen einzeln angeben will, kann zusätzlich
+    46621007 Atelectasis, 363646005 Widened mediastinum oder 60046008 Pleural effusion nutzen. Ein Code
+    für das Element selbst wurde nicht gefunden.'
+  codings:
+  - system: snomed-ct
+    code: '408573005'
+    display: Imaging result normal
+    role: value
+  - system: snomed-ct
+    code: '786838002'
+    display: Nodule of lung
+    role: value
+  - system: snomed-ct
+    code: '309529002'
+    display: Lung mass
+    role: value
+  - system: local-no-standard-binding
+    code: other-finding-suspicious
+    display: anderer tumorverdächtiger Befund
+    role: value
+  - system: local-no-standard-binding
+    code: other-finding-not-suspicious
+    display: anderer Befund ohne Tumorverdacht
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept (Kategorie); Observation.effectiveDateTime (Zeitpunkt der Untersuchung);
+    Observation.partOf (Röntgen oder CT)
+  notes: FHIR R4 (4.0.1), ohne Profil; Observation.code ist lokal festzulegen. Der vollständige Befund
+    bleibt ein DiagnosticReport.
+instruction_de: 'Je Untersuchung das Ergebnis eintragen und die Untersuchung (Röntgen oder CT) mit Datum
+  zuordnen. Treffen mehrere Kategorien zu, mehrere Einträge anlegen. Tumorverdächtig ohne messbaren Herd
+  sind zum Beispiel Atelektase, verbreitertes Mediastinum oder Pleuraerguss. Ein unauffälliges Röntgenbild
+  schließt ein Lungenkarzinom nicht aus; bei klinischem Verdacht sieht die S3-Leitlinie weitere Diagnostik
+  vor. Verbindlichkeit: keine Norm für diese Kategorien; die Aufzeichnungspflicht für den Befund (StrlSchG
+  § 85 Abs. 1 Satz 2 Nr. 4) erfüllt der Befundbericht.'
+constraints_de: Nur die erste Abklärung. „Unauffällig“ schließt andere Einträge zur selben Untersuchung
+  aus. Einzelheiten je Rundherd (Größe, Art, Lage, Verlauf) stehen in pulmonaryNoduleFinding und noduleSizeMeasurement,
+  CT-Befunde der Nachsorge in ctThoraxFinding, Ergebnisse der Früherkennung in screeningResultCategory,
+  der Bericht in diagnosticReportDocument.
+care_process:
+  trigger: Befundung der ersten Röntgenaufnahme oder CT des Thorax bei Verdacht
+  frequency:
+    patterns:
+    - per-imaging-event
+    notes: je Untersuchung der ersten Abklärung
+  responsible_roles:
+  - radiologist
+  pathway_refs:
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_05a73d3
+    label: Befund erstellen
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Gateway_00o6f2o
+    label: Auffälliger Befund?
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Gateway_03tc0de
+    label: Rundherd vorhanden?
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.1 (Hintergrundtext): Erscheinungsbilder in Röntgen und CT, begrenzte Sensitivität
+      des Röntgens, Vorgehen bei unauffälligem Bild und klinischem Verdacht'
+    accessed: '2026-12-25'
+    locator: S. 117–118
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.1.2 (Hintergrundtext): Bluthusten bei unauffälligem Röntgenbild'
+    accessed: '2026-12-25'
+    locator: S. 111
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Definition des inzidentellen Lungenrundherds: Durchmesser höchstens 3 cm'
+    accessed: '2026-12-25'
+    locator: S. 143
+  - source: mihub-bpmn-initial-entry
+    section: Aufgabe „Befund erstellen“, Weichen „Auffälliger Befund?“ und „Rundherd vorhanden?“
+    accessed: '2026-12-25'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Röntgen Thorax
+  - Computertomographie
+  - Rundherd
+  - Befund
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-25'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Neu aus dem Abgleich des Pfadmodells Initialer Einstieg mit der S3-Leitlinie Lungenkarzinom;
+      das Nachsorge-Element ctThoraxFinding passt wegen seiner Werte zum Rezidiv nicht
+    date: '2026-12-25'
+    reference: docs/audit-log.md §35
+  history:
+  - version: 0.1.0
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Erstfassung nach Freigabe durch die Maintainer:in; ein Element für Röntgen und CT
+    reference: docs/audit-log.md §35
+  verification:
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Codes, Definition, Datentyp, Kardinalität
+    result: 4 Fundstellen am Wortlaut bzw. am Modell geprüft; 3 SNOMED-CT-Codes an tx.fhir.de und tx.fhir.org
+      bestätigt, 2 lokale Werte
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Sind die fünf Kategorien in der Praxis brauchbar, auch für das Röntgenbild, in dem sich die Größe
+    nur grob bestimmen lässt? Gibt es außerhalb der Früherkennung schon eine strukturierte Befundvorlage
+    für Röntgen und CT des Thorax (Frage an die Radiologie)?
+- id: I2
+  type: clinical
+  status: open
+  text: 'Mehrere Rundherde: Zählt der führende Herd oder jeder einzelne, und ab welcher Größe wird ein
+    Herd genannt (Frage an die Radiologie)?'
+- id: I3
+  type: clinical
+  status: open
+  text: Die S3-Leitlinie definiert den Rundherd bis 3 cm. Dass alles darüber „Raumforderung“ heißt, folgt
+    daraus, steht dort aber nicht als eigene Definition. Bitte bestätigen.
+- id: I4
+  type: terminology
+  status: open
+  text: Für „anderer tumorverdächtiger Befund“ und „anderer Befund ohne Tumorverdacht“ fehlen Standardcodes,
+    ebenso ein Code für das Element. Prüfen, ob eine radiologische Terminologie wie RadLex besser passt.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.initialentry.chestXRayInitialEntry.v0.1
+- relation: dependsOn
+  target: mihub.lung.initialentry.ctThoraxInitialEntry.v0.1

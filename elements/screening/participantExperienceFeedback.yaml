@@ -1,0 +1,144 @@
+id: mihub.lung.screening.participantExperienceFeedback.v0.1
+uuid: 5b8068f8-3490-51bf-8764-401aeba70327
+schema_version: '2.1'
+name: participantExperienceFeedback
+label_de: Rückmeldung der Teilnehmenden zur Früherkennung
+definition_de: Freiwillige Rückmeldung der teilnehmenden Person, wie sie die Früherkennung erlebt hat,
+  zum Beispiel Information, Terminvergabe, Untersuchung und Mitteilung des Ergebnisses.
+phase: screening
+category: prom
+datatype: string
+cardinality: 0..*
+cardinality_context: per-event
+value_set:
+  standard_binding_status: no-standard-found
+  notes: 'Freitext ohne festes Instrument, deshalb keine Codings. Einen standardisierten Fragebogen zu
+    Erfahrungen mit der Lungenkrebsfrüherkennung gibt es weder in LOINC noch in SNOMED CT. Geprüft und
+    verworfen, weil sie nur allgemeine Zufriedenheit oder Wünsche abbilden: LOINC 77218-6 „Patient satisfaction
+    with healthcare delivery“, 81893-0 „Patient satisfaction with healthcare delivery [Score]“ und 95541-9
+    „Care experience preference“.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-questionnaire-response
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.questionnaire; QuestionnaireResponse.authored; QuestionnaireResponse.author;
+    QuestionnaireResponse.subject; QuestionnaireResponse.item.answer.value[x]
+  notes: MII PRO 2026.7.0, stabil. Passend, wenn eine Einrichtung einen eigenen Fragebogen einsetzt; das
+    Profil verlangt einen Verweis auf diesen Fragebogen.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKFormularDaten
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.questionnaire; QuestionnaireResponse.subject; QuestionnaireResponse.authored;
+    QuestionnaireResponse.item.answer.value[x]
+  notes: de.gematik.isik 6.0.0, stabil. Alternative im Krankenhaus.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.authored; QuestionnaireResponse.source; QuestionnaireResponse.item.answer.valueString
+  notes: FHIR R4 (4.0.1), stabil. Auch ohne Verweis auf einen Fragebogen nutzbar, daher am nächsten am
+    Freitext.
+instruction_de: 'Freitext in den Worten der teilnehmenden Person. Merkmal: Datum der Rückmeldung. Mögliche
+  Themen: Ablauf und Terminvergabe, Verständlichkeit der Information, Einwilligung, Untersuchung, Mitteilung
+  des Ergebnisses, Bereitschaft zur weiteren Teilnahme und Beratung zum Rauchstopp. Verbindlichkeit: freiwillig,
+  ohne festgelegtes Instrument. Die Richtlinie nennt nur das Ziel, Belastungen durch die Früherkennung
+  gering zu halten; die Themen folgen dem Programmprotokoll aus England, das in Deutschland nicht gilt.'
+constraints_de: Angst, psychische Belastung und Lebensqualität nicht hier erfassen, sondern mit den Elementen
+  für validierte Instrumente, z. B. distressThermometerScore. Beschwerden und Symptome gehören in die
+  ärztliche Dokumentation.
+care_process:
+  trigger: Nach der Mitteilung des Ergebnisses, auf freiwilliger Basis
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - patient
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    section: § 37 Abs. 1 S. 2
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: nhs-lcs-2025
+    section: Standard protocol, Abschnitt 8.7.1
+    accessed: '2026-12-25'
+    locator: S. 46; docs/screening/quellen.json#Q26
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 50 der Quellenrecherche zur Lungenkrebsfrüherkennung; Herleitung und Quellen
+      im Dossier
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 50)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Angst, Belastung und EQ-5D-5L aus Definition und Bezeichnung genommen
+    - date: '2026-12-25'
+      change: Lokalen Instrument-Code gestrichen, weil das Element ohne festes Instrument freigegeben
+        ist; Datentyp bleibt Freitext
+    - date: '2026-12-25'
+      change: KFE-RL § 37 Abs. 1 auf Satz 2 präzisiert, NHS-Protokoll als Vorbild ohne Geltung in Deutschland
+        gekennzeichnet
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quelle sowie Dublette und Abgrenzung geprüft, nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 1 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 3 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 2/2 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Beide Fundstellen am Wortlaut geprüft (NHS-Protokoll Version 3 vom 03.02.2025, S. 46); keine
+      Norm verlangt die Erhebung
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Soll es später doch einen gemeinsamen Fragebogen geben, damit Rückmeldungen vergleichbar werden?
+    Ein deutsches oder internationales Standardinstrument für die Lungenkrebsfrüherkennung ist nicht bekannt.
+- id: I2
+  type: scope
+  status: open
+  text: 'Wer sammelt die Rückmeldungen und wertet sie aus: die radiologische Praxis, die überweisende
+    Praxis oder das Programm? Im BPMN-Modell gibt es dafür keinen Schritt.'
+- id: I3
+  type: privacy
+  status: open
+  text: Freitext kann Gesundheitsangaben und Angaben zu Dritten enthalten. Einwilligung, Zugriff und die
+    Frage, ob anonym erhoben wird, sind vor dem Einsatz zu klären, einschließlich einer Datenschutz-Folgenabschätzung.
+- id: I4
+  type: mapping
+  status: open
+  text: Ein openEHR-Archetyp für Erfahrungen von Patient:innen wurde nicht geprüft.

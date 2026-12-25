@@ -1,0 +1,203 @@
+id: mihub.lung.screening.creditableSmokingDurationYears.v0.1
+uuid: e7ef3627-3295-5741-8848-1fdee77dac90
+schema_version: '2.1'
+name: creditableSmokingDurationYears
+label_de: Anrechenbare Rauchdauer (Jahre)
+definition_de: Dauer des Zigarettenrauchens in Jahren nach der Zählregel der Lungenkrebs-Früherkennungs-Verordnung.
+  Jahre vor und während einer vollständigen Unterbrechung zählen nur mit, wenn die Unterbrechung weniger
+  als zehn Jahre dauerte. Der Anspruch setzt mindestens 25 Jahre voraus (LuKrFrühErkV § 2 Abs. 1 S. 1
+  Nr. 3 Buchst. a Doppelbuchst. aa).
+phase: screening
+category: sozialanamnese
+datatype: Quantity
+cardinality: 0..1
+cardinality_context: per-event
+units:
+- a
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  notes: '228487000 Total time smoked ist eine Näherung: Der Code meint die tatsächlich gerauchte Zeit,
+    nicht die Zählung nach der Verordnung. Wo ein LOINC-Code nötig ist, kommen 67741-9 „Smoking tobacco
+    use duration“ (Status TRIAL) und 88029-4 „Tobacco use duration“ (auch rauchloser Tabak) infrage. Für
+    die Zählregel gibt es keinen Standardcode; sie wird als Text zur Methode angegeben. Stand: SNOMED
+    CT 20260701, LOINC 2.83.'
+  codings:
+  - system: snomed-ct
+    code: '228487000'
+    display: Total time smoked
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-kardio/StructureDefinition/mii-pr-kardio-observation-rauchen
+  resource: Observation
+  path: Observation.component:rauchdauer.valueQuantity
+  notes: 'MII-Modul Kardiologie 2027.0.0-ballot, noch nicht stabil. Nur Näherung: Die Komponente meint
+    die tatsächlich gerauchte Zeit, nicht die anrechenbare Dauer.'
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKLebensZustand
+  resource: Observation
+  path: Observation.valueQuantity
+  notes: de.gematik.isik 6.0.0, stabil. Nur Grundlage für ein eigenes Profil. Als Pflichtcode käme LOINC
+    88029-4 „Tobacco use duration“ infrage, die Zählregel gehört in Observation.method.
+- standard: openehr-archetype
+  profile_or_url: https://raw.githubusercontent.com/openEHR/CKM-mirror/master/local/archetypes/entry/evaluation/openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2.adl
+  resource: openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2
+  path: /data[at0001]/items[at0093] (Overall years of smoking)
+  notes: 'openEHR CKM, Revision 2.0.1, veröffentlicht. Näherung: Das Feld umfasst alle Tabakarten und
+    lässt Unterbrechungsjahre weg, die Verordnung zählt kurze Unterbrechungen mit.'
+instruction_de: 'Wert aus Konsumabschnitten und Unterbrechungen berechnen: (1) Gab es eine vollständige
+  Unterbrechung von zehn Jahren oder mehr, beginnt die Zählung erst danach. (2) Ab diesem Zeitpunkt die
+  Jahre mit Zigarettenkonsum zusammenzählen. (3) Die Jahre kürzerer Unterbrechungen mitzählen. Als Merkmale
+  das Datum der Berechnung und die Zählregel festhalten. Verbindlichkeit: Pflicht ist, dass der Bericht
+  die Mindestdauer belegt. Die Jahreszahl selbst schreibt keine Norm vor.'
+constraints_de: Nur Zigaretten. Maßgeblich ist der Wortlaut der Verordnung; die Versicherteninformation
+  in Anlage I der Richtlinie gibt die Pausenregel vereinfacht und an der Zehn-Jahres-Grenze abweichend
+  wieder. Ob die Schwelle erreicht ist, steht in eligibilityCheckResult.
+care_process:
+  trigger: bei jeder Anspruchsprüfung aus den Angaben zum Rauchen berechnet; Inhalt des Berichts
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - reporting-physician
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - reporting-physician
+    usage_type: derive
+    sector: ambulant
+  - system: ris-pacs
+    actor_roles:
+    - first-reader
+    usage_type: read
+    sector: ambulant
+    notes: aus dem Bericht
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0ya2ob0
+    label: Zulässigkeitsvoraussetzungen prüfen (§2)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1npn3bx
+    label: Bericht erstellen (§2 Abs.1 Nr.3)
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 2 Abs. 1 S. 1 Nr. 3 Buchst. a Doppelbuchst. aa
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 38 Abs. 1 S. 1; § 39 Nr. 1 S. 1
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: gba-trg-ldct-2025-06
+    section: Abschn. 2.1 mit Fn. 7
+    accessed: '2026-12-25'
+    locator: S. 3; docs/screening/quellen.json#Q03
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: Anlage I, Abschnitt zur Zielgruppe
+    accessed: '2026-12-25'
+    locator: S. 32; docs/screening/quellen.json#Q02
+  - source: kvbb-musterbericht-ldct-2026-05
+    section: Ankreuzfeld
+    accessed: '2026-10-14'
+    locator: docs/screening/quellen.json#X05
+  - source: kvbw-bericht-ldct-2026-06
+    section: Ja/Nein-Feld
+    accessed: '2026-10-14'
+    locator: docs/screening/quellen.json#Q11
+iso13972_metadata:
+  type: social
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Raucheranamnese
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 7 der Quellenrecherche zur Früherkennung (Thema Raucheranamnese), aus mehreren
+      Einzelkandidaten zusammengeführt
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 7)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Überarbeitung nach der Freigabe: Unterbrechungsregel vollständig beschrieben und Rechenschritte
+        ergänzt. Abweichung der Versicherteninformation vermerkt. Lokaler Methodencode und LOINC-Codes
+        aus den Codings in die Hinweise verschoben.'
+    - date: '2026-12-25'
+      change: Gegenrichtung isPartOf zu eligibilityReport eingetragen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette und Abgrenzung: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 4 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 3 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3 von 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Zählregel und Schwelle am Wortlaut der Verordnung geprüft; die beiden Berichtsvorlagen der
+      KVen wurden nicht erneut geprüft.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Der G-BA behandelt einen andauernden Rauchstopp wie eine Unterbrechung. Zu bestätigen ist, dass
+    die Berechnung dieser Auslegung folgt: Ein Stopp seit zehn Jahren oder länger ergibt dann keine anrechenbare
+    Dauer.'
+- id: I2
+  type: clinical
+  status: open
+  text: Stichtag und Umgang mit angebrochenen Jahren sind nicht geregelt. Zu entscheiden ist, ob auf den
+    Tag der Prüfung in der Praxis oder auf den Tag der Untersuchung gerechnet und ob gerundet wird.
+- id: I3
+  type: terminology
+  status: open
+  text: 'Zu entscheiden ist, welcher LOINC-Code als Entsprechung gilt: 67741-9 „Smoking tobacco use duration“
+    passt besser, ist aber im Probestatus; 88029-4 „Tobacco use duration“ ist aktiv, schließt aber rauchlosen
+    Tabak ein.'
+- id: I4
+  type: source
+  status: open
+  text: Die Berichtsvorlagen der Kassenärztlichen Vereinigungen Brandenburg und Baden-Württemberg wurden
+    im Dezember 2026 nicht erneut am Wortlaut geprüft. Sie dienen nur als Beispiele für ein Ja/Nein-Feld.
+- id: I5
+  type: privacy
+  status: open
+  text: Gesundheitsdaten nach Art. 9 DSGVO. Zu klären sind Rechtsgrundlage oder Einwilligung für jede
+    Weitergabe über den Bericht hinaus und wer die Angabe außerhalb der erhebenden Praxis sehen darf.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.cigaretteConsumptionPeriod.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.smokingInterruptionPeriod.v0.1
+- relation: isPartOf
+  target: mihub.lung.screening.eligibilityReport.v0.1

@@ -1,0 +1,169 @@
+id: mihub.lung.initialentry.initialClinicalEvaluation.v0.1
+uuid: f740b6a2-e46b-4e84-ba49-67d4d0cc694a
+schema_version: '2.1'
+name: initialClinicalEvaluation
+label_de: Klinische Erstevaluation
+definition_de: Anamnese und körperliche Untersuchung bei der ersten Vorstellung mit Verdacht auf Lungenkarzinom,
+  mit Datum und Befund. Schwerpunkt der Untersuchung sind die Brustorgane und die Lymphknoten.
+phase: initialentry
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Codes der Untersuchung: 5880005 (körperliche Untersuchung) und 84100007 (Anamnese). Werte: unauffällig
+    282332003, Lymphknotenvergrößerung 30746006, supraklavikulär 127088000, obere Einflussstauung 63363004,
+    Horner-Syndrom 1281810006. Die Befundliste ist nicht abschließend.'
+  codings:
+  - system: snomed-ct
+    code: '5880005'
+    display: Physical examination
+    role: concept
+  - system: snomed-ct
+    code: '84100007'
+    display: History taking
+    role: concept
+  - system: snomed-ct
+    code: '282332003'
+    display: No abnormality detected - examination result
+    role: value
+  - system: snomed-ct
+    code: '30746006'
+    display: Lymphadenopathy
+    role: value
+  - system: snomed-ct
+    code: '127088000'
+    display: Supraclavicular lymphadenopathy
+    role: value
+  - system: snomed-ct
+    code: '63363004'
+    display: Superior vena cava syndrome
+    role: value
+  - system: snomed-ct
+    code: '1281810006'
+    display: Horner syndrome
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code (Untersuchung); Observation.valueCodeableConcept (Befund); Observation.effectiveDateTime
+    (Datum der Evaluation)
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: 'Je auffälligem Untersuchungsbefund einen Eintrag anlegen, ohne Auffälligkeit 282332003
+  wählen. Das Datum der Evaluation gilt zugleich als Datum der Erstvorstellung. Verbindlichkeit: Leitlinie
+  (Empf. 6.1, Expertenkonsens).'
+constraints_de: 'Nur die erste Vorstellung mit Verdacht. Einzelangaben der Anamnese stehen in eigenen
+  Elementen: Beschwerden und die Zeichen aus der Werteliste von presentingSymptom (zum Beispiel Trommelschlegelfinger,
+  Gelbsucht, Stridor) in presentingSymptom, auch wenn sie erst bei der Untersuchung auffallen; Beruf in
+  occupationalHistory, Familie in familyHistoryOfCancer, Rauchen in smokingStatus, Begleiterkrankungen
+  in comorbidity, Allgemeinzustand in ecogPerformanceStatusInitialEntry.'
+care_process:
+  trigger: Erstvorstellung mit Verdacht auf Lungenkarzinom
+  frequency:
+    patterns:
+    - once
+    notes: bei der Erstvorstellung
+  responsible_roles:
+  - gp
+  - pulmonologist
+  pathway_refs:
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_1p2a6bi
+    label: Anamnese & körperl. Untersuchung durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.2, Empf. 6.1: klinische Evaluation mit Anamnese, Arbeitsanamnese und körperlicher
+      Untersuchung bei vermutetem oder nachgewiesenem Lungenkarzinom (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 112
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.2 (Hintergrundtext): Inhalt der Anamnese und Schwerpunkte der körperlichen Untersuchung'
+    accessed: '2026-12-25'
+    locator: S. 112–113
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Anamnese
+  - Körperliche Untersuchung
+  - Erstvorstellung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat initialClinicalEvaluation)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-04'
+      change: Änderungen aus der Gesamtprüfung (Abgrenzung zu presentingSymptom)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Hausärzt:in als erste Rolle; Datum der Evaluation gilt als Datum der Erstvorstellung
+    - date: '2026-12-25'
+      change: 5880005 und 84100007 als Codes der Untersuchung statt als Befundwerte geführt
+    - date: '2026-12-25'
+      change: Abgrenzung zu presentingSymptom auf Zeichen der Untersuchung erweitert
+    reference: docs/audit-log.md §18; docs/audit-log.md §35
+  verification:
+  - run: 2026-12-04-extraktion-codes
+    scope: value_set.codings
+    result: 7 Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-12-04-extraktion-fundstellen
+    scope: evidence.guideline_references
+    result: 2 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 2 Fundstellen am Wortlaut geprüft; Definition gekürzt, Rollen der Codes getrennt, Datentyp
+      und Kardinalität bestätigt
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Reicht das Datum der klinischen Erstevaluation als Datum der Erstvorstellung, oder wird der erste
+    Kontakt (Telefon, Terminanfrage) gesondert gebraucht?
+- id: I2
+  type: modelling
+  status: open
+  text: Das Element trägt den Befund; dass Anamnese und Untersuchung stattgefunden haben, ergibt sich
+    nur aus Datum und Eintrag. Reicht das, oder soll die Durchführung ein eigenes Merkmal sein?
+- id: I3
+  type: terminology
+  status: open
+  text: Die Lymphknotenstationen sind nicht einzeln codiert, und die Befundliste ist nicht abschließend.
+- id: I4
+  type: scope
+  status: open
+  text: Die Hausarztpraxis dokumentiert die Anamnese auch in historyTakingPrimaryCare (Freitext). Abgrenzung
+    oder gemeinsame Nutzung klären.
+related_elements:
+- relation: hasPart
+  target: mihub.lung.initialentry.occupationalHistory.v0.1
+- relation: hasPart
+  target: mihub.lung.initialentry.presentingSymptom.v0.1
+- relation: hasPart
+  target: mihub.lung.initialentry.familyHistoryOfCancer.v0.1

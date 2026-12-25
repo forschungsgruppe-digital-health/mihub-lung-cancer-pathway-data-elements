@@ -1,0 +1,208 @@
+id: mihub.lung.screening.ldctReferral.v0.1
+uuid: 4d875822-9529-5501-9eac-8d7f7e3c3217
+schema_version: '2.1'
+name: ldctReferral
+label_de: Überweisung zur Niedrigdosis-CT
+definition_de: Überweisung der Person an eine Radiologie, die eine Genehmigung für die Lungenkrebs-Früherkennung
+  hat. Mit ihr fordert die berichterstellende Praxis die Niedrigdosis-CT an.
+phase: screening
+category: administrativ
+datatype: Reference
+cardinality: 1..1
+cardinality_context: per-event
+reference_targets:
+- ServiceRequest
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '3457005'
+    display: Patient referral
+    role: concept
+  - system: snomed-ct
+    code: '306143000'
+    display: Referral to computed tomography service
+    role: concept
+  - system: kdl
+    code: AU050102
+    role: document-class
+  notes: 'Art der Überweisung: SNOMED CT 306143000 Referral to computed tomography service, allgemeiner
+    3457005 Patient referral wie in referralOrder. Angeforderte Untersuchung: LOINC 79086-5 „CT Chest
+    for screening WO contrast“; die niedrige Dosis nennt nur SNOMED CT 16334891000119106 Low dose computed
+    tomography of chest without contrast. KDL AU050102 klassifiziert die Überweisung als Dokument. SNOMED-
+    und LOINC-Codes geprüft an tx.fhir.org und tx.fhir.de, Stand 2026-12-25.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-anforderung-bildgebung
+  resource: ServiceRequest
+  path: ServiceRequest.code.coding:loinc; ServiceRequest.category.coding:sct; ServiceRequest.supportingInfo;
+    ServiceRequest.performer
+  notes: 'de.medizininformatikinitiative.kerndatensatz.bildgebung#2026.0.0, stabil. Hauptziel: code mit
+    LOINC 79086-5 „CT Chest for screening WO contrast“, Bericht über supportingInfo, Radiologie als performer.'
+- standard: ihe-xds
+  profile_or_url: http://ihe-d.de/ValueSets/IHEXDSclassCode
+  resource: XDS DocumentEntry (Überweisung)
+  path: DocumentEntry.classCode = VER; DocumentEntry.typeCode = AUFN; DocumentEntry.eventCodeList = KDL
+    AU050102
+  notes: de.ihe-d.terminology#3.0.1, nicht FHIR. Klassifiziert die Überweisung bei der Dokumentablage.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ServiceRequest
+  resource: ServiceRequest
+  path: ServiceRequest.code; ServiceRequest.category; ServiceRequest.supportingInfo; ServiceRequest.performer
+  notes: hl7.fhir.r4.core#4.0.1, stabil. Rückfallziel ohne Profil.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/ServiceRequestOrderEuImaging
+  resource: ServiceRequest
+  path: ServiceRequest.code; ServiceRequest.category:imaging; ServiceRequest.supportingInfo
+  notes: hl7.fhir.eu.imaging#1.0.0-ballot, Entwurf; europäisches Muster mit niedriger Priorität.
+- standard: openehr-archetype
+  profile_or_url: https://ckm.openehr.org/ckm/archetypes/1013.1.614
+  resource: openEHR-EHR-INSTRUCTION.service_request.v1
+  path: INSTRUCTION/activities/description
+  notes: openEHR CKM, Revision 1.1.3-alpha, in Bearbeitung, nicht FHIR; nachrangig.
+instruction_de: 'Verbindlichkeit: Pflicht aus dem Vertragsarztrecht. In der gesetzlichen Krankenversicherung
+  können Radiolog:innen nur auf Überweisung in Anspruch genommen werden (BMV-Ä § 13 Abs. 4 S. 1); die
+  Ausnahme in Satz 2 gilt nur für das Mammographie-Screening. LuKrFrühErkV und KFE-RL verlangen selbst
+  nur den Bericht.
+
+
+  Merkmale: Datum, überweisende Praxis, Ziel-Radiologie und angeforderte Untersuchung. Bericht und Selbsterklärung
+  der Ärzt:in zur Qualifikation (KFE-RL § 43 Abs. 2) werden mitgegeben; der Bericht steht in eligibilityReport.
+  Nach der KBV-Praxisinformation prüft die Praxis vor jeder Runde die Voraussetzungen erneut und stellt
+  dann eine neue Überweisung aus.'
+care_process:
+  trigger: je Untersuchungsrunde, wenn die Voraussetzungen erfüllt sind und die Person teilnehmen möchte
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - reporting-physician
+  role_notes: Empfänger:in ist die erstbefundende Radiologie mit Genehmigung der Kassenärztlichen Vereinigung
+    (KFE-RL § 43 Abs. 5).
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0pzxtmn
+    label: Überweisung ausstellen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_17m122u
+    label: Überweisung und Bericht übermitteln
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Event_11h9bwq
+    label: Überweisung erhalten
+evidence:
+  guideline_references:
+  - source: bmv-ae
+    section: § 13 Abs. 4 S. 1 und S. 2 (Fassung vom 01.11.2026)
+    accessed: '2026-12-25'
+    locator: S. 23; docs/screening/quellen.json#X01
+  - source: ebm-eba-87-2026-03
+    section: GOP 01875
+    accessed: '2026-12-25'
+    locator: S. 4; docs/screening/quellen.json#Q06
+  - source: gba-kfe-rl
+    section: § 43 Abs. 2 letzter Satz und Abs. 5 S. 1; Anlage I, Ablauf der Früherkennung
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 28, 29 und 33; docs/screening/quellen.json#Q02
+  - source: kbv-praxisinfo-ldct-2026-10
+    section: Ablauf der Lungenkrebs-Früherkennung, Bericht und Überweisung zur Radiologie
+    accessed: '2026-12-25'
+    locator: S. 5; docs/screening/quellen.json#Q05
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 20 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Bericht
+      und Überweisung; zusammengeführt aus den Rohkandidaten referralToFirstReader und ldctScreeningReferral
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 20)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Fundstellen berichtigt und ergänzt: BMV-Ä in der Fassung vom 01.11.2026, EBM-GOP 01875,
+        KFE-RL § 43 und Seitenangaben'
+    - date: '2026-12-25'
+      change: Kardinalität als genau eine Überweisung je Untersuchung gefasst, Typ auf Prozedur berichtigt
+    - date: '2026-12-25'
+      change: Zuordnung zum ACR-Register entfernt, Mapping-Hinweise gekürzt
+    - date: '2026-12-25'
+      change: Codes der angeforderten Untersuchung aus der Codeliste in die Erläuterung verschoben, weil
+        sie nicht die Überweisung bezeichnen
+    - date: '2026-12-25'
+      change: Bezeichnung der KDL-Klasse aus Hinweis und Mapping entfernt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quellen und Zuschnitt in der Gegenprüfung nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 5 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 6 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 4 Quellen am Wortlaut geprüft, BMV-Ä in der Fassung vom 01.11.2026; Definition und Kardinalität
+      angepasst; 4 Codes an zwei öffentlichen Servern bestätigt
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Wer überweist, wenn die Arbeitsmedizin den Bericht erstellt? Nach dem EBM können nur Ärzt:innen
+    aus Allgemeinmedizin und Innerer Medizin sowie seit 01.10.2026 Praktische Ärzt:innen und Ärzt:innen
+    ohne Gebietsbezeichnung abrechnen.
+- id: I2
+  type: modelling
+  status: open
+  text: Das Element ist eine Spezialisierung von referralOrder aus der hausärztlichen Phase. Zu entscheiden
+    ist, ob solche Elemente je Phase angelegt oder einmal mit einer Phasenliste geführt werden.
+- id: I3
+  type: mapping
+  status: open
+  text: Für die elektronische Überweisung wurde keine Spezifikation der KBV gefunden. Ob es bereits eine
+    gibt, ist zu klären.
+- id: I4
+  type: mapping
+  status: open
+  text: Die Genehmigung der Radiologie zur Früherkennung ist in keinem geprüften Profil abgebildet.
+- id: I5
+  type: terminology
+  status: open
+  text: LOINC hat keinen eigenen Code für eine Niedrigdosis-CT des Thorax zur Früherkennung. Dass 79086-5
+    „CT Chest for screening WO contrast“ zum Pflicht-ValueSet des MII-Profils gehört, ist nur an tx.fhir.org
+    belegt.
+related_elements:
+- relation: specializes
+  target: mihub.lung.primarycare.referralOrder.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.eligibilityReport.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.participationDecision.v0.1

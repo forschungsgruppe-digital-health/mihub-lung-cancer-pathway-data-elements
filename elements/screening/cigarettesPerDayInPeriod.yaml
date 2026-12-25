@@ -1,0 +1,178 @@
+id: mihub.lung.screening.cigarettesPerDayInPeriod.v0.1
+uuid: 0e5a89b6-a930-5a34-a3f0-3aaed43b88d5
+schema_version: '2.1'
+name: cigarettesPerDayInPeriod
+label_de: Zigaretten pro Tag je Konsumabschnitt
+definition_de: Zahl der Zigaretten, die die Person in einem Konsumabschnitt im Jahresdurchschnitt pro
+  Tag geraucht hat.
+phase: screening
+category: sozialanamnese
+datatype: Quantity
+cardinality: 1..1
+cardinality_context: per-event
+units:
+- /d
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  notes: '230056004 Cigarette consumption ist eine Näherung: Der Code meint den Zigarettenkonsum, nicht
+    den Jahresdurchschnitt in einem Abschnitt. LOINC 64219-9 „On the average of the entire time you smoked,
+    how many cigarettes did you smoke per day [PhenX]“ (Status TRIAL) passt nur zu einem Durchschnitt
+    über die gesamte Rauchzeit und ist deshalb nicht als Coding geführt. Einheit ist /d nach UCUM. Der
+    MII-Entwurf Kardiologie verwendet {cigarettes-per-day}. Stand: SNOMED CT 20260701, LOINC 2.83.'
+  codings:
+  - system: snomed-ct
+    code: '230056004'
+    display: Cigarette consumption
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-kardio/StructureDefinition/mii-pr-kardio-observation-rauchen
+  resource: Observation
+  path: Observation.component:zigarettenProTag.valueQuantity
+  notes: MII-Modul Kardiologie 2027.0.0-ballot, noch nicht stabil. Die Komponente hat keinen eigenen Zeitraum
+    und fasst nur einen Wert je Observation. Ihr Code LOINC 63640-7 (How many cigarettes per day do, or
+    did, you smoke) steht für Antwortkategorien und passt nicht zu einer Mengenangabe.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKLebensZustand
+  resource: Observation
+  path: Observation.valueQuantity
+  notes: de.gematik.isik 6.0.0, stabil. Nur Grundlage für ein eigenes Profil; Menge und Zeitraum stehen
+    in derselben Observation wie cigaretteConsumptionPeriod. Ein passender LOINC-Code fehlt.
+- standard: openehr-archetype
+  profile_or_url: https://raw.githubusercontent.com/openEHR/CKM-mirror/master/local/archetypes/entry/evaluation/openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2.adl
+  resource: openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2
+  path: /data[at0001]/items[at0029]/items[at0064]/items[at0023] (Typical use (units))
+  notes: openEHR CKM, Revision 2.0.1, veröffentlicht. Typischer Konsum je Episode mit der Einheit 1/d.
+    Der Bezug auf den Jahresdurchschnitt ist nicht ausdrücklich vorgesehen.
+instruction_de: 'Je Konsumabschnitt genau ein Wert. Schwankt der Konsum innerhalb eines Jahres, den Jahresdurchschnitt
+  schätzen. Angaben in Packungen umrechnen: Eine Packung zählt als 20 Zigaretten, das ist auch der Teiler
+  in der Verordnung. Verbindlichkeit: mittelbar. Die Verordnung braucht den Wert für die Berechnung der
+  Packungsjahre, schreibt aber kein eigenes Feld vor.'
+constraints_de: Nur Zigaretten. Der Wert ist größer als 0; Zeiten ohne Rauchen sind Unterbrechungen (smokingInterruptionPeriod).
+  Ändert sich der Jahresdurchschnitt deutlich, beginnt ein neuer Abschnitt.
+care_process:
+  trigger: bei der Anspruchsprüfung, zusammen mit jedem Konsumabschnitt
+  frequency:
+    patterns:
+    - per-event
+    notes: je Konsumabschnitt
+  responsible_roles:
+  - reporting-physician
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - reporting-physician
+    usage_type: capture
+    sector: ambulant
+  - system: patientenportal
+    actor_roles:
+    - patient
+    usage_type: patient-entered
+    sector: haeuslich
+    notes: mögliche Selbstauskunft vor dem Termin
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0ya2ob0
+    label: Zulässigkeitsvoraussetzungen prüfen (§2)
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 1 Abs. 2 S. 2
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 39 Nr. 1 S. 1
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: s3-lungenkarzinom-5.1
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    section: Statement 5.2 (Risikokriterien aus Zigaretten pro Tag und Rauchdauer)
+    recommendation_grade: Statement
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 75; docs/screening/quellen.json#Q12
+iso13972_metadata:
+  type: social
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Raucheranamnese
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 4 der Quellenrecherche zur Früherkennung (Thema Raucheranamnese), aus mehreren
+      Einzelkandidaten zusammengeführt
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 4)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Überarbeitung nach der Freigabe: Verordnung statt Leitlinie als maßgebliche Fundstelle
+        gesetzt; Studienschwellen und Risikomodell aus der Definition entfernt. Kardinalität auf einen
+        Wert je Abschnitt festgelegt. LOINC-Code aus den Codings in die Hinweise verschoben.'
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette und Abgrenzung: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 2 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 3 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 2 von 2 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Verordnung § 1 Abs. 2 S. 2 und S3-Leitlinie Statement 5.2 am Wortlaut geprüft; ein Wert je
+      Abschnitt.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Zu entscheiden ist, ob je Abschnitt oder nur ein Durchschnitt über die gesamte Rauchzeit erfasst
+    wird. Bei stark wechselndem Konsum führen beide Wege zu verschiedenen Packungsjahren.
+- id: I2
+  type: modelling
+  status: open
+  text: 'Einheit und Genauigkeit sind festzulegen: /d oder {cigarettes-per-day} wie im MII-Entwurf, ganze
+    Zahl oder Dezimalwert.'
+- id: I3
+  type: terminology
+  status: open
+  text: Für die Zigaretten pro Tag in einem Abschnitt gibt es weder in SNOMED CT noch in LOINC ein genaues
+    Konzept. Vor einer Nutzung von LOINC 64219-9 „On the average of the entire time you smoked, how many
+    cigarettes did you smoke per day [PhenX]“ sind die Rechte Dritter am LOINC-Eintrag zu prüfen.
+- id: I4
+  type: privacy
+  status: open
+  text: Gesundheitsdaten nach Art. 9 DSGVO. Zu klären sind Rechtsgrundlage oder Einwilligung für jede
+    Weitergabe über den Bericht hinaus und wer die Angabe außerhalb der erhebenden Praxis sehen darf.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.screening.cigaretteConsumptionPeriod.v0.1

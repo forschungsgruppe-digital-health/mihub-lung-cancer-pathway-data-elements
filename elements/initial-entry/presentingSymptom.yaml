@@ -1,0 +1,250 @@
+id: mihub.lung.initialentry.presentingSymptom.v0.1
+uuid: dbc3cabf-4983-4125-829e-9c325469c4b8
+schema_version: '2.1'
+name: presentingSymptom
+label_de: Symptome bei Erstvorstellung
+definition_de: Symptome und klinische Zeichen, die bei der ersten Vorstellung mit Verdacht auf Lungenkarzinom
+  bestehen, zum Beispiel Husten, Luftnot oder Gewichtsverlust. Hat die Person keine Beschwerden, wird
+  „keine Symptome“ angegeben.
+phase: initialentry
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Code des Elements: LOINC 75325-1 „Symptom“. Werte aus Tab. 18 der S3-Leitlinie: Husten 49727002,
+    Gewichtsverlust 262285001, Luftnot 267036007, Brustschmerzen 29857009, Bluthusten 66857006, Knochenschmerzen
+    12584003, Trommelschlegelfinger 30760008, Fieber 386661006, Schwächegefühl 13791008. Aus Kap. 6.1.1
+    bis 6.1.4: Appetitlosigkeit 79890006, Schluckstörung 40739000, Stridor 70407001, Heiserkeit 50219008,
+    Kopfschmerzen 25064002, neurologischer Ausfall 264552009, Krampfanfall 91175000, Verwirrtheit 286933003,
+    Übelkeit 422587007, Gelbsucht 18165001. Keine Symptome: 84387000. Die Liste ist nicht abschließend.'
+  codings:
+  - system: loinc
+    code: 75325-1
+    display: Symptom
+    role: concept
+  - system: snomed-ct
+    code: '49727002'
+    display: Cough
+    role: value
+  - system: snomed-ct
+    code: '262285001'
+    display: Weight decreased
+    role: value
+  - system: snomed-ct
+    code: '267036007'
+    display: Dyspnea
+    role: value
+  - system: snomed-ct
+    code: '29857009'
+    display: Chest pain
+    role: value
+  - system: snomed-ct
+    code: '66857006'
+    display: Hemoptysis
+    role: value
+  - system: snomed-ct
+    code: '12584003'
+    display: Bone pain
+    role: value
+  - system: snomed-ct
+    code: '30760008'
+    display: Finger clubbing
+    role: value
+  - system: snomed-ct
+    code: '386661006'
+    display: Fever
+    role: value
+  - system: snomed-ct
+    code: '13791008'
+    display: Asthenia
+    role: value
+  - system: snomed-ct
+    code: '79890006'
+    display: Loss of appetite
+    role: value
+  - system: snomed-ct
+    code: '40739000'
+    display: Dysphagia
+    role: value
+  - system: snomed-ct
+    code: '70407001'
+    display: Stridor
+    role: value
+  - system: snomed-ct
+    code: '50219008'
+    display: Hoarse
+    role: value
+  - system: snomed-ct
+    code: '25064002'
+    display: Headache
+    role: value
+  - system: snomed-ct
+    code: '264552009'
+    display: Neurological deficit
+    role: value
+  - system: snomed-ct
+    code: '91175000'
+    display: Seizure
+    role: value
+  - system: snomed-ct
+    code: '286933003'
+    display: Confusional state
+    role: value
+  - system: snomed-ct
+    code: '422587007'
+    display: Nausea
+    role: value
+  - system: snomed-ct
+    code: '18165001'
+    display: Jaundice
+    role: value
+  - system: snomed-ct
+    code: '84387000'
+    display: Asymptomatic
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code (LOINC 75325-1 „Symptom“); Observation.valueCodeableConcept (Symptom oder „keine
+    Symptome“); Observation.effectiveDateTime (Erstvorstellung)
+  notes: FHIR R4 (4.0.1), ohne Profil; je Symptom eine Observation. Kein Feld im oBDS 3.1.0, kein Profil
+    in MII KDS Onkologie 2026.0.3 oder mCODE STU4 (4.0.0).
+instruction_de: 'Bei der Erstvorstellung je Symptom einen Eintrag anlegen; Symptome außerhalb der Werteliste
+  sind zulässig. Soweit bekannt, den Beginn der Beschwerden als Datum oder Dauer beim Symptom angeben.
+  Ohne Beschwerden „keine Symptome“ (84387000) wählen. Verbindlichkeit: Leitlinie; Empf. 6.1 verlangt
+  die Anamnese bei Verdacht (Expertenkonsens), die Symptome selbst stehen im Hintergrundtext.'
+constraints_de: „Keine Symptome“ schließt andere Einträge aus. Wie der Verdacht entstand, auch durch einen
+  Zufallsbefund, steht in pathwayEntryRoute. Zeichen aus der Werteliste wie Trommelschlegelfinger, Gelbsucht
+  oder Stridor stehen hier, auch wenn sie erst bei der Untersuchung auffallen; andere Untersuchungsbefunde
+  wie vergrößerte Lymphknoten, obere Einflussstauung oder Horner-Syndrom stehen in initialClinicalEvaluation.
+  Beschwerden in der Nachsorge erfasst followUpHistoryFinding, Beratungsanlässe nach der Diagnose reasonForEncounter.
+care_process:
+  trigger: Erstvorstellung mit Verdacht auf Lungenkarzinom
+  frequency:
+    patterns:
+    - once
+    notes: bei der Erstvorstellung
+  responsible_roles:
+  - gp
+  - pulmonologist
+  pathway_refs:
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Event_064dlw4
+    label: Symptome bemerkt
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Event_06p0i5e
+    label: Anfrage von Patient:in mit Symptomen erhalten
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_1p2a6bi
+    label: Anamnese & körperl. Untersuchung durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.2, Empf. 6.1: klinische Evaluation mit Anamnese, Arbeitsanamnese und körperlicher
+      Untersuchung bei vermutetem oder nachgewiesenem Lungenkarzinom (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 112
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.1.1 mit Tab. 18 (Hintergrundtext): Initialsymptome'
+    accessed: '2026-12-25'
+    locator: S. 110
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.1.2 bis 6.1.4 (Hintergrundtext): Symptome des Primärtumors und der Ausbreitung in
+      und außerhalb des Brustkorbs'
+    accessed: '2026-12-25'
+    locator: S. 111–112
+  - source: onkopedia-nsclc-2025-04
+    section: Kap. 4 Klinisches Bild, Tab. 1 (ohne Empfehlungsgrad)
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-25'
+    locator: Druckfassung S. 11
+  - source: gba-kfe-rl
+    section: 'Anlage I (Versicherteninformation), Abschnitt zu den Grenzen der Früherkennung: Beschwerden
+      zwischen zwei Untersuchungen, mit denen Teilnehmende ärztlichen Rat suchen sollen'
+    accessed: '2026-12-25'
+    locator: S. 37–38
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Symptome
+  - Erstvorstellung
+  - Anamnese
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat presentingSymptom), in der Gesamtprüfung
+      2026-12-04 bestätigt
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Wert „Zufallsbefund“ entfernt; der Zugangsweg steht jetzt in pathwayEntryRoute
+    - date: '2026-12-25'
+      change: Werte aus Kap. 6.1.1 bis 6.1.4 der S3-Leitlinie ergänzt (9 SNOMED-CT-Codes), Beginn der
+        Beschwerden als Merkmal
+    - date: '2026-12-25'
+      change: Verwirrtheit (S3-Leitlinie Kap. 6.1.4) als Wert ergänzt und die Abgrenzung zu initialClinicalEvaluation
+        festgelegt
+    reference: docs/audit-log.md §18; docs/audit-log.md §35
+  verification:
+  - run: 2026-12-04-extraktion-codes
+    scope: value_set.codings
+    result: 11 Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-12-04-extraktion-fundstellen
+    scope: evidence.guideline_references
+    result: 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 5 Fundstellen am Wortlaut geprüft; Definition und Rollen auf die Erstvorstellung ausgerichtet;
+      10 neue Codes an tx.fhir.de und tx.fhir.org bestätigt
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Wird der Beginn der Beschwerden in der Praxis erfasst, und wenn ja als Datum oder als Dauer in
+    Wochen? Die S3-Leitlinie nennt keine belegten Höchstwartezeiten (S. 111).
+- id: I2
+  type: clinical
+  status: open
+  text: Nutzt die Hausarztpraxis eine eigene Quelle für Warnzeichen, zum Beispiel die Leitlinie Husten?
+    Für dieses Element wurde keine hausärztliche Leitlinie ausgewertet.
+- id: I3
+  type: mapping
+  status: open
+  text: Observation hat kein eigenes Feld für den Beginn der Beschwerden. Prüfen, ob dafür Condition.onset[x]
+    oder eine Komponente genutzt werden soll.
+- id: I4
+  type: terminology
+  status: open
+  text: 'Weitere Symptome aus Onkopedia NSCLC, Tab. 1, sind nicht als Codes geführt: Schwindel, Armschwäche,
+    Nachtschweiß und Lymphknotenschwellung. ICD-10-GM-Codes aus Kapitel XVIII sind als Alternative nicht
+    geprüft.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.initialentry.initialClinicalEvaluation.v0.1

@@ -1,0 +1,178 @@
+id: mihub.lung.initialentry.pathwayEntryRoute.v0.1
+uuid: 8a3a5f37-b247-46a8-8254-c8462daa83df
+schema_version: '2.1'
+name: pathwayEntryRoute
+label_de: Zugangsweg in den Lungenkrebs-Pfad
+definition_de: 'Weg, auf dem der Verdacht auf ein Lungenkarzinom entstanden ist: Beschwerden mit Vorstellung
+  in der Praxis, Notfall, Zufallsbefund, Früherkennung oder eine Diagnose, die bereits an anderer Stelle
+  gesichert wurde.'
+phase: initialentry
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungskontext
+datatype: CodeableConcept
+cardinality: 1..1
+cardinality_context: per-episode
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'In SNOMED CT (International 20260701, Germany 20261115) und LOINC 2.83 wurde kein Konzept für
+    den Weg gefunden, auf dem ein Krebsverdacht entsteht (Suche an tx.fhir.de und tx.fhir.org, 2026-12-25).
+    Nur Näherungen: 261087003 Incidental und 264931009 Symptomatic sind reine Zusatzangaben ohne Bezug
+    zum Befund; 183452005 Emergency hospital admission ist die Aufnahme, nicht der Zugangsweg; LOINC 11293-8
+    „Type of Referral source“ beschreibt die überweisende Stelle. Auch für das Element selbst wurde kein
+    Code gefunden.'
+  codings:
+  - system: local-no-standard-binding
+    code: symptoms-via-practice
+    display: Symptome, Vorstellung in der Praxis
+    role: value
+  - system: local-no-standard-binding
+    code: emergency-presentation
+    display: Notfall
+    role: value
+  - system: local-no-standard-binding
+    code: incidental-finding
+    display: Zufallsbefund
+    role: value
+  - system: local-no-standard-binding
+    code: early-detection
+    display: Früherkennung
+    role: value
+  - system: local-no-standard-binding
+    code: diagnosis-confirmed-elsewhere
+    display: andernorts gesicherte Diagnose
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.effectiveDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil; Observation.code ist lokal festzulegen. Der oBDS 3.1.0 hat kein
+    Feld für den Entdeckungsweg.
+instruction_de: 'Je Verdachtsabklärung genau einen Wert angeben. Es zählt das Ereignis, das den Verdacht
+  zuerst ausgelöst hat, nicht der spätere Verlauf. „Zufallsbefund“ wählen, wenn eine Bildgebung aus einem
+  anderen Grund auffällig war, „Früherkennung“ nur nach einer Untersuchung im Programm. Verbindlichkeit:
+  keine Norm und keine Empfehlung; die Unterscheidung folgt dem Pfadmodell und Hintergrundtexten der Leitlinien.'
+constraints_de: Die Beschwerden selbst stehen in presentingSymptom, das Ergebnis der Abklärung in initialEntryOutcome.
+  Nebenbefunde einer Früherkennungs-CT ohne Bezug zu Lungenkrebs gehören zu incidentalFinding. Ein Verdacht
+  auf ein Rezidiv in der Nachsorge ist kein Zugangsweg im Sinne dieses Elements.
+care_process:
+  trigger: erster Kontakt wegen des Verdachts auf Lungenkarzinom
+  frequency:
+    patterns:
+    - once
+    notes: je Verdachtsabklärung
+  responsible_roles:
+  - gp
+  - radiologist
+  role_notes: Beim Zufallsbefund kennt zuerst die Radiolog:in den Zugangsweg.
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Gateway_Vorschau_Zugang
+    label: Zugangsweg?
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Event_064dlw4
+    label: Symptome bemerkt
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Gateway_1cs9nvr
+    label: Notfall / akute Beschwerden?
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Event_1lj2wra
+    label: Zufallsbefund erhalten
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.1.1 (Hintergrundtext): Anteil der Erkrankten mit und ohne Symptome bei Erstdiagnose,
+      Vorstellung in der Hausarztpraxis'
+    accessed: '2026-12-25'
+    locator: S. 110–111
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.1 (Hintergrundtext): Entdeckung im Röntgenbild wegen Symptomen oder als Zufallsbefund'
+    accessed: '2026-12-25'
+    locator: S. 117
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 4 Klinisches Bild (ohne Empfehlungsgrad): Zufallsentdeckung bei Thorax-Bildgebung aus
+      anderer Indikation'
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-25'
+    locator: Satz nach Tabelle 1; Druckfassung S. 11
+  - source: mihub-bpmn-initial-entry
+    section: Startereignisse „Symptome bemerkt“ und „Zufallsbefund erhalten“, Weiche zum Notfall
+    accessed: '2026-12-25'
+  - source: mihub-bpmn-overarching
+    section: Weiche „Zugangsweg?“, Zweige „Früherkennung“ und „gesicherte Diagnose“
+    accessed: '2026-12-25'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Zugangsweg
+  - Zufallsbefund
+  - Notfall
+  - Früherkennung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-25'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Neu aus dem Abgleich des Pfadmodells Initialer Einstieg mit der S3-Leitlinie Lungenkarzinom;
+      nimmt den zurückgestellten Kandidaten lungCancerDetectionMode (Entdeckungsweg des Lungenkarzinoms)
+      aus der Quellen-Extraktion 2026-12-03 auf (docs/reviews/2026-12-03-quellen-extraktion)
+    date: '2026-12-25'
+    reference: docs/audit-log.md §35
+  history:
+  - version: 0.1.0
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Erstfassung nach Freigabe durch die Maintainer:in; der frühere Kandidat lungCancerDetectionMode
+        ist darin aufgegangen
+    - date: '2026-12-25'
+      change: Der Wert „Zufallsbefund“ kommt aus presentingSymptom hierher
+    - date: '2026-12-25'
+      change: Übergreifendes BPMN-Modell als Fundstelle ergänzt
+    reference: docs/audit-log.md §35
+  verification:
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Codes, Definition, Datentyp, Kardinalität
+    result: 5 Fundstellen am Wortlaut bzw. am Modell geprüft; kein passender Standardcode an tx.fhir.de
+      und tx.fhir.org, daher lokale Werte
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Wer erfährt von einem Zufallsbefund, wenn eine andere Fachrichtung oder ein Krankenhaus die auslösende
+    Untersuchung veranlasst hat? Der Absender ist im Pfadmodell nicht dargestellt (Frage an die Radiologie).
+- id: I2
+  type: clinical
+  status: open
+  text: Wie wird zugeordnet, wenn mehrere Wege zutreffen, zum Beispiel Beschwerden seit Wochen und dann
+    Vorstellung als Notfall? Der Vorschlag, das erste auslösende Ereignis zu nehmen, ist klinisch zu bestätigen.
+- id: I3
+  type: modelling
+  status: open
+  text: Karzinome, die zwischen zwei Früherkennungsrunden auffallen, haben keinen eigenen Wert; der frühere
+    Kandidat lungCancerDetectionMode unterschied sie. Reicht die Ableitung aus den Elementen der Früherkennung,
+    oder braucht es den Wert?
+- id: I4
+  type: modelling
+  status: open
+  text: Das Element ist Pflicht (1..1), es gibt aber keinen Wert „unbekannt“. Soll er ergänzt werden,
+    etwa für Personen, die mit gesicherter Diagnose ohne Vorbefunde kommen? Das übergreifende Pfadmodell
+    hat für sie den Zweig „gesicherte Diagnose“; gemeint ist vermutlich eine andernorts gesicherte Diagnose.
+- id: I5
+  type: source
+  status: open
+  text: Eine europäische Einteilung der Entdeckungswege (ENCR, 2001) ist nicht am Original geprüft.
+related_elements: []
