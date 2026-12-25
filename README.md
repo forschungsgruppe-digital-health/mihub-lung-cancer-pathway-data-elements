@@ -127,6 +127,7 @@ Jedes Datenelement ist eine eigene, versionierte `.yaml`-Datei (Versionsregeln: 
 | [`registry/`](./registry/)                                                                          | Verzeichnisse, auf die die Elemente verweisen: Quellen (`sources.yaml`, mit Version, URL und Evidenzskala), Rollen (`roles.yaml`), Prüfläufe (`verification-runs.yaml`); `validate.py` prüft die Verweise |
 | [`schemas/TEMPLATE.element.yaml`](./schemas/TEMPLATE.element.yaml)                                 | Vorlage zum Kopieren für neue Datenelemente        |
 | [`templates/datenelement-erhebung.xlsx`](./templates/README.md)                                   | Excel-Erhebungs-Vorlage (Klinik-Spur, ohne Git/YAML) |
+| [`templates/datenelement-abnahme.xlsx`](./docs/acceptance-procedure.md)                           | Excel-Mappe für die fachliche Abnahme, ein Blatt je Phase (Verfahren: Vorschlag, noch nicht bestätigt) |
 
 ### Aggregierte Sichten (autogeneriert)
 
@@ -141,6 +142,7 @@ Jedes Datenelement ist eine eigene, versionierte `.yaml`-Datei (Versionsregeln: 
 | [`catalog/README.md`](./catalog/README.md) | Begleittext zu den Sichten: Lizenz, Drittinhalte und Pflichtvermerke (LOINC, SNOMED CT), gilt auch für die CSV-Dateien |
 | [`docs/phases-overview.md`](./docs/phases-overview.md)                             | Lesefreundliche Phasen-Übersicht (10 Spalten, gruppiert); Codings, Standards und Quellen je Element vollständig in Kurzform, mit Link zur YAML |
 | [`docs/methodology.md`](./docs/methodology.md)                                     | Methodik, Gap-Analyse, Designentscheidungen               |
+| [`docs/acceptance-procedure.md`](./docs/acceptance-procedure.md)     | Fachliche Abnahme der Datenelemente: Ablauf, Kriterien, Regeln, Stellen (Vorschlag) |
 | [`docs/audit-log.md`](./docs/audit-log.md)                           | Audit-Trail (Quellen, Codings, Iterationen)               |
 | [`GLOSSARY.md`](./GLOSSARY.md)                                                     | Akronyme, Skalen, Frequenz-Codes, Standard-Identifier     |
 | [`NOTICE.md`](./NOTICE.md)                                                         | Hinweise zu Inhalten Dritter (Terminologien, Fundstellen, Messinstrumente) mit Quellen und Lesedatum |
@@ -157,6 +159,8 @@ Jedes Datenelement ist eine eigene, versionierte `.yaml`-Datei (Versionsregeln: 
 | [`scripts/build-fhir-logical-models.py`](./scripts/build-fhir-logical-models.py)                   | YAML → FHIR Logical Model (FSH, on-demand, projekt-agnostisch). Meta-Modell der Katalogeinträge (je Element eine Instanz), kein klinisches Datenmodell; nicht abgebildet: `data_flows`, Zitat (`quote`), Prüfdatum und Fundort der Quellen (`accessed`, `locator`) sowie `provenance.origin`, `.history`, `.verification`. Kompiliert mit SUSHI |
 | [`scripts/build-elicitation-workbook.py`](./scripts/build-elicitation-workbook.py)                 | Excel-Erhebungs-Vorlage erzeugen (schema-getrieben; benötigt `openpyxl`) |
 | [`scripts/import-elicitation-workbook.py`](./scripts/import-elicitation-workbook.py)               | Ausgefüllte Excel-Mappe → YAML-Entwürfe (`elements/_incoming/`); Spalten werden über die Kopfzeile zugeordnet |
+| [`scripts/build-acceptance-workbook.py`](./scripts/build-acceptance-workbook.py)                   | YAML → Abnahme-Mappe (Gesamtdatei) und je Stelle eine Kopie; Einstellungen in `templates/acceptance/` (benötigt `openpyxl`) |
+| [`scripts/merge-acceptance-workbooks.py`](./scripts/merge-acceptance-workbooks.py)                 | Ausgefüllte Abnahme-Kopien in der Gesamtdatei zusammenführen; ändert keine Elemente und keinen Status |
 | [`scripts/verify-terminology.py`](./scripts/verify-terminology.py)                                 | Alle Codings per `$lookup` gegen einen FHIR-Terminologieserver prüfen (Default: MII TermServ, mTLS mit Client-Zertifikat; Querprüfung mit `--base-url https://tx.fhir.de/fhir`, ohne Zertifikat) |
 | [`scripts/check-duplicates.py`](./scripts/check-duplicates.py)                                      | Dubletten-/Ähnlichkeitsprüfung neuer Kandidaten gegen den Bestand |
 | [`scripts/check-license-privacy.py`](./scripts/check-license-privacy.py)                            | Lizenz- und Datenschutzprüfung: fremde E-Mail-Adressen, Initialen, Zitate aus fremden Quellen, MedDRA, Pflichtvermerke (Skill `license-privacy-check`) |
@@ -298,7 +302,7 @@ Die eigenen Inhalte dieses Repositorys stehen unter zwei abgestimmten Lizenzen. 
 | `catalog/` | CC BY 4.0 |
 | `docs/` und die Markdown-Dateien im Wurzelverzeichnis (einschließlich `GLOSSARY.md`) | CC BY 4.0. Ausnahme: `CODE_OF_CONDUCT.md` ist aus dem Contributor Covenant 2.1 angepasst; die Lizenz der Vorlage ist nicht bestätigt (siehe `NOTICE.md`); `docs/screening/RadLex-License-2.1.pdf` ist der Lizenztext der RSNA, den die RadLex-Lizenz mitzugeben verlangt |
 | `schemas/` | CC BY 4.0 (Entscheidung der Maintainer:in, 2026-12-20) |
-| `templates/` (Erhebungsmappe und Anleitung) | CC BY 4.0 (Entscheidung der Maintainer:in, 2026-12-20); Beiträge, die mit der Mappe eingehen, ebenfalls unter CC BY 4.0 |
+| `templates/` (Erhebungs- und Abnahme-Mappe, Einstellungen, Anleitung) | CC BY 4.0 (Entscheidung der Maintainer:in, 2026-12-20), ohne die Drittinhalte der Abnahme-Mappe (Blatt „Rechte Dritter“); Beiträge, die mit der Mappe eingehen, ebenfalls unter CC BY 4.0 |
 | `scripts/` | Apache 2.0 (Kopfzeile `SPDX-License-Identifier: Apache-2.0` in jeder Datei) |
 | `skills/` (Agent Skills, `SKILL.md`) | CC BY 4.0 (Entscheidung der Maintainer:in, 2026-12-21) |
 
@@ -314,7 +318,7 @@ Der Katalog nennt Codes fremder Terminologien mit ihren Anzeigetexten und belegt
 
 Nicht unter CC BY 4.0 stehen:
 
-- **Codes und Anzeigetexte fremder Terminologien:** Einträge in `value_set.codings[]` mit einem anderen `system` als `local-no-standard-binding`, außerdem Codes und Bezeichnungen fremder Terminologien in Hinweis-, Mapping- und Prüftexten (auch in `catalog/`, `docs/` und `GLOSSARY.md`).
+- **Codes und Anzeigetexte fremder Terminologien:** Einträge in `value_set.codings[]` mit einem anderen `system` als `local-no-standard-binding`, außerdem Codes und Bezeichnungen fremder Terminologien in Hinweis-, Mapping- und Prüftexten (auch in `catalog/`, `docs/`, `templates/` und `GLOSSARY.md`).
 - **Bezeichnungen aus fremden Quellen:** Titel, Kapitel- und Tabellenüberschriften und Namen von Feldern, Skalen und Instrumenten, die als Teil einer Fundstelle genannt sind. Wörtliche Zitate aus fremden Quellen sind seit 2026-12-21 durch Fundstellen ersetzt (ältere Fassungen in der Git-Historie enthalten sie noch). Der Wortlaut der eigenen MiHUB-Erhebungen steht unter CC BY 4.0.
 - **Namen und Marken** von Messinstrumenten und Organisationen sowie Logos.
 

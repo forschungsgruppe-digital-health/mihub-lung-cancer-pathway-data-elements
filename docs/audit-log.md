@@ -2131,3 +2131,27 @@ Hauptsitzung aus. Zum Eintrag 25619458 (DOI 10.5281/zenodo.25619458) kamen unter
 25485290 (`v0.2.0-rc.1`): Apache-2.0, CC BY-ND 4.0 und „Third-party terminology content – see NOTICE.md“ mit Link auf die `NOTICE.md`
 des Tags `v0.3.0-rc.1`. Vor dem Veröffentlichen mit dem öffentlichen Stand verglichen: keine andere Angabe geändert. Danach ohne
 Anmeldung über die Zenodo-API bestätigt; Archivdatei und DOI unverändert. Die Checkliste in `docs/releases/v0.3.0-rc.1.md` ist nachgezogen.
+
+## 38 Abnahmeverfahren vorgeschlagen: Beschreibung, Excel-Mappe, Skripte (2026-12-25)
+
+Auftrag der Maintainer:in vom 2026-12-25: ein einfaches, wenig förmliches Abnahmeverfahren vorschlagen und Methoden sowie Kriterien recherchieren; nach Vorlage
+des Entwurfs die Freigabe „Ja, einreichen“ für einen Pull Request gegen `dev`. **Kein Datenelement und kein Status wurde geändert.**
+
+| Datei | Inhalt |
+| --- | --- |
+| `docs/acceptance-procedure.md` | Ablauf, Kriterien, Regeln, Stellen, Methodenvergleich, Befehle; als Vorschlag gekennzeichnet |
+| `templates/datenelement-abnahme.xlsx` | Gesamtdatei mit 175 Elementen in sechs Phasenblättern; Katalogstand `b14e502` |
+| `templates/acceptance/config.yaml`, `questions.yaml` | Stellen, Themen, Texte; Fragen zu 137 Elementen, abgeleitet aus offenen Punkten (`issues`) |
+| `scripts/build-acceptance-workbook.py`, `merge-acceptance-workbooks.py`, `_acceptance.py` | Mappe und Kopien erzeugen, Rückmeldungen zusammenführen |
+| `README.md`, `templates/README.md`, `requirements.txt`, `.gitattributes` | Verweise und Kommentare nachgezogen |
+
+**Auf Nachfrage der Maintainer:in ergänzt:** Spalte „Schritt im Pfadmodell“ aus `care_process.pathway_refs`. 56 von 175 Elementen haben eine Zuordnung
+(Konventioneller Einstieg 12 von 12, Screening 44 von 51); bei den übrigen 119 steht „noch nicht zugeordnet“.
+
+**Geprüft:** alle 175 Elemente genau einmal enthalten, Bezeichnung und Definition wortgleich mit dem YAML; Durchlauf mit sieben ausgefüllten Kopien; Abbruch ohne
+Schreiben bei falscher, doppelter, unlesbarer oder schon verwendeter Datei; unabhängige Gegenprüfung durch drei KI-Agenten mit 26 Befunden (zwei schwer: Rückmeldungen
+konnten beim Zusammenführen still verloren gehen oder unter einer geänderten Frage landen), alle behoben bis auf den Eintrag in `AI_USAGE.md`; Nachprüfung durch zwei weitere Agenten mit acht kleineren Befunden, ebenfalls behoben; keine Personennamen, E-Mail-Adressen oder lokalen Pfade in den Dateien. Mit LibreOffice geprüft,
+nicht mit Microsoft Excel.
+
+**Offen:** Zuordnung der Stellen, Fristen, Wirkung auf den Status, Benennung von PRAXIS und PALL, Probelauf, fehlende Pfadschritte, Eintrag in `AI_USAGE.md`
+(nur nach Zustimmung der Maintainer:in).
