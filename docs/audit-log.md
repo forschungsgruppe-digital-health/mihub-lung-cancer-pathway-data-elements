@@ -2136,7 +2136,8 @@ Anmeldung über die Zenodo-API bestätigt; Archivdatei und DOI unverändert. Die
 
 Auftrag der Maintainer:in vom 2026-12-25: den 119 Datenelementen ohne `care_process.pathway_refs` die passenden Schritte der BPMN-Modelle
 zuordnen und zur Freigabe vorlegen. Die Vorschläge lagen je Element mit Begründung und Einschätzung vor; Freigabe am selben Tag für alle
-109 Vorschläge („Ja, alle eintragen“). Git- und GitHub-Schritte führte die Hauptsitzung in diesem Auftrag aus (Claude Code, Opus 5.6).
+109 Vorschläge („Ja, alle eintragen“). Die neuen Texte zweier offener Punkte (39.3) wurden danach mit Wortlaut vorgelegt und am selben Tag
+eigens freigegeben („Ja, berichtigen“). Git- und GitHub-Schritte führte die Hauptsitzung in diesem Auftrag aus (Claude Code, Opus 5.6).
 §38 gehört zum Vorschlag für das Abnahmeverfahren und liegt in einem eigenen Pull Request.
 
 ### 39.1 Vorgehen
@@ -2178,6 +2179,8 @@ Damit haben 165 von 175 Elementen einen Verweis, zusammen 356 Verweise (vorher 5
 | --- | --- |
 | 109 Dateien unter `elements/` | `care_process.pathway_refs` ergänzt (226 Verweise), Eintrag in `provenance.history`. 34 Elemente erhalten eine neue Patch-Version; 75 hatten seit `v0.3.0-rc.1` schon eine, dort kommt nur ein Eintrag hinzu (`howto-add-element.md` §C) |
 | `elements/screening/invasiveWorkupProcedure.yaml` | zusätzlich offener Punkt I1: Der letzte Halbsatz nennt jetzt den Verweis auf den Diagnostikpfad statt eines fehlenden Verweises |
+| `elements/screening/screeningCaseConference.yaml` | nur offener Punkt I5: Grund für den fehlenden Verweis ist jetzt, dass die Modelle keine Fallkonferenz zum Befund der Früherkennung zeigen, nicht mehr ein fehlender Rückweg. Eintrag in der Versionsgeschichte, Version bleibt 0.1.1 |
+| `elements/screening/workupOutcome.yaml` | zusätzlich offener Punkt I2: nennt jetzt die Nachricht vom Tumorboard an die zuweisende Einrichtung (Diagnostikpfad) statt eines fehlenden Weges; eine eigene Rückmeldung an die Früherkennung fehlt weiterhin. Version bleibt 0.1.1 |
 | `catalog/data-dictionary.csv`, `.md` | neu erzeugt (Versionsnummern) |
 | `README.md`, `docs/methodology.md`, `docs/schema-2.0-migration.md` | Zahl der Elemente mit Verweis, Eintrag im Iterationsprotokoll, überholte Aussage „noch nicht befüllt“ ersetzt |
 
@@ -2195,7 +2198,7 @@ einen Zusatz.
 | `decisionAidResponse` | unverändert | — | ohne Schritt | Die Person füllt die Entscheidungshilfe freiwillig selbst aus, vor oder nach dem Gespräch in der Praxis. Dafür zeigt das Modell auf ihrer Seite keinen Schritt; das Aufklärungsgespräch selbst führt die Praxis. Lücke im Modell: Es fehlt ein Schritt bei der versicherten Person, an dem sie die Entscheidungshilfe vor oder nach dem Aufklärungsgespräch ausfüllt. |
 | `invasiveWorkupProcedure` | 0.1.1 | Gewebeentnahme durchführen, Lane Pneumologie (Diagnostik); Gewebeentnahme durchführen, Lane Radiologie (Diagnostik) | grob | Das Früherkennungsmodell endet vor dem Eingriff. Im Diagnostikpfad führen Pneumologie und Radiologie die Gewebeentnahme durch; eine Operation zur Abklärung ist dort nicht abgebildet. Lücke im Modell: Im Diagnostikpfad fehlt ein Schritt für die diagnostische Operation durch die Thoraxchirurgie. |
 | `participantExperienceFeedback` | unverändert | — | ohne Schritt | Nach der Mitteilung des Ergebnisses sieht das Modell keine Befragung der Teilnehmenden vor. Schritte mit dem Wort „Rückmeldung“ betreffen den Befund oder die Teilnahme, nicht das Erleben der Früherkennung. Lücke im Modell: Es fehlt ein freiwilliger Schritt bei der versicherten Person, an dem sie nach der Besprechung des Ergebnisses die Früherkennung bewertet. |
-| `screeningCaseConference` | unverändert | — | ohne Schritt | Für eine Fallkonferenz zu Befunden der Früherkennung zeigen die Modelle keinen eigenen Schritt. Ein Tumorboard vor Beginn der Abklärung ist nur für die Region Cottbus eingezeichnet, sonst folgt es erst nach den Untersuchungen. Lücke im Modell: Es fehlt eine Fallkonferenz vor Beginn der Abklärung für alle Regionen, mit Bezug zum Befund der Früherkennung. |
+| `screeningCaseConference` | 0.1.1 | — | ohne Schritt | Für eine Fallkonferenz zu Befunden der Früherkennung zeigen die Modelle keinen eigenen Schritt. Ein Tumorboard vor Beginn der Abklärung ist nur für die Region Cottbus eingezeichnet, sonst folgt es erst nach den Untersuchungen. Lücke im Modell: Es fehlt eine Fallkonferenz vor Beginn der Abklärung für alle Regionen, mit Bezug zum Befund der Früherkennung. |
 | `screeningDataUseConsent` | 0.1.1 | Aufklärungsgespräch (§2 Abs.1 Nr.4) (Früherkennung); Aufklärung Niedrigdosis-CT durchführen (Früherkennung) | wahrscheinlich | Die Einwilligung wird beim Aufklärungsgespräch in der Praxis oder bei der Aufklärung vor der CT eingeholt. Beide Schritte nennen sie nicht; der vorhandene Einwilligungsschritt gilt nur für die Übermittlung des Befunds. Lücke im Modell: Es fehlt ein Schritt zum Einholen und Widerrufen der Einwilligungen in zentrale Speicherung, Registerabgleich und Forschung. |
 | `screeningEpisode` | 0.1.1 (neu) | Zulässigkeitsvoraussetzungen prüfen (§2) (Früherkennung); Teilnahme nicht möglich (Früherkennung); Keine Teilnahme (Entscheidung dokumentiert) (Früherkennung) | wahrscheinlich | Die Teilnahme beginnt mit der Prüfung der Voraussetzungen; sie endet, wenn diese fehlen oder die Person ablehnt. Ein weiteres Ende im Modell, der Übergang in die Abklärung, ist nicht zugeordnet. Ein Aussetzen der Teilnahme zeigt das Modell nicht. Lücke im Modell: Es fehlt ein Schritt, an dem die Teilnahme ausgesetzt oder nach mehreren Runden aus anderen Gründen beendet wird. |
 | `workupOutcome` | 0.1.1 | Patient:in im Lungentumorboard besprechen (nach den Untersuchungen) (Diagnostik); Lungenkarzinom gesichert? (Gesamtpfad) | wahrscheinlich | Das Tumorboard bespricht die Befunde der Abklärung und hält die Diagnose im Bericht fest; danach fragt der Gesamtpfad, ob Lungenkrebs gesichert ist. Ergebnisse wie „ungeklärt“ oder „nicht erfolgt“ sieht er nicht vor. Lücke im Modell: Das Tumorboard benachrichtigt nur allgemein die zuweisende Einrichtung; eine Rückmeldung des Ergebnisses an die Praxis der Früherkennung ist nicht eigens gezeigt. |
@@ -2337,10 +2340,10 @@ einen Zusatz.
 | Prüfung | Ergebnis |
 | --- | --- |
 | `scripts/validate.py` | 175 von 175 Elementen gültig |
-| Feldvergleich mit dem Stand vor der Änderung, maschinell | nur Verweise, Versionsnummern, Versionsgeschichte und I1 in `invasiveWorkupProcedure` geändert; die übrigen 66 Elemente unverändert |
+| Feldvergleich mit dem Stand vor der Änderung, maschinell | nur Verweise, Versionsnummern, Versionsgeschichte und die drei offenen Punkte aus 39.3 geändert; die übrigen 65 Elemente unverändert |
 | Verweise gegen die Modelldateien, maschinell | alle 356 IDs vorhanden; Beschriftungen der 226 neuen Verweise stimmen bis auf die Bereinigungen aus 39.3 |
 | Lizenz und Datenschutz, Zenodo-Metadaten, Agent-Skills, generierte Sichten | ohne neuen Befund |
-| Unabhängige Gegenprüfung (zwei Runden mit je drei KI-Agenten) | alle 119 Zeilen und 226 Verweise gegen YAML und Modelldateien: kein falscher Verweis; 19 Punkte zu Begründungen, Einschätzungen, Beschriftungen und Dokumentation, behoben bis auf die Texte zweier offener Punkte (39.6) |
+| Unabhängige Gegenprüfung (zwei Runden mit je drei KI-Agenten) | alle 119 Zeilen und 226 Verweise gegen YAML und Modelldateien: kein falscher Verweis; 19 Punkte zu Begründungen, Einschätzungen, Beschriftungen und Dokumentation, alle behoben, die Texte zweier offener Punkte nach eigener Freigabe (39.3) |
 
 Gegenüber der freigegebenen Vorlage sind die Schritte unverändert. Geändert sind nach der Gegenprüfung drei Einschätzungen
 (`ctAbdomenFollowUp`, `systemicTherapyRegimen`, `advanceDirectiveDocument`: „wahrscheinlich“ statt „sicher“), die Begründung oder Lücke
@@ -2349,9 +2352,6 @@ bei elf Elementen und der Zusatz „(nach den Untersuchungen)“ beim Lungentumo
 ### 39.6 Offen
 
 - **Klinische Prüfung** der Zuordnung, vor allem der 19 groben.
-- **Texte zweier offener Punkte:** I5 in `screeningCaseConference` und I2 in `workupOutcome` sagen, im BPMN-Modell fehle der Weg von der
-  spezialisierten Einrichtung zurück. Der Diagnostikpfad zeigt aber eine Nachricht vom Tumorboard an die zuweisende Einrichtung, ohne die
-  Früherkennung zu nennen. Nicht geändert, weil von der Freigabe nicht umfasst.
 - **Auffälligkeiten in den Pfadmodellen** (nicht hier geändert, dem Pfad-Repository noch nicht gemeldet):
   - Nachsorge: Bei „Weiterbehandlung (Rezidiv, Neubildung) notwendig?“ wirken die Ausgänge „Ja“ und „Nein“ vertauscht. „Rezidiv oder
     Neubildung vorhanden?“ wird nur bei unauffälliger Bildgebung erreicht, „Komplikation oder Toxizität vorhanden?“ nur nach angeforderter
