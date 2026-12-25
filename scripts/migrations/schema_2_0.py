@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Migration der Datenelemente von Schema 1.x auf Schema 2.0 (2026-12-21).
 
 Aufruf (aus dem Repo-Wurzelverzeichnis):
