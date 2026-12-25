@@ -1862,7 +1862,7 @@ führte die Hauptsitzung in diesem Auftrag aus (Claude Code, Opus 5.6).
 | `dev` → `main` | PR #49 gemergt, Footer `Release-As: 0.3.0-rc.1` |
 | Release-PR | PR #50 (release-please) mit `date-released: 2026-12-25` in `CITATION.cff` gemergt; Tag `v0.3.0-rc.1`, GitHub-Prerelease |
 | GitHub-Release-Seite | Textblock mit „Author draft“ und den Pflichtvermerken (LOINC, SNOMED CT, BfArM, RadLex, NCI Thesaurus, RadElement) über den Changelog gesetzt |
-| Zenodo | Eintrag 25619458, DOI 10.5281/zenodo.25619458 unter dem Konzept-DOI 10.5281/zenodo.21083229; Metadaten und Archivdatei geprüft (175 Elemente, ohne Entwürfe). Offen (nur Maintainer:in, Weboberfläche): unter „Rights“ Apache-2.0, CC BY-ND 4.0 und „Third-party terminology content – see NOTICE.md“ ergänzen |
+| Zenodo | Eintrag 25619458, DOI 10.5281/zenodo.25619458 unter dem Konzept-DOI 10.5281/zenodo.21083229; Metadaten und Archivdatei geprüft (175 Elemente, ohne Entwürfe). Rechteangaben (Apache-2.0, CC BY-ND 4.0, „Third-party terminology content – see NOTICE.md“) am 2026-12-25 nachgetragen, siehe §37.8 |
 
 ### 36.2 Aufräumen
 
@@ -2123,4 +2123,11 @@ Element in `provenance.verification[]`.
 - **OPS 2027:** Die MII-Wertelisten führen Jahrgänge nur bis 2026.
 - **V-Lung-RADS:** Umstellung auf die ACR-Fassung 2026 erst, wenn die S3-Leitlinie sie übernimmt (`lungRadsCategory`).
 - **Entwürfe** in `docs/screening/entwuerfe/` und das Dossier sind Arbeitsstände und wurden nicht nachgezogen.
-- **Zenodo:** Rechteangaben zu `v0.3.0-rc.1` (§36.1) stehen noch aus.
+
+### 37.8 Zenodo: Rechteangaben zu `v0.3.0-rc.1`
+
+Auftrag der Maintainer:in vom 2026-12-25; angemeldet hat sich die Maintainer:in selbst, die Eingabe über die Weboberfläche führte die
+Hauptsitzung aus. Zum Eintrag 25619458 (DOI 10.5281/zenodo.25619458) kamen unter „Licenses“ drei Angaben hinzu, wie beim Eintrag
+25485290 (`v0.2.0-rc.1`): Apache-2.0, CC BY-ND 4.0 und „Third-party terminology content – see NOTICE.md“ mit Link auf die `NOTICE.md`
+des Tags `v0.3.0-rc.1`. Vor dem Veröffentlichen mit dem öffentlichen Stand verglichen: keine andere Angabe geändert. Danach ohne
+Anmeldung über die Zenodo-API bestätigt; Archivdatei und DOI unverändert. Die Checkliste in `docs/releases/v0.3.0-rc.1.md` ist nachgezogen.
