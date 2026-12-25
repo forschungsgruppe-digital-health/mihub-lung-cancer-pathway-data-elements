@@ -160,6 +160,7 @@ Jedes Datenelement ist eine eigene, versionierte `.yaml`-Datei (Versionsregeln: 
 | [`scripts/verify-terminology.py`](./scripts/verify-terminology.py)                                 | Alle Codings per `$lookup` gegen einen FHIR-Terminologieserver prüfen (Default: MII TermServ, mTLS mit Client-Zertifikat; Querprüfung mit `--base-url https://tx.fhir.de/fhir`, ohne Zertifikat) |
 | [`scripts/check-duplicates.py`](./scripts/check-duplicates.py)                                      | Dubletten-/Ähnlichkeitsprüfung neuer Kandidaten gegen den Bestand |
 | [`scripts/check-license-privacy.py`](./scripts/check-license-privacy.py)                            | Lizenz- und Datenschutzprüfung: fremde E-Mail-Adressen, Initialen, Zitate aus fremden Quellen, MedDRA, Pflichtvermerke (Skill `license-privacy-check`) |
+| [`scripts/check-zenodo-metadata.py`](./scripts/check-zenodo-metadata.py)                            | Vergleicht `.zenodo.json` mit `CITATION.cff` (Titel, Autor:innen, Schlagwörter, Lizenz); läuft in der CI |
 
 ### Agent Skills (werkzeug-unabhängig)
 
@@ -360,7 +361,7 @@ archivierte Release (Concept-DOI, alle Versionen). Maschinenlesbare Metadaten in
 
 > **Concept-DOI (alle Versionen):** [10.5281/zenodo.21083229](https://doi.org/10.5281/zenodo.21083229) —
 > archivierte Fassungen sind Release Candidates (Prerelease, Author Draft). Diese Fassung: `v0.3.0-rc.1`
-> (den Versions-DOI vergibt Zenodo beim Archivieren). Vorgänger: `v0.2.0-rc.1`
+> ([10.5281/zenodo.25619458](https://doi.org/10.5281/zenodo.25619458)). Vorgänger: `v0.2.0-rc.1`
 > ([10.5281/zenodo.25485290](https://doi.org/10.5281/zenodo.25485290)). Zurückgezogen, Dateien gesperrt
 > seit 2026-12-21 (Drittinhalte ohne die geforderten Vermerke): `v0.1.0-rc.1`
 > ([10.5281/zenodo.21083230](https://doi.org/10.5281/zenodo.21083230)) und `v0.1.0-rc.2`
