@@ -51,14 +51,15 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
   resource: DiagnosticReport
   path: DiagnosticReport.conclusionCode
-  notes: MII KDS Bildgebung 2026.0.0 (MII_PR_Bildgebung_Radiologischer_Befund). conclusionCode 0..* MS
+  notes: MII KDS Bildgebung 2027.0.0 (MII_PR_Bildgebung_Radiologischer_Befund). conclusionCode 0..* MS
     ('Strukturiertes Fazit') mit den Slices coding:sct (REQUIRED https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/ValueSet/mii-vs-bildgebung-findings-sct
-    = < 404684003 |Clinical finding|) und coding:icd10-gm (REQUIRED ICD-10-GM). DiagnosticReport.imagingStudy
-    1..* ist Pflicht (Referenz auf mii-pr-bildgebung-bildgebungsstudie der Untersuchung brainMriHighRisk
-    bzw. brainMriUnderTherapy); DiagnosticReport.code mit LOINC-Slice REQUIRED mii-vs-bildgebung-diagnostic-report-code-lnc
-    (Dokument-LOINC der Radiologie). Anzahl und Größe der Herde optional als Observation https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
-    über DiagnosticReport.result. Werte, die keine Clinical findings sind, siehe offener Punkt. Bei den
-    Trendcodes 359746009, 268910001 und 271299001 den Befund zusätzlich in DiagnosticReport.conclusion
+    = < 404684003 |Clinical finding| oder < 399060005 |Imaging observable|) und coding:icd10-gm (REQUIRED
+    ICD-10-GM). DiagnosticReport.imagingStudy 1..* ist Pflicht (Referenz auf mii-pr-bildgebung-bildgebungsstudie
+    der Untersuchung brainMriHighRisk bzw. brainMriUnderTherapy); DiagnosticReport.code mit LOINC-Slice
+    REQUIRED mii-vs-bildgebung-diagnostic-report-code-lnc (Dokument-LOINC der Radiologie). Anzahl und
+    Größe der Herde optional als Observation https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
+    über DiagnosticReport.result. Werte außerhalb von mii-vs-bildgebung-findings-sct siehe offener Punkt.
+    Bei den Trendcodes 359746009, 268910001 und 271299001 den Befund zusätzlich in DiagnosticReport.conclusion
     als Text angeben (siehe offener Punkt zu den Trendcodes).
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -139,7 +140,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.2.0
+  version_number: 0.2.1
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -196,6 +197,16 @@ provenance:
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25;
       docs/audit-log.md §32; docs/audit-log.md §33
+  - version: 0.2.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Mapping auf MII KDS Bildgebung auf 2027.0.0 aktualisiert und ValueSet der Befundcodes ergänzt
+        (zusätzlich Imaging observables); offener Punkt zur Abbildung der Befundkategorien angeglichen.
+    - date: '2026-12-25'
+      change: 'Offener Punkt I1 abgeschlossen: Beide geprüften MII-Profile der Onkologie sind bereits
+        als Mappings eingetragen.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -225,30 +236,40 @@ provenance:
     scope: value_set.codings, instruction_de, standard_mappings, issues, related_elements
     result: 709137006 statt 419984006 (an MII TermServ und tx.fhir.de geprüft), Trendcode-Vorbehalt ergänzt,
       isPartOf statt specializes; Gegenrichtung ergänzt
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, issues
+    result: 'MII KDS Bildgebung 2027.0.0 am FHIR-Paket geprüft: mii-vs-bildgebung-findings-sct um Nachfahren
+      von 399060005 erweitert, Angabe berichtigt; conclusionCode, imagingStudy und code unverändert. 260415000
+      bleibt dort unzulässig (Prüfung an tx.fhir.de und tx.fhir.org). Mappings auf mii-pr-onko-verlauf
+      und mii-pr-onko-fernmetastasen im Element vorhanden.'
 issues:
 - id: I1
   type: mapping
-  status: open
+  status: decided
   text: 'Zusätzliches nationales Ziel prüfen: Neben dem radiologischen Befund (MII Bildgebung, DiagnosticReport.conclusionCode)
     bildet MII KDS Onkologie den Fernmetastasen-Verlauf in mii-pr-onko-verlauf (component:Fernmetastasen_Verlauf,
     ValueSet mii-vs-onko-verlauf-fernmetastasen) und die Metastase selbst in mii-pr-onko-fernmetastasen
     ab. Der oBDS-Tumorstatus 17.5 bezieht sich auf alle Fernmetastasen, nicht nur auf das ZNS, und führt
     für „regredient“ keinen eigenen Wert (Abbildungsregel siehe folgender Punkt).'
+  resolved: '2026-12-25'
+  resolution: 'Beide Ziele sind als Mappings eingetragen (MII KDS Onkologie 2026.0.3): mii-pr-onko-verlauf
+    mit component:Fernmetastasen_Verlauf und mii-pr-onko-fernmetastasen. Die Abbildungsregel für oBDS
+    17.5 bleibt unter I2 offen.'
 - id: I2
   type: mapping
   status: open
   text: 'Befundkategorien von brainMriFinding auf die Zielstandards abbilden. (1) MII Bildgebung: DiagnosticReport.conclusionCode.coding:sct
-    ist REQUIRED an Clinical findings (< 404684003) gebunden. 260415000 ''Not detected'' (Elternkonzept
-    272519000 Absence findings) ist ein Qualifier-Wert und in diesem Slice unzulässig. Für ''kein Nachweis''
-    ist ein Ersatz zu bestimmen oder die Kategorie nur oBDS-seitig abzubilden. ''Unklar'' ist seit 2026-12-20
-    wie in ctThoraxFinding mit 709137006 ''Patient condition undetermined'' kodiert (Clinical finding,
-    im MII-Slice zulässig); der frühere Qualifier-Wert 419984006 ''Inconclusive'' ist entfallen. (2) oBDS
-    17.5 (gilt für alle Fernmetastasen): 94225005 → R nur bei zuvor bestehender bzw. durch Therapie erreichter
-    Fernmetastasenfreiheit, bei bereits bestehenden Fernmetastasen P (Hinweis im oBDS-XSD); jeweils mit
-    11.1 Lokalisation BRA und 11.2 Datum. 359746009 → N; 271299001 → P; 260415000 → K, nur wenn auch andernorts
-    keine Fernmetastasen bestehen; 709137006 → F. Für 268910001 ''regredient'' gibt es keinen eigenen
-    Wert (allenfalls T Residuen). Zu entscheiden: Ersatzcode für ''kein Nachweis'' und die verbindliche
-    Abbildungsregel für oBDS 17.5.'
+    ist REQUIRED an Clinical findings (< 404684003) und Imaging observables (< 399060005) gebunden. 260415000
+    ''Not detected'' (Elternkonzept 272519000 Absence findings) ist ein Qualifier-Wert und in diesem Slice
+    unzulässig. Für ''kein Nachweis'' ist ein Ersatz zu bestimmen oder die Kategorie nur oBDS-seitig abzubilden.
+    ''Unklar'' ist seit 2026-12-20 wie in ctThoraxFinding mit 709137006 ''Patient condition undetermined''
+    kodiert (Clinical finding, im MII-Slice zulässig); der frühere Qualifier-Wert 419984006 ''Inconclusive''
+    ist entfallen. (2) oBDS 17.5 (gilt für alle Fernmetastasen): 94225005 → R nur bei zuvor bestehender
+    bzw. durch Therapie erreichter Fernmetastasenfreiheit, bei bereits bestehenden Fernmetastasen P (Hinweis
+    im oBDS-XSD); jeweils mit 11.1 Lokalisation BRA und 11.2 Datum. 359746009 → N; 271299001 → P; 260415000
+    → K, nur wenn auch andernorts keine Fernmetastasen bestehen; 709137006 → F. Für 268910001 ''regredient''
+    gibt es keinen eigenen Wert (allenfalls T Residuen). Zu entscheiden: Ersatzcode für ''kein Nachweis''
+    und die verbindliche Abbildungsregel für oBDS 17.5.'
 - id: I3
   type: mapping
   status: open

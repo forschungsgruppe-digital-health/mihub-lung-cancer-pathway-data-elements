@@ -7,7 +7,7 @@ Dieses Dokument bündelt zwei Audit-Funktionen:
 
 Beide Funktionen erfüllen gemeinsam die Audit-Pflicht aus `AGENTS.md` §3 und dienen als operative Evidenz menschlicher Aufsicht im Sinne der EU-AI-Act-Transparenzpflichten (siehe `AI_USAGE.md` §4).
 
-Stand: 2026-12-25 · Iteration v0.3.0 (zuletzt Release `v0.3.0-rc.1` und Aufräumen, §36) · **175 Datenelemente** (112 aus v0.2 + 63 neu, §35). Stand v0.2 (2026-12-21): 112 Datenelemente (51 aus v0.1 + 61 aus Klinik-Erhebungen und Leitlinien-Abgleich 2026-10; siehe §13). Historischer Stand v0.1 (2026-05-04): 51 Datenelemente (44 Erhebungs- + 7 Ergebnis-Artefakte).
+Stand: 2026-12-25 · Iteration v0.3.0 (zuletzt Nachprüfung von Quellen und Mappings nach dem Release `v0.3.0-rc.1`, §37) · **175 Datenelemente** (112 aus v0.2 + 63 neu, §35). Stand v0.2 (2026-12-21): 112 Datenelemente (51 aus v0.1 + 61 aus Klinik-Erhebungen und Leitlinien-Abgleich 2026-10; siehe §13). Historischer Stand v0.1 (2026-05-04): 51 Datenelemente (44 Erhebungs- + 7 Ergebnis-Artefakte).
 
 ## 1 Vorgehen
 
@@ -1862,7 +1862,7 @@ führte die Hauptsitzung in diesem Auftrag aus (Claude Code, Opus 5.6).
 | `dev` → `main` | PR #49 gemergt, Footer `Release-As: 0.3.0-rc.1` |
 | Release-PR | PR #50 (release-please) mit `date-released: 2026-12-25` in `CITATION.cff` gemergt; Tag `v0.3.0-rc.1`, GitHub-Prerelease |
 | GitHub-Release-Seite | Textblock mit „Author draft“ und den Pflichtvermerken (LOINC, SNOMED CT, BfArM, RadLex, NCI Thesaurus, RadElement) über den Changelog gesetzt |
-| Zenodo | Eintrag 25619458, DOI 10.5281/zenodo.25619458 unter dem Konzept-DOI 10.5281/zenodo.21083229; Metadaten und Archivdatei geprüft (175 Elemente, ohne Entwürfe). Offen (nur Maintainer:in, Weboberfläche): unter „Rights“ Apache-2.0, CC BY-ND 4.0 und „Third-party terminology content – see NOTICE.md“ ergänzen |
+| Zenodo | Eintrag 25619458, DOI 10.5281/zenodo.25619458 unter dem Konzept-DOI 10.5281/zenodo.21083229; Metadaten und Archivdatei geprüft (175 Elemente, ohne Entwürfe). Rechteangaben (Apache-2.0, CC BY-ND 4.0, „Third-party terminology content – see NOTICE.md“) am 2026-12-25 nachgetragen, siehe §37.8 |
 
 ### 36.2 Aufräumen
 
@@ -1878,3 +1878,256 @@ führte die Hauptsitzung in diesem Auftrag aus (Claude Code, Opus 5.6).
 
 **Prüfungen:** Git-Historie mit `gitleaks` geprüft (88 Commits, keine Zugangsdaten); Inhalt des Release-Archivs geprüft
 (264 Dateien, ohne Entwürfe und Arbeitsberichte); `validate.py` 175/175 OK.
+
+## 37 Quellen und Standard-Mappings erneut geprüft, Befunde umgesetzt (2026-12-25)
+
+Auftrag der Maintainer:in vom 2026-12-25: Quellen und Standard-Mappings erneut prüfen; danach alle Befunde umsetzen, auch die
+Hinweise. Git- und GitHub-Schritte führte die Hauptsitzung in diesem Auftrag aus (Claude Code, Opus 5.6).
+
+### 37.1 Vorgehen
+
+1. **Prüfung** (nur lesend) der 44 Quellen im Register und der 542 Standard-Mappings durch sieben KI-Agenten, danach
+   Gegenprüfung durch zwei weitere. Mappings auf FHIR-Profile wurden an den veröffentlichten Paketen geprüft, die übrigen an der
+   jeweiligen Spezifikation. Ergebnis: 107 Befunde, kein Befund widerlegt; 32 Punkte waren nicht prüfbar.
+2. **Freigabe** aller Befunde durch die Maintainer:in; vier ältere Fehler, die erst bei der Gegenprüfung auffielen, gab sie am selben
+   Tag gesondert frei.
+3. **Umsetzung** als Einzeländerungen je Element durch sechs KI-Agenten mit getrennten Elementgruppen; ein Skript trug sie nur
+   dann ein, wenn der bisherige Wert genau übereinstimmte. Quellenregister und Doku änderte die Hauptsitzung.
+4. **Unabhängige Gegenprüfung** der Umsetzung durch sechs weitere KI-Agenten (37.6).
+
+### 37.2 Ergebnis der Prüfung
+
+| Art der Befunde | Anzahl | Wichtigste Punkte |
+| --- | --- | --- |
+| Falsche Angaben | 14 | Evidenzskala an sieben Fundstellen der S3-LL Palliativmedizin (Oxford 2011 statt SIGN), Adresse zu Prokop et al. führte auf einen anderen Artikel, Adresse der ACR zu Lung-RADS nicht mehr erreichbar, einzelne Pfade und Codes in Mappings |
+| Neue Fassung ändert den Inhalt | 18 | MII-Module Bildgebung, Laborbefund, Lungenfunktion und Symptom 2027 (stabil seit Dezember 2026); STIKO-Empfehlung zu COVID-19 (Epid Bull 28/2026); Lung-RADS 2026 gelesen, maßgeblich bleibt V-Lung-RADS 2022 |
+| Nur Versionsangabe überholt | 24 | S3-LL Palliativmedizin 3.0 → 3.1 (48 Fundstellen), MII-Basismodule 2027.0.0, Dokument 2027.0.1, KBV-Basisprofile 1.10.0, ePA MHD 1.2.0, ACR Data Dictionary vom 21.12.2026 |
+| Ungenaue Angaben | 23 | Pfade, Bindungen und Fundstellen genauer gefasst |
+| Hinweise | 28 | Ergänzungen, vier neue Mappings, abgeschlossene offene Punkte |
+
+### 37.3 Änderungen an zentralen Dateien
+
+| Datei | Änderung | Grund |
+| --- | --- | --- |
+| `registry/sources.yaml` | 18 Einträge berichtigt, darunter `s3-palliativmedizin-3.0`, jetzt `s3-palliativmedizin-3.1` | neue Fassungen, falsche oder umgezogene Adressen, genaue Titel und Stände |
+| `registry/verification-runs.yaml` | Prüflauf `2026-12-25-quellen-mappings` | Nachweis je Element in `provenance.verification[]` |
+| `docs/screening/quellen.json` | Q13, Q18 und Q20: Adressen, Stand, zitierende Elemente | wie Register |
+| `README.md`, `GLOSSARY.md`, `docs/methodology.md`, `NOTICE.md` | Fassung 3.1 der S3-LL Palliativmedizin, Evidenzskalen, STIKO mit Epid Bull 28/2026, Adresse der DKG-Erhebungsbögen, Zahl der DICOM-Codes | Doku-Konsistenz |
+| `catalog/`, `docs/phases-overview.md` | neu erzeugt | Änderung der Elemente |
+
+### 37.4 Änderungen je Element
+
+129 Elemente, je eine Patch-Version (nicht brechend, IDs unverändert). Definitionen änderten sich nur in der genannten Leitlinienfassung;
+Datentypen, Kardinalitäten, Wertelisten, Codings und Empfehlungsgrade blieben gleich. Was am Original geprüft wurde, steht je
+Element in `provenance.verification[]`.
+
+**Konventioneller Einstieg** (`elements/initial-entry/`, 7 Elemente)
+
+| Element | Version | Änderung |
+| --- | --- | --- |
+| `baselineLaboratoryPanel` | 0.1.1 | Abbildung auf das MII-Modul Labor (Laborbefund 2027.0.1) ergänzt; FHIR R4 ohne Profil ist jetzt Rückfallziel. Der offene Punkt dazu ist entschieden. |
+| `chestXRayInitialEntry` | 0.1.1 | Prozedur-Mapping auf die MII-Basismodule 2027.0.0 aktualisiert; die Aussage zum fehlenden OPS-Kode gilt jetzt nur für die native Röntgenaufnahme des Thorax. |
+| `ctThoraxInitialEntry` | 0.1.1 | Prozedur-Mapping auf die MII-Basismodule 2027.0.0 aktualisiert; das Profil Bildgebungsprozedur aus MII Bildgebung 2027.0.0 ist als geprüfte Alternative beschrieben. |
+| `familyHistoryOfCancer` | 0.1.1 | Adresse und Fassung des MII-Profils zur Familienanamnese auf 2026.0.4 aktualisiert; im FHIR-R4-Mapping steht jetzt, wie Aussagen zur ganzen Familie abzubilden sind. |
+| `initialChestImagingFinding` | 0.1.1 | Nationales Mapping auf das Profil Radiologische Beobachtung (MII Bildgebung 2027.0.0) ergänzt. |
+| `pathwayEntryRoute` | 0.1.1 | Offener Punkt zur ENCR-Empfehlung entschieden: Sie ordnet nur den Bezug zum organisierten Screening und ersetzt die Werteliste nicht. Zwei offene Punkte zur Werteliste nennen sie jetzt als Vergleich. |
+| `presentingSymptom` | 0.1.1 | Nationales Mapping auf das MII-Modul Symptom 2027.0.0 ergänzt; FHIR R4 ohne Profil ist jetzt Rückfallziel. |
+
+**Früherkennung** (`elements/screening/`, 45 Elemente)
+
+| Element | Version | Änderung |
+| --- | --- | --- |
+| `abnormalResultDiscussion` | 0.1.1 | Fassung des MII-Basismoduls im Mapping auf 2027.0.0 aktualisiert. |
+| `cadAnalysisReport` | 0.1.1 | Mappings auf das MII-Modul Bildgebung 2027.0.0 aktualisiert; das Messprofil ist dort stabil, und seine Beschreibung ist berichtigt. Stand der KDL auf 2026 gesetzt. |
+| `cigaretteConsumptionPeriod` | 0.1.1 | Revision des openEHR-Archetyps zum Tabakrauchen auf 2.0.2 aktualisiert. |
+| `cigarettesPerDayInPeriod` | 0.1.1 | Mapping auf das MII-Modul Kardiologie berichtigt: Die Komponente ist wiederholbar, hat aber keinen Zeitraum. Beim openEHR-Archetyp Revision 2.0.2 und die Grenze des Felds at0023 vermerkt. |
+| `clarificationReferral` | 0.1.1 | Mapping auf die KBV-Archiv- und Wechselschnittstelle berichtigt: Es zeigt jetzt auf das Profil für die ausgestellte statt für die erhaltene Überweisung. Fassung des MII-Moduls Bildgebung auf 2027.0.0 aktualisiert. |
+| `coronaryArteryCalcification` | 0.1.1 | Mappings auf das MII-Modul Bildgebung 2027.0.0 aktualisiert; im Messprofil ist für den Agatston-Score nur ein lokaler Code möglich. Stand des ACR-Datenwörterbuchs auf den 21.12.2026 gesetzt. Ein offener Punkt nennt jetzt das gemeinte MII-Profil. |
+| `creditableSmokingDurationYears` | 0.1.1 | Fundstellen in den Berichtsvorlagen der Kassenärztlichen Vereinigungen Brandenburg und Baden-Württemberg genau angegeben; der offene Punkt dazu ist entschieden. Revision des openEHR-Archetyps auf 2.0.2 aktualisiert. |
+| `ctdiVol` | 0.1.1 | Mapping auf das MII-Modul Bildgebung 2027.0.0 aktualisiert; Code und Text der Einheit ergänzt. |
+| `eligibilityReport` | 0.1.1 | Fassungen der Mappings (MII-Modul Dokument 2027.0.1, ePA MHD 1.2.0, KBV-Basisprofile 1.10.0) und der KDL (2026) aktualisiert. Beim offenen Punkt zur Berichtsvorlage sind veröffentlichte Beispiele genannt. |
+| `emphysemaSeverity` | 0.1.1 | Fassung des MII-Moduls Bildgebung auf 2027.0.0 und Stand des ACR-Datenwörterbuchs auf den 21.12.2026 aktualisiert. |
+| `incidentalFinding` | 0.1.1 | Mappings auf das MII-Modul Bildgebung und das Basismodul 2027.0.0 aktualisiert; SNOMED CT 1381861002 ist dort jetzt zulässig. Fundstelle der BfS-Bewertung mit Adresse und Seiten ergänzt, der offene Punkt dazu ist entschieden. |
+| `invasiveWorkupProcedure` | 0.1.1 | Fassungen der Mappings (MII-Basismodul 2027.0.0, KBV-Basisprofile 1.10.0) aktualisiert. Beim US-Register die Teile des Formulars je Feld richtig angegeben; der offene Punkt dazu ist entschieden. |
+| `justifyingIndication` | 0.1.1 | DICOM-Mapping berichtigt: Die Indikation kann im Befundbericht auch codiert stehen. Beim EU-Profil die Extension reason ergänzt und die Fassung des MII-Moduls Bildgebung auf 2027.0.0 aktualisiert. |
+| `lastQualifyingChestCtDate` | 0.1.1 | Mappings auf aktuelle Fassungen gebracht (MII-Modul Bildgebung 2027.0.0, KBV-Basisprofile 1.10.0, ACR-Datenwörterbuch 21.12.2026, KDL 2026). Für fremde CT sind die Pflichtverweise der MII-Profile und die Ausweichziele genannt; Angaben zum litauischen Leitfaden und zum openEHR-Archetyp berichtigt. |
+| `ldctExamination` | 0.1.1 | Mappings auf das MII-Modul Bildgebung 2027.0.0 und die KBV-Basisprofile 1.10.0 aktualisiert; im EU-Profil den Zeitpunkt der Untersuchung ergänzt, Stand der KDL auf 2026 gesetzt. Die offene Frage zum LOINC-ValueSet ist geklärt und aus I5 entfernt. |
+| `ldctInformedConsent` | 0.1.1 | Fassungen der Mappings aktualisiert (MII-Basismodul 2027.0.0, MII-Modul Dokument 2027.0.1, ePA MHD 1.2.0, KBV-Basisprofile 1.10.0). Beim Consent-Mapping die Pflichtangabe zur Regelgrundlage ergänzt. |
+| `ldctReferral` | 0.1.1 | Mapping auf die MII-Bildgebungsanforderung berichtigt: Der Bericht der Praxis wird über reasonReference statt über supportingInfo verknüpft. Fassung auf 2027.0.0 und Beleg zum LOINC-Code in I5 aktualisiert. |
+| `lungRadsCategory` | 0.1.1 | Mappings auf das MII-Modul Bildgebung 2027.0.0 aktualisiert, mit der neuen Pflicht zur CodeSystem-Adresse bei lokalen Codes. Im offenen Punkt zu Lung-RADS 2026 steht jetzt das Ergebnis der Durchsicht. |
+| `medicalSuitabilityProfile` | 0.1.1 | In den FHIR-R4-Mappings ist beschrieben, wie Vorerkrankungen als Belege verknüpft werden. Fundstelle im Whitepaper von Blum et al. 2026 durch die passenderen Stellen ersetzt; Angaben zum litauischen Leitfaden und zum ACR-Datenwörterbuch aktualisiert. |
+| `noduleMalignancyProbability` | 0.1.1 | Fassung des MII-Moduls Bildgebung auf 2027.0.0 aktualisiert und die Pfade im openEHR-Archetyp genauer angegeben. Der offene Punkt zu Lung-RADS 2026 ist entschieden. |
+| `noduleSizeMeasurement` | 0.1.1 | Hauptziel ist jetzt das seit 2027.0.0 stabile MII-Messprofil, das Profil Radiologische Beobachtung ist Alternative; zulässige Codes sind berichtigt. DICOM-Pfad genauer angegeben; die offenen Punkte zu den Befundcodes und zu Lung-RADS 2026 sind entschieden. |
+| `noduleVolumeDoublingTime` | 0.1.1 | Hauptziel ist jetzt das seit 2027.0.0 stabile MII-Messprofil, das Profil Radiologische Beobachtung ist Alternative. DICOM-Pfad für abgeleitete Messwerte berichtigt; der offene Punkt zu Lung-RADS 2026 ist entschieden. |
+| `otherTobaccoNicotineProductUse` | 0.1.1 | Fundstelle der S3-Leitlinie zu Rauchen und Tabakabhängigkeit eingegrenzt: Für andere Produkte als Tabak gilt dort nur ein Konsenspunkt; Erfassungshinweis und offener Punkt I3 angepasst. Revision des openEHR-Archetyps aktualisiert. |
+| `packYearsCalculated` | 0.1.1 | openEHR-Zuordnung aktualisiert (Revision 2.0.2) und um den Hinweis ergänzt, dass die beiden Felder nur ganze Zahlen aufnehmen. |
+| `patientInformationLeafletProvided` | 0.1.1 | Fassungen der Zuordnungen aktualisiert: MII-Basismodul 2027.0.0, MII-Modul Dokument 2027.0.1, KBV-Basisprofile 1.10.0 und ePA MHD 1.2.0; Inhalt unverändert. |
+| `priorScreeningImagesAvailability` | 0.1.1 | Adresse und Fundstelle zu ACR Lung-RADS v2022 berichtigt und am Original bestätigt, offener Punkt I6 abgeschlossen. Fassung des MII-Moduls Bildgebung aktualisiert (2027.0.0) und Zuordnung zum europäischen Bildgebungsprofil genauer beschrieben. |
+| `pulmonaryNoduleFinding` | 0.1.1 | Zuordnungen an MII Bildgebung 2027.0.0 und MII-Basismodul 2027.0.0 angepasst, überholtes Mapping auf die Ballot-Fassung gelöscht, openEHR-Cluster für die Bildgebung statt für die körperliche Untersuchung eingetragen und Ausschlussregel im IPS-Profil ergänzt. Offener Punkt I6 zur Lung-RADS-Fassung 2026 abgeschlossen. |
+| `readerAssessmentCategory` | 0.1.1 | Fassungen der Zuordnungen aktualisiert (MII Bildgebung 2027.0.0, KBV-Basisprofile 1.10.0) und Hinweis ergänzt, dass der lokale Kategoriecode ab 2027.0.0 eine CodeSystem-Adresse braucht. |
+| `recommendedControlInterval` | 0.1.1 | Fassungen der Zuordnungen aktualisiert (MII Bildgebung 2027.0.0, ACR Data Dictionary vom 21.12.2026) und openEHR-Zuordnung berichtigt: Ein Abstand in Monaten ist dort als Text möglich. |
+| `recommendedManagement` | 0.1.1 | Zuordnungen berichtigt: Im IPS-Profil und im DICOM-Befundbericht kann die Empfehlung auch codiert stehen, der Code DCM 121074 ist zurückgezogen; Fassung MII Bildgebung 2027.0.0 eingetragen. Offener Punkt I6 zur Lung-RADS-Fassung 2026 abgeschlossen. |
+| `resultCommunicationToPatient` | 0.1.1 | Hinweis ergänzt, dass das Profil ISiKNachricht aus ISiK Stufe 4 stammt und in de.gematik.isik 5.2.0 und 6.0.0 nicht mehr enthalten ist; Fassung von ePA MHD auf 1.2.0 aktualisiert. |
+| `resultTransmissionConsentReferrer` | 0.1.1 | Pfad im IHE-Einwilligungsprofil berichtigt (iData statt rData) und Pflichtangabe zur Regelgrundlage in FHIR R4 Consent ergänzt; Fassung MII Dokument auf 2027.0.1 aktualisiert. |
+| `screeningCaseConference` | 0.1.1 | Hinweise zu den Zuordnungen ergänzt: Pflichtfeld category im MII-Profil zur Tumorkonferenz und Ausschluss von detail und reference in FHIR R4 CarePlan; Fassung MII Dokument auf 2027.0.1 aktualisiert. |
+| `screeningDataUseConsent` | 0.1.1 | Zuordnungen zum MII-Modul Consent auf die stabile Fassung 2026.0.0 umgestellt, Pflichtangaben in FHIR R4 Consent ergänzt und als IHE-Muster das einfachere Profil consentIntermediate eingetragen. |
+| `screeningExaminationType` | 0.1.1 | Hinweis zur MII-Zuordnung berichtigt: Die Extension zur Durchführungsabsicht ist an neun Codes gebunden, nicht nur an die präventive Absicht; Fassung MII Bildgebung auf 2027.0.0 aktualisiert. |
+| `screeningInformationConsultation` | 0.1.1 | Fassungen der Zuordnungen aktualisiert: MII-Basismodul 2027.0.0 und KBV-Basisprofile 1.10.0; Inhalt unverändert. |
+| `screeningReadingEvent` | 0.1.1 | Zuordnungen auf MII Bildgebung 2027.0.0 aktualisiert und überholtes Mapping auf die Ballot-Fassung gelöscht; das Mapping auf dasselbe Profil deckt beide Fassungen ab. |
+| `screeningResultCategory` | 0.1.1 | Zuordnungen berichtigt: Der DICOM-Befundbericht lässt neben Text auch Codes zu, die europäische Extension erlaubt vier Zieltypen, und ab MII Bildgebung 2027.0.0 braucht der lokale Code eine CodeSystem-Adresse. Fassungen aktualisiert. |
+| `secondReadingRequest` | 0.1.1 | Fassungsangaben aktualisiert: MII Bildgebung 2027.0.0 und KDL 2026; Zuordnung und Codes unverändert. |
+| `smokingInterruptionPeriod` | 0.1.1 | Revision des openEHR-Archetyps zum Tabakrauchen auf 2.0.2 aktualisiert; Inhalt unverändert. |
+| `smokingStatusScreening` | 0.1.1 | Revision des openEHR-Archetyps zum Tabakrauchen auf 2.0.2 aktualisiert; Inhalt unverändert. |
+| `structuredScreeningReport` | 0.1.1 | Zulässigkeit der beiden Berichtscodes in den MII-ValueSets geklärt und offenen Punkt I5 abgeschlossen. Fassungen der Zuordnungen aktualisiert und DICOM-Zuordnung berichtigt (Text oder Code). |
+| `symptomAndLungCancerCareStatus` | 0.1.1 | Zuordnungen auf stabile Fassungen aktualisiert (MII Symptom 2027.0.0, MII-Basismodul 2027.0.0, KBV-Basisprofile 1.10.0, ACR Data Dictionary vom 21.12.2026). Fundstelle im Musterbericht der KV Brandenburg eingegrenzt und offener Punkt I3 abgeschlossen. |
+| `tobaccoCessationOfferScreening` | 0.1.1 | IPS-Zuordnung berichtigt: Eine Ablehnung ist dort über Status und Statusgrund abbildbar. Empfehlung 4.7.3.8 der S3-Leitlinie zu Rauchen und Tabakabhängigkeit als Fundstelle ergänzt und Fassungen aktualisiert. |
+| `workupOutcome` | 0.1.1 | Fassungen der Zuordnungen aktualisiert (MII-Basismodul 2027.0.0, KBV-Basisprofile 1.10.0, ACR Data Dictionary vom 21.12.2026); Hinweis auf die fehlende Prüfung des US-Registers aus dem offenen Punkt I6 entfernt. |
+
+**Nachsorge** (`elements/follow-up/`, 21 Elemente)
+
+| Element | Version | Änderung |
+| --- | --- | --- |
+| `abdominalUltrasoundFollowUp` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Bildgebung auf 2027.0.0 aktualisiert; Aussagen unverändert. |
+| `brainMriFinding` | 0.2.1 | Mapping auf MII KDS Bildgebung auf 2027.0.0 aktualisiert und ValueSet der Befundcodes ergänzt (zusätzlich Imaging observables); offener Punkt zur Abbildung der Befundkategorien angeglichen. Offener Punkt I1 abgeschlossen: Beide geprüften MII-Profile der Onkologie sind bereits als Mappings eingetragen. |
+| `brainMriHighRisk` | 0.1.2 | Versionsangaben in den Mappings auf MII KDS Bildgebung und MII KDS Prozedur (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
+| `bronchoscopyFollowUp` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Prozedur (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
+| `chestXRayFollowUp` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Bildgebung auf 2027.0.0 aktualisiert; Aussagen unverändert. |
+| `ctAbdomenFollowUp` | 0.1.1 | Versionsangaben in den Mappings auf MII KDS Bildgebung und MII KDS Prozedur (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
+| `ctThoraxFinding` | 0.2.1 | Mapping auf MII KDS Bildgebung auf 2027.0.0 aktualisiert und ValueSet der Befundcodes ergänzt (zusätzlich Imaging observables). Offener Punkt I1 berichtigt: Das MII-Profil Onkologie Verlauf ist bereits als Mapping eingetragen; offen bleiben die Abbildungsregeln. |
+| `ctThoraxScan` | 0.1.3 | Versionsangaben in den Mappings auf MII KDS Bildgebung und MII KDS Prozedur (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
+| `distressThermometerScore` | 0.2.1 | Leitlinienbeleg auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt; Empfehlung, Tabelle und Seite unverändert. |
+| `dlcoPercentPredicted` | 0.1.2 | Mapping auf das stabile MII-Modul Lungenfunktion 2027.0.0 umgestellt (neue Canonical, festes Muster der Komponente, partOf); Notiz zum FHIR-R4-Mapping und offener Punkt angeglichen. |
+| `ecogPerformanceStatus` | 0.1.3 | Leitlinienbeleg und offener Punkt zum Trigger auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt; Empfehlung, Tabelle und Seite unverändert. |
+| `fev1PercentPredicted` | 0.1.2 | Mapping auf das stabile MII-Modul Lungenfunktion 2027.0.0 umgestellt (neue Canonical, partOf) und berichtigt: Die Komponente verlangt dort SNOMED CT 313223002, LOINC ist nur zusätzlich möglich. Notiz zum FHIR-R4-Mapping und offener Punkt angeglichen. |
+| `firstFollowUpVisitDate` | 0.1.2 | Versionsangabe im Mapping auf MII KDS Fall (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
+| `followUpHistoryFinding` | 0.1.1 | Mapping auf das stabile MII-Modul Symptom 2027.0.0 aktualisiert; offener Punkt zur Darstellung der Symptome um das Beispiel für einen verneinten Befund ergänzt. |
+| `followUpVisitDate` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Fall (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
+| `laboratoryTestFollowUp` | 0.1.1 | Mapping auf MII KDS Laborbefund 2027.0.1 umgestellt und berichtigt: Bindung am Slice code.coding:loinc, Kategorie nur noch laboratory, effective[x] auch als Period; Hinweis zum Wertebereich angeglichen. |
+| `petCtFollowUp` | 0.1.1 | Versionsangaben in den Mappings auf MII KDS Bildgebung und MII KDS Prozedur (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
+| `postTherapyComplication` | 0.1.2 | Mapping auf MII KDS Diagnose (Paket base) auf 2027.0.0 umgestellt und berichtigt: Die auslösende Therapie ist dort über extension:Ursache abbildbar, onset[x] erlaubt auch Range. Offener Punkt zur auslösenden Therapie angeglichen. |
+| `pulmonaryFunctionTest` | 0.1.2 | Mappings auf das stabile MII-Modul Lungenfunktion 2027.0.0 (neue Canonicals) und MII KDS Prozedur im Paket base 2027.0.0 umgestellt; offener Punkt zu den Prozedurcodes angeglichen. Verweis auf einen nicht vorhandenen offenen Punkt in I1 entfernt. |
+| `survivorshipCarePlan` | 0.1.2 | Versionsangabe im Mapping auf MII KDS Dokument auf 2027.0.1 aktualisiert; Aussagen unverändert. |
+| `tobaccoCessationCounselling` | 0.1.3 | Versionsangabe im Mapping auf MII KDS Prozedur (Paket base) auf 2027.0.0 aktualisiert; Aussagen unverändert. |
+
+**Surveillance** (`elements/surveillance/`, 12 Elemente)
+
+| Element | Version | Änderung |
+| --- | --- | --- |
+| `brainMriUnderTherapy` | 0.2.1 | Mappings auf die MII-Basismodule 2027.0.0 und MII Bildgebung 2027.0.0 aktualisiert; Hinweis auf die im OPS-ValueSet enthaltenen Jahrgänge ergänzt. |
+| `consultationModality` | 0.1.1 | Encounter-Mapping auf die MII-Basismodule 2027.0.0 aktualisiert. |
+| `earlyPalliativeReferral` | 0.1.2 | Drei Fundstellen auf die S3-Leitlinie Palliativmedizin 3.1 umgestellt und die Evidenzskala der Empf. 5.7 berichtigt (Oxford 2011 statt SIGN). In der Definition ändert sich nur die Versionsangabe. |
+| `immuneRelatedAdverseEvent` | 0.1.2 | Diagnose-Mapping auf die MII-Basismodule 2027.0.0 aktualisiert. |
+| `laboratoryPanelSurveillance` | 0.1.1 | Mapping auf MII Laborbefund 2027.0.1 aktualisiert; als Kategorie verlangt das Profil dort nur noch v2-0074 LAB. Verweis berichtigt: baselineLaboratoryPanel ist kein Entwurf mehr, sondern ein Element des Katalogs. |
+| `postInductionEvaluationDate` | 0.1.1 | Encounter-Mapping auf die MII-Basismodule 2027.0.0 aktualisiert. |
+| `qolEortcQlqC30` | 0.2.1 | Fundstelle Tab. 9 auf die S3-Leitlinie Palliativmedizin 3.1 umgestellt (jetzt S. 157). |
+| `recistResponse` | 0.2.1 | OMOP-Mapping um den Stand der neuesten Fassung CDM v5.5 ergänzt. |
+| `restagingImagingDate` | 0.1.2 | Mappings auf die MII-Basismodule 2027.0.0 und MII Bildgebung 2027.0.0 aktualisiert; Hinweis auf die im OPS-ValueSet enthaltenen Jahrgänge ergänzt. |
+| `surveillanceVisit` | 0.1.1 | Encounter-Mapping auf die MII-Basismodule 2027.0.0 aktualisiert. |
+| `systemicTherapyRegimen` | 0.1.2 | Seitenangabe der Empf. 9.19 der S3-Leitlinie Lungenkarzinom berichtigt (S. 431). |
+| `weightChangePercent` | 0.1.2 | Aussage zum fehlenden nationalen Profil auf die MII-Basismodule 2027.0.0 bezogen. |
+
+**Palliativ** (`elements/palliative/`, 20 Elemente)
+
+| Element | Version | Änderung |
+| --- | --- | --- |
+| `advanceCarePlanning` | 0.1.2 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt, Seiten angepasst; Evidenzskala zu Empf. 6.11 und 6.14 auf Oxford 2011 berichtigt. MII-Basismodul im Mapping auf 2027.0.0 aktualisiert. |
+| `advanceDirectiveDocument` | 0.1.2 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt, Seiten angepasst. MII KDS Dokument im Mapping auf 2027.0.1 aktualisiert. |
+| `anxietyHadsScore` | 0.2.1 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt, Seiten angepasst. |
+| `caregiverBurden` | 0.1.2 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt (Fundstelle und Zeitplan), Seite angepasst. |
+| `caregiverBurdenScore` | 0.2.1 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt (Fundstelle und Zeitplan), Seite angepasst. |
+| `complexityLevel` | 0.1.2 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt; Evidenzskala zu Empf. 5.7 auf Oxford 2011 berichtigt. MII-Basismodule in der Mapping-Notiz auf 2027.0.0 aktualisiert. Stand der KDL im offenen Punkt auf 2026 gesetzt. |
+| `dyingPhaseDiagnosed` | 0.1.2 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt (Fundstellen und Zeitplan), Seiten angepasst. MII-Basismodul in der Mapping-Notiz auf 2027.0.0 aktualisiert. |
+| `dyspneaIntensityNrs` | 0.2.1 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt, Seiten angepasst. |
+| `functionalStatus` | 0.1.2 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt. Mapping auf das MII-Profil für Assessments der Funktionsfähigkeit (Modul Symptom 2027.0.0) ergänzt, Notiz zum FHIR-R4-Mapping angepasst. |
+| `illnessPhase` | 0.1.2 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt. MII-Basismodule in der Mapping-Notiz auf 2027.0.0 aktualisiert. |
+| `opioidDailyOmme` | 0.1.2 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt, Seiten angepasst. |
+| `painIntensityNrs` | 0.1.2 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt, Seiten angepasst. |
+| `painType` | 0.2.1 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt, Seiten angepasst. Im Mapping MII-Basismodul auf 2027.0.0 aktualisiert; das Modul Symptom 2027.0.0 ist als Alternative jetzt stabil. |
+| `palliativeCareTier` | 0.1.2 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt; Evidenzskala zu Empf. 5.7 auf Oxford 2011 berichtigt. MII-Basismodule in der Mapping-Notiz auf 2027.0.0 aktualisiert. |
+| `phq9DepressionScore` | 0.1.2 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt, Seiten angepasst. Im offenen Punkt ist ein Kapitel berichtigt und ein wörtliches Zitat durch eigene Worte ersetzt. |
+| `qualityOfLifeScore` | 0.1.1 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt, Seite zu Tab. 9 angepasst. Der Verweis auf das Glossar im offenen Punkt ist an dessen heutigen Stand angepasst. |
+| `spiritualNeedsAssessment` | 0.2.1 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt, Seiten angepasst; Evidenzskala zu Empf. 19.3 auf Oxford 2011 berichtigt. MII-Basismodul im Mapping auf 2027.0.0 aktualisiert. |
+| `symptomAssessmentInstrument` | 0.1.2 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt. |
+| `treatmentDecisionDocumentation` | 0.1.1 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt, Seiten angepasst. Mapping-Notizen auf ePA MHD Service 1.2.0 (weitere LOINC-Codes, Einstellen, Aktualisieren und Löschen) und MII KDS Dokument 2027.0.1 aktualisiert. |
+| `wishToDie` | 0.1.2 | Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt, Seite und Abbildungsnummer angepasst; Evidenzskala zu Empf. 20.3 auf Oxford 2011 berichtigt. |
+
+**Hausärztliche Versorgung** (`elements/primary-care/`, 24 Elemente)
+
+| Element | Version | Änderung |
+| --- | --- | --- |
+| `acuteIntercurrentIllness` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Diagnose auf base 2027.0.0 aktualisiert; Ziel und Pfad unverändert. |
+| `administrativeGender` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Person auf base 2027.0.0 aktualisiert; Ziel und Pfad unverändert. |
+| `birthYear` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Person auf base 2027.0.0 aktualisiert; Ziel und Pfad unverändert. |
+| `cancerDiagnosis` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Diagnose auf base 2027.0.0 aktualisiert; Ziel und Pfad unverändert. |
+| `cancerTreatmentHistory` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Prozedur auf base 2027.0.0 aktualisiert; Ziel und Pfad unverändert. |
+| `comorbidity` | 0.1.2 | Versionsangaben zu MII KDS Diagnose im Mapping und im Hinweis zur Werteliste auf base 2027.0.0 aktualisiert; Ziel, Pfad und Bindung unverändert. |
+| `currentMedicationPlan` | 0.1.1 | Paketangaben in den Mappings aktualisiert: Das Profil emp-medication-request liegt seit 1.4.0 im Paket de.gematik.epa, die Operationen bleiben in de.gematik.epa.medication; Modul Medikation jetzt 2027.0.0. |
+| `diagnosticReportDocument` | 0.1.2 | Notiz zum ePA MHD Service auf 1.2.0 berichtigt (jetzt auch Einstellen, Aktualisieren und Löschen); Versionsangaben zu den MII-Modulen Dokument (2027.0.1) und Bildgebung (2027.0.0) aktualisiert. |
+| `dischargeOrVisitReport` | 0.1.1 | Notiz zum ePA MHD Service auf 1.2.0 berichtigt (jetzt auch Einstellen, Aktualisieren und Löschen); Arztbrief Plus auf Version 3.15 mit neuer Adresse aktualisiert. |
+| `immunizationStatus` | 0.1.1 | COVID-19-Indikation der STIKO nach Epid Bull 28/2026 nachgeführt (jährlich bei malignen neoplastischen Krankheiten, ohne den Zusatz „aktiv“); Fundstelle und offener Punkt I1 angepasst. |
+| `laboratoryResultsReport` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Laborbefund auf 2027.0.1 aktualisiert; Ziel und Pfad unverändert. |
+| `lastPracticeContactDate` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Fall auf base 2027.0.0 aktualisiert; Ziel und Pfad unverändert. |
+| `mentalHealthStatus` | 0.1.1 | Fundstellen der S3-Leitlinie Palliativmedizin auf Fassung 3.1 (Dezember 2026) mit neuen Seitenzahlen umgestellt; Versionsangabe im offenen Punkt I2 nachgezogen. |
+| `ongoingSupportiveServices` | 0.1.1 | Fundstelle der S3-Leitlinie Palliativmedizin auf Fassung 3.1 (Dezember 2026) umgestellt; Seite unverändert. |
+| `patientContactMasterData` | 0.1.1 | Versionsangaben zu MII KDS Person (base 2027.0.0) und zum MII-Modul Soziodemographie (2027.0.0) in den Mappings aktualisiert; Ziele und Pfade unverändert. |
+| `patientGoalsAndPreferences` | 0.1.1 | Fundstelle der S3-Leitlinie Palliativmedizin auf Fassung 3.1 (Dezember 2026) mit neuen Seitenzahlen umgestellt. |
+| `patientName` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Person auf base 2027.0.0 aktualisiert; Ziel und Pfad unverändert. |
+| `reasonForEncounter` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Fall auf base 2027.0.0 aktualisiert; Ziel und Pfad unverändert. |
+| `recommendationsForPrimaryCare` | 0.1.1 | Mapping auf den Arztbrief Plus von Version 3.12 auf 3.15 mit neuer Adresse aktualisiert; Sektion und Code unverändert. |
+| `responsiblePrimaryCarePhysician` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Person auf base 2027.0.0 aktualisiert; Ziel und Pfad unverändert. |
+| `socialSituation` | 0.1.1 | Mappings auf das MII-Modul Soziodemographie an das Release 2027.0.0 angepasst (neuer Code der Betreuungssituation, Versionsangaben, offener Punkt I2); Fundstelle der S3-Leitlinie Palliativmedizin auf Fassung 3.1 umgestellt. |
+| `standardizedAssessmentScore` | 0.1.1 | Fundstellen der S3-Leitlinie Palliativmedizin auf Fassung 3.1 (Dezember 2026) mit neuen Seitenzahlen umgestellt. |
+| `treatmentSideEffectOrComplication` | 0.1.1 | Versionsangabe im Mapping auf MII KDS Diagnose auf base 2027.0.0 aktualisiert; offener Punkt I3 berichtigt, weil das Profil die auslösende Therapie jetzt über extension:Ursache abbildet. |
+| `tumorBoardDecision` | 0.1.2 | Versionsangabe im Mapping auf MII Dokument auf 2027.0.1 aktualisiert; Ziel und Pfad unverändert. |
+
+### 37.5 Entscheidungen, bei denen der Vorschlag Spielraum ließ
+
+- **Messwerte in der Bildgebung** (`noduleSizeMeasurement`, `noduleVolumeDoublingTime`): Hauptziel ist jetzt das seit 2027.0.0 stabile
+  MII-Profil Radiologische Messung; die Radiologische Beobachtung bleibt Alternative und bei 2026.0.0 das einzige Ziel.
+- **Lungenfunktion** (`fev1PercentPredicted`, `dlcoPercentPredicted`): Das FHIR-R4-Mapping bleibt neben dem stabilen MII-Modul bestehen.
+  Ob der Wert als Komponente oder als eigene Observation geführt wird, bleibt offener Punkt.
+- **Neue Mappings:** `presentingSymptom` und `functionalStatus` (MII-Modul Symptom), `initialChestImagingFinding` (MII-Modul Bildgebung),
+  `baselineLaboratoryPanel` (MII-Modul Labor).
+- **Entfernte Mappings:** je ein Eintrag in `pulmonaryNoduleFinding` und `screeningReadingEvent`, der nur die Ballot-Fassung
+  beschrieb; der Eintrag auf dasselbe Profil deckt beide Fassungen ab.
+- **`resultCommunicationToPatient`:** Das Mapping auf ISiKNachricht bleibt, gekennzeichnet als Profil aus ISiK Stufe 4, das in
+  de.gematik.isik 5.2.0 und 6.0.0 nicht mehr enthalten ist.
+- **`otherTobaccoNicotineProductUse`:** Empfehlungsgrad A bleibt; die Fundstelle sagt jetzt, dass er für Tabak gilt und verwandte Produkte
+  nur ein Konsenspunkt nennt. Das Schema hat keinen eigenen Wert für klinische Konsenspunkte.
+- **RadLex:** Die Angabe „RadLex 4.2“ bleibt, sie nennt den Stand der Zuordnung.
+- **Ältere Fehler, gesondert freigegeben:** `laboratoryPanelSurveillance` nannte `baselineLaboratoryPanel` noch „Entwurf“;
+  I1 in `pulmonaryFunctionTest` verwies auf einen offenen Punkt, den es nicht gibt; I1 in `ctThoraxFinding` fragte nach einem Mapping, das
+  schon eingetragen ist. I1 in `brainMriFinding` ist aus demselben Grund abgeschlossen; die Abbildungsregel für oBDS 17.5 bleibt dort unter I2 offen.
+
+### 37.6 Prüfergebnisse
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `scripts/validate.py` | 175 von 175 Elementen gültig |
+| Feldvergleich alt/neu, maschinell | Codings, Datentypen, Kardinalitäten, Bindungen und Empfehlungsgrade in allen 129 Elementen unverändert; sieben Definitionen nennen nur die neue Leitlinienfassung; frühere Einträge der Versionsgeschichte unverändert |
+| Mapping-Pfade gegen die FHIR-Pakete | 429 der 544 Mappings maschinell geprüft; keine neue Auffälligkeit gegenüber dem Stand vor der Änderung |
+| Neu genannte Codes | SNOMED CT und LOINC am MII TermServ und an tx.fhir.de gültig, Namen gleich; DICOM 126011 und 121074 am MII TermServ und an tx.fhir.org (tx.fhir.de führt das System nicht) |
+| S3-LL Palliativmedizin 3.1 | Titelseite, Gültigkeit (Kap. 2.1.3) und alle zitierten Kapitel und Empfehlungen am PDF bestätigt |
+| Lizenz und Datenschutz (`scripts/check-license-privacy.py`) | keine neuen Meldungen |
+| Zenodo-Metadaten, Agent-Skills, generierte Sichten | ohne Befund |
+| Unabhängige Gegenprüfung (sechs KI-Agenten) | 22 Punkte (2 mittel, 20 gering), keiner mit hoher Schwere, alle behoben; vier davon waren ältere Fehler, siehe 37.5 |
+
+### 37.7 Offen
+
+- **Klinische Review** aller Elemente; 460 offene Punkte stehen in den Elementen.
+- **Nicht prüfbar** (Bot-Schutz, Anmeldung oder Wartung der Anbieter): Status der S3-LL Tabakentwöhnung im AWMF-Register; BfS-Bewertung in der
+  Fassung 2023 samt Nummer; Volltext Klein et al. 2026; Volltexte zu `drg-dgp-dgt-ldct-2024`; mögliche Version 4 von NHS England; OMOP-Concept-IDs (Athena);
+  Inhalt von RadLex 4.3 und 4.4; einzelne IHE-Codes in den ePA-Wertelisten; die ENCR-Empfehlung nur im Sammelband der IARC gelesen.
+- **Register:** Die Kennung `acr-lcsr-dictionary-2026-05` trägt noch das alte Datum; der Eintrag nennt den Stand 21.12.2026. Kein Element zitiert sie.
+- **KFE-RL:** Fassung, Adresse und Seiten nach dem 01.01.2027 anpassen; Hinweis steht im Register.
+- **OPS 2027:** Die MII-Wertelisten führen Jahrgänge nur bis 2026.
+- **V-Lung-RADS:** Umstellung auf die ACR-Fassung 2026 erst, wenn die S3-Leitlinie sie übernimmt (`lungRadsCategory`).
+- **Entwürfe** in `docs/screening/entwuerfe/` und das Dossier sind Arbeitsstände und wurden nicht nachgezogen.
+
+### 37.8 Zenodo: Rechteangaben zu `v0.3.0-rc.1`
+
+Auftrag der Maintainer:in vom 2026-12-25; angemeldet hat sich die Maintainer:in selbst, die Eingabe über die Weboberfläche führte die
+Hauptsitzung aus. Zum Eintrag 25619458 (DOI 10.5281/zenodo.25619458) kamen unter „Licenses“ drei Angaben hinzu, wie beim Eintrag
+25485290 (`v0.2.0-rc.1`): Apache-2.0, CC BY-ND 4.0 und „Third-party terminology content – see NOTICE.md“ mit Link auf die `NOTICE.md`
+des Tags `v0.3.0-rc.1`. Vor dem Veröffentlichen mit dem öffentlichen Stand verglichen: keine andere Angabe geändert. Danach ohne
+Anmeldung über die Zenodo-API bestätigt; Archivdatei und DOI unverändert. Die Checkliste in `docs/releases/v0.3.0-rc.1.md` ist nachgezogen.

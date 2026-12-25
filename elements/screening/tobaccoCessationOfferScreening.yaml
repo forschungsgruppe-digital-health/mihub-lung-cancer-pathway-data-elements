@@ -49,7 +49,7 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
   resource: Procedure
   path: Procedure.code.coding:sct; Procedure.status; Procedure.statusReason; Procedure.performed[x]
-  notes: de.medizininformatikinitiative.kerndatensatz.base#2026.0.1, stabil. Information und angenommenes
+  notes: de.medizininformatikinitiative.kerndatensatz.base#2027.0.0, stabil. Information und angenommenes
     Angebot als durchgeführte Prozedur, abgelehnt als status not-done mit statusReason. performed[x] ist
     Pflicht, auch bei Ablehnung (Datum des Angebots).
 - standard: fhir-isik
@@ -61,7 +61,7 @@ standard_mappings:
   profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Procedure
   resource: Procedure
   path: Procedure.code.coding:snomed; Procedure.status; Procedure.statusReason; Procedure.performed[x]
-  notes: kbv.basis#1.9.0, stabil (KBV-Basisprofil, kein MIO). Passt zum Praxissystem; statusReason nimmt
+  notes: kbv.basis#1.10.0, stabil (KBV-Basisprofil, kein MIO). Passt zum Praxissystem; statusReason nimmt
     die Ablehnung auf.
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
@@ -71,9 +71,9 @@ standard_mappings:
 - standard: other
   profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips
   resource: Procedure
-  path: Procedure.code; Procedure.performed[x]
-  notes: hl7.fhir.uv.ips#2.0.1, stabil; internationales Muster. Die Reaktion auf das Angebot ist dort
-    nicht abbildbar.
+  path: Procedure.code; Procedure.status; Procedure.statusReason; Procedure.performed[x]
+  notes: hl7.fhir.uv.ips#2.0.1, stabil; internationales Muster. Eine Ablehnung lässt sich als status not-done
+    mit statusReason abbilden; performed[x] ist auch dann Pflicht. Für „später“ gibt es kein eigenes Feld.
 - standard: openehr-archetype
   profile_or_url: https://ckm.openehr.org/ckm/archetypes/1013.1.1395
   resource: openEHR-EHR-ACTION.health_education.v1
@@ -126,6 +126,14 @@ evidence:
       scale: oxford-2011
     accessed: '2026-12-25'
     locator: S. 65; docs/screening/quellen.json#Q12
+  - source: s3-tabak-3.1
+    section: Empf. 4.7.3.8 (Leitlinie seit 31.12.2025 abgelaufen)
+    recommendation_grade: A
+    evidence_level:
+      value: 1a
+      scale: oxford-2009
+    accessed: '2026-12-25'
+    locator: S. 162; docs/screening/quellen.json#Q13
 iso13972_metadata:
   type: procedure
   keywords:
@@ -135,7 +143,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -169,6 +177,14 @@ provenance:
     - date: '2026-12-25'
       change: S3-Empfehlung 5.7 ergänzt, Fundstelle zum ACR-Register entfernt, da nicht belegbar
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: 'IPS-Zuordnung berichtigt: Eine Ablehnung ist dort über Status und Statusgrund abbildbar.
+        Empfehlung 4.7.3.8 der S3-Leitlinie zu Rauchen und Tabakabhängigkeit als Fundstelle ergänzt und
+        Fassungen aktualisiert.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -186,6 +202,11 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: 3 Fundstellen am Wortlaut geprüft (Empfehlungsgrad und Evidenzlevel aus dem Leitlinientext);
       Definition und Werteliste angepasst; 2 SNOMED-Codes an zwei öffentlichen Servern bestätigt
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, evidence.guideline_references
+    result: 'IPS 2.0.1, Procedure-uv-ips am Paket geprüft: status, statusReason und performed[x] vorhanden,
+      Angabe berichtigt. MII-Basismodul 2027.0.0 und kbv.basis 1.10.0: zitierte Pfade unverändert. S3-Leitlinie
+      Rauchen und Tabakabhängigkeit 3.1, Empf. 4.7.3.8 (S. 162), gelesen: Grad A, LoE 1a'
 issues:
 - id: I1
   type: privacy

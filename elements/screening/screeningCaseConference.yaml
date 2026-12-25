@@ -52,19 +52,20 @@ standard_mappings:
     CarePlan.note
   notes: MII Onkologie 2026.0.3, stabil, wie bei tumorBoardDecision. created = Datum der Konferenz, supportingInfo
     = Früherkennungsbefund. Diagnostische Empfehlungen als Verweis auf einen ServiceRequest, weil activity.detail
-    nur Therapieempfehlungen nach oBDS zulässt.
+    nur Therapieempfehlungen nach oBDS zulässt. category ist Pflicht und lässt nur vier Arten der Therapieplanung
+    zu; für die rein diagnostische Konferenz passt keiner der Codes genau, dann FHIR R4 CarePlan verwenden.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
   resource: DocumentReference
   path: DocumentReference.type.coding:KDL; DocumentReference.date; DocumentReference.content.attachment;
     DocumentReference.context.related
-  notes: MII Dokument 2026.0.1, stabil. Für das Protokoll der Konferenz, type = KDL SD150103.
+  notes: MII Dokument 2027.0.1, stabil. Für das Protokoll der Konferenz, type = KDL SD150103.
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
   resource: CarePlan
   path: CarePlan.created; CarePlan.activity.detail.code; CarePlan.activity.reference; CarePlan.supportingInfo
   notes: FHIR R4 (4.0.1), stabil. Rückfallebene, wenn die Konferenz vor der Diagnose nicht als oBDS-Tumorkonferenz
-    gelten soll.
+    gelten soll. Je activity nur detail oder reference verwenden.
 instruction_de: 'Je empfohlener Maßnahme ein Eintrag. Merkmale: Datum der Konferenz und beteiligte Fachgebiete.
   Verbindlichkeit: Leitlinie, keine Rechtsnorm. Die S3-Leitlinie sieht die Fallvorstellung bei abklärungsbedürftigem
   Befund als Soll-Empfehlung vor (Empf. 5.9) und empfiehlt schwächer, dort über Bildgebung und Diagnosesicherung
@@ -120,7 +121,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -154,6 +155,14 @@ provenance:
       change: S3 Tab. 15 und Tragende Gründe als Fundstellen ergänzt; Hinweis auf einen falschen Bestandscode
         gestrichen
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: 'Hinweise zu den Zuordnungen ergänzt: Pflichtfeld category im MII-Profil zur Tumorkonferenz
+        und Ausschluss von detail und reference in FHIR R4 CarePlan; Fassung MII Dokument auf 2027.0.1
+        aktualisiert.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -170,6 +179,11 @@ provenance:
   - run: 2026-12-25-audit-log-35
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Alle 5 Fundstellen am Wortlaut geprüft; Empfehlungsgrad EK bestätigt, keine Rechtsnorm
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings
+    result: 'MII Onkologie 2026.0.3 am Paket geprüft: category 1..1 mit Pflichtbindung an vier Codes der
+      Therapieplanung. FHIR R4 4.0.1, CarePlan: Regel cpl-3 bestätigt. MII Dokument 2027.0.1: zitierte
+      Pfade unverändert'
 issues:
 - id: I1
   type: scope

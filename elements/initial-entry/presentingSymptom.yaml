@@ -108,13 +108,20 @@ value_set:
     display: Asymptomatic
     role: value
 standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-symptom/StructureDefinition/finding-observation
+  resource: Observation
+  path: Observation.code (LOINC 75325-1 „Symptom“); Observation.valueCodeableConcept; Observation.effectiveDateTime
+  notes: MII KDS Symptom 2027.0.0, stabil. Je Symptom eine Observation; code und value[x] sind im Profil
+    nicht eingeschränkt.
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
   resource: Observation
   path: Observation.code (LOINC 75325-1 „Symptom“); Observation.valueCodeableConcept (Symptom oder „keine
     Symptome“); Observation.effectiveDateTime (Erstvorstellung)
-  notes: FHIR R4 (4.0.1), ohne Profil; je Symptom eine Observation. Kein Feld im oBDS 3.1.0, kein Profil
-    in MII KDS Onkologie 2026.0.3 oder mCODE STU4 (4.0.0).
+  notes: FHIR R4 (4.0.1), ohne Profil; je Symptom eine Observation. Rückfallziel, wenn das MII-Modul Symptom
+    nicht genutzt wird. Kein Feld im oBDS 3.1.0, kein Profil in MII KDS Onkologie 2026.0.3 oder mCODE
+    STU4 (4.0.0).
 instruction_de: 'Bei der Erstvorstellung je Symptom einen Eintrag anlegen; Symptome außerhalb der Werteliste
   sind zulässig. Soweit bekannt, den Beginn der Beschwerden als Datum oder Dauer beim Symptom angeben.
   Ohne Beschwerden „keine Symptome“ (84387000) wählen. Verbindlichkeit: Leitlinie; Empf. 6.1 verlangt
@@ -180,7 +187,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-12-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -212,6 +219,13 @@ provenance:
       change: Verwirrtheit (S3-Leitlinie Kap. 6.1.4) als Wert ergänzt und die Abgrenzung zu initialClinicalEvaluation
         festgelegt
     reference: docs/audit-log.md §18; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Nationales Mapping auf das MII-Modul Symptom 2027.0.0 ergänzt; FHIR R4 ohne Profil ist jetzt
+        Rückfallziel.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-12-04-extraktion-codes
     scope: value_set.codings
@@ -223,6 +237,11 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: 5 Fundstellen am Wortlaut geprüft; Definition und Rollen auf die Erstvorstellung ausgerichtet;
       10 neue Codes an tx.fhir.de und tx.fhir.org bestätigt
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings
+    result: 'MII KDS Symptom 2027.0.0 am Paket geprüft: finding-observation lässt LOINC 75325-1 „Symptom“
+      als Code und das Symptom als CodeableConcept zu, ein Beispiel im Paket nutzt dasselbe Muster; Mapping
+      ergänzt'
 issues:
 - id: I1
   type: clinical

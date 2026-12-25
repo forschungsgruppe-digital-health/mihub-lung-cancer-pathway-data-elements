@@ -52,17 +52,19 @@ value_set:
     role: value
 standard_mappings:
 - standard: fhir-mii-kds
-  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/mii-pr-molgen-familienanamnese
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/familienanamnese
   resource: FamilyMemberHistory
   path: FamilyMemberHistory.relationship; FamilyMemberHistory.condition.code (icd10-gm, sct)
-  notes: MII KDS Modul Molekulargenetischer Befundbericht 2026.0.0. Das Profil ist für genetische Analysen
-    gedacht; ob es für die allgemeine Anamnese passt, ist zu prüfen.
+  notes: MII KDS Modul Molekulargenetischer Befundbericht 2026.0.4, stabil. Das Profil ist für genetische
+    Analysen gedacht; ob es für die allgemeine Anamnese passt, ist zu prüfen.
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/FamilyMemberHistory
   resource: FamilyMemberHistory
   path: FamilyMemberHistory.relationship; FamilyMemberHistory.condition.code; FamilyMemberHistory.dataAbsentReason
-    (unbekannt)
-  notes: FHIR R4 (4.0.1), ohne Profil.
+    (Angaben zu dieser Person unbekannt)
+  notes: FHIR R4 (4.0.1), ohne Profil. Aussagen zur ganzen Familie (160250007 No family history of malignancy,
+    407559004 Family history unknown) passen hier nicht, weil relationship Pflicht ist; dafür eine Observation
+    mit code LOINC 111842-1 „Family history of Cancer“ und valueCodeableConcept.
 instruction_de: 'Je betroffener Person einen Eintrag mit Verwandtschaftsgrad und Tumorart anlegen. Sind
   keine Krebserkrankungen bekannt, 160250007 wählen; weiß die Person nichts über ihre Familie, 407559004.
   Verbindlichkeit: Leitlinie; bei Verdacht Hintergrundtext, bei Erkrankten Empf. 3.1 (Expertenkonsens).'
@@ -110,7 +112,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-12-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -138,6 +140,13 @@ provenance:
     - date: '2026-12-25'
       change: Kap. 6.2 der S3-Leitlinie als Fundstelle für die Erstvorstellung ergänzt
     reference: docs/audit-log.md §18; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Adresse und Fassung des MII-Profils zur Familienanamnese auf 2026.0.4 aktualisiert; im FHIR-R4-Mapping
+        steht jetzt, wie Aussagen zur ganzen Familie abzubilden sind.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-12-04-extraktion-codes
     scope: value_set.codings
@@ -148,6 +157,11 @@ provenance:
   - run: 2026-12-25-audit-log-35
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: 4 Fundstellen am Wortlaut geprüft; Definition gekürzt, Datentyp und Kardinalität bestätigt
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings
+    result: 'MII KDS Molekulargenetischer Befundbericht 2026.0.4 am Paket geprüft: Adresse des Profils
+      geändert, Pfade gültig. FHIR R4 (4.0.1): FamilyMemberHistory.relationship ist Pflicht, daher Aussagen
+      zur ganzen Familie als Observation; LOINC 111842-1 „Family history of Cancer“ bestätigt'
 issues:
 - id: I1
   type: privacy

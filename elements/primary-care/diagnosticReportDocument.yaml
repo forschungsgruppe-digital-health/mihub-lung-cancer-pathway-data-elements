@@ -61,16 +61,16 @@ standard_mappings:
     (1..1; coding REQUIRED epa-xds-type-code-vs, z. B. BILD inkl. Sonographie, Endoskopie und Bronchoskopie,
     PATH inkl. Histologie und Zytologie; BEFU nur als Auffangcode); KDL-Code in DocumentReference.context.event.coding
     (epa-xds-event-code-vs inkludiert die KDL)
-  notes: de.gematik.epa.mhd 1.1.3. Der ePA MHD Service definiert für DocumentReference nur Suche und Abruf
-    (search-type, read). type und category nehmen IHE-D-Codes an (Codesysteme urn:oid:1.3.6.1.4.1.19376.3.276.1.5.9
-    bzw. …5.8), keine KDL-Codes.
+  notes: de.gematik.epa.mhd 1.2.0. Der ePA MHD Service definiert für DocumentReference Suche, Abruf, Einstellen
+    (Profil epa-mhd-simplified-publish-document-reference), Aktualisieren und Löschen. type und category
+    nehmen IHE-D-Codes an (Codesysteme urn:oid:1.3.6.1.4.1.19376.3.276.1.5.9 bzw. …5.8), keine KDL-Codes.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
   resource: DocumentReference
   path: DocumentReference.type.coding:KDL (z. B. DG020103, DG020107, PT080102); DocumentReference.type.coding:XDS
     (IHE-D typeCode); DocumentReference.category.coding:XDS (IHE-D classCode); DocumentReference.content.attachment;
     DocumentReference.description
-  notes: Modul Dokument 2026.0.1. Das Dokumentprofil deckt alle Befundarten des Elements ab (Bildgebung,
+  notes: Modul Dokument 2027.0.1. Das Dokumentprofil deckt alle Befundarten des Elements ab (Bildgebung,
     Endoskopie, Histologie, Zytologie); das MII-ImagingStudy-Profil (mii-pr-bildgebung-bildgebungsstudie)
     beschreibt Bildstudien, keine Befunddokumente.
 - standard: fhir-mii-kds
@@ -79,7 +79,7 @@ standard_mappings:
   path: DiagnosticReport.conclusion bzw. DiagnosticReport.conclusionCode; DiagnosticReport.presentedForm;
     DiagnosticReport.imagingStudy (1..*) → mii-pr-bildgebung-bildgebungsstudie
   notes: Strukturierte Alternative nur für radiologische Befunde (Röntgen, CT, MRT, PET-CT; Sonographie
-    über die Modalität US); Modul Bildgebung 2026.0.0. Setzt eine referenzierte Bildgebungsstudie voraus.
+    über die Modalität US); Modul Bildgebung 2027.0.0. Setzt eine referenzierte Bildgebungsstudie voraus.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-report
   resource: DiagnosticReport
@@ -158,7 +158,7 @@ iso13972_metadata:
   authors:
   - Allgemeinmedizin (Klinik-Spur, Excel-Erhebung 2026-10)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.1
+  version_number: 0.1.2
   creation_date: '2026-10-13'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -207,6 +207,13 @@ provenance:
       change: Gegenverweis generalizes auf structuredScreeningReport ergänzt (Aufnahme der Phasen screening
         und initialentry); Definition und Codes unverändert
     reference: docs/audit-log.md §35
+  - version: 0.1.2
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Notiz zum ePA MHD Service auf 1.2.0 berichtigt (jetzt auch Einstellen, Aktualisieren und
+        Löschen); Versionsangaben zu den MII-Modulen Dokument (2027.0.1) und Bildgebung (2027.0.0) aktualisiert.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -230,6 +237,12 @@ provenance:
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings
+    result: 'CapabilityStatements und Profil in de.gematik.epa.mhd 1.2.0 mit 1.1.3 verglichen: neu create,
+      update, delete, history und vread; type und category (1..1, REQUIRED) sowie context.event unverändert.
+      MII Dokument 2027.0.1 und Bildgebung 2027.0.0 mit den bisher genannten Fassungen verglichen: zitierte
+      Angaben unverändert.'
 issues:
 - id: I1
   type: mapping

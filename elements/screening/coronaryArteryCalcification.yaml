@@ -18,10 +18,10 @@ value_set:
     Größe). Er bezeichnet eigentlich einen Punktwert; die Verwendung für die visuelle Stufe ist eine Festlegung
     des Projekts. Zuordnung der Stufen: keine = 260413007, gering = 255604002, mäßig = 6736007, schwer
     = 24484000. Weitere Codes, die keine Werte sind: 445512009 (Calcification of coronary artery) für
-    MII-Profile, die einen Befundcode verlangen; RadLex RID50146 (coronary artery calcification); für
-    den Agatston-Score 450734004 (Coronary artery calcium score, Skala) und DICOM DCM 112055 (Agatston
-    scoring method). Prüfstand 2026-12-25: SNOMED-Codes an tx.fhir.de und tx.fhir.org aktiv, RadLex und
-    DICOM nur an tx.fhir.org verfügbar.'
+    das MII-Profil Radiologische Beobachtung, in dem 450360000 nicht zulässig ist; RadLex RID50146 (coronary
+    artery calcification); für den Agatston-Score 450734004 (Coronary artery calcium score, Skala) und
+    DICOM DCM 112055 (Agatston scoring method). Prüfstand 2026-12-25: SNOMED-Codes an tx.fhir.de und tx.fhir.org
+    aktiv, RadLex und DICOM nur an tx.fhir.org verfügbar.'
   codings:
   - system: snomed-ct
     code: '450360000'
@@ -49,14 +49,16 @@ standard_mappings:
   resource: Observation
   path: Observation.code.coding:sct; Observation.value[x]; Observation.component; Observation.bodySite;
     Observation.category.coding:loinc; Observation.partOf; Observation.derivedFrom
-  notes: Hauptziel, stabil (Bildgebung 2026.0.0). In code ist dort ein Befundcode nötig, also 445512009
-    statt 450360000; die Stufe steht in value.
+  notes: Hauptziel, stabil (Bildgebung 2027.0.0, gilt ebenso für 2026.0.0). In code ist 450360000 auch
+    in 2027.0.0 nicht zulässig, daher 445512009; die Stufe steht in value.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-messung
   resource: Observation
-  path: Observation.code.coding:sct; Observation.valueQuantity (system Pattern http://unitsofmeasure.org);
+  path: Observation.code.coding (lokaler Code); Observation.valueQuantity (system Pattern http://unitsofmeasure.org);
     Observation.method.coding:sct; Observation.category.coding:sct (Pattern 122869004)
-  notes: Ballot-Fassung 2027.0.0-ballot.1. Nur für einen Agatston-Score als Zahlenwert mit Methode.
+  notes: Bildgebung 2027.0.0, stabil; in 2026.0.0 nicht enthalten. Nur für einen Agatston-Score als Zahlenwert
+    mit Methode (Einheit vorläufig UCUM 1, siehe I4). SNOMED CT 450360000 und 445512009 sind dort in code
+    nicht zulässig, daher lokaler Code; die Methode DCM 112055 kann als weiteres Coding in method stehen.
 - standard: other
   profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-radiology-uv-ips
   resource: Observation
@@ -76,7 +78,7 @@ standard_mappings:
   profile_or_url: https://nrdrsupport.acr.org/support/solutions/articles/11000041247
   resource: ACR LCSR & IPN Data Dictionary, Datenelemente 153/154
   path: '#153 und #154 (Antwort für mäßigen oder schweren Koronarkalk)'
-  notes: Stand 28.05.2026. Erfasst nur, ob mäßiger oder schwerer Kalk vorliegt.
+  notes: Stand 21.12.2026. Erfasst nur, ob mäßiger oder schwerer Kalk vorliegt.
 - standard: openehr-archetype
   profile_or_url: openEHR-EHR-OBSERVATION.imaging_exam_result.v1
   resource: OBSERVATION
@@ -129,7 +131,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -161,6 +163,14 @@ provenance:
     - date: '2026-12-25'
       change: Doppelte Fundstellen zusammengeführt, übernommenen Wortlaut entfernt; Mappings gekürzt
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Mappings auf das MII-Modul Bildgebung 2027.0.0 aktualisiert; im Messprofil ist für den Agatston-Score
+        nur ein lokaler Code möglich. Stand des ACR-Datenwörterbuchs auf den 21.12.2026 gesetzt. Ein offener
+        Punkt nennt jetzt das gemeinte MII-Profil.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -178,6 +188,12 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Fundstellen am Wortlaut geprüft; die vier Stufen stehen so in O’Dowd et al. 2023 (Tab. 2)
       und bei NHS England, ohne Zahlengrenzen
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, value_set.notes, evidence.guideline_references, issues
+    result: 'MII Bildgebung 2027.0.0 am Paket und an tx.fhir.de geprüft: 450360000 im Profil Radiologische
+      Beobachtung nicht zulässig, 445512009 zulässig; im stabilen Messprofil ist keiner der beiden Codes
+      in code zulässig (berichtigt). ACR LCSR & IPN Data Dictionary vom 21.12.2026: Felder 153 und 154
+      bestätigt. NHS-Qualitätsstandards (Version 3, 03.02.2025): Adresse und Seiten bestätigt.'
 issues:
 - id: I1
   type: clinical
@@ -192,8 +208,8 @@ issues:
 - id: I3
   type: mapping
   status: open
-  text: Der führende Code 450360000 ist im stabilen MII-Profil nicht zulässig; dort muss 445512009 stehen.
-    Die Umsetzung beider Codes ist zu bestätigen.
+  text: Der führende Code 450360000 ist im MII-Profil Radiologische Beobachtung nicht zulässig; dort muss
+    445512009 stehen. Die Umsetzung beider Codes ist zu bestätigen.
 - id: I4
   type: modelling
   status: open

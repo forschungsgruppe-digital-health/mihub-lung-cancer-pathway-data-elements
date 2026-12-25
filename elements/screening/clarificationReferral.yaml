@@ -50,15 +50,17 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-anforderung-bildgebung
   resource: ServiceRequest
   path: ServiceRequest.code; ServiceRequest.category; ServiceRequest.reasonReference; ServiceRequest.performer
-  notes: MII Bildgebung 2026.0.0, stabil. Nur passend, wenn die Abklärung selbst eine Bildgebung ist (z.
-    B. PET/CT), nicht für die Überweisung in eine Sprechstunde.
+  notes: MII Bildgebung 2027.0.0, stabil (gilt ebenso für 2026.0.0). Nur passend, wenn die Abklärung selbst
+    eine Bildgebung ist (z. B. PET/CT), nicht für die Überweisung in eine Sprechstunde.
 - standard: other
-  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_AW_Behandlung_im_Auftrag_Ueberweisung
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_AW_Ueberweisung_KH_Einweisung
   resource: ServiceRequest
-  path: ServiceRequest.status; ServiceRequest.intent; ServiceRequest.orderDetail; ServiceRequest.code.text;
+  path: ServiceRequest.status; ServiceRequest.intent; ServiceRequest.category:uberweisung_KH-Einweisung
+    (Ueberweisung_Muster_6); ServiceRequest.category:auftrag_Fragestellung.text; ServiceRequest.code.coding;
     ServiceRequest.reasonCode.text; ServiceRequest.supportingInfo; ServiceRequest.performer; ServiceRequest.authoredOn
-  notes: kbv.ita.aws 1.2.0, stabil. Archiv- und Wechselschnittstelle, keine Übermittlung eines Auftrags;
-    die Art der Überweisung ist dort nur Text.
+  notes: kbv.ita.aws 1.2.0, stabil. Archiv- und Wechselschnittstelle, keine Übermittlung eines Auftrags.
+    Profil für die ausgestellte Überweisung; die Auftragsart ist codiert (Auftragsleistung, Konsiliaruntersuchung,
+    Mit-/Weiterbehandlung).
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/ServiceRequest
   resource: ServiceRequest
@@ -152,7 +154,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -188,6 +190,14 @@ provenance:
     - date: '2026-12-25'
       change: Regelung im Bundesmantelvertrag am Wortlaut geprüft und als Fundstelle ergänzt
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: 'Mapping auf die KBV-Archiv- und Wechselschnittstelle berichtigt: Es zeigt jetzt auf das
+        Profil für die ausgestellte statt für die erhaltene Überweisung. Fassung des MII-Moduls Bildgebung
+        auf 2027.0.0 aktualisiert.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -205,6 +215,12 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Alle 8 Fundstellen am Wortlaut geprüft; Pflicht gilt für das Einleiten, nicht für die Wahl
       der Einrichtung
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings
+    result: 'kbv.ita.aws 1.2.0 am Paket geprüft: Das bisherige Profil beschreibt einen erhaltenen Auftrag
+      (intent proposal), KBV_PR_AW_Ueberweisung_KH_Einweisung die ausgestellte Überweisung (intent order,
+      Auftragsart codiert); Ziel berichtigt. MII Bildgebung 2027.0.0: zitierte Pfade gegenüber 2026.0.0
+      unverändert.'
 issues:
 - id: I1
   type: clinical

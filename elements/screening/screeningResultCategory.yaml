@@ -43,20 +43,22 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
   resource: Observation
   path: Observation.code; Observation.value[x]; Observation.effective[x]; Observation.method; Observation.hasMember
-  notes: 'MII Bildgebung 2026.0.0, stabil. Notlösung, weil eine rechtliche Ergebniskategorie keine radiologische
-    Beobachtung im engeren Sinn ist: Code und Wert sind lokal, der SNOMED-Slice bleibt leer. effective
-    = Datum der abschließenden Beurteilung, method = Grundlage, hasMember = readerAssessmentCategory und
-    lungRadsCategory.'
+  notes: 'MII Bildgebung 2027.0.0, stabil (gilt ebenso für 2026.0.0). Notlösung, weil eine rechtliche
+    Ergebniskategorie keine radiologische Beobachtung im engeren Sinn ist: Code und Wert sind lokal, der
+    SNOMED-Slice bleibt leer. Ab 2027.0.0 muss der lokale Code auch im Wert ein system (CodeSystem-URL)
+    tragen. effective = Datum der abschließenden Beurteilung, method = Grundlage, hasMember = readerAssessmentCategory
+    und lungRadsCategory.'
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
   resource: DiagnosticReport
   path: DiagnosticReport.conclusionCode.coding; DiagnosticReport.conclusion
-  notes: 'MII Bildgebung 2026.0.0, stabil. Nur ergänzende Darstellung im Befundbericht: Kategorie als
-    lokales Coding außerhalb der Slices, Freitext in conclusion. Führend bleibt die Observation.'
+  notes: 'MII Bildgebung 2027.0.0, stabil (gilt ebenso für 2026.0.0). Nur ergänzende Darstellung im Befundbericht:
+    Kategorie als lokales Coding außerhalb der Slices, Freitext in conclusion. Führend bleibt die Observation.'
 - standard: other
   profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/HL7IDRImpression
   resource: Extension auf DiagnosticReportEuImaging (extension:impression)
-  path: Extension.value[x] = Reference(ObservationFindingEuImaging | Condition)
+  path: Extension.value[x] = Reference(ObservationFindingEuImaging | Condition; daneben Schlüsselbilder
+    als DocumentReferenceKeyImageEuImaging oder ImagingSelectionKeyImageEuImaging)
   notes: hl7.fhir.eu.imaging 1.0.0-ballot, Entwurf. Ort für die abschließende Beurteilung; die Kategorie
     bleibt ein lokales Coding in der verwiesenen Beobachtung.
 - standard: other
@@ -70,7 +72,8 @@ standard_mappings:
   resource: TID 2000 Basic Diagnostic Imaging Report
   path: 'Überschrift aus CID 7001: LOINC 19005-8 „Radiology Imaging study [Impression] (narrative)“; Inhalt
     nach TID 2002'
-  notes: DICOM PS3.16 2026d, kein FHIR. Nur Überschrift und Freitext, keine Codes für die deutschen Kategorien.
+  notes: DICOM PS3.16 2026e, kein FHIR. Überschrift mit Text oder Code nach TID 2002; Codes für die deutschen
+    Kategorien gibt es nicht.
 - standard: openehr-archetype
   profile_or_url: openEHR-EHR-OBSERVATION.imaging_exam_result.v1
   resource: OBSERVATION
@@ -159,7 +162,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -195,6 +198,14 @@ provenance:
     - date: '2026-12-25'
       change: Gegenrichtung isPartOf zu structuredScreeningReport eingetragen
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: 'Zuordnungen berichtigt: Der DICOM-Befundbericht lässt neben Text auch Codes zu, die europäische
+        Extension erlaubt vier Zieltypen, und ab MII Bildgebung 2027.0.0 braucht der lokale Code eine
+        CodeSystem-Adresse. Fassungen aktualisiert.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -211,6 +222,12 @@ provenance:
   - run: 2026-12-25-audit-log-35
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Alle 9 Fundstellen am Wortlaut geprüft; Datentyp und Kardinalität entsprechen der Freigabe
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings
+    result: 'MII Bildgebung 2027.0.0 am Paket geprüft und mit 2026.0.0 verglichen: zitierte Pfade in beiden
+      Fassungen gleich; neu in 2027.0.0 sind system und code je 1..1 in valueCodeableConcept.coding. DICOM
+      PS3.16 2026e, TID 2002: Text und Code zulässig, Angabe berichtigt. HL7 Europe Imaging 1.0.0-ballot,
+      HL7IDRImpression: vier Zieltypen'
 issues:
 - id: I1
   type: terminology

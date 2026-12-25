@@ -49,10 +49,10 @@ standard_mappings:
   resource: Observation
   path: Observation.code; Observation.valueCodeableConcept (PBP | APV | SPV)
   notes: 'FHIR R4 (4.0.1). Kein Standard-Ziel für die Versorgungsstufe: weder in MII KDS (Onkologie 2026.0.3,
-    PRO 2026.7.0, Basismodule 2026.0.1) noch in oBDS 3.1.0, ISiK 6.0.0, KBV-Basisprofilen 1.10.0, KBV
+    PRO 2026.7.0, Basismodule 2027.0.0) noch in oBDS 3.1.0, ISiK 6.0.0, KBV-Basisprofilen 1.10.0, KBV
     PIO Überleitungsbogen 1.0.0 oder mCODE STU4. Ein FHIR-Profil für die SAPV-Verordnung (Muster 63) wurde
     nicht gefunden. Code und Wertebereich bleiben projekt-lokal.'
-instruction_de: 'Zuordnung nach Komplexität (S3-LL Palliativmedizin 3.0, Empf. 5.3; Indikation spezialisierter
+instruction_de: 'Zuordnung nach Komplexität (S3-LL Palliativmedizin 3.1, Empf. 5.3; Indikation spezialisierter
   Angebote anhand von Komplexität und Aufwand der Versorgung, Kap. 5.4): niedrig → PBP (Empf. 5.5), mittel
   → APV (Empf. 5.6), hoch → SPV (Empf. 5.7, Grad A). Indikation regelmäßig re-evaluieren; spezialisierte
   Angebote können auch nur vorübergehend erforderlich sein.'
@@ -68,21 +68,21 @@ care_process:
   role_notes: 'Primärbehandelnde (Onkolog:in, Hausärzt:in): Indikationsstellung und Einbeziehung von APV/SPV'
 evidence:
   guideline_references:
-  - source: s3-palliativmedizin-3.0
+  - source: s3-palliativmedizin-3.1
     section: 'Kap. 5.3, Empf. 5.3 (neu 2026: Indikation der Versorgungsstufe regelmäßig stellen); Kap.
       5.4 Einleitung (Kategorisierung PBP/APV/SPV); Kap. 5.4.1, Empf. 5.5 (neu 2026: PBP bei niedriger
       Komplexität); Kap. 5.4.2, Empf. 5.6 (modifiziert 2026: APV bei mittlerer Komplexität)'
     recommendation_grade: EK
-    accessed: '2026-10-15'
+    accessed: '2026-12-25'
     locator: Kap. 5.3, Empf. 5.3 (S. 55); Kap. 5.4 Einleitung (S. 57); Empf. 5.5 (S. 58); Empf. 5.6 (S.
       59)
-  - source: s3-palliativmedizin-3.0
+  - source: s3-palliativmedizin-3.1
     section: 'Kap. 5.4.3, Empf. 5.7 (geprüft 2026): SPV bei hoher Komplexität'
     recommendation_grade: A
     evidence_level:
       value: '3'
-      scale: sign
-    accessed: '2026-10-15'
+      scale: oxford-2011
+    accessed: '2026-12-25'
     locator: Kap. 5.4.3, Empf. 5.7 (S. 60)
 iso13972_metadata:
   type: plan
@@ -92,7 +92,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.1
+  version_number: 0.1.2
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -147,6 +147,13 @@ provenance:
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
       docs/audit-log.md §32; docs/audit-log.md §33
+  - version: 0.1.2
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt; Evidenzskala
+        zu Empf. 5.7 auf Oxford 2011 berichtigt. MII-Basismodule in der Mapping-Notiz auf 2027.0.0 aktualisiert.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -177,13 +184,19 @@ provenance:
     scope: value_set.notes
     result: deutsche Bezeichnung aus der SNOMED CT Germany Edition aus dem Hinweis entfernt (nicht vom
       Global Patient Set gedeckt)
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, instruction_de, evidence.guideline_references, issues
+    result: 'S3-LL Palliativmedizin, Langversion 3.1 (Dezember 2026), am Original verglichen: Empf. 5.3,
+      5.5, 5.6 und 5.7 sowie Einleitung zu Kap. 5.4, Nummer, Grad, Level und Konsens unverändert, Seiten
+      gleich; Skala zu Empf. 5.7 laut Empfehlungskasten Oxford 2011 statt SIGN. MII KDS base 2027.0.0:
+      weiterhin kein Profil für die Versorgungsstufe.'
 issues:
 - id: I1
   type: terminology
   status: open
   text: ICD-10-GM Z51.5 'Palliativbehandlung' (Z51 'Sonstige medizinische Behandlung', Gruppe Z40–Z54)
     ist ein stufenunabhängiger Behandlungsanlass-Code und weder das Elementkonzept 'Versorgungsstufe'
-    noch einer der Werte PBP/APV/SPV (S3-LL Palliativmedizin 3.0, Kap. 5.4); als value_set.coding erscheint
+    noch einer der Werte PBP/APV/SPV (S3-LL Palliativmedizin 3.1, Kap. 5.4); als value_set.coding erscheint
     er im generierten Logical Model neben den drei Stufenwerten. Der Code wurde in v0.1.4 bewusst ergänzt
     (audit-log §7), ebenso auf dyingPhaseDiagnosed (dort am 2026-10-14 wieder entfernt). Zusammen mit
     der KDL-Frage (SD110105) katalogweit entscheiden, wohin solche Kontext-Codings bei code- und boolean-Elementen

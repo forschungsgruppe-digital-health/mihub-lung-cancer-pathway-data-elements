@@ -5,7 +5,7 @@ name: functionalStatus
 label_de: Funktionsstatus (AKPS / ECOG)
 definition_de: 'Funktionsstatus der Patient:in: Quantifizierung des Allgemeinzustandes und der Aktivitäten
   des alltäglichen Lebens, v. a. im Sinne von Aktivität, Selbstversorgung und Selbstbestimmung; Faktor
-  der Komplexitätseinschätzung (S3-LL Palliativmedizin 3.0, Empf. 5.4, Tab. 6). Mögliche Messinstrumente:
+  der Komplexitätseinschätzung (S3-LL Palliativmedizin 3.1, Empf. 5.4, Tab. 6). Mögliche Messinstrumente:
   AKPS, ECOG, ADL-Index (Katz), Barthel-Index (Tab. 6); zusätzlich Karnofsky-Index (KPS; S3-LL Lungenkarzinom
   5.1, Tab. 19).'
 phase: palliative
@@ -50,7 +50,7 @@ value_set:
     display: Total score Barthel Index
     role: concept
   notes: 'AKPS (Australia-modified Karnofsky Performance Status; Abernethy et al. 2005, revidierte Skala
-    für die Palliativversorgung, S3-LL Palliativmedizin 3.0, Tab. 6): kein LOINC-/SNOMED-CT-Code auf dem
+    für die Palliativversorgung, S3-LL Palliativmedizin 3.1, Tab. 6): kein LOINC-/SNOMED-CT-Code auf dem
     MII TermServ (Stand 2026-10-14). AKPS-Werte nicht mit den KPS-Codes (SNOMED CT 761869008, LOINC 89243-0
     „Karnofsky Performance Status score“) kodieren – diese bezeichnen die Original-Karnofsky-Skala (S3-LL
     Lungenkarzinom 5.1, Kap. 6.2/Tab. 19; OCP Lung Step 3.3). ADL-Index nach Katz: Instrumentkonzept SNOMED
@@ -89,6 +89,18 @@ standard_mappings:
     coding:obds 1..1 REQUIRED mii-vs-onko-allgemeiner-leistungszustand-karnofsky, optional coding:loinc
     (ConceptMap mii-cm-onko-allgemeiner-leistungszustand-karnofsky-loinc). Das CodeSystem enthält auch
     0%, das oBDS-XSD 3.1.0 nur 10% bis 100%. Nicht für AKPS-Werte verwenden (siehe value_set.notes).'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-symptom/StructureDefinition/mii-pr-symptom-functional-assessment-observation
+  resource: Observation
+  path: Observation.code (Instrument bzw. Score); Observation.value[x]; Observation.effectiveDateTime;
+    Observation.category:survey
+  notes: MII KDS Symptom 2027.0.0 (stabil), Profil für ein einzelnes Ergebnis eines Assessments der Funktionsfähigkeit
+    (Item oder Gesamtwert). Für Barthel-Index, AKPS und ADL-Index nach Katz; ECOG und Karnofsky bleiben
+    bei den Onkologie-Profilen. Observation.code ist nur beispielhaft gebunden; das Beispiel im Paket
+    führt den Barthel-Gesamtwert mit LOINC 96761-2 „Total score Barthel Index“ und SNOMED 725594005, beide
+    im Element vorhanden. Für AKPS fehlt ein Code (siehe value_set.notes). category:survey, effectiveDateTime,
+    performer und value[x] sind Pflicht (je 1..1). hasMember ist verboten (max 0); Einzelitems und Gesamtwert
+    gruppiert https://www.medizininformatik-initiative.de/fhir/modul-symptom/StructureDefinition/mii-pr-symptom-functional-assessment-collection.
 - standard: kbv-mio
   profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ULB_Observation_Total_Barthel_Index
   resource: Observation
@@ -117,10 +129,12 @@ standard_mappings:
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
   resource: Observation
   path: Observation.code (Instrument bzw. Score); Observation.value[x]
-  notes: 'FHIR R4 (4.0.1). Auffangziel für die Instrumente ohne Profil: AKPS (kein Profil und kein LOINC-/SNOMED-Code;
+  notes: FHIR R4 (4.0.1). Internationales Auffangziel für AKPS (kein eigenes Profil und kein LOINC-/SNOMED-Code;
     Suche „Australia-modified Karnofsky“ in SNOMED CT International 20260701 ohne Treffer) und ADL-Index
-    nach Katz. Im HL7 International Patient Summary 2.0.1 gehört der Funktionsstatus in Composition.section:sectionFunctionalStatus
-    (LOINC 47420-5 „Functional Status Assessment Note“; entry Condition, ClinicalImpression oder DocumentReference).'
+    nach Katz; national steht dafür das MII-Profil für Assessments der Funktionsfähigkeit (Modul Symptom
+    2027.0.0) zur Verfügung. Im HL7 International Patient Summary 2.0.1 gehört der Funktionsstatus in
+    Composition.section:sectionFunctionalStatus (LOINC 47420-5 „Functional Status Assessment Note“; entry
+    Condition, ClinicalImpression oder DocumentReference).
 care_process:
   trigger: bei jeder Visite
   frequency:
@@ -131,11 +145,11 @@ care_process:
   - nurse
 evidence:
   guideline_references:
-  - source: s3-palliativmedizin-3.0
+  - source: s3-palliativmedizin-3.1
     section: 'Kap. 5.3, Empf. 5.4 (modifiziert 2026: Funktionsstatus als Faktor der Komplexitätseinschätzung);
       Tab. 6 Zeile 3 Funktionsstatus (AKPS, ECOG, ADL, Barthel-Index)'
     recommendation_grade: EK
-    accessed: '2026-10-15'
+    accessed: '2026-12-25'
     locator: Kap. 5.3, Empf. 5.4 (S. 55); Tab. 6 Zeile 3 (S. 56)
   - source: s3-lungenkarzinom-5.1
     section: 'Kap. 6.2, Tab. 19 (Allgemeinzustand und Leistungsfähigkeit: ECOG/WHO-Grad und Karnofsky-Index);
@@ -151,7 +165,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.1
+  version_number: 0.1.2
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -206,6 +220,14 @@ provenance:
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32;
       docs/audit-log.md §33
+  - version: 0.1.2
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Leitlinienbezug auf S3-LL Palliativmedizin 3.1 (Dezember 2026) umgestellt. Mapping auf das
+        MII-Profil für Assessments der Funktionsfähigkeit (Modul Symptom 2027.0.0) ergänzt, Notiz zum
+        FHIR-R4-Mapping angepasst.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -233,12 +255,18 @@ provenance:
     result: 'ICF d4/d5: Anzeigetexte auf die amtlichen Titel gesetzt (Zusatz „(Aktivität & Partizipation)“
       entfernt); offizielle LOINC-Namen zu 9 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt
       (Pflicht der LOINC-Lizenz)'
+  - run: 2026-12-25-quellen-mappings
+    scope: definition_de, value_set.notes, standard_mappings, evidence.guideline_references, issues
+    result: 'S3-LL Palliativmedizin, Langversion 3.1 (Dezember 2026), am Original verglichen: Empf. 5.4
+      und Tab. 6, Nummer, Grad, Level und Konsens unverändert, Seiten gleich. MII KDS Symptom 2027.0.0
+      im Paket geprüft: Profil mii-pr-symptom-functional-assessment-observation (Pflichtfelder, Bindung
+      von code, hasMember) und Barthel-Beispiel mit den beiden Codes des Elements.'
 issues:
 - id: I1
   type: mapping
   status: open
   text: 'ICF d4 und d5 (Kapitelebene) sind Funktionsdomänen der ICF, keine Messgrößen des Funktionsstatus
-    (AKPS/ECOG/Barthel). Rolle klären (z. B. nur als Domänenhinweis in notes; S3-LL Palliativmedizin 3.0,
+    (AKPS/ECOG/Barthel). Rolle klären (z. B. nur als Domänenhinweis in notes; S3-LL Palliativmedizin 3.1,
     Tab. 6 nennt ''Selbstversorgung'' als Aspekt des Funktionsstatus) oder die Codes entfernen. Zugleich
     Datentyp und Wertebereich klären: Die übrigen Codings sind Beobachtungscodes (Observation.code-Kandidaten),
     ein Wertebereich fehlt. MII KDS Onkologie 2026.0.3 modelliert ECOG (SNOMED CT 423740007, LOINC 89262-0

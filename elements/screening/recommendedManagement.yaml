@@ -72,15 +72,15 @@ standard_mappings:
   path: CarePlan.activity.detail.code (Example-Binding procedure-code); CarePlan.activity.detail.description;
     CarePlan.activity.reference; CarePlan.supportingInfo (→ mii-pr-bildgebung-radiologischer-befund);
     CarePlan.intent; CarePlan.status
-  notes: Hauptziel, stabil (Bildgebung 2026.0.0). Der Schritt steht in activity.detail.code, der Bezug
-    zum Befund in supportingInfo. Je activity nur detail oder reference verwenden.
+  notes: Hauptziel, stabil (Bildgebung 2027.0.0, gilt ebenso für 2026.0.0). Der Schritt steht in activity.detail.code,
+    der Bezug zum Befund in supportingInfo. Je activity nur detail oder reference verwenden.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-anforderung-bildgebung
   resource: ServiceRequest
   path: ServiceRequest.code.coding:loinc (REQUIRED http://loinc.org/vs/loinc-rsna-radiology-playbook);
     ServiceRequest.category.coding:sct (Pattern 363679005 Imaging); ServiceRequest.reasonReference; ServiceRequest.occurrence[x]
-  notes: Stabil (Bildgebung 2026.0.0). Nur für empfohlene Bildgebung; für die CT der Früherkennung passt
-    LOINC 79086-5 „CT Chest for screening WO contrast“.
+  notes: Stabil (Bildgebung 2027.0.0, gilt ebenso für 2026.0.0). Nur für empfohlene Bildgebung; für die
+    CT der Früherkennung passt LOINC 79086-5 „CT Chest for screening WO contrast“.
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
   resource: CarePlan
@@ -95,13 +95,14 @@ standard_mappings:
   profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-radiology-uv-ips
   resource: Observation
   path: Observation.component.code (DCM 121075); Observation.component.value[x]
-  notes: Stabil (IPS 2.0.1). Empfehlung nur als Textbestandteil des Radiologiebefunds.
+  notes: Stabil (IPS 2.0.1). Empfehlung als Komponente des Radiologiebefunds; component.value[x] ist nicht
+    eingeschränkt, ein codierter Wert ist möglich.
 - standard: dicom-sr
   profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_DiagnosticImagingReportTemplates.html
   resource: TID 2000 Basic Diagnostic Imaging Report
-  path: Abschnitt mit LOINC 18783-1 „Radiology Study recommendation (narrative)“ oder DCM 121074; Inhalt
-    TID 2002
-  notes: DICOM PS3.16. Empfehlung als Textabschnitt des Befundberichts.
+  path: Abschnitt mit LOINC 18783-1 „Radiology Study recommendation (narrative)“ (früher DCM 121074, zurückgezogen);
+    Inhalt TID 2002
+  notes: DICOM PS3.16. Empfehlung als eigener Abschnitt des Befundberichts, als Text oder Code.
 - standard: other
   profile_or_url: https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/Lung-RADS/Lung-RADS-2022.pdf
   resource: ACR Lung-RADS v2022, Spalte „Management“
@@ -279,7 +280,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -317,6 +318,14 @@ provenance:
     - date: '2026-12-25'
       change: Gegenrichtung isPartOf zu structuredScreeningReport eingetragen
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: 'Zuordnungen berichtigt: Im IPS-Profil und im DICOM-Befundbericht kann die Empfehlung auch
+        codiert stehen, der Code DCM 121074 ist zurückgezogen; Fassung MII Bildgebung 2027.0.0 eingetragen.
+        Offener Punkt I6 zur Lung-RADS-Fassung 2026 abgeschlossen.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -333,6 +342,12 @@ provenance:
   - run: 2026-12-25-audit-log-35
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Fundstellen am Wortlaut geprüft; Definition, Datentyp und Kardinalität entsprechen der Vorlage
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, issues
+    result: 'MII Bildgebung 2027.0.0 am Paket geprüft und mit 2026.0.0 verglichen: zitierte Pfade in beiden
+      Fassungen gleich. IPS 2.0.1: component.value[x] nicht eingeschränkt. DICOM PS3.16 2026e: TID 2002
+      lässt Text und Code zu, DCM 121074 ist durch LOINC 18783-1 „Radiology Study recommendation (narrative)“
+      ersetzt; Angaben berichtigt. ACR Lung-RADS v2026 am Original gelesen'
 issues:
 - id: I1
   type: clinical
@@ -363,10 +378,14 @@ issues:
     sind nicht abgebildet. Sie gehören zur Diagnostik und sind dort zu ergänzen.
 - id: I6
   type: source
-  status: open
-  text: Das ACR hat im November 2026 eine neue Lung-RADS-Fassung veröffentlicht. Das Element folgt der
-    Fassung 2022, auf der die deutsche Fassung beruht. Die Abweichungen der neuen Fassung sind noch nicht
-    am Original geprüft.
+  status: decided
+  text: 'Das ACR hat im November 2026 eine neue Lung-RADS-Fassung veröffentlicht. Das Element folgt der
+    Fassung 2022, auf der die deutsche Fassung beruht. Die Fassung 2026 wurde am 2026-12-25 am Original
+    gelesen: Bei 4A entfällt die PET/CT, bei 4B die diagnostische CT; die Abstände bleiben. Maßgeblich
+    bleibt V-Lung-RADS 2022.'
+  resolved: '2026-12-25'
+  resolution: Das Element folgt weiter der Fassung 2022; die Abweichungen der Fassung 2026 sind am Original
+    geprüft und im Text genannt.
 related_elements:
 - relation: dependsOn
   target: mihub.lung.screening.screeningResultCategory.v0.1

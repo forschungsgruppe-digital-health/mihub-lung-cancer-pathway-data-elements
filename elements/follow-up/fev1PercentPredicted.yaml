@@ -31,25 +31,28 @@ value_set:
     role: document-class
 standard_mappings:
 - standard: fhir-mii-kds
-  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-lungenfunktion/StructureDefinition/mii-pr-lungenfunktion-fev
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-lungenfunktion/StructureDefinition/mii-pr-lungenfunktion-fev
   resource: Observation
-  path: Observation.component:percentPredicted.valueQuantity (UCUM %), component.code.coding:loinc = LOINC
-    20152-5 „FEV1 measured/predicted“ bzw. :sct = SNOMED 313223002; Observation.code.coding:loinc = LOINC
-    20150-9 „FEV1“
-  notes: 'nur Ballot de.medizininformatikinitiative.kerndatensatz.lungenfunktion#2027.0.0-ballot.1, kein
-    stabiles Release. Lungenfunktion statt Labor: Das MII-Modul Lungenfunktion deckt die Spirometrie einschließlich
-    FEV1 ab. Der Prozentwert vom Soll ist im Profil eine Komponente der FEV-Observation; Observation.value[x]
-    trägt den Absolutwert (UCUM L). code.coding:loinc und :sct (auch in den Komponenten) REQUIRED an mii-vs-lufu-lnc-fev
-    bzw. mii-vs-lufu-sct-fev; beide enthalten die Codes des Elements (20152-5 „FEV1 measured/predicted“,
-    313223002) sowie 20150-9 bzw. 59328004 für FEV1. Observation.partOf → mii-pr-lungenfunktion-spirometrie-messung.
-    Übergangsweise zusätzlich fhir-r4-base.'
+  path: Observation.component:percentPredicted.valueQuantity (UCUM %), component.code = SNOMED 313223002
+    'Percent predicted FEV1' (REQUIRED mii-vs-lufu-sct-fev), LOINC 20152-5 „FEV1 measured/predicted“ nur
+    als zusätzliches Coding; Observation.code.coding:loinc = LOINC 20150-9 „FEV1“
+  notes: 'MII KDS Lungenfunktion 2027.0.0 (stabil seit 18.12.2026). Lungenfunktion statt Labor: Das MII-Modul
+    Lungenfunktion deckt die Spirometrie einschließlich FEV1 ab. Der Prozentwert vom Soll ist im Profil
+    eine Komponente der FEV-Observation; Observation.value[x] trägt den Absolutwert (UCUM L). Observation.code:
+    coding:loinc REQUIRED mii-vs-lufu-lnc-fev, coding:sct REQUIRED mii-vs-lufu-sct-fev; die Komponente
+    percentPredicted ist nur an mii-vs-lufu-sct-fev gebunden, ein SNOMED-Code daraus (hier 313223002)
+    ist dort Pflicht. Die ValueSets enthalten die Codes des Elements (LOINC 20152-5 „FEV1 measured/predicted“,
+    SNOMED 313223002 ''Percent predicted FEV1'') sowie LOINC 20150-9 „FEV1“ bzw. SNOMED 59328004 ''Forced
+    expired volume in 1 second'' für FEV1. Observation.partOf → Procedure der Messung (im Profil nicht
+    auf das Messungsprofil eingeschränkt). Zusätzlich die generische Fassung als eigene Observation (fhir-r4-base).'
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
   resource: Observation
   path: Observation.valueQuantity (UCUM %) mit Observation.code = LOINC 20152-5 „FEV1 measured/predicted“
     (bzw. SNOMED 313223002)
-  notes: Stabiles Übergangs-Mapping, bis das MII-Modul Lungenfunktion als stabiles Release vorliegt. Alternativ
-    wie im MII-Ballot als Komponente einer FEV1-Observation (Observation.code LOINC 20150-9).
+  notes: Generische Fassung als eigene Observation; national führt das MII-Modul Lungenfunktion 2027.0.0
+    den Wert als Komponente (siehe Hauptziel). Alternativ wie im MII-Modul als Komponente einer FEV1-Observation
+    (Observation.code LOINC 20150-9 „FEV1“; die Komponente braucht dann SNOMED 313223002).
 constraints_de: Wertebereich realistisch 0..150. UCUM-Einheit '%'.
 care_process:
   trigger: bei jeder Lungenfunktionsprüfung
@@ -75,7 +78,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.1
+  version_number: 0.1.2
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -125,6 +128,14 @@ provenance:
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25; docs/audit-log.md §32;
       docs/audit-log.md §33
+  - version: 0.1.2
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: 'Mapping auf das stabile MII-Modul Lungenfunktion 2027.0.0 umgestellt (neue Canonical, partOf)
+        und berichtigt: Die Komponente verlangt dort SNOMED CT 313223002, LOINC ist nur zusätzlich möglich.
+        Notiz zum FHIR-R4-Mapping und offener Punkt angeglichen.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -148,16 +159,21 @@ provenance:
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 5 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, issues
+    result: 'MII KDS Lungenfunktion 2027.0.0 am FHIR-Paket geprüft: mii-pr-lungenfunktion-fev active,
+      Canonical ohne /ext/, component:percentPredicted.code REQUIRED an mii-vs-lufu-sct-fev (enthält 313223002),
+      partOf nicht auf das Messungsprofil eingeschränkt; Angaben berichtigt.'
 issues:
 - id: I1
   type: mapping
   status: open
-  text: 'Struktur von fev1PercentPredicted gegenüber dem MII-Lungenfunktion-Ballot klären. Dort ist ''Prozent
-    vom Soll'' kein eigener Observation-Wert, sondern component:percentPredicted (valueQuantity %, Code
-    20152-5 „FEV1 measured/predicted“ bzw. 313223002) der FEV1-Observation (Observation.code 20150-9 bzw.
-    59328004, Wert = Absolutwert in L). Zu entscheiden: Element nach dem stabilen Release als Komponente
-    der FEV1-Observation (ggf. zusammen mit dem Absolutwert) oder weiterhin als eigenständige Observation
-    (code 20152-5) führen.'
+  text: 'Struktur von fev1PercentPredicted gegenüber dem MII-Modul Lungenfunktion 2027.0.0 klären. Dort
+    ist ''Prozent vom Soll'' kein eigener Observation-Wert, sondern component:percentPredicted (valueQuantity
+    %, Code SNOMED 313223002 ''Percent predicted FEV1''; LOINC 20152-5 „FEV1 measured/predicted“ nur zusätzlich)
+    der FEV1-Observation (Observation.code LOINC 20150-9 „FEV1“ bzw. SNOMED 59328004, Wert = Absolutwert
+    in L). Zu entscheiden: Element als Komponente der FEV1-Observation (ggf. zusammen mit dem Absolutwert)
+    oder weiterhin als eigenständige Observation (code 20152-5) führen.'
 related_elements:
 - relation: isPartOf
   target: mihub.lung.followup.pulmonaryFunctionTest.v0.1

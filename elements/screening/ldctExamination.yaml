@@ -19,7 +19,7 @@ value_set:
     für die Niedrigdosis-CT gibt es nicht. KDL DG020103 ist die Dokumentklasse des zugehörigen Befundberichts.
     Nicht in der Codeliste, weil nur Kontext: SNOMED CT 275981009 Screening for malignant neoplasm of
     lung (z. B. als Anlass des Auftrags). Die EBM-Ziffern 01871 und 01872 sind nur Abrechnungsbezug. Stand
-    der Terminologien: SNOMED CT International 20260701, LOINC 2.83, OPS 2026, KDL 2025.'
+    der Terminologien: SNOMED CT International 20260701, LOINC 2.83, OPS 2026, KDL 2026.'
   codings:
   - system: snomed-ct
     code: '713548006'
@@ -45,16 +45,16 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsprozedur
   resource: Procedure
   path: Procedure.performed[x]
-  notes: 'Bildgebung 2026.0.0, stabil; der Ballot 2027.0.0-ballot.1 ist für dieses Element im Wesentlichen
-    gleich. Hauptziel: eine Procedure je LDCT mit dem Durchführungszeitpunkt. Das Profil verlangt einen
-    Verweis auf die Bildgebungsanforderung (basedOn 1..*); die präventive Absicht lässt sich über die
-    Extension Durchfuehrungsabsicht mit SNOMED CT 129428001 Preventive intent angeben.'
+  notes: 'Bildgebung 2027.0.0, stabil; für dieses Element im Wesentlichen gleich wie 2026.0.0. Hauptziel:
+    eine Procedure je LDCT mit dem Durchführungszeitpunkt. Das Profil verlangt einen Verweis auf die Bildgebungsanforderung
+    (basedOn 1..*); die präventive Absicht lässt sich über die Extension Durchfuehrungsabsicht mit SNOMED
+    CT 129428001 Preventive intent angeben.'
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
   resource: ImagingStudy
   path: ImagingStudy.started
-  notes: Bildgebung 2026.0.0, stabil. Verweis auf die DICOM-Studie der LDCT, wie beim Bestandselement
-    ctThoraxScan; procedureReference zeigt auf die Procedure.
+  notes: Bildgebung 2027.0.0, stabil (gilt ebenso für 2026.0.0). Verweis auf die DICOM-Studie der LDCT,
+    wie beim Bestandselement ctThoraxScan; procedureReference zeigt auf die Procedure.
 - standard: fhir-isik
   profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur
   resource: Procedure
@@ -65,7 +65,7 @@ standard_mappings:
   profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Procedure
   resource: Procedure
   path: Procedure.performed[x]:performedDateTime
-  notes: KBV-Basisprofil 1.9.0, stabil, kein MIO. Grundlage für die Übermittlung aus einer Vertragsarztpraxis;
+  notes: KBV-Basisprofil 1.10.0, stabil, kein MIO. Grundlage für die Übermittlung aus einer Vertragsarztpraxis;
     SNOMED-CT-Version und Anzeigetext sind Pflicht.
 - standard: other
   profile_or_url: http://fhir.de/StructureDefinition/chargeitem-de-ebm
@@ -81,8 +81,9 @@ standard_mappings:
 - standard: other
   profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/ProcedureEuImaging
   resource: Procedure
-  path: Procedure.performer:imaging-device
-  notes: EU Imaging 1.0.0-ballot, Entwurf. Trennt Gerät und durchführende Person; nur Ausblick.
+  path: Procedure.performed[x]; Procedure.performer:imaging-device
+  notes: EU Imaging 1.0.0-ballot, Entwurf. Der Zeitpunkt steht in performed[x] (dort freiwillig); Gerät
+    und durchführende Person sind getrennt. Nur Ausblick.
 instruction_de: 'Pflicht: Die Durchführung ist in der Patientenakte zu dokumentieren (KFE-RL § 44 S. 1);
   Zeitpunkt und Art der Anwendung sind aufzuzeichnen (StrlSchG § 85 Abs. 1 S. 2 Nr. 2). Je Untersuchung
   wird ein Zeitpunkt erfasst. Merkmal der Untersuchung ist die Übereinstimmung mit den technischen Anforderungen
@@ -146,7 +147,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -178,6 +179,14 @@ provenance:
     - date: '2026-12-25'
       change: Kontextcode 275981009 aus der Codeliste in die Hinweise verschoben; Typ auf procedure geändert
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Mappings auf das MII-Modul Bildgebung 2027.0.0 und die KBV-Basisprofile 1.10.0 aktualisiert;
+        im EU-Profil den Zeitpunkt der Untersuchung ergänzt, Stand der KDL auf 2026 gesetzt. Die offene
+        Frage zum LOINC-ValueSet ist geklärt und aus I5 entfernt.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -195,6 +204,12 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Fundstellen am Wortlaut von Verordnung, Richtlinie, Strahlenschutzgesetz, EBM und S3-Leitlinie
       bestätigt; Datentyp und Kardinalität korrigiert.
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, value_set.notes, issues
+    result: 'MII Bildgebung 2027.0.0 und kbv.basis 1.10.0 am Paket geprüft: zitierte Pfade unverändert.
+      LOINC 79086-5 „CT Chest for screening WO contrast“ gehört an tx.fhir.org und tx.fhir.de zum geforderten
+      Radiology-Playbook-ValueSet. HL7 Europe Imaging 1.0.0-ballot: performed[x] 0..1 (ergänzt). KDL 2026
+      enthält DG020103.'
 issues:
 - id: I1
   type: clinical
@@ -219,8 +234,7 @@ issues:
 - id: I5
   type: mapping
   status: open
-  text: Offen ist, ob LOINC 79086-5 (CT Chest for screening WO contrast) im LOINC-ValueSet des MII-Bildgebungsprofils
-    enthalten ist. Das Profil verlangt außerdem einen Verweis auf eine Bildgebungsanforderung; die Überweisung
+  text: Das MII-Bildgebungsprofil verlangt einen Verweis auf eine Bildgebungsanforderung; die Überweisung
     zur LDCT müsste dafür als ServiceRequest vorliegen.
 - id: I6
   type: modelling

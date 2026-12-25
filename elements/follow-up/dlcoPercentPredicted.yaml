@@ -32,28 +32,26 @@ value_set:
     role: document-class
 standard_mappings:
 - standard: fhir-mii-kds
-  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-lungenfunktion/StructureDefinition/mii-pr-lungenfunktion-dlco
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-lungenfunktion/StructureDefinition/mii-pr-lungenfunktion-dlco
   resource: Observation
-  path: Observation.component:percentPredicted.valueQuantity (UCUM %), component.code.coding:loinc = LOINC
-    98130-8 „Diffusion capacity.carbon monoxide/Predicted“; Observation.code.coding:loinc = LOINC 19911-7
+  path: Observation.component:percentPredicted.valueQuantity (UCUM %), component.code = LOINC 98130-8
+    „Diffusion capacity.carbon monoxide/Predicted“ (Pattern); Observation.code.coding:loinc = LOINC 19911-7
     „Diffusion capacity.carbon monoxide“
-  notes: 'nur Ballot de.medizininformatikinitiative.kerndatensatz.lungenfunktion#2027.0.0-ballot.1, kein
-    stabiles Release. Lungenfunktion statt Labor: …/core/modul-labor/ ist kein Profil. Der Prozentwert
-    vom Soll ist im Profil eine Komponente der DLCO-Observation; Observation.value[x] trägt den Absolutwert
-    (UCUM mmol/(min.kPa)). code.coding:loinc und component:percentPredicted.code.coding:loinc REQUIRED
-    an mii-vs-lufu-lnc-dlco (enthält 19911-7 „Diffusion capacity.carbon monoxide“, 19910-9 „Diffusion
-    capacity.carbon monoxide Predicted“, 98130-8 „Diffusion capacity.carbon monoxide/Predicted“); Observation.code.coding:sct
-    Pattern 1366665001; für component:percentPredicted.code.coding:sct steht im Ballot noch das Platzhalter-Pattern
-    ''TODO''. Observation.partOf → mii-pr-lungenfunktion-diffusion-messung. Übergangsweise zusätzlich
-    fhir-r4-base.'
+  notes: 'MII KDS Lungenfunktion 2027.0.0 (stabil seit 18.12.2026). Lungenfunktion statt Labor: …/core/modul-labor/
+    ist kein Profil. Der Prozentwert vom Soll ist im Profil eine Komponente der DLCO-Observation; Observation.value[x]
+    trägt den Absolutwert (UCUM mmol/(min.kPa)). Observation.code.coding:loinc REQUIRED an mii-vs-lufu-lnc-dlco
+    (enthält 19911-7 „Diffusion capacity.carbon monoxide“, 19910-9 „Diffusion capacity.carbon monoxide
+    Predicted“, 98130-8 „Diffusion capacity.carbon monoxide/Predicted“); Observation.code.coding:sct Pattern
+    1366665001. Observation.partOf → Procedure der Messung (im Profil nicht auf das Messungsprofil eingeschränkt).
+    Zusätzlich die generische Fassung als eigene Observation (fhir-r4-base).'
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
   resource: Observation
   path: Observation.valueQuantity (UCUM %) mit Observation.code = LOINC 98130-8 „Diffusion capacity.carbon
     monoxide/Predicted“
-  notes: Stabiles Übergangs-Mapping, bis das MII-Modul Lungenfunktion als stabiles Release vorliegt. Alternativ
-    wie im MII-Ballot als Komponente einer DLCO-Observation (Observation.code LOINC 19911-7 „Diffusion
-    capacity.carbon monoxide“).
+  notes: Generische Fassung als eigene Observation; national führt das MII-Modul Lungenfunktion 2027.0.0
+    den Wert als Komponente (siehe Hauptziel). Alternativ wie im MII-Modul als Komponente einer DLCO-Observation
+    (Observation.code LOINC 19911-7 „Diffusion capacity.carbon monoxide“).
 instruction_de: Nach alleiniger Strahlentherapie oder Radiochemotherapie die Überprüfung der Lungenfunktion
   bis zum Ende des Pneumonitis-Risikos fortführen (Onkopedia NSCLC, Kap. 8.1).
 constraints_de: Wertebereich realistisch 0..150. UCUM-Einheit '%'.
@@ -87,7 +85,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.1
+  version_number: 0.1.2
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -141,6 +139,13 @@ provenance:
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
       docs/audit-log.md §32; docs/audit-log.md §33
+  - version: 0.1.2
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Mapping auf das stabile MII-Modul Lungenfunktion 2027.0.0 umgestellt (neue Canonical, festes
+        Muster der Komponente, partOf); Notiz zum FHIR-R4-Mapping und offener Punkt angeglichen.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -168,18 +173,22 @@ provenance:
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 9 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, issues
+    result: 'MII KDS Lungenfunktion 2027.0.0 am FHIR-Paket geprüft: mii-pr-lungenfunktion-dlco active,
+      Canonical ohne /ext/, component:percentPredicted.code mit Pattern LOINC 98130-8 „Diffusion capacity.carbon
+      monoxide/Predicted“, partOf nicht auf das Messungsprofil eingeschränkt; Angaben berichtigt.'
 issues:
 - id: I1
   type: mapping
   status: open
-  text: 'Struktur von dlcoPercentPredicted gegenüber dem MII-Lungenfunktion-Ballot klären. Dort ist ''Prozent
-    vom Soll'' kein eigener Observation-Wert, sondern component:percentPredicted (valueQuantity %, LOINC
-    98130-8 „Diffusion capacity.carbon monoxide/Predicted“) der DLCO-Observation (Observation.code LOINC
-    19911-7 „Diffusion capacity.carbon monoxide“ bzw. SNOMED 1366665001, Wert = Absolutwert in mmol/(min.kPa));
-    der SNOMED-Slice der Komponente hat im Ballot noch das Platzhalter-Pattern ''TODO''. SNOMED 36421003
-    ''Carbon monoxide diffusing capacity measurement'' ist eine Prozedur und im Ballot das Procedure.code-Pattern
-    von mii-pr-lungenfunktion-diffusion-messung, kein Observation-Code. Zu entscheiden: Element nach dem
-    stabilen Release als Komponente der DLCO-Observation (ggf. mit Absolutwert) oder als eigenständige
+  text: 'Struktur von dlcoPercentPredicted gegenüber dem MII-Modul Lungenfunktion 2027.0.0 klären. Dort
+    ist ''Prozent vom Soll'' kein eigener Observation-Wert, sondern component:percentPredicted (valueQuantity
+    %, LOINC 98130-8 „Diffusion capacity.carbon monoxide/Predicted“) der DLCO-Observation (Observation.code
+    LOINC 19911-7 „Diffusion capacity.carbon monoxide“ bzw. SNOMED 1366665001, Wert = Absolutwert in mmol/(min.kPa)).
+    SNOMED 36421003 ''Carbon monoxide diffusing capacity measurement'' ist eine Prozedur und im MII-Modul
+    das Procedure.code-Pattern von mii-pr-lungenfunktion-diffusion-messung, kein Observation-Code. Zu
+    entscheiden: Element als Komponente der DLCO-Observation (ggf. mit Absolutwert) oder als eigenständige
     Observation (code 98130-8) führen und die Rolle von 36421003 klären (z. B. als Prozedurcode bei pulmonaryFunctionTest).'
 related_elements:
 - relation: isPartOf

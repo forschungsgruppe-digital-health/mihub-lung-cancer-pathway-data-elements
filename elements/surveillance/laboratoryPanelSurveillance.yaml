@@ -36,16 +36,17 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/DiagnosticReportLab
   resource: DiagnosticReport
   path: DiagnosticReport.code; DiagnosticReport.result
-  notes: 'MII KDS Laborbefund 2026.0.3 (MII_PR_Labor_Laborbefund). Das Basislabor-Panel ist ein Befund,
+  notes: 'MII KDS Laborbefund 2027.0.1 (MII_PR_Labor_Laborbefund). Das Basislabor-Panel ist ein Befund,
     kein Einzelwert: DiagnosticReport.code.coding:loinc-labReport = LOINC 11502-2 „Laboratory report“
-    (Pattern, 1..1), category:lab-category = LOINC 26436-6 „Laboratory studies (set)“ + v2-0074 LAB. Die
-    Einzelparameter (Blutbild, Elektrolyte, Nieren- und Leberwerte, LDH, Gerinnung) über DiagnosticReport.result
-    (1..*) als ObservationLab (https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ObservationLab)
+    (Pattern, 1..1), category:v2-lab = v2-0074 LAB (LOINC 26436-6 „Laboratory studies (set)“ seit 2027
+    nicht mehr verlangt). Die Einzelparameter (Blutbild, Elektrolyte, Nieren- und Leberwerte, LDH, Gerinnung)
+    über DiagnosticReport.result (1..*) als ObservationLab (https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ObservationLab)
     mit Analyt-LOINC in Observation.code; die Anforderung über DiagnosticReport.basedOn (1..*) als ServiceRequestLab
     (https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ServiceRequestLab).'
 constraints_de: Beim SCLC ist die Zusammensetzung aus Onkopedia NSCLC Tab. 2 übertragen; Onkopedia SCLC
   nennt kein eigenes Verlaufslabor. Harnsäure und NSE ± CEA aus Onkopedia SCLC Tab. 2 gehören zur Erstdiagnostik
-  (Entwurf baselineLaboratoryPanel); Tumormarker sind kein Routinelabor (S3 Kap. 6.2, S. 113).
+  (siehe baselineLaboratoryPanel, dort offener Punkt I2); Tumormarker sind kein Routinelabor (S3 Kap.
+  6.2, S. 113).
 care_process:
   trigger: symptom-/therapieorientiert, vor jedem Therapiezyklus bzw. bei jeder Verlaufskontrolle
   frequency:
@@ -105,7 +106,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-13'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -152,6 +153,16 @@ provenance:
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
       docs/audit-log.md §32; docs/audit-log.md §33
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Mapping auf MII Laborbefund 2027.0.1 aktualisiert; als Kategorie verlangt das Profil dort
+        nur noch v2-0074 LAB.
+    - date: '2026-12-25'
+      change: 'Verweis berichtigt: baselineLaboratoryPanel ist kein Entwurf mehr, sondern ein Element
+        des Katalogs.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -180,6 +191,12 @@ provenance:
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 4 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, constraints_de
+    result: 'MII KDS Laborbefund 2027.0.1 am Paket geprüft: Kategorie über den Slice v2-lab, LOINC 26436-6
+      „Laboratory studies (set)“ nicht mehr verlangt; LOINC 11502-2 „Laboratory report“, result und basedOn
+      unverändert; Notiz berichtigt. Verweis auf baselineLaboratoryPanel und dessen offenen Punkt I2 (Harnsäure,
+      NSE, CEA) im Katalog geprüft.'
 issues:
 - id: I1
   type: source

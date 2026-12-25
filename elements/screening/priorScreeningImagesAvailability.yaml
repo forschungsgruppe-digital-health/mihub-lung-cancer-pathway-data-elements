@@ -44,20 +44,22 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
   resource: ImagingStudy
   path: ImagingStudy.started
-  notes: Bildgebung 2026.0.0, stabil. Nur Ziel des Verweises auf die Voraufnahme, kein Feld für den Status.
+  notes: Bildgebung 2027.0.0, stabil (gilt ebenso für 2026.0.0). Nur Ziel des Verweises auf die Voraufnahme,
+    kein Feld für den Status.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
   resource: DiagnosticReport
   path: DiagnosticReport.imagingStudy
-  notes: Bildgebung 2026.0.0, stabil. Nur Ziel des Verweises auf den Vorbefund. Ein Feld für den Vergleich
-    mit Voraufnahmen oder den Status fehlt.
+  notes: Bildgebung 2027.0.0, stabil (gilt ebenso für 2026.0.0). Nur Ziel des Verweises auf den Vorbefund.
+    Ein Feld für den Vergleich mit Voraufnahmen oder den Status fehlt.
 - standard: other
   profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/CompositionEuImaging
   resource: Composition
   path: Composition.section:comparison; Composition.section:comparison.emptyReason
   notes: EU Imaging 1.0.0-ballot, Entwurf. Einziges gefundenes Profil mit eigenem Abschnitt für Voruntersuchungen,
-    Code LOINC 18834-2 (Radiology Comparison study (narrative)). Über emptyReason lassen sich nicht zutreffend
-    und nicht möglich näherungsweise abbilden; die übrigen Werte bleiben lokal.
+    Code LOINC 18834-2 (Radiology Comparison study (narrative)). Über emptyReason lässt sich nicht zutreffend
+    genau abbilden (LOINC LA4720-4 „Not applicable“ aus der bevorzugten Werteliste), nicht möglich nur
+    näherungsweise (unavailable „Unavailable“); die übrigen Werte bleiben lokal.
 - standard: dicom-sr
   profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_CID_7001.html
   resource: TID 2000 Basic Diagnostic Imaging Report
@@ -72,7 +74,7 @@ standard_mappings:
   notes: Veröffentlichter Archetyp, nicht FHIR. Betrifft den Verweis auf die Voruntersuchung und den Vergleich,
     nicht den Status.
 - standard: other
-  profile_or_url: https://www.acr.org/-/media/ACR/Files/RADS/Lung-RADS/Lung-RADS-2022.pdf
+  profile_or_url: https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/Lung-RADS/Lung-RADS-2022.pdf
   resource: ACR Lung-RADS v2022
   path: Kategorie 0, Note 9
   notes: 'Nicht FHIR, nur Querbezug: Eine noch gesuchte Voraufnahme kann dort zur vorläufigen Kategorie
@@ -124,8 +126,8 @@ evidence:
     accessed: '2026-12-25'
     locator: S. 2–4; docs/screening/quellen.json#Q06
   - source: acr-lung-rads-2022
-    section: Note 9
-    accessed: '2026-10-14'
+    section: Tabelle, Kategorie 0; Note 9
+    accessed: '2026-12-25'
     locator: docs/screening/quellen.json#Q20
 iso13972_metadata:
   type: observation
@@ -137,7 +139,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -173,6 +175,14 @@ provenance:
     - date: '2026-12-25'
       change: Abhängigkeiten von lastQualifyingChestCtDate und resultTransmissionConsentReferrer entfernt
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Adresse und Fundstelle zu ACR Lung-RADS v2022 berichtigt und am Original bestätigt, offener
+        Punkt I6 abgeschlossen. Fassung des MII-Moduls Bildgebung aktualisiert (2027.0.0) und Zuordnung
+        zum europäischen Bildgebungsprofil genauer beschrieben.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -190,6 +200,12 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Pflicht und Verzichtsgründe am Wortlaut von Verordnung, Richtlinie, QS-Vereinbarung, EBM und
       Tragenden Gründen bestätigt; ACR-Fundstelle nicht geprüft.
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, evidence.guideline_references, issues
+    result: 'MII Bildgebung 2027.0.0 am Paket geprüft und mit 2026.0.0 verglichen: zitierte Pfade in beiden
+      Fassungen gleich. HL7 Europe Imaging 1.0.0-ballot: Werteliste zu emptyReason enthält LOINC LA4720-4
+      „Not applicable“ (an tx.fhir.de und tx.fhir.org bestätigt). ACR Lung-RADS v2022, Kategorie 0 und
+      Note 9, am Original gelesen und bestätigt; Adresse berichtigt'
 issues:
 - id: I1
   type: clinical
@@ -218,6 +234,8 @@ issues:
     oder ein deutsches ValueSet vorgeschlagen wird.
 - id: I6
   type: source
-  status: open
+  status: decided
   text: Die Fundstelle ACR Lung-RADS v2022, Note 9, konnte nicht am Wortlaut geprüft werden. Sie stützt
     nur den Querbezug zur Kategorie 0, nicht die Pflicht.
+  resolved: '2026-12-25'
+  resolution: Note 9 am 2026-12-25 am Original gelesen und bestätigt.

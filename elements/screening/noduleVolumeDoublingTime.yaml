@@ -30,14 +30,15 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
   resource: Observation
   path: Observation.code; Observation.value[x]; Observation.derivedFrom; Observation.method; Observation.device
-  notes: Hauptziel, stabil (Bildgebung 2026.0.0). derivedFrom verweist auf die verglichenen Messungen;
-    method und device tragen Rechenverfahren und Software, sind dort aber nicht verpflichtend.
+  notes: Alternative, stabil (Bildgebung 2027.0.0); für 2026.0.0 das einzige Ziel, weil es das Messprofil
+    dort nicht gibt. derivedFrom verweist auf die verglichenen Messungen; method und device tragen Rechenverfahren
+    und Software, sind dort aber nicht verpflichtend.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-messung
   resource: Observation
   path: Observation.valueQuantity; Observation.method; Observation.derivedFrom; Observation.device; Observation.code
-  notes: Ballot-Fassung 2027.0.0-ballot.1, Zielbild. Der Wert ist eine Quantity in Tagen, das Verfahren
-    steht in method.
+  notes: Hauptziel, stabil (Bildgebung 2027.0.0); in 2026.0.0 nicht enthalten. Der Wert ist eine Quantity
+    in Tagen (UCUM d), das Verfahren steht in method mit System und Code.
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
   resource: Observation
@@ -46,9 +47,11 @@ standard_mappings:
 - standard: dicom-sr
   profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/chapter_A.html#sect_TID_1500
   resource: TID 1500 Measurement Report (Measurement Groups mit Tracking Identifier/UID)
-  path: Measurement Group je Rundherd und Zeitpunkt; abgeleitete Messung über Tracking UID verknüpft
+  path: Measurement Group je Rundherd und Zeitpunkt (Tracking UID); Verdopplungszeit in Derived Imaging
+    Measurements (126011) nach TID 1420, Verweis auf die Messungen mit R-INFERRED FROM
   notes: DICOM PS3.16. Die Messgruppen verbinden Messungen desselben Herds über Untersuchungen hinweg;
-    einen eigenen Namen für die Volumenverdopplungszeit gibt es im Standard nicht.
+    einen eigenen Namen für die Volumenverdopplungszeit gibt es im Standard nicht, nötig ist ein eigener
+    Code.
 instruction_de: 'Je Rundherd und Vergleich ein Wert, zusammen mit den verglichenen Untersuchungen, dem
   Rechenverfahren und der Software. Erfasst wird nur die berechnete Zeit, keine Bewertung. Zur Einordnung
   bei zufällig entdeckten Rundherden: Die S3-Leitlinie rät unter 400 Tagen zur Gewebesicherung (Empf.
@@ -133,7 +136,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -166,6 +169,14 @@ provenance:
     - date: '2026-12-25'
       change: NCIt C113268 am MII TermServ bestätigt
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Hauptziel ist jetzt das seit 2027.0.0 stabile MII-Messprofil, das Profil Radiologische Beobachtung
+        ist Alternative. DICOM-Pfad für abgeleitete Messwerte berichtigt; der offene Punkt zu Lung-RADS
+        2026 ist entschieden.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -183,6 +194,12 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Fundstellen am Wortlaut geprüft; Definition, Datentyp, Einheit und Kardinalität entsprechen
       der Vorlage
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, issues
+    result: 'MII Bildgebung 2026.0.0 und 2027.0.0 am Paket geprüft: Messprofil stabil, Wert nur als Quantity
+      mit UCUM, method mit System und Code. DICOM PS3.16 2026e, TID 1500 und TID 1420: abgeleitete Messwerte
+      stehen in einem eigenen Container (berichtigt), kein Begriff für die Verdopplungszeit. Lung-RADS
+      v2026 gelesen: keine Volumenverdopplungszeit.'
 issues:
 - id: I1
   type: terminology
@@ -206,10 +223,13 @@ issues:
     500 Tage je nach Abstand der Untersuchungen. Für automatische Hinweise ist eine Quelle festzulegen.'
 - id: I5
   type: source
-  status: open
+  status: decided
   text: Das ACR hat im November 2026 eine neue Lung-RADS-Fassung veröffentlicht. Das Element folgt der
-    Fassung 2022, auf der die deutsche Fassung beruht. Die Abweichungen der neuen Fassung sind noch nicht
-    am Original geprüft.
+    Fassung 2022, auf der die deutsche Fassung beruht. Die Fassung 2026 wurde am 2026-12-25 am Original
+    gelesen. Sie kennt keine Volumenverdopplungszeit; Wachstum ist eine Zunahme um mindestens 2 mm in
+    12 Monaten. Maßgeblich bleibt V-Lung-RADS 2022.
+  resolved: '2026-12-25'
+  resolution: Am Element ändert sich nichts; es folgt weiter V-Lung-RADS 2022.
 related_elements:
 - relation: isPartOf
   target: mihub.lung.screening.pulmonaryNoduleFinding.v0.1

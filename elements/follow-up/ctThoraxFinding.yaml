@@ -60,17 +60,17 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
   resource: DiagnosticReport
   path: DiagnosticReport.conclusionCode
-  notes: MII KDS Bildgebung 2026.0.0 (MII_PR_Bildgebung_Radiologischer_Befund). conclusionCode 0..* MS
-    mit den Slices coding:sct (REQUIRED mii-vs-bildgebung-findings-sct = < 404684003 |Clinical finding|)
-    und coding:icd10-gm (REQUIRED ICD-10-GM). DiagnosticReport.imagingStudy 1..* ist Pflicht (Referenz
-    auf mii-pr-bildgebung-bildgebungsstudie der Untersuchung ctThoraxScan); DiagnosticReport.code mit
-    LOINC-Slice REQUIRED mii-vs-bildgebung-diagnostic-report-code-lnc (Dokument-LOINC der Radiologie).
-    Einzelbefunde (z. B. Größe der Zielläsion) optional als Observation https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
-    (code.coding:sct ebenfalls Clinical findings, value 1..1) über DiagnosticReport.result. Alle sieben
-    SNOMED-CT-Werte des Elements sind Clinical findings ($subsumes unter 404684003 an tx.fhir.org und
-    tx.fhir.de, 2026-12-20); bei geänderter Werteliste erneut prüfen. DiagnosticReport.code trägt einen
-    Dokument-LOINC der Radiologie (z. B. 24627-2 CT Chest), nicht den Code des Befundes. Beim Trendcode
-    359746009 den Befund zusätzlich in DiagnosticReport.conclusion als Text angeben (siehe offener Punkt).
+  notes: MII KDS Bildgebung 2027.0.0 (MII_PR_Bildgebung_Radiologischer_Befund). conclusionCode 0..* MS
+    mit den Slices coding:sct (REQUIRED mii-vs-bildgebung-findings-sct = < 404684003 |Clinical finding|
+    oder < 399060005 |Imaging observable|) und coding:icd10-gm (REQUIRED ICD-10-GM). DiagnosticReport.imagingStudy
+    1..* ist Pflicht (Referenz auf mii-pr-bildgebung-bildgebungsstudie der Untersuchung ctThoraxScan);
+    DiagnosticReport.code mit LOINC-Slice REQUIRED mii-vs-bildgebung-diagnostic-report-code-lnc (Dokument-LOINC
+    der Radiologie). Einzelbefunde (z. B. Größe der Zielläsion) optional als Observation https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
+    (code.coding:sct mit demselben ValueSet, value 1..1) über DiagnosticReport.result. Alle sieben SNOMED-CT-Werte
+    des Elements sind Clinical findings ($subsumes unter 404684003 an tx.fhir.org und tx.fhir.de, 2026-12-20);
+    bei geänderter Werteliste erneut prüfen. DiagnosticReport.code trägt einen Dokument-LOINC der Radiologie
+    (z. B. 24627-2 CT Chest), nicht den Code des Befundes. Beim Trendcode 359746009 den Befund zusätzlich
+    in DiagnosticReport.conclusion als Text angeben (siehe offener Punkt).
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
   resource: 17 Verlauf
@@ -146,7 +146,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.2.0
+  version_number: 0.2.1
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -209,6 +209,16 @@ provenance:
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22;
       docs/audit-log.md §25; docs/audit-log.md §32; docs/audit-log.md §33
+  - version: 0.2.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Mapping auf MII KDS Bildgebung auf 2027.0.0 aktualisiert und ValueSet der Befundcodes ergänzt
+        (zusätzlich Imaging observables).
+    - date: '2026-12-25'
+      change: 'Offener Punkt I1 berichtigt: Das MII-Profil Onkologie Verlauf ist bereits als Mapping eingetragen;
+        offen bleiben die Abbildungsregeln.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -243,6 +253,11 @@ provenance:
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 3 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, issues
+    result: 'MII KDS Bildgebung 2027.0.0 am FHIR-Paket geprüft: mii-vs-bildgebung-findings-sct um Nachfahren
+      von 399060005 erweitert, Angabe berichtigt; conclusionCode, imagingStudy und code unverändert. Mapping
+      auf mii-pr-onko-verlauf im Element vorhanden.'
 issues:
 - id: I1
   type: mapping
@@ -261,9 +276,9 @@ issues:
     → nach vorheriger Tumorfreiheit 17.2 Y und 17.5 R, bei bereits bestehenden Fernmetastasen 17.2 P und
     17.5 P; neue Metastasen jeweils zusätzlich unter 11 Fernmetastasen. 709137006 → 17.2 U, für die betroffene
     Lokalisation ggf. 17.3 bis 17.5 F (fraglicher Befund). 878806005 → eigene Diagnose-Meldung. (3) FHIR-seitig
-    entspricht oBDS 17 dem stabilen Profil mii-pr-onko-verlauf (MII Onkologie 2026.0.3); offen ist, ob
-    es zusätzlich als Mapping-Ziel aufgenommen wird. Zu entscheiden: Trend- und Ereigniscodes trennen
-    und die Transformationsregeln festschreiben.'
+    entspricht oBDS 17 dem stabilen Profil mii-pr-onko-verlauf (MII Onkologie 2026.0.3); es ist als eigenes
+    Mapping eingetragen. Zu entscheiden: Trend- und Ereigniscodes trennen und die Transformationsregeln
+    festschreiben.'
 - id: I2
   type: scope
   status: open

@@ -50,26 +50,29 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-consent/StructureDefinition/mii-pr-consent-einwilligung
   resource: Consent
   path: Consent.provision.provision.purpose
-  notes: de.medizininformatikinitiative.kerndatensatz.consent#2027.0.0-ballot.rc1, Entwurf. Erlaubt je
-    Teilzweck eine eigene Regel; ein Zweckcode für Früherkennung oder Registerabgleich ist nicht belegt.
+  notes: de.medizininformatikinitiative.kerndatensatz.consent#2026.0.0, stabil (in 2027.0.0-ballot unverändert).
+    Erlaubt je Teilzweck eine eigene Regel; ein Zweckcode für Früherkennung oder Registerabgleich ist
+    nicht belegt.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-consent/StructureDefinition/mii-pr-consent-documentreference
   resource: DocumentReference
   path: DocumentReference.content.attachment
-  notes: de.medizininformatikinitiative.kerndatensatz.consent#2027.0.0-ballot.rc1, Entwurf. Ablage des
-    unterschriebenen Formulars.
+  notes: de.medizininformatikinitiative.kerndatensatz.consent#2026.0.0, stabil. Ablage des unterschriebenen
+    Formulars.
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Consent
   resource: Consent
-  path: Consent.status; Consent.dateTime; Consent.provision.type; Consent.provision.purpose
+  path: Consent.scope (research oder patient-privacy); Consent.category; Consent.status; Consent.dateTime;
+    Consent.provision.type; Consent.provision.purpose; Consent.policyRule
   notes: 'hl7.fhir.r4.core#4.0.1, stabil. Hauptziel mit einer Consent-Ressource je Zweck: erteilt als
-    permit, verweigert als deny, widerrufen über den Status inactive.'
+    permit, verweigert als deny, widerrufen über den Status inactive. R4 verlangt policy oder policyRule
+    (Regel ppc-1); die passende Angabe ist festzulegen.'
 - standard: other
-  profile_or_url: https://profiles.ihe.net/ITI/PCF/StructureDefinition/IHE.PCF.consentAdvanced
+  profile_or_url: https://profiles.ihe.net/ITI/PCF/StructureDefinition/IHE.PCF.consentIntermediate
   resource: Consent
-  path: Consent.provision
-  notes: ihe.iti.pcf#1.1.0, Erprobungsfassung. Mögliches Muster für ein eigenes Profil mit zweckbezogenen
-    Regeln.
+  path: Consent.provision.type; Consent.provision.purpose
+  notes: ihe.iti.pcf#1.1.0, Erprobungsfassung. Mögliches Muster für ein eigenes Profil mit Regeln je Zweck.
+    scope ist auf patient-privacy festgelegt.
 instruction_de: 'Verbindlichkeit: freiwillig; keine Norm verlangt diese Einwilligung. Die S3-Leitlinie
   empfiehlt, sie für drei Zwecke einzuholen: zentrale Speicherung der Daten aus Früherkennung und nachfolgender
   Behandlung, Abgleich mit Einwohnermeldeämtern und Krebsregistern sowie Forschung zur Verbesserung des
@@ -120,7 +123,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -154,6 +157,13 @@ provenance:
       change: Codeliste auf Dokumentklassen reduziert; Codes für Bereich, Zweck und Status der Consent-Ressource
         in Hinweise und Mapping verschoben
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Zuordnungen zum MII-Modul Consent auf die stabile Fassung 2026.0.0 umgestellt, Pflichtangaben
+        in FHIR R4 Consent ergänzt und als IHE-Muster das einfachere Profil consentIntermediate eingetragen.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -171,6 +181,12 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: 3 Fundstellen am Wortlaut geprüft (Empfehlungsgrad EK laut Leitlinie); Definition, Datentyp
       und Zwecke angepasst; 2 LOINC-Codes an zwei öffentlichen Servern bestätigt
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings
+    result: 'MII Consent 2026.0.0 am Paket geprüft: Einwilligungs- und Dokumentprofil sind dort mit gleicher
+      Adresse enthalten, provision.provision.purpose ist nicht eingeschränkt; Fassung berichtigt. FHIR
+      R4 4.0.1, Consent: Regel ppc-1, scope 1..1 und category 1..* bestätigt. ihe.iti.pcf 1.1.0: consentIntermediate
+      erlaubt purpose, scope ist auf patient-privacy festgelegt'
 issues:
 - id: I1
   type: privacy
