@@ -897,8 +897,6 @@ Ohne Umsetzung, je Dokument mit Kurzfassung, Entscheidungen und Belegen unter `d
 10. Offene Punkte der Elemente nachziehen (Freigabe je Element): Diese Texte nennen ein Mapping als fehlend oder offen, das seit 2026-12-03 eingetragen ist: `adverseEventCtcae`, `brainMriFinding`, `ctThoraxFinding`, `qualityOfLifeScore` (Mapping-Teil erledigt, Datentyp offen), `qolEortcQlqC30` (`value_set.notes`). Bei `followUpHistoryFinding` verlangt der offene Punkt Encounter in `resource`; der Eintrag nennt seit der formalen Korrektur nur noch Observation.
 11. Die 10 Hausarzt-Elemente mit nur generischem FHIR-R4-Ziel sind nicht auf ein spezifisches Standard-Ziel geprüft; 8 dieser Einträge haben keine `notes`.
 
-**Commit (Auftrag der Maintainer:in, 2026-11-27):** die Änderungen aus §16.9 und §16.10 als ein Commit auf `feat/source-check-2026-11-25`; nicht gepusht, Draft-PR #33 zeigt ihn erst nach dem Push. Für diesen Schritt gilt die ausdrückliche Anweisung anstelle der Regel „keine `git`-Operationen durch Agenten“ (AGENTS.md Nr. 6).
-
 ## 18 Vorbereitung der Phase `screening` (Datenelement-Erhebung)
 
 **Datum:** 2026-10-14/15 · **Auslöser:** Maintainer-Auftrag „Screening-Episode für die Datenelementerhebung vorbereiten; passende Quellen suchen“ (Ausgangspunkt: Arbeitsnotiz „Vorarbeiten für das Teilmodul Früherkennung: Raucheranamnese und Eignungsprüfung“, Stand 06.10.2026) · **KI-Unterstützung:** Claude Code (Opus 5.5), Multi-Agenten-Recherche mit Gegenprüfung · **Ergebnis:** [`docs/screening/`](screening/).

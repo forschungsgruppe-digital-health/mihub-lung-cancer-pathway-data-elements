@@ -160,6 +160,7 @@ Jedes Datenelement ist eine eigene, versionierte `.yaml`-Datei (Versionsregeln: 
 | [`scripts/verify-terminology.py`](./scripts/verify-terminology.py)                                 | Alle Codings per `$lookup` gegen einen FHIR-Terminologieserver prüfen (Default: MII TermServ, mTLS mit Client-Zertifikat; Querprüfung mit `--base-url https://tx.fhir.de/fhir`, ohne Zertifikat) |
 | [`scripts/check-duplicates.py`](./scripts/check-duplicates.py)                                      | Dubletten-/Ähnlichkeitsprüfung neuer Kandidaten gegen den Bestand |
 | [`scripts/check-license-privacy.py`](./scripts/check-license-privacy.py)                            | Lizenz- und Datenschutzprüfung: fremde E-Mail-Adressen, Initialen, Zitate aus fremden Quellen, MedDRA, Pflichtvermerke (Skill `license-privacy-check`) |
+| [`scripts/check-zenodo-metadata.py`](./scripts/check-zenodo-metadata.py)                            | Vergleicht `.zenodo.json` mit `CITATION.cff` (Titel, Autor:innen, Schlagwörter, Lizenz); läuft in der CI |
 
 ### Agent Skills (werkzeug-unabhängig)
 

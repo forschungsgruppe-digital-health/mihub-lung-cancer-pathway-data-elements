@@ -1,15 +1,17 @@
 name: Validate CITATION.cff
 
 # An invalid CITATION.cff silently aborts the Zenodo publish on release, so we
-# validate it against the Citation File Format schema on any change. Blocking.
+# validate it against the Citation File Format schema on any change. Zenodo reads
+# .zenodo.json, so both files must also agree on title, authors, keywords and
+# licence. Blocking.
 
 on:
   pull_request:
     branches: [main, dev]
-    paths: ["CITATION.cff"]
+    paths: ["CITATION.cff", ".zenodo.json", "scripts/check-zenodo-metadata.py"]
   push:
     branches: [main, dev]
-    paths: ["CITATION.cff"]
+    paths: ["CITATION.cff", ".zenodo.json", "scripts/check-zenodo-metadata.py"]
   workflow_dispatch:
 
 permissions:
@@ -25,3 +27,12 @@ jobs:
 
       - name: Validate CITATION.cff
         uses: dieghernan/cff-validator@54c8e737314b948f25c0e5524a9d8ae3f39b207b # v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Compare .zenodo.json with CITATION.cff
+        run: |
+          pip install --quiet pyyaml
+          python scripts/check-zenodo-metadata.py
