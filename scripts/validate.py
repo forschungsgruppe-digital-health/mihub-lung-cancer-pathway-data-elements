@@ -13,7 +13,7 @@ Exit-Codes: 0 = alle Dateien gültig, 1 = mindestens eine Datei ungültig oder n
 
 Zusätzlich zur Schema-Prüfung (Konsistenz über Dateien hinweg):
   - `id` = mihub.lung.<phase>.<name>.v<major>.<minor> (Phase und Name stimmen mit den Feldern überein)
-  - Dateiname = `name`, Ordner passt zur Phase (follow-up, surveillance, palliative, primary-care)
+  - Dateiname = `name`, Ordner passt zur Phase (screening, initial-entry, follow-up, surveillance, palliative, primary-care)
   - `id`, `name`, `uuid` sind katalogweit eindeutig
   - `related_elements[].target` ist die vollständige `id` eines existierenden Datenelements (keine Selbstreferenz)
   - Formate laut Schema (`date`, `uuid`) werden geprüft
@@ -86,7 +86,7 @@ def validate_file(validator: Draft202012Validator, path: Path) -> list[str]:
     return [f"{'.'.join(str(p) for p in e.absolute_path) or '<root>'}: {e.message}" for e in errors]
 
 
-PHASE_DIRS = {"followup": "follow-up", "primarycare": "primary-care"}
+PHASE_DIRS = {"followup": "follow-up", "primarycare": "primary-care", "initialentry": "initial-entry"}
 
 # Beziehungen, die in beiden Elementen gepflegt werden müssen (docs/methodology.md §3.2)
 INVERSE_RELATION = {"hasPart": "isPartOf", "isPartOf": "hasPart",

@@ -1,0 +1,231 @@
+id: mihub.lung.initialentry.initialEntryOutcome.v0.1
+uuid: d1810922-bda0-4533-9682-39eb99dd6348
+schema_version: '2.1'
+name: initialEntryOutcome
+label_de: Ergebnis der ambulanten Verdachtsabklärung
+definition_de: 'Ergebnis, mit dem die ambulante Abklärung eines Lungenkrebsverdachts endet oder in eine
+  Kontrolle übergeht: Überweisung an Pneumologie oder Zentrum, Akuteinweisung, CT-Kontrolle, keine weitere
+  Abklärung mit Grund oder Entlassung aus der Kontrolle. Zu jedem Ergebnis gehört der Zeitpunkt.'
+phase: initialentry
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 1..*
+cardinality_context: per-episode
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Zwei Werte haben einen passenden SNOMED-CT-Code: Akuteinweisung 183452005, aus der Kontrolle
+    entlassen 275647001. Für die übrigen gibt es nur weitere oder engere Konzepte, deshalb lokale Codes
+    (Suche an tx.fhir.de und tx.fhir.org, 2026-12-25): Überweisung 306275005 Referral to pulmonologist
+    (ohne Zentrum) bzw. 103696004 Patient referral to specialist (jede Fachrichtung); keine weitere Abklärung
+    nötig 833323000 Evaluation procedure not indicated; abgelehnt 1296859006 Procedure declined (jede
+    Prozedur). Für die CT-Kontrolle und für den Verzicht wegen des Allgemeinzustands wurde nichts Passendes
+    gefunden.'
+  codings:
+  - system: local-no-standard-binding
+    code: referral-to-pulmonology-or-centre
+    display: Überweisung an Pneumologie oder Zentrum
+    role: value
+  - system: snomed-ct
+    code: '183452005'
+    display: Emergency hospital admission
+    role: value
+  - system: local-no-standard-binding
+    code: ct-follow-up
+    display: CT-Verlaufskontrolle
+    role: value
+  - system: local-no-standard-binding
+    code: no-further-workup-needed
+    display: keine weitere Abklärung nötig
+    role: value
+  - system: local-no-standard-binding
+    code: no-workup-general-condition
+    display: keine Abklärung wegen des Allgemeinzustands
+    role: value
+  - system: local-no-standard-binding
+    code: workup-declined
+    display: Abklärung durch die Patient:in abgelehnt
+    role: value
+  - system: snomed-ct
+    code: '275647001'
+    display: Discharged from follow-up
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept (Ergebnis); Observation.effectiveDateTime (Zeitpunkt)
+  notes: FHIR R4 (4.0.1), ohne Profil; Observation.code ist lokal festzulegen. Die Überweisung selbst
+    ist ein ServiceRequest (referralOrder).
+instruction_de: 'Mindestens ein Ergebnis mit Datum angeben. Folgen mehrere aufeinander, zum Beispiel erst
+  CT-Kontrolle und später Entlassung, jedes mit eigenem Datum eintragen. Wird nicht weiter abgeklärt,
+  den Grund über den Wert wählen. Verbindlichkeit: Leitlinie; die Empfehlungen regeln, wann abgeklärt,
+  kontrolliert oder entlassen wird, verlangen aber keine Dokumentation in dieser Form.'
+constraints_de: Nur der Abschluss des ambulanten Einstiegs. Ob ein Karzinom gesichert wurde, steht nicht
+  hier; nach einem Befund der Früherkennung erfasst das workupOutcome. Der Abstand der Kontrollen steht
+  in recommendedControlInterval, die Empfehlung der Radiologie in recommendedManagement, die Überweisung
+  in referralOrder.
+care_process:
+  trigger: Entscheidung nach dem Befundgespräch, ob überwiesen, kontrolliert oder nicht weiter abgeklärt
+    wird
+  frequency:
+    patterns:
+    - per-event
+    notes: bei jedem neuen Ergebnis
+  responsible_roles:
+  - gp
+  - pulmonologist
+  - radiologist
+  role_notes: Praxis bei Überweisung oder Abschluss; Radiologie bei Verlaufskontrolle, Entlassung aus
+    der Kontrolle und Rückmeldung ohne weitere Abklärung.
+  pathway_refs:
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Gateway_1rj76cy
+    label: Überweisung erforderlich und gewünscht?
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Gateway_157abif
+    label: Allgemein-zustand erlaubt Abklärung (EK 6.31) / Patient wünscht weitere Abklärung?
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Gateway_13kpg07
+    label: Pat. wünscht weitere Behandlung?
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Event_13vosun
+    label: Ins klinische Setting / Lungenzentrum verwiesen
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Event_1xji28j
+    label: Abklärung abgeschlossen/ Versorgung zu Hause (ggf. palliativ)
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Event_0p8a4u4
+    label: Keine Diagnostik AZ-bedingt gesendet / Patient lehnt Abklärung ab
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Event_10zfw8b
+    label: Abklärung nicht erforderlich gesendet
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Event_01i1z7w
+    label: Kontrolle beendet
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Event_1e2ie7t
+    label: Abklärung abgeschlossen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Empf. 6.31: Zufallsbefund nur weiter abklären, wenn der Allgemeinzustand Abklärung
+      oder Therapie zulässt (Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 137
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Empf. 6.32: Verzicht auf CT-Kontrolle bei Herden unter 5 mm und geringem Risiko
+      oder bei zu schlechtem Allgemeinzustand (starker Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 137
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Empf. 6.33: CT-Verlaufskontrollen bei Herden ab 5 mm bis unter 8 mm (starker Konsens,
+      geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 137
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Empf. 6.35: Entlassung aus der CT-Kontrolle, Kriterien Volumenzunahme, Verdopplungszeit
+      und Allgemeinzustand (starker Konsens, geprüft 2026)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 138
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.1, Empf. 6.4: CT des Thorax bei Verdacht und absehbarer Therapieoption (starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 117
+  - source: mihub-bpmn-initial-entry
+    section: Weiche „Überweisung erforderlich und gewünscht?“ und die Endereignisse der drei Beteiligten
+    accessed: '2026-12-25'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Verdachtsabklärung
+  - Überweisung
+  - Verlaufskontrolle
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-25'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Neu aus dem Abgleich des Pfadmodells Initialer Einstieg mit der S3-Leitlinie Lungenkarzinom;
+      fasst mehrere Einzelangaben zusammen (Indikation zur Abklärung, Entscheidung der Patient:in, Grund
+      für den Verzicht, Ende der Kontrolle)
+    date: '2026-12-25'
+    reference: docs/audit-log.md §35
+  history:
+  - version: 0.1.0
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Erstfassung nach Freigabe durch die Maintainer:in; Zeitpunkt als Merkmal, Gründe für den
+        Verzicht als eigene Werte
+    reference: docs/audit-log.md §35
+  verification:
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Codes, Definition, Datentyp, Kardinalität
+    result: 6 Fundstellen am Wortlaut bzw. am Modell geprüft; 2 SNOMED-CT-Codes an tx.fhir.de und tx.fhir.org
+      bestätigt, 5 lokale Werte
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Welche Werte braucht die Hausarztpraxis, und wird dort festgehalten, warum nicht überwiesen wurde
+    (kein Verdacht, Allgemeinzustand, Ablehnung)?
+- id: I2
+  type: clinical
+  status: open
+  text: 'Geht die Empfehlung der Radiologie immer an die überweisende Praxis? Wer führt die Kontrolltermine,
+    auch die langen Kontrollen subsolider Herde über drei bis fünf Jahre (Empf. 6.39), und wer entlässt
+    aus der Kontrolle: Radiologie, Praxis oder Pneumologie?'
+- id: I3
+  type: clinical
+  status: open
+  text: Die Empfehlungen in Kap. 6.4 gelten nicht für Personen mit früherer Krebserkrankung oder Immunschwäche
+    (S. 143). Nach welcher Regel wird bei ihnen kontrolliert oder abgeklärt?
+- id: I4
+  type: clinical
+  status: open
+  text: Wird nach einer Abklärung ohne Karzinom die Teilnahme an der Früherkennung empfohlen und in der
+    Praxis vorgemerkt? Eine geeignete CT aus anderem Anlass verschiebt den Anspruch um 12 Monate (KFE-RL
+    § 38 Abs. 2).
+- id: I5
+  type: clinical
+  status: open
+  text: Wird das Gespräch über den Befund mit Datum festgehalten, und braucht es dafür ein eigenes Datenelement?
+- id: I6
+  type: terminology
+  status: open
+  text: Fünf von sieben Werten sind lokal. Prüfen, ob weitere SNOMED-CT-Konzepte wie 833323000 oder 1296859006
+    trotz ihres breiteren Umfangs genügen.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.initialentry.initialChestImagingFinding.v0.1
+- relation: dependsOn
+  target: mihub.lung.initialentry.ecogPerformanceStatusInitialEntry.v0.1

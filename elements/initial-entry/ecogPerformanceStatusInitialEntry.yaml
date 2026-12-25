@@ -1,0 +1,197 @@
+id: mihub.lung.initialentry.ecogPerformanceStatusInitialEntry.v0.1
+uuid: 570f3af6-f300-405b-9153-22a4e516ee0b
+schema_version: '2.1'
+name: ecogPerformanceStatusInitialEntry
+label_de: ECOG-Status bei erstem Verdacht
+definition_de: Allgemeinzustand nach ECOG (Grad 0 bis 4) bei der ersten Vorstellung mit Verdacht auf Lungenkarzinom.
+  Der Wert hilft bei der Entscheidung, ob eine weitere Abklärung zumutbar ist.
+phase: initialentry
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: integer
+cardinality: 0..1
+value_set:
+  concept_binding_strength: required
+  standard_binding_status: mapped
+  notes: Beide Codes bezeichnen das Merkmal, nicht den Wert. Der Wert ist eine ganze Zahl von 0 bis 4
+    nach Tab. 19 der S3-Leitlinie. LOINC-Antwortcodes (Antwortliste LL529-9 „ECOG_Performance status“)
+    sind nicht aufgenommen; die Frage wird bei ecogPerformanceStatus entschieden.
+  codings:
+  - system: loinc
+    code: 89262-0
+    display: ECOG Performance Status [Interpretation]
+    role: concept
+  - system: snomed-ct
+    code: '423740007'
+    display: ECOG performance status
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose (Diagnose_Typ)
+  path: Meldung/Diagnose/Allgemeiner_Leistungszustand (Feld 12.1; 0–4, U oder Karnofsky)
+  notes: Pflichtfeld der Diagnosemeldung. Gemeint ist der Wert bei Diagnose; ob der Wert vom ersten Verdacht
+    dafür genügt, ist offen (siehe offene Punkte).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-allgemeiner-leistungszustand-ecog
+  resource: Observation
+  path: Observation.code (423740007, LOINC 89262-0 „ECOG Performance Status [Interpretation]“); Observation.valueCodeableConcept;
+    Observation.effective[x]
+  notes: MII KDS Onkologie 2026.0.3. Das Profil erlaubt nur valueCodeableConcept (0 bis 4, U); die Zahl
+    wird beim Export zum gleichlautenden Code.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-ecog-performance-status
+  resource: Observation (ECOGPerformanceStatus)
+  path: Observation.valueInteger; Observation.code = LOINC 89247-1 „ECOG Performance Status score“
+  notes: mCODE STU4 (4.0.0). Der Datentyp passt; der Code des Merkmals weicht ab und ist beim Export umzusetzen.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.valueInteger; Observation.effectiveDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil.
+instruction_de: 'Den ECOG-Grad bei der Erstvorstellung mit Datum erfassen: 0 = normal aktiv; 1 = mäßig
+  eingeschränkt, nicht bettlägerig; 2 = arbeitsunfähig, versorgt sich meist selbst, weniger als die Hälfte
+  des Tages im Bett; 3 = weitgehend auf Hilfe angewiesen, mehr als die Hälfte des Tages im Bett; 4 = dauernd
+  bettlägerig, voll pflegebedürftig. Verbindlichkeit: Leitlinie; Empf. 6.31 macht die Abklärung eines
+  Zufallsbefunds vom Allgemeinzustand abhängig (Expertenkonsens), ohne ein Instrument zu nennen. Mehrere
+  Qualitätsindikatoren der S3-Leitlinie, darunter 2 und 7, nutzen den ECOG-Wert bei Erstdiagnose.'
+constraints_de: Wertebereich 0 bis 4; Grad 5 (Tod) wird nicht erfasst. Karnofsky-Werte nicht umrechnen.
+  Werte unter Systemtherapie stehen in ecogPerformanceStatusSurveillance, in der Nachsorge in ecogPerformanceStatus.
+care_process:
+  trigger: Erstvorstellung mit Verdacht auf Lungenkarzinom, spätestens vor der Entscheidung über die weitere
+    Abklärung
+  frequency:
+    patterns:
+    - once
+    notes: bei der ersten Abklärung
+  responsible_roles:
+  - gp
+  - pulmonologist
+  pathway_refs:
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_1p2a6bi
+    label: Anamnese & körperl. Untersuchung durchführen
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Gateway_157abif
+    label: Allgemein-zustand erlaubt Abklärung (EK 6.31) / Patient wünscht weitere Abklärung?
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Empf. 6.31: Zufallsbefund nur weiter abklären, wenn der Allgemeinzustand Abklärung
+      oder Therapie zulässt (Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 137
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Empf. 6.32: keine CT-Kontrolle, wenn der Allgemeinzustand Abklärung oder Therapie
+      nicht zulässt (starker Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 137
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.2 mit Tab. 19 (Hintergrundtext): Allgemeinzustand nach ECOG und Karnofsky'
+    accessed: '2026-12-25'
+    locator: S. 113–114
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, Qualitätsindikator 2: Nenner mit ECOG 0 bis 2 bei Erstdiagnose'
+    accessed: '2026-12-25'
+    locator: S. 505
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, Qualitätsindikator 7: Nenner mit ECOG 0 oder 1 bei Erstdiagnose'
+    accessed: '2026-12-25'
+    locator: S. 506–507
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - ECOG
+  - Allgemeinzustand
+  - Erstvorstellung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat ecogPerformanceStatus), in der Gesamtprüfung
+      2026-12-04 bestätigt
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/10-gesamtpruefung/01-entscheidungen.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04 nach der Gesamtprüfung
+    - date: '2026-12-04'
+      change: 'Folgerungen aus der Gesamtprüfung (Hinweis zu den LOINC-Antwortcodes: in den Kopien ecogPerformanceStatus
+        und ecogPerformanceStatusSurveillance berichtigt)'
+    - date: '2026-12-20'
+      change: 'Tiefenprüfung: Gradtexte 0–4 in instruction_de (wie ecogPerformanceStatus und ecogPerformanceStatusSurveillance)'
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Umbenannt, früherer Name ecogPerformanceStatusDiagnostics; Definition und Kontext vom Zeitpunkt
+        der Erstdiagnose auf den ersten Verdacht umgeschrieben
+    - date: '2026-12-25'
+      change: Empf. 6.31 und 6.32 ergänzt; Fundstellen, Datenflüsse und Hinweise zu Therapieplanung und
+        Krebsregister entfernt, sie gehören zum späteren Element der Phase diagnostics
+    - date: '2026-12-25'
+      change: Text zu Grad 1 an Tab. 19 angeglichen (mäßig statt leicht eingeschränkt)
+    reference: docs/audit-log.md §18; docs/audit-log.md §21; docs/audit-log.md §35
+  verification:
+  - run: 2026-12-04-extraktion-codes
+    scope: value_set.codings
+    result: 2 Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-12-04-extraktion-fundstellen
+    scope: evidence.guideline_references
+    result: 8 Fundstellen geprüft
+  - run: 2026-12-20-audit-log-21
+    scope: instruction_de
+    result: Gradtexte nach S3-LL Tab. 19 ergänzt
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 5 Fundstellen am Wortlaut geprüft; Definition neu gefasst, Datentyp und Kardinalität bestätigt
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Krebsregister-Meldung (oBDS Feld 12.1) und Qualitätsindikatoren brauchen den Wert bei Erstdiagnose
+    vor der Therapie. Dafür ist ein eigenes Element der Phase diagnostics vorgesehen. Bis dahin ist offen,
+    ob der Wert vom ersten Verdacht übernommen werden darf.
+- id: I2
+  type: clinical
+  status: open
+  text: Beim Zufallsbefund entscheidet im Pfadmodell die Radiologie, ob der Allgemeinzustand eine Abklärung
+    erlaubt. Wer erhebt den ECOG-Wert dafür, und wie kommt er in die Radiologie?
+- id: I3
+  type: clinical
+  status: open
+  text: Soll der ECOG-Wert zu den Mindestangaben der Überweisung an Pneumologie oder Zentrum gehören,
+    neben Dringlichkeit und Verdachtsdiagnose?
+- id: I4
+  type: clinical
+  status: open
+  text: Leitlinie und Pfadmodell nennen neben ECOG den Karnofsky-Index. Wird er am Einstieg gebraucht?
+- id: I5
+  type: mapping
+  status: open
+  text: Datentyp integer wie bei ecogPerformanceStatus. MII-Profil und oBDS erwarten Codes und kennen
+    zusätzlich „U“ für unbekannt, das als Zahl nicht darstellbar ist. Gemeinsam mit ecogPerformanceStatus
+    entscheiden.
+related_elements:
+- relation: specializes
+  target: mihub.lung.followup.ecogPerformanceStatus.v0.1

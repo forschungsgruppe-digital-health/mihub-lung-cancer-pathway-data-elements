@@ -1,0 +1,251 @@
+id: mihub.lung.screening.eligibilityCheckResult.v0.1
+uuid: 040f8b24-8f17-5471-a764-9973aedd061f
+schema_version: '2.1'
+name: eligibilityCheckResult
+label_de: Ergebnis der Zulässigkeitsprüfung
+definition_de: Ergebnis der Prüfung, ob alle Voraussetzungen für die Früherkennungsuntersuchung erfüllt
+  sind, insgesamt und je Voraussetzung, mit Datum. Die Praxis prüft vor dem Bericht, die Radiologie vor
+  der Untersuchung.
+phase: screening
+category: assessment
+datatype: CodeableConcept
+cardinality: 1..*
+cardinality_context: per-episode
+value_set:
+  binding_strength: example
+  concept_binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Für das Ergebnis gibt es keine Standardcodes; die drei lokalen Werte sind Platzhalter. 472061000124107
+    Evaluation of eligibility for program bezeichnet die Prüfung, nicht ihr Ergebnis. Als Absagegrund
+    stehen in SNOMED CT nur 1303300002 Not suitable for procedure due to age und 1303301003 Not suitable
+    for procedure due to disease zur Verfügung; weitere Gründe werden als Text angegeben. Stand: SNOMED
+    CT 20260701.'
+  codings:
+  - system: snomed-ct
+    code: '472061000124107'
+    display: Evaluation of eligibility for program
+    role: concept
+  - system: local-no-standard-binding
+    code: criteria-met
+    display: erfüllt
+    role: value
+  - system: local-no-standard-binding
+    code: criteria-not-met
+    display: nicht erfüllt
+    role: value
+  - system: local-no-standard-binding
+    code: evidence-incomplete
+    display: Nachweis unvollständig
+    role: value
+  - system: snomed-ct
+    code: '1303300002'
+    display: Not suitable for procedure due to age
+    role: reason
+  - system: snomed-ct
+    code: '1303301003'
+    display: Not suitable for procedure due to disease
+    role: reason
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.value[x]
+  notes: 'hl7.fhir.r4.core 4.0.1. Hauptziel, weil kein Fachprofil existiert: Ergebnis als Wert, Prüfdatum
+    in effective[x], prüfende Person in performer, Einzelkriterien über derivedFrom.'
+- standard: other
+  profile_or_url: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment
+  resource: Observation
+  path: Observation.value[x]; Observation.derivedFrom
+  notes: hl7.fhir.us.core 9.0.0, stabil. Nur Vergleichsmuster aus den USA für ein Gesamtergebnis aus Einzelbewertungen.
+instruction_de: 'Praxis und Erstbefunder:in halten ihr Ergebnis getrennt fest, jeweils mit Datum und prüfender
+  Person. Zu jedem Eintrag gehört die Angabe, ob er das Gesamtergebnis oder eine einzelne Voraussetzung
+  betrifft und welche. Geprüft werden Alter, Rauchdauer, Packungsjahre, Abstand zur letzten geeigneten
+  Thorax-CT, Eignungsprofil, erfolgte Information und kein Anlass für die kurative Versorgung. Als Merkmal
+  hält die Erstbefunder:in fest, ob die Angaben des Berichts noch aktuell sind; dazu fragt sie die Person.
+  Verbindlichkeit: Die Prüfung durch die Erstbefunder:in ist Pflicht. Wie das Ergebnis dokumentiert wird,
+  regelt keine Norm. Ein negatives Ergebnis und ein Absagegrund sind freiwillige Angaben ohne eigene Rechtsgrundlage.'
+constraints_de: 'Voraussetzungen: 50. Lebensjahr vollendet und 76. noch nicht vollendet, mindestens 25
+  anrechenbare Jahre Zigarettenkonsum, mindestens 15 Packungsjahre, letzte geeignete Thorax-CT mindestens
+  zwölf Monate her (Ausnahme nach kontrollbedürftigem Befund), kein konkreter Verdacht auf Lungenkrebs
+  und keine Behandlung oder Nachbehandlung deswegen (KFE-RL § 38 Abs. 3), Bericht mit Eignungsprofil und
+  Information liegen vor; für die Kassenleistung außerdem gesetzlich versichert. Die rechtfertigende Indikation
+  ist ein eigener Schritt nach der Prüfung (justifyingIndication).'
+care_process:
+  trigger: vor dem Bericht in der Praxis und vor der Indikationsstellung in der Radiologie, in jeder Runde
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - first-reader
+  - reporting-physician
+  role_notes: Rechtlich zuständig für die Zulässigkeitsprüfung ist die Erstbefunder:in; die Praxis prüft
+    im Rahmen des Berichts.
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - reporting-physician
+    usage_type: capture
+    sector: ambulant
+    notes: Prüfung in der Praxis vor dem Bericht
+  - system: ris-pacs
+    actor_roles:
+    - first-reader
+    usage_type: validate
+    sector: ambulant
+    notes: Zulässigkeitsprüfung vor der Untersuchung mit Rückfrage zur Aktualität
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0ya2ob0
+    label: Zulässigkeitsvoraussetzungen prüfen (§2)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Gateway_1whuu15
+    label: Voraussetzungen erfüllt?
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Event_0rhy6wb
+    label: Teilnahme nicht möglich
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1rd4qnc
+    label: Bericht lesen und Zulässigkeit prüfen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Gateway_0ofbhg1
+    label: Anforderungen erfüllt?
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 3 Nr. 1
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: lukrfrueherkv
+    section: § 2 Abs. 1 S. 1 Nr. 1–4
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 41 Abs. 1 S. 1
+    accessed: '2026-12-25'
+    locator: S. 27; docs/screening/quellen.json#Q02
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 38 Abs. 1 S. 1 und Abs. 3
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: qs-v-strahlendiagnostik-2026-04
+    section: § 13e Abs. 1
+    accessed: '2026-12-25'
+    locator: S. 14; docs/screening/quellen.json#Q07
+  - source: gba-trg-ldct-2025-06
+    section: zu § 39 Nr. 1 und § 41 Abs. 1
+    accessed: '2026-12-25'
+    locator: S. 16–17; docs/screening/quellen.json#Q03
+  - source: kbv-praxisinfo-ldct-2026-10
+    section: Abschnitt zu Bericht und Überweisung
+    accessed: '2026-12-25'
+    locator: S. 5; docs/screening/quellen.json#Q05
+  - source: mihub-bpmn-screening
+    section: Activity_1rd4qnc, Event_0rhy6wb
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q39
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Anspruchsprüfung
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 13 der Quellenrecherche zur Früherkennung (Thema Anspruchsprüfung), aus
+      mehreren Einzelkandidaten zusammengeführt
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 13)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Überarbeitung nach der Freigabe: Label und Definition gelten jetzt für Praxis und Radiologie,
+        die getrennt prüfen. Falsche Schwelle im Hinweistext berichtigt: 15 Packungsjahre und 25 Jahre
+        Rauchdauer. Absagegrund als freiwillig gekennzeichnet, Fundstellen aus Richtlinie und QS-Vereinbarung
+        ergänzt.'
+    - date: '2026-12-25'
+      change: 'Beziehung zu eligibilityReport geändert: Abhängigkeit statt Teil des Berichts'
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette und Abgrenzung: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 6 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 2 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 4 von 4 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Verordnung §§ 2 und 3, Richtlinie §§ 38 und 41, QS-Vereinbarung § 13e und Tragende Gründe
+      am Wortlaut geprüft; Schwellen berichtigt.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Zu entscheiden ist, ob eine Absage dokumentiert wird und mit welchen Gründen. Eine Pflicht dazu
+    gibt es nicht; ohne Zweck und Rechtsgrundlage sollte sie entfallen.
+- id: I2
+  type: clinical
+  status: open
+  text: Zu klären ist, ob die Radiologie in jeder Runde auf Grundlage eines neuen Berichts prüft oder
+    ob ein früherer Bericht mit bestätigter Aktualität genügt.
+- id: I3
+  type: modelling
+  status: open
+  text: Praxis und Radiologie prüfen nacheinander. Zu bestätigen ist, dass beide Ergebnisse als eigene
+    Einträge geführt werden und nicht eines das andere überschreibt. Die Abhängigkeit von eligibilityReport
+    gilt nur für die Prüfung der Radiologie; die Praxis prüft vor dem Bericht.
+- id: I4
+  type: scope
+  status: open
+  text: Der Katalog führt nur das Geburtsjahr. Für das Alterskriterium ist das vollständige Geburtsdatum
+    nötig, für den Anspruch außerdem der Versichertenstatus.
+- id: I5
+  type: terminology
+  status: open
+  text: Für „erfüllt“, „nicht erfüllt“ und „Nachweis unvollständig“ fehlen Standardcodes, ebenso für die
+    meisten Absagegründe, etwa zu geringe Rauchdauer oder zu kurzer CT-Abstand.
+- id: I6
+  type: privacy
+  status: open
+  text: Gesundheitsdaten nach Art. 9 DSGVO. Zu klären sind Rechtsgrundlage oder Einwilligung für jede
+    Weitergabe über den Bericht hinaus und wer die Angabe außerhalb der erhebenden Praxis sehen darf.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.creditableSmokingDurationYears.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.packYearsCalculated.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.lastQualifyingChestCtDate.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.symptomAndLungCancerCareStatus.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.medicalSuitabilityProfile.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.eligibilityReport.v0.1

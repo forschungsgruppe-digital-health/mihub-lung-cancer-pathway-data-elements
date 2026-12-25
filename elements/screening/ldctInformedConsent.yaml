@@ -1,0 +1,243 @@
+id: mihub.lung.screening.ldctInformedConsent.v0.1
+uuid: 366a62e1-3119-5d46-a075-67e5401de1d3
+schema_version: '2.1'
+name: ldctInformedConsent
+label_de: Aufklärung und Einwilligung in die CT
+definition_de: Entscheidung der Person, ob sie nach der Aufklärung durch die Radiologie in die Niedrigdosis-CT
+  einwilligt. Das Ergebnis ist erteilt, abgelehnt oder widerrufen.
+phase: screening
+category: prozedur
+datatype: CodeableConcept
+cardinality: 1..*
+cardinality_context: per-event
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '182771004'
+    display: Informed consent for procedure
+    role: concept
+  - system: snomed-ct
+    code: '47511000087103'
+    display: Free and informed consent for procedure given
+    role: value
+  - system: snomed-ct
+    code: '408835000'
+    display: Consent for procedure given
+    role: value
+  - system: snomed-ct
+    code: '1296859006'
+    display: Procedure declined
+    role: value
+  - system: local-no-standard-binding
+    code: widerrufen
+    display: Einwilligung widerrufen
+    role: value
+  - system: kdl
+    code: AM010302
+    role: document-class
+  - system: loinc
+    code: 96347-0
+    display: Radiology Consent Document
+    role: document-class
+  - system: loinc
+    code: 64293-4
+    display: Procedure Consent Document
+    role: document-class
+  notes: 'Element-Code ist SNOMED CT 182771004 Informed consent for procedure. Erteilt: bevorzugt 47511000087103
+    Free and informed consent for procedure given, sonst der Oberbegriff 408835000 Consent for procedure
+    given. Abgelehnt: 1296859006 Procedure declined, ein allgemeiner Code, weil ein genauerer fehlt. Widerrufen:
+    lokaler Wert, weil SNOMED CT dafür keinen passenden Code hat. Der unterschriebene Bogen wird mit KDL
+    AM010302 und LOINC 96347-0 „Radiology Consent Document“ klassifiziert; LOINC 64293-4 „Procedure Consent
+    Document“ gilt dort, wo ein Profil die FHIR-Liste der Dokumenttypen vorschreibt. SNOMED- und LOINC-Codes
+    geprüft an tx.fhir.org und tx.fhir.de, Stand 2026-12-25.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct (182771004); Procedure.performedDateTime; Procedure.performer.actor;
+    Procedure.outcome
+  notes: 'de.medizininformatikinitiative.kerndatensatz.base#2026.0.1, stabil. Hauptziel: Zeitpunkt der
+    Aufklärung, aufklärende Ärzt:in und Ergebnis in outcome.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
+  resource: DocumentReference
+  path: DocumentReference.type.coding:KDL; DocumentReference.type.coding:LNC; DocumentReference.content.attachment
+  notes: de.medizininformatikinitiative.kerndatensatz.dokument#2026.0.1, stabil. Für den unterschriebenen
+    Bogen; die LOINC-Bindung lässt 64293-4 „Procedure Consent Document“ zu, nicht 96347-0 „Radiology Consent
+    Document“.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur
+  resource: Procedure
+  path: Procedure.code.coding:SNOMED-CT (182771004); Procedure.performed[x]
+  notes: de.gematik.isik#6.0.0, stabil. Nur für Radiologien an Krankenhäusern.
+- standard: gematik-epa-fhir
+  profile_or_url: https://gematik.de/fhir/epa-mhd/StructureDefinition/epa-mhd-document-reference
+  resource: DocumentReference
+  path: DocumentReference.type.coding (EINW); DocumentReference.category.coding (ADM); DocumentReference.context.event.coding
+    (KDL AM010302)
+  notes: de.gematik.epa.mhd#1.1.3, stabil. Nur nötig, wenn der Bogen in die elektronische Patientenakte
+    eingestellt wird; eine Pflicht dazu besteht nicht.
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Procedure
+  resource: Procedure
+  path: Procedure.code.coding:snomed (182771004); Procedure.performed[x]; Procedure.performer.actor
+  notes: kbv.basis#1.9.0, stabil (KBV-Basisprofil, kein MIO). Passt zur ambulanten Radiologie.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Consent
+  resource: Consent
+  path: Consent.scope (treatment); Consent.category; Consent.status; Consent.dateTime; Consent.sourceReference;
+    Consent.provision.type
+  notes: hl7.fhir.r4.core#4.0.1, stabil. Alternative für das Ergebnis, category mit LOINC 59284-0 „Consent
+    Document“. Die Aufklärung selbst liegt außerhalb von Consent und bleibt eine Prozedur.
+- standard: openehr-archetype
+  profile_or_url: https://ckm.openehr.org/ckm/archetypes/1013.1.1303
+  resource: openEHR-EHR-ACTION.informed_consent.v0
+  path: ACTION (Ablaufschritte erteilt, abgelehnt, widerrufen)
+  notes: openEHR CKM, Revision 0.0.1-alpha, Entwurf, nicht FHIR.
+instruction_de: 'Verbindlichkeit: Pflicht. Die Erstbefunder:in klärt die Person vor der Untersuchung auf
+  (KFE-RL § 39 Nr. 4 und § 41 Abs. 2) und informiert über das Strahlenrisiko (StrlSchV § 124 Abs. 1).
+  Einwilligung, Aufklärung und Dokumentation richten sich nach dem Behandlungsvertragsrecht (BGB §§ 630d,
+  630e und 630f).
+
+
+  Merkmale neben dem Ergebnis: Zeitpunkt der Aufklärung, aufklärende Ärzt:in, Zeitpunkt der Einwilligung
+  und Verweis auf unterschriebene Unterlagen. Von diesen Unterlagen erhält die Person eine Kopie (BGB
+  § 630e Abs. 2 S. 2). Eine erteilte Einwilligung kann jederzeit formlos widerrufen werden (BGB § 630d
+  Abs. 3); dann wird ein weiterer Eintrag mit dem Wert „widerrufen“ angelegt.
+
+
+  Zur Aufklärung gehört auch, wer beteiligt ist und welche Daten ausgetauscht werden. Die Einwilligung
+  in die Befundübermittlung an die Praxis steht in resultTransmissionConsentReferrer. Das frühere Informationsgespräch
+  in der Praxis (screeningInformationConsultation) ersetzt diese Aufklärung nicht.'
+constraints_de: Je Untersuchung gilt der jüngste Eintrag. „Widerrufen“ setzt einen früheren Eintrag voraus,
+  mit dem die Person eingewilligt hat.
+care_process:
+  trigger: vor jeder Niedrigdosis-CT, auch vor einer Kontrolluntersuchung
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - first-reader
+  - patient
+  role_notes: Die Erstbefunder:in klärt auf und dokumentiert; die Person willigt ein, lehnt ab oder widerruft.
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1uptzny
+    label: Aufklärung Niedrigdosis-CT durchführen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Gateway_0jgpvd3
+    label: Teilnahme durch Versicherte bestätigt?
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    section: § 39 Nr. 4; § 41 Abs. 2
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 26 und 27; docs/screening/quellen.json#Q02
+  - source: strlschv
+    section: § 124 Abs. 1
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q09
+  - source: bgb
+    section: § 630d Abs. 1 S. 1, Abs. 2 und Abs. 3; § 630e Abs. 1 und Abs. 2; § 630f Abs. 2 S. 1
+    accessed: '2026-12-25'
+    locator: 'docs/screening/quellen.json#X02 und #Q10'
+  - source: gba-trg-ldct-2025-06
+    section: zu § 39 Nr. 4 und § 41 Abs. 2; zu § 41; zu § 42, Stichwort Einwilligung
+    accessed: '2026-12-25'
+    locator: S. 17 bis 19; docs/screening/quellen.json#Q03
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 23 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Radiologie
+      vor der CT; entspricht dem Rohkandidaten radiologistConsentAndInformation
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 23)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Definition auf das Ergebnis der Einwilligung nach der Aufklärung ausgerichtet; genau ein
+        Ergebnis je Untersuchung
+    - date: '2026-12-25'
+      change: 'Fundstellen ergänzt: KFE-RL § 39 Nr. 4, StrlSchV § 124 Abs. 1, BGB §§ 630d und 630e, Tragende
+        Gründe Seiten 17 bis 19'
+    - date: '2026-12-25'
+      change: Rolle von 182771004 Informed consent for procedure auf Element-Code berichtigt
+    - date: '2026-12-25'
+      change: Kardinalität auf 1..* geändert und Wert „widerrufen“ ergänzt, damit ein Widerruf als weiterer
+        Eintrag erfasst werden kann; Regel ergänzt, welcher Eintrag gilt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quellen und Zuschnitt in der Gegenprüfung nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 7 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 7 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 4 Quellen am Wortlaut geprüft, BGB §§ 630d bis 630f in der Online-Fassung vom 2026-12-25;
+      Definition und Kardinalität angepasst; 6 Codes an zwei öffentlichen Servern bestätigt
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Zu entscheiden ist, ob Aufklärung und Einwilligung als Prozedur, als FHIR Consent oder in beiden
+    Formen geführt werden.
+- id: I2
+  type: privacy
+  status: open
+  text: Sollen die Einwilligungen in die Untersuchung, in die Befundübermittlung und in eine weitere Datennutzung
+    getrennt oder in einem gemeinsamen Formular eingeholt werden? Für die Praxis ist auch die Rechtsgrundlage
+    je Zweck zu klären.
+- id: I3
+  type: modelling
+  status: open
+  text: Braucht der Katalog eine eigene Kategorie für Einwilligungen? Die drei Einwilligungselemente stehen
+    derzeit unter prozedur und administrativ.
+- id: I4
+  type: terminology
+  status: open
+  text: Für die abgelehnte oder widerrufene Einwilligung in eine Untersuchung gibt es in SNOMED CT keinen
+    genauen Code; für die Ablehnung steht nur ein allgemeiner zur Verfügung.
+- id: I5
+  type: mapping
+  status: open
+  text: Kein geprüftes deutsches Profil bildet die Einwilligung in eine diagnostische Untersuchung ab.
+    Die Aufklärungsinhalte sind nirgends strukturiert vorgesehen.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.justifyingIndication.v0.1

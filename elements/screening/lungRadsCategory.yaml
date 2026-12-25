@@ -1,0 +1,261 @@
+id: mihub.lung.screening.lungRadsCategory.v0.1
+uuid: a82fd9dc-a8ff-5586-8e98-a16fc50622e6
+schema_version: '2.1'
+name: lungRadsCategory
+label_de: Lung-RADS-Kategorie
+definition_de: Einstufung einer Niedrigdosis-CT der Früherkennung in die Kategorien 0 bis 4X der in Deutschland
+  verwendeten Lung-RADS-Fassung mit Volumenverdopplungszeit (V-Lung-RADS 2022). Die Kategorie beschreibt,
+  wie verdächtig der Befund ist und welches Vorgehen folgt. Sie wird je Befundung und für das abschließende
+  Ergebnis angegeben.
+phase: screening
+category: assessment
+datatype: CodeableConcept
+cardinality: 0..*
+cardinality_context: per-event
+value_set:
+  binding_strength: example
+  concept_binding_strength: preferred
+  standard_binding_status: no-standard-found
+  notes: 'SNOMED CT 1362105002 bezeichnet die Kategorie als Merkmal; er setzt die internationale Ausgabe
+    ab 2025-03-01 voraus. Für die Werte gibt es in SNOMED CT und LOINC keine Codes, und für die deutsche
+    Fassung ist kein CodeSystem veröffentlicht; die sieben Werte sind lokale Platzhalter mit eigenen Kurztexten.
+    Der Zusatz S ist keine Kategorie und steht deshalb nicht in der Werteliste. Nicht in der Codeliste:
+    SNOMED CT 1362106001 Lung Imaging Reporting and Data System (Instrument) und 1362107005 Assessment
+    using Lung Imaging Reporting and Data System (Methode). RadLex RID50135 bis RID50141 bilden die amerikanische
+    Fassung ab und sind nur Mapping-Ziele. Stand der Terminologien: SNOMED CT International 20260701,
+    RadLex 4.2, LOINC 2.83.'
+  codings:
+  - system: snomed-ct
+    code: '1362105002'
+    display: Lung Imaging Reporting and Data System category
+    role: concept
+  - system: local-no-standard-binding
+    code: '0'
+    display: 'Kategorie 0: noch nicht abschließend beurteilbar'
+    role: value
+  - system: local-no-standard-binding
+    code: '1'
+    display: 'Kategorie 1: kein oder eindeutig harmloser Rundherd'
+    role: value
+  - system: local-no-standard-binding
+    code: '2'
+    display: 'Kategorie 2: Rundherd ohne Handlungsbedarf'
+    role: value
+  - system: local-no-standard-binding
+    code: '3'
+    display: 'Kategorie 3: Kontrolle nach 6 Monaten'
+    role: value
+  - system: local-no-standard-binding
+    code: 4a
+    display: 'Kategorie 4A: Kontrolle nach 3 Monaten oder Abklärung'
+    role: value
+  - system: local-no-standard-binding
+    code: 4b
+    display: 'Kategorie 4B: Abklärung'
+    role: value
+  - system: local-no-standard-binding
+    code: 4x
+    display: 'Kategorie 4X: Abklärung wegen weiterer Verdachtszeichen'
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.component
+  notes: Bildgebung 2026.0.0, stabil. SNOMED CT 1362105002 ist dort als Observation.code nicht zulässig,
+    weil nur klinische Befunde erlaubt sind; bis zu einer Änderung ist ein lokaler Code oder RadLex RID50134
+    zu verwenden. Version, Grund bei Kategorie 0 und Zusatz S als Komponenten. Im Ballot 2027.0.0-ballot.1
+    bleibt die Bindung gleich.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
+  resource: DiagnosticReport
+  path: DiagnosticReport.result; DiagnosticReport.conclusionCode
+  notes: Bildgebung 2026.0.0, stabil. Kategorien je Befundung als Einzelbeobachtungen; die abschließende
+    Kategorie kann zusätzlich als lokaler Code in conclusionCode stehen.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/ObservationFindingEuImaging
+  resource: Observation
+  path: Observation.code; Observation.valueCodeableConcept
+  notes: EU Imaging 1.0.0-ballot, Entwurf. SNOMED CT 1362105002 und lokale Werte sind dort zulässig; nur
+    Ausblick.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-radiology-uv-ips
+  resource: Observation
+  path: Observation.code; Observation.value[x]
+  notes: IPS 2.0.1, stabil, international. SNOMED CT 1362105002 ist zulässig.
+- standard: other
+  profile_or_url: http://radlex.org
+  path: RID50134 Lung-RADS assessment; RID50135 Lung-RADS 0; RID50136 Lung-RADS 1; RID50137 Lung-RADS
+    2; RID50138 Lung-RADS 3; RID50139 Lung-RADS 4A; RID50140 Lung-RADS 4B; RID50141 Lung-RADS 4X; RID50710
+    Lung-RADS S
+  notes: RadLex 4.2, nicht FHIR. Nur verwandt, nicht gleichwertig, weil die Werte der amerikanischen Fassung
+    folgen und die deutsche Fassung die Volumenverdopplungszeit einbezieht.
+- standard: other
+  profile_or_url: https://api3.rsna.org/radelement/v1/sets/RDES267
+  resource: RSNA/ACR RadElement
+  path: RDE1702; RDE1703; RDE1704
+  notes: Nicht FHIR. Bildet Kategorie, Gründe bei Kategorie 0, Erstuntersuchung und Zusatz S der amerikanischen
+    Fassung ab; nur Mapping-Ziel.
+- standard: other
+  profile_or_url: https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_Suppl_AIR.pdf
+  resource: IHE Radiology AI Results (AIR)
+  path: A.3.3.2 und A.3.3.3
+  notes: Trial Implementation, nicht FHIR. Beispiel für eine Gesamtkategorie und Kategorien je Rundherd,
+    bezogen auf die amerikanische Fassung.
+- standard: dicom-sr
+  profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/chapter_A.html#sect_TID_1501
+  resource: TID 1500 > TID 1501
+  path: Qualitative Bewertung je Rundherd und für den Gesamtbefund
+  notes: DICOM PS3.16, nicht FHIR. DICOM hat keinen eigenen Code für Lung-RADS.
+instruction_de: 'Leitlinie, keine Rechtspflicht: Die S3-Leitlinie empfiehlt mit starkem Konsens, in Deutschland
+  einheitlich V-Lung-RADS 2022 zu verwenden (Empf. 5.9). Auch die Tragenden Gründe empfehlen die Klassifikation
+  für den strukturierten Befundbericht; die Richtlinie selbst nennt sie nur als Inhalt der Fortbildung.
+  Merkmale der Einstufung: Fassung der Klassifikation, Bezug (Erstbefundung, Zweitbefundung oder abschließendes
+  Ergebnis), Grund bei Kategorie 0 und Zusatz S für bedeutsame Nebenbefunde, die in incidentalFinding
+  beschrieben werden. Nach der Leitlinie gelten die Kategorien 1 und 2 als negativ, also unauffällig,
+  3 und 4A als kontrollbedürftig, 4B und 4X sowie 4A mit vorgesehener PET als abklärungsbedürftig. Kategorie
+  0 ist vorläufig. Die rechtliche Kategorie steht in readerAssessmentCategory und screeningResultCategory.'
+constraints_de: Höchstens ein Wert je Befundung und einer für das abschließende Ergebnis. Die Fassung
+  der Klassifikation ist immer mit anzugeben.
+care_process:
+  trigger: Erstbefundung, Zweitbefundung und gemeinsame Beurteilung einer Niedrigdosis-CT
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - first-reader
+  - second-reader
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1mvivag
+    label: Erstbefundung mit CAD-Software (§5 Abs.1) durchführen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0mx6d87
+    label: Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_10riunt
+    label: Gemeinsame Beurteilung vornehmen (§5 Abs.3)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0gyncma
+    label: Gemeinsame Beurteilung vornehmen (§5 Abs.3)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Gateway_10udrva
+    label: Befund kategorie?
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.9 und Tab. 17 (V-Lung-RADS 2022)
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 78, 99–104; docs/screening/quellen.json#Q12
+  - source: gba-trg-ldct-2025-06
+    section: zu § 42 Abs. 2 und 3 (Empfehlung für den strukturierten Befundbericht)
+    accessed: '2026-12-25'
+    locator: S. 21; docs/screening/quellen.json#Q03
+  - source: gba-kfe-rl
+    section: § 43 Abs. 2 S. 2 Nr. 4 (nur Inhalt der Fortbildung)
+    accessed: '2026-12-25'
+    locator: S. 28; docs/screening/quellen.json#Q02
+  - source: baek-fortbildung-ldct-2025-12
+    section: Kap. 3 und 4 (Befundung nach V-Lung-RADS als Inhalt der Fortbildung)
+    accessed: '2026-12-25'
+    locator: S. 6–8; docs/screening/quellen.json#Q08
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Lung-RADS
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 36 der Quellenrecherche zur Früherkennung (Gruppe Befundung)
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 36)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Kardinalität 0..* je Untersuchung; Fassung, Grund bei Kategorie 0 und Zusatz S als Merkmale
+        beschrieben statt in Bezeichnung und Werteliste
+    - date: '2026-12-25'
+      change: Werteliste auf die sieben Kategorien mit eigenen Kurztexten beschränkt, Bindung example;
+        SNOMED CT 1362105002 als Code des Elements eingeordnet, Codes für Instrument und Methode in die
+        Hinweise verschoben
+    - date: '2026-12-25'
+      change: Übernommene Texte aus ACR- und RadElement-Mappings entfernt; Verbindlichkeit als Leitlinienempfehlung
+        klargestellt
+    - date: '2026-12-25'
+      change: Vorgaben der Bundesärztekammer zur Fortbildung als Fundstelle ergänzt
+    - date: '2026-12-25'
+      change: Gegenrichtung isPartOf zu structuredScreeningReport eingetragen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 11 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 10 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 2/2 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: S3-Empfehlung 5.9 mit Tabelle 17, Tragende Gründe, Richtlinie und Vorgaben der Bundesärztekammer
+      (Kap. 3 und 4) am Wortlaut bestätigt; die Klassifikation ist empfohlen, nicht vorgeschrieben.
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: Die Kategorie ist ein Gesundheitsdatum mit Hinweis auf einen möglichen Krebsverdacht. Einwilligung
+    in die Weitergabe und Zugriffsrechte sind zu regeln.
+- id: I2
+  type: clinical
+  status: open
+  text: Welcher rechtlichen Kategorie ist Lung-RADS 0 zuzuordnen, und wann ist 4A kontroll- und wann abklärungsbedürftig?
+    Offen ist auch, ob eine kurzfristige Wiederholung bei Kategorie 0 rechtlich als Kontroll-LDCT gilt.
+- id: I3
+  type: clinical
+  status: open
+  text: Das ACR hat 2026 eine neue Fassung von Lung-RADS herausgegeben, deren Inhalt hier nicht geprüft
+    wurde. Maßgeblich bleibt die deutsche Fassung von 2022; Abweichungen und eine spätere Umstellung sind
+    zu klären.
+- id: I4
+  type: terminology
+  status: open
+  text: Für die deutsche Fassung ist kein CodeSystem veröffentlicht. Die lokalen Werte sollten mit der
+    Fachgesellschaft abgestimmt und veröffentlicht werden.
+- id: I5
+  type: mapping
+  status: open
+  text: Das MII-Bildgebungsprofil lässt SNOMED CT 1362105002 nicht als Code der Beobachtung zu. Eine Rückmeldung
+    an die MII zur Änderung der Bindung ist zu prüfen.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.pulmonaryNoduleFinding.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.incidentalFinding.v0.1
+- relation: isPartOf
+  target: mihub.lung.screening.structuredScreeningReport.v0.1

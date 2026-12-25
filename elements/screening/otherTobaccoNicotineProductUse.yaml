@@ -1,0 +1,216 @@
+id: mihub.lung.screening.otherTobaccoNicotineProductUse.v0.1
+uuid: 7b12da5f-970e-5d1e-9012-4abf35d6da4f
+schema_version: '2.1'
+name: otherTobaccoNicotineProductUse
+label_de: Weitere Tabak- und Nikotinprodukte
+definition_de: Tabak- oder Nikotinprodukte außer Zigaretten, die die Person nutzt, zum Beispiel Zigarre,
+  Pfeife, Wasserpfeife, E-Zigarette, Tabakerhitzer, rauchloser Tabak oder Nikotinbeutel. Sie zählen nicht
+  für den Anspruch auf die Früherkennung.
+phase: screening
+category: sozialanamnese
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  notes: 'Je Produkt ein Eintrag. Für aktuelle Nutzer:innen von Nikotinbeuteln gibt es in SNOMED CT kein
+    Konzept; bis dahin 722494001 Nicotine user mit dem Produkt als Text verwenden, ebenso für andere Nikotinprodukte.
+    722499006 Electronic cigarette user schließt nikotinfreie Geräte ein; genauer ist 785889008 Nicotine-filled
+    electronic cigarette user. Als Bezeichnung des Elements dienen zwei Näherungen: 53661000146106 Type
+    of tobacco used für Tabakprodukte und 647981000005104 Use of nicotine für tabakfreie Produkte. LOINC-Entsprechungen
+    für Formulare: 81228-9 „Tobacco product“ und 105045-9 „Electronic cigarette status“. Stand: SNOMED
+    CT 20260701, LOINC 2.83.'
+  codings:
+  - system: snomed-ct
+    code: '53661000146106'
+    display: Type of tobacco used
+    role: concept
+  - system: snomed-ct
+    code: '647981000005104'
+    display: Use of nicotine
+    role: concept
+  - system: snomed-ct
+    code: '59978006'
+    display: Cigar smoker
+    role: value
+  - system: snomed-ct
+    code: '82302008'
+    display: Pipe smoker
+    role: value
+  - system: snomed-ct
+    code: '698289004'
+    display: Hookah pipe smoker
+    role: value
+  - system: snomed-ct
+    code: '722499006'
+    display: Electronic cigarette user
+    role: value
+  - system: snomed-ct
+    code: '1388653002'
+    display: Uses heated tobacco product
+    role: value
+  - system: snomed-ct
+    code: '713914004'
+    display: User of smokeless tobacco
+    role: value
+  - system: snomed-ct
+    code: '722494001'
+    display: Nicotine user
+    role: value
+standard_mappings:
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKLebensZustand
+  resource: Observation
+  path: Observation.valueCodeableConcept
+  notes: de.gematik.isik 6.0.0, stabil. Nur Grundlage für ein eigenes Profil mit einer Observation je
+    Produkt. Das ISiK-Profil zum Raucherstatus passt nicht, weil es nur den Status zulässt.
+- standard: openehr-archetype
+  profile_or_url: https://raw.githubusercontent.com/openEHR/CKM-mirror/master/local/archetypes/entry/evaluation/openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2.adl
+  resource: openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2
+  path: /data[at0001]/items[at0029]/items[at0095] (Type)
+  notes: openEHR CKM, Revision 2.0.1, veröffentlicht. Für Rauchprodukte wie Zigarre, Pfeife und Wasserpfeife;
+    nicht für rauchlosen Tabak und E-Zigaretten.
+- standard: openehr-archetype
+  profile_or_url: https://raw.githubusercontent.com/openEHR/CKM-mirror/master/local/archetypes/entry/evaluation/openEHR-EHR-EVALUATION.smokeless_tobacco_summary.v1.adl
+  resource: openEHR-EHR-EVALUATION.smokeless_tobacco_summary.v1
+  path: /data[at0001]/items[at0029]/items[at0098] (Type)
+  notes: openEHR CKM, Revision 1.1.1, veröffentlicht. Für rauchlosen Tabak; Nikotinbeutel sind nicht vorgesehen.
+- standard: openehr-archetype
+  profile_or_url: https://raw.githubusercontent.com/openEHR/CKM-mirror/master/local/archetypes/entry/observation/openEHR-EHR-OBSERVATION.substance_use_screening.v1.adl
+  resource: openEHR-EHR-OBSERVATION.substance_use_screening.v1
+  path: /data[at0022]/events[at0023]/data[at0001]/items[at0026]/items[at0021] (Substance name)
+  notes: openEHR CKM, Revision 1.0.3, veröffentlicht. Allgemeiner Fragebogen zu Substanzen; geeignet für
+    E-Zigarette, Tabakerhitzer und Nikotinbeutel.
+instruction_de: 'Freiwillige Angabe. Bei der Raucheranamnese nach weiteren Produkten fragen und je Produkt
+  einen Eintrag anlegen; Zeitraum und Menge können als Merkmale ergänzt werden. Die Angabe hilft bei der
+  Beratung zur Tabakentwöhnung und verhindert, dass andere Produkte als Zigaretten gezählt werden. Verbindlichkeit:
+  keine Norm verlangt die Erfassung. Die Tragenden Gründe legen nur fest, dass diese Produkte nicht zum
+  Zigarettenkonsum zählen.'
+constraints_de: Keine Zigaretten; diese stehen in smokingStatusScreening und cigaretteConsumptionPeriod.
+  Einträge gehen nicht in Rauchdauer oder Packungsjahre ein. Passivrauchen gehört nicht hierher.
+care_process:
+  trigger: bei der Anspruchsprüfung und bei der Beratung zur Tabakentwöhnung
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - reporting-physician
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - reporting-physician
+    usage_type: capture
+    sector: ambulant
+  - system: patientenportal
+    actor_roles:
+    - patient
+    usage_type: patient-entered
+    sector: haeuslich
+    notes: mögliche Selbstauskunft vor dem Termin
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0ya2ob0
+    label: Zulässigkeitsvoraussetzungen prüfen (§2)
+evidence:
+  guideline_references:
+  - source: gba-trg-ldct-2025-06
+    section: zu § 39 Nr. 1 S. 1 2. Halbs.; Abschn. 2.1 mit Fn. 6
+    accessed: '2026-12-25'
+    locator: S. 17 und 3; docs/screening/quellen.json#Q03
+  - source: s3-tabak-3.1
+    url: https://register.awmf.org/assets/guidelines/076-006l_S3_Rauchen-_Tabakabhaengigkeit-Screening-Diagnostik-Behandlung_2021-03.pdf
+    section: Empf. 3.3.3.1
+    recommendation_grade: A
+    evidence_level:
+      value: 1a
+      scale: oxford-2009
+    accessed: '2026-10-14'
+    locator: S. 47; docs/screening/quellen.json#Q13
+iso13972_metadata:
+  type: social
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Raucheranamnese
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 6 der Quellenrecherche zur Früherkennung (Thema Raucheranamnese), aus mehreren
+      Einzelkandidaten zusammengeführt
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 6)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Überarbeitung nach der Freigabe: Als freiwillige Angabe gekennzeichnet und Definition in
+        Klartext gefasst. Codeliste von 18 auf 9 Einträge gekürzt; der lokale Code für Nikotinbeutel entfällt
+        zugunsten von 722494001 mit Text. Fundstelle in den Tragenden Gründen genau angegeben.'
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette und Abgrenzung: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 18 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 4 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 2 von 2 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Tragende Gründe S. 3 und 17 am Wortlaut geprüft; die abgelaufene S3-Leitlinie zur Tabakabhängigkeit
+      wurde nicht erneut geprüft.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Zu klären ist, ob die Nutzung eines anderen Produkts eine Unterbrechung des Zigarettenrauchens
+    aufhebt. Nur dann hätte die Angabe eine Bedeutung für den Anspruch.
+- id: I2
+  type: scope
+  status: open
+  text: Zu entscheiden ist, ob Nikotinersatz wie Pflaster oder Kaugummi hier erfasst wird oder als Arzneimittel
+    bei der Tabakentwöhnung.
+- id: I3
+  type: source
+  status: open
+  text: Die S3-Leitlinie zu Rauchen und Tabakabhängigkeit ist seit Ende 2025 abgelaufen und in Überarbeitung.
+    Ihre Fundstelle wurde im Dezember 2026 nicht erneut am Wortlaut geprüft.
+- id: I4
+  type: modelling
+  status: open
+  text: Das Element smokingStatus der Nachsorge führt E-Zigarette und Passivrauchen noch als Raucherstatus.
+    Zu entscheiden ist, ob die E-Zigarette dort entfällt und auf dieses Element verwiesen wird.
+- id: I5
+  type: mapping
+  status: open
+  text: Kein deutsches FHIR-Profil bildet E-Zigarette, Tabakerhitzer oder Nikotinbeutel ab. Für einen
+    Austausch wäre ein eigenes Profil nötig.
+- id: I6
+  type: privacy
+  status: open
+  text: Gesundheitsdaten nach Art. 9 DSGVO. Zu klären sind Rechtsgrundlage oder Einwilligung für jede
+    Weitergabe über den Bericht hinaus und wer die Angabe außerhalb der erhebenden Praxis sehen darf.

@@ -1,0 +1,207 @@
+id: mihub.lung.screening.secondReadingRequest.v0.1
+uuid: 28a4c62a-3bd1-5067-a1ff-363b25da1729
+schema_version: '2.1'
+name: secondReadingRequest
+label_de: Veranlassung der Zweitbefundung
+definition_de: Auftrag der Erstbefunder:in an eine Zweitbefunder:in, eine Niedrigdosis-CT der Früherkennung
+  unabhängig zu befunden. Er ist vorgeschrieben, wenn der Erstbefund kontroll- oder abklärungsbedürftig
+  ist, und umfasst die Übermittlung der Bilder.
+phase: screening
+category: mitbetreuung
+datatype: Reference
+cardinality: 0..*
+reference_targets:
+- ServiceRequest
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  notes: 'SNOMED CT 3457005 ist der Code des übergeordneten Elements referralOrder und nur eine Näherung,
+    weil hier Bilder und nicht die Person überwiesen werden. Einen Code für den Auftrag zur Zweitbefundung
+    gibt es in SNOMED CT und LOINC nicht. SNOMED CT 28191001 Consultation and report by radiologist bezeichnet
+    die Durchführung und steht deshalb bei screeningReadingEvent. Enger gefasst, aber ebenfalls auf die
+    Person bezogen ist SNOMED CT 306299005 Referral to radiologist. KDL AD060101 ist die Dokumentklasse
+    des Auftrags. Die EBM-Ziffer 01878 ist nur Abrechnungsbezug. Stand der Terminologien: SNOMED CT International
+    20260701, KDL 2025.'
+  codings:
+  - system: snomed-ct
+    code: '3457005'
+    display: Patient referral
+    role: concept
+  - system: kdl
+    code: AD060101
+    role: document-class
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-anforderung-bildgebung
+  resource: ServiceRequest
+  path: ServiceRequest.requester; ServiceRequest.performer; ServiceRequest.reasonReference; ServiceRequest.supportingInfo
+  notes: Bildgebung 2026.0.0, stabil. Das Profil beschreibt die Anforderung einer Bildgebung, nicht einer
+    Befundung. Es ist trotzdem das Ziel, weil der MII-Befund nur auf dieses Profil oder einen CarePlan
+    verweisen darf.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ServiceRequest
+  resource: ServiceRequest
+  path: ServiceRequest.requester; ServiceRequest.performer; ServiceRequest.authoredOn; ServiceRequest.reasonReference;
+    ServiceRequest.supportingInfo
+  notes: FHIR R4, stabil; gleiche Ressource wie beim übergeordneten Element referralOrder. requester ist
+    die Erstbefunder:in, performer die Zweitbefunder:in, authoredOn das Datum; reasonReference zeigt auf
+    den Erstbefund, supportingInfo auf Bilder und CAD-Auswertung.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/ServiceRequestOrderEuImaging
+  resource: ServiceRequest
+  path: ServiceRequest.code; ServiceRequest.supportingInfo
+  notes: EU Imaging 1.0.0-ballot, Entwurf. Auf neue Bildgebung ausgerichtet, nicht auf die Zweitbefundung;
+    nur Ausblick.
+- standard: openehr-archetype
+  profile_or_url: openEHR-EHR-INSTRUCTION.service_request.v1
+  resource: INSTRUCTION
+  path: at0121 Service name; at0062 Reason for request; at0141 Requester; at0142 Receiver
+  notes: Nicht FHIR. Allgemeiner Auftrag mit Auftraggeber, Empfänger und Anlass.
+instruction_de: 'Bedingte Pflicht: Bei kontroll- oder abklärungsbedürftigem Erstbefund muss eine Zweitbefundung
+  erfolgen (LuKrFrühErkV § 5 Abs. 2; KFE-RL § 42 Abs. 1 S. 2). Darüber hinaus empfiehlt die S3-Leitlinie
+  eine Zweitbefundung bei Bedarf; sie ist freiwillig. Merkmale des Auftrags: Datum der Veranlassung, Datum
+  der Bildübermittlung und Übermittlungsweg. Bilder und Angaben sollen elektronisch und sicher übermittelt
+  werden (KFE-RL § 42 Abs. 1 S. 4–5); fehlen dafür die technischen Voraussetzungen, ist auch der Postweg
+  möglich (Tragende Gründe). Abrechenbar ist die Veranlassung nur innerhalb von 14 Tagen nach der Niedrigdosis-CT
+  und höchstens dreimal im Krankheitsfall (EBM GOP 01878).'
+constraints_de: Höchstens ein Auftrag je Niedrigdosis-CT; kein Auftrag ohne abgeschlossene Erstbefundung.
+care_process:
+  trigger: Kontroll- oder abklärungsbedürftiger Erstbefund; freiwillig auch bei Bedarf der Erstbefunder:in
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - first-reader
+  - second-reader
+  role_notes: Die Erstbefunder:in erteilt den Auftrag, die Zweitbefunder:in nimmt ihn an. Zweitbefunder:innen
+    sind an einer auf Lungenkrebs spezialisierten Einrichtung tätig (KFE-RL § 43 Abs. 3 und 4).
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Gateway_0mk0bmb
+    label: Kontroll- oder abklärungsbedürftiger Befund?
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1rsqdi6
+    label: Zweitbefundung anordnen (§5 Abs.2)
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 5 Abs. 2 (Zweitbefundung bei kontroll- oder abklärungsbedürftigem Erstbefund)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    section: § 42 Abs. 1 S. 2 und S. 4–5 (Zweitbefundung, elektronische Übermittlung)
+    accessed: '2026-12-25'
+    locator: S. 27; docs/screening/quellen.json#Q02
+  - source: bmv-ae
+    section: § 24 Abs. 4 Nr. 4 (Überweisung zur Zweitbefundung innerhalb derselben Arztgruppe; Fassung
+      vom 01.11.2026)
+    accessed: '2026-12-25'
+    locator: S. 37; docs/screening/quellen.json#X01
+  - source: ebm-eba-87-2026-03
+    section: GOP 01878 (Veranlassung der konsiliarischen Zweitbefundung)
+    accessed: '2026-12-25'
+    locator: S. 5; docs/screening/quellen.json#Q06
+  - source: gba-trg-ldct-2025-06
+    section: zu § 42 Abs. 1 (Überweisung, Datenaustausch, Übermittlungsweg)
+    accessed: '2026-12-25'
+    locator: S. 19–20; docs/screening/quellen.json#Q03
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.8 (Zweitbefundung, auch bei Bedarf)
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 78; docs/screening/quellen.json#Q12
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Zweitbefundung
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 38 der Quellenrecherche zur Früherkennung (Gruppe Befundung)
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 38)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Bedingung in die Definition aufgenommen; Datum, Bildübermittlung und Übermittlungsweg als
+        Merkmale beschrieben; Kardinalität 0..*
+    - date: '2026-12-25'
+      change: SNOMED CT 28191001 (Durchführung) durch 3457005 des übergeordneten Elements referralOrder
+        ersetzt
+    - date: '2026-12-25'
+      change: Fenster von 14 Tagen und Höchstzahl aus dem EBM sowie Postweg aus den Tragenden Gründen
+        ergänzt; Fundstellen präzisiert
+    - date: '2026-12-25'
+      change: Überweisung zur Zweitbefundung nach dem Bundesmantelvertrag am Wortlaut geprüft und als
+        Fundstelle ergänzt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 2 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 4 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Pflicht, Abrechnungsfenster und Übermittlungsweg am Wortlaut von Verordnung, Richtlinie, EBM,
+      Tragenden Gründen, S3-Leitlinie und BMV-Ä (§ 24 Abs. 4 Nr. 4) bestätigt.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Wie wird eine Zweitbefundung bei Bedarf vom Pflichtfall unterschieden, und ist sie abrechenbar?
+    Verordnung und EBM regeln diesen Fall nicht ausdrücklich.
+- id: I2
+  type: privacy
+  status: open
+  text: Für den Datenaustausch mit der Zweitbefunder:in ist nach den Tragenden Gründen eine Einwilligung
+    nötig. Ein eigenes Element dafür fehlt; resultTransmissionConsentReferrer betrifft nur die berichterstellende
+    Praxis.
+- id: I3
+  type: modelling
+  status: open
+  text: Zu prüfen ist, ob der Auftrag als Merkmal in screeningReadingEvent aufgehen kann. Dafür spricht,
+    dass beide Elemente denselben Vorgang betreffen.
+- id: I4
+  type: mapping
+  status: open
+  text: Es gibt kein deutsches Profil und kein elektronisches Überweisungsverfahren für die Zweitbefundung;
+    das MII-Profil ist auf neue Bildgebung ausgerichtet.
+- id: I5
+  type: terminology
+  status: open
+  text: SNOMED CT 3457005 bezeichnet die Überweisung einer Person und passt nur näherungsweise. Zu entscheiden
+    ist, ob ein lokaler Code oder ein Konzeptantrag besser ist.
+related_elements:
+- relation: specializes
+  target: mihub.lung.primarycare.referralOrder.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.readerAssessmentCategory.v0.1

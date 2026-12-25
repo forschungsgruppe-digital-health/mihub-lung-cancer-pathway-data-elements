@@ -1,0 +1,178 @@
+id: mihub.lung.screening.screeningEpisode.v0.1
+uuid: 7fd192e5-b692-5915-bf77-44f1fb1ebac0
+schema_version: '2.1'
+name: screeningEpisode
+label_de: Teilnahme an der Früherkennung (Episode)
+definition_de: Klammer über alle Untersuchungsrunden einer Person in der Lungenkrebs-Früherkennung. Der
+  Status zeigt, ob die Teilnahme aktiv, ausgesetzt oder beendet ist.
+phase: screening
+category: versorgungskontext
+datatype: CodeableConcept
+cardinality: 1..*
+value_set:
+  binding_strength: preferred
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '275981009'
+    display: Screening for malignant neoplasm of lung
+    role: concept
+  - system: http://hl7.org/fhir/episode-of-care-status
+    code: active
+    display: Active
+    role: value
+  - system: http://hl7.org/fhir/episode-of-care-status
+    code: onhold
+    display: On Hold
+    role: value
+  - system: http://hl7.org/fhir/episode-of-care-status
+    code: finished
+    display: Finished
+    role: value
+  notes: 'Element-Code (Art der Episode) ist SNOMED CT 275981009 Screening for malignant neoplasm of lung.
+    Die Werte stammen aus der FHIR-Statusliste für Episoden: active = aktiv, onhold = ausgesetzt, finished
+    = beendet. Weitere Status dieser Liste werden nicht verwendet. Der Grund des Endes ist ein Merkmal;
+    Standardcodes gibt es nur für einzelne Gründe, z. B. SNOMED CT 13015001000119105 Lung cancer screening
+    declined. SNOMED-Codes geprüft an tx.fhir.org und tx.fhir.de, die FHIR-Statuscodes nur an tx.fhir.org,
+    Stand 2026-12-25.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/EpisodeOfCare
+  resource: EpisodeOfCare
+  path: EpisodeOfCare.status; EpisodeOfCare.statusHistory; EpisodeOfCare.type; EpisodeOfCare.period
+  notes: hl7.fhir.r4.core#4.0.1, stabil. Kein geprüftes Paket enthält ein Profil dafür. Beginn und Ende
+    stehen in period, der Verlauf in statusHistory. Für den Grund des Endes hat R4 kein Feld; er braucht
+    eine lokale Erweiterung.
+instruction_de: 'Verbindlichkeit: keine. Keine Norm verlangt dieses Element; es ist eine Klammer im Datenmodell,
+  die Untersuchungsrunden derselben Person verbindet.
+
+
+  Merkmale neben dem Status: Beginn, Ende und Grund des Endes. Nimmt eine Person nach einem Ende wieder
+  teil, beginnt eine neue Episode. Ob eine Kontrolluntersuchung ansteht, ist kein Status, sondern ergibt
+  sich aus screeningResultCategory und recommendedControlInterval. Der Status „ausgesetzt“ und der Grund
+  des Endes sind Festlegungen des Projekts.
+
+
+  Gründe für das Ende, die sich aus Normen ableiten lassen: Altersgrenze erreicht (Vollendung des 76.
+  Lebensjahres), Voraussetzungen zum Zigarettenkonsum nicht mehr erfüllt, medizinische Eignung nicht mehr
+  gegeben (LuKrFrühErkV § 2 Abs. 1 S. 1 Nr. 1 und Nr. 3) sowie Lungenkrebserkrankung oder konkreter Verdacht
+  mit Übergang in die kurative Versorgung (KFE-RL § 38 Abs. 3). Hinzu kommt der Wunsch der Person.
+
+
+  Dass ein Rauchstopp vor zehn oder mehr Jahren die Teilnahme beendet, ist die Auslegung des G-BA (Tragende
+  Gründe, Seite 3). Die Verordnung regelt ausdrücklich nur die Anrechnung von Jahren bei einer vollständigen
+  Unterbrechung.'
+care_process:
+  trigger: Beginn mit der ersten Prüfung der Voraussetzungen; danach bei jeder Änderung des Status
+  frequency:
+    patterns:
+    - per-update
+  responsible_roles:
+  - reporting-physician
+  role_notes: Kann aus den Angaben der einzelnen Runden im System abgeleitet werden.
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 1 Abs. 2 S. 4; § 2 Abs. 1 S. 1 Nr. 1 und Nr. 3
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    section: § 38 Abs. 1 S. 1 und Abs. 3
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: gba-trg-ldct-2025-06
+    section: Beschreibung der Zielgruppe mit Fußnote 7; zu § 38 Abs. 1
+    accessed: '2026-12-25'
+    locator: S. 3, 14 und 15; docs/screening/quellen.json#Q03
+  - source: s3-lungenkarzinom-5.1
+    section: Tab. 16, Schritte 6 und 8 (Hintergrundtext ohne Empfehlungsgrad)
+    accessed: '2026-12-25'
+    locator: S. 98; docs/screening/quellen.json#Q12
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 49 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Teilnahmeverlauf;
+      zusammengeführt aus den Rohkandidaten screeningParticipationStatus, screeningProgrammeExit und screeningExitReason
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 49)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Als Klammer im Datenmodell ohne Verbindlichkeit gekennzeichnet; Definition auf aktiv, ausgesetzt
+        und beendet begrenzt
+    - date: '2026-12-25'
+      change: Datentyp von Text auf CodeableConcept geändert; Gründe des Endes als Merkmal beschrieben,
+        ihre Codes aus der Codeliste genommen
+    - date: '2026-12-25'
+      change: Normstellen zu den Gründen des Endes ergänzt; Rauchstopp vor zehn oder mehr Jahren als Auslegung
+        des G-BA gekennzeichnet
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quellen und Zuschnitt in der Gegenprüfung nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 7 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 1 Ziel
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 2 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 4 Fundstellen am Wortlaut geprüft; Definition, Datentyp und Statusliste angepasst; SNOMED-Code
+      an zwei, FHIR-Statuscodes an einem öffentlichen Server bestätigt
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Endet die Teilnahme, wenn eine Person seit zehn oder mehr Jahren nicht mehr raucht? Der G-BA legt
+    es so aus; ob der Verordnungstext das trägt, ist rechtlich nicht geklärt.
+- id: I2
+  type: modelling
+  status: open
+  text: Das Verhältnis zu screeningProgramEnrolment aus der Nachsorge ist zu klären. Personen in Behandlung
+    oder Nachbehandlung wegen Lungenkrebs gehören nach KFE-RL § 38 Abs. 3 in die kurative Versorgung,
+    nicht in die Früherkennung.
+- id: I3
+  type: modelling
+  status: open
+  text: 'Wann gilt eine Episode als neu: nach jedem Ende oder erst nach einer bestimmten Pause? Davon
+    hängt ab, wie viele Einträge eine Person haben kann.'
+- id: I4
+  type: terminology
+  status: open
+  text: Für die meisten Gründe des Endes gibt es keine Standardcodes. Eine lokale Werteliste ist festzulegen.
+- id: I5
+  type: mapping
+  status: open
+  text: FHIR R4 hat in EpisodeOfCare kein Feld für den Grund des Endes, und ein deutsches Profil fehlt.
+    Für die FHIR-Statusliste braucht der Katalog noch einen eigenen Systemschlüssel.

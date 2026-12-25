@@ -1,0 +1,199 @@
+id: mihub.lung.screening.screeningDataUseConsent.v0.1
+uuid: f3041b8f-f670-5c82-8d57-488112f2b109
+schema_version: '2.1'
+name: screeningDataUseConsent
+label_de: Einwilligung in zentrale Speicherung, Registerabgleich und Forschung
+definition_de: 'Freiwillige Einwilligung der Person, dass ihre Daten aus der Früherkennung über die eigene
+  Versorgung hinaus genutzt werden. Jeder Zweck hat eine eigene Einwilligung: zentrale Speicherung, Abgleich
+  mit Melde- und Krebsregistern oder Forschung.'
+phase: screening
+category: administrativ
+datatype: Reference
+cardinality: 0..*
+cardinality_context: per-episode
+reference_targets:
+- Consent
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 59284-0
+    display: Consent Document
+    role: document-class
+  - system: loinc
+    code: 57016-8
+    display: Privacy policy acknowledgment Document
+    role: document-class
+  - system: kdl
+    code: AM050101
+    role: document-class
+  - system: kdl
+    code: AM050199
+    role: document-class
+  notes: 'Dokumentklasse der Einwilligung: LOINC 59284-0 „Consent Document“, bei einer Forschungseinwilligung
+    nach dem MII-Profil LOINC 57016-8 „Privacy policy acknowledgment Document“; das unterschriebene Formular
+    KDL AM050101 oder AM050199. Codes für die Consent-Ressource: Bereich research (Research) und patient-privacy
+    (Privacy Consent) aus consentscope; Zweck HRESCH (healthcare research), als Näherung PUBHLTH (public
+    health) und HQUALIMP (health quality improvement) aus v3-ActReason. SNOMED CT 736814000 Consent given
+    for observational study participation meint die Teilnahme an einer Studie und passt nur näherungsweise.
+    Für zentrale Speicherung und Registerabgleich gibt es keinen Zweckcode. LOINC- und SNOMED-Codes geprüft
+    an tx.fhir.org und tx.fhir.de, Stand 2026-12-25.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-consent/StructureDefinition/mii-pr-consent-einwilligung
+  resource: Consent
+  path: Consent.provision.provision.code; Consent.provision.provision.type
+  notes: de.medizininformatikinitiative.kerndatensatz.consent#2026.0.0, stabil. Nur für den Forschungszweck
+    und nur, wenn der Standort den Broad Consent der Medizininformatik-Initiative einsetzt.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-consent/StructureDefinition/mii-pr-consent-einwilligung
+  resource: Consent
+  path: Consent.provision.provision.purpose
+  notes: de.medizininformatikinitiative.kerndatensatz.consent#2027.0.0-ballot.rc1, Entwurf. Erlaubt je
+    Teilzweck eine eigene Regel; ein Zweckcode für Früherkennung oder Registerabgleich ist nicht belegt.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-consent/StructureDefinition/mii-pr-consent-documentreference
+  resource: DocumentReference
+  path: DocumentReference.content.attachment
+  notes: de.medizininformatikinitiative.kerndatensatz.consent#2027.0.0-ballot.rc1, Entwurf. Ablage des
+    unterschriebenen Formulars.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Consent
+  resource: Consent
+  path: Consent.status; Consent.dateTime; Consent.provision.type; Consent.provision.purpose
+  notes: 'hl7.fhir.r4.core#4.0.1, stabil. Hauptziel mit einer Consent-Ressource je Zweck: erteilt als
+    permit, verweigert als deny, widerrufen über den Status inactive.'
+- standard: other
+  profile_or_url: https://profiles.ihe.net/ITI/PCF/StructureDefinition/IHE.PCF.consentAdvanced
+  resource: Consent
+  path: Consent.provision
+  notes: ihe.iti.pcf#1.1.0, Erprobungsfassung. Mögliches Muster für ein eigenes Profil mit zweckbezogenen
+    Regeln.
+instruction_de: 'Verbindlichkeit: freiwillig; keine Norm verlangt diese Einwilligung. Die S3-Leitlinie
+  empfiehlt, sie für drei Zwecke einzuholen: zentrale Speicherung der Daten aus Früherkennung und nachfolgender
+  Behandlung, Abgleich mit Einwohnermeldeämtern und Krebsregistern sowie Forschung zur Verbesserung des
+  Programms (Empf. 5.13).
+
+
+  Merkmale je Eintrag: Zweck, Ergebnis (erteilt, verweigert, widerrufen), Datum und Fassung des Einwilligungstextes.
+  Eine Ablehnung soll die Teilnahme an der Untersuchung nicht beeinflussen (Festlegung des Projekts).
+
+
+  Derzeit gibt es keine empfangende Stelle. Der G-BA will die Voraussetzungen für ein Monitoring erst
+  bis Ende 2028 schaffen (KFE-RL § 46 Abs. 2); die Tragenden Gründe nennen dafür eine Einwilligung. Dieser
+  Zweck wird erst aufgenommen, wenn er geregelt ist. Die Zahlen für die Qualitätssicherung (LuKrFrühErkV
+  § 7 Abs. 2) werden anonymisiert erhoben und gehören nicht zu diesem Element.'
+care_process:
+  trigger: freiwillig, beim Informationsgespräch oder bei der Aufklärung; Widerruf jederzeit
+  frequency:
+    patterns:
+    - once
+    - per-update
+  responsible_roles:
+  - patient
+  - reporting-physician
+  - first-reader
+  role_notes: Die Person willigt ein; Praxis oder Radiologie holen die Einwilligung ein.
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.13
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 80; docs/screening/quellen.json#Q12
+  - source: gba-kfe-rl
+    section: § 46 Abs. 2
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 30; docs/screening/quellen.json#Q02
+  - source: gba-trg-ldct-2025-06
+    section: zu § 46 Abs. 2
+    accessed: '2026-12-25'
+    locator: S. 27 und 28; docs/screening/quellen.json#Q03
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 25 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Radiologie
+      vor der CT; zusammengeführt aus den Rohkandidaten screeningConsentDirective, reportSharingConsent,
+      registryLinkageConsent und monitoringDatasetFuture
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 25)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Datentyp von Text auf Reference (Consent, eine je Zweck) geändert; als freiwillig gekennzeichnet
+    - date: '2026-12-25'
+      change: Zwecke auf die S3-Empfehlung 5.13 begrenzt; das künftige G-BA-Monitoring steht nur noch
+        als Ausblick im Erfassungshinweis
+    - date: '2026-12-25'
+      change: Codeliste auf Dokumentklassen reduziert; Codes für Bereich, Zweck und Status der Consent-Ressource
+        in Hinweise und Mapping verschoben
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quellen und Zuschnitt in der Gegenprüfung nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 17 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 5 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 2 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 3 Fundstellen am Wortlaut geprüft (Empfehlungsgrad EK laut Leitlinie); Definition, Datentyp
+      und Zwecke angepasst; 2 LOINC-Codes an zwei öffentlichen Servern bestätigt
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: Rechtsgrundlage, Text der Einwilligung, Speicherort und Zugriff sind mit Datenschutz und Rechtsabteilung
+    zu klären, bevor Daten für diese Zwecke gespeichert werden. Eine Datenschutz-Folgenabschätzung ist
+    zu prüfen.
+- id: I2
+  type: clinical
+  status: open
+  text: Soll das Projekt den Registerabgleich jetzt schon vorbereiten oder die Regelung des G-BA abwarten?
+- id: I3
+  type: privacy
+  status: open
+  text: Verwendet der Standort den Broad Consent der Medizininformatik-Initiative, und deckt er die Forschung
+    zur Früherkennung ab? Sonst braucht es einen eigenen Text und einen eigenen Zweckcode.
+- id: I4
+  type: terminology
+  status: open
+  text: Für zentrale Speicherung und Registerabgleich fehlt ein Zweckcode. Lokale Codes oder eine Erweiterung
+    der MII-Liste sind festzulegen.
+- id: I5
+  type: mapping
+  status: open
+  text: Ein Profil für diese Einwilligung fehlt. Werden später Codes aus consentscope, v3-ActReason oder
+    der MII-Liste in die Codeliste aufgenommen, braucht der Katalog dafür Systemschlüssel und Lizenzvermerke.

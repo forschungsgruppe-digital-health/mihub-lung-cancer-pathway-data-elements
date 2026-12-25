@@ -1,0 +1,231 @@
+id: mihub.lung.screening.noduleMalignancyProbability.v0.1
+uuid: 04511392-2c89-5c1b-8e16-e5de190e3295
+schema_version: '2.1'
+name: noduleMalignancyProbability
+label_de: Malignitätswahrscheinlichkeit des Rundherds
+definition_de: Geschätzte Wahrscheinlichkeit in Prozent, dass ein Lungenrundherd bösartig ist. Zum Wert
+  gehört immer das benutzte Rechenmodell, weil er sich nur mit dem Modell deuten lässt.
+phase: screening
+category: assessment
+datatype: Quantity
+cardinality: 0..*
+cardinality_context: per-event
+units:
+- '%'
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: Weder SNOMED CT noch LOINC, NCIt oder RadLex haben einen Code für die geschätzte Malignitätswahrscheinlichkeit
+    eines Lungenrundherds; daher ein lokaler Code. Auch für die Rechenmodelle gibt es keine Standardcodes;
+    vorgesehen sind die lokalen Codes mayo, herder und brock (auch PanCan- oder McWilliams-Modell genannt).
+    Nicht passend sind Codes für blutbasierte Risikotests bei Lungenherden, zum Beispiel LOINC 101445-5
+    „Solitary lung nod malignancy risk [Scale] Qualitative by Calculated.Nodify CDT“.
+  codings:
+  - system: local-no-standard-binding
+    code: malignitaetswahrscheinlichkeit-rundherd
+    display: Malignitätswahrscheinlichkeit des Rundherds
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
+  resource: Observation
+  path: Observation.code; Observation.valueQuantity (UCUM %); Observation.method; Observation.derivedFrom;
+    hasMember vom Rundherd
+  notes: Hauptziel, stabil (Bildgebung 2026.0.0), wenn der Wert beim Rundherdbefund bleibt. Das Modell
+    steht in method, die Eingangsgrößen sind über derivedFrom verknüpft.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/RiskAssessment
+  resource: RiskAssessment
+  path: RiskAssessment.prediction.probability[x] (probabilityDecimal); RiskAssessment.prediction.outcome;
+    RiskAssessment.method; RiskAssessment.basis; RiskAssessment.condition
+  notes: FHIR 4.0.1, ohne deutsches Profil. Passt inhaltlich am besten zu einer Wahrscheinlichkeit mit
+    Modell, lässt sich aber nicht über hasMember an den Rundherdbefund hängen.
+- standard: openehr-archetype
+  profile_or_url: openEHR-EHR-EVALUATION.health_risk.v1
+  resource: EVALUATION
+  path: at0002 Health risk; at0003 Risk assessment; at0022 Absolute risk; at0025 Assessment method; at0013/at0016
+    Risk factor(s)
+  notes: Veröffentlichter Archetyp für Risikoeinschätzungen; der Bezug zum einzelnen Rundherd fehlt.
+instruction_de: 'Je Rundherd und Modell ein Wert mit Modell, Datum und Zeitpunkt (vor oder nach PET-CT).
+  Modelle nach S3-Leitlinie: Mayo (ohne PET-CT), Herder (nach PET-CT) und Brock (auch bei mehreren Herden,
+  aus einer Früherkennungsgruppe entwickelt). In die Schätzung gehen Alter, Raucherstatus, frühere Krebserkrankung
+  sowie Größe, Lage und Bildmerkmale des Herds ein. Verbindlichkeit: Leitlinie. Bei zufällig entdeckten
+  Rundherden unter 3 cm soll die Wahrscheinlichkeit abgeschätzt werden (Empf. 6.29, Grad A); ein Rechenmodell
+  kann genutzt werden (Empf. 6.30, Grad 0). In der Früherkennung nennt die deutsche Lung-RADS-Fassung
+  den Wert als Entscheidungshilfe für eine PET-CT. Eine Rechtsnorm verlangt ihn nicht.'
+constraints_de: Wert von 0 bis 100. Das Modell ist Pflicht. Das Herder-Modell nur nach PET-CT verwenden.
+  Nicht gemeint ist das persönliche Lungenkrebsrisiko vor der Untersuchung.
+care_process:
+  trigger: Für einen Rundherd wird entschieden, ob Kontrolle, PET-CT oder Gewebesicherung sinnvoll ist
+  frequency:
+    patterns:
+    - per-event
+    notes: je Abschätzung, zum Beispiel vor und nach einer PET-CT
+  responsible_roles:
+  - radiologist
+  - pulmonologist
+  - first-reader
+  - second-reader
+  role_notes: Bei zufällig entdeckten Rundherden Radiologie oder Pneumologie, in der Früherkennung Erst-
+    und Zweitbefunder bei der gemeinsamen Beurteilung.
+  pathway_refs:
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_1snw1y2
+    label: Lungenrundherd bewerten
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_10riunt
+    label: Gemeinsame Beurteilung vornehmen (§5 Abs.3)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0gyncma
+    label: Gemeinsame Beurteilung vornehmen (§5 Abs.3)
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.29
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 136; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.30
+    recommendation_grade: '0'
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 136; Hintergrundtext S. 143, 144 und 146; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.38
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 139; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.41
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 140; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.42
+    recommendation_grade: B
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 140; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.43
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 141; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.9 mit Tab. 17, Kategorie 4A
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 78, 99 ff.; docs/screening/quellen.json#Q12
+  - source: drg-dgp-dgt-ldct-2024
+    section: Supplement, Tab. S1, Anm. 13
+    url: https://www.thieme-connect.de/media/roefo/202402/supmat/roefo-21782846_10-1055-a-2178-2846-s.pdf
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q16
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 35 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Befundung;
+      entspricht dem Rohkandidaten noduleMalignancyProbability
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 35)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Definition nach Freigabe gefasst und von der Lung-RADS-Kategorie 4A gelöst; Rechenmodell
+        ist Pflichtangabe
+    - date: '2026-12-25'
+      change: Fundstellen der S3-Leitlinie zu zufällig entdeckten Rundherden mit Grad und Evidenzlevel
+        ergänzt
+    - date: '2026-12-25'
+      change: Lokaler Code vereinheitlicht; Mappings gekürzt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 1 Code zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 3 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 2/2 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Fundstellen am Wortlaut geprüft; Definition, Datentyp, Einheit und Kardinalität entsprechen
+      der Vorlage
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: Der Wert sagt etwas über die Wahrscheinlichkeit einer Krebserkrankung aus. Einwilligung und Zugriff
+    sind zu regeln, auch die Frage, wie und durch wen der Wert mitgeteilt wird.
+- id: I2
+  type: clinical
+  status: open
+  text: Welches Rechenmodell soll in der Früherkennung gelten, und wird es bei jedem Herd oder nur bei
+    bestimmten Kategorien benutzt? Die S3-Leitlinie legt kein Modell fest; das Supplement zum Positionspapier
+    nennt Brock vor und Herder nach der PET-CT.
+- id: I3
+  type: modelling
+  status: open
+  text: Zu entscheiden ist, ob der Wert als Observation beim Rundherdbefund oder als RiskAssessment abgebildet
+    wird.
+- id: I4
+  type: terminology
+  status: open
+  text: Für die Wahrscheinlichkeit und die drei Rechenmodelle fehlen Standardcodes. Ein Antrag bei LOINC
+    oder SNOMED CT ist zu prüfen.
+- id: I5
+  type: source
+  status: open
+  text: Das ACR hat im November 2026 eine neue Lung-RADS-Fassung veröffentlicht. Das Element folgt der
+    Fassung 2022, auf der die deutsche Fassung beruht. Die Abweichungen der neuen Fassung sind noch nicht
+    am Original geprüft.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.screening.pulmonaryNoduleFinding.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.noduleSizeMeasurement.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.emphysemaSeverity.v0.1

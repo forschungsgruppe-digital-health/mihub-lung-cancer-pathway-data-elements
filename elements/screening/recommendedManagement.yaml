@@ -1,0 +1,374 @@
+id: mihub.lung.screening.recommendedManagement.v0.1
+uuid: 10deefb8-07e2-5da4-a6cd-4ecc7753d572
+schema_version: '2.1'
+name: recommendedManagement
+label_de: Empfehlung zum weiteren Vorgehen
+definition_de: Empfohlener nächster Schritt nach der Beurteilung der CT. Möglich sind eine reguläre oder
+  vorgezogene CT, eine PET-CT, der Vergleich mit Voraufnahmen, die Gewebesicherung, die Vorstellung in
+  der Fallkonferenz, in der Pneumologie oder in einem spezialisierten Zentrum oder das Ende der Kontrollen.
+phase: screening
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 0..1
+cardinality_context: per-event
+value_set:
+  binding_strength: example
+  concept_binding_strength: preferred
+  standard_binding_status: no-standard-found
+  notes: 'Die Werteliste nennt nur die Art des nächsten Schritts. Fünf Schritte haben einen SNOMED-CT-Code,
+    vier sind lokal, weil ein passendes Konzept fehlt. Zuordnung: 275981009 = reguläre Früherkennungs-CT
+    in der nächsten Runde; 16334891000119106 = vorgezogene Kontroll-CT der Früherkennung; 169069000 =
+    CT-Verlaufskontrolle bei zufällig entdecktem Rundherd; 1373815000 = PET-CT; 103696004 = Vorstellung
+    in Pneumologie oder spezialisierter Einrichtung. Das Element selbst wird mit 420227002 (Recommendation
+    to) bezeichnet, weil sich die Empfehlung an die Person und an Ärzt:innen richtet; enger wäre 427272008
+    (Recommendation to physician). Für den Freitext im Befundbericht dient LOINC 18783-1 „Radiology Study
+    recommendation (narrative)“. Prüfstand 2026-12-25: alle SNOMED- und LOINC-Codes an tx.fhir.de und
+    tx.fhir.org aktiv.'
+  codings:
+  - system: snomed-ct
+    code: '420227002'
+    display: Recommendation to
+    role: concept
+  - system: snomed-ct
+    code: '275981009'
+    display: Screening for malignant neoplasm of lung
+    role: value
+  - system: snomed-ct
+    code: '16334891000119106'
+    display: Low dose computed tomography of chest without contrast
+    role: value
+  - system: snomed-ct
+    code: '169069000'
+    display: CT of chest
+    role: value
+  - system: snomed-ct
+    code: '1373815000'
+    display: PET-CT using fluorodeoxyglucose (18-F)
+    role: value
+  - system: snomed-ct
+    code: '103696004'
+    display: Patient referral to specialist
+    role: value
+  - system: local-no-standard-binding
+    code: vergleich-voraufnahmen
+    display: Vergleich mit Voraufnahmen oder ergänzende Bildgebung
+    role: value
+  - system: local-no-standard-binding
+    code: gewebesicherung
+    display: Gewebesicherung (pathologische Klärung)
+    role: value
+  - system: local-no-standard-binding
+    code: fallkonferenz
+    display: Vorstellung in der Fallkonferenz
+    role: value
+  - system: local-no-standard-binding
+    code: keine-weitere-kontrolle
+    display: keine weitere Kontrolle oder Entlassung aus der Kontrolle
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-behandlungsempfehlung
+  resource: CarePlan
+  path: CarePlan.activity.detail.code (Example-Binding procedure-code); CarePlan.activity.detail.description;
+    CarePlan.activity.reference; CarePlan.supportingInfo (→ mii-pr-bildgebung-radiologischer-befund);
+    CarePlan.intent; CarePlan.status
+  notes: Hauptziel, stabil (Bildgebung 2026.0.0). Der Schritt steht in activity.detail.code, der Bezug
+    zum Befund in supportingInfo. Je activity nur detail oder reference verwenden.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-anforderung-bildgebung
+  resource: ServiceRequest
+  path: ServiceRequest.code.coding:loinc (REQUIRED http://loinc.org/vs/loinc-rsna-radiology-playbook);
+    ServiceRequest.category.coding:sct (Pattern 363679005 Imaging); ServiceRequest.reasonReference; ServiceRequest.occurrence[x]
+  notes: Stabil (Bildgebung 2026.0.0). Nur für empfohlene Bildgebung; für die CT der Früherkennung passt
+    LOINC 79086-5 „CT Chest for screening WO contrast“.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
+  resource: CarePlan
+  path: CarePlan.activity.detail.code; CarePlan.activity.detail.description
+  notes: Stabil (FHIR 4.0.1), nur wenn kein MII-Profil genutzt wird.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/HL7IDRRecommendation
+  resource: Extension auf DiagnosticReportEuImaging (extension:recommendation)
+  path: Extension.value[x] = Reference(CarePlan | ServiceRequest)
+  notes: Ballot-Fassung (HL7 Europe Imaging 1.0.0-ballot). Verbindet den Befundbericht mit der Empfehlung.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-radiology-uv-ips
+  resource: Observation
+  path: Observation.component.code (DCM 121075); Observation.component.value[x]
+  notes: Stabil (IPS 2.0.1). Empfehlung nur als Textbestandteil des Radiologiebefunds.
+- standard: dicom-sr
+  profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_DiagnosticImagingReportTemplates.html
+  resource: TID 2000 Basic Diagnostic Imaging Report
+  path: Abschnitt mit LOINC 18783-1 „Radiology Study recommendation (narrative)“ oder DCM 121074; Inhalt
+    TID 2002
+  notes: DICOM PS3.16. Empfehlung als Textabschnitt des Befundberichts.
+- standard: other
+  profile_or_url: https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/Lung-RADS/Lung-RADS-2022.pdf
+  resource: ACR Lung-RADS v2022, Spalte „Management“
+  path: Management-Spalte der Kategorientabelle; Note 13 und Note 15
+  notes: Die Tabelle ordnet jeder Kategorie ein Vorgehen zu. Sie dient als Vergleich für die Zuordnung
+    der Werteliste, nicht als Codesystem.
+- standard: openehr-archetype
+  profile_or_url: openEHR-EHR-EVALUATION.recommendation.v2
+  resource: EVALUATION
+  path: /data[at0001]/items[at0002] (Recommendation); items[at0003] (Rationale)
+  notes: Veröffentlichter Archetyp mit Empfehlung und Begründung.
+instruction_de: 'Den wichtigsten nächsten Schritt aus der Werteliste wählen; weitere Schritte und die
+  Begründung stehen im Befundbericht. Zeitangaben gehören in recommendedControlInterval. In der Früherkennung
+  passt der Schritt zum Ergebnis: unauffällig zur regulären CT, kontrollbedürftig zur vorgezogenen CT,
+  abklärungsbedürftig zu PET-CT, Gewebesicherung, Fallkonferenz oder Vorstellung. Bei zufällig entdeckten
+  Rundherden richtet er sich nach Größe, Wachstum und Malignitätswahrscheinlichkeit (S3 Empf. 6.32 bis
+  6.42). Die Überweisung selbst steht in clarificationReferral. Verbindlichkeit: Pflicht bei gemeinsamer
+  Beurteilung, weil die Richtlinie dort die Dokumentation der Empfehlung verlangt; sonst Leitlinie.'
+constraints_de: Höchstens ein Wert je beurteilter CT. Bei gemeinsamer Beurteilung darf das Element nicht
+  leer sein. Keine Zeitwerte und keine Lung-RADS-Kategorie eintragen.
+care_process:
+  trigger: Eine CT ist abschließend beurteilt
+  frequency:
+    patterns:
+    - per-imaging-event
+    notes: je abschließend beurteilter CT
+  responsible_roles:
+  - first-reader
+  - second-reader
+  - radiologist
+  role_notes: In der Früherkennung empfehlen Erst- und Zweitbefunder gemeinsam, bei unauffälligem Erstbefund
+    der Erstbefunder allein; bei zufällig entdeckten Rundherden die Radiologie.
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_10riunt
+    label: Gemeinsame Beurteilung vornehmen (§5 Abs.3)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0gyncma
+    label: Gemeinsame Beurteilung vornehmen (§5 Abs.3)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_07i9gmj
+    label: Empfehlung für (Zeitpunkt der) nächsten Untersuchung abgeben (§5 Abs.3)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0es6xoa
+    label: Klinische Abklärung einleiten
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_1flc187
+    label: CT-Verlaufskontrollen (3/6-12 bzw. 18-24 Monate) veranlassen
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_1hgoagp
+    label: Aus Kontrolle entlassen
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_07tpu7l
+    label: Pathologische Diagnosesicherung festlegen (EK 6.37)
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_0cqhior
+    label: Empfehlung Pneumologie / Zentrum ausstellen
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    section: § 44 S. 1
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 29; docs/screening/quellen.json#Q02
+  - source: qs-v-strahlendiagnostik-2026-04
+    section: § 13f
+    accessed: '2026-12-25'
+    locator: S. 15
+  - source: gba-trg-ldct-2025-06
+    section: zu § 42 Abs. 2 und 3, Stichwort Befundübermittlung
+    accessed: '2026-12-25'
+    locator: S. 21
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.9 mit Tab. 17
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 78, 99 ff.; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.12
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 79; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.32
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 137; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.33
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 137; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.34
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 138; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.35
+    recommendation_grade: '0'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 138; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.36
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 138; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.37
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 139; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.39
+    recommendation_grade: B
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 139; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.40
+    recommendation_grade: B
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 140; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.41
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 140; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.42
+    recommendation_grade: B
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 140; docs/screening/quellen.json#Q12
+  - source: drg-dgp-dgt-ldct-2024
+    section: Supplement, Tab. S1, Anm. 3
+    url: https://www.thieme-connect.de/media/roefo/202402/supmat/roefo-21782846_10-1055-a-2178-2846-s.pdf
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q16
+  - source: kbv-praxisinfo-ldct-2026-10
+    section: Abschnitte zur gemeinsamen Beurteilung und zur Dokumentation
+    accessed: '2026-12-25'
+    locator: S. 5 und 9; docs/screening/quellen.json#Q05
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 43 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Ergebnis
+      und Mitteilung; zusammengeführt aus den Rohkandidaten recommendedManagement und lungRads4aManagementPath
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 43)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Bezeichnung und Definition nach Freigabe gefasst, ohne Zeitwerte und Lung-RADS-Stufen; Kardinalität
+        von 1..1 auf 0..1 je Untersuchung geändert
+    - date: '2026-12-25'
+      change: Werteliste um die Schritte bei zufällig entdeckten Rundherden (S3-Leitlinie, Kap. 6.4) erweitert;
+        Rollen der Codes berichtigt
+    - date: '2026-12-25'
+      change: Fundstellen auf § 44 S. 1 der Richtlinie, QS-Vereinbarung und S3-Leitlinie präzisiert; übernommenen
+        ACR-Text ersetzt
+    - date: '2026-12-25'
+      change: Spezialisierung von recommendationsForPrimaryCare entfernt, wie in der Freigabe festgelegt
+    - date: '2026-12-25'
+      change: Gegenrichtung isPartOf zu structuredScreeningReport eingetragen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 6 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 8 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Fundstellen am Wortlaut geprüft; Definition, Datentyp und Kardinalität entsprechen der Vorlage
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Eine Zuordnung der Werteliste zu den Lung-RADS-Kategorien fehlt noch, auch für Kategorie 0. Zu
+    klären ist, welcher Schritt dort gilt: Vergleich mit Voraufnahmen, ergänzende Bildgebung oder kurzfristige
+    Wiederholung.'
+- id: I2
+  type: modelling
+  status: open
+  text: Das Element trägt genau einen Schritt. Werden oft mehrere Schritte zugleich empfohlen, zum Beispiel
+    PET-CT und Fallkonferenz, muss die Kardinalität neu entschieden werden.
+- id: I3
+  type: terminology
+  status: open
+  text: 'Zu bestätigen ist der Code des Elements: 420227002 (Recommendation to) oder 427272008 (Recommendation
+    to physician) wie bei recommendationsForPrimaryCare.'
+- id: I4
+  type: terminology
+  status: open
+  text: SNOMED CT unterscheidet nicht zwischen Kontroll-CT und regulärer CT der Früherkennung, und 169069000
+    CT of chest ist der Oberbegriff der Niedrigdosis-CT. Die drei CT-Schritte sind deshalb nur durch die
+    Erläuterung getrennt. Zu entscheiden ist, ob dafür eigene lokale Werte besser sind.
+- id: I5
+  type: scope
+  status: open
+  text: Die Wahl des Verfahrens zur Gewebesicherung und die direkte Operation (S3 Empf. 6.37 und 6.43)
+    sind nicht abgebildet. Sie gehören zur Diagnostik und sind dort zu ergänzen.
+- id: I6
+  type: source
+  status: open
+  text: Das ACR hat im November 2026 eine neue Lung-RADS-Fassung veröffentlicht. Das Element folgt der
+    Fassung 2022, auf der die deutsche Fassung beruht. Die Abweichungen der neuen Fassung sind noch nicht
+    am Original geprüft.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.screeningResultCategory.v0.1
+- relation: isPartOf
+  target: mihub.lung.screening.structuredScreeningReport.v0.1

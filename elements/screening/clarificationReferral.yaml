@@ -1,0 +1,240 @@
+id: mihub.lung.screening.clarificationReferral.v0.1
+uuid: a330cd50-b3f2-50e7-bf8b-5e0bcbeb147b
+schema_version: '2.1'
+name: clarificationReferral
+label_de: Überweisung zur Abklärung
+definition_de: Überweisung, mit der nach einem abklärungsbedürftigen Ergebnis der Früherkennung die weitere
+  Abklärung unverzüglich eingeleitet wird. Ziel ist in der Regel eine auf Lungenkrebs spezialisierte Einrichtung.
+phase: screening
+category: mitbetreuung
+datatype: Reference
+cardinality: 0..*
+cardinality_context: per-event
+reference_targets:
+- ServiceRequest
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '3457005'
+    display: Patient referral
+    role: concept
+  - system: snomed-ct
+    code: '103696004'
+    display: Patient referral to specialist
+    role: concept
+  - system: snomed-ct
+    code: '306273003'
+    display: Referral to chest physician
+    role: concept
+  - system: snomed-ct
+    code: '712875004'
+    display: Abnormal finding on screening procedure
+    role: reason
+  - system: loinc
+    code: 57133-1
+    display: Referral Note
+    role: document-class
+  - system: kdl
+    code: AU050102
+    role: document-class
+  notes: '3457005 wie in referralOrder; 103696004 für die Überweisung an eine spezialisierte Einrichtung,
+    306273003 bei pneumologischem Ziel. 712875004 steht nur als Grund (ServiceRequest.reasonCode) neben
+    dem Verweis auf screeningResultCategory. LOINC 57133-1 „Referral Note“ und KDL AU050102 bezeichnen
+    das Begleitdokument. Bewusst nicht gewählt: SNOMED CT 134403003 „Urgent referral“, weil unverzüglich
+    hier keine klinische Dringlichkeit meint. Stand der Codes: SNOMED CT International 20260701, LOINC
+    2.83.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-anforderung-bildgebung
+  resource: ServiceRequest
+  path: ServiceRequest.code; ServiceRequest.category; ServiceRequest.reasonReference; ServiceRequest.performer
+  notes: MII Bildgebung 2026.0.0, stabil. Nur passend, wenn die Abklärung selbst eine Bildgebung ist (z.
+    B. PET/CT), nicht für die Überweisung in eine Sprechstunde.
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_AW_Behandlung_im_Auftrag_Ueberweisung
+  resource: ServiceRequest
+  path: ServiceRequest.status; ServiceRequest.intent; ServiceRequest.orderDetail; ServiceRequest.code.text;
+    ServiceRequest.reasonCode.text; ServiceRequest.supportingInfo; ServiceRequest.performer; ServiceRequest.authoredOn
+  notes: kbv.ita.aws 1.2.0, stabil. Archiv- und Wechselschnittstelle, keine Übermittlung eines Auftrags;
+    die Art der Überweisung ist dort nur Text.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ServiceRequest
+  resource: ServiceRequest
+  path: ServiceRequest.code; ServiceRequest.reasonReference; ServiceRequest.reasonCode; ServiceRequest.performer;
+    ServiceRequest.authoredOn; ServiceRequest.intent
+  notes: FHIR R4 (4.0.1), stabil; führendes Ziel, passend zu referralOrder. reasonReference = screeningResultCategory,
+    performer = Zieleinrichtung (bei mehreren Vorschlägen mehrere Einträge), authoredOn = Datum der Veranlassung.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/us/core/StructureDefinition/us-core-servicerequest
+  resource: ServiceRequest
+  path: ServiceRequest.code; ServiceRequest.category; ServiceRequest.reasonCode; ServiceRequest.reasonReference
+  notes: hl7.fhir.us.core 9.0.0, stabil. Nur US-Muster, nachrangig.
+- standard: openehr-archetype
+  profile_or_url: openEHR-EHR-INSTRUCTION.service_request.v1
+  resource: INSTRUCTION
+  path: /activities[at0001]/description[at0009]/items[at0121] (Service name), items[at0062] (Reason for
+    request), items[at0040] (Service due)
+  notes: openEHR CKM, kein FHIR; laut Spiegel noch in Entwicklung.
+instruction_de: 'Nur bei abklärungsbedürftigem Ergebnis nach § 1 Abs. 5 LuKrFrühErkV anlegen. Merkmale:
+  Datum der Veranlassung, das zeigt, ob die Abklärung unverzüglich eingeleitet wurde, und die vorgeschlagenen
+  Einrichtungen. Verbindlichkeit: Das unverzügliche Einleiten der Abklärung ist Pflicht (KFE-RL § 42 Abs.
+  3 Nr. 2). Die Radiolog:in darf die nötigen Leistungen selbst veranlassen (BMV-Ä § 13 Abs. 4 S. 5). Die
+  spezialisierte Einrichtung als Ziel ist eine Empfehlung der Tragenden Gründe und der S3-Leitlinie. Der
+  versicherten Person sind mehrere Einrichtungen vorzuschlagen, weil ein Teil der Abklärung auch anderswo
+  möglich ist (Tragende Gründe).'
+constraints_de: Nicht für kontrollbedürftige Befunde und nicht für Nebenbefunde; dafür referralOrder mit
+  Verweis auf incidentalFinding. Die Fallkonferenz steht in screeningCaseConference.
+care_process:
+  trigger: Abklärungsbedürftiges Ergebnis der gemeinsamen Beurteilung
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - first-reader
+  role_notes: 'Zieleinrichtung ist in der Regel eine spezialisierte Einrichtung nach KFE-RL § 43 Abs.
+    4: ein zugelassenes Krankenhaus, das nach der Mindestmengenregelung Lungenkarzinome thoraxchirurgisch
+    behandeln darf.'
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0es6xoa
+    label: Klinische Abklärung einleiten
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Event_0nesy5q
+    label: Überweisung zur weiteren Behandlung wird nachgegangen
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    section: § 42 Abs. 3 Nr. 2
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 28; docs/screening/quellen.json#Q02
+  - source: lukrfrueherkv
+    section: § 1 Abs. 5
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: bmv-ae
+    section: § 13 Abs. 4 S. 5 (Radiolog:innen dürfen bei abklärungsbedürftigem Befund Leistungen veranlassen;
+      Fassung vom 01.11.2026)
+    accessed: '2026-12-25'
+    locator: S. 23; docs/screening/quellen.json#X01
+  - source: gba-kfe-rl
+    section: § 3
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 5; docs/screening/quellen.json#Q02
+  - source: gba-kfe-rl
+    section: § 43 Abs. 4
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 28–29; docs/screening/quellen.json#Q02
+  - source: qs-v-strahlendiagnostik-2026-04
+    section: § 13e Abs. 5
+    accessed: '2026-12-25'
+    locator: S. 15; docs/screening/quellen.json#Q07
+  - source: gba-trg-ldct-2025-06
+    section: zu § 42 Abs. 2 und 3
+    accessed: '2026-12-25'
+    locator: S. 21; docs/screening/quellen.json#Q03
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.11
+    recommendation_grade: EK
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    accessed: '2026-12-25'
+    locator: S. 79; docs/screening/quellen.json#Q12
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 46 der Quellenrecherche zur Lungenkrebsfrüherkennung; Herleitung und Quellen
+      im Dossier
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 46)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Auf abklärungsbedürftige Ergebnisse nach § 1 Abs. 5 LuKrFrühErkV begrenzt; Nebenbefunde
+        und Fallkonferenz herausgenommen
+    - date: '2026-12-25'
+      change: Datum der Veranlassung und vorgeschlagene Einrichtungen als Merkmale beschrieben; SNOMED
+        712875004 als Grund geführt
+    - date: '2026-12-25'
+      change: KFE-RL §§ 3 und 43 Abs. 4, LuKrFrühErkV § 1 Abs. 5 und QS-Vereinbarung ergänzt; Empfehlungsgrad
+        EK nach S3 Empf. 5.11 bestätigt
+    - date: '2026-12-25'
+      change: Regelung im Bundesmantelvertrag am Wortlaut geprüft und als Fundstelle ergänzt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quelle sowie Dublette und Abgrenzung geprüft, nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 6 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 5 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Alle 8 Fundstellen am Wortlaut geprüft; Pflicht gilt für das Einleiten, nicht für die Wahl
+      der Einrichtung
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Radiolog:innen mit Berechtigung für die Früherkennung dürfen bei einem abklärungsbedürftigen Befund
+    notwendige Leistungen selbst veranlassen (BMV-Ä § 13 Abs. 4 S. 5). Zu klären ist, ob sie in der Praxis
+    selbst überweisen oder ob die Hausarztpraxis das übernimmt.
+- id: I2
+  type: clinical
+  status: open
+  text: KFE-RL § 43 Abs. 4 und S3-Leitlinie (Tab. 15) beschreiben die spezialisierte Einrichtung mit unterschiedlichen
+    Kriterien. Welche gelten für die Auswahl der vorgeschlagenen Einrichtungen?
+- id: I3
+  type: terminology
+  status: open
+  text: Für die spezialisierte Einrichtung fehlt ein Code für den Organisationstyp; auch für die Überweisung
+    nach einem Früherkennungsbefund gibt es keinen eigenen Code.
+- id: I4
+  type: mapping
+  status: open
+  text: Ein deutsches FHIR-Profil für die elektronische Überweisung wurde nicht gefunden; die KBV-Schnittstelle
+    bildet nur die Archivsicht ab.
+- id: I5
+  type: privacy
+  status: open
+  text: Gesundheitsdaten der versicherten Person. Wer das Element lesen darf und auf welcher Grundlage
+    es über die befundende Praxis hinaus weitergegeben wird, ist festzulegen. Zu klären ist besonders,
+    welche Bilder und Berichte die Zieleinrichtung erhält.
+related_elements:
+- relation: specializes
+  target: mihub.lung.primarycare.referralOrder.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.screeningResultCategory.v0.1

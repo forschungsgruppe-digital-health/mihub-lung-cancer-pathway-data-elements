@@ -1,0 +1,213 @@
+id: mihub.lung.screening.patientInformationLeafletProvided.v0.1
+uuid: a765ce60-8d94-5047-a425-d02282cc9b11
+schema_version: '2.1'
+name: patientInformationLeafletProvided
+label_de: Aushändigung der Versicherteninformation
+definition_de: Zeitpunkt, zu dem die Person die Versicherteninformation des Gemeinsamen Bundesausschusses
+  zur Lungenkrebs-Früherkennung erhalten hat. Diese Information in Textform ergänzt das mündliche Gespräch
+  und weist auch auf das Strahlenrisiko hin.
+phase: screening
+category: dokument
+datatype: dateTime
+cardinality: 1..*
+cardinality_context: per-episode
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '699117005'
+    display: Provision of leaflet
+    role: concept
+  - system: snomed-ct
+    code: '699823003'
+    display: Provision of written information
+    role: concept
+  - system: kdl
+    code: AM160202
+    role: document-class
+  - system: kdl
+    code: AM160299
+    role: document-class
+  notes: Element-Code ist SNOMED CT 699117005 Provision of leaflet; 699823003 Provision of written information
+    ist breiter und nur Rückfallcode. KDL AM160202 klassifiziert das ausgehändigte Dokument, AM160299
+    ist die Ausweichklasse. Fassung und Form sind Merkmale ohne Standardcode, siehe Erfassungshinweis.
+    SNOMED-Codes geprüft an tx.fhir.org und tx.fhir.de, Stand 2026-12-25.
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.performed[x]; Procedure.code.coding:sct; Procedure.report
+  notes: de.medizininformatikinitiative.kerndatensatz.base#2026.0.1, stabil. Hauptziel für den Zeitpunkt
+    der Aushändigung; code 699117005 Provision of leaflet, das Dokument über report, das Informationsgespräch
+    über partOf.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
+  resource: DocumentReference
+  path: DocumentReference.type.coding:KDL; DocumentReference.content.attachment
+  notes: 'de.medizininformatikinitiative.kerndatensatz.dokument#2026.0.1, stabil. Beschreibt die ausgehändigte
+    Fassung: Klasse KDL AM160202, Fassungsdatum in content.attachment.creation, Titel in content.attachment.title.'
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKDokumentenMetadaten
+  resource: DocumentReference
+  path: DocumentReference.type.coding:KDL
+  notes: 'de.gematik.isik#6.0.0, stabil. Strenger als das MII-Profil: KDL-Klasse, Titel, Sprache und Formatcode
+    sind Pflicht.'
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_DocumentReference
+  resource: DocumentReference
+  path: DocumentReference.type.coding:xds
+  notes: kbv.basis#1.9.0, stabil (KBV-Basisprofil, kein MIO). Für das Praxissystem; IHE-Typcode PATI,
+    der KBV-Dokumenttyp ist noch offen.
+- standard: gematik-epa-fhir
+  profile_or_url: https://gematik.de/fhir/epa-mhd/StructureDefinition/epa-mhd-document-reference
+  resource: DocumentReference
+  path: DocumentReference.type.coding
+  notes: de.gematik.epa.mhd#1.1.3, stabil. Nur nötig, wenn das Dokument in die elektronische Patientenakte
+    eingestellt wird (Typ PATI, Klasse ADM).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.sent; Communication.payload.content[x]; Communication.medium
+  notes: 'hl7.fhir.r4.core#4.0.1. Alternative, vor allem bei Zustellung über ein Portal: sent = Zeitpunkt,
+    payload = Dokument, medium = gedruckt oder elektronisch.'
+- standard: ihe-xds
+  profile_or_url: http://ihe-d.de/CodeSystems/IHEXDStypeCode
+  resource: XDS DocumentEntry.typeCode / classCode
+  path: typeCode PATI; classCode ADM
+  notes: de.ihe-d.terminology#3.0.1, stabil. PATI steht für reine Informationsblätter; EINW passt nicht,
+    weil es unterschriebene Dokumente meint.
+- standard: openehr-archetype
+  profile_or_url: https://ckm.openehr.org/ckm/archetypes/1013.1.4513
+  resource: openEHR-EHR-CLUSTER.information_resource.v1
+  path: /items[at0002] (Name); /items[at0015] (Fassung); /items[at0014] (Veröffentlichung); /items[at0016]
+    (Medienart)
+  notes: openEHR CKM, Revision 1.0.1, veröffentlicht, nicht FHIR. Bildet Dokument, Fassung und Medienart
+    ab.
+instruction_de: 'Verbindlichkeit: Pflicht. Die Verordnung verlangt Informationen in Textform und darin
+  auch einen Hinweis auf das Strahlenrisiko (LuKrFrühErkV § 2 Abs. 1 S. 1 Nr. 4 und S. 2). Die Richtlinie
+  legt dafür die Versicherteninformation in Anlage I fest (KFE-RL § 40 S. 1). Die Ausgabe gehört zum Leistungsinhalt
+  der Erstberatung (EBM-GOP 01876).
+
+
+  Merkmale neben dem Zeitpunkt: Fassung mit Datum (derzeit Anlage I, Stand Dezember 2025), Form (gedruckt
+  oder elektronisch) und aushändigende Praxis. Eine Fassung in Leichter Sprache wird als eigene Fassung
+  angegeben; sie ist nicht Teil der Anlage I.'
+care_process:
+  trigger: im Informationsgespräch vor der ersten Untersuchung; erneut, wenn eine neue Fassung vorliegt
+  frequency:
+    patterns:
+    - once
+    - per-update
+  responsible_roles:
+  - reporting-physician
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0e82ewp
+    label: Aufklärungsgespräch (§2 Abs.1 Nr.4)
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 2 Abs. 1 S. 1 Nr. 4 und S. 2
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    section: § 40 S. 1; Anlage I
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 27 (§ 40) und 31 bis 41 (Anlage I); docs/screening/quellen.json#Q02
+  - source: gba-trg-ldct-2025-06
+    section: zu § 39 Nr. 2 und § 40
+    accessed: '2026-12-25'
+    locator: S. 18; docs/screening/quellen.json#Q03
+  - source: gba-trg-ldct-versicherteninfo-2025-12
+    section: Eckpunkte der Entscheidung (Ziel der Versicherteninformation); Würdigung der Stellungnahmen
+      (gesonderte Fassung in leichter Sprache)
+    accessed: '2026-12-25'
+    locator: S. 3 und 4
+  - source: ebm-eba-87-2026-03
+    section: GOP 01876
+    accessed: '2026-12-25'
+    locator: S. 4; docs/screening/quellen.json#Q06
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 15 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Information,
+      Entscheidung und Entwöhnung; entspricht dem Rohkandidaten patientInformationLeafletHandedOut
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 15)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Datentyp von Text auf dateTime (Zeitpunkt der Aushändigung) geändert, Typ auf Prozedur berichtigt
+    - date: '2026-12-25'
+      change: Lokale Formatcodes aus der Codeliste entfernt; Fassung und Form stehen als Merkmale im Erfassungshinweis
+    - date: '2026-12-25'
+      change: Fundstellen mit Seiten ergänzt, Pflichtnorm vorangestellt, Mapping-Hinweise gekürzt
+    - date: '2026-12-25'
+      change: Tragende Gründe vom 18.12.2025 als Fundstelle ergänzt; offener Punkt zur Quelle geschlossen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quellen und Zuschnitt in der Gegenprüfung nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 7 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 8 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 5 Fundstellen am Wortlaut geprüft; Definition, Datentyp und Kardinalität angepasst; 2 SNOMED-Codes
+      an zwei öffentlichen Servern bestätigt
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Genügt es, nur die Fassung in Leichter Sprache auszuhändigen? Der G-BA stellt sie gesondert bereit,
+    sie ist aber nicht Teil der Anlage I.
+- id: I2
+  type: clinical
+  status: open
+  text: Muss die Versicherteninformation vor jeder Runde oder nur bei einer neuen Fassung erneut ausgehändigt
+    werden? Die Normen sagen dazu nichts.
+- id: I3
+  type: terminology
+  status: open
+  text: Für Fassung und Form der Versicherteninformation gibt es keine standardisierte Werteliste. Formatfelder
+    in FHIR beschreiben nur das technische Dateiformat.
+- id: I4
+  type: mapping
+  status: open
+  text: Der passende KBV-Dokumenttyp und der IHE-Formatcode für ein PDF-Informationsblatt sind noch festzulegen.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.screening.screeningInformationConsultation.v0.1

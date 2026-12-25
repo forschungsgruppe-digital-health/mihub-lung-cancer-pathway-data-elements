@@ -1,0 +1,252 @@
+id: mihub.lung.screening.symptomAndLungCancerCareStatus.v0.1
+uuid: 53f7ca34-19de-5ebd-80ed-4d74f980ce58
+schema_version: '2.1'
+name: symptomAndLungCancerCareStatus
+label_de: Symptomfreiheit und kein laufender Behandlungskontext
+definition_de: 'Angabe, ob die Person keine Symptome von Lungenkrebs hat und nicht wegen Lungenkrebs behandelt
+  oder nachbehandelt wird. Die Angabe trennt die Früherkennung vom konventionellen Einstieg: Bei Symptomen,
+  konkretem Verdacht oder laufender Behandlung ist die kurative Versorgung zuständig.'
+phase: screening
+category: befund
+datatype: CodeableConcept
+cardinality: 1..1
+cardinality_context: per-event
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Die drei Werte sind als vollständige Liste gedacht und trennen Symptome oder Verdacht von laufender
+    Behandlung. Verbindlich (required) kann die Bindung erst mit einem veröffentlichten Codesystem werden.
+    Kein Standardcode deckt einen der drei Werte vollständig ab. Teilentsprechungen in SNOMED CT: 84387000
+    Asymptomatic (nur Symptomfreiheit) und 162573006 Malignant neoplasm of lung suspected (nur konkreter
+    Verdacht). Die laufende Behandlung lässt sich aus cancerDiagnosis und treatmentStatus ableiten. Stand:
+    SNOMED CT 20260701.'
+  codings:
+  - system: local-no-standard-binding
+    code: asymptomatic-no-lung-cancer-care
+    display: keine Symptome, keine Behandlung oder Nachbehandlung wegen Lungenkrebs
+    role: value
+  - system: local-no-standard-binding
+    code: symptoms-or-suspicion
+    display: Symptome oder konkreter Verdacht auf Lungenkrebs
+    role: value
+  - system: local-no-standard-binding
+    code: lung-cancer-treatment-or-aftercare
+    display: in Behandlung oder Nachbehandlung wegen Lungenkrebs
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-symptom/StructureDefinition/finding-observation
+  resource: Observation
+  path: Observation.value[x]
+  notes: MII-Modul Symptom 2027.0.0-ballot, noch nicht stabil. Hauptziel für den Status als Gesamtangabe;
+    der Fragecode bleibt lokal.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-symptom/StructureDefinition/finding-condition
+  resource: Condition
+  path: Condition.code
+  notes: MII-Modul Symptom 2027.0.0-ballot, noch nicht stabil. Nur für eine optionale Liste einzelner
+    Symptome.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
+  resource: Condition
+  path: Condition.verificationStatus
+  notes: MII-Basismodule 2026.0.1, stabil. Quelle, aus der sich Verdacht oder bekannte Lungenkrebsdiagnose
+    ableiten lassen.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKDiagnose
+  resource: Condition
+  path: Condition.verificationStatus
+  notes: de.gematik.isik 6.0.0, stabil. Entsprechung im Krankenhaus für Verdacht oder bekannte Diagnose.
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Condition_Diagnosis
+  resource: Condition
+  path: Condition.code.coding:ICD-10-GM.extension:Diagnosesicherheit; Condition.code.coding:snomed
+  notes: KBV-Basisprofile, geprüft in Version 1.7.0, kein MIO. Entsprechung in der Praxis; die Diagnosesicherheit
+    kennzeichnet einen Verdacht. Pfade in Version 1.9.0 sind noch zu bestätigen.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips
+  resource: Condition
+  path: Condition.code
+  notes: hl7.fhir.uv.ips 2.0.1, stabil. Internationales Muster für Diagnosen und Verdacht.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment
+  resource: Observation
+  path: Observation.value[x]
+  notes: hl7.fhir.us.core 9.0.0, stabil. Nur Vergleichsmuster aus den USA für eine Screening-Frage.
+- standard: openehr-archetype
+  profile_or_url: https://ckm.openehr.org/ckm/archetypes/1013.1.4432
+  resource: openEHR-EHR-OBSERVATION.symptom_sign_screening.v1
+  path: /data[at0001]/events[at0002]/data[at0003]/items[at0028] (Any symptoms or signs?); items[at0022]/items[at0005]
+    (Specific symptom/sign – Presence?)
+  notes: 'openEHR CKM, Revision 1.0.7, veröffentlicht. Beste Entsprechung: eine Gesamtfrage nach Symptomen
+    und je Symptom eine Angabe zum Vorliegen.'
+- standard: other
+  profile_or_url: https://nrdrsupport.acr.org/support/solutions/articles/11000041247
+  resource: ACR LCSR & IPN Data Dictionary
+  path: Item 138 (Anlass der Untersuchung, Symptome)
+  notes: Register des American College of Radiology, Datenwörterbuch 2026-05-28. Pflichtfrage nach Anzeichen
+    oder Symptomen von Lungenkrebs mit Ja oder Nein.
+instruction_de: 'Nach typischen Beschwerden wie neuem oder verändertem Husten, Bluthusten, Atemnot oder
+  Gewichtsverlust fragen und Vorgeschichte prüfen. Treffen Symptome und laufende Behandlung zugleich zu,
+  gilt die laufende Behandlung. Nur beim ersten Wert geht es mit der Früherkennung weiter; sonst beginnt
+  oder läuft die Abklärung oder Behandlung in der kurativen Versorgung. Vor der Untersuchung bestätigt
+  die Radiologie die Angabe. Verbindlichkeit: Die Abgrenzung ist gesetzlich vorgegeben. Eine eigene Pflicht
+  zur Dokumentation gibt es nicht.'
+constraints_de: Früherkennung ist nur bei Personen ohne Krankheitssymptome und ohne konkreten Krankheitsverdacht
+  zulässig. Einzelne Beschwerden beim konventionellen Einstieg stehen in presentingSymptom, die Diagnose
+  in cancerDiagnosis.
+care_process:
+  trigger: bei jeder Anspruchsprüfung und erneut vor der Indikationsstellung
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - reporting-physician
+  - first-reader
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - reporting-physician
+    usage_type: capture
+    sector: ambulant
+  - system: ris-pacs
+    actor_roles:
+    - first-reader
+    usage_type: validate
+    sector: ambulant
+    notes: erneute Frage vor der Untersuchung
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0ya2ob0
+    label: Zulässigkeitsvoraussetzungen prüfen (§2)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Gateway_1whuu15
+    label: Voraussetzungen erfüllt?
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0l9ecr6
+    label: Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2)
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 38 Abs. 3
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: strlschg
+    url: https://www.gesetze-im-internet.de/strlschg/__5.html
+    section: § 5 Abs. 16
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q09
+  - source: gba-trg-ldct-2025-06
+    section: zu § 38 Abs. 3
+    accessed: '2026-12-25'
+    locator: S. 16; docs/screening/quellen.json#Q03
+  - source: s3-lungenkarzinom-5.1
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    section: Empf. 16.7 (Übergang aus der Nachsorge)
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 498; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    section: Kap. 6.1.1, Tab. 18; Kap. 6.1.2 (typische Symptome, Hintergrundtext)
+    accessed: '2026-12-25'
+    locator: S. 110–111; docs/screening/quellen.json#Q12
+  - source: kvbb-musterbericht-ldct-2026-05
+    section: Feld
+    accessed: '2026-10-14'
+    locator: docs/screening/quellen.json#X05
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Anspruchsprüfung
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 10 der Quellenrecherche zur Früherkennung (Thema Anspruchsprüfung), aus
+      mehreren Einzelkandidaten zusammengeführt
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 10)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Überarbeitung nach der Freigabe: Werteliste neu gefasst: Symptome oder Verdacht und laufende
+        Behandlung sind getrennte Werte. Falsche Adresse zu § 5 Abs. 16 StrlSchG berichtigt, Doppelnennung
+        entfernt, Tragende Gründe und S3-Leitlinie Empf. 16.7 ergänzt.'
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette und Abgrenzung: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 2 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 9 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 4 von 4 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Richtlinie § 38 Abs. 3, Strahlenschutzgesetz § 5 Abs. 16, Tragende Gründe und S3-Leitlinie
+      Empf. 16.7 am Wortlaut geprüft; der Musterbericht wurde nicht erneut geprüft.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Zu klären ist, wie lange eine Person als in Nachbehandlung gilt. Die S3-Leitlinie empfiehlt nach
+    fünf Jahren Nachsorge die Teilnahme an der Früherkennung, die Richtlinie nennt kein Ende der Nachbehandlung.
+- id: I2
+  type: clinical
+  status: open
+  text: Zu entscheiden ist, ob eine Gesamtangabe genügt oder eine Liste typischer Symptome erfasst wird;
+    die Beispiele in der Anweisung stammen aus der S3-Leitlinie. Unspezifische Beschwerden ohne konkreten
+    Verdacht, etwa chronischer Husten bei Rauchenden, sind schwer einzuordnen.
+- id: I3
+  type: source
+  status: open
+  text: Der Musterbericht der Kassenärztlichen Vereinigung Brandenburg wurde im Dezember 2026 nicht erneut
+    am Wortlaut geprüft. Er dient nur als Beispiel für ein Formularfeld.
+- id: I4
+  type: terminology
+  status: open
+  text: Für die Werte fehlen Standardcodes. Festzulegen ist außerdem, wie ein Verdacht auf Lungenkrebs
+    mit ICD-10-GM verschlüsselt wird.
+- id: I5
+  type: mapping
+  status: open
+  text: Das MII-Modul Symptom liegt nur als Entwurf vor, ISiK hat kein Symptomprofil.
+- id: I6
+  type: privacy
+  status: open
+  text: Gesundheitsdaten nach Art. 9 DSGVO. Zu klären sind Rechtsgrundlage oder Einwilligung für jede
+    Weitergabe über den Bericht hinaus und wer die Angabe außerhalb der erhebenden Praxis sehen darf.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.primarycare.cancerDiagnosis.v0.1
+- relation: dependsOn
+  target: mihub.lung.primarycare.treatmentStatus.v0.1
+- relation: dependsOn
+  target: mihub.lung.followup.screeningProgramEnrolment.v0.1

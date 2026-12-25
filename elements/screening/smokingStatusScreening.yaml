@@ -1,0 +1,216 @@
+id: mihub.lung.screening.smokingStatusScreening.v0.1
+uuid: b3b40c22-d63c-5b2f-aaa1-b00ac6bf5008
+schema_version: '2.1'
+name: smokingStatusScreening
+label_de: Raucherstatus bei Anspruchsprüfung
+definition_de: 'Aktueller Status des Zigarettenrauchens zu dem Zeitpunkt, an dem die Praxis den Anspruch
+  auf die Früherkennung prüft: raucht, raucht gelegentlich, hat früher geraucht, hat nie geraucht oder
+  unbekannt.'
+phase: screening
+category: sozialanamnese
+datatype: CodeableConcept
+cardinality: 1..1
+cardinality_context: per-event
+value_set:
+  binding_strength: required
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Werteliste wie im Element smokingStatus der Nachsorge, aber ohne E-Zigarette (722499006 Electronic
+    cigarette user) und Passivrauch (43381005 Passive smoker): Beide sagen nichts über den Zigarettenkonsum.
+    Die E-Zigarette steht in otherTobaccoNicotineProductUse. Die SNOMED-Codes meinen Tabakrauchen allgemein;
+    dass hier nur Zigaretten zählen, regelt die Erfassungsanweisung. Zigarettenspezifisch gibt es 65568007
+    Cigarette smoker, 230059006 Occasional cigarette smoker und 281018007 Ex-cigarette smoker. Für ISiK
+    sind LOINC-Antwortcodes Pflicht: LA18976-3 „Current every day smoker“, LA18977-1 „Current some day
+    smoker“, LA15920-4 „Former smoker“, LA18978-9 „Never smoker“, LA18980-5 „Unknown if ever smoked“,
+    LA18979-7 „Smoker, current status unknown“. 77176002 schließt 428041000124106 begrifflich ein; bei
+    gelegentlichem Rauchen gilt nur 428041000124106. Für tägliches Rauchen gibt es in SNOMED CT zusätzlich
+    449868002 Smokes tobacco daily. Stand: SNOMED CT 20260701, LOINC 2.83.'
+  codings:
+  - system: loinc
+    code: 72166-2
+    display: Tobacco smoking status
+    role: concept
+  - system: snomed-ct
+    code: '266919005'
+    display: Never smoked tobacco
+    role: value
+  - system: snomed-ct
+    code: '8517006'
+    display: Ex-smoker
+    role: value
+  - system: snomed-ct
+    code: '77176002'
+    display: Smoker
+    role: value
+  - system: snomed-ct
+    code: '428041000124106'
+    display: Occasional tobacco smoker
+    role: value
+  - system: snomed-ct
+    code: '266927001'
+    display: Tobacco smoking consumption unknown
+    role: value
+standard_mappings:
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKRaucherStatus
+  resource: Observation
+  path: Observation.valueCodeableConcept
+  notes: de.gematik.isik 6.0.0, stabil. Nationales Hauptziel; der Statuswert ist verpflichtend an die
+    LOINC-Antwortcodes gebunden. Der Bezug auf Zigaretten ist im Profil nicht vorgesehen.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-kardio/StructureDefinition/mii-pr-kardio-observation-rauchen
+  resource: Observation
+  path: Observation.valueCodeableConcept
+  notes: MII-Modul Kardiologie 2027.0.0-ballot, noch nicht stabil. Baut auf dem ISiK-Profil auf und kann
+    Status, Packungsjahre, Zigaretten pro Tag und Rauchdauer in einer Observation führen.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-tobaccouse-uv-ips
+  resource: Observation
+  path: Observation.valueCodeableConcept
+  notes: hl7.fhir.uv.ips 2.0.1, stabil. Internationales Ziel mit SNOMED-Werten; die Werteliste des Elements
+    ist damit abgedeckt.
+- standard: openehr-archetype
+  profile_or_url: https://raw.githubusercontent.com/openEHR/CKM-mirror/master/local/archetypes/entry/evaluation/openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2.adl
+  resource: openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2
+  path: /data[at0001]/items[at0029]/items[at0052] (Status je Typ, Type at0095 = at0054 Cigarettes); gesamt
+    /data[at0001]/items[at0089]
+  notes: openEHR CKM, Revision 2.0.1, veröffentlicht. Führt den Status je Tabakart und kann den Zigarettenstatus
+    getrennt vom Tabakstatus abbilden.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/us/core/StructureDefinition/us-core-smokingstatus
+  resource: Observation
+  path: Observation.valueCodeableConcept
+  notes: hl7.fhir.us.core 9.0.0, stabil. Nur Vergleichsmuster aus den USA, kein Austauschziel.
+instruction_de: 'Bei jeder Anspruchsprüfung erfragen und mit Datum festhalten. Gemeint ist nur das Rauchen
+  von Zigaretten; andere Produkte gehören in otherTobaccoNicotineProductUse. Der Status entscheidet nicht
+  allein über den Anspruch. Er ordnet die Konsumabschnitte und einen Rauchstopp ein und zeigt, wem ein
+  Angebot zur Tabakentwöhnung hilft. Verbindlichkeit: mittelbar. Die Richtlinie nennt aktuell und früher
+  stark Rauchende als Zielgruppe, schreibt aber kein Statusfeld vor.'
+constraints_de: 'Der Status muss zu den Konsumabschnitten passen: Bei „hat früher geraucht“ sind alle
+  Abschnitte beendet, bei „hat nie geraucht“ gibt es keinen Abschnitt.'
+care_process:
+  trigger: bei jeder Anspruchsprüfung vor einer Untersuchungsrunde
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - reporting-physician
+  role_notes: Eine Selbstauskunft der versicherten Person wird im Gespräch bestätigt.
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - reporting-physician
+    usage_type: capture
+    sector: ambulant
+  - system: patientenportal
+    actor_roles:
+    - patient
+    usage_type: patient-entered
+    sector: haeuslich
+    notes: mögliche Selbstauskunft vor dem Termin
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0ya2ob0
+    label: Zulässigkeitsvoraussetzungen prüfen (§2)
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 37 Abs. 1 S. 1
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: gba-trg-ldct-2025-06
+    section: Abschn. 2.1; zu § 39 Nr. 1 S. 1 2. Halbs.
+    accessed: '2026-12-25'
+    locator: S. 3 und 17; docs/screening/quellen.json#Q03
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: Anlage I, Abschnitt zur Zielgruppe
+    accessed: '2026-12-25'
+    locator: S. 32; docs/screening/quellen.json#Q02
+iso13972_metadata:
+  type: social
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Raucheranamnese
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 2 der Quellenrecherche zur Früherkennung (Thema Raucheranamnese), aus mehreren
+      Einzelkandidaten zusammengeführt
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 2)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Überarbeitung nach der Freigabe: Werteliste an smokingStatus angeglichen, E-Zigarette und
+        Passivrauch ausgeschlossen. Fundstelle auf § 37 Abs. 1 S. 1 der Richtlinie berichtigt und Doppelnennung
+        entfernt. Definition auf Zigaretten begrenzt.'
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette und Abgrenzung: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 17 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 5 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 4 von 4 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Richtlinie § 37 Abs. 1 S. 1, Anlage I und Tragende Gründe am Wortlaut geprüft; Definition,
+      Werteliste und Kardinalität entsprechen der Freigabe.
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Zu entscheiden ist, ob der Status bei der Anspruchsprüfung eigens gespeichert oder aus den Konsumabschnitten
+    und Unterbrechungen abgeleitet wird.
+- id: I2
+  type: clinical
+  status: open
+  text: Zu klären ist, ob der Status das Angebot zur Tabakentwöhnung auslöst, etwa bei jeder aktuell rauchenden
+    Person.
+- id: I3
+  type: mapping
+  status: open
+  text: ISiK verlangt LOINC-Antwortcodes und unterscheidet täglich und gelegentlich, die Werteliste des
+    Katalogs nutzt SNOMED CT. Für den Austausch ist eine Zuordnungstabelle nötig; für „unbekannt“ ist
+    die Entsprechung nur ungefähr.
+- id: I4
+  type: terminology
+  status: open
+  text: Alle Codes meinen Tabakrauchen allgemein. Zu entscheiden ist, ob der Bezug auf Zigaretten zusätzlich
+    mit den zigarettenspezifischen SNOMED-Codes dokumentiert wird.
+- id: I5
+  type: privacy
+  status: open
+  text: Gesundheitsdaten nach Art. 9 DSGVO. Zu klären sind Rechtsgrundlage oder Einwilligung für jede
+    Weitergabe über den Bericht hinaus und wer die Angabe außerhalb der erhebenden Praxis sehen darf.
+related_elements:
+- relation: specializes
+  target: mihub.lung.followup.smokingStatus.v0.2

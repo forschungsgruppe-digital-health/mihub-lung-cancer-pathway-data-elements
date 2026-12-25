@@ -1,0 +1,233 @@
+id: mihub.lung.screening.screeningReadingEvent.v0.1
+uuid: 894cfa46-06ed-58ca-a116-8f1e529ef777
+schema_version: '2.1'
+name: screeningReadingEvent
+label_de: Befundungsvorgang
+definition_de: Verweis auf einen Befundungsschritt zu einer Niedrigdosis-CT der Früherkennung, entweder
+  die Erstbefundung oder die davon unabhängige Zweitbefundung. Eine Zweitbefundung ist nur vorgeschrieben,
+  wenn der Erstbefund kontroll- oder abklärungsbedürftig ist.
+phase: screening
+category: prozedur
+datatype: Reference
+cardinality: 0..*
+cardinality_context: per-event
+reference_targets:
+- Procedure
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'SNOMED CT 28191001 ist im MII-Profil als Code der Befundungsprozedur festgelegt und wird deshalb
+    übernommen; DICOM DCM 110005 ist der entsprechende Arbeitsschritt in Radiologiesystemen. Für die Rollen
+    Erst- und Zweitbefunder:in gibt es keinen Standardcode; vorgesehen sind die lokalen Codes erstbefunder
+    und zweitbefunder in Procedure.performer.function. Nicht in der Codeliste, weil sie Kategorie, Methode
+    oder Fachgebiet bezeichnen: SNOMED CT 363679005 Imaging, 133883001 Computer assisted image analysis,
+    66862007 Radiologist, RadLex RID45702 computer-aided detection. Stand der Terminologien: SNOMED CT
+    International 20260701, DICOM 2025.3, RadLex 4.2.'
+  codings:
+  - system: snomed-ct
+    code: '28191001'
+    display: Consultation and report by radiologist
+    role: concept
+  - system: dicom-dcm
+    code: '110005'
+    display: Interpretation
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-befundungsprozedur
+  resource: Procedure
+  path: Procedure.performed[x]; Procedure.performer; Procedure.usedReference
+  notes: Bildgebung 2026.0.0, stabil. Eine Procedure je Befundungsschritt mit Zeitpunkt, befundender Person,
+    Rolle (performer.function) und Software (usedReference); partOf zeigt auf die LDCT, report auf den
+    Befund. Für die Reihenfolge ohne und mit Software gibt es kein Feld.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-befundungsprozedur
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: Bildgebung 2027.0.0-ballot.1, Entwurf. Wie 2026.0.0, aber mit fest vorgegebener SNOMED-CT-Version.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-geraet
+  resource: Device
+  path: Device.version.value
+  notes: Bildgebung 2026.0.0, stabil. Software mit Hersteller und Version. Dieselbe Geräteinstanz nutzt
+    cadAnalysisReport, damit nichts doppelt erfasst wird.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: ISiK 6.0.0, stabil. Nur bei Befundung im Krankenhaus; ohne Rolle und Softwarebezug.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.performer.function
+  notes: FHIR R4, stabil. Feld für die Befundungsrolle; die Standard-Wertelisten enthalten keine Codes
+    für Erst- und Zweitbefundung.
+instruction_de: 'Pflicht: Jede Niedrigdosis-CT wird erstbefundet; ist der Erstbefund kontroll- oder abklärungsbedürftig,
+  folgt eine unabhängige Zweitbefundung (LuKrFrühErkV § 5 Abs. 1 und 2; KFE-RL § 42 Abs. 1). Beide Befundungen
+  sind zu dokumentieren (KFE-RL § 44 S. 1; QS-Vereinbarung § 13f). Eine Zweitbefundung aus anderem Anlass
+  ist freiwillig und nur in der S3-Leitlinie empfohlen. Merkmale je Befundungsschritt: Rolle (Erst- oder
+  Zweitbefundung), Reihenfolge (erst ohne, dann mit Software), Zeitpunkt, befundende Person nur als Verweis
+  und die verwendete Software als Geräteverweis. Zeitpunkt und Softwareversion schreibt keine Norm ausdrücklich
+  vor. Die Zweitbefundung erfolgt ohne Kenntnis des Erstbefunds und räumlich getrennt. Das Ergebnis steht
+  in readerAssessmentCategory, die gemeinsame Beurteilung in screeningResultCategory. Die Einträge belegen
+  auch die Mindestzahlen befundeter Untersuchungen nach LuKrFrühErkV § 6 (Erstbefundung 100 im ersten
+  Jahr und 200 in jedem weiteren, Zweitbefundung 200 und 400).'
+constraints_de: Je Niedrigdosis-CT genau eine Erstbefundung und höchstens eine Zweitbefundung. Erst- und
+  Zweitbefundung dürfen nicht durch dieselbe Person erfolgen.
+care_process:
+  trigger: Befundung der Aufnahmen nach der Niedrigdosis-CT; Zweitbefundung nach kontroll- oder abklärungsbedürftigem
+    Erstbefund
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - first-reader
+  - second-reader
+  role_notes: Die Zweitbefundung ist nur in Einrichtungen möglich, die auf Lungenkrebs spezialisiert sind
+    (LuKrFrühErkV § 6 Abs. 2; KFE-RL § 43 Abs. 3 und 4).
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1tdikdp
+    label: Erstbefundung ohne CAD-Software (§5 Abs.1) durchführen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1mvivag
+    label: Erstbefundung mit CAD-Software (§5 Abs.1) durchführen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1ww2vbt
+    label: Zweitbefundung ohne CAD (§5 Abs.2) durchführen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0mx6d87
+    label: Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 5 Abs. 1 und 2 (Erst- und Zweitbefundung, erst ohne, dann mit Software)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    section: § 42 Abs. 1 S. 1–2 (Erst- und Zweitbefundung)
+    accessed: '2026-12-25'
+    locator: S. 27; docs/screening/quellen.json#Q02
+  - source: gba-kfe-rl
+    section: § 44 S. 1 (Dokumentation beider Befundungen)
+    accessed: '2026-12-25'
+    locator: S. 29; docs/screening/quellen.json#Q02
+  - source: qs-v-strahlendiagnostik-2026-04
+    section: § 13f (Dokumentation von Erst- und Zweitbefund)
+    accessed: '2026-12-25'
+    locator: S. 15; docs/screening/quellen.json#Q07
+  - source: strlschg
+    section: § 85 Abs. 1 S. 2 Nr. 4 (erhobener Befund)
+    url: https://www.gesetze-im-internet.de/strlschg/__85.html
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q09
+  - source: lukrfrueherkv
+    section: § 6 Abs. 1 S. 2 und Abs. 2 S. 2 (Mindestzahlen befundeter Untersuchungen)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-trg-ldct-2025-06
+    section: zu § 42 Abs. 1 S. 2 (Unabhängigkeit der Zweitbefundung)
+    accessed: '2026-12-25'
+    locator: S. 19; docs/screening/quellen.json#Q03
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.8 (Befundungsregeln, Zweitbefundung bei Bedarf, gleiche Software)
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 78; docs/screening/quellen.json#Q12
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Befundung
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 30 der Quellenrecherche zur Früherkennung (Gruppe Befundung)
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 30)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Definition auf den Befundungsschritt beschränkt, Bedingung der Zweitbefundung ergänzt; Verweisziel
+        Procedure, Kardinalität 0..* je Untersuchung
+    - date: '2026-12-25'
+      change: Rolle, Reihenfolge ohne und mit Software, Zeitpunkt, Person und Software als Merkmale beschrieben;
+        Codes für Kategorie, Methode und Fachgebiet in die Hinweise verschoben
+    - date: '2026-12-25'
+      change: Fundstellen aus Verordnung, Richtlinie, QS-Vereinbarung, Strahlenschutzgesetz und Tragenden
+        Gründen ergänzt
+    - date: '2026-12-25'
+      change: Hinweis zur Rolle der Zweitbefundung in eigenen Worten gefasst
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 6 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 5 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Fundstellen einschließlich S3-Empfehlung 5.8 am Wortlaut bestätigt; Zeitpunkt und Softwareversion
+      sind nicht ausdrücklich vorgeschrieben.
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: Das Element verbindet Befunddaten einer Person mit der befundenden Ärzt:in. Einwilligung in den
+    Datenaustausch mit der Zweitbefundung und Zugriffsrechte sind zu regeln; die befundende Person wird
+    nur als Verweis geführt.
+- id: I2
+  type: clinical
+  status: open
+  text: Sollen die Zeitpunkte der Befundung ohne und mit Software sowie die Softwareversion erfasst werden?
+    Vorgeschrieben ist nur die Reihenfolge.
+- id: I3
+  type: clinical
+  status: open
+  text: Wie wird eine Zweitbefundung auf Wunsch der Erstbefunder:in von der vorgeschriebenen unterschieden?
+    Die S3-Leitlinie empfiehlt sie bei Bedarf, die Verordnung kennt sie nicht.
+- id: I4
+  type: clinical
+  status: open
+  text: Wer bespricht einen abklärungsbedürftigen Befund mit der untersuchten Person? Die Zuständigkeit
+    ist zwischen den beteiligten Ärzt:innen zu klären.
+- id: I5
+  type: terminology
+  status: open
+  text: SNOMED CT 28191001 ordnet die Befundung als Konsil ein. Der Code wird wegen des MII-Profils beibehalten;
+    die fachliche Eignung ist zu bestätigen.
+- id: I6
+  type: terminology
+  status: open
+  text: Für die Rollen Erst- und Zweitbefunder:in fehlen Standardcodes; lokale Codes sind festzulegen
+    und zu veröffentlichen.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.ldctExamination.v0.1

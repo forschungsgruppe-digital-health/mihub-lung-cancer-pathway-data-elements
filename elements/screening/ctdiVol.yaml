@@ -1,0 +1,184 @@
+id: mihub.lung.screening.ctdiVol.v0.1
+uuid: d1b04231-6f35-5fbe-9d81-7de6f802cb09
+schema_version: '2.1'
+name: ctdiVol
+label_de: CT-Dosisindex (CTDIvol)
+definition_de: Volumen-CT-Dosisindex (CTDIvol) der Spiralaufnahme einer Niedrigdosis-CT zur Früherkennung
+  in Milligray. Er darf 1,3 mGy nicht übersteigen; ein höherer Wert ist nur zulässig, wenn die Körperstatur
+  der untersuchten Person es im Einzelfall erfordert (LuKrFrühErkV § 1 Abs. 1). Der Wert der Übersichtsaufnahme
+  zählt nicht mit.
+phase: screening
+category: messwert
+datatype: Quantity
+cardinality: 0..*
+units:
+- mGy
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Code des Messwerts ist DICOM DCM 113830; RadLex RID12357 und NCIt C101138 bezeichnen dieselbe
+    Größe. LOINC und SNOMED CT haben keinen eigenen Code dafür. Einheit nach UCUM: mGy. Nicht in der Codeliste,
+    weil sie die Aufnahmeart bezeichnen: SNOMED CT 116152004 Spiral computed tomography scan und DCM 113805
+    Constant Angle Acquisition (Übersichtsaufnahme). Stand der Terminologien: DICOM 2025.3, RadLex 4.2,
+    NCIt 25.6.'
+  codings:
+  - system: dicom-dcm
+    code: '113830'
+    display: Mean CTDIvol
+    role: concept
+  - system: radlex
+    code: RID12357
+    display: volume CT dose index
+    role: concept
+  - system: ncit
+    code: C101138
+    display: Computed Tomography Dose Index Volume
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-ex-bildgebung-modalitaet-ct
+  resource: ImagingStudy
+  path: ImagingStudy.series.extension:modalitaetCT.extension:CTDIvol
+  notes: 'Bildgebung 2026.0.0, stabil; im Ballot 2027.0.0-ballot.1 unverändert. Direkte Abbildung des
+    Werts in mGy. Er hängt an der Serie: Spiralserie wählen, Übersichtsaufnahme ausschließen. Überschreitung
+    und Grund fehlen im Profil.'
+- standard: dicom-sr
+  profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_TID_10013.html
+  path: TID 10011 > TID 10013 CT Irradiation Event Data > 113819 CT Acquisition > 113829 CT Dose > 113830
+    Mean CTDIvol
+  notes: DICOM PS3.16, nicht FHIR. Der Dosisbericht des CT-Geräts (RDSR) ist die Primärquelle, mit einer
+    Angabe je Bestrahlungsereignis. Maßgeblich ist das Ereignis der Spiralaufnahme; für Übersichtsaufnahmen
+    kann die Dosisangabe fehlen.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/radiation-dose-summary/StructureDefinition/radiation-dose-summary
+  resource: Observation
+  path: Observation.component
+  notes: Radiation Dose Summary 1.0.0, stabil, international. Dosiszusammenfassung je Untersuchung, Code
+    LOINC 73569-6 (Radiation exposure and protection information [Description] Document Diagnostic imaging).
+    Der CTDIvol ist nur als zusätzliche Komponente möglich.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/ObservationRadiationDoseEuImaging
+  resource: Observation
+  path: Observation.component
+  notes: EU Imaging 1.0.0-ballot, Entwurf. CTDIvol nur als freie Komponente; nur Ausblick.
+instruction_de: Pflicht ist die Einhaltung des Grenzwerts (LuKrFrühErkV § 1 Abs. 1 S. 1); die Exposition
+  der untersuchten Person ist aufzuzeichnen (StrlSchG § 85 Abs. 1 S. 2 Nr. 3 Buchst. a). Einzutragen ist
+  der Wert der Spiralaufnahme aus dem Dosisbericht des CT-Geräts, nicht der Wert der Übersichtsaufnahme
+  und nicht die Summe. Merkmale des Werts sind die Überschreitung von 1,3 mGy (ja oder nein) und bei Überschreitung
+  der Grund, etwa die Körperstatur. Für die Übersichtsaufnahme begrenzt die Anlage der Verordnung den
+  CTDIvol auf höchstens ein Fünftel des für die Spiralaufnahme vorgesehenen Werts.
+constraints_de: Ein Wert je Niedrigdosis-CT. Einheit mGy.
+care_process:
+  trigger: Abschluss der Spiralaufnahme, Übernahme aus dem Dosisbericht des CT-Geräts
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - first-reader
+  - radiation-protection-responsible
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_12qrin2
+    label: Niedrigdosis-CT durchführen (§4, §5)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_14vmlwn
+    label: Qualitätsdaten erheben und dokumentieren (§7)
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 1 Abs. 1 S. 1 Nr. 1 und 2, S. 2 (Grenzwert, Ausnahme Körperstatur, Übersichtsaufnahme)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: lukrfrueherkv
+    section: § 4 Abs. 1 mit Anlage (CTDIvol der Übersichtsaufnahme, Verantwortung für die Einhaltung)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: strlschg
+    section: § 85 Abs. 1 S. 2 Nr. 3 Buchst. a (Angaben zur Exposition)
+    url: https://www.gesetze-im-internet.de/strlschg/__85.html
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q09
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Strahlenexposition
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 28 der Quellenrecherche zur Früherkennung (Gruppe LDCT)
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 28)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Kardinalität auf 0..* geändert; Ausnahme Körperstatur in die Definition aufgenommen, Überschreitung
+        und Grund als Merkmale beschrieben
+    - date: '2026-12-25'
+      change: Codes für die Aufnahmeart (116152004, DCM 113805) aus der Codeliste in die Hinweise verschoben
+    - date: '2026-12-25'
+      change: Fundstellen präzisiert; nicht prüfbare ACR-Fundstelle gestrichen
+    - date: '2026-12-25'
+      change: Rolle radiologist durch first-reader ersetzt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 5 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 5 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Grenzwert, Ausnahme und Aufzeichnungspflicht am Wortlaut von Verordnung und Strahlenschutzgesetz
+      bestätigt; Kardinalität korrigiert.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Soll der CTDIvol je Untersuchung automatisch aus dem Dosisbericht des CT-Geräts übernommen werden?
+    Zu klären ist, wie die Spiralserie sicher zugeordnet wird.
+- id: I2
+  type: clinical
+  status: open
+  text: Gibt es für die Niedrigdosis-CT zur Früherkennung einen diagnostischen Referenzwert? Dann wären
+    dessen Überschreitung und die Gründe aufzuzeichnen (StrlSchG § 85 Abs. 1a).
+- id: I3
+  type: clinical
+  status: open
+  text: Soll auch der CTDIvol der Übersichtsaufnahme geführt werden, um die Vorgabe der Anlage zu prüfen?
+    Im Dosisbericht des CT-Geräts kann dieser Wert fehlen.
+- id: I4
+  type: modelling
+  status: open
+  text: Überschreitung und Grund haben weder ein Profilfeld noch einen Standardcode. Zu entscheiden ist,
+    ob sie eigene Elemente werden.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.screening.ldctExamination.v0.1

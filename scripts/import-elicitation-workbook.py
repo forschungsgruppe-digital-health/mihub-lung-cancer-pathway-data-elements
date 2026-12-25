@@ -138,7 +138,7 @@ def to_element(er: dict, flow_rows: list[dict], code_rows: list[dict], today: st
     doc: dict = {
         "id": f"mihub.lung.{phase}.{name}.v0.1",
         "uuid": str(uuid.uuid4()),
-        "schema_version": M.SCHEMA_VERSION,
+        "schema_version": "2.1",
         "name": name,
         "label_de": er.get("label_de", ""),
         "definition_de": er.get("definition_de", ""),

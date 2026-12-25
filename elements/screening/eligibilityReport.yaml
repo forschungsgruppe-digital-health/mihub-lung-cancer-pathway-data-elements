@@ -1,0 +1,278 @@
+id: mihub.lung.screening.eligibilityReport.v0.1
+uuid: 8307be44-21cd-5281-a685-6f3ea4a5ec0e
+schema_version: '2.1'
+name: eligibilityReport
+label_de: Bericht der zuweisenden Praxis
+definition_de: Ärztlicher Bericht, aus dem der Zigarettenkonsum, das medizinische Eignungsprofil und die
+  dafür wichtige Anamnese der Person hervorgehen. Ohne diesen Bericht ist die Früherkennungsuntersuchung
+  nicht zulässig.
+phase: screening
+category: dokument
+datatype: Reference
+cardinality: 1..*
+cardinality_context: per-episode
+reference_targets:
+- DocumentReference
+- Composition
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  notes: 'Die Codes bezeichnen die Dokumentenart; keiner trifft den Bericht genau. KDL AD010101 passt
+    zur IHE-Dokumentenart Arztbericht (Typcode BERI, Klassencode BRI). KDL AD020204 ist für Ergebnisse
+    von Früherkennungsuntersuchungen gedacht und trifft nur den Bezug zum Programm. LOINC 75492-9 „Risk
+    Assessment and Screening Note“ ist die internationale Entsprechung. Stand: KDL 2025, LOINC 2.83.'
+  codings:
+  - system: kdl
+    code: AD010101
+    role: document-class
+  - system: kdl
+    code: AD020204
+    role: document-class
+  - system: loinc
+    code: 75492-9
+    display: Risk Assessment and Screening Note
+    role: document-class
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
+  resource: DocumentReference
+  path: DocumentReference.type; DocumentReference.category; DocumentReference.date; DocumentReference.author;
+    DocumentReference.content.attachment
+  notes: 'MII-Modul Dokument 2026.0.1, stabil. Führt den Bericht als Dokument. Passende Kombination: KDL
+    AD010101 mit Typcode BERI und Klassencode BRI.'
+- standard: gematik-epa-fhir
+  profile_or_url: https://gematik.de/fhir/epa-mhd/StructureDefinition/epa-mhd-document-reference
+  resource: DocumentReference (ePA MHD)
+  path: DocumentReference.category.coding (BRI); DocumentReference.type.coding (BERI); DocumentReference.context.event.coding
+    (KDL); DocumentReference.content.attachment.url; DocumentReference.context.facilityType
+  notes: de.gematik.epa.mhd 1.1.3, stabil. Nur für die freiwillige elektronische Bereitstellung über die
+    ePA; der KDL-Code steht dort unter context.event.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKDokumentenMetadaten
+  resource: DocumentReference
+  path: DocumentReference.type; DocumentReference.category; DocumentReference.content.attachment
+  notes: de.gematik.isik 6.0.0, stabil. Für den Dokumentenaustausch im Krankenhaus gedacht, für den Bericht
+    einer Praxis nur bedingt passend.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKBerichtSubSysteme
+  resource: Composition
+  path: Composition.type; Composition.author; Composition.date; Composition.section
+  notes: de.gematik.isik 6.0.0, stabil. Nur Strukturvorbild für eine gegliederte Fassung mit Abschnitten
+    zu Zigarettenkonsum, Eignungsprofil, Anamnese und Bestätigung der Information.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKFormularDaten
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.item; QuestionnaireResponse.authored; QuestionnaireResponse.author
+  notes: de.gematik.isik 6.0.0, stabil. Nur denkbar, wenn der Bericht als Formular erfasst wird; ein passender
+    Fragebogen fehlt.
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_DocumentReference
+  resource: DocumentReference
+  path: DocumentReference.type.coding:xds (BERI); DocumentReference.category.coding:xds (BRI); DocumentReference.content:anhang.attachment
+    (data, contentType, title)
+  notes: KBV-Basisprofile 1.9.0, stabil, kein MIO. Für das Praxisverwaltungssystem der berichtenden Praxis;
+    die Dokumentenart wird über die IHE-Codes angegeben.
+- standard: ihe-xds
+  profile_or_url: http://ihe-d.de/ValueSets/IHEXDStypeCode
+  resource: XDS DocumentEntry (FHIR-Pendant DocumentReference über MHD)
+  path: DocumentEntry.classCode = BRI; DocumentEntry.typeCode = BERI; DocumentEntry.eventCodeList = KDL
+    AD010101
+  notes: IHE-D-Terminologie 3.0.1. Metadaten für den Austausch über IHE XDS; eine genauere Zuordnung für
+    diesen Bericht gibt es nicht.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Composition
+  resource: Composition
+  path: Composition.type; Composition.date; Composition.author; Composition.section.entry
+  notes: hl7.fhir.r4.core 4.0.1. Grundlage für eine eigene gegliederte Fassung mit Verweisen auf die einzelnen
+    Angaben.
+instruction_de: 'Die Form ist frei. Pflichtbestandteile: Zigarettenkonsum (anrechenbare Rauchdauer und
+  Packungsjahre), medizinisches Eignungsprofil mit der dafür relevanten Anamnese und die Bestätigung,
+  dass die Person informiert wurde. Zusammen mit dem Bericht gibt die Ärzt:in eine Selbsterklärung zur
+  eigenen Qualifikation ab. Weitere Merkmale: Berichtsdatum, ausstellende Person und Weg der Bereitstellung
+  (Papier oder, soweit zulässig, elektronisch, etwa über die ePA). Die versicherte Person erhält den Bericht
+  und legt ihn in der Radiologie vor. Verbindlichkeit: Pflicht nach Verordnung und Richtlinie. Die Gebührenordnung
+  regelt nur die Abrechnung.'
+constraints_de: Der Bericht stammt von einer Person, die die Anforderungen nach § 6 Abs. 3 der Verordnung
+  erfüllt. Er ersetzt weder die Überweisung (ldctReferral) noch die Zulässigkeitsprüfung und Indikationsstellung
+  in der Radiologie. Je Teilnahme liegt mindestens ein Bericht vor; ob jede Runde einen neuen Bericht
+  braucht, regelt keine Norm.
+care_process:
+  trigger: nach Anamnese und Informationsgespräch, wenn die Voraussetzungen erfüllt sind
+  frequency:
+    patterns:
+    - per-event
+    notes: mindestens einmal je Teilnahme; Wiederholung je Runde ist nicht geregelt
+  responsible_roles:
+  - reporting-physician
+  - first-reader
+  role_notes: Die berichterstellende Ärzt:in erstellt den Bericht; die Erstbefunder:in berücksichtigt
+    ihn bei Zulässigkeitsprüfung und Indikation.
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - reporting-physician
+    usage_type: capture
+    sector: ambulant
+  - system: pvs
+    actor_roles:
+    - reporting-physician
+    usage_type: transmit
+    sector: ambulant
+    notes: Aushändigung an die versicherte Person, auf Papier oder elektronisch
+  - system: epa
+    actor_roles:
+    - patient
+    usage_type: read
+    sector: sektorenuebergreifend
+    notes: nur soweit rechtlich zulässig
+  - system: ris-pacs
+    actor_roles:
+    - first-reader
+    usage_type: read
+    sector: ambulant
+    notes: Vorlage vor der Zulässigkeitsprüfung
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1npn3bx
+    label: Bericht erstellen (§2 Abs.1 Nr.3)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_17m122u
+    label: Überweisung und Bericht übermitteln
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1rd4qnc
+    label: Bericht lesen und Zulässigkeit prüfen
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 2 Abs. 1 S. 1 Nr. 3 Buchst. a und b
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 39 Nr. 1 S. 1–2
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 40 S. 3
+    accessed: '2026-12-25'
+    locator: S. 27; docs/screening/quellen.json#Q02
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 43 Abs. 2 S. 3
+    accessed: '2026-12-25'
+    locator: S. 28; docs/screening/quellen.json#Q02
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 41 Abs. 1 S. 1
+    accessed: '2026-12-25'
+    locator: S. 27; docs/screening/quellen.json#Q02
+  - source: gba-trg-ldct-2025-06
+    section: zu § 39 Nr. 1 S. 2
+    accessed: '2026-12-25'
+    locator: S. 17; docs/screening/quellen.json#Q03
+  - source: ebm-eba-87-2026-03
+    section: GOP 01875 (Abrechnung)
+    accessed: '2026-12-25'
+    locator: S. 4; docs/screening/quellen.json#Q06
+  - source: kbv-praxisinfo-ldct-2026-10
+    section: Abschnitt zu Bericht und Überweisung
+    accessed: '2026-12-25'
+    locator: S. 5; docs/screening/quellen.json#Q05
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Anspruchsprüfung
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 19 der Quellenrecherche zur Früherkennung (Thema Anspruchsprüfung), aus
+      mehreren Einzelkandidaten zusammengeführt
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 19)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Überarbeitung nach der Freigabe: Pflichtbestandteile, Berichtsdatum und Bereitstellungsweg
+        als Merkmale beschrieben. Fehlende Fundstellen aus Verordnung, Richtlinie und Gebührenordnung
+        ergänzt und die nicht belegbare Fundstelle aus einer KV-Vorlage gestrichen. ISO-Typ und mögliche
+        Verweisziele angepasst.'
+    - date: '2026-12-25'
+      change: eligibilityCheckResult ist nicht mehr Teil des Berichts, sondern hängt von ihm ab
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette und Abgrenzung: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 3 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 8 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 4 von 4 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Verordnung § 2, Richtlinie §§ 39 bis 41 und 43, Tragende Gründe und Gebührenordnung am Wortlaut
+      geprüft; Kardinalität ist eine Annahme.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Keine Norm regelt, ob vor jeder Runde ein neuer Bericht nötig ist oder ob ein früherer Bericht
+    mit bestätigter Aktualität genügt. Die Abrechnung ist nur einmal im Krankheitsfall möglich.
+- id: I2
+  type: clinical
+  status: open
+  text: Der Kreis der berichtenden Ärzt:innen ist in Verordnung und Gebührenordnung verschieden beschrieben.
+    Die Arbeitsmedizin darf nach der Verordnung berichten, kann nach der Gebührenordnung aber nicht abrechnen.
+- id: I3
+  type: scope
+  status: open
+  text: Es gibt keine abgestimmte Vorlage für den Bericht. Zu entscheiden ist, ob das Projekt eine strukturierte
+    Vorlage anbietet und welche Teile strukturiert übertragen werden.
+- id: I4
+  type: privacy
+  status: open
+  text: Zu klären ist, ob und unter welchen Bedingungen der Bericht über die ePA bereitgestellt werden
+    darf. Er enthält Angaben zu Suchtverhalten und Vorerkrankungen; Einwilligung und Zugriff sind festzulegen.
+- id: I5
+  type: terminology
+  status: open
+  text: Weder KDL noch LOINC hat eine Dokumentenart genau für diesen Bericht. Zu bestätigen ist, welcher
+    der beiden KDL-Codes gilt.
+- id: I6
+  type: mapping
+  status: open
+  text: Kein Profil bildet den Bericht mit seinen Bestandteilen ab. Für strukturierte Angaben ist ein
+    eigenes Dokumentenprofil nötig.
+related_elements:
+- relation: hasPart
+  target: mihub.lung.screening.packYearsCalculated.v0.1
+- relation: hasPart
+  target: mihub.lung.screening.creditableSmokingDurationYears.v0.1
+- relation: hasPart
+  target: mihub.lung.screening.medicalSuitabilityProfile.v0.1

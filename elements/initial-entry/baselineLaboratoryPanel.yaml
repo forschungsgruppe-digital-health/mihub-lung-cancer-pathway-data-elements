@@ -1,0 +1,201 @@
+id: mihub.lung.initialentry.baselineLaboratoryPanel.v0.1
+uuid: 70dc9c45-3004-4f1b-87ac-7ad81c9eb28b
+schema_version: '2.1'
+name: baselineLaboratoryPanel
+label_de: Basislabor bei Erstdiagnostik
+definition_de: 'Laboruntersuchungen zu Beginn der Abklärung mit Datum der Blutabnahme: Blutbild mit Differenzialblutbild,
+  Elektrolyte, Leber- und Nierenwerte, Gerinnung und LDH.'
+phase: initialentry
+tumor_entity:
+- NSCLC
+- SCLC
+category: laborbefund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Code des Elements: SNOMED CT 15220000, als Dokumentklasse LOINC 11502-2 „Laboratory report“.
+    Werte je Laborgruppe: Blutbild mit Differenzialblutbild 57021-8 „CBC W Auto Differential panel - Blood“,
+    Elektrolyte 24326-1 „Electrolytes 1998 panel - Serum or Plasma“, Leberwerte 24325-3 „Hepatic function
+    2000 panel - Serum or Plasma“, Nierenwerte 24362-6 „Renal function 2000 panel - Serum or Plasma“,
+    Gerinnung SNOMED CT 3116009 oder LOINC 34529-8 „PT and aPTT panel - Platelet poor plasma by Coagulation
+    assay“, LDH 14804-9 „Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate
+    to pyruvate reaction“. Die Quellen legen Zusammensetzung, Einheiten und Grenzwerte nicht fest, deshalb
+    Bindung example.'
+  codings:
+  - system: snomed-ct
+    code: '15220000'
+    display: Laboratory test
+    role: concept
+  - system: loinc
+    code: 11502-2
+    display: Laboratory report
+    role: document-class
+  - system: loinc
+    code: 57021-8
+    display: CBC W Auto Differential panel - Blood
+    role: value
+  - system: loinc
+    code: 24326-1
+    display: Electrolytes 1998 panel - Serum or Plasma
+    role: value
+  - system: loinc
+    code: 24325-3
+    display: Hepatic function 2000 panel - Serum or Plasma
+    role: value
+  - system: loinc
+    code: 24362-6
+    display: Renal function 2000 panel - Serum or Plasma
+    role: value
+  - system: snomed-ct
+    code: '3116009'
+    display: Blood coagulation panel
+    role: value
+  - system: loinc
+    code: 34529-8
+    display: PT and aPTT panel - Platelet poor plasma by Coagulation assay
+    role: value
+  - system: loinc
+    code: 14804-9
+    display: Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate
+      reaction
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/DiagnosticReport
+  resource: DiagnosticReport
+  path: DiagnosticReport.code (Laborgruppe); DiagnosticReport.effectiveDateTime (Abnahme); DiagnosticReport.result
+    (Einzelwerte als Observation)
+  notes: FHIR R4 (4.0.1), ohne Profil. Nationales Ziel ist das MII-Modul Labor; das Paket ist noch nicht
+    geprüft.
+instruction_de: 'Je Laborgruppe einen Eintrag mit Abnahmedatum anlegen; Einzelwerte mit Einheit und Referenzbereich
+  aus dem Laborbefund übernehmen. Die LDH gehört nicht zur Basisliste der S3-Leitlinie in Kap. 6.2. Sie
+  stammt aus Onkopedia und aus Empf. 8.34 (NSCLC, besonders Stadium III) und Statement 9.2 (SCLC), die
+  erst nach der Diagnose gelten. Verbindlichkeit: Leitlinie; die Basisliste ist Hintergrundtext.'
+constraints_de: Tumormarker nicht routinemäßig bestimmen (S3-Leitlinie, Kap. 6.2). Der Laborbefund als
+  Dokument steht in laboratoryResultsReport, Labor unter Systemtherapie in laboratoryPanelSurveillance,
+  Labor in der Nachsorge in laboratoryTestFollowUp.
+care_process:
+  trigger: Basisdiagnostik bei der Erstvorstellung mit Verdacht auf Lungenkarzinom
+  frequency:
+    patterns:
+    - once
+    notes: bei der ersten Abklärung
+  responsible_roles:
+  - gp
+  - pulmonologist
+  pathway_refs:
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_0k0i0gr
+    label: Basislabor veranlassen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.2 (Hintergrundtext): Umfang des Basislabors ohne LDH, keine routinemäßigen Tumormarker'
+    accessed: '2026-12-25'
+    locator: S. 113
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.2.1 Erstdiagnose, Tab. 2, Zeile Labor (ohne Empfehlungsgrad): Basislabor mit LDH'
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-25'
+    locator: Druckfassung S. 12
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 5.2.1 Erstdiagnose, Tab. 2, Stufe 1, Zeile Labor (ohne Empfehlungsgrad): zusätzlich
+      Harnsäure und NSE, wahlweise CEA'
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    accessed: '2026-12-25'
+    locator: Druckfassung S. 11
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.34: Prognosefaktoren einschließlich LDH erfassen, besonders beim NSCLC
+      im Stadium III (starker Konsens, modifiziert 2026; Hintergrund S. 246)'
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 235
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.2, Statement 9.2: LDH als Prognoseparameter beim SCLC (Konsens, geprüft 2026; Hintergrund
+      S. 411)'
+    recommendation_grade: Statement
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 410
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Basisdiagnostik
+  - Labor
+  - LDH
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat baselineLaboratoryPanel)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Hausärzt:in als erste Rolle; Herkunft der LDH klargestellt (nicht aus Kap. 6.2 der S3-Leitlinie)
+    - date: '2026-12-25'
+      change: 'Harnsäure, NSE und CEA aus der Werteliste genommen: Nur Onkopedia SCLC nennt sie, und von
+        routinemäßigen Tumormarkern rät die S3-Leitlinie ab; als offener Punkt geführt'
+    reference: docs/audit-log.md §18; docs/audit-log.md §35
+  verification:
+  - run: 2026-12-04-extraktion-codes
+    scope: value_set.codings
+    result: 12 Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-12-04-extraktion-fundstellen
+    scope: evidence.guideline_references
+    result: 7 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 5 Fundstellen am Wortlaut geprüft; Definition gekürzt, Rollen der Codes getrennt, Datentyp
+      und Kardinalität bestätigt
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Bestimmt schon die Hausarztpraxis die LDH, oder erst die Klinik nach der Überweisung?
+- id: I2
+  type: clinical
+  status: open
+  text: 'Onkopedia nennt bei Verdacht auf SCLC zusätzlich Harnsäure und NSE, wahlweise CEA; die S3-Leitlinie
+    rät von routinemäßigen Tumormarkern ab. Sollen diese Werte am Einstieg erfassbar sein? Geprüfte Codes:
+    LOINC 3084-1 „Urate [Mass/volume] in Serum or Plasma“, 15060-7 „Enolase.neuron specific [Mass/volume]
+    in Serum or Plasma“, 2039-6 „Carcinoembryonic Ag [Mass/volume] in Serum or Plasma“.'
+- id: I3
+  type: clinical
+  status: open
+  text: Das Pfadmodell nennt je nach Lage zusätzlich Entzündungswerte (CRP, BSG) und ausdrücklich Kreatinin
+    mit eGFR. Gehören sie zum Basislabor der Praxis?
+- id: I4
+  type: terminology
+  status: open
+  text: Die LOINC-Gruppen sind Beispiele; die Zusammensetzung in deutschen Laboren kann abweichen. Für
+    die LDH ohne Methodenangabe gibt es nur LOINC 2532-0 „Lactate dehydrogenase [Enzymatic activity/volume]
+    in Serum or Plasma“, von dem LOINC 2.83 abrät.
+- id: I5
+  type: mapping
+  status: open
+  text: Abbildung auf das MII-Modul Labor nachtragen, sobald das Paket geprüft ist.
+related_elements: []

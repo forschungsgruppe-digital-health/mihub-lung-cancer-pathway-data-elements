@@ -1,0 +1,244 @@
+id: mihub.lung.screening.packYearsCalculated.v0.1
+uuid: d702f972-cee8-5565-b661-d1755387a37a
+schema_version: '2.1'
+name: packYearsCalculated
+label_de: Packungsjahre
+definition_de: 'Maß für den gesamten Zigarettenkonsum: für jedes Rauchjahr die durchschnittliche Zahl
+  der Zigaretten pro Tag geteilt durch 20, über alle Jahre zusammengezählt. Ein Packungsjahr entspricht
+  20 Zigaretten pro Tag über ein Jahr. Der Anspruch auf die Früherkennung setzt mindestens 15 Packungsjahre
+  voraus (LuKrFrühErkV § 2 Abs. 1 S. 1 Nr. 3 Buchst. a Doppelbuchst. bb).'
+phase: screening
+category: sozialanamnese
+datatype: Quantity
+cardinality: 0..1
+cardinality_context: per-event
+units:
+- '{PackYears}'
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: '401201003 Cigarette pack-years bezeichnet das Element. 782516008 Number of calculated smoking
+    pack years ist weiter gefasst und umfasst den gesamten Tabakkonsum. LOINC hat keinen eigenen Code
+    für Packungsjahre; 8664-5 „Cigarettes smoked total (pack per year) - Reported“ passt nur bedingt und
+    nur für eine Selbstangabe. Für den Rechenweg gibt es keinen Standardcode; er wird als Text zur Methode
+    angegeben. Die Einheit {PackYears} ist nach UCUM zulässig, der MII-Entwurf Kardiologie und US Core
+    schreiben {pack-years}. Stand: SNOMED CT 20260701, LOINC 2.83.'
+  codings:
+  - system: snomed-ct
+    code: '401201003'
+    display: Cigarette pack-years
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-kardio/StructureDefinition/mii-pr-kardio-observation-rauchen
+  resource: Observation
+  path: Observation.component:packungsjahre.valueQuantity
+  notes: 'MII-Modul Kardiologie 2027.0.0-ballot, noch nicht stabil. Führt Packungsjahre mit demselben
+    SNOMED-Code, meint aber die einfache Schätzung. Einheit dort: {pack-years}.'
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKLebensZustand
+  resource: Observation
+  path: Observation.valueQuantity
+  notes: de.gematik.isik 6.0.0, stabil. Nur Grundlage für ein eigenes Profil, falls Packungsjahre als
+    eigene Observation geführt werden. Der verlangte LOINC-Code fehlt; Rechenweg über Observation.method,
+    Quelle über Observation.derivedFrom.
+- standard: openehr-archetype
+  profile_or_url: https://raw.githubusercontent.com/openEHR/CKM-mirror/master/local/archetypes/entry/evaluation/openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2.adl
+  resource: openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2
+  path: /data[at0001]/items[at0029]/items[at0017] (Pack years je Typ, Type at0054 Cigarettes); gesamt
+    /data[at0001]/items[at0074] (Overall pack years)
+  notes: openEHR CKM, Revision 2.0.1, veröffentlicht. Packungsjahre je Tabakart; für die Verordnung gilt
+    der Pfad mit der Art Zigaretten. Die Packungsgröße steht im Protokoll.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/us/core/StructureDefinition/us-core-smokingstatus
+  resource: Observation
+  path: Observation.valueQuantity
+  notes: 'hl7.fhir.us.core 9.0.0, stabil. Nur Vergleichsmuster aus den USA: Packungsjahre als eigene Observation
+    mit Mengenangabe.'
+instruction_de: 'Je Anspruchsprüfung oder Anamnese ein maßgeblicher Wert. Merkmale: Rechenweg, Urheber
+  (Ärzt:in oder versicherte Person) und Datum. Rechenwege: jahrweise nach der Verordnung, einfache Schätzung
+  (Packungen pro Tag mal Raucherjahre) oder Selbstschätzung. Früherkennung: Pflicht ist, dass der Bericht
+  mindestens 15 Packungsjahre belegt, berechnet jahrweise nach § 1 Abs. 2 der Verordnung; der Zahlenwert
+  selbst ist nicht vorgeschrieben. Die einfache Schätzung in der Versicherteninformation dient nur zur
+  Orientierung. Konventioneller Einstieg: Der Wert gehört zur Raucheranamnese, ist freiwillig und dient
+  der Risikoeinschätzung. Hier genügt die einfache Schätzung, und es gibt keine Schwelle.'
+constraints_de: 'Nur Zigaretten. Die Rechenregel der Verordnung und die Schwelle gelten nur für die Früherkennung:
+  Konsum vor einer vollständigen Unterbrechung zählt dort nur, wenn sie weniger als zehn Jahre dauerte.
+  Ob die Schwelle erreicht ist, steht in eligibilityCheckResult.'
+care_process:
+  trigger: 'Früherkennung: bei jeder Anspruchsprüfung, Inhalt des Berichts; konventioneller Einstieg:
+    bei der ersten Anamnese'
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - reporting-physician
+  - gp
+  - pulmonologist
+  role_notes: In der Früherkennung berechnet die berichterstellende Ärzt:in den Wert, beim konventionellen
+    Einstieg die Hausarztpraxis oder die Pneumologie.
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - reporting-physician
+    usage_type: derive
+    sector: ambulant
+    notes: 'Früherkennung: Berechnung aus den Konsumabschnitten'
+  - system: pvs
+    actor_roles:
+    - gp
+    - pulmonologist
+    usage_type: capture
+    sector: ambulant
+    notes: 'konventioneller Einstieg: Schätzung in der Anamnese'
+  - system: ris-pacs
+    actor_roles:
+    - first-reader
+    usage_type: read
+    sector: ambulant
+    notes: aus dem Bericht
+  - system: patientenportal
+    actor_roles:
+    - patient
+    usage_type: patient-entered
+    sector: haeuslich
+    notes: mögliche Selbstschätzung
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0ya2ob0
+    label: Zulässigkeitsvoraussetzungen prüfen (§2)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1npn3bx
+    label: Bericht erstellen (§2 Abs.1 Nr.3)
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_1p2a6bi
+    label: Anamnese & körperl. Untersuchung durchführen
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 1 Abs. 2 S. 1–3 (Rechenweg)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: lukrfrueherkv
+    section: § 1 Abs. 2 S. 4 (Unterbrechung)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: lukrfrueherkv
+    section: § 2 Abs. 1 S. 1 Nr. 3 Buchst. a Doppelbuchst. bb (Schwelle)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 39 Nr. 1 S. 1
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: s3-lungenkarzinom-5.1
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    section: Kap. 6.2 (Hintergrundtext zur Anamnese)
+    accessed: '2026-12-25'
+    locator: S. 112; docs/screening/quellen.json#Q12
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: Anlage I, Abschnitt zu Packungsjahren (Abschätzung für Versicherte)
+    accessed: '2026-12-25'
+    locator: S. 32; docs/screening/quellen.json#Q02
+  - source: kbv-praxisinfo-ldct-2026-10
+    section: Abschnitt zum Anspruch
+    accessed: '2026-12-25'
+    locator: S. 4; docs/screening/quellen.json#Q05
+iso13972_metadata:
+  type: social
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Raucheranamnese
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 8 der Quellenrecherche zur Früherkennung (Thema Raucheranamnese), aus mehreren
+      Einzelkandidaten zusammengeführt
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 8)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Überarbeitung nach der Freigabe: Kardinalität 1..* zu 0..1 je Prüfung geändert. Rechenweg
+        und Urheber als Merkmale beschrieben statt als lokale Codes. Geltung für den konventionellen Einstieg
+        ergänzt, dort ohne Schwelle und ohne die Rechenregel der Verordnung.'
+    - date: '2026-12-25'
+      change: Gegenrichtung isPartOf zu eligibilityReport eingetragen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette und Abgrenzung: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 6 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 4 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3 von 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Rechenweg, Unterbrechungsregel und Schwelle am Wortlaut der Verordnung geprüft, S3-Leitlinie
+      Kap. 6.2 geprüft; Kardinalität nach Freigabe gesetzt.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Zu entscheiden ist, welcher Rechenweg in den Bericht gehört und wer den Wert verantwortet. Offen
+    ist auch, wie mit Abweichungen zwischen Selbstschätzung und ärztlicher Berechnung umgegangen wird.
+- id: I2
+  type: clinical
+  status: open
+  text: 'Konventioneller Einstieg: Zu klären ist, ob die einfache Schätzung genügt oder ob die Praxis
+    gleich die Angaben für eine spätere Anspruchsprüfung erhebt.'
+- id: I3
+  type: clinical
+  status: open
+  text: Der Stichtag für die Berechnung und der Umgang mit angebrochenen Jahren sind nicht geregelt.
+- id: I4
+  type: modelling
+  status: open
+  text: 'Die Schreibweise der Einheit ist mit dem MII-Entwurf abzustimmen: {PackYears} oder {pack-years}.'
+- id: I5
+  type: mapping
+  status: open
+  text: Ein stabiles nationales Profil für Packungsjahre fehlt. Rechenweg und Urheber sind in keinem Profil
+    eigens vorgesehen.
+- id: I6
+  type: privacy
+  status: open
+  text: Gesundheitsdaten nach Art. 9 DSGVO. Zu klären sind Rechtsgrundlage oder Einwilligung für jede
+    Weitergabe über den Bericht hinaus und wer die Angabe außerhalb der erhebenden Praxis sehen darf.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.cigaretteConsumptionPeriod.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.cigarettesPerDayInPeriod.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.smokingInterruptionPeriod.v0.1
+- relation: isPartOf
+  target: mihub.lung.screening.eligibilityReport.v0.1

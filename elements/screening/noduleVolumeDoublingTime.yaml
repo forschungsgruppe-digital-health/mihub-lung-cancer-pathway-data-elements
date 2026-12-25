@@ -1,0 +1,217 @@
+id: mihub.lung.screening.noduleVolumeDoublingTime.v0.1
+uuid: fb1c6d66-b2e7-501f-adef-0e52095cd508
+schema_version: '2.1'
+name: noduleVolumeDoublingTime
+label_de: Volumenverdopplungszeit
+definition_de: Zeit in Tagen, in der sich das Volumen eines Lungenrundherds verdoppelt. Sie wird aus mindestens
+  zwei Messungen desselben Herds zu verschiedenen Zeitpunkten berechnet und zeigt, wie schnell er wächst.
+phase: screening
+category: messwert
+datatype: Quantity
+cardinality: 0..*
+cardinality_context: per-event
+units:
+- d
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  notes: Code des Elements ist NCIt C113268 (Volume Doubling Time). Der MII TermServ kennt ihn, ebenso
+    der Herausgeber (NCI EVS, Fassung 26.11e, geprüft 2026-12-25); tx.fhir.de und tx.fhir.org führen den
+    NCI Thesaurus nicht bzw. nicht mit diesem Code. SNOMED CT, LOINC und DICOM haben kein Konzept für
+    die Volumenverdopplungszeit. Das Rechenverfahren hat keinen Standardcode; vorgesehen sind die lokalen
+    Codes zwei-punkt-formel und regression.
+  codings:
+  - system: ncit
+    code: C113268
+    display: Volume Doubling Time
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
+  resource: Observation
+  path: Observation.code; Observation.value[x]; Observation.derivedFrom; Observation.method; Observation.device
+  notes: Hauptziel, stabil (Bildgebung 2026.0.0). derivedFrom verweist auf die verglichenen Messungen;
+    method und device tragen Rechenverfahren und Software, sind dort aber nicht verpflichtend.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-messung
+  resource: Observation
+  path: Observation.valueQuantity; Observation.method; Observation.derivedFrom; Observation.device; Observation.code
+  notes: Ballot-Fassung 2027.0.0-ballot.1, Zielbild. Der Wert ist eine Quantity in Tagen, das Verfahren
+    steht in method.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueQuantity; Observation.derivedFrom; Observation.method; Observation.device
+  notes: Stabil (FHIR 4.0.1), nur wenn kein MII-Profil genutzt wird.
+- standard: dicom-sr
+  profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/chapter_A.html#sect_TID_1500
+  resource: TID 1500 Measurement Report (Measurement Groups mit Tracking Identifier/UID)
+  path: Measurement Group je Rundherd und Zeitpunkt; abgeleitete Messung über Tracking UID verknüpft
+  notes: DICOM PS3.16. Die Messgruppen verbinden Messungen desselben Herds über Untersuchungen hinweg;
+    einen eigenen Namen für die Volumenverdopplungszeit gibt es im Standard nicht.
+instruction_de: 'Je Rundherd und Vergleich ein Wert, zusammen mit den verglichenen Untersuchungen, dem
+  Rechenverfahren und der Software. Erfasst wird nur die berechnete Zeit, keine Bewertung. Zur Einordnung
+  bei zufällig entdeckten Rundherden: Die S3-Leitlinie rät unter 400 Tagen zur Gewebesicherung (Empf.
+  6.36) und erlaubt über 600 Tagen das Ende der Kontrollen (Empf. 6.35); andere Quellen nennen andere
+  Grenzen. Verbindlichkeit: Leitlinie. Die Verordnung schreibt die Berechnung als Funktion der Software
+  vor. Nach den Tragenden Gründen des G-BA sollte der Befundbericht die Lung-RADS-Fassung mit Volumenverdopplungszeit
+  verwenden.'
+constraints_de: Nur angeben, wenn mindestens zwei vergleichbare Messungen desselben Herds vorliegen, möglichst
+  mit gleicher Software. Ein Wert ist nur bei wachsendem Herd sinnvoll.
+care_process:
+  trigger: Für einen Rundherd liegen Messungen aus mindestens zwei Untersuchungen vor
+  frequency:
+    patterns:
+    - per-imaging-event
+    notes: je Rundherd und Kontroll-CT mit Voraufnahme
+  responsible_roles:
+  - first-reader
+  - second-reader
+  - radiologist
+  role_notes: Die Software berechnet den Wert, die befundende Ärzt:in prüft ihn.
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1mvivag
+    label: Erstbefundung mit CAD-Software (§5 Abs.1) durchführen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0mx6d87
+    label: Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Gateway_0zozacf
+    label: Wachstum?
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: Anlage (zu § 4 Abs. 1 S. 1), Zeile Software zur computerassistierten Detektion
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-trg-ldct-2025-06
+    section: zu § 42 Abs. 2 und 3, Stichwort Befundübermittlung
+    accessed: '2026-12-25'
+    locator: S. 21
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.8
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 78; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.9 mit Tab. 17
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 78, 99 ff.; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.35
+    recommendation_grade: '0'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 138; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.36
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 138; docs/screening/quellen.json#Q12
+  - source: drg-dgp-dgt-ldct-2024
+    section: Supplement, Tab. S1, Anm. 6
+    url: https://www.thieme-connect.de/media/roefo/202402/supmat/roefo-21782846_10-1055-a-2178-2846-s.pdf
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q16
+  - source: esti-prokop-2026
+    section: ESTI-Vorschlag zum Vorgehen bei Rundherden der Früherkennung; Tab. 1; Abb. 4
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q18
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 34 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Befundung;
+      zusammengeführt aus den Rohkandidaten noduleVolumeDoublingTime und cadNoduleVolumetryResult
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 34)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Bezeichnung und Definition nach Freigabe gefasst; Geltung auch für zufällig entdeckte Rundherde
+    - date: '2026-12-25'
+      change: Verordnung, Tragende Gründe und S3-Leitlinie als Fundstellen ergänzt; ESTI-Einträge zusammengeführt
+    - date: '2026-12-25'
+      change: Übernommenen DICOM-Text entfernt; Rechenverfahren aus der Codeliste in die Erläuterung verschoben
+    - date: '2026-12-25'
+      change: NCIt C113268 am MII TermServ bestätigt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 1 Code zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 4 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Fundstellen am Wortlaut geprüft; Definition, Datentyp, Einheit und Kardinalität entsprechen
+      der Vorlage
+issues:
+- id: I1
+  type: terminology
+  status: open
+  text: Der Code NCIt C113268 (Volume Doubling Time) ist nur am MII TermServ prüfbar, nicht an tx.fhir.de
+    und tx.fhir.org. Zu entscheiden ist, ob ein Antrag bei SNOMED CT oder LOINC gestellt wird.
+- id: I2
+  type: modelling
+  status: open
+  text: Festzulegen ist, wie stabile oder schrumpfende Herde erfasst werden. Rechnerisch ergeben sich
+    dort kein Wert oder negative Zahlen.
+- id: I3
+  type: clinical
+  status: open
+  text: Sollen neben dem Ergebnis auch Einzelmessungen, Software und Rechenverfahren verpflichtend gespeichert
+    werden?
+- id: I4
+  type: clinical
+  status: open
+  text: 'Die Grenzwerte unterscheiden sich je Quelle: S3-Leitlinie 400 und 600 Tage, ESTI 250, 400 und
+    500 Tage je nach Abstand der Untersuchungen. Für automatische Hinweise ist eine Quelle festzulegen.'
+- id: I5
+  type: source
+  status: open
+  text: Das ACR hat im November 2026 eine neue Lung-RADS-Fassung veröffentlicht. Das Element folgt der
+    Fassung 2022, auf der die deutsche Fassung beruht. Die Abweichungen der neuen Fassung sind noch nicht
+    am Original geprüft.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.screening.pulmonaryNoduleFinding.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.noduleSizeMeasurement.v0.1

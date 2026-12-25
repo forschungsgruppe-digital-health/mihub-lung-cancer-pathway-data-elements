@@ -225,6 +225,7 @@ Title: "Care Pathway Phases"
 * #palliative "Palliativversorgung"
 * #primarycare "Hausärztliche Versorgung / sektorenübergreifende Basisdaten"
 * #screening "Krebsfrüherkennung (Lungenkrebs-Früherkennung mittels Niedrigdosis-CT)"
+* #initialentry "Konventioneller Einstieg (Symptome, Notfall, Zufallsbefund)"
 * #rehabilitation "Rehabilitation (geplant)"
 * #transition "Sektorenübergang (geplant)"
 
@@ -493,7 +494,7 @@ def render_instance(doc: dict) -> str:
     definition = doc.get("definition_de", "")
 
     out.append(f"// Auto-generated from {yaml_id}")
-    phase_dir = {"followup": "follow-up", "primarycare": "primary-care", "screening": "screening"}.get(doc["phase"], doc["phase"])
+    phase_dir = {"followup": "follow-up", "primarycare": "primary-care", "screening": "screening", "initialentry": "initial-entry"}.get(doc["phase"], doc["phase"])
     out.append(f"// Source: elements/{phase_dir}/{name}.yaml")
     out.append("// FHIR-Form: Instance of Logical Model 'BaseDataElement' (EHDS-Pattern, ohne Extensions)")
     out.append("")

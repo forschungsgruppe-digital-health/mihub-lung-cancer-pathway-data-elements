@@ -1,13 +1,13 @@
 # MiHUB Patientenpfad — Methodik & Gap-Analyse
 
 > Begleitdokument zur strukturierten Erhebung von Datenelementen entlang des onkologischen Patientenpfads (Lungenkarzinom).
-> Stand 2026-12-20 · alle Elemente `AuthorDraft` (Katalog 0.2.0-rc.1 in Vorbereitung) · Sprache Deutsch (Inhalte) / Englisch (Feldnamen).
+> Stand 2026-12-25 · alle Elemente `AuthorDraft` (Katalog 0.3.0-rc.1) · Sprache Deutsch (Inhalte) / Englisch (Feldnamen).
 
 ## 1 Zweck
 
 Das Repository erhebt die Datenelemente, die im Verlauf des onkologischen Patientenpfads (Lungenkarzinom: NSCLC, SCLC) intersektoral dokumentiert und ausgetauscht werden müssen — über *alle* Versorgungsphasen hinweg (Prävention, Diagnostik, Staging, Therapie, Nachsorge, Surveillance, Palliativversorgung, Rehabilitation, Übergänge). Die Erhebung folgt einer expliziten Systematik der Medizininformatik, ist nachvollziehbar versionierbar und legt den Grundstein für das nachgelagerte vollständige Profile-Authoring (FHIR-IG, oBDS-Mapping, ePA-MIO etc.).
 
-Befüllt sind die Versorgungsphasen **Onkologische Nachsorge, Verlaufsbeobachtung/Surveillance, Palliativversorgung** (initial, 2026-05) und **Hausärztliche Versorgung / sektorenübergreifende Basisdaten** (`primarycare`, seit 2026-10 aus der Erhebung Allgemeinmedizin/LoTeCaS-GP). Die Phasen **Krebsfrüherkennung / LDCT-Screening** (`screening`), **Diagnostik** (`diagnostics`) und **Therapie** (`treatment`) sind angelegt, noch ohne Elemente; für `screening` ist die Erhebung vorbereitet (Quellen-Dossier, vorbefüllte Mappe: [`docs/screening/`](screening/)), für `diagnostics` und `treatment` liegen nicht freigegebene Entwürfe vor (`docs/reviews/2026-12-03-quellen-extraktion/`). Weitere Phasen werden additiv ergänzt; das Schema bleibt dabei stabil.
+Befüllt sind die Versorgungsphasen **Onkologische Nachsorge, Verlaufsbeobachtung/Surveillance, Palliativversorgung** (initial, 2026-05) und **Hausärztliche Versorgung / sektorenübergreifende Basisdaten** (`primarycare`, seit 2026-10 aus der Erhebung Allgemeinmedizin/LoTeCaS-GP). Seit 2026-12-25 kommen **Krebsfrüherkennung / LDCT-Screening** (`screening`; Quellen-Dossier: [`docs/screening/`](screening/)) und **Konventioneller Einstieg** (`initialentry`: Verdacht über Symptome, Notfall oder Zufallsbefund bis zur Überweisung) hinzu. Die Früherkennung gilt nur für symptomfreie Personen; Elemente, die in beiden Wegen gebraucht werden (Rundherd, Packungsjahre, Kontrollintervall, weiteres Vorgehen), stehen einmal unter `screening`. Die Phasen **Diagnostik** (`diagnostics`) und **Therapie** (`treatment`) sind angelegt, noch ohne Elemente; für sie liegen nicht freigegebene Entwürfe vor (`docs/reviews/2026-12-03-quellen-extraktion/`). Weitere Phasen werden additiv ergänzt; das Schema bleibt dabei stabil.
 
 ## 2 Methodik der Datenerhebung
 
@@ -146,26 +146,26 @@ Risiko und Mitigation:
 
 ## 5 Umfang der Befüllung
 
-| Phase | YAMLs v0.1 (2026-05) | YAMLs v0.2 (2026-10) |
-| --- | --- | --- |
-| Onkologische Nachsorge (`elements/follow-up/`) | 18 | 34 |
-| Verlaufsbeobachtung / Surveillance (`elements/surveillance/`) | 15 | 20 |
-| Palliativversorgung (`elements/palliative/`) | 18 | 20 |
-| Hausärztliche Versorgung / sektorenübergreifende Basisdaten (`elements/primary-care/`) | — | 38 |
-| Krebsfrüherkennung / LDCT-Screening (`elements/screening/`) | — | — (Erhebung vorbereitet: 53 Kandidaten, siehe `docs/screening/`) |
-| **GESAMT** | **51** | **112** |
+| Phase | YAMLs v0.1 (2026-05) | YAMLs v0.2 (2026-10) | YAMLs v0.3 (2026-12) |
+| --- | --- | --- | --- |
+| Onkologische Nachsorge (`elements/follow-up/`) | 18 | 34 | 34 |
+| Verlaufsbeobachtung / Surveillance (`elements/surveillance/`) | 15 | 20 | 20 |
+| Palliativversorgung (`elements/palliative/`) | 18 | 20 | 20 |
+| Hausärztliche Versorgung / sektorenübergreifende Basisdaten (`elements/primary-care/`) | — | 38 | 38 |
+| Krebsfrüherkennung / LDCT-Screening (`elements/screening/`) | — | — | 51 |
+| Konventioneller Einstieg (Symptome, Notfall, Zufallsbefund) (`elements/initial-entry/`) | — | — | 12 |
+| **GESAMT** | **51** | **112** | **175** |
 
-Die 51 Elemente der v0.1 umfassen **44 Erhebungs-Datenelemente** (Prozeduren, Werte, Status, Pläne) und **7 Ergebnis-Datenelemente** (Bildbefunde, Lungenfunktionswerte, Mutationsergebnis, CTCAE-Grad, Caregiver-Burden-Score) — siehe `audit-log.md` §4; die 61 Elemente der v0.2 stammen aus den Klinik-Erhebungen und dem Leitlinien-Abgleich (§13).
+Die 51 Elemente der v0.1 umfassen **44 Erhebungs-Datenelemente** (Prozeduren, Werte, Status, Pläne) und **7 Ergebnis-Datenelemente** (Bildbefunde, Lungenfunktionswerte, Mutationsergebnis, CTCAE-Grad, Caregiver-Burden-Score) — siehe `audit-log.md` §4; die 61 Elemente der v0.2 stammen aus den Klinik-Erhebungen und dem Leitlinien-Abgleich (§13). Die 63 Elemente der v0.3 stammen aus der Auswertung der Lungenkrebs-Früherkennungs-Verordnung, der G-BA-Richtlinie (KFE-RL Abschnitt D.III), der S3-Leitlinie Lungenkarzinom 5.1 und der BPMN-Modelle; die Maintainer:in hat sie einzeln freigegeben (§35).
 
 Diese Erhebung ist **bewusst kein vollständiger Datensatz**, sondern der **belegbare Kernsatz** aus den oben genannten LL-Quellen für die befüllten Phasen.
 
 **Ausstehende Phasen** (Reihenfolge-Vorschlag):
 
-1. Prävention / Früherkennung (z. B. LDCT-Früherkennung nach G-BA KFE-RL Abschnitt D III, in Kraft seit 05.09.2025, aktuelle Fassung 12.03.2026)
-2. Diagnostik & Staging (TNM 9th edition, Histologie, Molekularpathologie)
-3. Therapie (kurativ + palliativ; OP, RTx, CTx, zielgerichtet, Immuntherapie)
-4. Rehabilitation (S3-LL Lungenkarzinom Kap. 15; ESPEN-Ernährungsleitlinien)
-5. Sektorenübergänge (Aufnahme/Entlassung/Verlegung; eArztbrief, ePA-Übergabe)
+1. Diagnostik & Staging (TNM 9th edition, Histologie, Molekularpathologie)
+2. Therapie (kurativ + palliativ; OP, RTx, CTx, zielgerichtet, Immuntherapie)
+3. Rehabilitation (S3-LL Lungenkarzinom Kap. 15; ESPEN-Ernährungsleitlinien)
+4. Sektorenübergänge (Aufnahme/Entlassung/Verlegung; eArztbrief, ePA-Übergabe)
 
 Erweiterungen erfolgen iterativ; das Schema bleibt stabil (Phasen-Enum wird ggf. erweitert — Minor-Schema-Bump).
 
@@ -178,7 +178,7 @@ Erweiterungen erfolgen iterativ; das Schema bleibt stabil (Phasen-Enum wird ggf.
 | Wie strukturiere ich ein Datenelement formal? | ISO 13972, ISO 13606-2 | vollständig |
 | Wie versioniere und governe ich? | ISO 13606-2, ISO 13972 §7 | vollständig |
 | Wie binde ich Terminologien? | HL7 HSRA Common Terminology, MII-KDS, SNOMED CT, LOINC | vollständig |
-| Wie verbinde ich mit dem Versorgungsprozess? | ISO 13940 (ContSys), HSRA Care Coordination | adressiert über `care_process.trigger`/`responsible_role` **und** `care_process.data_flows[]` (System·Rolle·Nutzung je Element; Stand 2026-12-20 in 55 von 112 Elementen angegeben, davon surveillance 2 von 20, palliative 1 von 20); onkologie-spezifische Tiefe wächst iterativ |
+| Wie verbinde ich mit dem Versorgungsprozess? | ISO 13940 (ContSys), HSRA Care Coordination | adressiert über `care_process.trigger`/`responsible_role` **und** `care_process.data_flows[]` (System·Rolle·Nutzung je Element; Stand 2026-12-25 in 67 von 175 Elementen angegeben, davon screening 12 von 51, initialentry 0 von 12, surveillance 2 von 20, palliative 1 von 20); onkologie-spezifische Tiefe wächst iterativ |
 | Wie technisch implementieren? | ISO 23903, FHIR R4, MII-KDS | klar (nachgelagerte Iteration) |
 
 ### 6.2 Was die Standards **nicht** abdecken — onkologie-spezifische Lücken
@@ -203,7 +203,7 @@ Wo möglich, wurden **internationale Codes** (SNOMED CT, LOINC, ICD-10-GM, OPS, 
 
 **Reife-Stufen:**
 
-- **v0.x (`AuthorDraft`)** — Befüllung und Erweiterung (v0.1: drei Phasen, 51 Elemente; v0.2: vier Phasen, 112 Elemente)
+- **v0.x (`AuthorDraft`)** — Befüllung und Erweiterung (v0.1: drei Phasen, 51 Elemente; v0.2: vier Phasen, 112 Elemente; v0.3: sechs Phasen, 175 Elemente)
 - **`CommitteeDraft`** — je Element nach interner Konsultation MiHUB-Konsortium / klinischen Reviewer:innen
 - **v1.0 (ab `ApprovedForTesting`)** — Erstfreigabe nach klinischem Review (howto §C); Grundlage für nachgelagertes Profile-Authoring (FHIR-IG-Generierung, oBDS-/MIO-Mapping); `ApprovedForProductionUse` nach Pilotierung
 
@@ -235,6 +235,7 @@ Statuswechsel werden je Element einzeln im YAML gepflegt (`publication_status`) 
 | v0.2 Zitate und Personenbezug (2026-12-21) | `guideline_references[].quote` nur bei `source: Expert:innen-Erhebung MiHUB` (if/then-Regel; seit Schema 2.0 Quellen `mihub-erhebung-…`) | 982 Zitate aus fremden Quellen in Elementen, Entwürfen und Prüfprotokollen durch die Fundstelle ersetzt, 508 Zitate in Berichten ersetzt, Initialen und Dritt-E-Mail-Adressen entfernt; Regel in `CONTRIBUTING.md` („Zitate und Fundstellen“); `audit-log.md` §25 |
 | v0.2 Lizenz-Optionen und Prüf-Skill (2026-12-21) | unverändert | ATC-Anzeigetexte auf die Namen des WHO-Zentrums umgestellt (11 im Katalog, 39 Codes in Entwürfen); Anfragen an WIdO, BfArM, DVMD vorbereitet; Skill `license-privacy-check` mit `scripts/check-license-privacy.py` und CI-Workflow; `audit-log.md` §26 |
 | v0.2 Schema 2.0 (2026-12-21) | `schema_version: "2.0"` Pflicht; `codings[].role`, `concept_binding_strength`; `care_process.frequency` (Muster + Zeitpläne in ISO-8601-Dauern), `responsible_roles[]`/`actor_roles[]`, `pathway_refs[]`; `guideline_references[].source` als id aus `registry/sources.yaml` (Version und URL dort), `evidence_level` mit Skala, `recommendation_grade` ohne `n/a`; `provenance.history[].changes[]`, `verification[].run` aus `registry/verification-runs.yaml`; `issues[]` als Objekte; `units[]`, `reference_targets`, `cardinality_context`; `tumor_entity` nur NSCLC/SCLC; entfernt: `datatype text`, `provenance.created_by`/`git_commit` | alle 112 Elemente mit `scripts/migrations/schema_2_0.py` migriert, ohne inhaltliche Änderung (Abgleich mit dem Vorstand: keine Texte verloren); Katalog, FHIR Logical Model, Excel-Vorlage und Import angepasst; Entwürfe unter `docs/` bleiben bei 1.x ([`schema-2.0-migration.md`](schema-2.0-migration.md), `audit-log.md` §32) |
+| v0.3 Früherkennung und konventioneller Einstieg (2026-12-25) | Schema 2.1: Phase `initialentry` (Ordner `initial-entry`), vier Rollen (`first-reader`, `second-reader`, `reporting-physician`, `radiation-protection-responsible`); Elemente nach 2.0 bleiben gültig | **+63 Elemente** (51 `screening`, 12 `initialentry`) → 175; 25 Quellen und 7 Prüfläufe im Register; Gegenverweise in 7 Bestandselementen, zwei Fundstellen in `comorbidity`; `audit-log.md` §35 |
 
 Detaillierter Audit-Trail je Element: `audit-log.md`.
 
@@ -262,6 +263,7 @@ Die Datenelemente füttern die drei Säulen des MiHUB-Zielbilds:
 - Ergänzend (je ein Element, Quelle `andere`): S3-Leitlinie **Psychoonkologie** 2.1 (August 2023, AWMF 032-051OL) — Empf. 7.4, Tab. 8 (Distress-Thermometer); Onkopedia **„Impfungen bei malignen Erkrankungen und Immunsuppression“** (DGHO/AGIHO, Stand Mai 2026) — Kap. 6.1, Tab. 5 (Empfehlungsstärke nach AGIHO/ESCMID, nicht AWMF); **EORTC QLQ-C30 Scoring Manual**, 3rd ed. 2001 (Fayers PM et al.) — Skalenberechnung.
 - Ergänzend seit 2026-11-25 (Quelle `andere`): S3-Leitlinie **Supportive Therapie bei onkologischen PatientInnen** 2.1 (Juni 2026, AWMF 032-054OL) — Kap. 13 (immunvermittelte Nebenwirkungen durch Immuncheckpoint-Inhibitoren; Empf. 13.2, 13.3, 13.11, 13.12) und Kap. 11.11 (radiogene Pneumonitis); **G-BA Krebsfrüherkennungs-Richtlinie** (KFE-RL, zuletzt geändert 18.12.2025, in Kraft 12.03.2026) — Abschnitt D III, § 38 (Lungenkrebsfrüherkennung mittels Niedrigdosis-CT, GKV-Leistung seit April 2026); **STIKO-Empfehlungen 2026** (Epid Bull 4/2026, 22.01.2026) — Tab. 2 und Kap. 4.9.
 - Ergänzend seit 2026-12-20 (Quelle `andere`): **DKG-Erhebungsbogen für Lungenkrebszentren und Mesotheliomeinheiten**, Version K1 (11.12.2026, Auditjahr 2027) — EB 1.9.2, 2.1.2, 10.3.2, 10.6.1.
+- Seit 2026-12-25 für `screening` und `initialentry`: **Lungenkrebs-Früherkennungs-Verordnung** (LuKrFrühErkV vom 15.05.2024), **KFE-RL Abschnitt D.III** (§§ 37–46) mit Tragenden Gründen vom 18.06.2025, EBM-Beschluss (EBA 87. Sitzung), StrlSchG, StrlSchV, QS-Vereinbarung Strahlendiagnostik, S3-LL Lungenkarzinom 5.1 Kap. 3, 5 und 6 sowie die BPMN-Modelle Früherkennung und Initialer Einstieg; vollständige Liste mit Version und URL in [`registry/sources.yaml`](../registry/sources.yaml).
 - Klein A-A et al. (2026). *Relevante Informationen aus der Onkologie für die hausärztliche Versorgung von Langzeitüberlebenden einer Krebserkrankung. Empfehlungen zum Verfassen von onkologischen Abschlussberichten.* Die Onkologie 32(1):91–99 (online 02.12.2025). doi:10.1007/s00761-025-01867-1.
 - AG LONKO (Arbeitsgruppe „Langzeitüberleben nach Krebs“) im Nationalen Krebsplan: Empfehlungspapiere der UAG *Datenerhebung und Datenanalyse* (Stand 17.06.2021) und der UAG *Bedarfsgerechte Versorgungsmodelle* (Stand 18.06.2021); Glossar 10.11.2021.
 

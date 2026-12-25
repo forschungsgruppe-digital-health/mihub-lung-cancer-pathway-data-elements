@@ -1,0 +1,236 @@
+id: mihub.lung.screening.ldctExamination.v0.1
+uuid: 4b3b7a32-3528-5a00-887c-3ba13abeec74
+schema_version: '2.1'
+name: ldctExamination
+label_de: Niedrigdosis-CT zur Früherkennung
+definition_de: Durchgeführte Niedrigdosis-Computertomographie (LDCT) der Lunge zur Früherkennung von Lungenkrebs,
+  angegeben mit dem Zeitpunkt der Durchführung. Der Zeitpunkt ist der Bezugspunkt für die Fristen und
+  Abstände der Früherkennung; Dosis, CAD-Auswertung und Befunde beziehen sich auf diese Untersuchung.
+phase: screening
+category: bildgebung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Code der Untersuchung ist SNOMED CT 713548006, genauer 16334891000119106 (ohne Kontrastmittel,
+    wie in der Anlage der Verordnung vorgesehen). LOINC 79086-5 (CT Chest for screening WO contrast) dient
+    als Auftrags- oder Studiencode. OPS 3-202 bezeichnet nur die native CT des Thorax; einen eigenen OPS-Kode
+    für die Niedrigdosis-CT gibt es nicht. KDL DG020103 ist die Dokumentklasse des zugehörigen Befundberichts.
+    Nicht in der Codeliste, weil nur Kontext: SNOMED CT 275981009 Screening for malignant neoplasm of
+    lung (z. B. als Anlass des Auftrags). Die EBM-Ziffern 01871 und 01872 sind nur Abrechnungsbezug. Stand
+    der Terminologien: SNOMED CT International 20260701, LOINC 2.83, OPS 2026, KDL 2025.'
+  codings:
+  - system: snomed-ct
+    code: '713548006'
+    display: Low dose computed tomography of thorax
+    role: concept
+  - system: snomed-ct
+    code: '16334891000119106'
+    display: Low dose computed tomography of chest without contrast
+    role: concept
+  - system: loinc
+    code: 79086-5
+    display: CT Chest for screening WO contrast
+    role: concept
+  - system: ops
+    code: 3-202
+    display: Native Computertomographie des Thorax
+    role: concept
+  - system: kdl
+    code: DG020103
+    role: document-class
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsprozedur
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: 'Bildgebung 2026.0.0, stabil; der Ballot 2027.0.0-ballot.1 ist für dieses Element im Wesentlichen
+    gleich. Hauptziel: eine Procedure je LDCT mit dem Durchführungszeitpunkt. Das Profil verlangt einen
+    Verweis auf die Bildgebungsanforderung (basedOn 1..*); die präventive Absicht lässt sich über die
+    Extension Durchfuehrungsabsicht mit SNOMED CT 129428001 Preventive intent angeben.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
+  resource: ImagingStudy
+  path: ImagingStudy.started
+  notes: Bildgebung 2026.0.0, stabil. Verweis auf die DICOM-Studie der LDCT, wie beim Bestandselement
+    ctThoraxScan; procedureReference zeigt auf die Procedure.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: ISiK 6.0.0, stabil. Nachrangig, nur wenn ein Krankenhaus die LDCT durchführt. Kein Bezug zur
+    Früherkennung und keine Verknüpfung mit der DICOM-Studie.
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Procedure
+  resource: Procedure
+  path: Procedure.performed[x]:performedDateTime
+  notes: KBV-Basisprofil 1.9.0, stabil, kein MIO. Grundlage für die Übermittlung aus einer Vertragsarztpraxis;
+    SNOMED-CT-Version und Anzeigetext sind Pflicht.
+- standard: other
+  profile_or_url: http://fhir.de/StructureDefinition/chargeitem-de-ebm
+  resource: ChargeItem
+  path: ChargeItem.code.coding:ebm
+  notes: 'Deutsche Basisprofile 1.6.0, stabil. Nur Abrechnungsbezug: GOP 01871 für die LDCT zur Früherkennung,
+    GOP 01872 für die Kontroll-LDCT; ChargeItem.service verweist auf die Procedure.'
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: IPS 2.0.1, stabil. Internationales Muster für die Patientenkurzakte, national nachrangig.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/ProcedureEuImaging
+  resource: Procedure
+  path: Procedure.performer:imaging-device
+  notes: EU Imaging 1.0.0-ballot, Entwurf. Trennt Gerät und durchführende Person; nur Ausblick.
+instruction_de: 'Pflicht: Die Durchführung ist in der Patientenakte zu dokumentieren (KFE-RL § 44 S. 1);
+  Zeitpunkt und Art der Anwendung sind aufzuzeichnen (StrlSchG § 85 Abs. 1 S. 2 Nr. 2). Je Untersuchung
+  wird ein Zeitpunkt erfasst. Merkmal der Untersuchung ist die Übereinstimmung mit den technischen Anforderungen
+  der Anlage zu § 4 Abs. 1 S. 1 LuKrFrühErkV: ja oder nein, bei nein mit Abweichung und Grund. Die Strahlenschutzverantwortlichen
+  müssen für die Einhaltung sorgen; ein eigener Dokumentationseintrag dazu ist nicht ausdrücklich vorgeschrieben.
+  Freiwillige Merkmale sind die durchführende Einrichtung, der Verweis auf die DICOM-Studie und die Wiederholung
+  wegen eines Qualitätsmangels. Art der Untersuchung und Dosis stehen in screeningExaminationType und
+  ctdiVol. Die Aufzeichnungen sind bei Erwachsenen zehn Jahre aufzubewahren (StrlSchG § 85 Abs. 2 S. 1
+  Nr. 2 Buchst. a). Die Einträge sind Grundlage der Zählungen im Quartalsbericht.'
+constraints_de: Nur Untersuchungen der Früherkennung. Eine CT des Thorax aus anderem Anlass gehört nicht
+  hierher, auch wenn sie für den Mindestabstand von zwölf Monaten zählt (lastQualifyingChestCtDate).
+care_process:
+  trigger: Durchführung einer Niedrigdosis-CT zur Früherkennung (Erst-, Regel- oder Kontrolluntersuchung)
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - first-reader
+  - radiation-protection-responsible
+  role_notes: Die Strahlenschutzverantwortlichen sorgen für die Einhaltung der technischen Anforderungen
+    (LuKrFrühErkV § 4 Abs. 1 S. 2). Die Aufnahme selbst führen in der Regel Medizinische Technolog:innen
+    für Radiologie durch; das Rollenverzeichnis hat dafür noch keinen Eintrag.
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_12qrin2
+    label: Niedrigdosis-CT durchführen (§4, §5)
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    section: § 44 S. 1 (Dokumentation der Durchführung in der Patientenakte)
+    accessed: '2026-12-25'
+    locator: S. 29; docs/screening/quellen.json#Q02
+  - source: strlschg
+    section: § 85 Abs. 1 S. 2 Nr. 2 (Zeitpunkt und Art der Anwendung); Abs. 2 S. 1 Nr. 2 Buchst. a (Aufbewahrung)
+    url: https://www.gesetze-im-internet.de/strlschg/__85.html
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q09
+  - source: lukrfrueherkv
+    section: § 4 Abs. 1 mit Anlage (technische Anforderungen, Verantwortung für die Einhaltung)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    section: § 41 Abs. 3 (Anforderungen an die Durchführung)
+    accessed: '2026-12-25'
+    locator: S. 27; docs/screening/quellen.json#Q02
+  - source: ebm-eba-87-2026-03
+    section: GOP 01871 und 01872
+    accessed: '2026-12-25'
+    locator: S. 2–4; docs/screening/quellen.json#Q06
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.13 (Qualitätssicherung, Zählungen und Zeitabstände)
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 80; docs/screening/quellen.json#Q12
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 26 der Quellenrecherche zur Früherkennung (Gruppe LDCT)
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 26)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Datentyp von string auf dateTime und Kardinalität auf 0..* geändert; Definition auf die
+        Durchführung mit Zeitpunkt beschränkt
+    - date: '2026-12-25'
+      change: Übereinstimmung mit der Anlage der Verordnung als beschriebenes Merkmal aufgenommen; Fundstellen
+        präzisiert und ergänzt
+    - date: '2026-12-25'
+      change: Kontextcode 275981009 aus der Codeliste in die Hinweise verschoben; Typ auf procedure geändert
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 6 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 8 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 2/2 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Fundstellen am Wortlaut von Verordnung, Richtlinie, Strahlenschutzgesetz, EBM und S3-Leitlinie
+      bestätigt; Datentyp und Kardinalität korrigiert.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Welche technischen Angaben sollen je Untersuchung erfasst werden, über die Übereinstimmung mit
+    der Anlage und den CTDIvol hinaus? Ein eigenes Element für Aufnahmeparameter ist bis zur Klärung zurückgestellt.
+- id: I2
+  type: clinical
+  status: open
+  text: Zählen Quartalsbericht und Auswertung untersuchte Personen oder Untersuchungen, und zählt die
+    Kontroll-LDCT mit? Davon hängt ab, wie die Einträge dieses Elements ausgewertet werden.
+- id: I3
+  type: clinical
+  status: open
+  text: Ist eine kurzfristige Wiederholung bei Lung-RADS-Kategorie 0 rechtlich eine Kontroll-LDCT nach
+    § 2 Abs. 2 LuKrFrühErkV? Die Verordnung regelt diesen Fall nicht ausdrücklich.
+- id: I4
+  type: terminology
+  status: open
+  text: Für die Art der Anwendung nach § 85 StrlSchG gibt es keinen Standardcode, und für die Niedrigdosis-CT
+    zur Früherkennung keinen OPS-Kode. Die Abgrenzung zur Art der Früherkennungsuntersuchung ist zu bestätigen.
+- id: I5
+  type: mapping
+  status: open
+  text: Offen ist, ob LOINC 79086-5 (CT Chest for screening WO contrast) im LOINC-ValueSet des MII-Bildgebungsprofils
+    enthalten ist. Das Profil verlangt außerdem einen Verweis auf eine Bildgebungsanforderung; die Überweisung
+    zur LDCT müsste dafür als ServiceRequest vorliegen.
+- id: I6
+  type: modelling
+  status: open
+  text: Kein Profil bildet die Übereinstimmung mit der Anlage der Verordnung ab. Zu entscheiden ist, ob
+    das Merkmal später ein eigenes Element wird.
+related_elements:
+- relation: specializes
+  target: mihub.lung.followup.ctThoraxScan.v0.1
+- relation: hasPart
+  target: mihub.lung.screening.ctdiVol.v0.1
+- relation: hasPart
+  target: mihub.lung.screening.screeningExaminationType.v0.1
