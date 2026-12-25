@@ -35,15 +35,22 @@ standard_mappings:
   resource: Observation
   path: Observation.code; Observation.valueQuantity; Observation.method; Observation.component; Observation.bodySite;
     hasMember vom Rundherd
-  notes: Hauptziel, stabil (Bildgebung 2026.0.0). SNOMED-Codes in code müssen dort Clinical findings sein;
-    246120007 erfüllt das nicht und kann nur als weiteres Coding stehen.
+  notes: Alternative, stabil (Bildgebung 2027.0.0); für 2026.0.0 das einzige Ziel, weil es das Messprofil
+    dort nicht gibt. SNOMED CT 246120007 (Nodule size) ist in code nicht zulässig, auch nicht als weiteres
+    Coding. Ab 2027.0.0 passen 439984002 (Diameter of structure by imaging measurement) und 439749006
+    (Volume of structure by imaging measurement); in 2026.0.0 ist nur ein lokaler Code oder ein Code eines
+    anderen Systems möglich.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-messung
   resource: Observation
   path: Observation.code; Observation.valueQuantity; Observation.method.coding:sct; Observation.component;
     Observation.bodySite; Observation.derivedFrom
-  notes: Ballot-Fassung 2027.0.0-ballot.1, Zielbild für Messwerte. Der Wert ist immer eine Quantity mit
-    UCUM; der solide Anteil passt als component.
+  notes: Hauptziel, stabil (Bildgebung 2027.0.0); in 2026.0.0 nicht enthalten. Der Wert ist immer eine
+    Quantity mit UCUM; in code passen SNOMED CT 439984002 (Diameter of structure by imaging measurement)
+    und 439749006 (Volume of structure by imaging measurement). Der solide Anteil ist als component nur
+    mit Freitext in component.code.text möglich, weil dort nur SNOMED-Codes erlaubt sind; mit RadLex RID50154
+    (solid component of part-solid pulmonary nodule) gehört er als component in das Profil Radiologische
+    Beobachtung.
 - standard: other
   profile_or_url: http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C138078
   resource: NCIt-Konzept 'Size of Persistent and Solid Component of a Sub-Solid Pulmonary Nodule'
@@ -61,8 +68,8 @@ standard_mappings:
   profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/chapter_A.html#sect_TID_1411
   resource: TID 1500 > TID 1411 Volumetric ROI Measurements and Qualitative Evaluations / TID 1501 / TID
     1419 ROI Measurements
-  path: Measurement Group (Tracking Identifier/UID) > Measurement (TID 300) mit Derivation/Measurement
-    Method
+  path: 'Measurement Group (Tracking Identifier/UID) > Messwert: in TID 1411 über TID 1419, in TID 1501
+    über TID 300, jeweils mit Derivation und Measurement Method'
   notes: DICOM PS3.16. Ausgabe der CAD-Volumetrie; SNOMED CT 118565006 (Volume) und 81827009 (Diameter)
     dienen dort als Namen der Messgröße.
 - standard: other
@@ -173,7 +180,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -207,6 +214,14 @@ provenance:
       change: Codes für Messgröße und soliden Anteil aus den Codings in die Erläuterung verschoben; Mappings
         gekürzt
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Hauptziel ist jetzt das seit 2027.0.0 stabile MII-Messprofil, das Profil Radiologische Beobachtung
+        ist Alternative; zulässige Codes sind berichtigt. DICOM-Pfad genauer angegeben; die offenen Punkte
+        zu den Befundcodes und zu Lung-RADS 2026 sind entschieden.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -224,6 +239,12 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Fundstellen am Wortlaut geprüft; Definition, Datentyp, Einheiten und Kardinalität entsprechen
       der Vorlage
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, issues
+    result: 'MII Bildgebung 2026.0.0 und 2027.0.0 am Paket und an tx.fhir.de geprüft: 246120007 in code
+      auch als weiteres Coding nicht zulässig (berichtigt), 439984002 und 439749006 ab 2027.0.0 zulässig;
+      Messprofil stabil, component.code nur mit SNOMED CT. DICOM PS3.16 2026e: TID 1411 mit TID 1419,
+      TID 1501 mit TID 300 (berichtigt). Lung-RADS v2026 gelesen. Keine Prüfung mit dem HL7-Validator.'
 issues:
 - id: I1
   type: clinical
@@ -247,15 +268,22 @@ issues:
     fertige Standardcodes.
 - id: I5
   type: mapping
-  status: open
+  status: decided
   text: Das stabile MII-Profil lässt in code nur SNOMED-Befundcodes zu. Zu prüfen ist, ob 439984002 (Diameter
     of structure by imaging measurement) oder ein Hinweis an die MII weiterhilft.
+  resolved: '2026-12-25'
+  resolution: Seit Bildgebung 2027.0.0 sind 439984002 (Diameter of structure by imaging measurement) und
+    439749006 (Volume of structure by imaging measurement) in code zulässig, im Messprofil und in der
+    Radiologischen Beobachtung. Hauptziel ist das jetzt stabile Messprofil.
 - id: I6
   type: source
-  status: open
+  status: decided
   text: Das ACR hat im November 2026 eine neue Lung-RADS-Fassung veröffentlicht. Das Element folgt der
-    Fassung 2022, auf der die deutsche Fassung beruht. Die Abweichungen der neuen Fassung sind noch nicht
-    am Original geprüft.
+    Fassung 2022, auf der die deutsche Fassung beruht. Die Fassung 2026 wurde am 2026-12-25 am Original
+    gelesen. Neu sind Durchmesser in ganzen Millimetern; Volumenangaben entfallen in der Tabelle, Volumetrie-Software
+    bleibt zulässig. Maßgeblich bleibt V-Lung-RADS 2022.
+  resolved: '2026-12-25'
+  resolution: Am Element ändert sich nichts; es folgt weiter V-Lung-RADS 2022.
 related_elements:
 - relation: isPartOf
   target: mihub.lung.screening.pulmonaryNoduleFinding.v0.1

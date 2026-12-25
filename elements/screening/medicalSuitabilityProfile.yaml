@@ -34,16 +34,18 @@ standard_mappings:
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
   resource: Observation
-  path: Observation.value[x]
-  notes: 'hl7.fhir.r4.core 4.0.1. Hauptziel, weil kein Fachprofil existiert: Urteil als Wert, Belege über
-    derivedFrom. Für das Fälligkeitsdatum gibt es dort kein Feld; es wird abgeleitet oder als Aufgabe
-    geführt.'
+  path: Observation.value[x]; Observation.derivedFrom; Observation.extension (workflow-supportingInfo)
+  notes: 'hl7.fhir.r4.core 4.0.1. Hauptziel, weil kein Fachprofil existiert: Urteil als Wert; Beobachtungen,
+    Fragebögen und Dokumente als Belege über derivedFrom. Vorerkrankungen (Condition) sind dort nicht
+    zulässig und werden über die Extension http://hl7.org/fhir/StructureDefinition/workflow-supportingInfo
+    verknüpft. Für das Fälligkeitsdatum gibt es kein Feld; es wird abgeleitet oder als Aufgabe geführt.'
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/ClinicalImpression
   resource: ClinicalImpression
-  path: ClinicalImpression.summary; ClinicalImpression.finding.itemCodeableConcept; ClinicalImpression.investigation.item
+  path: ClinicalImpression.summary; ClinicalImpression.finding.itemCodeableConcept; ClinicalImpression.investigation.item;
+    ClinicalImpression.problem
   notes: hl7.fhir.r4.core 4.0.1, geringer Reifegrad. Alternative für ein ärztliches Gesamturteil mit Verweis
-    auf die Belege.
+    auf die Belege. Vorerkrankungen stehen in problem, andere Belege in investigation.item.
 - standard: mcode
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-comorbidities
   resource: Observation
@@ -53,12 +55,13 @@ standard_mappings:
   profile_or_url: https://hl7.lt/fhir/lung/Questionnaire/questionnaire-pre-ldct-lt-lung
   resource: Questionnaire
   path: Gruppe grp-functional-status (Fragen zu Selbstversorgung und Bettlägerigkeit)
-  notes: HL7 Litauen, Lung-IG 0.0.1, Entwurf. Fragt nur den Funktionsstatus vor der Untersuchung ab.
+  notes: HL7 Litauen, Lung-IG 0.0.1, Entwurf auf Basis von FHIR R5, nur als CI-Build abrufbar (build.fhir.org/ig/HL7LT/ig-lt-lung).
+    Fragt nur den Funktionsstatus vor der Untersuchung ab.
 - standard: other
   profile_or_url: https://nrdrsupport.acr.org/support/solutions/articles/11000041247
   resource: ACR LCSR & IPN Data Dictionary
   path: Item 131 (Begleiterkrankungen)
-  notes: Register des American College of Radiology, Datenwörterbuch 2026-05-28. Erfasst Begleiterkrankungen,
+  notes: Register des American College of Radiology, Datenwörterbuch 2026-12-21. Erfasst Begleiterkrankungen,
     die die Lebenserwartung begrenzen, aber kein Urteil zur Eignung.
 instruction_de: 'Gesamturteil aus Anamnese und bekannten Vorerkrankungen; auf zusätzliche Untersuchungen
   sollte dafür verzichtet werden (S3-Leitlinie, Empf. 5.4). Teilnehmen sollen Personen, bei denen eine
@@ -137,9 +140,10 @@ evidence:
     accessed: '2026-12-25'
     locator: S. 77; docs/screening/quellen.json#Q12
   - source: blum-2026
-    section: Supplement, Abschnitt zur Dokumentation im Bericht
-    accessed: '2026-10-14'
-    locator: Supplement S. 5–6; docs/screening/quellen.json#Q15
+    section: 'Haupttext, Abschnitt zu Eignungsprüfung und Einschluss; Supplement Kap. 12, Abb. S 6 (Musterbericht:
+      Eignung Ja/Nein, Freitext zur Vorgeschichte)'
+    accessed: '2026-12-25'
+    locator: Supplement S. 19–20; docs/screening/quellen.json#Q15
 iso13972_metadata:
   type: evaluation
   keywords:
@@ -150,7 +154,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -182,6 +186,14 @@ provenance:
     - date: '2026-12-25'
       change: Gegenrichtung isPartOf zu eligibilityReport eingetragen
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: In den FHIR-R4-Mappings ist beschrieben, wie Vorerkrankungen als Belege verknüpft werden.
+        Fundstelle im Whitepaper von Blum et al. 2026 durch die passenderen Stellen ersetzt; Angaben zum
+        litauischen Leitfaden und zum ACR-Datenwörterbuch aktualisiert.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -199,6 +211,12 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Verordnung § 2 Abs. 1 S. 1 Nr. 3 Buchst. b und S3-Leitlinie Empf. 5.4 bis 5.6 am Wortlaut
       geprüft; das Whitepaper wurde nicht erneut geprüft.
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, evidence.guideline_references, issues
+    result: 'FHIR R4 (4.0.1) am Paket geprüft: Observation.derivedFrom und ClinicalImpression.investigation.item
+      lassen keine Condition zu, ClinicalImpression.problem und die Extension workflow-supportingInfo
+      schon (ergänzt). Blum et al. 2026 mit Supplement gelesen, Fundstelle berichtigt. HL7 Litauen Lung-IG
+      0.0.1 im CI-Build (FHIR R5) und ACR LCSR & IPN Data Dictionary vom 21.12.2026, Feld 131, bestätigt.'
 issues:
 - id: I1
   type: clinical
@@ -219,9 +237,8 @@ issues:
 - id: I4
   type: source
   status: open
-  text: Das Whitepaper von Blum et al. wurde im Dezember 2026 nicht am Wortlaut geprüft. Die S3-Leitlinie
-    verweist auf die Verordnung mit einer ungenauen Fundstelle; richtig ist § 2 Abs. 1 S. 1 Nr. 3 Buchst.
-    b.
+  text: Die S3-Leitlinie verweist auf die Verordnung mit einer ungenauen Fundstelle; richtig ist § 2 Abs.
+    1 S. 1 Nr. 3 Buchst. b.
 - id: I5
   type: mapping
   status: open

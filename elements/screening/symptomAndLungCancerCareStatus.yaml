@@ -38,19 +38,18 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-symptom/StructureDefinition/finding-observation
   resource: Observation
   path: Observation.value[x]
-  notes: MII-Modul Symptom 2027.0.0-ballot, noch nicht stabil. Hauptziel für den Status als Gesamtangabe;
-    der Fragecode bleibt lokal.
+  notes: MII-Modul Symptom 2027.0.0, stabil. Hauptziel für den Status als Gesamtangabe; der Fragecode
+    bleibt lokal.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-symptom/StructureDefinition/finding-condition
   resource: Condition
   path: Condition.code
-  notes: MII-Modul Symptom 2027.0.0-ballot, noch nicht stabil. Nur für eine optionale Liste einzelner
-    Symptome.
+  notes: MII-Modul Symptom 2027.0.0, stabil. Nur für eine optionale Liste einzelner Symptome.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
   resource: Condition
   path: Condition.verificationStatus
-  notes: MII-Basismodule 2026.0.1, stabil. Quelle, aus der sich Verdacht oder bekannte Lungenkrebsdiagnose
+  notes: MII-Basismodule 2027.0.0, stabil. Quelle, aus der sich Verdacht oder bekannte Lungenkrebsdiagnose
     ableiten lassen.
 - standard: fhir-isik
   profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKDiagnose
@@ -61,8 +60,8 @@ standard_mappings:
   profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Condition_Diagnosis
   resource: Condition
   path: Condition.code.coding:ICD-10-GM.extension:Diagnosesicherheit; Condition.code.coding:snomed
-  notes: KBV-Basisprofile, geprüft in Version 1.7.0, kein MIO. Entsprechung in der Praxis; die Diagnosesicherheit
-    kennzeichnet einen Verdacht. Pfade in Version 1.9.0 sind noch zu bestätigen.
+  notes: KBV-Basisprofile 1.10.0, stabil, kein MIO. Entsprechung in der Praxis; die Diagnosesicherheit
+    kennzeichnet einen Verdacht.
 - standard: other
   profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips
   resource: Condition
@@ -84,7 +83,7 @@ standard_mappings:
   profile_or_url: https://nrdrsupport.acr.org/support/solutions/articles/11000041247
   resource: ACR LCSR & IPN Data Dictionary
   path: Item 138 (Anlass der Untersuchung, Symptome)
-  notes: Register des American College of Radiology, Datenwörterbuch 2026-05-28. Pflichtfrage nach Anzeichen
+  notes: Register des American College of Radiology, Datenwörterbuch 2026-12-21. Pflichtfrage nach Anzeichen
     oder Symptomen von Lungenkrebs mit Ja oder Nein.
 instruction_de: 'Nach typischen Beschwerden wie neuem oder verändertem Husten, Bluthusten, Atemnot oder
   Gewichtsverlust fragen und Vorgeschichte prüfen. Treffen Symptome und laufende Behandlung zugleich zu,
@@ -153,9 +152,10 @@ evidence:
     accessed: '2026-12-25'
     locator: S. 110–111; docs/screening/quellen.json#Q12
   - source: kvbb-musterbericht-ldct-2026-05
-    section: Feld
-    accessed: '2026-10-14'
-    locator: docs/screening/quellen.json#X05
+    section: 'Nr. 1, Anamnese: bekannte Lungenkrebserkrankung (Ja/Nein); keine Frage nach Symptomen oder
+      Behandlung'
+    accessed: '2026-12-25'
+    locator: S. 1; docs/screening/quellen.json#X05
 iso13972_metadata:
   type: observation
   keywords:
@@ -166,7 +166,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -195,6 +195,14 @@ provenance:
         Behandlung sind getrennte Werte. Falsche Adresse zu § 5 Abs. 16 StrlSchG berichtigt, Doppelnennung
         entfernt, Tragende Gründe und S3-Leitlinie Empf. 16.7 ergänzt.'
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Zuordnungen auf stabile Fassungen aktualisiert (MII Symptom 2027.0.0, MII-Basismodul 2027.0.0,
+        KBV-Basisprofile 1.10.0, ACR Data Dictionary vom 21.12.2026). Fundstelle im Musterbericht der
+        KV Brandenburg eingegrenzt und offener Punkt I3 abgeschlossen.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -212,6 +220,12 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Richtlinie § 38 Abs. 3, Strahlenschutzgesetz § 5 Abs. 16, Tragende Gründe und S3-Leitlinie
       Empf. 16.7 am Wortlaut geprüft; der Musterbericht wurde nicht erneut geprüft.
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, evidence.guideline_references, issues
+    result: 'An den Paketen MII Symptom 2027.0.0 (stabil), MII-Basismodul 2027.0.0 und kbv.basis 1.10.0
+      geprüft: zitierte Pfade vorhanden und unverändert. ACR LCSR & IPN Data Dictionary vom 21.12.2026:
+      Feld 138 bestätigt. Musterbericht der KV Brandenburg (PDF vom 12.05.2026) gelesen: fragt nur nach
+      bekanntem Lungenkrebs, Fundstelle berichtigt'
 issues:
 - id: I1
   type: clinical
@@ -226,9 +240,11 @@ issues:
     Verdacht, etwa chronischer Husten bei Rauchenden, sind schwer einzuordnen.
 - id: I3
   type: source
-  status: open
+  status: decided
   text: Der Musterbericht der Kassenärztlichen Vereinigung Brandenburg wurde im Dezember 2026 nicht erneut
     am Wortlaut geprüft. Er dient nur als Beispiel für ein Formularfeld.
+  resolved: '2026-12-25'
+  resolution: Am 2026-12-25 gelesen; die Vorlage deckt nur die Frage nach bekanntem Lungenkrebs ab.
 - id: I4
   type: terminology
   status: open
@@ -237,7 +253,7 @@ issues:
 - id: I5
   type: mapping
   status: open
-  text: Das MII-Modul Symptom liegt nur als Entwurf vor, ISiK hat kein Symptomprofil.
+  text: Das MII-Modul Symptom ist seit Version 2027.0.0 stabil, ISiK hat kein Symptomprofil.
 - id: I6
   type: privacy
   status: open

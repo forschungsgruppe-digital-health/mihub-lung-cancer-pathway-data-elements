@@ -33,21 +33,22 @@ value_set:
     display: Electrolytes 1998 panel - Serum or Plasma
     role: value
   notes: 'Antwortwerte (Panel/Parameter) sind LOINC-codierte Laboruntersuchungen bzw. -panels (Observation.code;
-    MII-KDS-Modul Laborbefund, Profil ObservationLab: Bindung an LOINC-Codes der Laborklasse, CLASSTYPE
-    1). SNOMED CT 15220000 bezeichnet nur das Element (Laborprozedur), KDL LB120107 die Dokumentklasse
-    des Laborbefunds; beide sind keine Antwortwerte. LOINC 58410-2 „CBC panel - Blood by Automated count“
-    (Blutbild) und 24326-1 „Electrolytes 1998 panel - Serum or Plasma“ (Elektrolyte) sind Beispiele für
-    Antwortwerte; weitere LOINC-Codes der Laborklasse sind zulässig (CRP, Kreatinin und Leberwerte erst
-    nach Prüfung an beiden Terminologieservern aufnehmen).'
+    MII-KDS-Modul Laborbefund, Profil ObservationLab: Slice code.coding:loinc EXTENSIBLE an LOINC-Codes
+    der Laborklasse, CLASSTYPE 1). SNOMED CT 15220000 bezeichnet nur das Element (Laborprozedur), KDL
+    LB120107 die Dokumentklasse des Laborbefunds; beide sind keine Antwortwerte. LOINC 58410-2 „CBC panel
+    - Blood by Automated count“ (Blutbild) und 24326-1 „Electrolytes 1998 panel - Serum or Plasma“ (Elektrolyte)
+    sind Beispiele für Antwortwerte; weitere LOINC-Codes der Laborklasse sind zulässig (CRP, Kreatinin
+    und Leberwerte erst nach Prüfung an beiden Terminologieservern aufnehmen).'
 standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ObservationLab
   resource: Observation (ObservationLab)
   path: Observation.code; Datum in Observation.effectiveDateTime
-  notes: 'MII KDS Laborbefund 2026.0.3 (MII_PR_Labor_Laboruntersuchung; stabil). Observation.code MS,
-    preferred an das IPS-ValueSet der Laborbeobachtungen gebunden (LOINC, aktive Codes der Laborklasse,
-    CLASSTYPE 1); category 1..* mit LOINC 26436-6 „Laboratory studies (set)“ und observation-category
-    laboratory; effective[x] 1..1 (dateTime); value[x] Quantity, CodeableConcept, Range oder Ratio. Zusammenfassender
+  notes: 'MII KDS Laborbefund 2027.0.1 (MII_PR_Labor_Laboruntersuchung; stabil). code.coding:loinc (0..*)
+    EXTENSIBLE an http://hl7.org/fhir/uv/ips/ValueSet/results-laboratory-pathology-observations-uv-ips
+    (LOINC, aktive Codes, CLASSTYPE 1, vier Klassen ausgenommen); category:observation-category 1..1 =
+    laboratory (LOINC 26436-6 „Laboratory studies (set)“ seit 2027 nicht mehr verlangt); effective[x]
+    1..1 (dateTime oder Period); value[x] Quantity, CodeableConcept, Range oder Ratio. Zusammenfassender
     Bericht: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/DiagnosticReportLab
     (siehe laboratoryResultsReport).'
 constraints_de: Keine routinemäßige Bestimmung von Serum-Tumormarkern in der Nachsorge (S3 Kap. 16.3.4,
@@ -106,7 +107,7 @@ iso13972_metadata:
   - Nachsorge-WG (Klinik-Spur, Excel-Erhebung 2026-07)
   - MiHUB Konsortium AP8 — Leitlinien-Abgleich 2026-10
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-13'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -154,6 +155,13 @@ provenance:
     reference: docs/audit-log.md §13.5, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
       docs/audit-log.md §32; docs/audit-log.md §33
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: 'Mapping auf MII KDS Laborbefund 2027.0.1 umgestellt und berichtigt: Bindung am Slice code.coding:loinc,
+        Kategorie nur noch laboratory, effective[x] auch als Period; Hinweis zum Wertebereich angeglichen.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -183,6 +191,11 @@ provenance:
     scope: Hinweis-, Mapping- und Prüftexte
     result: offizielle LOINC-Namen zu 1 LOINC-Code(s) in Hinweis-, Mapping- und Prüftexten ergänzt (Pflicht
       der LOINC-Lizenz)
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, value_set.notes
+    result: 'MII KDS Laborbefund 2027.0.1 am FHIR-Paket geprüft (ObservationLab: code.coding:loinc, category,
+      effective[x], value[x]); drei Angaben gegenüber 2026.0.3 geändert und berichtigt. IPS-ValueSet an
+      hl7.fhir.uv.ips 2.0.1 bestätigt.'
 related_elements:
 - relation: isPartOf
   target: mihub.lung.primarycare.laboratoryResultsReport.v0.1

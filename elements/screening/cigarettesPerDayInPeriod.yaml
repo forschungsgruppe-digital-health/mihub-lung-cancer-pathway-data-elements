@@ -30,9 +30,10 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-kardio/StructureDefinition/mii-pr-kardio-observation-rauchen
   resource: Observation
   path: Observation.component:zigarettenProTag.valueQuantity
-  notes: MII-Modul Kardiologie 2027.0.0-ballot, noch nicht stabil. Die Komponente hat keinen eigenen Zeitraum
-    und fasst nur einen Wert je Observation. Ihr Code LOINC 63640-7 (How many cigarettes per day do, or
-    did, you smoke) steht für Antwortkategorien und passt nicht zu einer Mengenangabe.
+  notes: MII-Modul Kardiologie 2027.0.0-ballot, noch nicht stabil. Die Komponente ist wiederholbar, hat
+    aber keinen eigenen Zeitraum; mehrere Werte lassen sich deshalb keinem Konsumabschnitt zuordnen. Ihr
+    Code LOINC 63640-7 (How many cigarettes per day do, or did, you smoke) steht für Antwortkategorien
+    und passt nicht zu einer Mengenangabe.
 - standard: fhir-isik
   profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKLebensZustand
   resource: Observation
@@ -43,8 +44,9 @@ standard_mappings:
   profile_or_url: https://raw.githubusercontent.com/openEHR/CKM-mirror/master/local/archetypes/entry/evaluation/openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2.adl
   resource: openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2
   path: /data[at0001]/items[at0029]/items[at0064]/items[at0023] (Typical use (units))
-  notes: openEHR CKM, Revision 2.0.1, veröffentlicht. Typischer Konsum je Episode mit der Einheit 1/d.
-    Der Bezug auf den Jahresdurchschnitt ist nicht ausdrücklich vorgesehen.
+  notes: openEHR CKM, Revision 2.0.2, veröffentlicht. Typischer Konsum je Episode mit der Einheit 1/d.
+    Den Durchschnitt über einen festen Zeitraum schließt der Archetyp aus; at0023 ist deshalb nur eine
+    Näherung.
 instruction_de: 'Je Konsumabschnitt genau ein Wert. Schwankt der Konsum innerhalb eines Jahres, den Jahresdurchschnitt
   schätzen. Angaben in Packungen umrechnen: Eine Packung zählt als 20 Zigaretten, das ist auch der Teiler
   in der Verordnung. Verbindlichkeit: mittelbar. Die Verordnung braucht den Wert für die Berechnung der
@@ -105,7 +107,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -134,6 +136,13 @@ provenance:
         gesetzt; Studienschwellen und Risikomodell aus der Definition entfernt. Kardinalität auf einen
         Wert je Abschnitt festgelegt. LOINC-Code aus den Codings in die Hinweise verschoben.'
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: 'Mapping auf das MII-Modul Kardiologie berichtigt: Die Komponente ist wiederholbar, hat
+        aber keinen Zeitraum. Beim openEHR-Archetyp Revision 2.0.2 und die Grenze des Felds at0023 vermerkt.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -151,6 +160,11 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Verordnung § 1 Abs. 2 S. 2 und S3-Leitlinie Statement 5.2 am Wortlaut geprüft; ein Wert je
       Abschnitt.
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings
+    result: 'MII Kardiologie 2027.0.0-ballot am Paket geprüft: zigarettenProTag ist 0..* mit genau einem
+      Wert je Komponente (berichtigt). openEHR tobacco_smoking_summary.v2, Revision 2.0.2: Der Archetyp
+      schließt den Durchschnitt über einen festen Zeitraum aus (berichtigt).'
 issues:
 - id: I1
   type: clinical

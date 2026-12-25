@@ -62,16 +62,17 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
   resource: Observation
   path: Observation.valueCodeableConcept; Observation.component
-  notes: Bildgebung 2026.0.0, stabil. SNOMED CT 1362105002 ist dort als Observation.code nicht zulässig,
-    weil nur klinische Befunde erlaubt sind; bis zu einer Änderung ist ein lokaler Code oder RadLex RID50134
-    zu verwenden. Version, Grund bei Kategorie 0 und Zusatz S als Komponenten. Im Ballot 2027.0.0-ballot.1
-    bleibt die Bindung gleich.
+  notes: Bildgebung 2027.0.0, stabil (gilt ebenso für 2026.0.0). SNOMED CT 1362105002 ist in beiden Fassungen
+    als Observation.code nicht zulässig, weil nur klinische Befunde und seit 2027.0.0 bildgebende Messgrößen
+    (unter SNOMED CT 399060005, Imaging observable) erlaubt sind; bis zu einer Änderung ist ein lokaler
+    Code oder RadLex RID50134 zu verwenden. Version, Grund bei Kategorie 0 und Zusatz S als Komponenten.
+    Ab 2027.0.0 muss der lokale Code der Kategorie ein system (CodeSystem-URL) tragen.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
   resource: DiagnosticReport
   path: DiagnosticReport.result; DiagnosticReport.conclusionCode
-  notes: Bildgebung 2026.0.0, stabil. Kategorien je Befundung als Einzelbeobachtungen; die abschließende
-    Kategorie kann zusätzlich als lokaler Code in conclusionCode stehen.
+  notes: Bildgebung 2027.0.0, stabil (gilt ebenso für 2026.0.0). Kategorien je Befundung als Einzelbeobachtungen;
+    die abschließende Kategorie kann zusätzlich als lokaler Code in conclusionCode stehen.
 - standard: other
   profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/ObservationFindingEuImaging
   resource: Observation
@@ -170,7 +171,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -208,6 +209,13 @@ provenance:
     - date: '2026-12-25'
       change: Gegenrichtung isPartOf zu structuredScreeningReport eingetragen
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Mappings auf das MII-Modul Bildgebung 2027.0.0 aktualisiert, mit der neuen Pflicht zur CodeSystem-Adresse
+        bei lokalen Codes. Im offenen Punkt zu Lung-RADS 2026 steht jetzt das Ergebnis der Durchsicht.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -225,6 +233,12 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: S3-Empfehlung 5.9 mit Tabelle 17, Tragende Gründe, Richtlinie und Vorgaben der Bundesärztekammer
       (Kap. 3 und 4) am Wortlaut bestätigt; die Klassifikation ist empfohlen, nicht vorgeschrieben.
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, issues
+    result: 'MII Bildgebung 2027.0.0 am Paket und an tx.fhir.de geprüft: 1362105002 weiterhin nicht im
+      geforderten ValueSet; system und code sind im Coding des Werts neu Pflicht. Lung-RADS v2026 (Tabelle,
+      Anmerkungen, Änderungsdokument) gelesen: Kategorien unverändert. Angabe RadLex 4.2 als Stand der
+      Zuordnung beibehalten.'
 issues:
 - id: I1
   type: privacy
@@ -239,9 +253,9 @@ issues:
 - id: I3
   type: clinical
   status: open
-  text: Das ACR hat 2026 eine neue Fassung von Lung-RADS herausgegeben, deren Inhalt hier nicht geprüft
-    wurde. Maßgeblich bleibt die deutsche Fassung von 2022; Abweichungen und eine spätere Umstellung sind
-    zu klären.
+  text: 'Das ACR hat 2026 eine neue Fassung von Lung-RADS herausgegeben. Sie wurde am 2026-12-25 am Original
+    gelesen: Die Kategorien bleiben, die Zuordnung einzelner Befunde ändert sich. Maßgeblich bleibt V-Lung-RADS
+    2022; eine spätere Umstellung ist zu klären.'
 - id: I4
   type: terminology
   status: open

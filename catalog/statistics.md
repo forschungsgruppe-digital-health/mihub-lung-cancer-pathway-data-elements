@@ -14,29 +14,29 @@
 | --- | --- |
 | Datenelemente | 175 |
 | Codings | 724 |
-| Standard-Mappings | 542 |
-| verschiedene Mapping-Ziele mit Profil/URL (Standard + Profil/URL) | 189 |
+| Standard-Mappings | 544 |
+| verschiedene Mapping-Ziele mit Profil/URL (Standard + Profil/URL) | 188 |
 | Mappings ohne Profil/URL (nur Ressource angegeben) | 21 |
 | Elemente mit mindestens einem Standard-Mapping | 175 |
-| davon nur mit generischem FHIR-R4-Ziel (alle Einträge `fhir-r4-base`) | 38 |
+| davon nur mit generischem FHIR-R4-Ziel (alle Einträge `fhir-r4-base`) | 35 |
 | Elemente ohne Standard-Mapping | 0 |
-| Quellenangaben | 689 |
-| offene Punkte (`issues`) | 475 |
+| Quellenangaben | 690 |
+| offene Punkte (`issues`) | 461 |
 | Elemente mit offenen Punkten | 154 |
 
 ## Datenelemente je Phase
 
 | Phase | Elemente | mit Mapping | davon nur generisch | ohne Mapping | Codings | Quellenangaben | offene Punkte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| screening | 51 | 51 | 2 | 0 | 194 | 272 | 264 |
-| initialentry | 12 | 12 | 8 | 0 | 90 | 54 | 51 |
+| screening | 51 | 51 | 2 | 0 | 194 | 273 | 252 |
+| initialentry | 12 | 12 | 5 | 0 | 90 | 54 | 49 |
 | diagnostics | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | treatment | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | followup | 34 | 34 | 6 | 0 | 149 | 121 | 60 |
 | surveillance | 20 | 20 | 3 | 0 | 71 | 78 | 26 |
 | palliative | 20 | 20 | 9 | 0 | 52 | 50 | 31 |
 | primarycare | 38 | 38 | 10 | 0 | 168 | 114 | 43 |
-| gesamt | 175 | 175 | 38 | 0 | 724 | 689 | 475 |
+| gesamt | 175 | 175 | 35 | 0 | 724 | 690 | 461 |
 
 „Nur generisch“ heißt: Alle Mapping-Einträge des Elements haben den Standard `fhir-r4-base`. Ob es ein spezifisches Profil oder Feld gibt, wurde am 2026-11-28 für Nachsorge, Surveillance und Palliativ geprüft (in den geprüften Standards keines gefunden; Berichte: `docs/audit-log.md` §17.6), für die Hausarzt-Phase, die Früherkennung und den konventionellen Einstieg nicht.
 
@@ -62,7 +62,7 @@
 
 | Standard | Mappings | Elemente |
 | --- | --- | --- |
-| fhir-mii-kds | 188 | 122 |
+| fhir-mii-kds | 190 | 125 |
 | fhir-r4-base | 110 | 101 |
 | other | 92 | 39 |
 | openehr-archetype | 32 | 30 |
@@ -81,7 +81,7 @@
 
 | Standard | screening | initialentry | diagnostics | treatment | followup | surveillance | palliative | primarycare | gesamt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| fhir-mii-kds | 42 | 4 | 0 | 0 | 26 | 17 | 11 | 22 | 122 |
+| fhir-mii-kds | 42 | 7 | 0 | 0 | 26 | 17 | 11 | 22 | 125 |
 | fhir-r4-base | 27 | 12 | 0 | 0 | 18 | 8 | 19 | 17 | 101 |
 | other | 36 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 39 |
 | openehr-archetype | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 |
@@ -117,9 +117,9 @@
 | S3-LL Supportive Therapie | 9 | 6 |
 | StrlSchG | 6 | 5 |
 | ACR Lung-RADS v2022 | 5 | 5 |
+| S3-LL Tabakentwöhnung | 5 | 4 |
 | AG LONKO / Survivorship | 4 | 4 |
 | DKG-Erhebungsbogen Lunge | 4 | 3 |
-| S3-LL Tabakentwöhnung | 4 | 3 |
 | BMV-Ä | 3 | 3 |
 | G-BA Tragende Gründe Versicherteninformation LDCT | 3 | 3 |
 | KVBB Musterbericht LDCT | 3 | 3 |
@@ -165,9 +165,9 @@ Die Sammelquelle `andere` ist hier nach dem Kurztitel aus `version` aufgeteilt.
 | S3-LL Supportive Therapie | 0 | 0 | 0 | 0 | 1 | 4 | 0 | 1 | 6 |
 | StrlSchG | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | ACR Lung-RADS v2022 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
+| S3-LL Tabakentwöhnung | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 4 |
 | AG LONKO / Survivorship | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 3 | 4 |
 | DKG-Erhebungsbogen Lunge | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
-| S3-LL Tabakentwöhnung | 1 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 3 |
 | BMV-Ä | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 | G-BA Tragende Gründe Versicherteninformation LDCT | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 | KVBB Musterbericht LDCT | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
@@ -196,7 +196,7 @@ Die Sammelquelle `andere` ist hier nach dem Kurztitel aus `version` aufgeteilt.
 | --- | --- | --- |
 | ohne | 466 | 157 |
 | EK | 132 | 96 |
-| A | 41 | 25 |
+| A | 42 | 25 |
 | B | 36 | 20 |
 | 0 | 10 | 10 |
 | Statement | 4 | 4 |
@@ -206,20 +206,18 @@ Die Sammelquelle `andere` ist hier nach dem Kurztitel aus `version` aufgeteilt.
 | Evidenzlevel (Notation der jeweiligen Quelle) | Quellenangaben | Elemente |
 | --- | --- | --- |
 | ohne | 598 | 173 |
-| 2 (oxford-2011) | 34 | 19 |
-| 3 (oxford-2011) | 16 | 11 |
-| 1 (oxford-2011) | 10 | 7 |
-| 3 (sign) | 7 | 7 |
-| 1a (oxford-2009) | 4 | 3 |
+| 2 (oxford-2011) | 35 | 19 |
+| 3 (oxford-2011) | 21 | 14 |
+| 1 (oxford-2011) | 11 | 8 |
+| 1a (oxford-2009) | 5 | 4 |
 | 4 (sign) | 4 | 3 |
 | 1+ (sign) | 3 | 3 |
 | 1- (sign) | 2 | 1 |
+| 3 (sign) | 2 | 2 |
 | 4 (oxford-2011) | 2 | 2 |
 | ⊕⊕⊕⊕ (grade) | 2 | 1 |
 | ⊕⊕⊕⊕ bis ⊕⊕⊕⊝ (grade) | 2 | 1 |
-| 1 (sign) | 1 | 1 |
 | 1b (oxford-2009) | 1 | 1 |
-| 2 (sign) | 1 | 1 |
 | 5 (oxford-2011) | 1 | 1 |
 | I–IIu (agiho-escmid) | 1 | 1 |
 

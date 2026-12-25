@@ -30,13 +30,14 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-behandlungsempfehlung
   resource: CarePlan
   path: CarePlan.activity.detail.scheduled[x] (Timing | Period | string)
-  notes: Stabil (Bildgebung 2026.0.0). Das Profil kennt kein Feld für den Abstand; übertragen wird das
-    berechnete Fälligkeitsdatum als Beginn des Zeitraums.
+  notes: Stabil (Bildgebung 2027.0.0, gilt ebenso für 2026.0.0). Das Profil kennt kein Feld für den Abstand;
+    übertragen wird das berechnete Fälligkeitsdatum als Beginn des Zeitraums.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-anforderung-bildgebung
   resource: ServiceRequest
   path: ServiceRequest.occurrence[x] (dateTime | Period | Timing)
-  notes: Stabil (Bildgebung 2026.0.0). Nur für die Anforderung der Kontroll-CT mit dem berechneten Fälligkeitsdatum.
+  notes: Stabil (Bildgebung 2027.0.0, gilt ebenso für 2026.0.0). Nur für die Anforderung der Kontroll-CT
+    mit dem berechneten Fälligkeitsdatum.
 - standard: other
   profile_or_url: https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/Lung-RADS/Lung-RADS-2022.pdf
   resource: ACR Lung-RADS v2022, Note 2 und Spalte „Management“
@@ -46,14 +47,15 @@ standard_mappings:
   profile_or_url: https://nrdrsupport.acr.org/support/solutions/articles/11000041247
   resource: ACR LCSR & IPN Data Dictionary
   path: '#224.3 und #224.4 (Beginn und Ende des empfohlenen Abstands)'
-  notes: 'Stand 28.05.2026. Nur Vergleich: Die beiden Felder gehören zum Registerteil für zufällig entdeckte
+  notes: 'Stand 21.12.2026. Nur Vergleich: Die beiden Felder gehören zum Registerteil für zufällig entdeckte
     Rundherde.'
 - standard: openehr-archetype
   profile_or_url: openEHR-EHR-INSTRUCTION.service_request.v1
   resource: INSTRUCTION
   path: '/activities[at0001]/description[at0009]/items[at0040] (Service due: DV_DATE_TIME | DV_TEXT |
-    DV_INTERVAL)'
-  notes: Archetyp in Entwicklung. Trägt den Fälligkeitstermin, nicht den Abstand.
+    DV_INTERVAL<DV_DATE_TIME>)'
+  notes: Archetyp in Entwicklung. Trägt in der Regel den Fälligkeitstermin; ein Abstand in Monaten ist
+    nur als Text möglich.
 instruction_de: 'Abstand in Monaten eintragen. Nennt die Leitlinie eine Spanne, wird der tatsächlich empfohlene
   Wert erfasst. Gerechnet wird ab dem Datum der beurteilten CT; das ist eine Projektregel nach Lung-RADS
   (Note 2) und dem Supplement zum Positionspapier (Anm. 2), nicht aus der Verordnung. Das Fälligkeitsdatum
@@ -147,7 +149,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -184,6 +186,13 @@ provenance:
     - date: '2026-12-25'
       change: Gegenrichtung isPartOf zu structuredScreeningReport eingetragen
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: 'Fassungen der Zuordnungen aktualisiert (MII Bildgebung 2027.0.0, ACR Data Dictionary vom
+        21.12.2026) und openEHR-Zuordnung berichtigt: Ein Abstand in Monaten ist dort als Text möglich.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -201,6 +210,12 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Fundstellen am Wortlaut geprüft; Definition, Datentyp, Einheit und Kardinalität entsprechen
       der Vorlage
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings
+    result: 'MII Bildgebung 2027.0.0 am Paket geprüft und mit 2026.0.0 verglichen: zitierte Pfade in beiden
+      Fassungen gleich. ACR LCSR & IPN Data Dictionary vom 21.12.2026: Felder 224.3 und 224.4 inhaltlich
+      unverändert. openEHR INSTRUCTION.service_request.v1: at0040 erlaubt DV_DATE_TIME, DV_TEXT und DV_INTERVAL<DV_DATE_TIME>;
+      Angabe berichtigt'
 issues:
 - id: I1
   type: clinical

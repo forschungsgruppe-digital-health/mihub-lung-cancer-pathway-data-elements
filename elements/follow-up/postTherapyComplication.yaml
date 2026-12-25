@@ -94,12 +94,12 @@ standard_mappings:
   resource: Condition
   path: Condition.code.coding:icd10-gm (z. B. J70.0, J70.1, T66) bzw. :sct (z. B. 84004001); Condition.recordedDate;
     Condition.onset[x]
-  notes: MII KDS Diagnose, seit 2026 im Paket de.medizininformatikinitiative.kerndatensatz.base (2026.0.1;
+  notes: MII KDS Diagnose, seit 2026 im Paket de.medizininformatikinitiative.kerndatensatz.base (2027.0.0;
     letzte Einzelversion diagnose 2025.0.1); wie das übergeordnete Element treatmentSideEffectOrComplication.
     code 1..1 mit den Slices icd10-gm, alpha-id, sct und orphanet (je REQUIRED-ValueSet); recordedDate
-    1..1; onset[x] dateTime, Period oder Age. Die auslösende Therapie ist im Profil nicht abgebildet;
-    es kennt nur extension:ReferenzPrimaerdiagnose (condition-related, 0..1) als Verweis auf eine andere
-    Diagnose.
+    1..1; onset[x] dateTime, Period, Age oder Range. Auslösende Therapie seit 2027.0.0 über extension:Ursache
+    (condition-dueTo, 0..*), z. B. Reference auf Procedure oder MedicationStatement; extension:ReferenzPrimaerdiagnose
+    (condition-related, 0..1) verweist auf eine andere Diagnose.
 care_process:
   trigger: Bei Erstvorstellung innerhalb von 8 Wochen nach Therapieende (nach OP Stadium I–III; nach RT/RCT
     Stadium I–II; NSCLC Stadium III nach RT/RCT) und bei jeder Folgevisite
@@ -159,7 +159,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.1
+  version_number: 0.1.2
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -215,6 +215,14 @@ provenance:
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §16; docs/audit-log.md §17; docs/audit-log.md §19; docs/audit-log.md §21; docs/audit-log.md §25;
       docs/audit-log.md §32
+  - version: 0.1.2
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: 'Mapping auf MII KDS Diagnose (Paket base) auf 2027.0.0 umgestellt und berichtigt: Die auslösende
+        Therapie ist dort über extension:Ursache abbildbar, onset[x] erlaubt auch Range. Offener Punkt
+        zur auslösenden Therapie angeglichen.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -246,6 +254,10 @@ provenance:
   - run: 2026-12-20-audit-log-21
     scope: issues, care_process.responsible_role, related_elements
     result: offener Punkt zur Kategorie; Gegenrichtung ergänzt; Rollenname vereinheitlicht
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, issues
+    result: 'MII KDS Diagnose im Paket base 2027.0.0 am FHIR-Paket geprüft: extension:Ursache 0..* (condition-dueTo)
+      und onsetRange neu gegenüber 2026.0.1, Angaben berichtigt; code-Slices und recordedDate unverändert.'
 issues:
 - id: I1
   type: mapping
@@ -277,9 +289,9 @@ issues:
     und 767659008, nicht bei 205237003 (Pneumonitis) und 709073001 (Neurocognitive disorder); dependsOn
     curativeTreatmentModality gilt nur auf Elementebene. Zu entscheiden: (a) Teilangabe „auslösende Therapie“
     (OP / Strahlentherapie / systemische Therapie / mehrere / unklar) je Eintrag, einheitlich mit treatmentSideEffectOrComplication;
-    (b) FHIR-Abbildung, zu prüfen: Extension condition-dueTo → Procedure bzw. AdverseEvent.suspectEntity
-    wie in adverseEventCtcaeGrade; (c) keine Zuordnung, wenn sie nicht sicher möglich ist (z. B. Müdigkeit),
-    Hinweis über reasonForEncounter.'
+    (b) FHIR-Abbildung: MII Diagnose 2027.0.0 enthält extension:Ursache (condition-dueTo), z. B. → Procedure;
+    alternativ AdverseEvent.suspectEntity wie in adverseEventCtcaeGrade; (c) keine Zuordnung, wenn sie
+    nicht sicher möglich ist (z. B. Müdigkeit), Hinweis über reasonForEncounter.'
 - id: I3
   type: clinical
   status: open

@@ -63,13 +63,20 @@ value_set:
       reaction
     role: value
 standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/DiagnosticReportLab
+  resource: DiagnosticReport
+  path: DiagnosticReport.code.coding:loinc-labReport (LOINC 11502-2 „Laboratory report“); DiagnosticReport.effective[x]
+    (Abnahme); DiagnosticReport.result
+  notes: MII KDS Laborbefund 2027.0.1, stabil. Die Laborgruppe steht nicht in DiagnosticReport.code, sondern
+    je Gruppe in einer ObservationLab mit Observation.code.coding:loinc und hasMember auf die Einzelwerte.
+    Pflicht sind außerdem identifier, basedOn, category, subject und issued.
 - standard: fhir-r4-base
   profile_or_url: http://hl7.org/fhir/StructureDefinition/DiagnosticReport
   resource: DiagnosticReport
   path: DiagnosticReport.code (Laborgruppe); DiagnosticReport.effectiveDateTime (Abnahme); DiagnosticReport.result
     (Einzelwerte als Observation)
-  notes: FHIR R4 (4.0.1), ohne Profil. Nationales Ziel ist das MII-Modul Labor; das Paket ist noch nicht
-    geprüft.
+  notes: FHIR R4 (4.0.1), ohne Profil. Rückfallziel, wenn das MII-Modul Labor nicht genutzt wird.
 instruction_de: 'Je Laborgruppe einen Eintrag mit Abnahmedatum anlegen; Einzelwerte mit Einheit und Referenzbereich
   aus dem Laborbefund übernehmen. Die LDH gehört nicht zur Basisliste der S3-Leitlinie in Kap. 6.2. Sie
   stammt aus Onkopedia und aus Empf. 8.34 (NSCLC, besonders Stadium III) und Statement 9.2 (SCLC), die
@@ -132,7 +139,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-12-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -160,6 +167,13 @@ provenance:
       change: 'Harnsäure, NSE und CEA aus der Werteliste genommen: Nur Onkopedia SCLC nennt sie, und von
         routinemäßigen Tumormarkern rät die S3-Leitlinie ab; als offener Punkt geführt'
     reference: docs/audit-log.md §18; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Abbildung auf das MII-Modul Labor (Laborbefund 2027.0.1) ergänzt; FHIR R4 ohne Profil ist
+        jetzt Rückfallziel. Der offene Punkt dazu ist entschieden.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-12-04-extraktion-codes
     scope: value_set.codings
@@ -171,6 +185,11 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: 5 Fundstellen am Wortlaut geprüft; Definition gekürzt, Rollen der Codes getrennt, Datentyp
       und Kardinalität bestätigt
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, issues
+    result: 'MII KDS Laborbefund 2027.0.1 am Paket geprüft: DiagnosticReportLab mit LOINC 11502-2 „Laboratory
+      report“ als festem Code und Pflichtangaben, ObservationLab mit hasMember für Laborgruppen; Mapping
+      ergänzt, I5 entschieden'
 issues:
 - id: I1
   type: clinical
@@ -196,6 +215,9 @@ issues:
     in Serum or Plasma“, von dem LOINC 2.83 abrät.
 - id: I5
   type: mapping
-  status: open
+  status: decided
   text: Abbildung auf das MII-Modul Labor nachtragen, sobald das Paket geprüft ist.
+  resolved: '2026-12-25'
+  resolution: 'Am 2026-12-25 am Paket geprüft und nachgetragen (MII KDS Laborbefund 2027.0.1): der Bericht
+    als DiagnosticReportLab, je Laborgruppe eine ObservationLab mit den Einzelwerten über hasMember.'
 related_elements: []

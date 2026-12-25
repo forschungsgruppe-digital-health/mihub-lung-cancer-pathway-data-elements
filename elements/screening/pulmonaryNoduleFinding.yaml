@@ -63,28 +63,22 @@ standard_mappings:
   path: Observation.code.coding:sct; Observation.value[x]; Observation.bodySite (+ extension:bodyStructure);
     Observation.hasMember; Observation.derivedFrom; Observation.extension:SeriesUID / :SOPInstanzUID;
     Observation.identifier
-  notes: Hauptziel, stabil (Bildgebung 2026.0.0). Eine Observation je Rundherd; Messungen hängen über
-    hasMember, Bilder über derivedFrom. SNOMED-Codes in code müssen dort Clinical findings sein, 786838002
-    erfüllt das.
+  notes: Hauptziel, stabil (Bildgebung 2027.0.0, gilt ebenso für 2026.0.0). Eine Observation je Rundherd;
+    Messungen hängen über hasMember, Bilder über derivedFrom. SNOMED CT 786838002 (Nodule of lung) ist
+    in code zulässig.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-koerperstruktur
   resource: BodyStructure
   path: BodyStructure.identifier; BodyStructure.morphology; BodyStructure.location; BodyStructure.locationQualifier
-  notes: Stabil (Bildgebung 2026.0.0). Trägt die gleichbleibende Kennung des Rundherds über mehrere Untersuchungen;
-    identifier ist im Profil nicht verpflichtend.
+  notes: Stabil (Bildgebung 2027.0.0, gilt ebenso für 2026.0.0). Trägt die gleichbleibende Kennung des
+    Rundherds über mehrere Untersuchungen; identifier ist im Profil nicht verpflichtend.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
   resource: Condition
   path: Condition.code.coding:sct; Condition.bodySite.coding:snomed-ct; Condition.verificationStatus;
     Condition.evidence
-  notes: Stabil (Basismodul 2026.0.1). Nur, wenn der Rundherd zusätzlich als Problem oder Verdacht geführt
+  notes: Stabil (Basismodul 2027.0.0). Nur, wenn der Rundherd zusätzlich als Problem oder Verdacht geführt
     wird.
-- standard: fhir-mii-kds
-  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
-  resource: Observation
-  path: Observation.code.coding:sct; Observation.value[x]; Observation.bodySite
-  notes: Ballot-Fassung 2027.0.0-ballot.1, nur Zielbild. Das Muster für SNOMED-Codes enthält dort die
-    Version im System und greift deshalb bei üblich codierten Angaben nicht.
 - standard: fhir-isik
   profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKDiagnose
   resource: Condition
@@ -103,7 +97,8 @@ standard_mappings:
   resource: Observation
   path: Observation.code; Observation.value[x]; Observation.hasMember; Observation.component
   notes: Stabil (IPS 2.0.1). Für die zusammenfassende Weitergabe; die Codes stammen dort bevorzugt aus
-    den Radiologie-Codes von LOINC.
+    den Radiologie-Codes von LOINC. hasMember und component schließen sich im Profil aus; Merkmale eines
+    Herds als component, hasMember nur für weitere IPS-Radiologiebeobachtungen.
 - standard: mcode
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-tumor
   resource: BodyStructure
@@ -144,12 +139,14 @@ standard_mappings:
   notes: Nur zum Abgleich von Rundherd und Typ; codiert wird mit SNOMED CT und RadLex.
 - standard: openehr-archetype
   profile_or_url: openEHR-EHR-OBSERVATION.imaging_exam_result.v1 mit openEHR-EHR-CLUSTER.imaging_exam.v1
-    und openEHR-EHR-CLUSTER.exam_lesion.v0
+    und openEHR-EHR-CLUSTER.imaging_exam_anomaly.v0
   resource: OBSERVATION / CLUSTER
   path: 'imaging_exam_result: at0044 Structured imaging findings → CLUSTER.imaging_exam.v1 (at0001 Body
-    structure, at0004 Imaging findings) → CLUSTER.exam_lesion.v0 (at0012 Label, at0002 Lesion type, at0011
-    Structured body site)'
-  notes: Befund-Archetyp veröffentlicht, Läsions-Cluster noch in Entwicklung. Kennung je Läsion über at0012.
+    structure, at0004 Imaging findings) → CLUSTER.imaging_exam_anomaly.v0 (at0035 Label, at0036 Type,
+    at0003 Structured body site), eingehängt über at0005 Additional details'
+  notes: Befund-Archetyp veröffentlicht, Cluster für Auffälligkeiten in der Bildgebung noch Entwurf (Review
+    ausgesetzt). Laut Zweck für Zufalls- oder unklare Einzelbefunde gedacht, für Rundherde der Früherkennung
+    daher nur eine Näherung. Kennung je Rundherd über at0035.
 instruction_de: 'Je Rundherd ein Eintrag mit einer Kennung, die über alle Untersuchungen gleich bleibt.
   Anzugeben sind Typ, Lage (Seite, Lappen, Segment), gutartige oder verdächtige Merkmale, Status (Ausgangsbefund,
   neu, vorbestehend) und der Verweis auf die Bilder. Der Vergleich mit früheren Aufnahmen gehört immer
@@ -240,7 +237,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -275,6 +272,15 @@ provenance:
     - date: '2026-12-25'
       change: Fundstellen aus Verordnung und S3-Leitlinie ergänzt; Mappings gekürzt
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Zuordnungen an MII Bildgebung 2027.0.0 und MII-Basismodul 2027.0.0 angepasst, überholtes
+        Mapping auf die Ballot-Fassung gelöscht, openEHR-Cluster für die Bildgebung statt für die körperliche
+        Untersuchung eingetragen und Ausschlussregel im IPS-Profil ergänzt. Offener Punkt I6 zur Lung-RADS-Fassung
+        2026 abgeschlossen.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -292,6 +298,14 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Fundstellen am Wortlaut geprüft; Definition, Datentyp und Kardinalität entsprechen der freigegebenen
       Vorlage
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, issues
+    result: 'MII Bildgebung 2027.0.0 am Paket geprüft und mit 2026.0.0 verglichen: zitierte Pfade in beiden
+      Fassungen gleich; das Muster für SNOMED-Codes in code nennt in 2027.0.0 keine Version, SNOMED CT
+      786838002 (Nodule of lung) ist im ValueSet enthalten (tx.fhir.de). MII-Basismodul 2027.0.0, Profil
+      Diagnose: Pfade unverändert. IPS 2.0.1: hasMember und component schließen sich aus. openEHR: CLUSTER.exam_lesion.v0
+      schließt Bildgebung aus, durch CLUSTER.imaging_exam_anomaly.v0 ersetzt. ACR Lung-RADS v2026 am Original
+      gelesen'
 issues:
 - id: I1
   type: privacy
@@ -320,10 +334,14 @@ issues:
     Die lokalen Codes brauchen ein eigenes Codesystem.
 - id: I6
   type: source
-  status: open
-  text: Das ACR hat im November 2026 eine neue Lung-RADS-Fassung veröffentlicht. Das Element folgt der
-    Fassung 2022, auf der die deutsche Fassung beruht. Die Abweichungen der neuen Fassung sind noch nicht
-    am Original geprüft.
+  status: decided
+  text: 'Das ACR hat im November 2026 eine neue Lung-RADS-Fassung veröffentlicht. Das Element folgt der
+    Fassung 2022, auf der die deutsche Fassung beruht. Die Fassung 2026 wurde am 2026-12-25 am Original
+    gelesen: Juxtapleurale Herde, Milchglasherde, Zysten und Atemwegsherde sind teils anders zugeordnet.
+    Maßgeblich bleibt V-Lung-RADS 2022.'
+  resolved: '2026-12-25'
+  resolution: Das Element folgt weiter der Fassung 2022; die Abweichungen der Fassung 2026 sind am Original
+    geprüft und im Text genannt.
 related_elements:
 - relation: hasPart
   target: mihub.lung.screening.noduleSizeMeasurement.v0.1

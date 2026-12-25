@@ -36,10 +36,12 @@ standard_mappings:
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-anforderung-bildgebung
   resource: ServiceRequest
-  path: ServiceRequest.code.coding:loinc; ServiceRequest.category.coding:sct; ServiceRequest.supportingInfo;
+  path: ServiceRequest.code.coding:loinc; ServiceRequest.category.coding:sct; ServiceRequest.reasonReference;
     ServiceRequest.performer
-  notes: 'de.medizininformatikinitiative.kerndatensatz.bildgebung#2026.0.0, stabil. Hauptziel: code mit
-    LOINC 79086-5 „CT Chest for screening WO contrast“, Bericht über supportingInfo, Radiologie als performer.'
+  notes: 'de.medizininformatikinitiative.kerndatensatz.bildgebung#2027.0.0, stabil (gilt ebenso für 2026.0.0).
+    Hauptziel: code mit LOINC 79086-5 „CT Chest for screening WO contrast“; Bericht (eligibilityReport)
+    als DocumentReference über reasonReference, weil supportingInfo nur DiagnosticReport und ImagingStudy
+    zulässt; Radiologie als performer.'
 - standard: ihe-xds
   profile_or_url: http://ihe-d.de/ValueSets/IHEXDSclassCode
   resource: XDS DocumentEntry (Überweisung)
@@ -118,7 +120,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -155,6 +157,14 @@ provenance:
     - date: '2026-12-25'
       change: Bezeichnung der KDL-Klasse aus Hinweis und Mapping entfernt
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: 'Mapping auf die MII-Bildgebungsanforderung berichtigt: Der Bericht der Praxis wird über
+        reasonReference statt über supportingInfo verknüpft. Fassung auf 2027.0.0 und Beleg zum LOINC-Code
+        in I5 aktualisiert.'
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -172,6 +182,11 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: 4 Quellen am Wortlaut geprüft, BMV-Ä in der Fassung vom 01.11.2026; Definition und Kardinalität
       angepasst; 4 Codes an zwei öffentlichen Servern bestätigt
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, issues
+    result: 'MII Bildgebung 2026.0.0 und 2027.0.0 am Paket geprüft: supportingInfo lässt nur DiagnosticReport
+      und ImagingStudy zu, reasonReference auch DocumentReference (berichtigt). LOINC 79086-5 „CT Chest
+      for screening WO contrast“ gehört an tx.fhir.org und tx.fhir.de zum geforderten Radiology-Playbook-ValueSet.'
 issues:
 - id: I1
   type: clinical
@@ -197,8 +212,8 @@ issues:
   type: terminology
   status: open
   text: LOINC hat keinen eigenen Code für eine Niedrigdosis-CT des Thorax zur Früherkennung. Dass 79086-5
-    „CT Chest for screening WO contrast“ zum Pflicht-ValueSet des MII-Profils gehört, ist nur an tx.fhir.org
-    belegt.
+    „CT Chest for screening WO contrast“ zum Pflicht-ValueSet des MII-Profils gehört, ist an tx.fhir.org
+    und tx.fhir.de belegt.
 related_elements:
 - relation: specializes
   target: mihub.lung.primarycare.referralOrder.v0.1

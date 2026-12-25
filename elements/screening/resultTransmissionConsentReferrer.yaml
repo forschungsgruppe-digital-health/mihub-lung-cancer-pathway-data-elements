@@ -48,7 +48,7 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
   resource: DocumentReference
   path: DocumentReference.type.coding:KDL; DocumentReference.type.coding:LNC; DocumentReference.content.attachment
-  notes: de.medizininformatikinitiative.kerndatensatz.dokument#2026.0.1, stabil. Für die schriftliche
+  notes: de.medizininformatikinitiative.kerndatensatz.dokument#2027.0.1, stabil. Für die schriftliche
     Einwilligung als Dokument (KDL AM050107, LOINC 64292-6 „Release of Information Consent Document“).
 - standard: ihe-xds
   profile_or_url: http://ihe-d.de/ValueSets/IHEXDStypeCode
@@ -60,15 +60,17 @@ standard_mappings:
   profile_or_url: http://hl7.org/fhir/StructureDefinition/Consent
   resource: Consent
   path: Consent.scope (patient-privacy); Consent.category; Consent.status; Consent.dateTime; Consent.provision.type;
-    Consent.provision.actor
+    Consent.provision.actor; Consent.policyRule
   notes: 'hl7.fhir.r4.core#4.0.1, stabil. Hauptziel: erteilt als permit, verweigert als deny, widerrufen
-    über den Status inactive; die Praxis steht als Empfängerin in provision.actor.'
+    über den Status inactive; die Praxis steht als Empfängerin in provision.actor. R4 verlangt policy
+    oder policyRule (Regel ppc-1); die passende Angabe ist festzulegen.'
 - standard: other
   profile_or_url: https://profiles.ihe.net/ITI/PCF/StructureDefinition/IHE.PCF.consentIntermediate
   resource: Consent
-  path: Consent.provision.actor; Consent.provision.type; Consent.provision.data:rData
-  notes: ihe.iti.pcf#1.1.0, Erprobungsfassung, ohne deutsche Festlegung. Kann die Einwilligung auf genau
-    diesen Befundbericht begrenzen.
+  path: Consent.provision.actor; Consent.provision.type; Consent.provision.data:iData
+  notes: ihe.iti.pcf#1.1.0, Erprobungsfassung, ohne deutsche Festlegung. Über data:iData (meaning instance)
+    lässt sich die Einwilligung auf genau diesen Befundbericht begrenzen; data:rData gilt nur für Daten
+    zu einem Encounter, CarePlan oder EpisodeOfCare.
 - standard: openehr-archetype
   profile_or_url: https://ckm.openehr.org/ckm/archetypes/1013.1.1303
   resource: openEHR-EHR-ACTION.informed_consent.v0
@@ -120,7 +122,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -153,6 +155,13 @@ provenance:
     - date: '2026-12-25'
       change: Fundstelle in Anlage I genau angegeben (Seite 34), Tragende Gründe ergänzt
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Pfad im IHE-Einwilligungsprofil berichtigt (iData statt rData) und Pflichtangabe zur Regelgrundlage
+        in FHIR R4 Consent ergänzt; Fassung MII Dokument auf 2027.0.1 aktualisiert.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -170,6 +179,11 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: 2 Quellen am Wortlaut geprüft; Definition, Datentyp und Kardinalität angepasst; 2 Codes an
       zwei öffentlichen Servern bestätigt
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings
+    result: 'ihe.iti.pcf 1.1.0 am Paket geprüft: rData nur für Encounter, CarePlan oder EpisodeOfCare,
+      iData für eine beliebige Ressource; Pfad berichtigt. FHIR R4 4.0.1, Consent: Regel ppc-1 bestätigt.
+      MII Dokument 2027.0.1: zitierte Pfade unverändert'
 issues:
 - id: I1
   type: clinical

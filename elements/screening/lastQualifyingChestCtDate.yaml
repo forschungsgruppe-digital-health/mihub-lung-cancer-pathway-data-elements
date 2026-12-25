@@ -19,7 +19,7 @@ value_set:
     Low dose computed tomography of thorax, LOINC 87279-6 „CT Chest for screening“ oder OPS 3-202 und
     3-222. Für die Eignung zur Beurteilung auf Lungenkrebs gibt es keinen Code. Wird das Datum als eigene
     Observation geführt, passt 439272007 Date of procedure. Der Befund der früheren CT ist ein Dokument
-    der KDL-Klasse DG020103. Stand: SNOMED CT 20260701, LOINC 2.83, OPS 2026, KDL 2025.'
+    der KDL-Klasse DG020103. Stand: SNOMED CT 20260701, LOINC 2.83, OPS 2026, KDL 2026.'
   codings:
   - system: snomed-ct
     code: '169069000'
@@ -34,19 +34,24 @@ standard_mappings:
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsprozedur
   resource: Procedure
   path: Procedure.performed[x]
-  notes: MII-Modul Bildgebung 2026.0.0, stabil; in 2027.0.0-ballot.1 gleicher Aufbau. Hauptziel für das
-    Datum, auch bei CT aus anderem Anlass. Die Eignung der Aufnahme hat kein Feld.
+  notes: MII-Modul Bildgebung 2027.0.0, stabil; gleicher Aufbau wie 2026.0.0. Hauptziel für das Datum,
+    auch bei CT aus anderem Anlass. Die Eignung der Aufnahme hat kein Feld. Das Profil verlangt einen
+    Verweis auf die Bildgebungsanforderung (basedOn 1..*); fehlt sie bei einer fremden CT, ist das MII-Basisprofil
+    Prozedur, ISiKProzedur oder KBV_PR_Base_Procedure zu verwenden.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
   resource: ImagingStudy
   path: ImagingStudy.started
-  notes: MII-Modul Bildgebung 2026.0.0, stabil. Nur, wenn die frühere CT als Bildstudie vorliegt.
+  notes: MII-Modul Bildgebung 2027.0.0, stabil (gilt ebenso für 2026.0.0). Nur, wenn die frühere CT als
+    Bildstudie vorliegt.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
   resource: DiagnosticReport
   path: DiagnosticReport.effective[x]
-  notes: MII-Modul Bildgebung 2026.0.0, stabil. Ergänzend für den Befund der früheren CT, etwa um die
-    Ausnahme nach kontrollbedürftigem Befund zu belegen.
+  notes: MII-Modul Bildgebung 2027.0.0, stabil (gilt ebenso für 2026.0.0). Ergänzend für den Befund der
+    früheren CT, etwa um die Ausnahme nach kontrollbedürftigem Befund zu belegen. Das Profil verlangt
+    einen Verweis auf die Bildstudie (imagingStudy 1..*); liegt sie bei einer fremden CT nicht vor, ist
+    der Befund als Dokument zu führen (KDL DG020103).
 - standard: fhir-isik
   profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur
   resource: Procedure
@@ -57,7 +62,7 @@ standard_mappings:
   profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Procedure
   resource: Procedure
   path: Procedure.performed[x]
-  notes: KBV-Basisprofile 1.9.0, stabil, kein MIO. Für die Angabe aus der Anamnese im Praxisverwaltungssystem;
+  notes: KBV-Basisprofile 1.10.0, stabil, kein MIO. Für die Angabe aus der Anamnese im Praxisverwaltungssystem;
     erlaubt auch ungefähre Zeitangaben.
 - standard: other
   profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/ImagingStudy-uv-ips
@@ -73,8 +78,9 @@ standard_mappings:
   profile_or_url: https://hl7.lt/fhir/lung/Questionnaire/questionnaire-pre-ldct-lt-lung
   resource: Questionnaire
   path: Fragen prior-chest-ct und prior-chest-ct-date
-  notes: HL7 Litauen, Lung-IG 0.0.1, Entwurf. Fragt nach einer früheren Thorax-CT und ihrem Datum, aber
-    mit einem Zeitraum von drei Jahren statt zwölf Monaten.
+  notes: HL7 Litauen, Lung-IG 0.0.1, Entwurf auf Basis von FHIR R5, nur als CI-Build abrufbar (build.fhir.org/ig/HL7LT/ig-lt-lung).
+    Fragt nach einer früheren Thorax-CT und ihrem Datum, aber mit einem Zeitraum von drei Jahren statt
+    zwölf Monaten.
 - standard: other
   profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part06/chapter_6.html
   resource: DICOM-Attribut
@@ -84,13 +90,13 @@ standard_mappings:
   profile_or_url: https://ckm.openehr.org/ckm/archetypes/1013.1.1494
   resource: openEHR-EHR-OBSERVATION.imaging_exam_result.v1
   path: /data[at0001]/events[at0002]/data[at0003]/items[at0070] (Study date); items[at0063] (Imaging quality)
-  notes: openEHR CKM, Revision 1.1.3, veröffentlicht. Einziges Modell mit einem Feld zur Bildqualität,
-    das die Eignung abbilden könnte.
+  notes: openEHR CKM, Revision 1.1.3, veröffentlicht. Hat ein Feld zur Bildqualität (at0063), das die
+    Eignung abbilden könnte.
 - standard: other
   profile_or_url: https://nrdrsupport.acr.org/support/solutions/articles/11000041247
   resource: ACR LCSR & IPN Data Dictionary
   path: Item 139 (Anlass der Untersuchung)
-  notes: Register des American College of Radiology, Datenwörterbuch 2026-05-28. Erfasst nur, ob eine
+  notes: Register des American College of Radiology, Datenwörterbuch 2026-12-21. Erfasst nur, ob eine
     CT aus anderem Anlass die jährliche Untersuchung ersetzt, nicht das Datum.
 instruction_de: 'Person nach früheren CT der Lunge fragen und das jüngste Datum einer geeigneten CT eintragen;
   ist der Tag nicht bekannt, genügt der Monat. Ist keine geeignete CT bekannt, bleibt das Datum leer.
@@ -168,7 +174,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.0
+  version_number: 0.1.1
   creation_date: '2026-10-15'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -200,6 +206,15 @@ provenance:
       change: Regel für den Fall ergänzt, dass keine geeignete CT bekannt ist; Abbildung als offener Punkt
         I5
     reference: docs/screening/; docs/audit-log.md §35
+  - version: 0.1.1
+    date: '2026-12-25'
+    changes:
+    - date: '2026-12-25'
+      change: Mappings auf aktuelle Fassungen gebracht (MII-Modul Bildgebung 2027.0.0, KBV-Basisprofile
+        1.10.0, ACR-Datenwörterbuch 21.12.2026, KDL 2026). Für fremde CT sind die Pflichtverweise der
+        MII-Profile und die Ausweichziele genannt; Angaben zum litauischen Leitfaden und zum openEHR-Archetyp
+        berichtigt.
+    reference: docs/audit-log.md §37
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -217,6 +232,13 @@ provenance:
     scope: Fundstellen, Definition, Datentyp, Kardinalität
     result: Verordnung § 2, Richtlinie § 38, Strahlenschutzverordnung § 119 und Tragende Gründe am Wortlaut
       geprüft; Datentyp auf date geändert.
+  - run: 2026-12-25-quellen-mappings
+    scope: standard_mappings, value_set.notes
+    result: 'MII Bildgebung 2027.0.0 am Paket geprüft: performed[x], started und effective[x] unverändert;
+      basedOn und imagingStudy sind je 1..*. kbv.basis 1.10.0: Pfad unverändert. HL7 Litauen Lung-IG 0.0.1
+      im CI-Build gelesen (FHIR R5, Canonical nicht auflösbar). openEHR imaging_exam_result.v1: at0063
+      bestätigt; Aussage „einziges Modell“ wegen DICOM PS3.16 2026e, TID 1701, berichtigt. ACR LCSR &
+      IPN Data Dictionary vom 21.12.2026: Feld 139 bestätigt. KDL 2026 enthält DG020103.'
 issues:
 - id: I1
   type: clinical
