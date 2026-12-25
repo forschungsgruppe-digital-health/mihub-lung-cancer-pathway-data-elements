@@ -385,7 +385,7 @@ vor (und damit in `catalog/`), außerdem in `docs/screening/`.
 In den Codelisten der Elemente stehen 5 RadLex-, 2 NCIt- und 4 DICOM-Codes; der MII TermServ kennt alle
 elf mit diesem Namen (2026-12-25; für RID12357 zeigt er die deutsche Bezeichnung, der englische Name
 stimmt mit tx.fhir.org überein). Zählt man Hinweise und Mappings mit, nennen die Elemente 26 RadLex-,
-10 NCIt- und 16 DICOM-Codes; alle 52 sind am MII TermServ bestätigt (RadLex 4.3, NCIt 26.0.5, DICOM
+10 NCIt- und 17 DICOM-Codes; alle 53 sind am MII TermServ bestätigt (RadLex 4.3, NCIt 26.0.5, DICOM
 2025.3; geprüft 2026-12-25; die Hinweise in den Elementen nennen den Stand der Zuordnung vom Oktober). Abgleich der Fundorte in `docs/screening/` am 2026-12-21, die Anzeigetexte stimmen: 13 RadLex-RIDs
 (12 mit tx.fhir.org, RadLex 4.1.0; RID50142 „incidental imaging finding“ mit dem RadLex Term
 Browser, Version 4.4, Name seit 4.0 so), 2 NCIt-Codes mit den NCI EVS und 23 DICOM-Codes mit
@@ -483,7 +483,7 @@ liegen bei den Herausgebern:
 | G-BA Krebsfrüherkennungs-Richtlinie | Gemeinsamer Bundesausschuss | Bedingungen nicht geprüft |
 | EORTC QLQ-C30 Scoring Manual | EORTC Quality of Life Group | © EORTC; Vervielfältigung nur mit Erlaubnis |
 | Klein A-A et al., Die Onkologie 32(1):91–99, 2026, doi:10.1007/s00761-025-01867-1 | Autor:innen; Springer | CC BY 4.0 laut Crossref-Metadaten des Artikels |
-| STIKO-Empfehlungen 2026, Epidemiologisches Bulletin 4/2026 | Robert Koch-Institut | CC BY 4.0 |
+| STIKO-Empfehlungen 2026, Epidemiologisches Bulletin 4/2026 und 28/2026 | Robert Koch-Institut | CC BY 4.0 |
 | DKG-Erhebungsbogen Lungenkrebszentren (Quelle „andere“ in `elements/`) | Deutsche Krebsgesellschaft (DKG), OnkoZert | Bedingungen nicht geprüft |
 | ACR Lung-RADS v2022 und Data Dictionary | American College of Radiology | Bedingungen nicht geprüft |
 | DRG/DGP/DGT-Positionspapier, Whitepaper Blum et al. | Autor:innen; Georg Thieme Verlag (Pneumologie, RöFo) | Bedingungen nicht geprüft |
