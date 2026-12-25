@@ -20,7 +20,7 @@ Skill [`check-duplicate-data-element`](../skills/check-duplicate-data-element/SK
 
 Im Repository **„Issues" → „New Issue" → Vorlage „📋 Neues Datenelement vorschlagen"** wählen. Es öffnet sich ein Web-Formular mit Pflichtfeldern:
 
-- **Phase** (Auswahlliste: Nachsorge / Surveillance / Palliativ / Hausärztliche Versorgung / *neue Phase*) und optional eine **Kategorie** (Befund, Bildgebung, Assessment, …)
+- **Phase** (Auswahlliste: Früherkennung / Konventioneller Einstieg / Diagnostik / Therapie / Nachsorge / Surveillance / Palliativ / Hausärztliche Versorgung / *neue Phase*) und optional eine **Kategorie** (Befund, Bildgebung, Assessment, …)
 - **Bezeichnung (Deutsch)** — z. B. „Schluckbeschwerden (NRS)"
 - **Klinische Definition** — Freitext, 1–3 Sätze
 - **Tumorentität(en)** — NSCLC / SCLC / unspezifisch
@@ -117,7 +117,7 @@ git checkout -b feat/<phase>/<elementName>
 cp schemas/TEMPLATE.element.yaml elements/<phase>/<elementName>.yaml
 ```
 
-`<phase>` ist `follow-up`, `surveillance`, `palliative`, `primary-care` (oder eine neue Phase, siehe §D).
+`<phase>` ist der Ordner `screening`, `initial-entry`, `follow-up`, `surveillance`, `palliative`, `primary-care` (oder eine neue Phase, siehe §D).
 `<elementName>` ist der camelCase-Name aus dem Schema-Pattern, z. B. `dysphagiaIntensity`.
 
 ### Schritt B4 — Felder befüllen
@@ -131,7 +131,7 @@ Pflichtfelder (Schema `required`, im CSV mit `*` markiert):
 | `name` | technischer camelCase-Name (identisch mit Dateiname ohne `.yaml`) |
 | `label_de` | klinisch verständliche deutsche Bezeichnung |
 | `definition_de` | semantische Definition (1–3 Sätze) |
-| `phase` | `followup`, `surveillance`, `palliative` oder `primarycare`; angelegt, noch ohne Elemente: `screening`, `diagnostics`, `treatment` |
+| `phase` | `screening`, `initialentry`, `followup`, `surveillance`, `palliative` oder `primarycare`; angelegt, noch ohne Elemente: `diagnostics`, `treatment` |
 | `category` (optional) | klinische Kategorie aus dem Schema-Enum (z. B. `befund`, `bildgebung`, `assessment`; siehe `GLOSSARY.md` §20) |
 | `datatype` | aus dem Schema-Enum (z. B. `integer`, `CodeableConcept`, `Quantity`) |
 | `cardinality` | `0..1`, `1..1`, `0..*`, `1..*` |
@@ -140,7 +140,7 @@ Pflichtfelder (Schema `required`, im CSV mit `*` markiert):
 | `iso13972_metadata.publication_status` | `AuthorDraft` für Erstanlage |
 | `iso13972_metadata.publisher` | `MiHUB Konsortium AP8` |
 | `iso13972_metadata.language` | `[de]` — Sprache der Inhalte. `en` erst ergänzen, wenn die englischen Inhalte gepflegt sind (derzeit `label_en`; `validate.py` prüft das) |
-| `schema_version` | `"2.0"` |
+| `schema_version` | `"2.1"` (Elemente nach `"2.0"` bleiben gültig) |
 | `iso13972_metadata.authors` | Ihr Name bzw. die Arbeitsgruppe (bis Schema 1.x `provenance.created_by`) |
 
 Empfohlene Felder (im CSV mit `+` markiert):

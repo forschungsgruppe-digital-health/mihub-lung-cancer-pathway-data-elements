@@ -256,8 +256,8 @@ Australian Palliative Care Phases — übernommen in S3-LL Palliativmedizin Kap.
 | **SNOMED CT Germany Edition** | Nationale Edition von SNOMED CT für Deutschland (Modul 11000274103) | auf dem MII TermServ als Version 20261115; enthält für einen Teil der Konzepte deutsche Bezeichnungen (nicht im Katalog verwendet; das Global Patient Set deckt deutsche Bezeichnungen nicht ab). Der Katalog referenziert die International Edition 20260701; alle Codes sind auch in der Germany Edition aktiv (Prüfung 2026-11-25) | BfArM (National Release Center); MII TermServ |
 | **GPS** | SNOMED CT Global Patient Set | Identifier, Fully Specified Names und englische Vorzugsbezeichnungen aller Konzepte der SNOMED CT International Edition (seit 2026-03-11), frei unter CC BY-ND 4.0, ohne Beziehungen, Hierarchien und Übersetzungen; Grundlage für die SNOMED-CT-Einträge des Katalogs (NOTICE.md) | snomed.org/gps |
 | **CC BY-ND 4.0** | Creative Commons Namensnennung – Keine Bearbeitungen 4.0 International | Lizenz, die Weitergabe mit Namensnennung erlaubt, die Weitergabe veränderter Fassungen aber nicht; Lizenz des GPS | creativecommons.org/licenses/by-nd/4.0 |
-| **RadLex** | Radiology Lexicon (RSNA) | Radiologie-Terminologie der Radiological Society of North America; Lizenz Version 2.1 (2025-01-06) verlangt Hinweis und Lizenztext; im Repository nur in `docs/screening/` | radlex.org |
-| **NCIt** | NCI Thesaurus | Referenzterminologie des National Cancer Institute (Enterprise Vocabulary Services), CC BY 4.0; im Repository nur in `docs/screening/` | evs.nci.nih.gov |
+| **RadLex** | Radiology Lexicon (RSNA) | Radiologie-Terminologie der Radiological Society of North America; Lizenz Version 2.1 (2025-01-06) verlangt Hinweis und Lizenztext; seit 2026-12-25 in Elementen der Phase `screening` und in `catalog/`, außerdem in `docs/screening/` | radlex.org |
+| **NCIt** | NCI Thesaurus | Referenzterminologie des National Cancer Institute (Enterprise Vocabulary Services), CC BY 4.0; seit 2026-12-25 in Elementen der Phase `screening` und in `catalog/`, außerdem in `docs/screening/` | evs.nci.nih.gov |
 | **OMOP CDM** | Observational Medical Outcomes Partnership Common Data Model | OHDSI; international Versorgungsforschung; mit Onkologie-Extension | ohdsi.github.io/CommonDataModel/ |
 | **CDISC SDTM** | Clinical Data Interchange Standards Consortium · Study Data Tabulation Model | Klinische Studien; Regulatorik (FDA, EMA) | cdisc.org/standards/foundational/sdtm |
 | **HL7 V2** | HL7 Messaging V2 | Legacy ADT, Labor, DALE-UV | hl7.org/v2 |
@@ -287,6 +287,7 @@ Australian Palliative Care Phases — übernommen in S3-LL Palliativmedizin Kap.
 | **Profile** | — | FHIR-Constraint auf einer existierenden Resource | hl7.org/fhir/profiling.html |
 | **Extension** | — | FHIR-Erweiterungs-Mechanismus über `extension[].valueX` | hl7.org/fhir/extensibility.html |
 | **ValueSet / CodeSystem** | — | FHIR-Terminologie-Bindings | hl7.org/fhir/valueset.html |
+| **EpisodeOfCare** / **QuestionnaireResponse** | FHIR-Ressourcen | Zusammenhängender Betreuungszeitraum (z. B. Teilnahme an der Früherkennung) bzw. ausgefüllter Fragebogen | HL7 FHIR R4 |
 
 ## 15 Empfehlungsgrade (Leitlinien)
 
@@ -331,7 +332,7 @@ Seit Schema 2.0 entfällt `n/a`: Vergibt die Quelle keinen Empfehlungsgrad oder 
 | Akronym | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
 | **GKV / PKV** | Gesetzliche / Private Krankenversicherung | Zwei Säulen des deutschen Krankenversicherungs-Systems | SGB V / VVG |
-| **DRG** | Diagnosis Related Groups | Pauschalierungs-System der Krankenhausvergütung; G-DRG = Deutsche Variante | InEK; KHEntgG |
+| **DRG** | Diagnosis Related Groups | Pauschalierungs-System der Krankenhausvergütung; G-DRG = Deutsche Variante. In Quellenangaben auch: Deutsche Röntgengesellschaft | InEK; KHEntgG |
 | **OPS** | Operationen- und Prozedurenschlüssel | DE-Pendant zu CPT/HCPCS; jährliche BfArM-Update | BfArM OPS 2026 |
 | **EBM** | Einheitlicher Bewertungsmaßstab | Vertragsärztliche Abrechnung GKV | KBV.de/EBM |
 | **DIZ** | Datenintegrationszentrum | MII-Standortinfrastruktur an Universitätskliniken | medizininformatik-initiative.de |
@@ -359,10 +360,11 @@ Seit Schema 2.0 entfällt `n/a`: Vergibt die Quelle keinen Empfehlungsgrad oder 
 | RECIST 1.1 (CR/PR/SD/PD/NE) | ✓ verifiziert | Eisenhauer 2009 |
 | CTCAE-Grade 1–5 | ✓ verifiziert | NCI-Standard |
 | LL-Empfehlungs-Verweise (S3-LL Lung v5.1 Juli 2026, Onkopedia NSCLC April 2025 / SCLC August 2026, S3-LL Palliativ v3.0, OCP, AG LONKO, Klein 2026, S3-LL Tabak 3.1; seit 2026-11-25 auch S3-LL Supportive Therapie 2.1, G-BA KFE-RL, STIKO 2026) | ✓ verifiziert (2026-10-13; Zweitprüfung aller Elemente 2026-10-14; Aktualität aller Quellen erneut geprüft 2026-11-25) | Leitlinien-Abgleiche in `docs/reviews/2026-10-13-leitlinien-abgleich/`; Erratum zu den Empfehlungsgraden in `audit-log.md` §13.1 |
-| SNOMED-CT-IDs | ✓ verifiziert (2026-10-13; erneut 2026-10-14/15 und 2026-11-25) | alle Codings per `$lookup` gegen den MII TermServ (SNOMED CT 20260701; 2026-11-25 zusätzlich alle aktiv in der Germany Edition 20261115; 2026-12-20 Querprüfung an tx.fhir.de, einschließlich der neuen Codes) — `docs/reviews/2026-10-13-terminologie-verifikation.md`; Anzeigetexte = Server-Displays |
-| LOINC-, ICD-10-GM-, OPS-, ATC-, ICD-O-3-Codes | ✓ verifiziert (2026-10-13; erneut 2026-11-25) | MII TermServ (LOINC 2.83, ICD-10-GM/OPS/ATC 2026, ICD-O-3; ICD-10-GM 2026 gilt laut BfArM voraussichtlich bis Ende 2028); Instrumente ohne Code (Distress-Thermometer, Zarit, AKPS, Atemnot-NRS): siehe `standard_binding_status` im Element |
-| KDL-Codes | ✓ verifiziert (2026-10-13/15; erneut 2026-12-20) | 2026-12-20 alle 58 Codings an beiden Servern: tx.fhir.de (KDL 2026.0.0) und MII TermServ (KDL 2025; am 2026-11-25 dort nicht abrufbar), `docs/audit-log.md` §19.5 |
+| SNOMED-CT-IDs | ✓ verifiziert (2026-10-13; erneut 2026-10-14/15 und 2026-11-25) | alle Codings per `$lookup` gegen den MII TermServ (SNOMED CT 20260701; 2026-11-25 zusätzlich alle aktiv in der Germany Edition 20261115; 2026-12-20 Querprüfung an tx.fhir.de, einschließlich der neuen Codes) — `docs/reviews/2026-10-13-terminologie-verifikation.md`; Anzeigetexte = Server-Displays; 2026-12-25 alle 278 Codes der 175 Elemente aktiv in der International Edition 20260701 (tx.fhir.org), neue Elemente zusätzlich an MII TermServ und tx.fhir.de, `docs/audit-log.md` §35 |
+| LOINC-, ICD-10-GM-, OPS-, ATC-, ICD-O-3-Codes | ✓ verifiziert (2026-10-13; erneut 2026-11-25) | MII TermServ (LOINC 2.83, ICD-10-GM/OPS/ATC 2026, ICD-O-3; ICD-10-GM 2026 gilt laut BfArM voraussichtlich bis Ende 2028); Instrumente ohne Code (Distress-Thermometer, Zarit, AKPS, Atemnot-NRS): siehe `standard_binding_status` im Element; 2026-12-25 neue Elemente an MII TermServ und tx.fhir.de, `docs/audit-log.md` §35.5 |
+| KDL-Codes | ✓ verifiziert (2026-10-13/15; erneut 2026-12-20) | 2026-12-20 alle 58 Codings an beiden Servern: tx.fhir.de (KDL 2026.0.0) und MII TermServ (KDL 2025; am 2026-11-25 dort nicht abrufbar), `docs/audit-log.md` §19.5; 2026-12-25 alle 73 Codings am MII TermServ und an tx.fhir.de, §35.5 |
 | ICF-Codes | ✓ vorhanden (2026-12-20) | alle 4 Codings am MII TermServ (BfArM-ICF 2005, System `http://hl7.org/fhir/sid/icf`, ohne Anzeigetext) und an tx.fhir.org (ICF 2017a, nur englische Bezeichnungen); nicht auf tx.fhir.de; deutsche Bezeichnungen gemäß ICF-Browser |
+| RadLex-, NCIt- und DICOM-Codes | ✓ verifiziert (2026-12-25) | alle 11 Codings und 41 weitere Codes aus Hinweisen und Mappings am MII TermServ; DICOM alle und RadLex bis auf RID50710 auch an tx.fhir.org, NCIt dort nicht auffindbar; `docs/audit-log.md` §35.5 |
 | MedDRA-Codes | ⚠ nicht verifizierbar | Codesystem auf keinem der drei Server (Stand 2026-12-20); gegen das MII-ValueSet `mii-vs-onko-nebenwirkung-art` (CTCAE v4.03) geprüft |
 | Genetische Marker / Drug-Indications | ✓ aus Onkopedia/NEJM-Primärquellen | Stand der aktuellen Onkologie-Leitfäden |
 | Frequenz-Code-Pattern | ✓ projekt-eigene Konvention | dokumentiert in §11 |
@@ -450,30 +452,68 @@ Optionale Sortier-/Review-Hilfe je Datenelement (Taxonomie der Nachsorge-WG, Exc
 
 **`cardinality`**: `1..1` genau einmal · `0..1` höchstens einmal · `0..*` beliebig oft (auch keinmal) · `1..*` mindestens einmal.
 
+**`cardinality_context`**: worauf sich die Anzahl bezieht: `per-patient` (gilt ohne Angabe) · `per-episode` je Episode, z. B. je Teilnahme an der Früherkennung · `per-encounter` je Kontakt · `per-event` je Ereignis, z. B. je Untersuchung.
+
 **UNSICHER** in Hinweisen oder offenen Punkten: Die Angabe konnte nicht gegen eine Primärquelle bestätigt werden und ist im Review zu prüfen.
 
 ## 22 Lungenkrebs-Früherkennung (Phase `screening`)
 
-Begriffe der Screening-Episode (Erhebung 2026-10; Quellen-Dossier unter [`docs/screening/`](docs/screening/)). Wortlaut der Normen: LuKrFrühErkV vom 15.05.2024 (BGBl. 2024 I Nr. 162, in Kraft 01.07.2024); KFE-RL Abschnitt D.III (§§ 37–46, Fassung 18.12.2025, in Kraft 12.03.2026).
+Begriffe der Phase `screening` und des Lungenrundherds, der auch im konventionellen Einstieg (Phase `initialentry`) vorkommt (Quellen-Dossier unter [`docs/screening/`](docs/screening/)). Wortlaut der Normen: LuKrFrühErkV vom 15.05.2024 (BGBl. 2024 I Nr. 162, in Kraft 01.07.2024); KFE-RL Abschnitt D.III (§§ 37–46, Fassung 18.12.2025, in Kraft 12.03.2026).
 
 | Akronym / Begriff | Bedeutung | Beschreibung | Quelle |
 | --- | --- | --- | --- |
 | **LuKrFrühErkV** | Lungenkrebs-Früherkennungs-Verordnung | Verordnung des Bundesumweltministeriums (Ermächtigung § 84 Abs. 2 StrlSchG) über die Zulässigkeit der Niedrigdosis-CT zur Lungenkrebsfrüherkennung | BGBl. 2024 I Nr. 162 |
 | **KFE-RL** | Krebsfrüherkennungs-Richtlinie des G-BA | Abschnitt D.III regelt die Lungenkrebs-Früherkennung als GKV-Leistung; Versicherteninformation als Anlage I | G-BA, Fassung 18.12.2025 |
 | **NDCT** / LDCT | Niedrigdosis-Computertomographie des Thorax | Volumen-CT-Dosisindex (CTDIvol) ≤ 1,3 mGy, höher nur im Einzelfall wegen der Körperstatur; die Übersichtsaufnahme wird nicht angerechnet | LuKrFrühErkV § 1 Abs. 1 |
-| **PJ** | Packungsjahr | Je Jahr des Zigarettenkonsums die im Jahresdurchschnitt pro Tag gerauchten Zigaretten ÷ 20; die Jahreswerte werden addiert. Konsum vor einer vollständigen Unterbrechung zählt nur, wenn die Unterbrechung weniger als zehn Jahre beträgt | LuKrFrühErkV § 1 Abs. 2 |
+| **PJ** | Packungsjahr | Je Jahr des Zigarettenkonsums die im Jahresdurchschnitt pro Tag gerauchten Zigaretten ÷ 20; die Jahreswerte werden addiert. Konsum vor einer vollständigen Unterbrechung zählt nur, wenn die Unterbrechung weniger als zehn Jahre beträgt. Diese Regel gilt für die Früherkennung; im konventionellen Einstieg genügt die einfache Schätzung (Packungen pro Tag mal Raucherjahre) | LuKrFrühErkV § 1 Abs. 2; S3-LL Lungenkarzinom 5.1 Kap. 6.2 |
 | Zulässigkeitsvoraussetzungen | — | 50. Lebensjahr vollendet, 76. noch nicht; letzte befundungsgeeignete Thorax-CT ≥ 12 Monate zurück; Bericht über Zigarettenkonsum ≥ 25 Jahre (Unterbrechungsregel) und ≥ 15 PJ sowie medizinisches Eignungsprofil; mündliche und schriftliche Information (Nutzen, falsch-positive/-negative Ergebnisse, Abklärung, Überdiagnose, Strahlenrisiko) | LuKrFrühErkV § 2 Abs. 1 |
-| Bericht nach § 2 Abs. 1 Nr. 3 | „Prüfbericht“ der berichterstellenden Ärzt:in | Formfrei; bestätigt Zigarettenkonsum, Eignungsprofil und erfolgte Information; wird der versicherten Person zur Verfügung gestellt | LuKrFrühErkV § 2 Abs. 1 Nr. 3; KFE-RL §§ 39, 40 |
+| Bericht nach § 2 Abs. 1 Nr. 3 | Bericht der berichterstellenden Ärzt:in (Rolle `reporting-physician`) | Formfrei; bestätigt Zigarettenkonsum, Eignungsprofil und erfolgte Information; wird der versicherten Person zur Verfügung gestellt | LuKrFrühErkV § 2 Abs. 1 Nr. 3; KFE-RL §§ 39, 40 |
 | Medizinisches Eignungsprofil | — | Eignung für eine kurativ intendierte Lungenkrebs-Behandlung; konsentierte Ausschlusskriterien fehlen | LuKrFrühErkV § 2 Abs. 1 Nr. 3 Buchst. b; S3-LL Lungenkarzinom 5.1 Empf. 5.5 (EK) |
 | Rechtfertigende Indikation | — | Stellt die fachkundige Ärzt:in der Radiologie unter Berücksichtigung des Berichts | § 83 Abs. 3 StrlSchG; LuKrFrühErkV § 3 Nr. 2 |
-| Erst- / Zweitbefunder | — | Erstbefundung ohne, dann mit CAD; bei kontroll- oder abklärungsbedürftigem Befund unabhängige Zweitbefundung und gemeinsame abschließende Beurteilung | LuKrFrühErkV § 5 |
+| Erst- / Zweitbefunder | Rollen `first-reader`, `second-reader` | Erstbefundung ohne, dann mit CAD; bei kontroll- oder abklärungsbedürftigem Befund unabhängige Zweitbefundung und gemeinsame abschließende Beurteilung | LuKrFrühErkV § 5 |
 | **CAD** | Software zur computerassistierten Detektion | Unterstützt die Befundung durch Auswertung der digitalen Bilddaten | LuKrFrühErkV § 1 Abs. 3 |
 | Kontrollbedürftiger Befund | — | Befund, aufgrund dessen vor Ablauf von zwölf Monaten eine erneute Untersuchung zur Früherkennung indiziert ist, ohne konkreten Krankheitsverdacht; gemeinsame Empfehlung zum Zeitpunkt der nächsten Untersuchung | LuKrFrühErkV § 1 Abs. 4, § 5 Abs. 3 |
 | Abklärungsbedürftiger Befund | — | Befund mit so hoher Wahrscheinlichkeit für ein Lungenkarzinom, dass ein konkreter Krankheitsverdacht besteht und eine zeitnahe klinische Abklärung angezeigt ist | LuKrFrühErkV § 1 Abs. 5 |
-| **Lung-RADS** | Lung CT Screening Reporting and Data System (ACR) | Befundklassifikation; in Deutschland einheitlich die modifizierte Fassung 2022 mit integrierter Volumetrie | ACR Lung-RADS v2022; S3-LL Lungenkarzinom 5.1 Empf. 5.9 (EK) |
+| **Lung-RADS** | Lung CT Screening Reporting and Data System (ACR) | Befundklassifikation des American College of Radiology; für Deutschland empfiehlt die S3-Leitlinie die Fassung V-Lung-RADS (siehe dort) | ACR Lung-RADS v2022 |
 | **VDT** | Volumenverdopplungszeit | Wachstumsmaß eines Rundherds aus volumetrischen Messungen; geht in die Kategorisierung ein (S3 Tab. 17, Kategorie 4A: VDT < 600 Tage) | S3-LL Lungenkarzinom 5.1 Tab. 17; ESTI (Prokop et al., Eur Radiol 2026) |
 | **CTDIvol** | Volumen-CT-Dosisindex | Dosisgröße in mGy; Grenzwert der NDCT 1,3 mGy | LuKrFrühErkV § 1 Abs. 1 |
+| **V-Lung-RADS** | Lung-RADS 2022 mit integrierter Volumenverdopplungszeit | In Deutschland empfohlene, angepasste Fassung der Befundklassifikation: Rundherde werden nach Volumen und Volumenverdopplungszeit eingestuft | S3-LL Lungenkarzinom 5.1 Empf. 5.9 (EK), Tab. 17 |
+| Lungenrundherd | pulmonaler Rundherd | Umschriebener Herd in der Lunge bis 3 cm Durchmesser. Für zufällig entdeckte Herde verlangt die S3-Leitlinie zusätzlich: ganz von Lungengewebe umgeben, ohne Atelektase, Pleuraerguss oder andere Zeichen eines fortgeschrittenen Tumors. In der Früherkennung zählen auch Herde an der Pleura und in den Atemwegen (siehe Rundherd-Typen) | S3-LL Lungenkarzinom 5.1 Kap. 6.4, Tab. 17 |
+| Brock-Modell | PanCan-Modell der Brock University | Rechenmodell für die Wahrscheinlichkeit, dass ein Rundherd bösartig ist, Ergebnis in Prozent; in einer Früherkennungs-Population entwickelt, berücksichtigt auch mehrere Rundherde. Andere Modelle: Mayo-Clinic, Herder | S3-LL Lungenkarzinom 5.1 Kap. 6.4, Empf. 6.30 (0) |
+| Berichterstellende Ärzt:in | Rolle `reporting-physician` | Prüft Rauchanamnese und Eignung, informiert und stellt den Bericht für die Radiologie aus | LuKrFrühErkV § 6 Abs. 3; KFE-RL §§ 39, 40 |
+| Strahlenschutzverantwortliche:r | Rolle `radiation-protection-responsible` | Verantwortlich für den Strahlenschutz der Einrichtung, die die CT durchführt; hat u. a. für die Zweitbefundung und die Aufzeichnungen zu sorgen | LuKrFrühErkV § 5 Abs. 2; StrlSchG § 85 |
+| Konventioneller Einstieg | Phase `initialentry` | Verdacht auf Lungenkrebs über Symptome, Notfall oder Zufallsbefund, also außerhalb der Früherkennung, bis zur Überweisung | S3-LL Lungenkarzinom 5.1 Kap. 6; BPMN-Modell Initialer Einstieg |
+| Zufallsbefund | — | Hier zwei Bedeutungen: (1) auf Lungenkrebs verdächtiger Befund, zum Beispiel ein Rundherd, bei einer Bildgebung aus anderem Grund (Einstieg, `pathwayEntryRoute`); (2) Nebenbefund der Früherkennungs-CT außerhalb des Lungenkrebsverdachts (`incidentalFinding`) | S3-LL Lungenkarzinom 5.1 Kap. 6.3.1, 6.4; O’Dowd et al. 2023 |
 | NELSON-Kriterien | — | ≥ 15 Zigaretten/Tag über ≥ 25 Jahre oder ≥ 10 Zigaretten/Tag über ≥ 30 Jahre (Statement zur Risikopopulation; die Verordnung verlangt ≥ 25 Jahre und ≥ 15 PJ) | S3-LL Lungenkarzinom 5.1 Statement 5.2 |
+| Anrechenbare Rauchdauer | `creditableSmokingDurationYears` | Jahre mit Zigarettenkonsum nach der Zählregel der Verordnung: Jahre vor und während einer vollständigen Unterbrechung zählen nur mit, wenn die Unterbrechung weniger als zehn Jahre dauerte. Anspruch ab 25 Jahren | LuKrFrühErkV § 2 Abs. 1 S. 1 Nr. 3 Buchst. a |
+| Konsumabschnitt | `cigaretteConsumptionPeriod` | Zeitraum mit annähernd gleicher Zahl gerauchter Zigaretten; Rohdaten für Rauchdauer und Packungsjahre | projekt-spezifisch |
+| Gemeinsame Beurteilung | — | Abschließende Beurteilung durch Erst- und Zweitbefunder:in, wenn der Erstbefund kontroll- oder abklärungsbedürftig ist. Weichen die Befunde ab, kann eine Konsensuskonferenz folgen (GOP 01881); sie ist nicht die Fallkonferenz nach auffälligem Befund (`screeningCaseConference`) | LuKrFrühErkV § 5 Abs. 3; EBM |
+| Spezialisierte Einrichtung | — | Zugelassenes Krankenhaus, das nach der Mindestmengenregelung Lungenkarzinome thoraxchirurgisch behandeln darf. Hier muss die Zweitbefunder:in tätig sein; als Ziel der Abklärung ist die Einrichtung empfohlen. Die S3-Leitlinie nennt eigene Kriterien (Tab. 15) | KFE-RL § 43 Abs. 3 und 4; Tragende Gründe zu § 42 Abs. 3; S3-LL Lungenkarzinom 5.1 Empf. 5.11 (EK), Tab. 15 |
+| Überdiagnose / Übertherapie | — | Entdeckung eines Karzinoms, das ohne Früherkennung nie Beschwerden gemacht hätte, und dessen unnötige Behandlung; Teil der Information vor der Teilnahme | LuKrFrühErkV § 2 Abs. 1 S. 1 Nr. 4; Versicherteninformation (KFE-RL Anlage I) |
+| Tragende Gründe | — | Begründung des G-BA zu einem Beschluss; hilft bei der Auslegung der Richtlinie, ist selbst nicht verbindlich | G-BA |
+| **BMV-Ä** | Bundesmantelvertrag-Ärzte | Vertrag zwischen KBV und GKV-Spitzenverband; regelt u. a. die Überweisung zur Radiologie (§ 13 Abs. 4) und zur Zweitbefundung (§ 24 Abs. 4 Nr. 4) | Fassung 01.11.2026 |
+| **GOP** | Gebührenordnungsposition | Abrechnungsziffer im EBM; für die Lungenkrebs-Früherkennung 01871, 01872, 01875, 01876 und 01878 bis 01881 | EBM |
+| **StrlSchG** / **StrlSchV** | Strahlenschutzgesetz / Strahlenschutzverordnung | Rechtsrahmen für Strahlenanwendungen am Menschen: rechtfertigende Indikation (§ 83 StrlSchG, § 119 StrlSchV), Zulassung der Früherkennung durch Verordnung (§ 84 StrlSchG), Aufzeichnung (§ 85 StrlSchG), Befragung zu früheren Anwendungen (§ 119 StrlSchV), Information über das Strahlenrisiko (§ 124 StrlSchV) | StrlSchG; StrlSchV |
+| Rundherd-Typen | — | Nach Dichte solide, teilsolide und nicht solide (Milchglas-Rundherd, GGN); die beiden letzten heißen zusammen „subsolide“. Dazu Sonderformen: der Pleura anliegend (juxtapleural), in den Atemwegen (endobronchial), atypische Lungenzyste | S3-LL Lungenkarzinom 5.1 Tab. 17, Kap. 6.4; ACR Lung-RADS v2022 |
+| Positionspapier (DRG/DGP/DGT) mit Supplement | — | Fachempfehlung der Deutschen Röntgengesellschaft, der Gesellschaft für Pneumologie und der Gesellschaft für Thoraxchirurgie zu einem nationalen Früherkennungsprogramm; keine Rechtsnorm | RöFo 2024;196(2):134–153 |
+| Krankheitsfall | Abrechnungsbegriff | Das aktuelle Quartal und die drei folgenden; keine Erkrankung | BMV-Ä § 21 Abs. 1 |
+| QS-Vereinbarung | Vereinbarung zur Strahlendiagnostik und -therapie | §§ 13e bis 13g regeln für die Niedrigdosis-CT in der Früherkennung Organisation, Dokumentation und die Mindestzahlen zum Erhalt der fachlichen Befähigung | Anlage 3 BMV-Ä, Fassung ab 01.04.2026 |
+| Agatston-Score | — | Messwert für die Verkalkung der Herzkranzgefäße aus der CT; im Katalog nur ergänzend zur visuellen Einschätzung (`coronaryArteryCalcification`) | O’Dowd et al. 2023 |
+| **PPV1** / **PPV2** | positiver Vorhersagewert, zwei Bezugsgrößen | Anteil gesicherter Lungenkrebsfälle an allen positiven Früherkennungsbefunden (PPV1) bzw. an allen invasiv abgeklärten Befunden (PPV2) | S3-LL Lungenkarzinom 5.1 Kap. 5.1.5.3 |
+| **RDSR** | Radiation Dose Structured Report | Dosisbericht des CT-Geräts im DICOM-Format; Primärquelle für den CTDIvol | DICOM PS3.16 |
+| Broad Consent | breite Einwilligung der Medizininformatik-Initiative | Einwilligung in die Nutzung von Behandlungsdaten für die Forschung; nur dort anwendbar, wo der Standort sie einsetzt | MII, Modul Consent |
+
+### Konventioneller Einstieg (Phase `initialentry`)
+
+| Akronym / Begriff | Bedeutung | Beschreibung | Quelle |
+| --- | --- | --- | --- |
+| Raumforderung | Herd über 3 cm | Im Katalog die Kategorie oberhalb der Rundherd-Grenze von 3 cm (`initialChestImagingFinding`) | Grenze: S3-LL Lungenkarzinom 5.1 Kap. 6.4 |
+| Arbeitsanamnese | `occupationalHistory` | Berufliche Tätigkeiten in zeitlicher Folge mit Zeitraum, Art der Tätigkeit und Arbeitsstoffen | S3-LL Lungenkarzinom 5.1 Empf. 6.1 (EK), Tab. 9 |
+| Berufskrankheit, **BK**-Nummer | — | Nummer der Erkrankung in Anlage 1 der Berufskrankheiten-Verordnung (**BKV**), z. B. 4104 Asbest, 4116 Passivrauch am Arbeitsplatz | BKV Anlage 1; S3-LL Lungenkarzinom 5.1 Tab. 10 |
+| **LDH** | Laktatdehydrogenase | Enzym im Blut, Teil von `baselineLaboratoryPanel`; nicht in der Basisliste der S3-Leitlinie (Kap. 6.2) | Onkopedia NSCLC (April 2025) Kap. 5.2.1, Tab. 2; S3-LL Lungenkarzinom 5.1 Empf. 8.34 (EK), Statement 9.2 |
+| Obere Einflussstauung | — | Behinderter Blutrückfluss aus Kopf und Armen, z. B. durch einen Tumor im Mittelfellraum (Mediastinum); Zeichen bei der körperlichen Untersuchung | S3-LL Lungenkarzinom 5.1 Kap. 6.1, 6.2 |
+| Horner-Syndrom | — | Hängendes Oberlid, enge Pupille und eingesunkener Augapfel auf einer Seite, z. B. durch einen Tumor in der Lungenspitze | S3-LL Lungenkarzinom 5.1 Kap. 6.1.3, 6.2 |
+| **KldB** / **ENCR** | Klassifikation der Berufe / European Network of Cancer Registries | Nur in offenen Punkten genannt: mögliche Codierung der Berufe bzw. der Entdeckungswege, beide nicht geprüft | — |
 
 ## 23 Rollen und offene Punkte (Schema 2.0)
 
@@ -481,7 +521,8 @@ Begriffe der Screening-Episode (Erhebung 2026-10; Quellen-Dossier unter [`docs/s
 [`registry/roles.yaml`](registry/roles.yaml) (dort mit deutscher Bezeichnung), z. B. `oncologist` Onkolog:in,
 `gp` Hausärzt:in, `mfa` Medizinische Fachangestellte, `palliative-team` Palliativteam, `apv-physician` Ärzt:in der
 allgemeinen Palliativversorgung, `tumor-board` Tumorkonferenz, `tumor-documentalist` Tumordokumentar:in, `patient`
-Patient:in. Die primär verantwortliche Rolle steht zuerst; Erläuterungen in `role_notes`.
+Patient:in; für die Früherkennung `first-reader`, `second-reader`, `reporting-physician` und
+`radiation-protection-responsible` (§22). Die primär verantwortliche Rolle steht zuerst; Erläuterungen in `role_notes`.
 
 **Offene Punkte** (`issues[]`): je Punkt `id` (I1, I2 …), `type`, `status`, `text`, optional `ref` und `resolution`.
 
