@@ -1,0 +1,187 @@
+id: mihub.lung.screening.smokingInterruptionPeriod.v0.1
+uuid: 9e8beb82-2861-5576-86a8-2a95e9512f30
+schema_version: '2.1'
+name: smokingInterruptionPeriod
+label_de: Vollständige Rauchunterbrechung
+definition_de: Zeitraum, in dem die Person gar nicht geraucht hat. Dauert er zehn Jahre oder länger, zählen
+  der Konsum und die Jahre davor nach der Verordnung nicht mehr für den Anspruch.
+phase: screening
+category: sozialanamnese
+datatype: Period
+cardinality: 0..*
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  notes: 'Kein Standardkonzept beschreibt den Zeitraum einer Rauchunterbrechung. 583971000052102 Date
+    ceased smoking cigarettes bezeichnet nur den Beginn der Unterbrechung und ist deshalb eine Näherung.
+    Weitere Teilangaben: 228486009 Time since stopped smoking (Dauer einer laufenden Abstinenz), LOINC
+    107339-4 „Temporary smoking cessation [Time]“ (Dauer einer beendeten Unterbrechung) und LOINC 74010-0
+    „Date quit tobacco smoking“ (Datum des Rauchstopps, Tabak allgemein). Stand: SNOMED CT 20260701, LOINC
+    2.83.'
+  codings:
+  - system: snomed-ct
+    code: '583971000052102'
+    display: Date ceased smoking cigarettes
+    role: concept
+standard_mappings:
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKLebensZustand
+  resource: Observation
+  path: Observation.effectivePeriod
+  notes: 'de.gematik.isik 6.0.0, stabil. Nur Grundlage für ein eigenes Profil: Der Zeitraum steht in effectivePeriod,
+    ein offenes Ende bedeutet laufende Abstinenz.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.effectivePeriod
+  notes: hl7.fhir.r4.core 4.0.1. Ausweichziel. Die Regel, dass sich Unterbrechung und Konsumabschnitt
+    nicht überlappen, braucht eine eigene Prüfregel.
+- standard: openehr-archetype
+  profile_or_url: https://raw.githubusercontent.com/openEHR/CKM-mirror/master/local/archetypes/entry/evaluation/openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2.adl
+  resource: openEHR-EHR-EVALUATION.tobacco_smoking_summary.v2
+  path: Lücke zwischen /data[at0001]/items[at0029]/items[at0064]/items[at0082] (Episode end date) und
+    Folge-Episode /items[at0013]; /data[at0001]/items[at0029]/items[at0014] (Quit date); /data[at0001]/items[at0016]
+    (Overall quit date)
+  notes: 'openEHR CKM, Revision 2.0.1, veröffentlicht. Näherung: Die Unterbrechung ergibt sich als Lücke
+    zwischen zwei Episoden oder aus dem Stoppdatum.'
+instruction_de: 'Beginn und Ende mindestens auf das Jahr genau erfassen, bei Pausen um zehn Jahre möglichst
+  auf den Monat. Die Dauer ergibt sich aus Beginn und Ende. Raucht die Person weiterhin nicht, bleibt
+  das Ende offen. Der G-BA behandelt einen andauernden Rauchstopp wie eine Unterbrechung; das ist eine
+  Auslegung in den Tragenden Gründen und steht nicht in der Verordnung. Verbindlichkeit: mittelbar. Ohne
+  die Angabe lassen sich Rauchdauer und Packungsjahre nicht nach der Verordnung berechnen.'
+constraints_de: 'Unterbrechungen überlappen sich nicht mit Konsumabschnitten. Maßgeblich ist die Verordnung:
+  Der frühere Konsum zählt nur, wenn die Unterbrechung weniger als zehn Jahre dauerte. Die Versicherteninformation
+  in Anlage I der Richtlinie ist an dieser Grenze ungenauer; dort dürfen Pausen bis einschließlich zehn
+  Jahre dauern.'
+care_process:
+  trigger: bei der Anspruchsprüfung, wenn die Person das Rauchen unterbrochen oder beendet hat
+  frequency:
+    patterns:
+    - per-event
+    notes: je Unterbrechung; Aktualisierung vor jeder weiteren Runde
+  responsible_roles:
+  - reporting-physician
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - reporting-physician
+    usage_type: capture
+    sector: ambulant
+  - system: patientenportal
+    actor_roles:
+    - patient
+    usage_type: patient-entered
+    sector: haeuslich
+    notes: mögliche Selbstauskunft vor dem Termin
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0ya2ob0
+    label: Zulässigkeitsvoraussetzungen prüfen (§2)
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 1 Abs. 2 S. 4
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: lukrfrueherkv
+    section: § 2 Abs. 1 S. 1 Nr. 3 Buchst. a Doppelbuchst. aa
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-trg-ldct-2025-06
+    section: Abschn. 2.1 mit Fn. 7
+    accessed: '2026-12-25'
+    locator: S. 3; docs/screening/quellen.json#Q03
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: Anlage I, Abschnitt zur Zielgruppe
+    accessed: '2026-12-25'
+    locator: S. 32; docs/screening/quellen.json#Q02
+  - source: kbv-praxisinfo-ldct-2026-10
+    section: Abschnitt zum Anspruch
+    accessed: '2026-12-25'
+    locator: S. 4; docs/screening/quellen.json#Q05
+iso13972_metadata:
+  type: social
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Raucheranamnese
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 5 der Quellenrecherche zur Früherkennung (Thema Raucheranamnese), aus mehreren
+      Einzelkandidaten zusammengeführt
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 5)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Überarbeitung nach der Freigabe: Einheit am Zeitraum gestrichen, Seitenangabe zur Anlage
+        I berichtigt. Abweichung der Versicherteninformation an der Zehn-Jahres-Grenze vermerkt; maßgeblich
+        ist die Verordnung. Regel zum andauernden Rauchstopp als Auslegung des G-BA gekennzeichnet.'
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette und Abgrenzung: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 4 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 3 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3 von 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Verordnung § 1 Abs. 2 S. 4 und § 2 Abs. 1, Anlage I und Tragende Gründe am Wortlaut geprüft;
+      Einheit am Zeitraum entfernt.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Zu klären ist, ob das Rauchen anderer Produkte, etwa Pfeife oder E-Zigarette, eine Unterbrechung
+    des Zigarettenrauchens aufhebt. Die Verordnung spricht vom Rauchen, zählt aber nur Zigaretten.
+- id: I2
+  type: clinical
+  status: open
+  text: Der G-BA wendet die Zehn-Jahres-Regel auch auf einen andauernden Rauchstopp an. Zu bestätigen
+    ist, dass die Praxis dieser Auslegung folgt und welcher Stichtag gilt.
+- id: I3
+  type: modelling
+  status: open
+  text: Zu entscheiden ist, ob die Unterbrechung als Zeitraum oder als Datum des Rauchstopps mit Dauer
+    geführt wird und wie genau die Angabe sein muss.
+- id: I4
+  type: mapping
+  status: open
+  text: Kein FHIR-Profil bildet eine Rauchunterbrechung ab. Bei laufender Abstinenz verlangt ein von ISiK
+    abgeleitetes Profil trotzdem einen Wert; wie er gefüllt wird, ist festzulegen.
+- id: I5
+  type: privacy
+  status: open
+  text: Gesundheitsdaten nach Art. 9 DSGVO. Zu klären sind Rechtsgrundlage oder Einwilligung für jede
+    Weitergabe über den Bericht hinaus und wer die Angabe außerhalb der erhebenden Praxis sehen darf.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.cigaretteConsumptionPeriod.v0.1

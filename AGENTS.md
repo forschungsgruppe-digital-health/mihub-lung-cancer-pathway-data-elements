@@ -12,9 +12,10 @@ Versionierbares Repository der klinischen **Datenelemente** entlang des Lungenkr
 pfads (NSCLC/SCLC) im Projekt **MiHUB** (TU Dresden / Forschungsgruppe Digital Health), erhoben
 in den Use-Case-Arbeitspaketen AP6/AP7/AP8 mit Bezug zum BPMN-Pfad aus AP3
 ([`mihub-lung-cancer-pathway`](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway)).
-Befüllt: Nachsorge (`followup`), Surveillance, Palliativ, Hausärztliche Versorgung (`primarycare`) —
-**112 Datenelemente** (Stand 2026-11-25; aktuelle Zahl in `docs/phases-overview.md`). Angelegt, Erhebung
-läuft: Krebsfrüherkennung / LDCT-Screening (`screening`; Quellen-Dossier und vorbefüllte Mappe in `docs/screening/`).
+Befüllt: Krebsfrüherkennung / LDCT-Screening (`screening`), Konventioneller Einstieg (`initialentry`, Ordner
+`elements/initial-entry/`), Nachsorge (`followup`), Surveillance, Palliativ, Hausärztliche Versorgung (`primarycare`) —
+**175 Datenelemente** (Stand 2026-12-25; aktuelle Zahl in `docs/phases-overview.md`). Angelegt, noch ohne Elemente:
+Diagnostik (`diagnostics`) und Therapie (`treatment`).
 
 ## Repository-Konventionen
 

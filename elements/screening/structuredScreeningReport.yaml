@@ -1,0 +1,272 @@
+id: mihub.lung.screening.structuredScreeningReport.v0.1
+uuid: c385e309-61fb-526a-9c01-fd881011b5b1
+schema_version: '2.1'
+name: structuredScreeningReport
+label_de: Strukturierter Befundbericht
+definition_de: Strukturierter Bericht über eine Untersuchung zur Lungenkrebsfrüherkennung mit den Befunden,
+  dem abschließenden Ergebnis und der Empfehlung zum weiteren Vorgehen.
+phase: screening
+category: dokument
+datatype: Reference
+cardinality: 1..1
+cardinality_context: per-event
+reference_targets:
+- DiagnosticReport
+- Composition
+- DocumentReference
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  codings:
+  - system: loinc
+    code: 79086-5
+    display: CT Chest for screening WO contrast
+    role: concept
+  - system: snomed-ct
+    code: '4261000179100'
+    display: Computed tomography imaging report
+    role: document-class
+  - system: kdl
+    code: DG020103
+    role: document-class
+  notes: 'LOINC 79086-5 „CT Chest for screening WO contrast“ bezeichnet den Bericht (DiagnosticReport.code).
+    Die beiden Dokumentklassen gelten für die Ablage; in IHE-D entsprechen ihnen classCode BEF und typeCode
+    BILD. Die zugrunde liegende Untersuchung ist kein Code des Berichts: SNOMED CT 16334891000119106 „Low
+    dose computed tomography of chest without contrast“. LOINC 18748-4 „Diagnostic imaging study“ ist
+    zu allgemein und dient nur als Kategorie. Stand der Codes: LOINC 2.83, SNOMED CT International 20260701.'
+standard_mappings:
+- standard: gematik-epa-fhir
+  profile_or_url: https://gematik.de/fhir/epa-mhd/StructureDefinition/epa-mhd-document-reference
+  resource: DocumentReference
+  path: DocumentReference.category; DocumentReference.type; DocumentReference.context.event
+  notes: 'de.gematik.epa.mhd 1.1.3, stabil. Für die Bereitstellung in der ePA: category = BEF, type =
+    BILD, context.event = KDL DG020103.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
+  resource: DiagnosticReport
+  path: DiagnosticReport.code.coding (loinc, sct); DiagnosticReport.category; DiagnosticReport.result;
+    DiagnosticReport.imagingStudy; DiagnosticReport.conclusion; DiagnosticReport.presentedForm
+  notes: MII Bildgebung 2026.0.0, stabil. code = LOINC 79086-5 „CT Chest for screening WO contrast“ und
+    SNOMED CT 4261000179100 „Computed tomography imaging report“; result verweist auf die Teilbefunde.
+    imagingStudy ist Pflicht.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-semistrukt-befundbericht
+  resource: Composition
+  path: Composition.type; Composition.section:diagRep; Composition.author; Composition.title
+  notes: MII Bildgebung 2026.0.0, stabil. Dokumentrahmen mit Verweis auf den DiagnosticReport. Eine verständliche
+    Erläuterung für die Person braucht eine zusätzliche section mit mindestens einem entry.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
+  resource: DocumentReference
+  path: DocumentReference.type.coding (KDL, XDS); DocumentReference.category; DocumentReference.content.attachment
+  notes: MII Dokument 2026.0.1, stabil. Für den Bericht als Datei (PDF, CDA), wie bei diagnosticReportDocument.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKDokumentenMetadaten
+  resource: DocumentReference
+  path: DocumentReference.type.coding (KDL, XDS); DocumentReference.category; DocumentReference.securityLabel;
+    DocumentReference.content.attachment
+  notes: de.gematik.isik 6.0.0, stabil. type = KDL DG020103 und XDS BILD, category = BEF.
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKBerichtSubSysteme
+  resource: Composition
+  path: Composition.type; Composition.category; Composition.section; Composition.status
+  notes: de.gematik.isik 6.0.0, stabil. Narrativer Bericht aus dem Radiologiesystem an das Krankenhausinformationssystem;
+    strukturierte Einträge verlangt das Profil nicht.
+- standard: ihe-xds
+  profile_or_url: http://ihe-d.de/ValueSets/IHEXDStypeCode
+  resource: XDS DocumentEntry
+  path: DocumentEntry.classCode = BEF; DocumentEntry.typeCode = BILD; DocumentEntry.eventCodeList = KDL
+    DG020103
+  notes: de.ihe-d.terminology 3.0.1, kein FHIR. Gleich wie bei diagnosticReportDocument.
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_DiagnosticReport
+  resource: DiagnosticReport
+  path: DiagnosticReport.code.text; DiagnosticReport.effective[x]; DiagnosticReport.presentedForm
+  notes: kbv.basis 1.9.0, stabil. Allgemeiner Rahmen ohne fachliche Bindung, nachrangig.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/DiagnosticReport-uv-ips
+  resource: DiagnosticReport
+  path: DiagnosticReport.code; DiagnosticReport.result; DiagnosticReport.effective[x]; DiagnosticReport.conclusion;
+    DiagnosticReport.presentedForm
+  notes: hl7.fhir.uv.ips 2.0.1, stabil. Internationales Muster.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/DiagnosticReportEuImaging
+  resource: DiagnosticReport (+ CompositionEuImaging)
+  path: DiagnosticReport.category; DiagnosticReport.code; DiagnosticReport.extension (finding, impression,
+    recommendation, composition); DiagnosticReport.result
+  notes: hl7.fhir.eu.imaging 1.0.0-ballot, Entwurf. Vollständigster Rahmen für Befund, Beurteilung und
+    Empfehlung, wichtig mit Blick auf den Europäischen Gesundheitsdatenraum.
+- standard: dicom-sr
+  profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_DiagnosticImagingReportTemplates.html
+  resource: TID 2000 Basic Diagnostic Imaging Report
+  path: TID 2000 mit Überschriften aus CID 7001, Text nach TID 2002
+  notes: DICOM PS3.16 2026d, kein FHIR. Allgemeiner Befundbericht; eine Vorlage für die Lungenkrebsfrüherkennung
+    gibt es dort nicht.
+- standard: openehr-archetype
+  profile_or_url: openEHR-EHR-COMPOSITION.report.v1
+  resource: COMPOSITION (+ OBSERVATION.imaging_exam_result.v1)
+  path: 'OBSERVATION.imaging_exam_result.v1: items[at0008] (Imaging findings), items[at0021] (Overall
+    impression), items[at0059] (Recommendation), items[at0044] (Structured imaging findings)'
+  notes: openEHR CKM, beide Archetypen veröffentlicht, kein FHIR. Allgemeiner Rahmen.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note
+  resource: DiagnosticReport
+  path: DiagnosticReport.code; DiagnosticReport.category; DiagnosticReport.presentedForm
+  notes: hl7.fhir.us.core 9.0.0, stabil. Nur US-Muster, nachrangig.
+instruction_de: 'Je Untersuchung ein Bericht, auch bei unauffälligem Ergebnis. Er enthält die relevanten
+  Befunde, das abschließende Ergebnis und die Empfehlung zum weiteren Vorgehen; die einzelnen Angaben
+  werden in den verknüpften Elementen erfasst. Verbindlichkeit: Soll. Die Richtlinie nennt den strukturierten
+  Befundbericht als Form der Mitteilung an die Person und, mit deren Einwilligung, auch an die berichterstellende
+  Praxis. Dass die Soll-Vorschrift nicht nur die Frist, sondern auch die Form betrifft, ist eine Auslegung.
+  Aufbau und Felder regelt die Richtlinie nicht. Die Inhalte, darunter die modifizierte Lung-RADS-Klassifikation
+  und eine verständliche Erklärung des Begriffs kontrollbedürftig, empfehlen die Tragenden Gründe.'
+constraints_de: Wann, wie und an wen der Bericht geht, steht in resultCommunicationToPatient; die Einwilligung
+  zur Weitergabe an die Praxis in resultTransmissionConsentReferrer. Eine bundesweite Vorlage für den
+  Bericht gibt es nicht.
+care_process:
+  trigger: Abschluss der Befundung einer Früherkennungsuntersuchung
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - first-reader
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_12ef5s1
+    label: Rückmeldung übermitteln
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    section: § 42 Abs. 2 S. 1
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 27; docs/screening/quellen.json#Q02
+  - source: gba-kfe-rl
+    section: § 42 Abs. 2 S. 2
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 27; docs/screening/quellen.json#Q02
+  - source: qs-v-strahlendiagnostik-2026-04
+    section: § 13e Abs. 5
+    accessed: '2026-12-25'
+    locator: S. 15; docs/screening/quellen.json#Q07
+  - source: gba-trg-ldct-2025-06
+    section: zu § 42 Abs. 2 und 3
+    accessed: '2026-12-25'
+    locator: S. 21; docs/screening/quellen.json#Q03
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.9
+    recommendation_grade: EK
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    accessed: '2026-12-25'
+    locator: S. 78; docs/screening/quellen.json#Q12
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 47 der Quellenrecherche zur Lungenkrebsfrüherkennung; Herleitung und Quellen
+      im Dossier
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 47)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Empfänger und Übermittlung aus der Definition genommen; Kardinalität 1..1 je Untersuchung
+        statt 1..*
+    - date: '2026-12-25'
+      change: Code der Untersuchung aus den Codings genommen, SNOMED 4261000179100 als Dokumentklasse
+        geführt; Composition als Ziel ergänzt
+    - date: '2026-12-25'
+      change: Doppelte Fundstelle durch KFE-RL § 42 Abs. 2 S. 2 ersetzt, QS-Vereinbarung und S3 Empf.
+        5.9 ergänzt; Mappings gekürzt
+    - date: '2026-12-25'
+      change: 'Offener Punkt I3 erweitert: Beziehung zu incidentalFinding vorläufig, Rolle von pulmonaryNoduleFinding
+        zu klären'
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quelle sowie Dublette und Abgrenzung geprüft, nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 4 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 13 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Alle 5 Fundstellen am Wortlaut geprüft; Berichtsform als Auslegung einer Soll-Vorschrift gekennzeichnet
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: 'Welche Ressource führt: DiagnosticReport, Composition oder beide? Davon hängt ab, wo Befunde,
+    Ergebnis und Empfehlung maschinenlesbar stehen.'
+- id: I2
+  type: clinical
+  status: open
+  text: 'Wo und wie wird der versicherten Person verständlich erklärt, was kontrollbedürftig bedeutet:
+    im Bericht oder in einem eigenen Text? Kein geprüfter Standard hat dafür ein Feld.'
+- id: I3
+  type: clinical
+  status: open
+  text: Gehören Nebenbefunde in denselben Bericht, und in welcher Tiefe? Verordnung, Richtlinie und Tragende
+    Gründe sagen dazu nichts. Die Beziehung zu incidentalFinding ist bis dahin vorläufig. pulmonaryNoduleFinding
+    ist noch nicht als Teil eingetragen. Zu entscheiden ist, ob Elemente, die auch außerhalb der Früherkennung
+    gelten, Teil des Berichts sein können; recommendedManagement und recommendedControlInterval sind es
+    bereits.
+- id: I4
+  type: terminology
+  status: open
+  text: Ob LOINC 79086-5 „CT Chest for screening WO contrast“ im Wertebereich der europäischen Bildgebungsprofile
+    liegt, ist ungeklärt; die Bindung ist dort nur empfohlen.
+- id: I5
+  type: terminology
+  status: open
+  text: Die MII-ValueSets für radiologische Berichtscodes waren auf dem MII TermServ nicht abrufbar. Ob
+    beide Codes zulässig sind, ist dort noch zu prüfen.
+- id: I6
+  type: privacy
+  status: open
+  text: Gesundheitsdaten der versicherten Person. Wer das Element lesen darf und auf welcher Grundlage
+    es über die befundende Praxis hinaus weitergegeben wird, ist festzulegen. An die Praxis, die den Bericht
+    zur Eignung erstellt hat, geht er nur mit Einwilligung.
+related_elements:
+- relation: specializes
+  target: mihub.lung.primarycare.diagnosticReportDocument.v0.1
+- relation: hasPart
+  target: mihub.lung.screening.lungRadsCategory.v0.1
+- relation: hasPart
+  target: mihub.lung.screening.screeningResultCategory.v0.1
+- relation: hasPart
+  target: mihub.lung.screening.recommendedManagement.v0.1
+- relation: hasPart
+  target: mihub.lung.screening.recommendedControlInterval.v0.1
+- relation: hasPart
+  target: mihub.lung.screening.incidentalFinding.v0.1

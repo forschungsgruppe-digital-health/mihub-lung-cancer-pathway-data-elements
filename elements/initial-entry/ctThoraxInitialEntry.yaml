@@ -1,0 +1,192 @@
+id: mihub.lung.initialentry.ctThoraxInitialEntry.v0.1
+uuid: d3f554c6-9aae-4fb9-b476-a47c56c632a2
+schema_version: '2.1'
+name: ctThoraxInitialEntry
+label_de: CT des Thorax bei erstem Verdacht
+definition_de: Datum der ersten CT des Thorax, die bei Verdacht auf Lungenkarzinom gemacht wird, wenn
+  eine Behandlung in Frage kommt. Die CT zur Ausbreitungsdiagnostik nach gesicherter Diagnose gehört nicht
+  dazu.
+phase: initialentry
+tumor_entity:
+- NSCLC
+- SCLC
+category: bildgebung
+datatype: dateTime
+cardinality: 0..1
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Allgemein 169069000 bzw. LOINC 24627-2 „CT Chest“, mit Kontrastmittel 75385009 bzw. LOINC 24628-0
+    „CT Chest W contrast IV“. 868213000 gilt, wenn der Oberbauch mit untersucht wird, wie es Onkopedia
+    und das Pfadmodell vorsehen. OPS 2026: 3-202 ohne, 3-222 mit Kontrastmittel. Codes für Abdomen und
+    Becken gehören zum Staging und sind nicht aufgenommen.'
+  codings:
+  - system: snomed-ct
+    code: '169069000'
+    display: CT of chest
+    role: concept
+  - system: snomed-ct
+    code: '75385009'
+    display: CT of thorax with contrast
+    role: concept
+  - system: snomed-ct
+    code: '868213000'
+    display: CT of chest and upper abdomen with contrast
+    role: concept
+  - system: loinc
+    code: 24627-2
+    display: CT Chest
+    role: concept
+  - system: loinc
+    code: 24628-0
+    display: CT Chest W contrast IV
+    role: concept
+  - system: ops
+    code: 3-202
+    display: Native Computertomographie des Thorax
+    role: concept
+  - system: ops
+    code: 3-222
+    display: Computertomographie des Thorax mit Kontrastmittel
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (coding:ops 3-202 oder 3-222, coding:sct); Procedure.performedDateTime
+  notes: MII KDS Basismodule 2026.0.1. Bei OPS-Kodierung verlangt das Profil zusätzlich Procedure.category.
+    Das MII-Modul Bildgebung ist als Alternative nicht geprüft.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.performedDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil. Im oBDS 3.1.0 gibt es kein Feld dafür.
+instruction_de: 'Das Datum der ersten CT eintragen, die wegen des Verdachts gemacht wird. Verbindlichkeit:
+  Leitlinie (Empf. 6.4, Expertenkonsens): CT bei Verdacht, wenn eine Behandlung absehbar in Frage kommt.'
+constraints_de: Nicht gemeint sind Kontroll-CT eines Rundherds, Niedrigdosis-CT der Früherkennung (ldctExamination),
+  CT oder PET/CT zum Staging und CT in der Nachsorge (ctThoraxScan). Das Ergebnis steht in initialChestImagingFinding,
+  der Bericht in diagnosticReportDocument.
+care_process:
+  trigger: auffälliges Röntgenbild oder fortbestehender klinischer Verdacht auf Lungenkarzinom bei absehbarer
+    Therapieoption
+  frequency:
+    patterns:
+    - once
+    notes: erste CT bei Verdacht
+  responsible_roles:
+  - radiologist
+  - gp
+  role_notes: Im Pfadmodell folgt die CT in der Radiologie direkt auf das auffällige Röntgen; ob die Hausarztpraxis
+    sie gesondert veranlasst, ist offen.
+  pathway_refs:
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_11tz00x
+    label: CT durchführen Thorax + Oberbauch (EK 6.4)
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.1, Empf. 6.4: CT der Thoraxorgane bei Verdacht und absehbarer Therapieoption (starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 117
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.1 (Hintergrundtext): CT zum Nachweis und zur Ausbreitungsdiagnostik'
+    accessed: '2026-12-25'
+    locator: S. 118
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.2 (Hintergrundtext): CT des Thorax mit Oberbauch bis zu den Nebennieren als Teil
+      der Basisdiagnostik'
+    accessed: '2026-12-25'
+    locator: S. 112
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.1.2 (Hintergrundtext): CT erwägen bei Bluthusten trotz unauffälligem Röntgenbild'
+    accessed: '2026-12-25'
+    locator: S. 111
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.2.1 Erstdiagnose, Tab. 2 (ohne Empfehlungsgrad): CT von Thorax und Oberbauch als
+      erste Wahl bei neuen Symptomen'
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html
+    accessed: '2026-12-25'
+    locator: Druckfassung S. 12
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 5.2.1 Erstdiagnose, Tab. 2, Stufe 1 (ohne Empfehlungsgrad): CT von Thorax und Abdomen
+      bei Tumorverdacht'
+    url: https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html
+    accessed: '2026-12-25'
+    locator: Druckfassung S. 11
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Computertomographie
+  - Bildgebung
+  - Erstvorstellung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat stagingCtThoraxAbdomen)
+    date: '2026-12-04'
+    reference: docs/audit-log.md §18; docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md
+  history:
+  - version: 0.1.0
+    date: '2026-12-04'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-04'
+      change: Änderungen aus der Gesamtprüfung (Teilangaben nach der Regel Zuschnitt)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Umbenannt, früherer Name stagingCtThoraxAbdomen; auf die erste CT des Thorax bei Verdacht
+        (Empf. 6.4) eingegrenzt, das Staging bleibt der Phase diagnostics vorbehalten
+    - date: '2026-12-25'
+      change: Codes für Abdomen und Becken gestrichen (SNOMED CT 433761009, LOINC 72254-6 „CT Chest and
+        Abdomen and Pelvis W contrast IV“, OPS 3-225 und 3-226), Codes für die CT des Thorax ergänzt;
+        Empf. 6.5 als Staging-Empfehlung entfernt
+    reference: docs/audit-log.md §18; docs/audit-log.md §35
+  verification:
+  - run: 2026-12-04-extraktion-codes
+    scope: value_set.codings
+    result: 6 Codes geprüft, Anzeigetexte vom Server übernommen
+  - run: 2026-12-04-extraktion-fundstellen
+    scope: evidence.guideline_references
+    result: 4 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 6 Fundstellen am Wortlaut geprüft; Definition neu gefasst, Datentyp und Kardinalität bestätigt;
+      5 neue Codes bestätigt (SNOMED CT und LOINC an tx.fhir.de und tx.fhir.org, OPS nur an tx.fhir.de)
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Umfang der ersten CT: Empf. 6.4 nennt nur den Thorax, der Hintergrundtext und das Pfadmodell
+    schließen den Oberbauch ein, Onkopedia SCLC das Abdomen. Welcher Umfang ist in der Radiologie üblich?'
+- id: I2
+  type: clinical
+  status: open
+  text: 'Wer veranlasst die CT nach auffälligem Röntgen: die Praxis mit neuer Überweisung oder die Radiologie
+    direkt? Das Pfadmodell zeigt nur den direkten Weg in der Radiologie.'
+- id: I3
+  type: modelling
+  status: open
+  text: Wird die erste CT gleich in vollem Staging-Umfang gemacht (Empf. 6.5), dient sie beiden Zwecken.
+    Festlegen, ob ihr Datum dann auch im späteren Staging-Element der Phase diagnostics steht.
+- id: I4
+  type: scope
+  status: open
+  text: Ob die erste CT ohne Kontrastmittel genügt, sagt Empf. 6.4 nicht. Kontrastmittel fordert die Leitlinie
+    nur für das Staging.
+related_elements: []

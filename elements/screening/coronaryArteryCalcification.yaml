@@ -1,0 +1,210 @@
+id: mihub.lung.screening.coronaryArteryCalcification.v0.1
+uuid: ddf193fc-2d81-546c-b58c-29f8d88c8b7e
+schema_version: '2.1'
+name: coronaryArteryCalcification
+label_de: Koronarkalk (visuelle Einschätzung)
+definition_de: 'Verkalkung der Herzkranzgefäße auf der Früherkennungs-CT, mit bloßem Auge in vier Stufen
+  eingeschätzt: keine, gering, mäßig oder schwer. Ein Agatston-Score kann zusätzlich angegeben werden.'
+phase: screening
+category: befund
+datatype: CodeableConcept
+cardinality: 0..1
+cardinality_context: per-event
+value_set:
+  binding_strength: required
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Führender Code des Elements ist SNOMED CT 450360000 (Coronary artery calcium score, beobachtbare
+    Größe). Er bezeichnet eigentlich einen Punktwert; die Verwendung für die visuelle Stufe ist eine Festlegung
+    des Projekts. Zuordnung der Stufen: keine = 260413007, gering = 255604002, mäßig = 6736007, schwer
+    = 24484000. Weitere Codes, die keine Werte sind: 445512009 (Calcification of coronary artery) für
+    MII-Profile, die einen Befundcode verlangen; RadLex RID50146 (coronary artery calcification); für
+    den Agatston-Score 450734004 (Coronary artery calcium score, Skala) und DICOM DCM 112055 (Agatston
+    scoring method). Prüfstand 2026-12-25: SNOMED-Codes an tx.fhir.de und tx.fhir.org aktiv, RadLex und
+    DICOM nur an tx.fhir.org verfügbar.'
+  codings:
+  - system: snomed-ct
+    code: '450360000'
+    display: Coronary artery calcium score
+    role: concept
+  - system: snomed-ct
+    code: '260413007'
+    display: None
+    role: value
+  - system: snomed-ct
+    code: '255604002'
+    display: Mild
+    role: value
+  - system: snomed-ct
+    code: '6736007'
+    display: Moderate severity
+    role: value
+  - system: snomed-ct
+    code: '24484000'
+    display: Severe
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
+  resource: Observation
+  path: Observation.code.coding:sct; Observation.value[x]; Observation.component; Observation.bodySite;
+    Observation.category.coding:loinc; Observation.partOf; Observation.derivedFrom
+  notes: Hauptziel, stabil (Bildgebung 2026.0.0). In code ist dort ein Befundcode nötig, also 445512009
+    statt 450360000; die Stufe steht in value.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-messung
+  resource: Observation
+  path: Observation.code.coding:sct; Observation.valueQuantity (system Pattern http://unitsofmeasure.org);
+    Observation.method.coding:sct; Observation.category.coding:sct (Pattern 122869004)
+  notes: Ballot-Fassung 2027.0.0-ballot.1. Nur für einen Agatston-Score als Zahlenwert mit Methode.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-radiology-uv-ips
+  resource: Observation
+  path: Observation.code; Observation.value[x]; Observation.component.code; Observation.category:radiology
+  notes: Stabil (IPS 2.0.1). 450360000 ist als Alternative zu den dort bevorzugten LOINC-Codes zulässig.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/ObservationFindingEuImaging
+  resource: Observation
+  path: Observation.code; Observation.value[x]; Observation.component
+  notes: Ballot-Fassung (HL7 Europe Imaging 1.0.0-ballot). Ohne eigenen Code für Koronarkalk.
+- standard: dicom-sr
+  profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_TID_3905.html
+  resource: TID 3905 Calcium Scoring Results (in TID 3900 CT/MR Cardiovascular Analysis Report)
+  path: 'Zeile 6: TID 300 mit 450360000 (SCT), Methode 112055 (DCM), Einheit 1 (UCUM)'
+  notes: DICOM PS3.16, Vorlage für die Herz-CT. Nur für den Agatston-Score; verwendet ebenfalls 450360000.
+- standard: other
+  profile_or_url: https://nrdrsupport.acr.org/support/solutions/articles/11000041247
+  resource: ACR LCSR & IPN Data Dictionary, Datenelemente 153/154
+  path: '#153 und #154 (Antwort für mäßigen oder schweren Koronarkalk)'
+  notes: Stand 28.05.2026. Erfasst nur, ob mäßiger oder schwerer Kalk vorliegt.
+- standard: openehr-archetype
+  profile_or_url: openEHR-EHR-OBSERVATION.imaging_exam_result.v1
+  resource: OBSERVATION
+  path: /data[at0001]/events[at0002]/data[at0003]/items[at0044] (Structured imaging findings, CLUSTER-Slot)
+    bzw. items[at0008] (Imaging findings, DV_TEXT)
+  notes: Veröffentlichter Archetyp ohne eigenen Baustein für Koronarkalk.
+instruction_de: 'Möglichst bei jeder Früherkennungs-CT angeben, auch wenn kein Kalk sichtbar ist. Die
+  Stufe wird nach einfacher visueller Einschätzung vergeben (O’Dowd et al. 2023, Tab. 2; NHS England,
+  Qualitätsstandards, Anhang 1 und 2). Ein Agatston-Score wird, wenn vorhanden, als eigener Messwert mit
+  Methode geführt. Eine Niedrigdosis-CT ohne EKG-Steuerung kann den Kalk unterschätzen. Bei mäßigem oder
+  schwerem Kalk empfehlen O’Dowd et al. eine ärztliche Einschätzung des Herz-Kreislauf-Risikos; diese
+  Empfehlung steht nicht hier, sondern bei der Überweisung. Verbindlichkeit: freiwillig, Fachempfehlung.
+  Das Supplement zum Positionspapier rät zur routinemäßigen Angabe; eine Rechtsnorm verlangt sie nicht.'
+constraints_de: Höchstens eine Stufe je CT. Die Stufe beschreibt das Bild und ist keine Diagnose einer
+  koronaren Herzkrankheit. Aus der Stufe darf kein Agatston-Wert abgeleitet werden und umgekehrt.
+care_process:
+  trigger: Befundung jeder Früherkennungs-CT
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - first-reader
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1tdikdp
+    label: Erstbefundung ohne CAD-Software (§5 Abs.1) durchführen
+evidence:
+  guideline_references:
+  - source: drg-dgp-dgt-ldct-2024
+    section: Supplement, Tab. S1, Anm. 15
+    url: https://www.thieme-connect.de/media/roefo/202402/supmat/roefo-21782846_10-1055-a-2178-2846-s.pdf
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q16
+  - source: odowd-2023
+    section: Tab. 2; Abschnitt zum Koronarkalk
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q17
+  - source: nhs-lcs-2025
+    section: Quality assurance standards, Anhang 1 (Befunddatensatz); Anhang 2, Tab. 1; Anhang 3 (Abläufe
+      bei Nebenbefunden)
+    url: https://www.england.nhs.uk/wp-content/uploads/2019/02/2502-B1647-quality-assurance-standards-prepared-for-the-lung-cancer-screening-programme.pdf
+    accessed: '2026-12-25'
+    locator: S. 31, 42, 52
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 40 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Befundung;
+      zusammengeführt aus den Rohkandidaten coronaryArteryCalcificationGrade und coronaryArteryCalciumScore
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 40)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Stufen an O’Dowd et al. 2023 und an den Qualitätsstandards von NHS England geprüft und bestätigt
+    - date: '2026-12-25'
+      change: Definition neu gefasst; 450360000 als führender Elementcode festgelegt, übrige Codes in
+        die Erläuterung verschoben
+    - date: '2026-12-25'
+      change: Doppelte Fundstellen zusammengeführt, übernommenen Wortlaut entfernt; Mappings gekürzt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 9 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 7 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 4/4 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Fundstellen am Wortlaut geprüft; die vier Stufen stehen so in O’Dowd et al. 2023 (Tab. 2)
+      und bei NHS England, ohne Zahlengrenzen
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Keine der geprüften Quellen legt fest, wo die Grenze zwischen gering, mäßig und schwer liegt.
+    Für vergleichbare Angaben sind Kriterien oder Beispielbilder nötig.
+- id: I2
+  type: clinical
+  status: open
+  text: Soll in der Früherkennung nur die visuelle Stufe oder auch ein Agatston-Score angegeben werden,
+    obwohl die CT ohne EKG-Steuerung aufgenommen wird?
+- id: I3
+  type: mapping
+  status: open
+  text: Der führende Code 450360000 ist im stabilen MII-Profil nicht zulässig; dort muss 445512009 stehen.
+    Die Umsetzung beider Codes ist zu bestätigen.
+- id: I4
+  type: modelling
+  status: open
+  text: Für einen Agatston-Score fehlt ein eigenes Element. Einheit (UCUM {score} oder 1) und Abbildung
+    als eigene Messung sind festzulegen.
+- id: I5
+  type: scope
+  status: open
+  text: Das Element gilt als Ausprägung von incidentalFinding, erfasst aber auch den Wert „keine“, also
+    keinen Befund. Zu entscheiden ist, ob es Unterbegriff von incidentalFinding bleibt oder nur Teil des
+    Berichts (structuredScreeningReport) ist.
+related_elements:
+- relation: specializes
+  target: mihub.lung.screening.incidentalFinding.v0.1

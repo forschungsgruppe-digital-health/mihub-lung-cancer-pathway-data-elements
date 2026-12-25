@@ -1,0 +1,179 @@
+id: mihub.lung.screening.participationDecision.v0.1
+uuid: 40e40d71-dd53-572a-a2c9-642bb5e9d68b
+schema_version: '2.1'
+name: participationDecision
+label_de: Teilnahmeentscheidung
+definition_de: Entscheidung der Person nach der Information, ob sie an der Lungenkrebs-Früherkennung teilnehmen
+  möchte. Möglich sind Teilnahme, keine Teilnahme oder Bedenkzeit.
+phase: screening
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 0..*
+cardinality_context: per-episode
+value_set:
+  binding_strength: example
+  concept_binding_strength: example
+  standard_binding_status: no-standard-found
+  codings:
+  - system: snomed-ct
+    code: '420107008'
+    display: Patient decision status
+    role: concept
+  - system: local-no-standard-binding
+    code: angenommen
+    display: Teilnahme
+    role: value
+  - system: snomed-ct
+    code: '13015001000119105'
+    display: Lung cancer screening declined
+    role: value
+  - system: local-no-standard-binding
+    code: unentschieden
+    display: noch unentschieden (Bedenkzeit)
+    role: value
+  notes: Element-Code ist SNOMED CT 420107008 Patient decision status. Für keine Teilnahme gibt es SNOMED
+    CT 13015001000119105 Lung cancer screening declined; für Teilnahme und Bedenkzeit fehlt ein passendes
+    Konzept, diese beiden Werte sind lokale Platzhalter. Deshalb gilt der Wertebereich insgesamt als nicht
+    standardisiert. Codes geprüft an tx.fhir.org und tx.fhir.de, Stand 2026-12-25.
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code (420107008); Observation.valueCodeableConcept; Observation.effectiveDateTime
+    (Zeitpunkt der Entscheidung)
+  notes: hl7.fhir.r4.core#4.0.1, stabil. Basisressource, weil kein geprüftes deutsches oder internationales
+    Profil eine Teilnahmeentscheidung abbildet. Ein freiwillig genannter Ablehnungsgrund kann als component
+    geführt werden.
+instruction_de: 'Verbindlichkeit: keine Norm verlangt diese Angabe; die Teilnahme ist freiwillig (KFE-RL
+  Anlage I, Einleitung). Das Element bildet einen eigenen Schritt im Pfadmodell ab.
+
+
+  Merkmale neben der Entscheidung: Datum und dokumentierende Stelle. Ändert die Person ihre Entscheidung,
+  wird ein neuer Eintrag angelegt. Die Einwilligung in die CT gehört zu ldctInformedConsent, das Ende
+  der Teilnahme zu screeningEpisode.
+
+
+  Beispiel aus der Versorgung: Der Musterbericht der KV Brandenburg enthält ein Ankreuzfeld, dass die
+  Voraussetzungen erfüllt sind und eine Überweisung gewünscht ist.'
+care_process:
+  trigger: nach dem Informationsgespräch in der Praxis; erneut, wenn die Person ihre Entscheidung ändert
+  frequency:
+    patterns:
+    - per-update
+  responsible_roles:
+  - patient
+  - reporting-physician
+  role_notes: Die Person entscheidet; die berichterstellende Praxis dokumentiert.
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Gateway_17aqk72
+    label: Versicherte Person möchte teilnehmen?
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Event_0f7oq7d
+    label: Keine Teilnahme (Entscheidung dokumentiert)
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    section: Anlage I, Einleitung (Freiwilligkeit)
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 31; docs/screening/quellen.json#Q02
+  - source: gba-trg-ldct-versicherteninfo-2025-12
+    section: Eckpunkte der Entscheidung (informierte Entscheidung für oder gegen die Teilnahme)
+    accessed: '2026-12-25'
+    locator: S. 3
+  - source: kvbb-musterbericht-ldct-2026-05
+    section: Nr. 4 (Ankreuzfeld)
+    accessed: '2026-12-25'
+    locator: S. 1; docs/screening/quellen.json#X05
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 17 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Information,
+      Entscheidung und Entwöhnung; zusammengeführt aus den Rohkandidaten screeningParticipationDecision
+      und resultDiscussionInPractice
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 17)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Auf die Entscheidung nach der Information begrenzt; die Einwilligung in die CT und das Ende
+        der Teilnahme stehen in eigenen Elementen
+    - date: '2026-12-25'
+      change: Datentyp von Text auf CodeableConcept geändert, Rollen der Codes berichtigt
+    - date: '2026-12-25'
+      change: Fundstelle zur Freiwilligkeit auf Anlage I, Einleitung, berichtigt; Zuordnung zum ACR-Register
+        entfernt
+    - date: '2026-12-25'
+      change: Tragende Gründe vom 18.12.2025 als Fundstelle ergänzt; offener Punkt zur Quelle geschlossen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quellen und Zuschnitt in der Gegenprüfung nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 4 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 2 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 3 Fundstellen am Wortlaut geprüft; Definition, Datentyp und Codes angepasst; 2 SNOMED-Codes
+      an zwei öffentlichen Servern bestätigt
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: Auch eine Ablehnung ist eine Gesundheitsangabe. Zu klären ist, ob sie nur mit Einwilligung gespeichert
+    wird, wer sie sehen darf und wann sie gelöscht wird.
+- id: I2
+  type: clinical
+  status: open
+  text: Sollen eine Ablehnung und ihr Grund überhaupt erfasst werden? Der Grund ist freiwillig; eine Werteliste
+    dafür fehlt.
+- id: I3
+  type: scope
+  status: open
+  text: Reicht ein Element für die Früherkennung und den Einstieg außerhalb der Früherkennung, oder braucht
+    es zwei?
+- id: I4
+  type: terminology
+  status: open
+  text: Für Teilnahme und Bedenkzeit fehlen SNOMED-Konzepte. Ein Antrag über das deutsche National Release
+    Center ist zu prüfen.
+- id: I5
+  type: mapping
+  status: open
+  text: Das SNOMED-Konzept für die Ablehnung beschreibt eine ganze Situation. Zu entscheiden ist, ob es
+    als Wert oder als Code der Observation mit ja/nein geführt wird.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.screeningInformationConsultation.v0.1

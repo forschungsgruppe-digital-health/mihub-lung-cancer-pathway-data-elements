@@ -1,0 +1,219 @@
+id: mihub.lung.screening.tobaccoCessationOfferScreening.v0.1
+uuid: 5ca37924-0e9b-57ba-80fb-da28f1709ef7
+schema_version: '2.1'
+name: tobaccoCessationOfferScreening
+label_de: Information und Angebot zur Tabakentwöhnung
+definition_de: Information der Person über die Möglichkeiten der Tabakentwöhnung und ihre Reaktion auf
+  ein Entwöhnungsangebot. Die Reaktion ist angenommen, abgelehnt oder später.
+phase: screening
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+cardinality_context: per-episode
+value_set:
+  binding_strength: example
+  concept_binding_strength: example
+  standard_binding_status: no-standard-found
+  codings:
+  - system: snomed-ct
+    code: '771155005'
+    display: Brief intervention for smoking cessation
+    role: concept
+  - system: snomed-ct
+    code: '225323000'
+    display: Smoking cessation education
+    role: concept
+  - system: local-no-standard-binding
+    code: informiert
+    display: über Tabakentwöhnung informiert
+    role: value
+  - system: local-no-standard-binding
+    code: angenommen
+    display: Angebot angenommen
+    role: value
+  - system: local-no-standard-binding
+    code: abgelehnt
+    display: Angebot abgelehnt
+    role: value
+  - system: local-no-standard-binding
+    code: spaeter
+    display: Entscheidung später
+    role: value
+  notes: SNOMED CT 225323000 Smoking cessation education bezeichnet die Information, 771155005 Brief intervention
+    for smoking cessation das Angebot als Kurzberatung. Beide stehen auch in tobaccoCessationCounselling;
+    die übrigen Verfahrenscodes (Kurs, Vermittlung, Arzneimittel) werden nur dort geführt. Für die Reaktion
+    auf ein Angebot gibt es keine passenden SNOMED-Konzepte, die vier Werte sind lokale Platzhalter. Codes
+    geprüft an tx.fhir.org und tx.fhir.de, Stand 2026-12-25.
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct; Procedure.status; Procedure.statusReason; Procedure.performed[x]
+  notes: de.medizininformatikinitiative.kerndatensatz.base#2026.0.1, stabil. Information und angenommenes
+    Angebot als durchgeführte Prozedur, abgelehnt als status not-done mit statusReason. performed[x] ist
+    Pflicht, auch bei Ablehnung (Datum des Angebots).
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur
+  resource: Procedure
+  path: Procedure.code.coding:SNOMED-CT; Procedure.status; Procedure.performed[x]
+  notes: de.gematik.isik#6.0.0, stabil. Nachrangig, weil die Beratung ambulant stattfindet.
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Procedure
+  resource: Procedure
+  path: Procedure.code.coding:snomed; Procedure.status; Procedure.statusReason; Procedure.performed[x]
+  notes: kbv.basis#1.9.0, stabil (KBV-Basisprofil, kein MIO). Passt zum Praxissystem; statusReason nimmt
+    die Ablehnung auf.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.status; Procedure.statusReason; Procedure.performed[x]
+  notes: hl7.fhir.r4.core#4.0.1, stabil. Rückfallziel, wenn kein Profil vorgeschrieben ist.
+- standard: other
+  profile_or_url: http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips
+  resource: Procedure
+  path: Procedure.code; Procedure.performed[x]
+  notes: hl7.fhir.uv.ips#2.0.1, stabil; internationales Muster. Die Reaktion auf das Angebot ist dort
+    nicht abbildbar.
+- standard: openehr-archetype
+  profile_or_url: https://ckm.openehr.org/ckm/archetypes/1013.1.1395
+  resource: openEHR-EHR-ACTION.health_education.v1
+  path: ACTION (Ablaufschritte); /description
+  notes: openEHR CKM, Revision 1.1.3, veröffentlicht, nicht FHIR. Deckt die Information ab, die Reaktion
+    nur über die Ablaufschritte.
+instruction_de: 'Verbindlichkeit: Die Information über die Möglichkeiten der Tabakentwöhnung ist Pflicht
+  und wird im Bericht bestätigt (KFE-RL § 40 S. 2 und S. 3). Sie ist nicht auf Personen beschränkt, die
+  aktuell rauchen. Das Angebot einer Entwöhnung an Rauchende ist eine Leitlinienempfehlung (S3-Leitlinie
+  Lungenkarzinom 5.1, Empf. 5.7 und 4.5), keine Rechtspflicht.
+
+
+  Für den Pflichtteil wird der Wert „informiert“ gesetzt. Bei Rauchenden kommt nach dem Angebot ein zweiter
+  Eintrag mit der Reaktion hinzu. Die Leitlinie empfiehlt, das Angebot allen Rauchenden zu machen, die
+  es dann ablehnen können. Merkmale: Datum und Art des Angebots, z. B. Kurzberatung, Kurs, Telefon, digitale
+  Anwendung oder Arzneimittel. Die Entwöhnung selbst steht in tobaccoCessationCounselling, der Rauchstatus
+  in smokingStatusScreening.'
+care_process:
+  trigger: Information im Informationsgespräch; Angebot bei aktuell Rauchenden, erneut bei Folgekontakten
+  frequency:
+    patterns:
+    - once
+    - per-encounter-if-indicated
+  responsible_roles:
+  - reporting-physician
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0f2lkuk
+    label: Über Rauchentwöhnungsprogramm aufklären
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    section: § 40 S. 2 und S. 3
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 27; docs/screening/quellen.json#Q02
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.7
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 77; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 4.5
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 65; docs/screening/quellen.json#Q12
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 18 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Information,
+      Entscheidung und Entwöhnung; zusammengeführt aus den Rohkandidaten tobaccoCessationOptionsInformed,
+      smokingCessationOptOutOffer, smokingCessationAdviceScreening, smokingCessationOfferScreening, smokingCessationOfferResponse,
+      readinessToQuitSmoking und previousQuitAttempts
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 18)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Auf Information und Reaktion der Person begrenzt; Verfahrenscodes entfernt, die schon in
+        tobaccoCessationCounselling stehen
+    - date: '2026-12-25'
+      change: Pflichtteil als eigener Wert „informiert“ ergänzt, Wert opt-out in „abgelehnt“ umbenannt
+    - date: '2026-12-25'
+      change: S3-Empfehlung 5.7 ergänzt, Fundstelle zum ACR-Register entfernt, da nicht belegbar
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quellen und Zuschnitt in der Gegenprüfung nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 11 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 6 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 3 Fundstellen am Wortlaut geprüft (Empfehlungsgrad und Evidenzlevel aus dem Leitlinientext);
+      Definition und Werteliste angepasst; 2 SNOMED-Codes an zwei öffentlichen Servern bestätigt
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: Rauchverhalten und ein abgelehntes Angebot sind sensible Angaben. Zu klären ist, ob die Reaktion
+    nur mit Einwilligung gespeichert wird und wer sie außerhalb der Praxis sehen darf.
+- id: I2
+  type: clinical
+  status: open
+  text: Soll neben der verpflichtenden Information auch das Angebot mit der Reaktion erfasst werden, oder
+    genügt die Bestätigung im Bericht?
+- id: I3
+  type: modelling
+  status: open
+  text: Das Element führt Information und Reaktion in einer Werteliste. Die Kardinalität 0..* stellt nicht
+    sicher, dass der Pflichtteil vorliegt; ob mindestens ein Eintrag „informiert“ verlangt wird, ist zu
+    entscheiden.
+- id: I4
+  type: terminology
+  status: open
+  text: Für die Reaktion auf das Angebot und für Entwöhnungsangebote per Telefon oder App fehlen SNOMED-Konzepte.
+- id: I5
+  type: mapping
+  status: open
+  text: Kein geprüftes Profil bildet Angebot und Reaktion zusammen ab; die Reaktion läuft über Status
+    und Statusgrund der Prozedur.
+related_elements:
+- relation: specializes
+  target: mihub.lung.followup.tobaccoCessationCounselling.v0.1
+- relation: dependsOn
+  target: mihub.lung.screening.smokingStatusScreening.v0.1

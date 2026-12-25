@@ -1,0 +1,213 @@
+id: mihub.lung.screening.cadAnalysisReport.v0.1
+uuid: b4f3c97c-75ed-575a-ab72-1dc59e445450
+schema_version: '2.1'
+name: cadAnalysisReport
+label_de: Gespeicherte CAD-Auswertung
+definition_de: Verweis auf die gespeicherte Auswertung, die eine Software zur computerassistierten Detektion
+  (CAD) bei der Befundung einer Niedrigdosis-CT erzeugt. Sie enthält die erkannten Rundherde, ihr Volumen
+  und, wenn Voraufnahmen vorliegen, die Volumenverdopplungszeit.
+phase: screening
+category: dokument
+datatype: Reference
+cardinality: 0..*
+cardinality_context: per-event
+reference_targets:
+- ImagingStudy
+- DiagnosticReport
+- DocumentReference
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  notes: 'Die Codes bezeichnen nur die Art des gespeicherten Dokuments: DICOM DCM 112000, wenn die Software
+    einen eigenen CAD-Bericht für den Thorax erzeugt, sonst DCM 126000 für einen allgemeinen Messbericht.
+    KDL DG020199 gilt nur bei Ablage als exportiertes Dokument. LOINC und SNOMED CT haben keinen Dokumentcode
+    für eine CAD-Auswertung der Lunge. Nicht in der Codeliste, weil sie Inhalt, Software oder Methode
+    bezeichnen: DCM 111017 CAD Processing and Findings Summary, DCM 111001 Algorithm Name, DCM 111003
+    Algorithm Version, SNOMED CT 133883001 Computer assisted image analysis, RadLex RID45702 computer-aided
+    detection. Stand der Terminologien: DICOM 2025.3, SNOMED CT International 20260701, RadLex 4.2, KDL
+    2025.'
+  codings:
+  - system: dicom-dcm
+    code: '112000'
+    display: Chest CAD Report
+    role: document-class
+  - system: dicom-dcm
+    code: '126000'
+    display: Imaging Measurement Report
+    role: document-class
+  - system: kdl
+    code: DG020199
+    role: document-class
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsstudie
+  resource: ImagingStudy
+  path: ImagingStudy.series.instance.sopClass
+  notes: Bildgebung 2026.0.0, stabil. Verweis auf die gespeicherte Auswertung als eigene Serie der LDCT-Studie.
+    SOP-Klasse 1.2.840.10008.5.1.4.1.1.88.65 (Chest CAD SR) oder 1.2.840.10008.5.1.4.1.1.88.34 (Comprehensive
+    3D SR).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
+  resource: DiagnosticReport
+  path: DiagnosticReport.result
+  notes: Bildgebung 2026.0.0, stabil. Bei strukturierter Übernahme stehen erkannte Herde und Volumen als
+    Einzelbeobachtungen im Befund; eine PDF- oder Bildfassung gehört in presentedForm.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
+  resource: Observation
+  path: Observation.value[x]
+  notes: Bildgebung 2026.0.0, stabil. Ziel für einzelne Messwerte, die aus der Auswertung übernommen werden;
+    betrifft vor allem noduleSizeMeasurement und noduleVolumeDoublingTime.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-messung
+  resource: Observation
+  path: Observation.value[x]
+  notes: Bildgebung 2027.0.0-ballot.1, Entwurf, neu gegenüber 2026.0.0. Messwert mit Verweis auf Serie
+    und Instanz der gespeicherten Auswertung.
+- standard: dicom-sr
+  profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/chapter_A.html#sect_TID_1500
+  path: TID 1500 Measurement Report (126000) > TID 1411 Volumetric ROI Measurements; TID 4019 Algorithm
+    Identification
+  notes: DICOM PS3.16, nicht FHIR. Bevorzugte Form für erkannte Rundherde und Volumetrie. Messungen desselben
+    Herdes lassen sich über mehrere Untersuchungen verknüpfen.
+- standard: dicom-sr
+  profile_or_url: https://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_ChestCADSRIODTemplates.html
+  path: TID 4100 Chest CAD Report (112000) > TID 4101 Chest CAD Findings Summary (111017)
+  notes: DICOM PS3.16, nicht FHIR. Nur wichtig, wenn die Software dieses Format erzeugt; es ist wenig
+    verbreitet.
+- standard: other
+  profile_or_url: https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_Suppl_AIR.pdf
+  path: IHE Radiology AI Results (AIR), Ergebnis als Comprehensive 3D SR mit TID 1500
+  notes: Trial Implementation, nicht FHIR. Integrationsprofil für das Speichern und Anzeigen von CAD-
+    und KI-Ergebnissen. Es passt zur Speicherpflicht der Verordnung, die selbst kein Format vorgibt.
+- standard: other
+  profile_or_url: http://hl7.eu/fhir/imaging/StructureDefinition/SrInstanceImagingSelectionEuImaging
+  resource: Basic
+  path: Basic.extension:ImagingSelection
+  notes: EU Imaging 1.0.0-ballot, Entwurf. Muster für den Verweis auf eine gespeicherte Auswertung; nur
+    Ausblick.
+instruction_de: 'Pflicht: Die Software muss Rundherde erkennen und vermessen, die Volumenverdopplungszeit
+  berechnen und ihre Auswertung zur Bilddokumentation speichern (LuKrFrühErkV, Anlage zu § 4 Abs. 1 S.
+  1). Dass zu jeder Untersuchung eine Auswertung vorliegt, folgt mittelbar daraus und aus der Pflicht,
+  mit der Software zu befunden (§ 5 Abs. 1 und 2). Erwartet wird mindestens eine Auswertung je Niedrigdosis-CT,
+  bei einer Zweitbefundung eine weitere. Ein Speicherformat ist nicht vorgeschrieben. Hersteller, Name
+  und Version der Software werden nur einmal als Geräteverweis geführt, gemeinsam mit screeningReadingEvent.
+  Die einzelnen Messwerte stehen in noduleSizeMeasurement und noduleVolumeDoublingTime.'
+care_process:
+  trigger: Befundung einer Niedrigdosis-CT mit Software, jeweils bei Erst- und Zweitbefundung
+  frequency:
+    patterns:
+    - per-event
+  responsible_roles:
+  - first-reader
+  - second-reader
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1mvivag
+    label: Erstbefundung mit CAD-Software (§5 Abs.1) durchführen
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0mx6d87
+    label: Zweitbefundung mit CAD-Software (§5 Abs.2) durchführen
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: Anlage zu § 4 Abs. 1 S. 1, Anforderungen an die Software (BGBl. 2024 I Nr. 162, S. 5)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: lukrfrueherkv
+    section: § 5 Abs. 1 und 2 (Befundung unter Nutzung der Software); § 1 Abs. 3 (Begriff der Software);
+      § 4 Abs. 1 S. 2 (Verantwortung)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: qs-v-strahlendiagnostik-2026-04
+    section: § 11 Abs. 5
+    accessed: '2026-12-25'
+    locator: S. 9; docs/screening/quellen.json#Q07
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.8 (qualitätsgesicherte, für beide Befundungen gleiche Software)
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 78; docs/screening/quellen.json#Q12
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - CAD
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 31 der Quellenrecherche zur Früherkennung (Gruppe Befundung)
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 31)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Kardinalität 0..* je Untersuchung mit Hinweis auf die Mindestzahl; Verweisziele ImagingStudy,
+        DiagnosticReport und DocumentReference
+    - date: '2026-12-25'
+      change: Codeliste auf Dokumentarten beschränkt; Codes für Inhalt, Software und Methode in die Hinweise
+        verschoben
+    - date: '2026-12-25'
+      change: Platzhalter entfernter Zitate durch eigene Worte ersetzt; Fundstellen präzisiert und ergänzt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 8 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 8 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 2/2 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Speicherpflicht am Wortlaut der Anlage der Verordnung bestätigt; die Pflicht je Untersuchung
+      folgt nur mittelbar aus der Pflicht zur Befundung mit Software.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Welche Art von Auswertung erzeugt die eingesetzte Software am jeweiligen Standort (eigener CAD-Bericht,
+    allgemeiner Messbericht oder nur Bild oder PDF)? Davon hängen Code und Verweisziel ab.
+- id: I2
+  type: clinical
+  status: open
+  text: Sollen Rohdaten für die spätere Berechnung der Volumenverdopplungszeit gespeichert werden? Ohne
+    sie sind Vergleiche zwischen verschiedenen Programmen eingeschränkt.
+- id: I3
+  type: clinical
+  status: open
+  text: Soll die Softwareversion je Befundung erfasst werden? Die Verordnung verlangt das nicht; die S3-Leitlinie
+    empfiehlt gleiche, qualitätsgesicherte Software für Erst- und Zweitbefundung.
+- id: I4
+  type: mapping
+  status: open
+  text: Kein FHIR-Profil bildet eine CAD-Auswertung als Ganzes ab (Software, Herdliste, Volumen). Das
+    MII-Profil für Messungen liegt bisher nur als Ballot 2027 vor.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.ldctExamination.v0.1

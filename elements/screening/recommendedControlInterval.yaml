@@ -1,0 +1,234 @@
+id: mihub.lung.screening.recommendedControlInterval.v0.1
+uuid: 00c850f1-c740-5844-97b8-0a4a3005d0bc
+schema_version: '2.1'
+name: recommendedControlInterval
+label_de: Empfohlenes Kontrollintervall
+definition_de: Empfohlener Abstand in Monaten bis zur nächsten Kontroll-CT. In der Früherkennung liegt
+  er bei einem kontrollbedürftigen Befund unter zwölf Monaten (LuKrFrühErkV § 1 Abs. 4). Bei zufällig
+  entdeckten Rundherden kann er auch länger sein.
+phase: screening
+category: versorgungsplanung
+datatype: Quantity
+cardinality: 0..1
+cardinality_context: per-event
+units:
+- mo
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Weder SNOMED CT noch LOINC haben einen Code für den empfohlenen Abstand bis zur nächsten Kontroll-CT;
+    daher ein lokaler Code. Geprüft und nicht passend, weil sie die Art der Nachsorge oder ein Datum bezeichnen:
+    LOINC 21979-0 „Planned/next follow-up“, 39161-5 „Date next screen visit CPHS“ und 57070-5 „Date next
+    clinic visit“. Eine Werteliste gibt es nicht; die Einheit ist UCUM mo.'
+  codings:
+  - system: local-no-standard-binding
+    code: empfohlenes-kontrollintervall
+    display: Empfohlenes Kontrollintervall bis zur nächsten CT
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-behandlungsempfehlung
+  resource: CarePlan
+  path: CarePlan.activity.detail.scheduled[x] (Timing | Period | string)
+  notes: Stabil (Bildgebung 2026.0.0). Das Profil kennt kein Feld für den Abstand; übertragen wird das
+    berechnete Fälligkeitsdatum als Beginn des Zeitraums.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-anforderung-bildgebung
+  resource: ServiceRequest
+  path: ServiceRequest.occurrence[x] (dateTime | Period | Timing)
+  notes: Stabil (Bildgebung 2026.0.0). Nur für die Anforderung der Kontroll-CT mit dem berechneten Fälligkeitsdatum.
+- standard: other
+  profile_or_url: https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/Lung-RADS/Lung-RADS-2022.pdf
+  resource: ACR Lung-RADS v2022, Note 2 und Spalte „Management“
+  path: Note 2 und Management-Spalte der Kategorientabelle
+  notes: Beleg für die Rechenregel ab dem Datum der beurteilten CT und für übliche Abstände.
+- standard: other
+  profile_or_url: https://nrdrsupport.acr.org/support/solutions/articles/11000041247
+  resource: ACR LCSR & IPN Data Dictionary
+  path: '#224.3 und #224.4 (Beginn und Ende des empfohlenen Abstands)'
+  notes: 'Stand 28.05.2026. Nur Vergleich: Die beiden Felder gehören zum Registerteil für zufällig entdeckte
+    Rundherde.'
+- standard: openehr-archetype
+  profile_or_url: openEHR-EHR-INSTRUCTION.service_request.v1
+  resource: INSTRUCTION
+  path: '/activities[at0001]/description[at0009]/items[at0040] (Service due: DV_DATE_TIME | DV_TEXT |
+    DV_INTERVAL)'
+  notes: Archetyp in Entwicklung. Trägt den Fälligkeitstermin, nicht den Abstand.
+instruction_de: 'Abstand in Monaten eintragen. Nennt die Leitlinie eine Spanne, wird der tatsächlich empfohlene
+  Wert erfasst. Gerechnet wird ab dem Datum der beurteilten CT; das ist eine Projektregel nach Lung-RADS
+  (Note 2) und dem Supplement zum Positionspapier (Anm. 2), nicht aus der Verordnung. Das Fälligkeitsdatum
+  wird daraus berechnet. Übliche Werte sind in der Früherkennung 3 oder 6 Monate (S3 Empf. 5.9), bei zufällig
+  entdeckten Rundherden Kontrollen nach 3, 6 bis 12 und 18 bis 24 Monaten (S3 Empf. 6.34). Der konkrete
+  Termin steht in plannedFollowUpAppointment, das Nachsorgeschema nach einer Therapie in followUpInterval.
+  Verbindlichkeit: Pflicht, wenn der Befund der Früherkennung kontrollbedürftig ist. Der Zeitpunkt wird
+  dann gemeinsam empfohlen und der versicherten Person übermittelt; die Angabe in Monaten verlangt der
+  EBM für die Kontrolluntersuchung. Sonst gilt die Leitlinie.'
+constraints_de: 'Früherkennung: Angabe genau dann, wenn screeningResultCategory kontrollbedürftig ist;
+  Wert größer als 0 und kleiner als 12. Zufällig entdeckter Rundherd: Wert größer als 0, auch 12 Monate
+  und mehr. Ohne empfohlene Kontrolle bleibt das Element leer.'
+care_process:
+  trigger: Nach der Beurteilung einer CT wird eine Kontroll-CT empfohlen
+  frequency:
+    patterns:
+    - per-imaging-event
+    notes: je beurteilter CT mit empfohlener Kontrolle
+  responsible_roles:
+  - first-reader
+  - second-reader
+  - radiologist
+  role_notes: In der Früherkennung empfehlen Erst- und Zweitbefunder den Zeitpunkt gemeinsam, bei zufällig
+    entdeckten Rundherden die Radiologie.
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_07i9gmj
+    label: Empfehlung für (Zeitpunkt der) nächsten Untersuchung abgeben (§5 Abs.3)
+  - model: lung-cancer-initial-entry-pathway.bpmn
+    element_id: Activity_1flc187
+    label: CT-Verlaufskontrollen (3/6-12 bzw. 18-24 Monate) veranlassen
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 5 Abs. 3 S. 2
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: lukrfrueherkv
+    section: § 1 Abs. 4
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    section: § 42 Abs. 3 Nr. 1
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 27 f.; docs/screening/quellen.json#Q02
+  - source: qs-v-strahlendiagnostik-2026-04
+    section: § 13e Abs. 5
+    accessed: '2026-12-25'
+    locator: S. 15
+  - source: ebm-eba-87-2026-03
+    section: GOP 01872
+    accessed: '2026-12-25'
+    locator: S. 3; docs/screening/quellen.json#Q06
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 5.9 mit Tab. 17
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 78, 99 ff.; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.34
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 138; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Empf. 6.39
+    recommendation_grade: B
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-25'
+    locator: S. 139; docs/screening/quellen.json#Q12
+  - source: drg-dgp-dgt-ldct-2024
+    section: Supplement, Tab. S1, Anm. 2
+    url: https://www.thieme-connect.de/media/roefo/202402/supmat/roefo-21782846_10-1055-a-2178-2846-s.pdf
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q16
+  - source: acr-lung-rads-2022
+    section: Note 2
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q20
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 44 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Ergebnis
+      und Mitteilung; zusammengeführt aus den Rohkandidaten nextScreeningRecommendation, nextLdctRecommendedDate,
+      recommendedNextExaminationTiming, recommendedControlInterval und nextScreeningEarliestDate
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 44)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Kardinalität von 1..* auf 0..1 je Untersuchung geändert; Bedingung und Wertebereich als
+        Einschränkung gefasst
+    - date: '2026-12-25'
+      change: Grenze von zwölf Monaten auf die Früherkennung beschränkt; Geltung auch für zufällig entdeckte
+        Rundherde
+    - date: '2026-12-25'
+      change: Fundstellen aus Richtlinie, QS-Vereinbarung und S3-Leitlinie ergänzt; Bezugsdatum als Projektregel
+        gekennzeichnet
+    - date: '2026-12-25'
+      change: Gegenrichtung isPartOf zu structuredScreeningReport eingetragen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 1 Code zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 5 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Fundstellen am Wortlaut geprüft; Definition, Datentyp, Einheit und Kardinalität entsprechen
+      der Vorlage
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Wie wird eine kurzfristige Wiederholung bei Lung-RADS-Kategorie 0 erfasst (S3 Empf. 5.9: ein
+    bis drei Monate)? Sie ist keine Kontrolle eines kontrollbedürftigen Befunds im Sinn der Verordnung.'
+- id: I2
+  type: clinical
+  status: open
+  text: Trägt ein Intervall aus einer Kontroll-CT eine weitere Kontrolle nach GOP 01872? Der EBM knüpft
+    an die vorausgegangene Untersuchung nach GOP 01871 an und begrenzt die Kontrollen auf zwei im Krankheitsfall.
+- id: I3
+  type: modelling
+  status: open
+  text: Die Leitlinie nennt zum Teil Spannen (6 bis 12, 18 bis 24 Monate) und mehrere Kontrollen nacheinander.
+    Zu klären ist, ob ein Einzelwert reicht, ob nur ganze Monate zulässig sind und ob die Zeitpunkte der
+    Leitlinie ab der ersten CT zählen.
+- id: I4
+  type: terminology
+  status: open
+  text: Für den empfohlenen Abstand fehlt ein Standardcode; der lokale Code ist ein Platzhalter.
+- id: I5
+  type: mapping
+  status: open
+  text: Kein geprüftes FHIR-Profil hat ein Feld für den Abstand. Die Umrechnung in ein Fälligkeitsdatum
+    ist festzuschreiben.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.screeningResultCategory.v0.1
+- relation: isPartOf
+  target: mihub.lung.screening.structuredScreeningReport.v0.1

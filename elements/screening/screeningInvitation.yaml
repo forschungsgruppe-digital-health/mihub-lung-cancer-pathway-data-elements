@@ -1,0 +1,196 @@
+id: mihub.lung.screening.screeningInvitation.v0.1
+uuid: 36fd91bb-159d-5830-8752-ce638d14dd5d
+schema_version: '2.1'
+name: screeningInvitation
+label_de: Hinweis oder Erinnerung zur Früherkennung
+definition_de: Freiwillige Mitteilung, mit der eine Praxis oder Radiologie eine Person auf die Lungenkrebs-Früherkennung
+  hinweist oder an eine fällige Untersuchung erinnert. Sie ist keine Einladung aus einem organisierten
+  Programm; ein solches Einladungsverfahren gibt es in Deutschland für Lungenkrebs nicht.
+phase: screening
+category: kontakt-visite
+datatype: Reference
+cardinality: 0..*
+reference_targets:
+- Communication
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  codings:
+  - system: snomed-ct
+    code: '308535007'
+    display: Screening call
+    role: concept
+  - system: snomed-ct
+    code: '310422005'
+    display: Prevention/screening invitation
+    role: concept
+  - system: loinc
+    code: 108276-7
+    display: Screening Invitation Letter
+    role: document-class
+  notes: 'Element-Code ist SNOMED CT 308535007 Screening call; 310422005 Prevention/screening invitation
+    ist breiter und nur Rückfallcode. Ein Brief wird mit LOINC 108276-7 „Screening Invitation Letter“
+    klassifiziert. Kanal: Codes aus v3-ParticipationMode in Communication.medium (z. B. MAILWRIT, PHONE,
+    FACE, EMAILWRIT, ONLINEWRIT) oder SNOMED CT 185534005 Letter invite to screening, 185535006 Telephone
+    invite to screening, 185536007 Verbal invite to screening. Der Anlass hat keinen Standardcode. SNOMED-
+    und LOINC-Codes geprüft an tx.fhir.org und tx.fhir.de, Stand 2026-12-25.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.sent; Communication.medium; Communication.sender; Communication.reasonCode; Communication.recipient
+  notes: 'hl7.fhir.r4.core#4.0.1. Hauptziel, weil kein deutsches Profil passt: sent = Zeitpunkt, medium
+    = Kanal, sender = Praxis oder Radiologie, reasonCode = Anlass.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/CommunicationRequest
+  resource: CommunicationRequest
+  path: CommunicationRequest.occurrence[x]; CommunicationRequest.medium
+  notes: hl7.fhir.r4.core#4.0.1. Optional für eine geplante, noch nicht versandte Erinnerung.
+- standard: openehr-archetype
+  profile_or_url: https://raw.githubusercontent.com/openEHR/CKM-mirror/master/local/archetypes/entry/action/openEHR-EHR-ACTION.screening.v0.adl
+  resource: openEHR-EHR-ACTION.screening.v0
+  path: ism_transition (at0002, at0003); /description[at0026]/items[at0028]
+  notes: openEHR CKM, Revision 0.0.1-alpha, in Bearbeitung, nicht FHIR. Hat keinen Ablaufschritt für eine
+    Erinnerung und kein Feld für den Kanal.
+instruction_de: 'Verbindlichkeit: freiwillig. Weder LuKrFrühErkV noch KFE-RL sehen eine Einladung oder
+  Erinnerung vor; die Richtlinie nennt die Ansprache der Versicherten nur als Inhalt der ärztlichen Fortbildung
+  (§ 43 Abs. 2 S. 2 Nr. 2). Nach der KBV-Praxisinformation wendet sich die Person nach zwölf Monaten selbst
+  wieder an ihre Praxis.
+
+
+  Die S3-Leitlinie hält im Hintergrundtext Erinnerungen an jährliche Untersuchungen und Kontrollen für
+  nötig, gibt dazu aber keine Empfehlung. Einladung und Wiedereinladung nennt sie als Bestandteil eines
+  künftigen organisierten Programms nach § 25a SGB V, das es noch nicht gibt.
+
+
+  Merkmale: Zeitpunkt, absendende Stelle, Kanal (Brief, Telefon, persönlich, E-Mail, Portal) und Anlass
+  (erster Hinweis, jährliche Untersuchung, Kontrolluntersuchung, erneute Prüfung der medizinischen Eignung).
+  Die Fälligkeit wird nicht hier gespeichert, sondern aus recommendedControlInterval abgeleitet.'
+care_process:
+  trigger: freiwillig, wenn die Praxis eine Person mit möglichem Anspruch erkennt oder eine Untersuchung
+    fällig wird
+  frequency:
+    patterns:
+    - ad-hoc
+  responsible_roles:
+  - reporting-physician
+  - first-reader
+  - mfa
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0o694d5
+    label: Versicherte Person zu LKS auffordern
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Event_1u8i3oa
+    label: Aufforderung versendet
+evidence:
+  guideline_references:
+  - source: gba-kfe-rl
+    section: § 43 Abs. 2 S. 2 Nr. 2 (nur Fortbildungsinhalt)
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    accessed: '2026-12-25'
+    locator: S. 28; docs/screening/quellen.json#Q02
+  - source: s3-lungenkarzinom-5.1
+    section: Kap. 5.1.4.5 (Hintergrundtext ohne Empfehlungsgrad)
+    accessed: '2026-12-25'
+    locator: S. 89 und 90; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    section: Tab. 14, Nr. 1 (nur für ein künftiges organisiertes Programm)
+    accessed: '2026-12-25'
+    locator: S. 95; docs/screening/quellen.json#Q12
+  - source: kbv-praxisinfo-ldct-2026-10
+    section: Ablauf der Lungenkrebs-Früherkennung, Unauffälliger Befund
+    accessed: '2026-12-25'
+    locator: S. 5; docs/screening/quellen.json#Q05
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 1 der Quellenrecherche zur Lungenkrebs-Früherkennung, Themengruppe Zugang;
+      zusammengeführt aus den Rohkandidaten screeningInvitation und screeningReminder
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 1)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Als freiwilliger Hinweis oder Erinnerung durch Praxis oder Radiologie gefasst; klargestellt,
+        dass es kein organisiertes Einladungsverfahren gibt
+    - date: '2026-12-25'
+      change: Datentyp von Text auf Reference (Communication) geändert; Kanal und Anlass als Merkmale
+        beschrieben, ihre Codes aus der Codeliste genommen
+    - date: '2026-12-25'
+      change: Fundstelle der KBV-Praxisinformation berichtigt (Seite 5 statt 4), alle Fundstellen als
+        nicht verbindlich gekennzeichnet
+    - date: '2026-12-25'
+      change: Beziehung zu einem geplanten Nachsorgetermin entfernt, weil sie fachlich nicht passt
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: Quellen und Zuschnitt in der Gegenprüfung nicht widerlegt
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 18 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 3 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 4 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: 4 Fundstellen am Wortlaut geprüft, keine davon ist eine Pflicht; Definition, Datentyp und
+      Rollen angepasst; 3 Codes an zwei öffentlichen Servern bestätigt
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: Wer eine Person anspricht, wählt sie nach Alter und Rauchverhalten aus. Zu klären ist, auf welcher
+    Rechtsgrundlage Praxis oder Radiologie ihre Daten dafür auswerten und die Person anschreiben dürfen
+    und ob es dafür eine Einwilligung braucht.
+- id: I2
+  type: clinical
+  status: open
+  text: Wer erinnert, zu welchen Anlässen und über welchen Kanal? Der Pfad sieht eine jährliche Aufforderung
+    durch die Praxis vor; das ist eine Festlegung des Projekts und keine Pflicht.
+- id: I3
+  type: clinical
+  status: open
+  text: Darf auch die Arbeitsmedizin Personen auf die Früherkennung hinweisen, und gilt dafür derselbe
+    Ablauf?
+- id: I4
+  type: terminology
+  status: open
+  text: Für den Anlass der Mitteilung fehlt ein Standardcode, ebenso ein Code eigens für die Lungenkrebs-Früherkennung.
+    Eine lokale Werteliste ist fachlich zu bestätigen.
+- id: I5
+  type: mapping
+  status: open
+  text: Kein geprüftes deutsches Profil passt zu einer Mitteilung der Praxis an die Person. Offen ist,
+    ob der Kanal über Communication.medium oder über SNOMED-Codes geführt wird.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.screening.recommendedControlInterval.v0.1

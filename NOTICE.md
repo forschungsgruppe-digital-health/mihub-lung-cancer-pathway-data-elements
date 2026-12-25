@@ -3,7 +3,8 @@
 Lungenkrebs-Datenelemente – MiHUB (Datenelement-Katalog)\
 Forschungsgruppe Digital Health (FGDH), Technische Universität Dresden (2026)
 
-> **Stand: 2026-12-21.** Überarbeitet nach der Lizenzprüfung vom 2026-12-20
+> **Stand: 2026-12-25.** Ergänzt um die Phasen `screening` und `initialentry` (`docs/audit-log.md` §35);
+> überarbeitet nach der Lizenzprüfung vom 2026-12-20
 > ([`docs/reviews/2026-12-20-lizenzpruefung.md`](docs/reviews/2026-12-20-lizenzpruefung.md)) und
 > der dritten Gesamtprüfung vom 2026-12-21 (`docs/audit-log.md` §24). Die
 > Quellen wurden am 2026-11-28 gelesen und am 2026-12-20 erneut geprüft, soweit nichts anderes
@@ -66,7 +67,15 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
   etwa die deutschen Bezeichnungen der Germany Edition, ist eine SNOMED-CT-Lizenz nötig
   (Affiliate-Lizenz, Fassung April 2023). In Deutschland ist sie kostenfrei, wird über das National
   Release Center beim BfArM beantragt und gilt nur für die Nutzung in Deutschland.
-- **Abgleich (2026-12-21):** Alle 175 Codes der Elemente sind aktiv und tragen die englische
+- **Abgleich (2026-12-25):** Alle 278 SNOMED-CT-Codes der 175 Elemente sind aktiv, gehören zur
+  International Edition 2026-07-01 und tragen deren englische Vorzugsbezeichnung (tx.fhir.org, in
+  der International Edition abgefragt; die neuen Elemente zusätzlich am MII TermServ und an
+  tx.fhir.de).
+  Nicht mit dem RF2-Paket des GPS verglichen sind die 103 neuen Codes; das erweiterte GPS umfasst
+  laut SNOMED International alle Inhalte der International Edition (siehe nächster Punkt).
+- **Deutsche Wörter vor SNOMED-CT-Codes** in Hinweistexten der Elemente (z. B. „Husten“) sind eigene
+  Wertbezeichnungen des Projekts, keine SNOMED-CT-Bezeichnungen und keine Übersetzungen.
+- **Abgleich (2026-12-21, Stand 112 Elemente):** Alle 175 Codes der Elemente sind aktiv und tragen die englische
   Vorzugsbezeichnung der International Edition 2026-07-01 (tx.fhir.org, tx.fhir.de); ebenso die
   Codes in `docs/screening/` und den Entwürfen unter `docs/reviews/`, außer verworfenen Kandidaten
   im Screening-Prüfprotokoll. Seit 2026-03-11 umfasst das GPS laut SNOMED International alle
@@ -369,10 +378,15 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
   für die Weitergabe des vollständigen Werks (Abschnitt 3(b)).
 - **Quelle (gelesen 2026-12-20):** https://ucum.org/license
 
-### RadLex, NCI Thesaurus, DICOM, openEHR, RadElement und EBM (nur `docs/screening/`)
+### RadLex, NCI Thesaurus, DICOM, openEHR, RadElement und EBM
 
-Diese Systeme kommen bisher nur in den Entwürfen und der Erhebungsmappe der Phase `screening`
-vor, nicht in `elements/`. Die Anzeigetexte sind am 2026-12-21 verglichen und stimmen: 13 RadLex-RIDs
+Diese Systeme kommen seit 2026-12-25 auch in Elementen der Phase `screening`
+vor (und damit in `catalog/`), außerdem in `docs/screening/`.
+In den Codelisten der Elemente stehen 5 RadLex-, 2 NCIt- und 4 DICOM-Codes; der MII TermServ kennt alle
+elf mit diesem Namen (2026-12-25; für RID12357 zeigt er die deutsche Bezeichnung, der englische Name
+stimmt mit tx.fhir.org überein). Zählt man Hinweise und Mappings mit, nennen die Elemente 26 RadLex-,
+10 NCIt- und 16 DICOM-Codes; alle 52 sind am MII TermServ bestätigt (RadLex 4.3, NCIt 26.0.5, DICOM
+2025.3; geprüft 2026-12-25; die Hinweise in den Elementen nennen den Stand der Zuordnung vom Oktober). Abgleich der Fundorte in `docs/screening/` am 2026-12-21, die Anzeigetexte stimmen: 13 RadLex-RIDs
 (12 mit tx.fhir.org, RadLex 4.1.0; RID50142 „incidental imaging finding“ mit dem RadLex Term
 Browser, Version 4.4, Name seit 4.0 so), 2 NCIt-Codes mit den NCI EVS und 23 DICOM-Codes mit
 tx.fhir.org.
@@ -395,13 +409,13 @@ tx.fhir.org.
   Nutzung ist laut NEMA keine Lizenzgebühr und keine Erlaubnis nötig
   (https://www.dicomstandard.org/participate). DICOM® ist eine eingetragene Marke der NEMA.
 
-- **openEHR-Archetypen:** Die Screening-Entwürfe verweisen auf Archetypen des openEHR Clinical
+- **openEHR-Archetypen:** Elemente und Entwürfe verweisen auf Archetypen des openEHR Clinical
   Knowledge Manager (https://ckm.openehr.org) mit Archetyp-ID, Revision, Pfad und at-Code.
   Copyright openEHR Foundation; Lizenz der klinischen Modelle: Creative Commons
   Attribution-ShareAlike (https://openehr.org/governance/#licensing, gelesen 2026-12-21). Der
   Katalog enthält keine Archetypen und keine bearbeiteten Fassungen.
 - **RadElement:** Element-IDs und Namen der ACR-RSNA RadElement Common Data Elements
-  (https://radelement.org), unverändert, nur im Screening-Dossier. Lizenz: CC BY-ND 4.0
+  (https://radelement.org), unverändert, in fünf Elementen der Phase `screening` und im Dossier. Lizenz: CC BY-ND 4.0
   (https://creativecommons.org/licenses/by-nd/4.0/; https://radelement.org/about/license, gelesen
   2026-12-21). Dieser Katalog wird von ACR und RSNA weder unterstützt noch empfohlen.
 - **EBM:** Gebührenordnungspositionen des Einheitlichen Bewertungsmaßstabs, Quelle:
@@ -421,7 +435,7 @@ oben (tx.fhir.de: https://tx.fhir.de/de/terms ; MII TermServ: https://mii-termse
 - **Rechteinhaber:** Health Level Seven International (HL7).
 - **Vermerk:** HL7® und FHIR® sind eingetragene Marken von Health Level Seven International.
 - **Im Katalog:** Adressen und Pfade von FHIR-Ressourcen, Profilen und ValueSets. In den
-  Screening-Entwürfen und der Screening-Mappe außerdem einzelne Codes mit Anzeigetext aus HL7
+  Elementen der Phase `screening`, den Entwürfen und der Screening-Mappe außerdem einzelne Codes mit Anzeigetext aus HL7
   Terminology (THO), z. B. `v3-ParticipationMode`, `v3-ActReason`, `consentscope`. Vermerk der
   Codesysteme: „This material derives from the HL7 Terminology THO. THO is copyright ©1989+ Health
   Level Seven International and is made available under the CC0 designation.“
@@ -471,16 +485,18 @@ liegen bei den Herausgebern:
 | Klein A-A et al., Die Onkologie 32(1):91–99, 2026, doi:10.1007/s00761-025-01867-1 | Autor:innen; Springer | CC BY 4.0 laut Crossref-Metadaten des Artikels |
 | STIKO-Empfehlungen 2026, Epidemiologisches Bulletin 4/2026 | Robert Koch-Institut | CC BY 4.0 |
 | DKG-Erhebungsbogen Lungenkrebszentren (Quelle „andere“ in `elements/`) | Deutsche Krebsgesellschaft (DKG), OnkoZert | Bedingungen nicht geprüft |
-| Nur in `docs/screening/`: ACR Lung-RADS v2022 und Data Dictionary | American College of Radiology | Bedingungen nicht geprüft |
-| Nur in `docs/screening/`: DRG/DGP/DGT-Positionspapier, Whitepaper Blum et al. | Autor:innen; Georg Thieme Verlag (Pneumologie, RöFo) | Bedingungen nicht geprüft |
-| Nur in `docs/screening/`: KBV PraxisInfoSpezial, KV-Berichtsvorlagen (KVBW, KVBB) | Kassenärztliche Bundesvereinigung; Kassenärztliche Vereinigungen | Bedingungen nicht geprüft |
-| Nur in `docs/screening/`: Beschlüsse des (Erweiterten) Bewertungsausschusses, Strahlendiagnostik-Vereinbarung (Anlage 3 BMV-Ä) | KBV und GKV-Spitzenverband | Bedingungen nicht geprüft |
-| Nur in `docs/screening/`: G-BA, Tragende Gründe zur KFE-RL | Gemeinsamer Bundesausschuss | Bedingungen nicht geprüft |
-| Nur in `docs/screening/`: ERS/ESTS/ESTRO/ESR/ESTI/EFOMP-Statement, ESTI-Empfehlungen 2026 | Autor:innen; European Journal of Cardio-Thoracic Surgery, European Radiology | Lizenz der Artikel nicht geprüft (Abruf über PubMed Central) |
-| Nur in `docs/screening/`: NHS England Lung Cancer Screening Programme | NHS England | Open Government Licence v3.0, laut Nutzungsbedingungen von NHS England (gelesen 2026-12-20). Vermerk: Contains public sector information licensed under the Open Government Licence v3.0. |
-| Nur in `docs/screening/`: Ratsempfehlung 2022/C 473/01 | Rat der Europäischen Union (EUR-Lex) | Weiterverwendung von EU-Dokumenten mit Quellenangabe erlaubt (Beschluss 2011/833/EU); nicht im Einzelnen geprüft |
-| LuKrFrühErkV, StrlSchG, StrlSchV, SGB V, SGB VII, BKRG, BGB (`docs/screening/`, Quellen-Extraktion); Sächsisches Krebsregistergesetz (Quellen-Extraktion) | Bund; Freistaat Sachsen | amtliche Werke nach § 5 Abs. 1 UrhG, kein Urheberrechtsschutz |
-| BPMN-Modell und Quellenlisten des Pfad-Repositorys (nur `docs/screening/`) | Forschungsgruppe Digital Health, TU Dresden | eigenes Projekt |
+| ACR Lung-RADS v2022 und Data Dictionary | American College of Radiology | Bedingungen nicht geprüft |
+| DRG/DGP/DGT-Positionspapier, Whitepaper Blum et al. | Autor:innen; Georg Thieme Verlag (Pneumologie, RöFo) | Bedingungen nicht geprüft |
+| KBV PraxisInfoSpezial, KV-Berichtsvorlagen (KVBW, KVBB) | Kassenärztliche Bundesvereinigung; Kassenärztliche Vereinigungen | Bedingungen nicht geprüft |
+| Beschlüsse des (Erweiterten) Bewertungsausschusses, Bundesmantelvertrag-Ärzte mit Strahlendiagnostik-Vereinbarung (Anlage 3) | KBV und GKV-Spitzenverband | Bedingungen nicht geprüft |
+| G-BA, Tragende Gründe zur KFE-RL | Gemeinsamer Bundesausschuss | Bedingungen nicht geprüft |
+| ERS/ESTS/ESTRO/ESR/ESTI/EFOMP-Statement, ESTI-Empfehlungen 2026 | Autor:innen; European Journal of Cardio-Thoracic Surgery, European Radiology | Lizenz der Artikel nicht geprüft (Abruf über PubMed Central) |
+| NHS England Lung Cancer Screening Programme | NHS England | Open Government Licence v3.0, laut Nutzungsbedingungen von NHS England (gelesen 2026-12-20). Vermerk: Contains public sector information licensed under the Open Government Licence v3.0. |
+| Ratsempfehlung 2022/C 473/01 | Rat der Europäischen Union (EUR-Lex) | Weiterverwendung von EU-Dokumenten mit Quellenangabe erlaubt (Beschluss 2011/833/EU); nicht im Einzelnen geprüft |
+| Vorgaben zu Fortbildungsmaßnahmen nach § 43 KFE-RL | Bundesärztekammer | Bedingungen nicht geprüft |
+| BfS-35/21, wissenschaftliche Bewertung der Lungenkrebsfrüherkennung | Bundesamt für Strahlenschutz | Bedingungen nicht geprüft |
+| LuKrFrühErkV, StrlSchG, StrlSchV, BKV, SGB V, SGB VII, BKRG, BGB (`elements/`, `docs/screening/`, Quellen-Extraktion); Sächsisches Krebsregistergesetz (Quellen-Extraktion) | Bund; Freistaat Sachsen | amtliche Werke nach § 5 Abs. 1 UrhG, kein Urheberrechtsschutz |
+| BPMN-Modelle und Quellenlisten des Pfad-Repositorys (`elements/`, `docs/screening/`) | Forschungsgruppe Digital Health, TU Dresden | eigenes Projekt |
 | Expert:innen-Erhebung MiHUB | Beitragende der Erhebung | eigene Projektinhalte, keine fremde Quelle; Beiträge erfolgen laut `templates/README.md` unter CC BY 4.0. Ob die Zustimmung der Beitragenden dokumentiert ist, wurde nicht geprüft |
 
 Zitierweise der S3-Leitlinie Lungenkarzinom: Leitlinienprogramm Onkologie (Deutsche

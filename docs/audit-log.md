@@ -7,7 +7,7 @@ Dieses Dokument bündelt zwei Audit-Funktionen:
 
 Beide Funktionen erfüllen gemeinsam die Audit-Pflicht aus `AGENTS.md` §3 und dienen als operative Evidenz menschlicher Aufsicht im Sinne der EU-AI-Act-Transparenzpflichten (siehe `AI_USAGE.md` §4).
 
-Stand: 2026-12-20 · Iteration v0.2.0 (zuletzt Nachprüfung der Nachsorge-Elemente, §19) · **112 Datenelemente** (51 aus v0.1 + 61 aus Klinik-Erhebungen und Leitlinien-Abgleich 2026-10; siehe §13). Historischer Stand v0.1 (2026-05-04): 51 Datenelemente (44 Erhebungs- + 7 Ergebnis-Artefakte).
+Stand: 2026-12-25 · Iteration v0.3.0 (zuletzt Früherkennung und konventioneller Einstieg, §35) · **175 Datenelemente** (112 aus v0.2 + 63 neu, §35). Stand v0.2 (2026-12-21): 112 Datenelemente (51 aus v0.1 + 61 aus Klinik-Erhebungen und Leitlinien-Abgleich 2026-10; siehe §13). Historischer Stand v0.1 (2026-05-04): 51 Datenelemente (44 Erhebungs- + 7 Ergebnis-Artefakte).
 
 ## 1 Vorgehen
 
@@ -1698,3 +1698,155 @@ prüfen statt im Sandbox; Prüftabelle für die 16 neuen IDs und die Rolle je Co
 
 Offen: Freigabe der Prüftabelle durch die Maintainer:in; Antworten von BfArM und DVMD (danach Anzeigetexte wieder
 aufnehmen); Einordnung des SNOMED-CT-Auszugs (Justiziariat).
+
+## 34 Release `v0.2.0-rc.1` veröffentlicht, alte Stände zurückgezogen (2026-12-21)
+
+Freigabe der Maintainer:in am 2026-12-21 („Approved, publish“) nach Durchsicht der Prüftabelle
+(`docs/reviews/2026-12-21-pruefung-ids-und-coding-rollen.md`; alle Zeilen ohne Korrektur freigegeben).
+
+| Schritt | Ergebnis | Verweis |
+| --- | --- | --- |
+| Schema 2.0 nach `dev` | PR #44 gemergt | §32, §33 |
+| `dev` → `main` | PR #45 gemergt, Footer `Release-As: 0.2.0-rc.1` | Release-Checkliste Schritt 2 |
+| Release-PR | PR #46 (release-please) mit `date-released: 2026-12-21` in `CITATION.cff` gemergt; Tag `v0.2.0-rc.1`, GitHub-Prerelease | Schritt 3, 5 |
+| GitHub-Release-Seite | Block „Author draft“ und „Third-party content“ (LOINC-, SNOMED-Vermerk; ICD-O-3, ICF und KDL nur mit Codes) über den Changelog gesetzt | Schritt 5 |
+| Zenodo, neue Version | Eintrag 25485290, DOI 10.5281/zenodo.25485290 unter dem Konzept-DOI 10.5281/zenodo.21083229; Metadaten aus `.zenodo.json` übernommen (Dataset, CC BY 4.0, Sprache, Relation, sechs ORCIDs, Pflichtvermerke); unter „Rights“ ergänzt: Apache-2.0, CC BY-ND 4.0, eigene Angabe „Third-party terminology content – see NOTICE.md“ | Schritt 6 |
+| Zenodo, alte Versionen | 21106995 (`v0.1.0-rc.2`) und 21083230 (`v0.1.0-rc.1`): Dateien „Restricted“, Eintrag öffentlich; Hinweis „Superseded“ mit LOINC-Vermerk vor die Beschreibung, „Notes“ ersetzt; DOIs unverändert | Schritt 7; `docs/releases/v0.1-zurueckziehen.md` §2 |
+| GitHub, alte Releases | `v0.1.0-rc.1` und `v0.1.0-rc.2` samt Tags gelöscht; Commits bleiben in der Historie | Schritt 7; `v0.1-zurueckziehen.md` §3 |
+| Doku | README (Zitation) und `CITATION.cff` (Kommentar) mit neuem Versions-DOI und Rückzugsvermerk | `v0.1-zurueckziehen.md` „Nach dem Zurückziehen“ |
+
+Werkzeug: Projekt-venv — `cffconvert` am 2026-12-21 kurzzeitig installiert und wieder entfernt, weil es
+`jsonschema` auf eine alte Version zurücksetzte; `jsonschema` 4.26 wiederhergestellt.
+Offen: klinische Review am veröffentlichten Stand; Antworten von BfArM und DVMD; Einordnung des SNOMED-CT-Auszugs.
+
+## 35 Früherkennung und konventioneller Einstieg in den Katalog aufgenommen (2026-12-25)
+
+Auftrag der Maintainer:in (Chat, 2026-12-25): die Phase Früherkennung und den konventionellen Einstieg über Hausarztpraxis
+oder Zufallsbefund aufnehmen, dazu die Lungenkrebs-Früherkennungs-Verordnung und die Richtlinie des G-BA auswerten,
+danach Release und Aufräumen. Modell der Hauptsitzung und der allgemeinen KI-Agenten: Claude Opus 5.6.
+
+### 35.1 Rechtslage und Quellen (Abruf 2026-12-25)
+
+| Quelle | Stand | Änderung seit dem Dossier (2026-10-14) |
+| --- | --- | --- |
+| LuKrFrühErkV | 15.05.2024, BGBl. 2024 I Nr. 162, in Kraft 01.07.2024 | keine |
+| KFE-RL | zuletzt geändert 18.12.2025, in Kraft 12.03.2026 | keine in §§ 1–3 und 37–46. Ab 01.01.2027 gilt formal eine neue Fassung (zweite Stufe des Mammographie-Beschlusses vom 16.10.2025); der Beschluss vom 15.10.2026 ist noch nicht in Kraft. Abschnitt D.III ist in beiden Fällen unberührt |
+| StrlSchG | zuletzt geändert 22.10.2026, BGBl. 2026 I Nr. 318 | heutiger Wortlaut der §§ 5, 83, 84, 85 gelesen; ob die Änderung sie betraf, ist nicht geprüft |
+| StrlSchV | zuletzt geändert 23.10.2024 | keine |
+| EBM GOP 01871–01881 | EBA 87. Sitzung (Wirkung 01.04.2026), BA 854. Sitzung (01.10.2026) | kein späterer Beschluss gefunden (nur Web-Suche) |
+| QS-Vereinbarung Strahlendiagnostik | Fassung ab 01.04.2026 | keine |
+| BMV-Ä | Fassung vom 01.11.2026 | neue Fassung gelesen: § 13 Abs. 4 (Überweisung zur Radiologie und zur Abklärung), § 24 Abs. 4 Nr. 4 (Zweitbefundung) |
+| BGB §§ 630d–630f, BKV Anlage 1 | Online-Fassung vom 25.12.2026; BKV zuletzt geändert 16.07.2026 | gelesen; Berufskrankheit 4116 (Passivrauch am Arbeitsplatz) aufgenommen |
+| S3-LL Lungenkarzinom | 5.1, Juli 2026 | keine |
+| ACR Lung-RADS | v2022 | Die ACR hat im November 2026 eine neue Fassung veröffentlicht (Original nicht gelesen). Der Katalog bleibt bei v2022, weil die S3-Leitlinie (Empf. 5.9) die Fassung 2022 mit integrierter Volumenverdopplungszeit (V-Lung-RADS) verlangt |
+
+Kernpunkte der Auswertung: Verordnung und Richtlinie gelten nur für symptomfreie Personen (§ 38 Abs. 3 KFE-RL); der
+konventionelle Einstieg liegt außerhalb und stützt sich auf die S3-Leitlinie, Kap. 6. Je Person gibt es keine
+Programm-Dokumentation; Pflicht sind der Bericht der zuweisenden Praxis, die Patientenakte und die Aufzeichnung nach
+Strahlenschutzrecht. Eine personenbezogene Auswertung ist bis Ende 2028 angekündigt (§ 46 Abs. 2 KFE-RL).
+
+### 35.2 Entscheidungen der Maintainer:in (2026-12-25, je Element)
+
+| Gegenstand | Entscheidung |
+| --- | --- |
+| Konventioneller Einstieg | neue Phase `initialentry` (Ordner `elements/initial-entry/`), Schema 2.1 |
+| Rundherd-Elemente und Packungsjahre | je Angabe ein Element in `screening`, gültig auch für Zufallsbefunde und den konventionellen Einstieg (weicht von der Entscheidung vom 2026-12-04 ab, die getrennte Elemente vorsah) |
+| 51 Entwürfe aus `docs/screening/entwuerfe/` | aufgenommen in `screening` |
+| `eligibilityProfileReviewDueDate` | zusammengeführt: Merkmal in `medicalSuitabilityProfile` |
+| `ldctAcquisitionParameters` | zurückgestellt; der Entwurf bleibt. `ldctExamination` hält fest, ob die technischen Vorgaben der Anlage eingehalten sind |
+| 9 Entwürfe aus der Quellen-Extraktion (2026-12-03, Ordner `diagnostics`) | aufgenommen in `initialentry`; drei umbenannt: `ecogPerformanceStatusDiagnostics` → `ecogPerformanceStatusInitialEntry`, `chestXRayAtDiagnosis` → `chestXRayInitialEntry`, `stagingCtThoraxAbdomen` → `ctThoraxInitialEntry` (erste CT bei Verdacht; Staging bleibt einer späteren Phase vorbehalten) |
+| `pathwayEntryRoute`, `initialChestImagingFinding`, `initialEntryOutcome` | neu; der Kandidat `lungCancerDetectionMode` geht in `pathwayEntryRoute` auf, der Wert „Zufallsbefund“ in `presentingSymptom` entfällt |
+| Als freiwillig gekennzeichnet | `otherTobaccoNicotineProductUse`, `screeningInvitation`, `decisionAidResponse`, `screeningDataUseConsent`, `participantExperienceFeedback`, `workupOutcome` |
+| Bestand | Gegenverweise in 7 Elementen, zwei Fundstellen in `comorbidity` (35.4) |
+| Register, Glossar, Lizenzhinweise | Quellen, Rollen, Glossarbegriffe und `NOTICE.md` ergänzen |
+
+### 35.3 Vorgehen und Gegenprüfung
+
+1. Recherche und Auswertung der Quellen; Vorlage an die Maintainer:in; Freigabe je Element (35.2).
+2. Überarbeitung in sechs Gruppen durch KI-Sub-Agenten (Opus 5.6). Ausgangspunkt waren die Entwürfe, umgewandelt mit
+   `scripts/migrations/schema_2_0.py` und auf Schema 2.1 gesetzt.
+3. Unabhängige Gegenprüfung aller 63 Elemente am Wortlaut der Quellen durch drei weitere KI-Agenten:
+   38 eindeutige Fehler berichtigt, 35 weitere Punkte gemeldet, davon einer mit hoher Schwere (`recommendedManagement` war fälschlich Spezialisierung von `recommendationsForPrimaryCare`; behoben).
+4. Bearbeitung dieser Punkte in der Hauptsitzung (35.4); der Rest steht als offener Punkt im Element.
+5. Schlussprüfung der zentralen Änderungen, der Doku, des Glossars und der Lizenzhinweise durch vier weitere KI-Agenten:
+   69 Befunde, keiner mit hoher Schwere; alle bearbeitet.
+
+Ein Zwischenfall: Ein Agent überschrieb während der Arbeit eigene Entwurfsfassungen und stellte sie wieder her. IDs, UUIDs
+und Versionshistorie wurden danach mit dem Ausgangsstand verglichen; es ging nichts verloren.
+
+### 35.4 Änderungen
+
+| Bereich | Änderungstyp | Datei | Quelle / Begründung |
+| --- | --- | --- | --- |
+| 51 Elemente | neu, Version 0.1.0 | `elements/screening/` | LuKrFrühErkV, KFE-RL §§ 37–46, Tragende Gründe, S3-LL Kap. 5; Liste in `docs/phases-overview.md` |
+| 12 Elemente | neu, Version 0.1.0 | `elements/initial-entry/` | S3-LL Kap. 3 und 6, Onkopedia, StrlSchG, BKV |
+| `ctThoraxScan` 0.1.2, `ecogPerformanceStatus` 0.1.2, `smokingStatus` 0.2.1, `tobaccoCessationCounselling` 0.1.2, `diagnosticReportDocument` 0.1.1, `referralOrder` 0.1.1, `tumorBoardDecision` 0.1.1 | Gegenverweise auf die neuen Elemente; nicht brechend | `elements/follow-up/`, `elements/primary-care/` | Beziehungen müssen in beide Richtungen stehen |
+| `comorbidity` 0.1.1 | zwei Fundstellen ergänzt | `elements/primary-care/` | Freigabe 35.2 |
+| Beziehungen | Berichtsteile hängen an `structuredScreeningReport` bzw. `eligibilityReport`; `eligibilityCheckResult` hängt vom Bericht ab, statt Teil davon zu sein; `recommendedManagement` ist keine Spezialisierung von `recommendationsForPrimaryCare` mehr | 20 Elemente | Gegenprüfung (35.3 Nr. 3) |
+| `ldctInformedConsent` | mehrere Einträge möglich, lokaler Wert „widerrufen“ | `elements/screening/` | BGB § 630d Abs. 3: Die Einwilligung ist jederzeit formlos widerrufbar |
+| `ldctReferral` | zwei Untersuchungscodes aus der Codeliste in die Hinweise verschoben | `elements/screening/` | sie bezeichnen die Untersuchung, nicht die Überweisung |
+| `ctdiVol` | Rolle `radiologist` → `first-reader` | `elements/screening/` | Rollen der Verordnung |
+| `incidentalFinding` | Definition und Auslöser geöffnet, damit Koronarkalk und Emphysem darunterfallen | `elements/screening/` | Freigabe: beide sind Ausprägungen dieses Elements |
+| `lastQualifyingChestCtDate` | Regel für „keine geeignete CT bekannt“, neuer offener Punkt I5 | `elements/screening/` | StrlSchV § 119 Abs. 3: Befragung ist Pflicht |
+| `priorScreeningImagesAvailability` | Regel, wann „vorliegend“ gilt; zwei Abhängigkeiten entfernt | `elements/screening/` | LuKrFrühErkV § 4 Abs. 2 S. 1 Nr. 1 und 2, KFE-RL § 41 Abs. 1 |
+| `clarificationReferral`, `secondReadingRequest`, `ldctReferral` | Fundstellen im BMV-Ä | `elements/screening/` | BMV-Ä § 13 Abs. 4, § 24 Abs. 4 Nr. 4 (Fassung 01.11.2026) |
+| `patientInformationLeafletProvided`, `decisionAidResponse`, `participationDecision` | Fundstelle ergänzt, offene Punkte zur Quelle geschlossen | `elements/screening/` | Tragende Gründe des G-BA vom 18.12.2025 |
+| `lungRadsCategory` | Fundstelle ergänzt | `elements/screening/` | Vorgaben der Bundesärztekammer nach § 43 KFE-RL, Kap. 3 und 4 |
+| `presentingSymptom`, `initialClinicalEvaluation` | Wert Verwirrtheit (SNOMED CT 286933003 Confusional state); Abgrenzung, welche Zeichen wo stehen | `elements/initial-entry/` | S3-LL Kap. 6.1.4 |
+| `occupationalCarcinogenExposure` | Berufskrankheit 4116 mit ihren Voraussetzungen | `elements/initial-entry/` | BKV Anlage 1 |
+| `screeningInvitation` | Beziehung zu `plannedFollowUpAppointment` entfernt | `elements/screening/` | passt fachlich nicht: Termin der Nachsorge |
+| `screeningReadingEvent` | Hinweis zur Zweitbefundung in eigenen Worten | `elements/screening/` | keine wörtlichen Übernahmen (Zitatregel) |
+| `ldctReferral` | KDL-Bezeichnung aus Hinweis und Mapping entfernt | `elements/screening/` | KDL-Anzeigetexte bleiben bis zur Antwort des DVMD zurück |
+| `pathwayEntryRoute` | Fundstelle ergänzt | `elements/initial-entry/` | übergreifendes BPMN-Modell |
+| `emphysemaSeverity` | Grenzen gering unter 25 %, mäßig 25–50 %, schwer über 50 % der Lunge (visuell) | `elements/screening/` | O’Dowd et al. 2023; NHS England, Quality assurance standards, Version 3 |
+| `coronaryArteryCalcification` | vier visuelle Stufen, keine Zahlengrenzen | `elements/screening/` | dieselben Quellen nennen keine Grenzen |
+| `noduleVolumeDoublingTime` | Bindung `mapped` | `elements/screening/` | NCIt C113268 am MII TermServ bestätigt |
+| Schema 2.1 | Phase `initialentry`, vier Rollen | `schemas/`, `registry/roles.yaml`, `scripts/` | [`schema-2.0-migration.md`](schema-2.0-migration.md) |
+| Register | 25 neue Quellen (jetzt 44), 7 Prüfläufe; zwei freigegebene Einträge (`obds-2021`, `dkg-datenblatt-lunge-j2`) wieder entfernt | `registry/`, `docs/screening/quellen.json` | Fundstellen der neuen Elemente; die zwei entfernten nennt kein Element |
+| Lizenzhinweise | RadLex, NCI Thesaurus und DICOM stehen jetzt auch in `elements/` und `catalog/`; Quellentabelle; SNOMED-Abgleich | `NOTICE.md`, `README.md`, `DISCLAIMER.md`, `scripts/build-catalog.py` | bisher nur in `docs/screening/`; Aussagen zu Anzeigetexten von KDL, ICD-O-3 und ICF berichtigt (sie sind seit 2026-12-21 entfernt) |
+| Zenodo-Archiv | Entwürfe, Prüfprotokoll und Arbeitsberichte der Quellen-Extraktion ausgenommen; Beschreibung ergänzt | `.gitattributes`, `.zenodo.json` | Entscheidung zur Zenodo-Auswahl; das Archiv von `v0.2.0-rc.1` enthält diese Dateien noch |
+| Glossar | §22 erweitert, neuer Abschnitt „Konventioneller Einstieg“, FHIR-Begriffe | `GLOSSARY.md` | Glossar-Pflicht |
+| KI-Nutzung | Modell Opus 5.6 und die 63 Elemente nachgetragen, ohne eigenen Curator-Lauf | `AI_USAGE.md` | Modellwechsel |
+| Release-Notes, Excel-Vorlage | neu geschrieben bzw. neu erzeugt (neue Phase in den Auswahllisten) | `docs/releases/v0.3.0-rc.1.md`, `templates/datenelement-erhebung.xlsx` | Release-Vorbereitung |
+| Doku | Zähler, Phasen, Quellen | `README.md`, `AGENTS.md`, `docs/methodology.md`, `docs/howto-add-element.md`, `docs/screening/README.md`, Phasen-READMEs, Issue-Vorlage, `CODEOWNERS` | Doku-Konsistenz |
+
+Abweichungen vom freigegebenen Wortlaut:
+
+- `ecogPerformanceStatusInitialEntry` heißt „ECOG-Status bei erstem Verdacht“ (freigegeben: „bei Erstdiagnose“),
+  `ctThoraxInitialEntry` „CT des Thorax bei erstem Verdacht“; beides folgt aus der Phase.
+- `baselineLaboratoryPanel` enthält Harnsäure, NSE und CEA nicht mehr, weil die Quellen sie an dieser Stelle nicht stützen.
+- `pathwayEntryRoute` und `initialEntryOutcome` gelten je Episode.
+- Vier Quellen kamen nach der Freigabe hinzu: BKV, Vorgaben der Bundesärztekammer nach § 43 KFE-RL, Tragende Gründe vom
+  18.12.2025 und das übergreifende BPMN-Modell.
+
+### 35.5 Prüfergebnisse
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `scripts/validate.py` | 175 von 175 Elementen gültig |
+| MII TermServ (ganzer Katalog, 724 Codings) | 623 bestätigt, 101 lokal, 0 nicht gefunden |
+| tx.fhir.de (ganzer Katalog) | 596 bestätigt, 101 lokal; 14 aus Systemen, die der Server nicht führt (DICOM, RadLex, NCIt, FHIR-Episodenstatus); 9 ICD-O-3 und 4 ICF wie bisher dort nicht prüfbar |
+| tx.fhir.org für diese 14 | 12 bestätigt; die zwei NCIt-Codes nur am MII TermServ |
+| RadLex, NCIt, DICOM in Hinweisen und Mappings | alle 52 verschiedenen Codes am MII TermServ bestätigt |
+| SNOMED CT | alle 278 verschiedenen Codes der 175 Elemente und 170 weitere aus Hinweistexten aktiv in der International Edition 20260701, Namen gleich |
+| LOINC | keine neuen Hinweise Dritter bei den Codes der neuen Elemente |
+| Dubletten (`scripts/check-duplicates.py`) | keine Dublette; 59 ähnliche Paare mit einem neuen Element (gemeinsame Codes; `--top 400`), davon 10 als Spezialisierung verknüpft |
+| Lizenz und Datenschutz (`scripts/check-license-privacy.py`) | keine neuen Meldungen |
+| Generierte Sichten, FHIR-Modell | neu erzeugt, 175 Elemente |
+
+### 35.6 Offen
+
+- **Klinische Review** aller 63 Elemente; 315 offene Punkte stehen in den Elementen (264 `screening`, 51 `initialentry`).
+- **Nicht am Original geprüft:** Vorlagen der KV Baden-Württemberg und, bei
+  `creditableSmokingDurationYears` und `symptomAndLungCancerCareStatus`, der KV Brandenburg, Whitepaper Blum et al., S3-LL
+  Tabakentwöhnung Empf. 3.3.3.1, ACR Lung-RADS Note 9, ACR LCSR Data Dictionary,
+  BfS-35/21 Kap. 3.7.1; die Pfade der
+  Standard-Mappings stammen aus den Entwürfen vom Oktober und Dezember.
+- **Beziehungen:** Gleiche Konzepte in verschiedenen Phasen ohne Verweis aufeinander, zum Beispiel `ctThoraxInitialEntry` und
+  `ctThoraxScan`, `chestXRayInitialEntry` und `chestXRayFollowUp`, `baselineLaboratoryPanel` und
+  `laboratoryPanelSurveillance`: im Review klären, ob eine Spezialisierung passt.
+- **Fachlich:** `pulmonaryNoduleFinding` mischt Dichte und Sonderformen in einer Werteliste; `screeningCaseConference`
+  enthält den Wert Kontrolle, den Empf. 5.12 nicht deckt; `secondReadingRequest` hat nur einen angenäherten Code.
+- **Lung-RADS:** neue Fassung der ACR (November 2026) lesen, sobald die S3-Leitlinie sie übernimmt.
+- **KFE-RL:** Stand im Register nach dem 01.01.2027 aktualisieren.
+- GitHub-Issues #17 (Übergang Nachsorge → Früherkennung) und #23 (Kodierungslücken) betreffen jetzt auch Elemente im Katalog.

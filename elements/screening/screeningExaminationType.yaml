@@ -1,0 +1,189 @@
+id: mihub.lung.screening.screeningExaminationType.v0.1
+uuid: 899d4ba3-224d-5a52-a9d7-b2152d73f1ee
+schema_version: '2.1'
+name: screeningExaminationType
+label_de: Art der Früherkennungsuntersuchung
+definition_de: Angabe, ob eine Niedrigdosis-CT der Früherkennung die erste Untersuchung einer Person,
+  eine reguläre Folgeuntersuchung oder eine vorgezogene Kontrolle nach einem kontrollbedürftigen Befund
+  ist.
+phase: screening
+category: versorgungskontext
+datatype: CodeableConcept
+cardinality: 1..1
+cardinality_context: per-event
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: Drei lokale Werte als Platzhalter. SNOMED CT, LOINC und RadLex enthalten keinen passenden Wertebereich.
+    Der Regelabstand von mindestens zwölf Monaten und die vorgezogene Kontrolle stehen in LuKrFrühErkV
+    § 2 Abs. 1 S. 1 Nr. 2 und Abs. 2. Die Trennung von Erst- und Regeluntersuchung folgt mittelbar daraus,
+    dass Voraufnahmen erst nach einer früheren Früherkennung verlangt werden (§ 4 Abs. 2). Die Tragenden
+    Gründe zu § 46 Abs. 2 KFE-RL sehen die Angabe Erst- oder Folgeuntersuchung für das geplante Monitoring
+    vor. Der EBM unterscheidet nur die Kontroll-LDCT (GOP 01872) von den übrigen (GOP 01871). Die Rundennummer
+    ergibt sich aus der Teilnahme und wird nicht kodiert.
+  codings:
+  - system: local-no-standard-binding
+    code: erst-ldct
+    display: Erstuntersuchung
+    role: value
+  - system: local-no-standard-binding
+    code: regel-ldct
+    display: Reguläre Folgeuntersuchung
+    role: value
+  - system: local-no-standard-binding
+    code: kontroll-ldct
+    display: Vorgezogene Kontrolluntersuchung
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-bildgebungsprozedur
+  resource: Procedure
+  path: Procedure.extension:durchfuehrungsabsicht
+  notes: Bildgebung 2026.0.0, stabil. Die Extension deckt nur die präventive Absicht ab und ist fest gebunden.
+    Für die Art der Untersuchung ist eine eigene Extension oder ein zusätzlicher Code an der Procedure
+    nötig.
+- standard: other
+  profile_or_url: http://fhir.de/StructureDefinition/chargeitem-de-ebm
+  resource: ChargeItem
+  path: ChargeItem.code.coding:ebm
+  notes: Deutsche Basisprofile 1.6.0, stabil. Aus der Abrechnung lässt sich nur die Kontroll-LDCT (GOP
+    01872) von den übrigen Untersuchungen (GOP 01871) unterscheiden; kein Wertcode.
+- standard: other
+  profile_or_url: http://radlex.org
+  path: RID49571 baseline; RID50144 12-month follow-up procedure; RID35965 follow-up procedure
+  notes: 'RadLex 4.2, nicht FHIR. Nur Näherungen: RID49571 ist kein Untersuchungstyp, RID50144 meint einen
+    festen Abstand von zwölf Monaten, RID35965 trennt Regel- und Kontrolluntersuchung nicht.'
+- standard: other
+  profile_or_url: https://api3.rsna.org/radelement/v1/elements/RDE1703
+  path: RDE1703 Baseline study
+  notes: RSNA RadElement, nicht FHIR. Bildet nur ab, ob es sich um die Erstuntersuchung handelt.
+instruction_de: 'Mittelbare Pflicht: Keine Norm verlangt diese Angabe wörtlich. Von ihr hängen aber die
+  Zulässigkeit vor Ablauf von zwölf Monaten (LuKrFrühErkV § 2 Abs. 2), die Pflicht zu Voraufnahmen (§
+  4 Abs. 2) und die Abrechnung (EBM GOP 01871 oder 01872) ab. Erstuntersuchung heißt: Es gab noch keine
+  Früherkennung mittels Niedrigdosis-CT. Eine reguläre Folgeuntersuchung findet frühestens zwölf Monate
+  nach der letzten geeigneten CT der Lunge statt. Eine vorgezogene Kontrolluntersuchung setzt einen kontrollbedürftigen
+  Befund voraus; der empfohlene Abstand steht in recommendedControlInterval. Rundennummer und kurzfristige
+  Wiederholung bei Lung-RADS-Kategorie 0 sind keine Werte dieses Elements.'
+constraints_de: Genau ein Wert je Niedrigdosis-CT.
+care_process:
+  trigger: Festlegung der Untersuchung vor der Niedrigdosis-CT, spätestens bei ihrer Durchführung
+  frequency:
+    patterns:
+    - per-imaging-event
+  responsible_roles:
+  - first-reader
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0l9ecr6
+    label: Rechtfertigende Indikation stellen und Voruntersuchung prüfen (§3 und §4 Abs.2)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_12qrin2
+    label: Niedrigdosis-CT durchführen (§4, §5)
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 2 Abs. 1 S. 1 Nr. 2 und Abs. 2 (Mindestabstand, vorgezogene Untersuchung nach kontrollbedürftigem
+      Befund)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: lukrfrueherkv
+    section: § 4 Abs. 2 S. 1 (frühere Untersuchungen zur Früherkennung)
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    section: § 38 Abs. 1 S. 2
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: ebm-eba-87-2026-03
+    section: GOP 01871 und 01872
+    accessed: '2026-12-25'
+    locator: S. 2–4; docs/screening/quellen.json#Q06
+  - source: gba-trg-ldct-2025-06
+    section: zu § 46 Abs. 2 (geplantes Monitoring, Angabe Erst- oder Folgeuntersuchung)
+    accessed: '2026-12-25'
+    locator: S. 28; docs/screening/quellen.json#Q03
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 27 der Quellenrecherche zur Früherkennung (Gruppe LDCT)
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 27)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: Rundennummer und kurzfristige Wiederholung aus Bezeichnung und Definition gestrichen; Kardinalität
+        1..1 je Untersuchung
+    - date: '2026-12-25'
+      change: Verordnung § 4 Abs. 2, Richtlinie § 38, EBM GOP 01871 und Tragende Gründe ergänzt; NHS-Fundstelle
+        gestrichen
+    - date: '2026-12-25'
+      change: Grundlage für die Trennung von Erst- und Regeluntersuchung ergänzt (Verordnung § 4 Abs.
+        2, Tragende Gründe zu § 46 Abs. 2)
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette/Scope: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 3 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 4 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 3/3 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Fundstellen am Wortlaut von Verordnung, Richtlinie, EBM und Tragenden Gründen bestätigt; die
+      Trennung von Erst- und Folgeuntersuchung ist in den Tragenden Gründen zu § 46 Abs. 2 genannt, in
+      der Verordnung nur mittelbar.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Ist eine Niedrigdosis-CT nach ein bis drei Monaten bei Lung-RADS-Kategorie 0 eine vorgezogene
+    Kontrolluntersuchung nach § 2 Abs. 2 LuKrFrühErkV? Bis zur Klärung gibt es dafür keinen Wert.
+- id: I2
+  type: clinical
+  status: open
+  text: Das geplante Monitoring soll mit Einwilligung erfassen, ob es eine Erst- oder Folgeuntersuchung
+    war (Tragende Gründe zu § 46 Abs. 2 KFE-RL). Zählt die vorgezogene Kontrolle dort als Folgeuntersuchung,
+    und genügen die drei Werte dafür?
+- id: I3
+  type: terminology
+  status: open
+  text: Für die drei Werte gibt es keinen Standardcode. Zu entscheiden ist, ob ein lokales CodeSystem
+    veröffentlicht oder ein Konzeptantrag gestellt wird.
+- id: I4
+  type: mapping
+  status: open
+  text: Das MII-Bildgebungsprofil hat kein Feld für die Art der Früherkennungsuntersuchung; nötig ist
+    eine Extension oder ein zusätzlicher Code an der Procedure.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.screening.ldctExamination.v0.1

@@ -9,6 +9,12 @@ Dabei wurde nur die Struktur geändert, kein Inhalt. Die Version der Elemente bl
 Neu ist das Pflichtfeld `schema_version: "2.0"`. Daran erkennen Werkzeuge, nach welcher Fassung ein Element
 geschrieben ist.
 
+**Schema 2.1 (2026-12-25):** Eine Neben-Version ohne Migration. Neu sind die Phase `initialentry` (Konventioneller
+Einstieg, Ordner `elements/initial-entry/`) und vier Rollen der Früherkennung (`first-reader`, `second-reader`,
+`reporting-physician`, `radiation-protection-responsible`). `schema_version` darf `"2.0"` oder `"2.1"` sein. Neue
+Elemente tragen `"2.1"`, die 112 vorhandenen bleiben bei `"2.0"`. Audit-Trail: [`audit-log.md`](audit-log.md) §35.
+Die Zahlen unten beschreiben den Stand der Migration vom 2026-12-21.
+
 ## 1 Verzeichnisse unter `registry/`
 
 | Datei | Inhalt | Verweis aus den Elementen |
@@ -94,7 +100,7 @@ aus Schema 1.x.
 | `scripts/validate.py` | prüft die Verweise auf `registry/` und die Eindeutigkeit der Issue-ids |
 | `scripts/build-catalog.py` | Spalten `units`, `concept_binding_strength`, `frequency` und `responsible_roles` als Klartext (34 Spalten); `codings.csv` mit Spalte `role`; Version und URL der Quellen aus `sources.yaml` |
 | `scripts/build-fhir-logical-models.py` | Logical Model mit Rolle je Coding, beiden Bindungsstärken, Frequenz, Rollen-Codes, Evidenzskala, strukturierten Issues; CodeSystem der Quellen aus `sources.yaml`; ohne `createdBy`, `gitCommit`, `lung_cancer_any`; SUSHI: 0 Fehler, 0 Warnungen |
-| `scripts/import-elicitation-workbook.py`, `scripts/_elicitation.py` | Excel-Import erzeugt Entwürfe nach Schema 2.0; nicht zuordenbare Frequenzen, Rollen und Quellen landen als offene Punkte |
+| `scripts/import-elicitation-workbook.py`, `scripts/_elicitation.py` | Excel-Import erzeugt Entwürfe nach Schema 2.0 (seit 2026-12-25: 2.1); nicht zuordenbare Frequenzen, Rollen und Quellen landen als offene Punkte |
 | `templates/datenelement-erhebung.xlsx` | neu erzeugt: Quellen und Rollen aus `registry/`, ohne `lung_cancer_any` und `n/a` |
 | `scripts/check-license-privacy.py`, `scripts/verify-quotes.py` | erkennen die eigenen Erhebungen an den ids `mihub-erhebung-…` |
 | `schemas/TEMPLATE.element.yaml`, `docs/howto-add-element.md` | auf Schema 2.0 umgestellt |

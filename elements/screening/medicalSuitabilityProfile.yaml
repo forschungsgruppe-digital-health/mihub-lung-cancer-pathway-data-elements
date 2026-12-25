@@ -1,0 +1,241 @@
+id: mihub.lung.screening.medicalSuitabilityProfile.v0.1
+uuid: 82747b76-f73c-5851-a027-97f276c9ecb8
+schema_version: '2.1'
+name: medicalSuitabilityProfile
+label_de: Medizinisches Eignungsprofil
+definition_de: Ärztliche Beurteilung, ob die Person gesundheitlich für die Früherkennung und für eine
+  mögliche Behandlung von Lungenkrebs geeignet ist.
+phase: screening
+category: assessment
+datatype: CodeableConcept
+cardinality: 1..1
+cardinality_context: per-event
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Die Werteliste ist ein Vorschlag des Projekts; Verordnung und Richtlinie nennen keine Werte.
+    Kein Standardcode beschreibt die Eignung zur Früherkennung. Nur Teilaspekte treffen 713671003 Medically
+    fit for surgery (nur Operationsfähigkeit) und 1303301003 Not suitable for procedure due to disease
+    (Ausschluss wegen einer Erkrankung). Stand: SNOMED CT 20260701.'
+  codings:
+  - system: local-no-standard-binding
+    code: suitable
+    display: geeignet
+    role: value
+  - system: local-no-standard-binding
+    code: suitable-with-overdiagnosis-risk
+    display: geeignet, mit Hinweis auf erhöhtes Risiko von Überdiagnose und Übertherapie
+    role: value
+  - system: local-no-standard-binding
+    code: not-suitable
+    display: nicht geeignet
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.value[x]
+  notes: 'hl7.fhir.r4.core 4.0.1. Hauptziel, weil kein Fachprofil existiert: Urteil als Wert, Belege über
+    derivedFrom. Für das Fälligkeitsdatum gibt es dort kein Feld; es wird abgeleitet oder als Aufgabe
+    geführt.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ClinicalImpression
+  resource: ClinicalImpression
+  path: ClinicalImpression.summary; ClinicalImpression.finding.itemCodeableConcept; ClinicalImpression.investigation.item
+  notes: hl7.fhir.r4.core 4.0.1, geringer Reifegrad. Alternative für ein ärztliches Gesamturteil mit Verweis
+    auf die Belege.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-comorbidities
+  resource: Observation
+  path: Observation.extension:comorbidConditionPresent; Observation.value[x]
+  notes: hl7.fhir.us.mcode 4.0.0, stabil. Bildet nur die Begleiterkrankungen ab, nicht das Urteil.
+- standard: other
+  profile_or_url: https://hl7.lt/fhir/lung/Questionnaire/questionnaire-pre-ldct-lt-lung
+  resource: Questionnaire
+  path: Gruppe grp-functional-status (Fragen zu Selbstversorgung und Bettlägerigkeit)
+  notes: HL7 Litauen, Lung-IG 0.0.1, Entwurf. Fragt nur den Funktionsstatus vor der Untersuchung ab.
+- standard: other
+  profile_or_url: https://nrdrsupport.acr.org/support/solutions/articles/11000041247
+  resource: ACR LCSR & IPN Data Dictionary
+  path: Item 131 (Begleiterkrankungen)
+  notes: Register des American College of Radiology, Datenwörterbuch 2026-05-28. Erfasst Begleiterkrankungen,
+    die die Lebenserwartung begrenzen, aber kein Urteil zur Eignung.
+instruction_de: 'Gesamturteil aus Anamnese und bekannten Vorerkrankungen; auf zusätzliche Untersuchungen
+  sollte dafür verzichtet werden (S3-Leitlinie, Empf. 5.4). Teilnehmen sollen Personen, bei denen eine
+  heilende Behandlung möglich wäre, nicht aber Personen mit geringer Lebenserwartung; ab 70 Jahren oder
+  bei vielen Begleiterkrankungen sollte die Ärzt:in auf das höhere Risiko von Überdiagnose und Übertherapie
+  hinweisen (Empf. 5.5). Merkmale: Datum der Beurteilung, zugrunde liegende Befunde und das Datum, zu
+  dem die nächste Beurteilung fällig ist. Dieses Datum lässt sich ableiten: nach der ersten Untersuchung
+  bis 70 Jahre alle fünf Jahre, von 70 bis 75 Jahren mindestens alle drei Jahre, früher bei neuer schwerer
+  Begleiterkrankung (Empf. 5.6). Verbindlichkeit: Pflicht ist, dass das Profil im Bericht vorliegt. Inhalt
+  und Wiederholung sind nicht gesetzlich geregelt; die Empfehlungen der Leitlinie beruhen auf Expertenkonsens.'
+constraints_de: 'Gesamturteil, kein Einzelbefund: Vorerkrankungen stehen in comorbidity, der Allgemeinzustand
+  in ecogPerformanceStatus. Die Leitlinie nennt keine eindeutigen Ausschlusskriterien. Alter und Zigarettenkonsum
+  werden in eligibilityCheckResult geprüft.'
+care_process:
+  trigger: bei der ersten Anspruchsprüfung; erneut, wenn die Beurteilung fällig ist oder sich der Gesundheitszustand
+    deutlich ändert
+  frequency:
+    patterns:
+    - per-event
+    - per-update
+    notes: Der Anspruch besteht im Regelfall alle zwölf Monate; die Leitlinie empfiehlt eine erneute Beurteilung
+      in längeren Abständen.
+  responsible_roles:
+  - reporting-physician
+  data_flows:
+  - system: pvs
+    actor_roles:
+    - reporting-physician
+    usage_type: capture
+    sector: ambulant
+  - system: ris-pacs
+    actor_roles:
+    - first-reader
+    usage_type: read
+    sector: ambulant
+    notes: aus dem Bericht
+  pathway_refs:
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_0ya2ob0
+    label: Zulässigkeitsvoraussetzungen prüfen (§2)
+  - model: lung-cancer-screening-pathway.bpmn
+    element_id: Activity_1npn3bx
+    label: Bericht erstellen (§2 Abs.1 Nr.3)
+evidence:
+  guideline_references:
+  - source: lukrfrueherkv
+    section: § 2 Abs. 1 S. 1 Nr. 3 Buchst. b
+    accessed: '2026-12-25'
+    locator: docs/screening/quellen.json#Q01
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 39 Nr. 1 S. 1
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: gba-kfe-rl
+    url: https://www.g-ba.de/downloads/62-492-4074/KFE-RL_2025-12-18_iK-2026-03-12.pdf
+    section: § 38 Abs. 1 S. 1 (Turnus)
+    accessed: '2026-12-25'
+    locator: S. 26; docs/screening/quellen.json#Q02
+  - source: s3-lungenkarzinom-5.1
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    section: Empf. 5.4
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 76; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    section: Empf. 5.5
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 76; docs/screening/quellen.json#Q12
+  - source: s3-lungenkarzinom-5.1
+    url: https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf
+    section: Empf. 5.6
+    recommendation_grade: EK
+    accessed: '2026-12-25'
+    locator: S. 77; docs/screening/quellen.json#Q12
+  - source: blum-2026
+    section: Supplement, Abschnitt zur Dokumentation im Bericht
+    accessed: '2026-10-14'
+    locator: Supplement S. 5–6; docs/screening/quellen.json#Q15
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Früherkennung
+  - LDCT
+  - Anspruchsprüfung
+  authors:
+  - MiHUB Konsortium AP8 — Quellenrecherche Screening (KI-gestützt)
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-10-15'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Kandidat Nr. 11 der Quellenrecherche zur Früherkennung (Thema Anspruchsprüfung), aus
+      mehreren Einzelkandidaten zusammengeführt
+    date: '2026-10-14'
+    reference: docs/screening/dossier.md (Einzelblatt Nr. 11)
+  history:
+  - version: 0.1.0
+    date: '2026-10-15'
+    changes:
+    - date: '2026-10-15'
+      change: Entwurf aus der Quellenrecherche mit Code- und Profilzuordnung; noch nicht in den Katalog
+        übernommen (Erhebung und Entscheidungen E1–E24 ausstehend)
+    - date: '2026-12-25'
+      change: Aufnahme in den Katalog nach Freigabe je Element; auf Schema 2.1 überführt
+    - date: '2026-12-25'
+      change: 'Überarbeitung nach der Freigabe: Fälligkeit der nächsten Beurteilung als Merkmal aufgenommen
+        (früherer Entwurf eligibilityProfileReviewDueDate). Doppelte Leitlinien-Fundstelle bereinigt,
+        Empf. 5.4 und 5.6 ergänzt. Werteliste als Vorschlag gekennzeichnet, SNOMED-Teilentsprechungen
+        in die Hinweise verschoben.'
+    - date: '2026-12-25'
+      change: Gegenrichtung isPartOf zu eligibilityReport eingetragen
+    reference: docs/screening/; docs/audit-log.md §35
+  verification:
+  - run: 2026-10-14-screening-kandidaten
+    scope: Kandidat, Quellen
+    result: 'Quelle: nicht widerlegt; Dublette und Abgrenzung: nicht widerlegt'
+  - run: 2026-10-15-screening-codes
+    scope: value_set
+    result: 5 Codes zugeordnet
+  - run: 2026-10-15-screening-profile
+    scope: standard_mappings
+    result: 5 Ziele
+  - run: 2026-10-15-screening-zitate
+    scope: evidence.guideline_references
+    result: 4 von 4 Fundstellen geprüft
+  - run: 2026-12-25-audit-log-35
+    scope: Fundstellen, Definition, Datentyp, Kardinalität
+    result: Verordnung § 2 Abs. 1 S. 1 Nr. 3 Buchst. b und S3-Leitlinie Empf. 5.4 bis 5.6 am Wortlaut
+      geprüft; das Whitepaper wurde nicht erneut geprüft.
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Die Werteliste ist nur ein Vorschlag und fachlich abzustimmen. Der Wert mit Hinweis auf Überdiagnose
+    verbindet ein Eignungsurteil mit einem Inhalt der Aufklärung; zu entscheiden ist, ob beides getrennt
+    wird.
+- id: I2
+  type: clinical
+  status: open
+  text: Zu klären ist, welche Befunde das Profil belegen sollen (etwa Begleiterkrankungen, Allgemeinzustand,
+    Lungenfunktion) und ob ein Instrument wie der Charlson-Index vorgesehen wird.
+- id: I3
+  type: clinical
+  status: open
+  text: Zu entscheiden ist, ob das Profil in jeder Runde neu beurteilt wird oder in den längeren Abständen
+    der S3-Leitlinie. Verordnung und Richtlinie legen keine Frist fest.
+- id: I4
+  type: source
+  status: open
+  text: Das Whitepaper von Blum et al. wurde im Dezember 2026 nicht am Wortlaut geprüft. Die S3-Leitlinie
+    verweist auf die Verordnung mit einer ungenauen Fundstelle; richtig ist § 2 Abs. 1 S. 1 Nr. 3 Buchst.
+    b.
+- id: I5
+  type: mapping
+  status: open
+  text: Kein FHIR-Profil und kein Standardcode bildet das Eignungsprofil ab. Die lokalen Codes sind vorläufig;
+    ein Antrag bei SNOMED International ist zu prüfen.
+- id: I6
+  type: privacy
+  status: open
+  text: Gesundheitsdaten nach Art. 9 DSGVO. Zu klären sind Rechtsgrundlage oder Einwilligung für jede
+    Weitergabe über den Bericht hinaus und wer die Angabe außerhalb der erhebenden Praxis sehen darf.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.primarycare.comorbidity.v0.1
+- relation: dependsOn
+  target: mihub.lung.followup.ecogPerformanceStatus.v0.1
+- relation: isPartOf
+  target: mihub.lung.screening.eligibilityReport.v0.1

@@ -91,8 +91,8 @@ incl. the INA Journey Onkologie and CraNE Joint Action WP6 attributions, and
 The CC BY 4.0 licence covers only the authors' own content. It does **not** cover
 
 - codes and display names from third-party terminologies (SNOMED CT, LOINC, ICD-10-GM, OPS,
-  ICD-O-3, ICF, ATC, KDL, UCUM, and in `docs/screening/` also RadLex, NCI Thesaurus, DICOM, openEHR
-  archetypes, RadElement and EBM),
+  ICD-O-3, ICF, ATC, KDL, UCUM, RadLex, NCI Thesaurus, DICOM, and mostly in `docs/screening/` also
+  openEHR archetypes, RadElement and EBM),
   which remain subject to the terms of their owners — SNOMED CT entries, for example, are reused
   from the SNOMED CT Global Patient Set under CC BY-ND 4.0;
 - titles, headings and names from guidelines and other third-party sources that are given as part
@@ -109,8 +109,8 @@ which this catalog no longer contains. The catalog contains no questionnaire ite
 instrument is subject to the terms of its owner, which often require permission.
 
 For some third-party content (KDL and the German editions of ICD-O-3 and ICF) the basis for
-publishing codes together with their display names in this repository is still being clarified;
-for SNOMED CT the comparison with the Global Patient Set file itself is outstanding. This repository claims no licence and no permission from the rights holders for
+publication is still being clarified; until the rights holders have replied, the catalog contains only
+their codes, without display names. This repository claims no licence and no permission from the rights holders for
 that content; details per rights holder are in [`NOTICE.md`](NOTICE.md).
 
 The CC BY 4.0 licence grants **no** trademark or endorsement rights; the names and logos of
@@ -195,7 +195,7 @@ inkl. der Attributionen zu INA Journey Onkologie und CraNE Joint Action WP6, sow
 Die CC-BY-4.0-Lizenz gilt nur für die eigenen Inhalte der Autor:innen. Sie gilt **nicht** für
 
 - Codes und Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, ICD-O-3, ICF,
-  ATC, KDL, UCUM, in `docs/screening/` außerdem RadLex, NCI Thesaurus, DICOM,
+  ATC, KDL, UCUM, RadLex, NCI Thesaurus, DICOM, überwiegend in `docs/screening/` außerdem
   openEHR-Archetypen, RadElement und EBM); für sie gelten die
   Bedingungen der Rechteinhaber, für SNOMED CT zum Beispiel CC BY-ND 4.0 (Global Patient Set);
 - Titel, Überschriften und Bezeichnungen aus Leitlinien und anderen fremden Quellen, die als Teil
@@ -212,9 +212,9 @@ MedDRA-Codes, die der Katalog nicht mehr enthält. Der Katalog enthält keine Fr
 den Einsatz eines Instruments gelten die Bedingungen des Rechteinhabers, oft ist eine Erlaubnis
 nötig.
 
-Für einige Drittinhalte (KDL sowie die deutschen Ausgaben von ICD-O-3 und ICF) wird noch
-geklärt, auf welcher Grundlage die Codes mit ihren Anzeigetexten in diesem Repository veröffentlicht
-werden; für SNOMED CT steht der Abgleich mit der Datei des Global Patient Set selbst aus. Dieses Repository behauptet dafür keine Lizenz und keine
+Für einige Drittinhalte (KDL sowie die deutschen Ausgaben von ICD-O-3 und ICF) wird die
+Grundlage der Veröffentlichung noch geklärt; bis zur Antwort der Rechteinhaber enthält der Katalog nur
+die Codes, ohne Anzeigetexte. Dieses Repository behauptet dafür keine Lizenz und keine
 Erlaubnis der Rechteinhaber; Einzelheiten je Rechteinhaber stehen in [`NOTICE.md`](NOTICE.md).
 
 Die CC-BY-4.0-Lizenz gewährt **keine** Marken- oder Empfehlungsrechte; Namen und Logos der

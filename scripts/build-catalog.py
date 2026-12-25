@@ -12,13 +12,13 @@ Erzeugte Dateien (nicht von Hand ändern):
   catalog/data-dictionary.md    1:1-Spiegel der CSV in Markdown
   catalog/codings.csv           Langformat: eine Zeile je Coding (mit Anzeigetext)
   catalog/mappings.csv          Langformat: eine Zeile je Standard-Mapping (mit Pfad und Hinweisen)
-  catalog/references.csv        Langformat: eine Zeile je Quellenangabe (ohne das wörtliche Zitat)
+  catalog/references.csv        Langformat: eine Zeile je Quellenangabe (ohne den Wortlaut der eigenen Erhebungen)
   catalog/statistics.md         Kennzahlen (Elemente, Codings, Mappings, Quellen, Herkunft, offene Punkte)
   catalog/README.md             Begleittext: Lizenz, Drittinhalte und Pflichtvermerke (auch für die CSV-Dateien)
   docs/phases-overview.md       lesefreundliche Übersicht je Versorgungsphase
 
-Alle CSV-Dateien: Trennzeichen Semikolon, UTF-8 ohne BOM. Die wörtlichen Zitate, die Versionshistorie und
-die offenen Punkte im Wortlaut stehen nur in den YAML-Dateien.
+Alle CSV-Dateien: Trennzeichen Semikolon, UTF-8 ohne BOM. Der Wortlaut der eigenen MiHUB-Erhebungen, die
+Versionshistorie und die offenen Punkte stehen nur in den YAML-Dateien.
 """
 from __future__ import annotations
 
@@ -49,11 +49,16 @@ ROLES = _registry("roles.yaml", "roles")
 PHASES = [
     ("screening", "screening", "Krebsfrüherkennung (Lungenkrebs-Früherkennung mittels Niedrigdosis-CT)",
      "Datenelemente der Screening-Episode nach LuKrFrühErkV / G-BA Krebsfrüherkennungs-Richtlinie: Eignungsprüfung, "
-     "Raucheranamnese, Bericht, Aufklärung, Niedrigdosis-CT, Befundung und Befundkategorie, Empfehlung, Qualitätsdaten. "
-     "Episode in Vorbereitung — Elemente entstehen aus der Erhebung 2026-10 (siehe docs/screening/)."),
+     "Raucheranamnese, Bericht, Aufklärung, Niedrigdosis-CT, Befundung und Befundkategorie, Empfehlung, Abklärung. "
+     "Gilt nur für symptomfreie Personen; Quellen und Herleitung in docs/screening/. Die Elemente zum Lungenrundherd, "
+     "die Packungsjahre, das Kontrollintervall und das weitere Vorgehen gelten auch für den konventionellen Einstieg."),
+    ("initial-entry", "initialentry", "Konventioneller Einstieg (Symptome, Notfall, Zufallsbefund)",
+     "Datenelemente vom ersten Verdacht bis zur Überweisung: Zugangsweg, Symptome, Anamnese und Risikofaktoren, "
+     "Basislabor, erste Thorax-Bildgebung und Ergebnis der ambulanten Abklärung (S3-LL Lungenkarzinom Kap. 6; "
+     "BPMN-Modell Initialer Einstieg)."),
     ("diagnostics", "diagnostics", "Diagnostik und Staging",
-     "Datenelemente von der Abklärung bei Verdacht bis zur Therapieentscheidung: Diagnosesicherung, Staging, "
-     "Pathologie an der Biopsie und Biomarker, Anamnese und Risikofaktoren bei Erstdiagnose."),
+     "Datenelemente von der Überweisung bei Verdacht bis zur Therapieentscheidung: Diagnosesicherung, Staging, "
+     "Pathologie an der Biopsie und Biomarker."),
     ("treatment", "treatment", "Therapieplanung und Therapie",
      "Datenelemente zu Tumorkonferenz und Therapieentscheidung, Operation mit Resektat-Pathologie, Strahlen-, "
      "System- und Supportivtherapie (kurativ und palliativ intendiert). Die Verlaufskontrolle unter "
@@ -138,7 +143,9 @@ def coding_label(c: dict) -> str:
 
 
 THIRD_PARTY_NOTE = ("> **Drittinhalte:** Codes und Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, "
-                    "ICD-O-3, ICF, ATC, KDL, UCUM) stehen nicht unter CC BY 4.0, sondern unter den Bedingungen ihrer "
+                    "ICD-O-3, ICF, ATC, KDL, UCUM, RadLex, NCI Thesaurus, DICOM, RadElement, openEHR, HL7 Terminology, EBM) stehen "
+                    "nicht unter CC BY 4.0, sondern "
+                    "unter den Bedingungen ihrer "
                     "Rechteinhaber; Hinweise und Pflichtvermerke in `NOTICE.md`.")
 
 # Pflichtvermerk der LOINC-Lizenz (Wortlaut vorgeschrieben); steht in jeder Markdown-Sicht und in
@@ -416,8 +423,8 @@ def render_mirror(rows: list[dict], total: int) -> str:
     lines.append(f"> **Zielgruppe:** technische Nutzer:innen (flache Sicht, eine Zeile je Datenelement, {len(HEADER)} "
                  "Spalten). Listenfelder (Codings, Mappings, Quellen) sind vollständig und mit ` | ` getrennt; "
                  "Einzelheiten je Eintrag stehen im Langformat in `codings.csv`, `mappings.csv` und `references.csv`, "
-                 "Kennzahlen in `statistics.md`. Wörtliche Zitate, Versionshistorie und offene Punkte im Wortlaut "
-                 "stehen nur im YAML. Lesefreundliche Phasen-Übersicht: `docs/phases-overview.md`.")
+                 "Kennzahlen in `statistics.md`. Der Wortlaut der eigenen MiHUB-Erhebungen, "
+                 "Versionshistorie und offene Punkte stehen nur im YAML. Lesefreundliche Phasen-Übersicht: `docs/phases-overview.md`.")
     lines.append("")
     lines.append("Marker im Header gelten für die Katalog-Spalten, nicht für das Datenelement: `*` = im Schema "
                  "Pflichtangabe · `+` = empfohlen · (kein Suffix) = optional oder berechnet. Ob ein Datenelement bei der "
@@ -440,7 +447,8 @@ def render_overview(docs_by_dir: dict[str, list[dict]], total: int) -> str:
     out.append("")
     out.append(f"Stand: **{total} Datenelemente**. Codings, Standards und Quellen sind je Element vollständig "
                "aufgeführt, in Kurzform: Codings als `system:code (Anzeigetext)`, Standards als Kennung, Quellen als "
-               "Fundstelle mit Empfehlungsgrad. Profil-URLs, Abschnittstexte und wörtliche Zitate stehen im YAML "
+               "Fundstelle mit Empfehlungsgrad. Profil-URLs, Abschnittstexte und der Wortlaut der eigenen MiHUB-Erhebungen "
+               "stehen im YAML "
                "(Link in der Spalte `name`). Für Auswertungen: `catalog/data-dictionary.csv` (flache Sicht, "
                f"{len(HEADER)} Spalten), `catalog/codings.csv`, `catalog/mappings.csv`, `catalog/references.csv` "
                "und `catalog/statistics.md`.")
@@ -574,8 +582,8 @@ def render_statistics(docs: list[dict]) -> str:
     lines.append("")
     lines.append("„Nur generisch“ heißt: Alle Mapping-Einträge des Elements haben den Standard `fhir-r4-base`. Ob es ein "
                  "spezifisches Profil oder Feld gibt, wurde am 2026-11-28 für Nachsorge, Surveillance und Palliativ geprüft "
-                 "(in den geprüften Standards keines gefunden; Berichte: `docs/audit-log.md` §17.6), für die Hausarzt-Phase "
-                 "nicht.")
+                 "(in den geprüften Standards keines gefunden; Berichte: `docs/audit-log.md` §17.6), für die Hausarzt-Phase, "
+                 "die Früherkennung und den konventionellen Einstieg nicht.")
     lines.append("")
 
     lines.extend(count_table("Codings je Codesystem", "Codesystem",
@@ -654,7 +662,7 @@ def render_catalog_readme(total: int) -> str:
         SNOMED_GPS_NOTE,
         "",
         "Alle weiteren Pflichtvermerke (BfArM für ICD-10-GM, OPS, ICD-O-3 und ICF; Hinweise Dritter zu "
-        "einzelnen LOINC-Begriffen; UCUM): `NOTICE.md`.",
+        "einzelnen LOINC-Begriffen; UCUM; RadLex mit Lizenztext; NCI Thesaurus; DICOM; RadElement; openEHR; HL7 Terminology; EBM): `NOTICE.md`.",
         "",
     ]
     return "\n".join(lines)
