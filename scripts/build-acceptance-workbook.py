@@ -38,8 +38,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 import _acceptance as A
 
 REPO = "https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements"
-OVERARCHING = "lung-cancer-overarching-pathway.bpmn"
-NOT_MAPPED = "noch nicht zugeordnet"
+NOT_MAPPED = "kein Schritt hinterlegt"
 MISSING = "im Katalog nicht angegeben"
 
 BLUE, STRONG, PALE, YELLOW, GREY_TEXT = "1A5DAB", A.STRONG, "EAF2FB", "FFF9E5", "475467"
@@ -237,13 +236,13 @@ class Catalog:
         return "\nZeitplan:\n" + "\n".join(lines) if lines else ""
 
     def pathway(self, d: dict) -> str:
-        """Schritte im BPMN-Modell (`care_process.pathway_refs`); Schritte anderer Modelle mit Zusatz."""
-        own = self.cfg["phasen"][d["phase"]].get("modell")
-        steps = []
+        """Schritte im BPMN-Modell (`care_process.pathway_refs`); Schritte anderer Modelle mit deren Namen."""
+        own, names, steps = self.cfg["phasen"][d["phase"]].get("modell"), self.cfg["modelle"], []
         for ref in (d.get("care_process") or {}).get("pathway_refs") or []:
-            label = " ".join((ref.get("label") or ref["element_id"]).split())
-            other = "" if ref["model"] == own else " (Gesamtpfad)" if ref["model"] == OVERARCHING else f" ({ref['model']})"
-            steps.append(label + other)
+            label = " ".join((ref.get("label") or ref["element_id"]).split()).replace(", Lane ", ", ")     # „Lane“ ist BPMN-Fachsprache
+            if ref["model"] not in names:
+                self.warnings.append(f"Pfadmodell {ref['model']} hat keinen Namen; bitte unter `modelle` in {A.CONFIG.name} ergänzen")
+            steps.append(label + ("" if ref["model"] == own else f" ({names.get(ref['model'], ref['model'])})"))
         steps = list(dict.fromkeys(steps))      # zwei Aktivitäten im Modell können gleich heißen
         return NOT_MAPPED if not steps else steps[0] if len(steps) == 1 else "• " + "\n• ".join(steps)
 

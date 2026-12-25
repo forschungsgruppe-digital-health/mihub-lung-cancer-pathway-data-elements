@@ -2,8 +2,8 @@
 """Gemeinsame Bausteine der Abnahme-Mappe (build-acceptance-workbook.py, merge-acceptance-workbooks.py)."""
 from __future__ import annotations
 
-import math
 import re
+import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,5 +62,5 @@ def put_text(cell, value) -> None:
 
 
 def line_count(value, width: float) -> int:
-    """Geschätzte Zahl der Zeilen eines Textes in einer Spalte dieser Breite."""
-    return sum(max(1, math.ceil(len(part) / width)) for part in str(value or "").split("\n"))
+    """Geschätzte Zahl der Zeilen eines Textes in einer Spalte dieser Breite; umbrochen wird wie in Excel zwischen Wörtern."""
+    return sum(max(1, len(textwrap.wrap(part, max(1, int(width))))) for part in str(value or "").split("\n"))

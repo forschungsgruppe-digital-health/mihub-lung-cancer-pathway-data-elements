@@ -124,10 +124,11 @@ Ergebnisdatei ein.
 **Was die Mappe je Element zeigt:** deutsche Bezeichnung, Definition aus dem Katalog, einzutragende Werte, Zeitpunkt und Rolle, Schritt im Pfadmodell und
 offene Frage. Auswahlwerte aus fremden Terminologien stehen aus Lizenzgründen teils auf Englisch.
 
-**Schritt im Pfadmodell:** Die Angabe kommt aus `care_process.pathway_refs`. Hinterlegt ist sie bei 56 von 175 Elementen (Konventioneller Einstieg 12 von 12,
-Screening 44 von 51). Bei den übrigen steht „noch nicht zugeordnet“.
+**Schritt im Pfadmodell:** Die Angabe kommt aus `care_process.pathway_refs`. Hinterlegt ist sie bei 165 von 175 Elementen. Bei den übrigen zehn wurde kein
+passender Schritt gefunden ([Audit-Log](audit-log.md) §39); dort steht „kein Schritt hinterlegt“. Kommt ein Schritt nicht aus dem Modell der eigenen Phase,
+steht der Name des Modells in Klammern dahinter. Die Zuordnung ist KI-gestützt und noch nicht klinisch geprüft.
 
-**Pflege:** Stellen, Themen und Texte stehen in [`config.yaml`](../templates/acceptance/config.yaml), die Fragen je Element in
+**Pflege:** Stellen, Themen, Namen der Pfadmodelle und Texte stehen in [`config.yaml`](../templates/acceptance/config.yaml), die Fragen je Element in
 [`questions.yaml`](../templates/acceptance/questions.yaml). Das Skript warnt, wenn eine Frage auf einen geschlossenen Punkt verweist oder ein Element umbenannt
 wurde. Vorhandene Dateien überschreibt es nicht, nur die Vorlage selbst. Nach Änderungen an Elementen die Vorlage neu erzeugen.
 
@@ -139,7 +140,7 @@ wurde. Vorhandene Dateien überschreibt es nicht, nur die Vorlage selbst. Nach �
   `CommitteeDraft` ist bisher uneinheitlich beschrieben: „in Konsultation“ im [Glossar](../GLOSSARY.md), „nach interner
   Konsultation“ in [`methodology.md`](methodology.md) §7.
 - Probelauf durchführen; die Mappe ist mit LibreOffice geprüft, nicht mit Microsoft Excel.
-- Pfadschritte für Nachsorge, Verlaufskontrolle, Palliativversorgung, Hausärztliche Versorgung und sieben Screening-Elemente zuordnen.
+- Zuordnung der Pfadschritte klinisch prüfen, vor allem die 19 groben ([Audit-Log](audit-log.md) §39).
 - Eintrag in [`AI_USAGE.md`](../AI_USAGE.md) ergänzen, nach Zustimmung der Maintainer:in.
 
 Verfahren, Fragen und Skripte sind KI-gestützt entstanden (Claude Opus 5.6, 2026-12-25) und von Menschen noch nicht fachlich geprüft.
