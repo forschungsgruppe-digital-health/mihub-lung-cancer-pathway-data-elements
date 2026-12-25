@@ -7,7 +7,7 @@ Dieses Dokument bündelt zwei Audit-Funktionen:
 
 Beide Funktionen erfüllen gemeinsam die Audit-Pflicht aus `AGENTS.md` §3 und dienen als operative Evidenz menschlicher Aufsicht im Sinne der EU-AI-Act-Transparenzpflichten (siehe `AI_USAGE.md` §4).
 
-Stand: 2026-12-25 · Iteration v0.3.0 (zuletzt Früherkennung und konventioneller Einstieg, §35) · **175 Datenelemente** (112 aus v0.2 + 63 neu, §35). Stand v0.2 (2026-12-21): 112 Datenelemente (51 aus v0.1 + 61 aus Klinik-Erhebungen und Leitlinien-Abgleich 2026-10; siehe §13). Historischer Stand v0.1 (2026-05-04): 51 Datenelemente (44 Erhebungs- + 7 Ergebnis-Artefakte).
+Stand: 2026-12-25 · Iteration v0.3.0 (zuletzt Release `v0.3.0-rc.1` und Aufräumen, §36) · **175 Datenelemente** (112 aus v0.2 + 63 neu, §35). Stand v0.2 (2026-12-21): 112 Datenelemente (51 aus v0.1 + 61 aus Klinik-Erhebungen und Leitlinien-Abgleich 2026-10; siehe §13). Historischer Stand v0.1 (2026-05-04): 51 Datenelemente (44 Erhebungs- + 7 Ergebnis-Artefakte).
 
 ## 1 Vorgehen
 
@@ -1848,3 +1848,33 @@ Abweichungen vom freigegebenen Wortlaut:
 - **Lung-RADS:** neue Fassung der ACR (November 2026) lesen, sobald die S3-Leitlinie sie übernimmt.
 - **KFE-RL:** Stand im Register nach dem 01.01.2027 aktualisieren.
 - GitHub-Issues #17 (Übergang Nachsorge → Früherkennung) und #23 (Kodierungslücken) betreffen jetzt auch Elemente im Katalog.
+
+## 36 Release `v0.3.0-rc.1` veröffentlicht, Repository aufgeräumt (2026-12-25)
+
+Auftrag der Maintainer:in: nach der Aufnahme der Elemente (§35) Release, anschließend aufräumen. Git- und GitHub-Schritte
+führte die Hauptsitzung in diesem Auftrag aus (Claude Code, Opus 5.6).
+
+### 36.1 Release
+
+| Schritt | Ergebnis |
+| --- | --- |
+| Elemente nach `dev` | PR #48 gemergt |
+| `dev` → `main` | PR #49 gemergt, Footer `Release-As: 0.3.0-rc.1` |
+| Release-PR | PR #50 (release-please) mit `date-released: 2026-12-25` in `CITATION.cff` gemergt; Tag `v0.3.0-rc.1`, GitHub-Prerelease |
+| GitHub-Release-Seite | Textblock mit „Author draft“ und den Pflichtvermerken (LOINC, SNOMED CT, BfArM, RadLex, NCI Thesaurus, RadElement) über den Changelog gesetzt |
+| Zenodo | Eintrag 25619458, DOI 10.5281/zenodo.25619458 unter dem Konzept-DOI 10.5281/zenodo.21083229; Metadaten und Archivdatei geprüft (175 Elemente, ohne Entwürfe). Offen (nur Maintainer:in, Weboberfläche): unter „Rights“ Apache-2.0, CC BY-ND 4.0 und „Third-party terminology content – see NOTICE.md“ ergänzen |
+
+### 36.2 Aufräumen
+
+| Was | Änderung | Grund |
+| --- | --- | --- |
+| `docs/go-public-checklist.md` | entfernt; offene Punkte in Issue #51 (Freigabe des Disclaimers, Topics, Secret Scanning) und #26 (Branch-Schutz, Teams); Release-Ablauf nach `docs/github-workflow.md` §4 | Repository ist seit Langem öffentlich |
+| `docs/audit-log.md` §17 | doppelten Commit-Vermerk entfernt | stand zweimal im Log |
+| `elements/diagnostics/`, `elements/treatment/` | je eine README | Ordner waren leer und fehlten auf GitHub |
+| `scripts/check-zenodo-metadata.py` | neu, läuft in `citation-validate.yml` | `.zenodo.json` und `CITATION.cff` müssen gleiche Angaben nennen |
+| `scripts/migrations/schema_2_0.py` | Lizenzvermerk Apache-2.0 ergänzt | fehlte als einziges Skript |
+| `.gitignore` | `.github/modernize/` | lokale Dateien eines anderen Werkzeugs; nicht gelöscht |
+| Branches | gelöscht, lokal und auf GitHub: `docs/contribution-paths`, `docs/go-public-artifacts`, `feat/guideline-resync-terminology-primarycare`, `feat/screening-episode-preparation`, `feat/catalog-corrections-2026-12-20` | vollständig in `main` enthalten; Freigabe der Maintainer:in |
+
+**Prüfungen:** Git-Historie mit `gitleaks` geprüft (88 Commits, keine Zugangsdaten); Inhalt des Release-Archivs geprüft
+(264 Dateien, ohne Entwürfe und Arbeitsberichte); `validate.py` 175/175 OK.
