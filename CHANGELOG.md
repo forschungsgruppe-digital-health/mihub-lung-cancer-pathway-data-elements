@@ -4,6 +4,27 @@ All notable changes to this repository are documented here. Versions follow SemV
 **prerelease (release candidate)**. Detailed per-element provenance lives in
 [`docs/audit-log.md`](docs/audit-log.md).
 
+## [0.3.0-rc.1](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements/compare/v0.2.0-rc.1...v0.3.0-rc.1) (2026-12-25)
+
+
+### Data elements & schema
+
+* add lung cancer screening and conventional entry (63 elements, schema 2.1) ([22d4bf4](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements/commit/22d4bf481b4b96282e919f29c59451e3d4fff049))
+* **elements:** add 51 screening and 12 initial-entry elements ([c014b13](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements/commit/c014b13bba29991372623d54acd6c83c1bb3d25a))
+* **schema:** schema 2.1 with phase initialentry, screening roles and 25 sources ([02d26fc](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements/commit/02d26fcd5b07e294b7d4923987d35a088e9fa04e))
+
+
+### Documentation & governance
+
+* document screening and initial entry, licences, glossary and v0.3.0-rc.1 notes ([f0d3ba8](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements/commit/f0d3ba8d1f8c9ef833e18eda5bfc9daf4bd72135))
+* **release:** record v0.2.0-rc.1 and the withdrawn v0.1 versions ([189145f](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements/commit/189145ffe2e7c2fbf4ddd1cc81f44cf62038c209))
+* **release:** record v0.2.0-rc.1, withdrawn v0.1 versions and new DOI ([d2fc623](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements/commit/d2fc6230d34d71342481c399b857364fff9fca91))
+
+
+### Tooling & maintenance
+
+* release 0.3.0-rc.1 ([#49](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements/issues/49)) ([871c83d](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements/commit/871c83dfe7cce40c5b2fbd43faf2524477b57bf8))
+
 ## [0.2.0-rc.1](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements/compare/v0.1.0-rc.2...v0.2.0-rc.1) (2026-12-21)
 
 
