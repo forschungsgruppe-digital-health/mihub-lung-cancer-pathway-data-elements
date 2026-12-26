@@ -1,0 +1,447 @@
+# Einstellungen der Abnahme-Mappe (scripts/build-acceptance-workbook.py, scripts/merge-acceptance-workbooks.py).
+#
+# VORSCHLAG, noch nicht bestätigt: Zuordnung der Stellen, Regeln und Wirkung auf den Status
+# (Verfahren: docs/acceptance-procedure.md). Nur Stellen, keine Personennamen.
+#
+# Platzhalter in Texten: {ANZAHL} Elemente im Katalog · {N} Elemente und {THEMEN} Themen der Phase ·
+# {DATUM} und {COMMIT} letzter Stand von elements/ · {STELLE} Kürzel und {ZEIT} Aufwand der Stelle (nur in Kopien)
+
+# Kürzel: [Organisation, Fachsicht, Woher die Zuordnung kommt]
+stellen:
+  AMED:
+    - TU Dresden, Abteilung Allgemeinmedizin / Forschungspraxennetz
+    - Hausarztpraxis
+    - 'Abnahmedokument des Pfad-Repositorys (dort Platzhalter): Screening, initialer Einstieg, Nachsorge'
+  SKC-CIM:
+    - Klinikum Chemnitz, Klinik für Innere Medizin IV
+    - Innere Medizin (Schwerpunkt bitte bestätigen)
+    - 'Abnahmedokument des Pfad-Repositorys (dort Platzhalter): Screening, initialer Einstieg'
+  SKC-RAD:
+    - Klinikum Chemnitz, Institut für Radiologie und Neuroradiologie
+    - Radiologie
+    - 'Abnahmedokument des Pfad-Repositorys (dort Platzhalter): Screening, initialer Einstieg'
+  MUL-CT:
+    - Medizinische Universität Lausitz – Carl Thiem, Cottbus; Abteilung für Hämatologie, Onkologie, Nephrologie, Diabetologie
+      und Pneumologie
+    - Onkologie, Pneumologie; für „CT und Befundung“ bitte die Radiologie einbeziehen
+    - 'Abnahmedokument des Pfad-Repositorys (dort Platzhalter): Screening, initialer Einstieg, Nachsorge'
+  NCT:
+    - NCT/UCC Dresden
+    - Onkologie
+    - 'Abnahmedokument des Pfad-Repositorys (dort Platzhalter): Screening, initialer Einstieg, Palliativ (stellvertretend).
+      Nachsorge und Verlaufskontrolle: eigener Vorschlag, dort keine Entsprechung'
+  PRAXIS:
+    - eine Hausarztpraxis aus dem Forschungspraxennetz (Name nur intern bei der Koordination)
+    - Hausarztpraxis
+    - eigener Vorschlag, dort keine Entsprechung. Zweite hausärztliche Sicht, noch zu benennen.
+  PALL:
+    - noch offen
+    - Palliativmedizin
+    - 'Noch zu benennen. Empfehlung: eine externe palliativmedizinische Fachperson gewinnen.'
+  FGDH:
+    - TU Dresden, Forschungsgruppe Digital Health
+    - Medizininformatik, Koordination
+    - Vorprüfung, Versand, Zusammenführen und Kurztermin. Trägt Ergebnisse ein, gibt aber keine fachliche Stimme ab.
+
+# Name je Pfadmodell; steht in der Spalte „Schritt im Pfadmodell“ hinter Schritten, die nicht aus dem Modell der eigenen Phase kommen.
+modelle:
+  lung-cancer-overarching-pathway.bpmn: Gesamtpfad
+  lung-cancer-screening-pathway.bpmn: Früherkennung
+  lung-cancer-initial-entry-pathway.bpmn: Initialer Einstieg
+  lung-cancer-diagnostic-pathway.bpmn: Diagnostik
+  lung-cancer-treatment-planning-pathway.bpmn: Behandlungsplanung
+  lung-cancer-treatment-pathway.bpmn: Behandlung
+  lung-cancer-aftercare-pathway.bpmn: Nachsorge
+  lung-cancer-palliative-care-pathway.bpmn: Palliativversorgung
+
+# Je Phase: `stellen` = Spalten; je Thema `pruefen` = die beiden zuständigen Stellen. Ein Element gehört zum Thema, das es
+# unter `elemente` nennt, sonst zum Thema mit seiner `category`, sonst zum Thema mit `rest: true`. `modell` = eigenes BPMN-Modell.
+phasen:
+  initialentry:
+    blatt: Konv. Einstieg
+    kuerzel: K
+    titel: Konventioneller Einstieg (Verdacht über Hausarztpraxis oder Zufallsbefund)
+    farbe: F59E0B
+    modell: lung-cancer-initial-entry-pathway.bpmn
+    stellen: [AMED, SKC-CIM, SKC-RAD, NCT, MUL-CT]
+    hinweis: 'Vorschlag für den Probelauf: kleinste Phase mit {N} Elementen. Dabei bitte die Minuten notieren.'
+    themen:
+      - name: Anamnese und Erstuntersuchung
+        pruefen: [AMED, SKC-CIM]
+        rest: true
+      - name: Erste Bildgebung
+        pruefen: [SKC-RAD, SKC-CIM]
+        elemente: [chestXRayInitialEntry, ctThoraxInitialEntry, initialChestImagingFinding]
+  screening:
+    blatt: Screening
+    kuerzel: S
+    titel: Krebsfrüherkennung mit Niedrigdosis-CT (Screening)
+    farbe: 10B981
+    modell: lung-cancer-screening-pathway.bpmn
+    stellen: [AMED, PRAXIS, SKC-CIM, SKC-RAD, MUL-CT, NCT]
+    hinweis: '{N} Elemente in {THEMEN} Themen. MUL-CT: „CT und Befundung“ bitte mit der Radiologie ansehen. PRAXIS ist noch
+      zu benennen.'
+    hinweis_kopie:
+      MUL-CT: Die Themen „CT und Befundung“ und „Empfehlung nach der CT“ bitte mit Ihrer Radiologie ansehen.
+    themen:
+      - name: Anspruch und Rauchanamnese
+        pruefen: [AMED, PRAXIS]
+        kategorien: [sozialanamnese]
+        elemente: [symptomAndLungCancerCareStatus, medicalSuitabilityProfile, eligibilityReport, tobaccoCessationOfferScreening,
+          screeningEpisode, ldctReferral]
+      - name: Information und Einwilligung
+        pruefen: [AMED, SKC-CIM]
+        elemente: [patientInformationLeafletProvided, screeningInformationConsultation, screeningInvitation, decisionAidResponse,
+          participationDecision, screeningDataUseConsent, participantExperienceFeedback]
+      - name: Übergabe zwischen Praxis und Radiologie
+        pruefen: [SKC-RAD, AMED]
+        elemente: [resultTransmissionConsentReferrer, lastQualifyingChestCtDate, eligibilityCheckResult, abnormalResultDiscussion,
+          resultCommunicationToPatient, clarificationReferral]
+      - name: CT und Befundung
+        pruefen: [SKC-RAD, MUL-CT]
+        rest: true
+      - name: Empfehlung nach der CT
+        pruefen: [SKC-RAD, MUL-CT]
+        elemente: [recommendedControlInterval, recommendedManagement, noduleMalignancyProbability]
+      - name: Abklärung
+        pruefen: [MUL-CT, NCT]
+        elemente: [screeningCaseConference, workupOutcome, invasiveWorkupProcedure]
+  followup:
+    blatt: Nachsorge
+    kuerzel: N
+    titel: Nachsorge nach kurativer Behandlung
+    farbe: 3B82F6
+    modell: lung-cancer-aftercare-pathway.bpmn
+    stellen: [MUL-CT, NCT, AMED]
+    hinweis: NCT ist hier ein eigener Vorschlag, damit onkologische Elemente eine zweite Fachstimme haben.
+    themen:
+      - name: Termine und Nachsorgeplan
+        pruefen: [MUL-CT, NCT]
+        kategorien: [kontakt-visite]
+        elemente: [followUpInterval, structuredFollowUpPlan, ecogPerformanceStatus]
+      - name: Übergang nach der Nachsorge
+        pruefen: [MUL-CT, AMED]
+        elemente: [survivorshipCarePlan, screeningProgramEnrolment]
+      - name: Befinden und Unterstützung
+        pruefen: [AMED, MUL-CT]
+        kategorien: [mitbetreuung, sozialanamnese]
+        elemente: [distressThermometerScore, rehabilitationMeasure, tobaccoCessationCounselling]
+      - name: Untersuchungen und Bildgebung
+        pruefen: [MUL-CT, NCT]
+        kategorien: [bildgebung, messwert, laborbefund]
+        elemente: [bronchoscopyFollowUp, pulmonaryFunctionTest]
+      - name: Befunde, Rückfall und Vorbehandlung
+        pruefen: [MUL-CT, NCT]
+        kategorien: [befund, diagnose]
+        elemente: [curativeRecurrencePotential, brainMetastasisRiskProfile]
+        rest: true
+  surveillance:
+    blatt: Verlaufskontrolle
+    kuerzel: V
+    titel: Verlaufskontrolle unter und nach Systemtherapie, Stadium IV (Surveillance)
+    farbe: 6366F1
+    stellen: [NCT, MUL-CT]
+    hinweis: Die Zuordnung ist ein eigener Vorschlag; im Pfad-Repository gibt es für diese Phase noch keine Beteiligtenliste.
+    themen:
+      - name: Therapie und Nebenwirkungen
+        pruefen: [NCT, MUL-CT]
+        kategorien: [medikation, befund]
+        elemente: [adverseEventCtcaeGrade, laboratoryPanelSurveillance]
+      - name: Verlauf und Ansprechen
+        pruefen: [NCT, MUL-CT]
+        rest: true
+  palliative:
+    blatt: Palliativ
+    kuerzel: P
+    titel: Palliativversorgung
+    farbe: A855F7
+    modell: lung-cancer-palliative-care-pathway.bpmn
+    stellen: [PALL, NCT, AMED]
+    hinweis: PALL ist noch unbesetzt. Solange diese Stimme fehlt, sammeln wir hier nur Rückmeldungen; alle {N} Elemente
+      bleiben Entwurf.
+    hinweis_kopie:
+      PALL: ''
+      '*': Eine palliativmedizinische Stelle fehlt noch. Bis sie feststeht, sammeln wir hier nur Rückmeldungen.
+    themen:
+      - name: Beschwerden und Befinden
+        pruefen: [PALL, NCT]
+        kategorien: [assessment, befund, medikation, prom]
+      - name: Versorgung und Vorausplanung
+        pruefen: [PALL, AMED]
+        kategorien: [dokument]
+        rest: true
+  primarycare:
+    blatt: Hausarzt
+    kuerzel: H
+    titel: Hausärztliche Versorgung
+    farbe: EF4444
+    stellen: [AMED, PRAXIS, MUL-CT]
+    hinweis: Grundlage ist überwiegend die Erhebung in Hausarztpraxen. Ob sie richtig übernommen ist, klärt die Vorprüfung.
+      PRAXIS ist noch zu benennen.
+    hinweis_kopie:
+      '*': Grundlage ist überwiegend eine Erhebung in Hausarztpraxen.
+    themen:
+      - name: Person, Kontakte und Organisation
+        pruefen: [AMED, PRAXIS]
+        kategorien: [stammdaten, administrativ, kontakt-visite]
+      - name: Hausärztliche Behandlung
+        pruefen: [AMED, PRAXIS]
+        elemente: [reasonForEncounter, historyTakingPrimaryCare, comorbidity, acuteIntercurrentIllness, riskFactorAndAlert,
+          currentMedicationPlan, immunizationStatus, bodyMassIndex, laboratoryResultsReport, mentalHealthStatus, standardizedAssessmentScore,
+          socialSituation, ongoingSupportiveServices, psychoOncologyContact, patientGoalsAndPreferences]
+      - name: Tumorerkrankung und Therapie
+        pruefen: [MUL-CT, PRAXIS]
+        rest: true
+
+# Zeilen, die eine nicht zuständige Stelle zusätzlich sieht, weil die offene Frage sie betrifft
+zusatzfragen:
+  AMED: [abdominalUltrasoundFollowUp]
+  SKC-RAD: [ecogPerformanceStatusInitialEntry, initialEntryOutcome, screeningInvitation]
+
+# Aufwand: Annahmen, keine Messwerte
+minuten:
+  mit_frage: 3
+  ohne_frage: 1.5
+aufwand_hinweis: Annahmen, keine Messwerte. Bitte nach dem Probelauf anpassen.
+
+# Ergänzungen zu „Was wird eingetragen?“ und „Wann und durch wen?“, wo das YAML allein nicht verständlich ist
+eintrag:
+  administrativeGender: 'Auswahl (feste Liste): männlich, weiblich, anderes (divers, unbestimmt), unbekannt'
+  comorbidity: Diagnosen nach ICD-10-GM
+  reasonForEncounter: Symptom oder Anlass, auch als Freitext
+  adverseEventCtcae: Begriff aus CTCAE, zum Beispiel „Pneumonitis“
+  birthYear: Jahr (JJJJ)
+  tumorHistology: 'Tumortyp laut Pathologiebefund als ICD-O-3-Code; alle Tumortypen sind möglich.
+
+    Beispiele im Katalog (nur Codes): 8140/3, 8070/3, 8046/3, 8041/3, 8012/3. Bezeichnungen stehen aus Lizenzgründen nicht
+    hier, siehe klassifikationen.bfarm.de.'
+  tumorLocalisation: 'Lage des Tumors in der Lunge als ICD-O-3-Code, zum Beispiel der betroffene Lappen.
+
+    Im Katalog (nur Codes): C34.0, C34.1, C34.2, C34.3, C34.8, C34.9. Bezeichnungen stehen aus Lizenzgründen nicht hier,
+    siehe klassifikationen.bfarm.de.'
+  molecularResistanceFinding: Gen und Art der Veränderung, zum Beispiel EGFR T790M. Eine Werteliste ist im Katalog noch
+    nicht festgelegt.
+  laboratoryPanelSurveillance: Auswahl; Werteliste im Katalog noch nicht festgelegt. Bitte nennen, was Sie brauchen.
+  immunizationStatus: Auswahl; Werteliste im Katalog noch nicht festgelegt. Bitte nennen, was Sie brauchen.
+  tnmStage: Auswahl; Werteliste im Katalog noch nicht festgelegt. Bitte nennen, was Sie brauchen.
+  patientReportedSymptomWeb: Auswahl; Werteliste im Katalog noch nicht festgelegt. Bitte nennen, was Sie brauchen.
+  molecularRetestingCtdna: Auswahl; Werteliste im Katalog noch nicht festgelegt. Bitte nennen, was Sie brauchen.
+  functionalStatus: Auswahl; Werteliste im Katalog noch nicht festgelegt. Bitte nennen, was Sie brauchen.
+eintrag_bereich:
+  distressThermometerScore: von 0 bis 10
+  dlcoPercentPredicted: üblicher Bereich 0 bis 150
+  fev1PercentPredicted: üblicher Bereich 0 bis 150
+  noduleMalignancyProbability: von 0 bis 100
+eintrag_mit_datum: [baselineLaboratoryPanel, initialEntryOutcome, initialClinicalEvaluation, eligibilityCheckResult, recurrenceOrSecondPrimary,
+  dyingPhaseDiagnosed]
+eintrag_beispiele: [systemicTherapyRegimen, incidentalFinding, baselineLaboratoryPanel]
+eintrag_vorsatz:
+  recistResponse:
+    '260415000': 'CR: '
+    '268910001': 'PR: '
+    '359746009': 'SD: '
+    '271299001': 'PD: '
+    '709137006': 'NE: '
+zeitplan_zeigen: [followUpVisitDate, distressThermometerScore, caregiverBurden, caregiverBurdenScore, phq9DepressionScore,
+  symptomAssessmentInstrument, dyingPhaseDiagnosed, brainMriUnderTherapy]
+
+# Texte. Art der Zeile: title, h (Überschrift), p (Absatz), row (Tabellenzeile), in (Eingabefeld),
+# gesamt (nur Gesamtdatei), kopie (nur Kopien), head (Tabellenkopf), quelle (Name und Adresse)
+zeile2: 'Gesamtdatei. Kräftig blau: diese beiden Stellen sind zuständig. Hellblau: freiwillig. Antworten verschiedener Stellen
+  untereinander in dieselbe Zelle setzen, jeweils mit Kürzel davor.'
+zeile2_kopie: 'Bitte Ihre Spalte und daneben „Antwort oder Anmerkung“ ausfüllen. Gelb: bitte die Frage kurz beantworten.
+  Bei „Ändern“ oder „Nicht nötig“ genügt ein Satz Begründung.'
+phasenfragen:
+  - [Vollständig und schlank, 'Alles Benötigte ist enthalten, nichts ist doppelt oder verzichtbar.']
+  - [Stimmig, 'Zeitpunkte und Zuständigkeiten passen zum Ablauf, und der Gesamtaufwand ist vertretbar.']
+partner_text: Die Zuordnung ist ein Vorschlag. Sie stützt sich auf die Beteiligtenlisten im Pfad-Repository, die dort selbst
+  noch als Platzhalter gekennzeichnet sind. Bitte je Stelle eine zuständige Person intern benennen; in dieser Datei stehen
+  nur Stellen. Weitere Stellen können jederzeit freiwillig mitprüfen.
+start:
+  - title: Abnahme der Datenelemente – Entwurf
+  - gesamt: Gesamtdatei für die Koordination. Die beteiligten Stellen erhalten eine Kopie, die nur ihre eigenen Zeilen zeigt.
+  - p: Ein Datenelement beschreibt eine einzelne Angabe, die entlang des Lungenkrebs-Pfads erfasst wird, zum Beispiel „ECOG-Status“
+      oder „Datum der CT“. Der Katalog enthält {ANZAHL} davon. Sie sind KI-gestützt aus Leitlinien, Verordnungen und Erhebungen
+      entworfen und noch nicht fachlich abgenommen. Bitte lesen Sie sie deshalb kritisch.
+  - in: [Rückmeldung bis, '']
+  - in: ['Ihre Stelle (Kürzel, kein Name)', '']
+  - in: [Benötigte Minuten (bitte notieren), '']
+  - kopie: [Zeitbedarf, 'Grob geschätzt etwa {ZEIT}, gern in Etappen, ein Blatt nach dem anderen.']
+  - h: So geht es
+  - kopie: [1  Blatt öffnen, 'Diese Datei zeigt nur Ihre Zeilen ({STELLE}). Gehen Sie die farbigen Blätter der Reihe nach durch.']
+  - gesamt: [1  Blatt öffnen, 'Wer welche Themen prüft, steht im Blatt „Stellen“. Die Felder der zuständigen Stellen sind
+        kräftig blau.']
+  - row: [2  Je Zeile antworten, 'Bedeutung und Eintragung lesen. Eine gelbe Frage kurz beantworten. Dann in Ihrer Spalte
+        wählen, ob das Element sonst passt. Ihre Antwort auf die Frage ist kein Einwand; wir arbeiten sie ein.']
+  - row: ['    Klammer [ … ]', 'Sie steht unter „Was wird eingetragen?“ und sagt, ob die Angabe vorliegen muss und ob es
+        mehrere Einträge geben kann.']
+  - row: [3  Unten abschließen, Am Ende jedes Blatts zwei Fragen zur ganzen Phase beantworten und Fehlendes ergänzen.]
+  - row: [4  Datei zurückschicken, 'An die Koordination (TU Dresden, Forschungsgruppe Digital Health), am einfachsten als
+        Antwort auf die Begleitmail. Es genügt eine Rückmeldung je Stelle. Bitte ausfüllen, ohne sich vorher mit anderen
+        Stellen abzustimmen.']
+  - h: Woran Sie prüfen
+  - row: ['Nötig?', 'Wird die Angabe in dieser Phase für Entscheidung, Übergabe oder Auswertung gebraucht?']
+  - row: ['Verständlich?', 'Ist die Bedeutung ohne Rückfrage klar?']
+  - row: ['Fachlich richtig?', 'Passt sie zu Leitlinie und Praxis?']
+  - row: ['Passende Werte?', 'Sind die Antwortmöglichkeiten vollständig? Stimmen Einheit und Häufigkeit?']
+  - row: ['Erfassbar?', 'Lässt sie sich mit vertretbarem Aufwand erheben, zum genannten Zeitpunkt und durch die genannte
+        Rolle? Wird sie bei Ihnen nicht erhoben, diese Frage überspringen.']
+  - h: Ihre Antwort
+  - row: [OK, Alle zutreffenden Fragen mit Ja beantwortet.]
+  - row: ['OK, Hinweis', 'Einverstanden, mit einer kleinen Anmerkung. Soll sich Bedeutung oder Auswahl ändern, bitte „Ändern“
+        wählen.']
+  - row: [Ändern, 'Etwas stimmt nicht oder fehlt. Bitte in einem Satz sagen, was.']
+  - row: [Nicht nötig, Das Element kann entfallen. Bitte kurz begründen.]
+  - row: [Nicht mein Gebiet, 'Keine Stimme. Ein leeres Feld heißt: nicht geprüft.']
+  - h: Was danach geschieht
+  - row: [Einig, 'Beide zuständigen Stellen sagen OK, niemand widerspricht, und ihre Antworten auf die Frage passen zusammen.
+        Dann braucht es keinen Termin: Die Koordination trägt „abgenommen“ ein, oder „mit Auflage“, wenn aus den Antworten
+        eine klar benannte Änderung folgt. Wird die Auflage genau so umgesetzt, gilt die Abnahme, und Sie erhalten die geänderte
+        Zeile zur Kenntnis.']
+  - row: [Strittig, 'Einwände und widersprüchliche Antworten kommen in einen Kurztermin je Phase, ebenso ein „nein“ oder
+        „teilweise“ zur ganzen Phase. Bleibt ein begründeter Einwand bestehen, bleibt das Element Entwurf.']
+  - row: [Keine Rückmeldung, 'Schweigen gilt nicht als Zustimmung, anders als bei der Abnahme der Pfadmodelle. Die Koordination
+        erinnert einmal und fragt dann eine andere Stelle mit passender Fachsicht.']
+  - row: [Neue Vorschläge, Wir prüfen sie zuerst auf Dubletten und legen sie in der nächsten Runde vor.]
+  - h: Gut zu wissen
+  - row: [Datenschutz, Keine Namen und keine Patientendaten eintragen. Datenschutzfragen zu einzelnen Elementen klärt das
+        Projekt gesondert.]
+  - row: [Englische Werte, 'Auswahlwerte aus SNOMED CT, ATC, LOINC, RadLex und HL7 stehen aus Lizenzgründen auf Englisch.
+        Passt ein Wert fachlich nicht, bitte „Ändern“ wählen. Codes und technische Zuordnungen prüft die Medizininformatik.']
+  - row: [Technische Namen, Wörter wie „smokingStatus“ sind Kennungen anderer Datenelemente. Sie müssen sie nicht prüfen.]
+  - row: [Schritt im Pfadmodell, 'Name des Schritts im Modell des Patientenpfads (BPMN). Steht am Ende in Klammern Gesamtpfad,
+        Früherkennung, Initialer Einstieg, Diagnostik, Behandlungsplanung, Behandlung, Nachsorge oder Palliativversorgung, gehört
+        der Schritt zu diesem Modell. Andere Klammern gehören zum Namen des Schritts. „kein Schritt hinterlegt“ heißt: Es wurde
+        kein passender Schritt gefunden; Sie müssen nichts tun. Die Zuordnung ist noch nicht klinisch geprüft.']
+  - row: [Stand, 'Katalogstand vom {DATUM} (Commit {COMMIT}). Bitte am Bildschirm ausfüllen und die Antworten aus der Liste
+        wählen.']
+kriterien:
+  - title: Kriterien und Regeln
+  - p: Nur zum Nachlesen. Zum Ausfüllen genügt das Blatt „Start“. Fragen und Regeln sind eine eigene Ableitung aus den genannten
+      Quellen, kein geprüftes Messinstrument. Keine Quelle beschreibt genau diesen Fall (kleine Gruppe, KI-gestützte Datenelemente,
+      Excel-Liste). Adressen der Quellen stehen am Ende.
+  - h: 'Je Datenelement: fachliche Prüfung'
+  - head: [Kriterium, Frage, Wo im Blatt, Herkunft]
+  - row: [Nötig, 'Wird die Angabe in dieser Phase für Entscheidung, Übergabe oder Auswertung gebraucht?', Bedeutung; Wann
+        und durch wen, 'Register-Memorandum 2019 (Stausberg et al. 2020), S. e46; Regelwerk onkologischer Basisdatensatz
+        (ADT/DKR, 2026), Abschnitte 3.1 bis 3.5; DSGVO Art. 5 Abs. 1 Buchst. c (Datenminimierung)']
+  - row: [Verständlich, 'Ist die Bedeutung ohne Rückfrage klar?', Datenelement; Bedeutung, 'ISO/IEC 11179-4:2004, Abschnitt
+        4 (Leseprobe); COSMIN-Handbuch 1.0 (2018), S. 7 (dort urteilt vor allem die Zielgruppe; Übertragung auf Fachleute:
+        eigene Ableitung)']
+  - row: [Fachlich richtig, 'Passt sie zu Leitlinie und Praxis?', Bedeutung; Quelle, 'Regelwerk onkologischer Basisdatensatz
+        (ADT/DKR, 2026), Abschnitte 3.1 bis 3.5; openEHR Archetype Review Checklist (2017)']
+  - row: [Passende Werte, 'Sind die Antwortmöglichkeiten vollständig? Stimmen Einheit und Häufigkeit?', 'Was wird eingetragen?',
+      'openEHR Archetype Review Checklist (2017); COSMIN-Handbuch Inhaltsvalidität 1.0 (2018), S. 7']
+  - row: [Erfassbar, 'Mit vertretbarem Aufwand, zum genannten Zeitpunkt und durch die genannte Rolle?', Wann und durch wen,
+      'Register-Memorandum 2019 (Stausberg et al. 2020), S. e46; Regelwerk onkologischer Basisdatensatz (ADT/DKR, 2026),
+        Abschnitte 3.1 bis 3.5; MII-Kerndatensatz, Entwurf vom 10.03.2017, S. 3']
+  - h: 'Je Phase: einmal am Ende des Blatts'
+  - head: [Kriterium, Aussage, Wo im Blatt, Herkunft]
+  - row: [Vollständig und schlank, 'Alles Benötigte ist enthalten, nichts ist doppelt oder verzichtbar.', Zeile X; leere
+        Zeilen „neu“, 'COSMIN-Handbuch Inhaltsvalidität 1.0 (2018), S. 7; openEHR Archetype Review Checklist (2017); Register-Memorandum
+        2019 (Stausberg et al. 2020), S. e46']
+  - row: [Stimmig, 'Zeitpunkte und Zuständigkeiten passen, der Gesamtaufwand ist vertretbar.', Zeile Y, 'AHRQ-Leitfaden
+        für Register (2020), Kapitel 5; sonst eigene Ableitung']
+  - h: 'Vorab, nicht durch die Fachseite: maschinell und KI-gestützt geprüft, verantwortet von der Medizininformatik'
+  - head: [Kriterium, Was geprüft wird, Womit, Herkunft]
+  - row: [Form, 'Pflichtfelder, Kennungen, Dubletten', Prüfskripte des Katalogs, 'FAIR-Prinzipien F1 und R1.3; ISO 13972:2022
+        (nur Gliederung gelesen)']
+  - row: [Codes und Zuordnungen, 'Codes gültig, eine Bedeutung je Code, Zuordnung zu Standards', MII TermServ und tx.fhir.de,
+      FAIR-Prinzip I2; openEHR führt Inhalt und Terminologie ebenfalls mit getrenntem Status]
+  - row: [Quellen, 'Leitlinie, Fundstelle und Empfehlungsgrad stimmen', KI-gestützter Abgleich mit der Quelle, 'FAIR-Prinzip
+        R1.2; ISO 13972:2022 (nur Gliederung gelesen)']
+  - row: [Rechte und Datenschutz, 'Lizenzen fremder Inhalte, keine personenbezogenen Daten', 'Skript und KI-gestützte Vorprüfung;
+        Entscheidung durch die Projektleitung, Rechtsfragen durch die Rechtsabteilung', FAIR-Prinzip R1.1; NIH-Kriterien
+        für Common Data Elements (2024)]
+  - h: Regeln der Abnahme
+  - head: [Regel, Inhalt, Warum, Vorbild]
+  - row: [Zwei Stimmen, 'Die beiden zuständigen Stellen (kräftig blau) sagen ausdrücklich OK, niemand widerspricht, ihre
+        Antworten auf die Frage passen zusammen. Freiwillige Stimmen ersetzen sie nicht, ein freiwilliger Einwand zählt
+        aber.', Zu zweit wird weniger übersehen. Prozentwerte sagen bei so wenigen Stimmen nichts aus., 'Gartlehner et al.
+        2020 (Literatursichtung, übertragen); Zahl Zwei: eigene Festlegung']
+  - row: [Menschen entscheiden, 'Die zuständigen Stellen entscheiden, die Koordination trägt das Ergebnis in jeder Zeile
+        ein. Der automatische Stand ist nur eine Zählhilfe. Im Kurztermin wird niemand überstimmt: Bleibt ein begründeter
+        Einwand, bleibt das Element Entwurf.', Kein Programm und keine KI nimmt ab., 'Abnahmeverfahren des Pfad-Projekts;
+        MII-KDS-Governance 4.0 (2026), Abschnitte 3.5.4 und 3.5.5 (keine Ablehnung)']
+  - row: [Schweigen zählt nicht, Ein leeres Feld heißt „nicht geprüft“. Nach einer Erinnerung fragt die Koordination eine
+        andere Stelle., 'Im Pfad-Projekt genügte eine Einspruchsfrist, weil die Modelle vorher gemeinsam gesichtet wurden.
+        Das steht hier aus. Zudem sind die Entwürfe KI-gestützt: In einer kleinen Simulation mit KI-Antworten an Patient:innen
+        korrigierten je eingebautem Fehler 13 bis 15 von 20 Hausärzt:innen diesen nicht ausreichend (übertragen).', Biro
+        et al. 2025; AWMF-Hilfe zur Verabschiedung 2026 (aktive Zustimmung)]
+  - row: ['Erst allein, dann gemeinsam', 'Jede Stelle füllt ihre eigene Kopie aus. Besprochen wird nur, was strittig ist.',
+      Verringert Gruppendruck und kürzt den Termin., 'Hanea et al. 2021; AWMF-Hilfe Konsensfindungstechniken 2026 (Vorabstimmung);
+        GECCO-Datensatz 2020 (Tabelle an Fachleute, danach Redaktionsteam)']
+  - row: [Jeder Hinweis wird beantwortet, 'Einwände brauchen einen Satz Begründung. Einwände und Hinweise bekommen eine
+        kurze Antwort in der Zeile. Würde ein Hinweis Bedeutung oder Werte ändern, gilt er als „Ändern“.', Macht Entscheidungen
+        nachvollziehbar., 'MII-KDS-Governance 4.0 (2026), Abschnitte 3.5.4 und 3.5.5; ISO/IEC-Direktiven Teil 1 (2026)']
+  - row: [Zwei Wochen Frist, 'Mindestens zwei Wochen, einmal erinnern.', Bei openEHR typisch und dieselbe Mindestfrist wie
+        im Pfad-Projekt. Förmliche Verfahren setzen meist vier bis sechs Wochen an., 'openEHR Peer Review; Abnahmetest-Checkliste
+        des Pfad-Projekts v0.4.0, § 3a']
+  - row: [Fester Stand, 'Die Abnahme gilt für genau diese Fassung (Commit {COMMIT}). Wird eine Auflage genau wie notiert
+        umgesetzt, gilt die Abnahme; die beiden zuständigen Stellen erhalten die Zeile zur Kenntnis. Ändert sich darüber
+        hinaus etwas, wonach die fünf Fragen fragen, stimmen die beiden zuständigen Stellen für diese Zeile neu ab. Tippfehler,
+        Fundstellen und technische Zuordnungen werden nur im Änderungsprotokoll vermerkt.', 'Verhindert, dass eine Abnahme
+        still auf neue Inhalte übergeht.', 'Abstimmungsregeln HL7 Deutschland (2022), S. 4 und 5; zibs-Vereinbarung 1.3
+        (keine offene Runde bei rein Formalem)']
+  - row: [Wirkung im Katalog (Vorschlag), 'Abgenommen: ApprovedForTesting. Mit Auflage: CommitteeDraft, bis die Auflage
+        erledigt und in der Zeile vermerkt ist. Nicht abgenommen: bleibt AuthorDraft, mit Vermerk „überarbeiten“ oder „entfällt“.
+        Den Status setzt ein Mensch, je Element einzeln.', Bitte durch die Projektleitung bestätigen. Für den Einsatz in
+        der Versorgung reicht die Abnahme nicht; dafür braucht es eine Erprobung., 'CONTRIBUTING.md und docs/methodology.md,
+        Abschnitt 7; Abstimmungsregeln HL7 Deutschland (erst Standard zur Probe, dann normativ)']
+  - row: [Neue Elemente, Vorschläge prüft die Medizininformatik zuerst auf Dubletten. Sie gehen in die nächste Runde., Neue
+        Kandidaten dürfen nicht ungeprüft in den Katalog., CONTRIBUTING.md]
+  - h: Bewusst weggelassen
+  - head: [Methode, Was sie leistet, Warum hier nicht, Quelle]
+  - row: [Delphi in mehreren Runden, 'Viele Fachleute priorisieren, was in einen Datensatz gehört.', 'Klärt Wichtigkeit,
+        nicht ob eine Definition stimmt. Für wenige Stellen zu aufwendig.', COMET-Handbuch 1.0 (2017); Stone et al. 2018
+        (Datensatz für Lungenkrebs-Tumorkonferenzen)]
+  - row: ['Punktwerte (CVI, RAND/UCLA)', 'Fachleute bewerten auf einer Skala, dann wird gerechnet.', 'Bei zwei bis fünf
+        Personen heißt das praktisch: Alle müssen zustimmen. RAND/UCLA braucht mindestens sieben.', Yusoff 2019; RAND/UCLA-Handbuch
+        2001]
+  - row: [Stichprobe, Nur ein Teil wird geprüft., Bei strenger Fehlergrenze (5 %) wären in einer Phase mit 34 Elementen
+        28 zu prüfen; das spart wenig. Ein richtiges Element sagt außerdem wenig über das nächste., 'ISO 2859-2:2020 (Leseprobe)']
+  - row: [Förmliche Kommentierung, Öffentliche Runde mit Fristen von vier bis sechs Wochen., 'Sinnvoll erst, wenn der Katalog
+        über das Projekt hinaus genutzt werden soll.', 'MII-KDS-Governance 4.0 (2026), Abschnitte 3.5.4 und 3.5.5; Abstimmungsregeln
+        HL7 Deutschland (2022)']
+  - h: Quellen (geprüft am 25.12.2026)
+  - head: [Quelle, Adresse]
+  - quelle: ['AHRQ-Leitfaden, Kapitel 5', 'https://www.om1.com/resources/ebooks/registries-user-guide/chapter-5-data-elements-for-registries/']
+  - quelle: ['Pfad-Projekt, Abnahmetest-Checkliste v0.4.0', 'https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/blob/v0.7.0-rc.3/docs/governance/abnahme-checkliste-bpmn-patientenpfad.md']
+  - quelle: [DSGVO, 'https://eur-lex.europa.eu/eli/reg/2016/679/oj']
+  - quelle: ['AWMF, Konsensfindungstechniken', 'https://www.awmf.org/fileadmin/user_upload/dateien/downloads_regelwerk/Formale_Konsensfindungstechniken.pdf']
+  - quelle: ['AWMF, Verabschiedungsverfahren', 'https://www.awmf.org/fileadmin/user_upload/dateien/downloads_regelwerk/Hilfe_zum_Verabschiedungsverfahren.pdf']
+  - quelle: [Biro et al. 2025, 'https://doi.org/10.1038/s41746-025-01586-2']
+  - quelle: [COMET-Handbuch, 'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5499094/fullTextXML']
+  - quelle: [COSMIN-Handbuch, 'https://cosmin.nl/wp-content/uploads/COSMIN-methodology-for-content-validity-user-manual-v1.pdf']
+  - quelle: [FAIR-Prinzipien, 'https://www.gofair.foundation/fair-principles/']
+  - quelle: [Gartlehner et al. 2020, 'https://cris.maastrichtuniversity.nl/en/publications/single-reviewer-abstract-screening-missed-13-percent-of-relevant-/']
+  - quelle: [GECCO-Datensatz (Sass et al. 2020), 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7751265/']
+  - quelle: [Hanea et al. 2021, 'https://doi.org/10.1111/risa.13718']
+  - quelle: ['HL7 Deutschland, Abstimmungsregeln', 'https://hl7.de/wp-content/uploads/Abstimmungsregeln-20221213.pdf']
+  - quelle: ['ISO 13972:2022, Inhaltsverzeichnis', 'https://www.din.de/de/wdc-beuth:din21:353054818/toc-3344921/download']
+  - quelle: ['ISO 2859-2:2020, Leseprobe', 'https://cdn.standards.iteh.ai/samples/64505/7e3851255c4a4819ac17cf94aecccd9e/SIST-ISO-2859-2-2020.pdf']
+  - quelle: ['ISO/IEC 11179-4:2004, Leseprobe', 'https://cdn.standards.iteh.ai/samples/35346/e1828b73c98b4fbca61fe950da0b7748/ISO-IEC-11179-4-2004.pdf']
+  - quelle: [ISO/IEC-Direktiven Teil 1, 'https://www.cta.tech/media/r0pm0xzt/iso-iec-directives-part-1.pdf']
+  - quelle: [MII-KDS-Governance 4.0, 'https://www.medizininformatik-initiative.de/sites/default/files/2026-07/KDS-Governance-v4.pdf']
+  - quelle: ['MII-Kerndatensatz, Entwurf 2017', 'https://www.medizininformatik-initiative.de/sites/default/files/inline-files/MII_04_Kerndatensatz_1-0.pdf']
+  - quelle: [NIH Common Data Elements, 'https://nlm.nih.gov/oet/ed/cde/cde-r_2024-508.pdf']
+  - quelle: ['Onkologischer Basisdatensatz, Regelwerk', 'https://www.basisdatensatz.de/download/AG-Daten_Regelwerk-Aktualisierung_Beschlossen%20am%2015.04.2026.pdf']
+  - quelle: ['openEHR, Peer Review', 'https://openehr.atlassian.net/wiki/spaces/resources/pages/91144911/Peer+review+of+clinical+information+models+a+Web+2.0+crowdsourced+approach']
+  - quelle: ['openEHR, Review Checklist', 'https://openehr.atlassian.net/wiki/spaces/healthmod/pages/2949177/Archetype+Review+Checklist']
+  - quelle: [RAND/UCLA-Handbuch, 'https://www.rand.org/content/dam/rand/pubs/monograph_reports/2011/MR1269.pdf']
+  - quelle: [Register-Memorandum, 'https://www.uni-marburg.de/de/fb20/fachbereich/gremien/ethik/studien-nach-berufsordnung/stausberg-maier-et-al-2020-memorandum-register-fuer-die-versorgungsforschung.pdf/@@download/file/Stausberg,%20Maier%20et%20al%202020%20-%20Memorandum%20Register%20f%C3%BCr%20die%20Versorgungsforschung.pdf']
+  - quelle: [Stone et al. 2018, 'https://opus.lib.uts.edu.au/handle/10453/129042']
+  - quelle: [Yusoff 2019, 'https://eduimed.usm.my/EIMJ20191102/EIMJ20191102_06.pdf']
+  - quelle: [zibs-Vereinbarung 1.3, 'https://www.nictiz.nl/document/20241116-beheerafspraken-zibs-v13-defpdf']
+rechte: 'Diese Datei enthält unveränderte Einträge aus fremden Terminologien. Es gelten deren Bedingungen, nicht die Lizenz
+  des Katalogs. Vollständige Angaben: NOTICE.md im Repository des Katalogs.'
+rechte_weitere:
+  - [ATC, '© WHO Collaborating Centre for Drug Statistics Methodology, Oslo, Norway. ATC/DDD Index, https://atcddd.fhi.no/atc_ddd_index/.
+      Keine Vervielfältigung und Verbreitung zu kommerziellen Zwecken.']
+  - [RadLex, '© The Radiological Society of North America (RSNA). Genutzt nach der RadLex License, Version 2.1 (https://www.rsna.org/uploadedFiles/RSNA/Content/Informatics/RadLex_License_Agreement_and_Terms_of_Use_V2_Final.pdf).
+      Copyright 2014 – The Radiological Society of North America (RSNA), all rights reserved. Licensed under RadLex License
+      Version 2.1. You may obtain a copy of the license at: http://www.rsna.org/radlexdownloads/. Code und Name dürfen nicht
+      geändert werden. Dieser Katalog ist nicht RadLex und wird von der RSNA weder unterstützt noch empfohlen. Kopie der
+      Lizenz: https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway-data-elements/blob/{COMMIT}/docs/screening/RadLex-License-2.1.pdf']
+  - [HL7, HL7® und FHIR® sind eingetragene Marken von Health Level Seven International. Einzelne Codes stammen aus der FHIR-Spezifikation
+      (CC0).]

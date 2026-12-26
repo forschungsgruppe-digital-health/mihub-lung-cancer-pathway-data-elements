@@ -2132,6 +2132,36 @@ Hauptsitzung aus. Zum Eintrag 25619458 (DOI 10.5281/zenodo.25619458) kamen unter
 des Tags `v0.3.0-rc.1`. Vor dem Veröffentlichen mit dem öffentlichen Stand verglichen: keine andere Angabe geändert. Danach ohne
 Anmeldung über die Zenodo-API bestätigt; Archivdatei und DOI unverändert. Die Checkliste in `docs/releases/v0.3.0-rc.1.md` ist nachgezogen.
 
+## 38 Abnahmeverfahren vorgeschlagen: Beschreibung, Excel-Mappe, Skripte (2026-12-25)
+
+Auftrag der Maintainer:in vom 2026-12-25: ein einfaches, wenig förmliches Abnahmeverfahren vorschlagen und Methoden sowie Kriterien recherchieren; nach Vorlage
+des Entwurfs die Freigabe „Ja, einreichen“ für einen Pull Request gegen `dev`. **Kein Datenelement und kein Status wurde geändert.**
+
+| Datei | Inhalt |
+| --- | --- |
+| `docs/acceptance-procedure.md` | Ablauf, Kriterien, Regeln, Stellen, Methodenvergleich, Befehle; als Vorschlag gekennzeichnet |
+| `templates/datenelement-abnahme.xlsx` | Gesamtdatei mit 175 Elementen in sechs Phasenblättern; Katalogstand `fd5fd9f` |
+| `templates/acceptance/config.yaml`, `questions.yaml` | Stellen, Themen, Namen der Pfadmodelle, Texte; Fragen zu 137 Elementen, abgeleitet aus offenen Punkten (`issues`) |
+| `scripts/build-acceptance-workbook.py`, `merge-acceptance-workbooks.py`, `_acceptance.py` | Mappe und Kopien erzeugen, Rückmeldungen zusammenführen |
+| `README.md`, `templates/README.md`, `requirements.txt`, `.gitattributes` | Verweise und Kommentare nachgezogen |
+
+**Auf Nachfrage der Maintainer:in ergänzt:** Spalte „Schritt im Pfadmodell“ aus `care_process.pathway_refs`.
+
+**An die Pfadschritte aus §39 angepasst** (Freigabe „Ja, anpassen“, 2026-12-25): `dev` übernommen, §38 vor §39 eingeordnet und die Mappe mit dem Katalogstand
+`fd5fd9f` neu erzeugt. 165 von 175 Elementen zeigen jetzt einen Schritt, vorher 56. Bei den übrigen zehn steht „kein Schritt hinterlegt“ statt „noch nicht
+zugeordnet“, weil sie geprüft sind und kein Schritt passt. Schritte aus anderen Modellen tragen deren deutschen Namen in Klammern; ohne diese Änderung
+hätte bei 65 Elementen ein Dateiname in der Mappe gestanden. Eine Gegenprüfung durch zwei KI-Agenten fand keinen Fehler in den Schritten, aber vier
+kleinere Punkte: Erklärung im Blatt „Start“, knappe Zeilenhöhen, das Fachwort „Lane“ in der Anzeige und ein ersatzlos gestrichener Punkt in §39.6;
+alle behoben.
+
+**Geprüft:** alle 175 Elemente genau einmal enthalten, Bezeichnung und Definition wortgleich mit dem YAML; Durchlauf mit sieben ausgefüllten Kopien; Abbruch ohne
+Schreiben bei falscher, doppelter, unlesbarer oder schon verwendeter Datei; unabhängige Gegenprüfung durch drei KI-Agenten mit 26 Befunden (zwei schwer: Rückmeldungen
+konnten beim Zusammenführen still verloren gehen oder unter einer geänderten Frage landen), alle behoben bis auf den Eintrag in `AI_USAGE.md`; Nachprüfung durch zwei weitere Agenten mit acht kleineren Befunden, ebenfalls behoben; keine Personennamen, E-Mail-Adressen oder lokalen Pfade in den Dateien. Mit LibreOffice geprüft,
+nicht mit Microsoft Excel.
+
+**Offen:** Zuordnung der Stellen, Fristen, Wirkung auf den Status, Benennung von PRAXIS und PALL, Probelauf, klinische Prüfung der Pfadschritte, Eintrag in `AI_USAGE.md`
+(nur nach Zustimmung der Maintainer:in).
+
 ## 39 Schritte der Pfadmodelle bei 109 Datenelementen eingetragen (2026-12-25)
 
 Auftrag der Maintainer:in vom 2026-12-25: den 119 Datenelementen ohne `care_process.pathway_refs` die passenden Schritte der BPMN-Modelle
@@ -2361,4 +2391,4 @@ bei elf Elementen und der Zusatz „(nach den Untersuchungen)“ beim Lungentumo
   - Palliativversorgung: Das Feststellen der Sterbephase liegt nur auf dem Weg mit hoher Komplexität.
   - Ein Schritt für die Aufnahme von Patient:innen mit Stammdaten fehlt in allen Modellen.
 - **Bei neuen Fassungen der Pfadmodelle** die IDs erneut abgleichen; eine automatische Prüfung gibt es nicht.
-- **Abnahmemappe** (§38): Nach dem Zusammenführen beider Pull Requests neu erzeugen, damit die Spalte „Schritt im Pfadmodell“ stimmt.
+- ~~**Abnahmemappe** (§38): Nach dem Zusammenführen beider Pull Requests neu erzeugen, damit die Spalte „Schritt im Pfadmodell“ stimmt.~~ erledigt 2026-12-25, siehe §38
