@@ -2382,7 +2382,8 @@ bei elf Elementen und der Zusatz „(nach den Untersuchungen)“ beim Lungentumo
 ### 39.6 Offen
 
 - **Klinische Prüfung** der Zuordnung, vor allem der 19 groben.
-- **Auffälligkeiten in den Pfadmodellen** (nicht hier geändert, dem Pfad-Repository noch nicht gemeldet):
+- **Auffälligkeiten in den Pfadmodellen** (nicht hier geändert, dem Pfad-Repository gemeldet am 2026-12-26 als
+  [Issue 177](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/issues/177)):
   - Nachsorge: Bei „Weiterbehandlung (Rezidiv, Neubildung) notwendig?“ wirken die Ausgänge „Ja“ und „Nein“ vertauscht. „Rezidiv oder
     Neubildung vorhanden?“ wird nur bei unauffälliger Bildgebung erreicht, „Komplikation oder Toxizität vorhanden?“ nur nach angeforderter
     Diagnostik, „Abschluss der Nachsorge dokumentieren“ nur bei einem Rezidiv oder einer Neubildung.
@@ -2390,5 +2391,7 @@ bei elf Elementen und der Zusatz „(nach den Untersuchungen)“ beim Lungentumo
     Systemtherapie fehlt. Nach der letzten Therapiephase führt der Weg nur in die Nachsorge, die Stadium IV unter Systemtherapie ausschließt.
   - Palliativversorgung: Das Feststellen der Sterbephase liegt nur auf dem Weg mit hoher Komplexität.
   - Ein Schritt für die Aufnahme von Patient:innen mit Stammdaten fehlt in allen Modellen.
+  - Nicht in Issue 177 enthalten: „Abschluss der Nachsorge dokumentieren“ (noch nicht gemeldet) und der Weg nach der letzten
+    Therapiephase (steht schon in [Issue 137](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway/issues/137), Punkt 2).
 - **Bei neuen Fassungen der Pfadmodelle** die IDs erneut abgleichen; eine automatische Prüfung gibt es nicht.
 - ~~**Abnahmemappe** (§38): Nach dem Zusammenführen beider Pull Requests neu erzeugen, damit die Spalte „Schritt im Pfadmodell“ stimmt.~~ erledigt 2026-12-25, siehe §38
