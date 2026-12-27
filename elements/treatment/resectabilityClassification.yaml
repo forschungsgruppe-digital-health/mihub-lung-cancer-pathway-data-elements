@@ -1,0 +1,212 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.resectabilityClassification.v0.1
+uuid: 679394f9-1a05-42b2-8be6-ac7317fa3b95
+schema_version: '2.1'
+name: resectabilityClassification
+label_de: Einstufung der Resektabilität im ersten Tumorboard
+definition_de: 'Festlegung des ersten Tumorboards vor Beginn der Behandlung, ob sich ein nicht-kleinzelliges
+  Lungenkarzinom (NSCLC) im Stadium II oder III operativ entfernen lässt. Mögliche Ergebnisse: primär
+  resektabel, nur mit Entfernung eines ganzen Lungenflügels (Pneumonektomie), nicht vollständig entfernbar
+  (keine R0-Resektion erreichbar) oder noch unsicher.'
+phase: treatment
+tumor_entity:
+- NSCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Die Ergebnisse primär resektabel, Pneumonektomie notwendig und keine R0-Resektion erreichbar
+    stammen aus Empf. 8.30, „unsicher“ aus Empf. 8.28 (dort nur für das Stadium IIIA und IIIB). Codes:
+    primär resektabel = 11511000224100; keine R0-Resektion erreichbar = 711361003 (Näherung: Der Begriff
+    sagt nichts darüber, ob eine vollständige Entfernung möglich ist); unsicher = 64957009. Für „Pneumonektomie
+    notwendig“ fand sich in SNOMED CT, LOINC und NCI Thesaurus kein Code; der Wert wird als Text eingetragen.
+    SNOMED CT 49795001 „Total pneumonectomy“ bezeichnet die Operation, nicht die Einstufung. Weitere Teilangabe:
+    Datum der Einstufung.'
+  codings:
+  - system: snomed-ct
+    code: '11511000224100'
+    display: Tumor surgically resectable
+    role: value
+  - system: snomed-ct
+    code: '711361003'
+    display: Tumor surgically unresectable
+    role: value
+  - system: snomed-ct
+    code: '64957009'
+    display: Uncertain
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.supportingInfo
+  notes: MII KDS Onkologie 2026.0.3. Kein eigenes Feld für die Resektabilität; supportingInfo kann auf
+    die Einstufung als Observation verweisen. Auch der onkologische Basisdatensatz (oBDS 3.1.0) hat kein
+    Feld dafür; der Residualstatus dort beschreibt den Tumorrest nach der Behandlung.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.effectiveDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil. „Pneumonektomie notwendig“ als Text in valueCodeableConcept.text.
+instruction_de: 'Im ersten Tumorboard nach der Ausbreitungsdiagnostik genau einen Wert festlegen und mit
+  Datum eintragen. Computertomographie (CT), Positronen-Emissions-Tomographie mit CT (PET/CT) und die
+  Untersuchung der Lymphknoten sollen dabei höchstens vier Wochen alt sein (Empf. 8.29). Bei „unsicher“
+  nach der weiteren Diagnostik neu einstufen und einen neuen Eintrag anlegen. Fälle an der Grenze zur
+  Resektabilität gelten im Alltag als primär nicht resektabel; eine neoadjuvante Therapie mit neuer Beurteilung
+  der Resektabilität gehört dann in eine klinische Studie (S. 243). Verbindlichkeit: Leitlinie (Empf.
+  8.30, soll: Die Festlegung ist zu dokumentieren).'
+constraints_de: 'Nur die Einstufung des ersten Tumorboards beim NSCLC im Stadium II und III. Die drei
+  Teile der Operabilität und jede Neubewertung nach neoadjuvanter Therapie stehen in operabilityAssessment.
+  Der technische Teil dort muss passen (Regel des Projekts): Zu „primär resektabel“ und „Pneumonektomie
+  notwendig“ gehört operabel, zu „keine R0-Resektion erreichbar“ nicht operabel, zu „unsicher“ unsicher.
+  Die Befunde, auf denen die Einstufung beruht, haben eigene Elemente, zum Beispiel regionalLymphNodeInvolvementPattern
+  und clinicalTnmClassification. Ob nach der Operation Tumor zurückblieb (R0, R1, R2), steht in residualTumorClassification.
+  Der Beschluss im Wortlaut, auch mit Aussagen zur Resektabilität, steht in tumorBoardDecision.'
+care_process:
+  trigger: Das erste Tumorboard berät über ein NSCLC im klinischen Stadium II oder III.
+  frequency:
+    patterns:
+    - per-event
+    notes: Einmal im ersten Tumorboard; bei „unsicher“ erneut nach der weiteren Diagnostik.
+  responsible_roles:
+  - tumor-board
+  - thoracic-surgeon
+  role_notes: Das Tumorboard entscheidet (Empf. 8.30). Onkopedia nennt dabei die aktive Beteiligung der
+    Thoraxchirurgie (Kap. 6.1.4.1.2).
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.30: Das erste Tumorboard soll entscheiden und dokumentieren, ob der
+      Tumor primär resektabel ist, eine Pneumonektomie erfordert oder keine R0-Resektion zulässt (starker
+      Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 234
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.28: Ist die Resektabilität im Stadium IIIA/IIIB unsicher, sollte die
+      Behandlung erst nach weiterer Diagnostik und Beratung im Tumorboard empfohlen werden (starker Konsens,
+      neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 233
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.29: Grundlage für die onkologische Resektabilität sollen Kontrastmittel-CT,
+      FDG-PET/CT und eine systematische Untersuchung der Lymphknoten mit Gewebe oder Zellen sein, höchstens
+      4 Wochen alt (starker Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 234
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrundtext: Einheitliche objektive Kriterien fehlen; als resektabel gilt
+      ein Tumor nur, wenn sich alle Voraussetzungen sehr wahrscheinlich erfüllen lassen'
+    accessed: '2026-12-26'
+    locator: S. 237
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrundtext: Ein Tumor, der nur wegen Größe oder Satellitenherd T4 ist,
+      gilt ohne Lymphknotenbefall meist als resektabel, außer bei nötiger Pneumonektomie; T4 mit N2 primär
+      nicht'
+    accessed: '2026-12-26'
+    locator: S. 240
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrundtext: Einwachsender oder großknotiger N2-Befall gilt primär als nicht
+      resektabel, anderer N2b-Befall nur in ausgewählten Einzelfällen als resektabel'
+    accessed: '2026-12-26'
+    locator: S. 242
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrundtext: Grenzfälle gelten im Alltag als primär nicht resektabel; neoadjuvante
+      Therapie mit neuer Beurteilung gehört in klinische Studien'
+    accessed: '2026-12-26'
+    locator: S. 243
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.4.1.2: Im Stadium III zählt, wie wahrscheinlich eine vollständige Entfernung (R0)
+      ist; bei hohem Risiko für R1 oder R2 soll die definitive Radiochemotherapie gewählt werden'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 27
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Resektabilität
+  - Pneumonektomie
+  - R0-Resektion
+  - Tumorboard
+  - Stadium III
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat resectabilityClassification), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kardinalität auf 0..* gesetzt (neue Einstufung nach „unsicher“), Datum als Teilangabe, Empf.
+        8.29 und die Hintergrundtexte S. 237 bis 243 ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: „Pneumonektomie notwendig“ ist in Empf. 8.30 ein eigenes Ergebnis. Abb. 14 und 15 (S. 284 und
+    285) führen die primäre Pneumonektomie dagegen unter unsicherer Resektabilität, und nach der Regel
+    des Projekts gilt sie als technisch operabel. Was soll gelten?
+- id: I2
+  type: clinical
+  status: open
+  text: Einheitliche, objektive Kriterien für die Resektabilität fehlen (S. 237); S. 126 nennt nur einzelne
+    Zeichen im CT. Soll der Katalog die Gründe für die Einstufung miterfassen, zum Beispiel die Risikomerkmale
+    aus Empf. 8.30?
+- id: I3
+  type: terminology
+  status: open
+  text: Für „Pneumonektomie notwendig“ fehlt ein Code, und SNOMED CT 711361003 „Tumor surgically unresectable“
+    trifft „keine R0-Resektion erreichbar“ nur ungefähr. Sollen genauere Codes beantragt werden?
+- id: I4
+  type: modelling
+  status: open
+  text: Nach S. 237 umfasst die Resektabilität auch die funktionelle und die onkologische Operabilität.
+    Die Regel des Projekts verknüpft die Einstufung nur mit dem technischen Teil in operabilityAssessment.
+    Soll das so bleiben, und soll der technische Teil dann aus der Einstufung abgeleitet werden, statt
+    ihn doppelt einzutragen?
+- id: I5
+  type: source
+  status: open
+  text: Das Pfadmodell der Behandlungsplanung nennt beim Tumorboard weder Empf. 8.26 noch 8.30, sondern
+    Seiten des 2026 ausgesetzten Kap. 6.7. Soll das dort gemeldet werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.regionalLymphNodeInvolvementPattern.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.clinicalTnmClassification.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.stageIIIAN2Subgroup.v0.1

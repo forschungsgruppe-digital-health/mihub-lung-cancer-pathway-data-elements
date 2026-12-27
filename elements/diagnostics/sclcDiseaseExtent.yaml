@@ -1,0 +1,208 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.sclcDiseaseExtent.v0.1
+uuid: 6fff2a53-3d09-4916-81b4-81fcc06542d6
+schema_version: '2.1'
+name: sclcDiseaseExtent
+label_de: Ausbreitung des SCLC (Very Limited, Limited, Extensive Disease)
+definition_de: 'Einteilung eines kleinzelligen Lungenkarzinoms (SCLC) in Very Limited, Limited oder Extensive
+  Disease. Sie richtet sich danach, ob der Tumor auf eine Brustkorbhälfte begrenzt ist und bestrahlt werden
+  kann. Very Limited heißt: Der Tumor ist auf die Lunge begrenzt, und die Lymphknoten im Mediastinum sind
+  frei.'
+phase: diagnostics
+tumor_entity:
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Elementcode aus dem NCI Thesaurus (NCIt) bezeichnet die Einteilung der Veterans Administration
+    Lung Study Group; er steht auch in der MII-Werteliste mii-vs-onko-weitere-klassifikationen. Limited
+    Disease = C28065, Extensive Disease = C28064. Beide Codes gelten für alle Krebsarten und sind Näherungen.
+    Der MII TermServ kennt sie (NCIt 26.0.5), tx.fhir.de und tx.fhir.org führen sie nicht. Für Very Limited
+    Disease gibt es in SNOMED CT, LOINC und NCIt keinen passenden Code; diese Gruppe steht als Text. Nicht
+    übernommen, weil sie die Krankheit bezeichnen: NCIt C7853 „Limited Stage Lung Small Cell Carcinoma“,
+    C9049 (Extensive Stage Lung Small Cell Carcinoma) und SNOMED CT 683991000119103 (Extensive stage primary
+    small cell carcinoma of lung).'
+  codings:
+  - system: ncit
+    code: C141685
+    display: Veterans Administration Lung Study Group Clinical Classification
+    role: concept
+  - system: ncit
+    code: C28065
+    display: Limited Stage
+    role: value
+  - system: ncit
+    code: C28064
+    display: Extensive Stage
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose
+  path: 'Menge_Weitere_Klassifikation/Weitere_Klassifikation: Datum, Name, Stadium'
+  notes: oBDS 3.1.0; Felder 9.1 bis 9.3 der Feldbeschreibung von 2021. Name der Einteilung und Gruppe
+    sind Freitext; ein eigenes Feld gibt es nicht. OP, Pathologie und Verlauf haben dieselben Felder.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-weitere-klassifikationen
+  resource: Observation
+  path: Observation.code, Observation.valueCodeableConcept, Observation.effectiveDateTime
+  notes: MII KDS Onkologie 2026.0.3. Die Werteliste für den Code enthält NCIt C141685; code.text ist Pflicht.
+    Die Liste der Ausprägungen enthält keine Werte dieser Einteilung.
+instruction_de: 'Nach dem Staging eintragen, je Primärtumor ein Eintrag. Die S3-Leitlinie ordnet die Gruppen
+  so zu: Very Limited Disease = T1–2 N0–1 M0; Limited Disease = T3–4 N0–1 M0 oder T1–4 N2–3 M0; Extensive
+  Disease = M1. Verbindlichkeit: keine eigene Pflicht zur Dokumentation. Mehrere Empfehlungen der S3-Leitlinie
+  nennen die Gruppe als Bedingung, darunter Empf. 9.15 (soll), 9.35 (sollte) und 9.37 (Grad 0), ebenso
+  der Qualitätsindikator 8.'
+constraints_de: T, N und M stehen in clinicalTnmClassification, die Stadiengruppe in tnmStage. Nach Empf.
+  9.1 sollte die Ausbreitung nach TNM und UICC eingeteilt werden; dieses Element ergänzt das nur. Der
+  Qualitätsindikator 8 nennt Limited Disease, beschreibt sie aber über T, N und M. Die Kennzahl 26 der
+  Deutschen Krebsgesellschaft nennt Stadium, T, N und M, aber nicht die Gruppe.
+care_process:
+  trigger: Ein SCLC ist gesichert und das Staging ist abgeschlossen.
+  frequency:
+    patterns:
+    - per-event
+    notes: Ein Eintrag je Primärtumor.
+  responsible_roles:
+  - tumor-board
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.2, Hintergrund, und Kap. 9.4, Überschrift: Beschreibung der drei Gruppen mit T, N
+      und M; entscheidend ist vor allem, ob bestrahlt werden kann; Grundlage der meisten Therapieempfehlungen'
+    accessed: '2026-12-26'
+    locator: S. 411, 413
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.2, Empf. 9.1: Die Ausbreitung sollte nach TNM und dem aktuellen System der UICC eingeteilt
+      werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 410
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.2.1, Empf. 9.15: Bei Limited Disease soll die Bestrahlung zeitgleich mit der Chemotherapie
+      erfolgen (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 424
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.7.2, Empf. 9.35: Auch über 70-Jährigen mit Limited Disease in sehr gutem Zustand
+      sollte Bestrahlung zeitgleich mit der Chemotherapie angeboten werden (starker Konsens, modifiziert
+      2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 449
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.7.2, Empf. 9.37: Bei Limited Disease gelten im Alter dieselben Gründe für eine vorbeugende
+      Schädelbestrahlung wie bei Jüngeren (starker Konsens, modifiziert 2026)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 450
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, QI 8: Der Nenner zählt Erstdiagnosen mit Limited Disease, beschrieben
+      als T3–4 N0–1 und T1–4 N2–3 M0 (modifiziert 2022)'
+    accessed: '2026-12-26'
+    locator: S. 507
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1.5: Die Gruppen Limited und Extensive waren uneinheitlich definiert; TNM soll
+      auch für das SCLC gelten'
+    accessed: '2026-12-26'
+    locator: S. 160
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 5.3.2, Tab. 5 und 6, und Kap. 6.1.1: Beschreibung der Gruppen, Zuordnung zu TNM; sie
+      bleiben in den Therapieempfehlungen, weil die Studien darauf beruhen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 15–16
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Limited Disease
+  - Extensive Disease
+  - Very Limited Disease
+  - VALG
+  - Staging
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat sclcDiseaseExtent), 2026-12-26 an
+      den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kardinalität auf 0..* gesetzt, lokale Codes durch NCIt-Codes ersetzt (Datentyp CodeableConcept),
+        Bedeutung von Very Limited Disease ergänzt, Bezug auf den Qualitätsindikator 15 gestrichen, Empf.
+        9.15, 9.35 und 9.37 und Qualitätsindikator 8 als Fundstellen ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Ist ein maligner Pleuraerguss Limited oder Extensive Disease? Nach S. 411 der S3-Leitlinie gehört
+    ein Erguss auf der Tumorseite unabhängig von der Zytologie zu Limited Disease; einige Gruppen zählen
+    ihn anders. Im TNM ist er M1a (S. 159) und damit Extensive Disease.
+- id: I2
+  type: clinical
+  status: open
+  text: 'Supraklavikuläre Lymphknoten: Die S3-Leitlinie (S. 411) zählt nur die der Tumorseite zu Limited
+    Disease, Onkopedia (S. 15) die beider Seiten. Einige Gruppen rechnen sie zu Extensive Disease. Im
+    TNM sind beide Seiten N3 (S. 154). Was gilt?'
+- id: I3
+  type: clinical
+  status: open
+  text: T1–2 N1 M0 ist in der S3-Leitlinie (S. 411) und in Tab. 6 von Onkopedia (S. 15) Very Limited Disease.
+    Der Text von Onkopedia (S. 17) zählt jeden Befall von N1 zu Limited Disease. Was gilt?
+- id: I4
+  type: terminology
+  status: open
+  text: Für Very Limited Disease gibt es keinen Standardcode. Soll ein Code beantragt werden?
+- id: I5
+  type: modelling
+  status: open
+  text: Bis auf die genannten Streitfälle folgt die Gruppe aus T, N und M. Soll sie eingetragen oder berechnet
+    werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.clinicalTnmClassification.v0.1

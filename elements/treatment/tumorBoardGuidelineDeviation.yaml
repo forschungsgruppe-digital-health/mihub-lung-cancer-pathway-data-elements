@@ -1,0 +1,151 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.tumorBoardGuidelineDeviation.v0.1
+uuid: f33234fd-88e0-4df5-ab18-6c015e30fc3c
+schema_version: '2.1'
+name: tumorBoardGuidelineDeviation
+label_de: Abweichung der Tumorkonferenz von der Leitlinie (mit Begründung)
+definition_de: Angabe, ob die Empfehlung der Tumorkonferenz von der gültigen Leitlinie abweicht. Weicht
+  sie ab, gehört die Begründung aus dem Protokoll dazu.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: boolean
+cardinality: 0..*
+value_set:
+  standard_binding_status: no-standard-found
+  notes: 'Werte: ja oder nein. Kein Code in SNOMED CT oder LOINC meint die Abweichung einer Empfehlung
+    von einer Leitlinie (Suche 2026-12-26). Komponente: Begründung (Text aus dem Protokoll der Tumorkonferenz).'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
+  resource: CarePlan
+  path: CarePlan.note
+  notes: 'FHIR R4 (4.0.1), ohne Profil: Abweichung und Begründung als Text. Das MII-Profil Tumorkonferenz
+    (Onkologie 2026.0.3) erbt dieses Feld, hat aber kein eigenes für eine Abweichung von der Leitlinie;
+    sein statusReason meint nur den Wunsch der Patient:in. Auch der onkologische Basisdatensatz (oBDS
+    3.1.0) hat kein Feld dafür.'
+instruction_de: 'Eintragen, wenn die Empfehlung der Tumorkonferenz feststeht. Weicht sie von der Leitlinie
+  ab, „ja“ wählen und die Begründung aus dem Protokoll übernehmen. Als Gründe nennt die Leitlinie zum
+  Beispiel Alter, Begleiterkrankungen und wirtschaftliche Aspekte (S. 502). Verbindlichkeit: Zertifizierung
+  (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Radioonkologie 7.1, nur zertifizierte Zentren: Abweichungen
+  von Leitlinien festhalten und bewerten); Leitlinie (Empf. 17.2, soll: Begründung und Dokumentation im
+  Protokoll).'
+constraints_de: Weicht erst die Behandlung von der Empfehlung der Tumorkonferenz ab, steht das in tumorBoardRecommendationDeviation.
+  Die Empfehlung selbst steht in tumorBoardTherapyRecommendation, der Wortlaut des Beschlusses in tumorBoardDecision.
+  Der Einsatz eines Wirkstoffs außerhalb der Zulassung steht in offLabelUse; er ist nicht immer eine Abweichung,
+  denn die Leitlinie empfiehlt ihn in einzelnen Fällen selbst (zum Beispiel Empf. 8.137 und 8.138).
+care_process:
+  trigger: Die Tumorkonferenz gibt eine Empfehlung ab.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Empfehlung der Tumorkonferenz.
+  responsible_roles:
+  - tumor-board
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_07ykmjo
+    label: Behandlung planen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 17, Empf. 17.2: Entscheidungen des Tumorboards sollen den gültigen Leitlinien folgen;
+      Abweichungen sollen im Protokoll begründet und dokumentiert werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 501
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 17, Hintergrund: Abweichende Entscheidungen sollen mit Begründung möglich sein; genannt
+      sind Wirtschaftlichkeit, Alter und Begleiterkrankungen'
+    accessed: '2026-12-26'
+    locator: S. 501 und 502
+  - source: dkg-eb-radioonkologie-o1
+    section: '7.1: Abweichungen von Leitlinien müssen festgehalten und bewertet werden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Tumorkonferenz
+  - Leitlinie
+  - Abweichung
+  - Begründung
+  - Protokoll
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat tumorBoardGuidelineDeviation), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Datentyp auf boolean umgestellt, weil keine Quelle den Wert „unbekannt“ nennt; Zuordnung
+        zum Registerfeld 19.2 entfernt, weil es nur den Wunsch der Patient:in meint; Fundstelle aus dem
+        DKG-Erhebungsbogen O1 ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 3 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: tumorBoardRecommendationDeviation hat auch den Wert „unbekannt“, weil das Register ihn verlangt.
+    Für die Abweichung von der Leitlinie nennt keine Quelle diesen Wert. Soll es ihn hier trotzdem geben,
+    damit beide Elemente gleich gebaut sind?
+- id: I2
+  type: clinical
+  status: open
+  text: Die Leitlinie verlangt nur, Abweichungen zu begründen und zu dokumentieren. Soll auch „nein“ eingetragen
+    werden, damit erkennbar ist, dass geprüft wurde?
+- id: I3
+  type: clinical
+  status: open
+  text: Reicht die Begründung als Text, oder soll es eine feste Auswahl geben? Die Leitlinie nennt nur
+    Beispiele.
+- id: I4
+  type: clinical
+  status: open
+  text: Empf. 17.4 (S. 501) erlaubt, die Therapie an die einzelne Patient:in anzupassen. Nach dem Hintergrundtext
+    (S. 502 und 503) sollte das bei älteren und mehrfach erkrankten Patient:innen möglich sein, wenn es
+    begründet und im Tumorboard festgelegt ist. Ist eine solche Anpassung schon eine Abweichung, die hier
+    einzutragen ist?
+- id: I5
+  type: source
+  status: open
+  text: Empf. 17.2 spricht allgemein von gültigen Leitlinien. Zählt nur die S3-Leitlinie, oder auch Onkopedia,
+    wenn beide Verschiedenes empfehlen?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.tumorBoardTherapyRecommendation.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1

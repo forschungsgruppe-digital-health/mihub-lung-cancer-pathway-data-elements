@@ -1,0 +1,175 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.dentalExamForAntiresorptiveTherapy.v0.1
+uuid: 47b5dcdc-86b0-4149-8e36-30561181b2c7
+schema_version: '2.1'
+name: dentalExamForAntiresorptiveTherapy
+label_de: Zahnärztliche Untersuchung vor knochenschützender Therapie
+definition_de: Tag, an dem eine Zahnärztin oder ein Zahnarzt vor der ersten Gabe eines Bisphosphonats
+  oder von Denosumab Zähne und Mund untersucht hat. Dazu gehört, ob eine Behandlung der Zähne nötig war
+  und abgeschlossen ist. Kontrollen während der Therapie sind weitere Einträge.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'SNOMED CT führt 34043003 auch als „Dental examination“. 122856003 „Oral examination“ ist zu
+    weit, weil sie nicht zahnärztlich sein muss; 772071006 „Referral to dentist“ meint nur die Überweisung.
+    Lehnt die Patient:in ab, passt 23461000175102 „Dental examination declined“. Teilangaben: Anlass (vor
+    der ersten Gabe oder Kontrolle im Verlauf); Sanierung (nicht nötig, nötig, abgeschlossen); Anleitung
+    zur Mundhygiene (erfolgt oder nicht erfolgt).'
+  codings:
+  - system: snomed-ct
+    code: '34043003'
+    display: Dental consultation and report
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct; Procedure.performed[x]; Procedure.status; Procedure.reasonCode
+  notes: MII KDS Basismodule 2027.0.0, Modul Prozedur. performed[x] ist Pflicht und trägt den Tag, reasonCode
+    den Anlass. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür.
+instruction_de: 'Die Untersuchung soll verhindern, dass Kieferknochen abstirbt. Den Tag der Untersuchung
+  vor der ersten Gabe eintragen, dazu das Ergebnis der Sanierung und ob eine Anleitung zur Mundhygiene
+  erfolgt ist. Kontrollen während der Therapie sind weitere Einträge; ihr Abstand richtet sich nach dem
+  Risiko. Qualitätsindikator 2 misst, wie viele Patient:innen mit einem Bisphosphonat oder Denosumab (Nenner)
+  vor Beginn zahnärztlich untersucht wurden (Zähler); eine nötige Sanierung gehört dazu. Verbindlichkeit:
+  Qualitätsindikator 2 der S3-Leitlinie Supportive Therapie und Empf. 10.12 (soll, Grad A). Die Deutsche
+  Krebsgesellschaft (DKG) verlangt in der ambulanten Onkologie nur einen Standard dazu, keine Angabe je
+  Patient:in (Erhebungsbogen ambulante Onkologie, C15). Das Krebsregister verlangt die Angabe nicht.'
+constraints_de: Das Medikament steht in boneProtectiveTherapy, eine eingetretene Schädigung des Kiefers
+  in adverseEventCtcaeTreatment, die Mundpflege gegen Schleimhautentzündung in supportiveMeasure. Eine
+  zahnärztliche Untersuchung vor einer Bestrahlung im Kopf-Hals-Bereich gehört nicht hierher.
+care_process:
+  trigger: Eine Therapie mit einem Bisphosphonat oder mit Denosumab ist geplant oder läuft.
+  frequency:
+    patterns:
+    - once
+    - ad-hoc
+    notes: Einmal vor der ersten Gabe, danach Kontrollen je nach Risiko; einen festen Abstand nennt die
+      Leitlinie nicht.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  role_notes: Wer das Medikament verordnet, überweist (Laufzettel, S3-Leitlinie Supportive Therapie, S.
+    407). Untersucht wird in der Zahnmedizin; diese Rolle fehlt im Rollenverzeichnis.
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_04dz2ib
+    label: Supportive und psychosoziale Versorgung einbinden
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_1mvnvbc
+    label: Sonstige Therapie durchführen
+evidence:
+  guideline_references:
+  - source: s3-supportive-2.1
+    section: 'Kap. 10.2.4, Empf. 10.12: Vor Bisphosphonaten oder Denosumab sollen zahnärztliche Untersuchung,
+      nötige Sanierung und Anleitung zur Mundhygiene stattfinden, im Verlauf Kontrollen je nach Risiko
+      (starker Konsens, geprüft 2025)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 406
+  - source: s3-supportive-2.1
+    section: 'Kap. 15, Tab. 161, Qualitätsindikator 2: Anteil der Patient:innen mit Bisphosphonat oder
+      Denosumab, die vor Beginn zahnärztlich untersucht wurden; eine nötige Sanierung zählt dazu'
+    recommendation_grade: A
+    evidence_level:
+      value: 1a
+      scale: oxford-2011
+      notes: so in der Tabelle der Qualitätsindikatoren; Empf. 10.12 nennt 1
+    accessed: '2026-12-26'
+    locator: S. 814–815
+  - source: s3-supportive-2.1
+    section: 'Kap. 10.2.4, Hintergrundtext: Dass sich verordnende Stelle und Zahnarztpraxis absprechen,
+      wird sehr empfohlen; dafür gibt es einen Laufzettel'
+    accessed: '2026-12-26'
+    locator: S. 407
+  - source: s3-supportive-2.1
+    section: 'Kap. 10.2.4, Hintergrundtext: Bei Krebserkrankungen ist abgestorbener Kieferknochen unter
+      diesen Mitteln mit 1 bis 19 % beschrieben; Auslöser sind meist Entzündungen im Mund'
+    accessed: '2026-12-26'
+    locator: S. 406–407
+  - source: dkg-eb-haematoonkologie-e1
+    section: 'Kap. C15: Zum Umgang mit Nebenwirkungen sind Standards nötig, zum Beispiel für die zahnärztliche
+      oder kieferchirurgische Untersuchung vor Bisphosphonaten oder RANK-Ligand-Antikörpern'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Zahnärztliche Untersuchung
+  - Kieferosteonekrose
+  - Bisphosphonat
+  - Denosumab
+  - Qualitätsindikator
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat dentalExamBeforeAntiresorptiveTherapy),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name dentalExamBeforeAntiresorptiveTherapy
+    - date: '2026-12-26'
+      change: Code als Elementcode gekennzeichnet; Sanierung auch mit „abgeschlossen“, Anleitung zur Mundhygiene,
+        Kontrollen im Verlauf und Ablehnung ergänzt; beide Evidenzgrade genannt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 5 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Das Rollenverzeichnis kennt keine Rolle für die Zahnmedizin. Soll sie ergänzt werden?
+- id: I2
+  type: source
+  status: open
+  text: Welcher Evidenzgrad gilt? Empf. 10.12 nennt 1 (S. 406), die Tabelle der Qualitätsindikatoren 1a
+    (S. 814).
+- id: I3
+  type: mapping
+  status: open
+  text: Qualitätsindikator 2 lässt sich mit dem onkologischen Basisdatensatz nicht berechnen (S. 813).
+    Wie kommt der Befund der Zahnarztpraxis in die Akte?
+- id: I4
+  type: clinical
+  status: open
+  text: Wie alt darf die Untersuchung bei der ersten Gabe sein? Die Leitlinie nennt keine Frist. Für Weiteres
+    verweist sie auf eine eigene S3-Leitlinie zu Kiefernekrosen (S. 407), die nicht im Quellenregister
+    steht. Soll sie ausgewertet werden?
+- id: I5
+  type: modelling
+  status: open
+  text: Kein Schritt der Pfadmodelle nennt die Untersuchung. Soll sie ergänzt werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.boneProtectiveTherapy.v0.1

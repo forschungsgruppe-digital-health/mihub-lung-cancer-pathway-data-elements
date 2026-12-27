@@ -1,0 +1,230 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.boneProtectiveTherapy.v0.1
+uuid: 75359522-15ff-407e-bae9-dcb85b97f6b6
+schema_version: '2.1'
+name: boneProtectiveTherapy
+label_de: Knochenschützende Therapie
+definition_de: 'Medikament, das bei Knochenmetastasen den Knochenabbau hemmt und Komplikationen wie Knochenbrüchen
+  vorbeugt: ein Bisphosphonat oder Denosumab. Dazu gehören Beginn, Abstand der Gaben und Ende.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: medikation
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'SNOMED CT nennt die Gruppe, ATC den Wirkstoff. Denosumab heißt in Leitlinie und Onkopedia auch
+    RANK-Ligand-Antikörper. Einen passenden gemeinsamen Oberbegriff gibt es nicht: 96280000 „Bone resorption
+    inhibitor-containing product“ umfasst Denosumab nicht (Stand 2026-12-27). Clodronsäure ist als Tablette
+    bei Osteolysen zugelassen. Ibandronsäure fehlt, weil sie bei Knochenmetastasen nur für das Mammakarzinom
+    zugelassen ist (S3-Leitlinie Supportive Therapie, Tab. 74). Teilangaben: Beginn und Ende; Abstand
+    der Gaben; Kontrolle des Calciums (Tag und ob der Wert zu niedrig war; der Messwert steht beim Labor);
+    Zufuhr von Calcium und Vitamin D (gesichert oder nicht gesichert).'
+  codings:
+  - system: snomed-ct
+    code: '96281001'
+    display: Bisphosphonate-containing product
+    role: value
+  - system: snomed-ct
+    code: '446457007'
+    display: Denosumab-containing product
+    role: value
+  - system: atc
+    code: M05BA02
+    display: clodronic acid
+    role: value
+  - system: atc
+    code: M05BA03
+    display: pamidronic acid
+    role: value
+  - system: atc
+    code: M05BA08
+    display: zoledronic acid
+    role: value
+  - system: atc
+    code: M05BX04
+    display: denosumab
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationStatement
+  resource: MedicationStatement
+  path: MedicationStatement.medication[x]:medicationCodeableConcept.coding:atcClassDe; MedicationStatement.effective[x]:effectivePeriod;
+    MedicationStatement.dosage.timing
+  notes: MII KDS Medikation 2027.0.0. effectivePeriod trägt Beginn und Ende, dosage.timing den Abstand
+    der Gaben. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür.
+instruction_de: 'Wirkstoff und Beginn bei der ersten Gabe eintragen, den Abstand bei jeder Änderung, das
+  Ende beim Absetzen. Pamidronsäure und Zoledronsäure werden alle drei bis vier Wochen gegeben, Denosumab
+  alle vier Wochen (Tab. 74 und 75); nach einem Jahr Zoledronsäure und stabilem Befund sollte der Abstand
+  auf zwölf Wochen verlängert werden (Empf. 10.10, außerhalb der Zulassung). Das Calcium soll regelmäßig
+  kontrolliert und die Zufuhr gesichert werden (Empf. 10.37). Ein zu niedriges Calcium ist eine Gegenanzeige
+  (S. 436). Vor der ersten Gabe die zahnärztliche Untersuchung in dentalExamForAntiresorptiveTherapy eintragen.
+  Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Lunge, Kap. 6.2.5:
+  Bisphosphonate als Beispiel für supportive Maßnahmen, die je Patient:in zu dokumentieren sind); dazu
+  Leitlinie (S3-Leitlinie Supportive Therapie, Empf. 10.9, sollte). Qualitätsindikator 2 dieser Leitlinie
+  braucht die Angabe für den Nenner. Das Krebsregister verlangt sie nicht.'
+constraints_de: 'Nur Medikamente gegen den Knochenabbau bei Knochenmetastasen. Eine Operation am Knochen
+  steht in localInterventionalProcedure, eine Bestrahlung in radiotherapyCourse, der Sitz der Metastasen
+  in distantMetastasisSite. Calciumwerte sind Laborwerte: Unter einer Systemtherapie im Stadium IV stehen
+  sie in laboratoryPanelSurveillance, sonst in laboratoryPanelTreatment. Eine Schädigung des Kiefers steht
+  in adverseEventCtcaeTreatment. Die Behandlung einer Osteoporose gehört nicht hierher.'
+care_process:
+  trigger: Knochenmetastasen sind nachgewiesen, und die Therapie beginnt, ändert sich oder endet.
+  frequency:
+    patterns:
+    - per-update
+    notes: Je Wirkstoff ein Eintrag; Änderungen des Abstands und das Ende ergänzen.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_04dz2ib
+    label: Supportive und psychosoziale Versorgung einbinden
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_1mvnvbc
+    label: Sonstige Therapie durchführen
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 6.2.5: Supportive Maßnahmen, darunter Bisphosphonate, sind je Therapiekonzept zu beschreiben
+      und je Patient:in zu dokumentieren'
+    accessed: '2026-12-26'
+  - source: s3-supportive-2.1
+    section: 'Kap. 10.2.2, Empf. 10.9: Bei Knochenbefall sollte ein Bisphosphonat oder ein RANK-Ligand-Antikörper
+      Komplikationen vorbeugen; für einzelne Tumoren verweist die Leitlinie auf die Organleitlinien (starker
+      Konsens, modifiziert 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+      notes: für andere solide Tumoren; 1 für Multiples Myelom, Mamma- und Prostatakarzinom
+    accessed: '2026-12-26'
+    locator: S. 396
+  - source: s3-supportive-2.1
+    section: 'Kap. 10.2.3, Tab. 74 und 75: Zulassung und Dosierung; Pamidronsäure und Zoledronsäure alle
+      drei bis vier Wochen, Denosumab alle vier Wochen'
+    accessed: '2026-12-26'
+    locator: S. 399–404
+  - source: s3-supportive-2.1
+    section: 'Kap. 10.2.3.1.1, Empf. 10.10: Nach einem Jahr Zoledronsäure und stabilem Befund sollte sie
+      nur noch alle zwölf Wochen gegeben werden (starker Konsens, modifiziert 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 403
+  - source: s3-supportive-2.1
+    section: 'Kap. 10.6.4.1.2, Empf. 10.37: Das Calcium soll regelmäßig kontrolliert und eine ausreichende
+      Zufuhr gesichert werden (starker Konsens, geprüft 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 436
+  - source: s3-supportive-2.1
+    section: 'Kap. 15, Tab. 161, Qualitätsindikator 2: Der Nenner zählt alle Patient:innen mit bösartigem
+      Tumor, die ein Bisphosphonat oder Denosumab bekommen'
+    accessed: '2026-12-26'
+    locator: S. 815
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.3.3: Bei Knochenmetastasen solider Tumoren können Bisphosphonate oder RANK-Ligand-Antikörper
+      das Risiko von Komplikationen am Skelett senken'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 65
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 8.4.1: Dieselben Mittel kommen auch beim SCLC in Frage; prospektive randomisierte Studien
+      dazu fehlen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 39
+iso13972_metadata:
+  type: medication
+  keywords:
+  - Lungenkarzinom
+  - Knochenmetastasen
+  - Bisphosphonat
+  - Denosumab
+  - Calcium
+  - Osteoprotektion
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat boneProtectiveTherapy), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Einzelne Wirkstoffe statt der Gruppe M05BA; Abstand der Gaben, Ende und Zufuhr von Calcium
+        und Vitamin D ergänzt; DKG und Qualitätsindikator 2 als Verbindlichkeit; Operationen am Knochen
+        jetzt in localInterventionalProcedure
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Wer gibt die Empfehlung für das Lungenkarzinom? Empf. 10.9 verweist auf die Organleitlinien (S.
+    396). Die S3-Leitlinie Lungenkarzinom verweist zurück auf die S3-Leitlinie Supportive Therapie (S.
+    471) und nennt selbst keines dieser Mittel. Die S3-Leitlinie Supportive Therapie führt zwei Studien
+    zu Bisphosphonaten beim Lungenkarzinom an (S. 396).
+- id: I2
+  type: scope
+  status: open
+  text: Soll auch eine Gabe ohne Knochenmetastasen hier stehen? Onkopedia nennt Bisphosphonate zusätzlich
+    bei zu hohem Calcium im Blut (NSCLC S. 65, SCLC S. 39, jeweils Druckfassung).
+- id: I3
+  type: clinical
+  status: open
+  text: Wie lange und in welchem Abstand wird Denosumab gegeben? Zu längeren Abständen gibt die Leitlinie
+    keine Empfehlung (Statement 10.11, S. 405). Nach dem Absetzen können Wirbelbrüche auftreten; als pragmatischer
+    Weg gilt dann ein Bisphosphonat für ein bis zwei Jahre (S. 405 und 406). Soll diese Anschlusstherapie
+    eigens gekennzeichnet werden?
+- id: I4
+  type: mapping
+  status: open
+  text: Qualitätsindikator 2 zählt jede Gabe bei einem bösartigen Tumor (S. 815), dieses Element nur die
+    bei Knochenmetastasen. Wie werden die übrigen Fälle gezählt?
+- id: I5
+  type: modelling
+  status: open
+  text: Kein Schritt der Pfadmodelle nennt diese Therapie. Soll sie ergänzt werden?
+- id: I6
+  type: modelling
+  status: open
+  text: laboratoryPanelSurveillance nennt Elektrolyte, aber nicht eigens das Calcium. Soll es dort ergänzt
+    werden? Nach Empf. 10.37 (S. 436) soll es regelmäßig kontrolliert werden.
+- id: I7
+  type: source
+  status: open
+  text: Ist Pamidronsäure beim Lungenkarzinom zugelassen? Zur Vorbeugung von Knochenkomplikationen nennt
+    Tab. 74 keine Einschränkung, bei Osteolysen aber nur Mammakarzinom und Multiples Myelom (S. 399 und
+    402).
+related_elements:
+- relation: specializes
+  target: mihub.lung.treatment.supportiveMeasure.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.distantMetastasisSite.v0.1

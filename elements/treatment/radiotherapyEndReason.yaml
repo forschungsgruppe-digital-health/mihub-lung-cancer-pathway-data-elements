@@ -1,0 +1,206 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.radiotherapyEndReason.v0.1
+uuid: 511c68fb-868e-4a5f-8278-dbf95d5b6a74
+schema_version: '2.1'
+name: radiotherapyEndReason
+label_de: Grund für das Ende der Strahlentherapie
+definition_de: 'Grund, aus dem eine Strahlentherapie endete: planmäßig, mit erreichter Dosis nach einer
+  Unterbrechung oder vorzeitig, zum Beispiel wegen Nebenwirkungen, Fortschreiten des Tumors oder Ablehnung
+  durch die Patient:in.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-strahlentherapie-ende-grund
+  notes: 'Verbindlich sind die Schlüssel des onkologischen Basisdatensatzes (oBDS 3.1.0): E = reguläres
+    Ende, F = Zieldosis erreicht mit einer Unterbrechung von mehr als 3 Kalendertagen, A = Abbruch wegen
+    Nebenwirkungen, P = Abbruch wegen Progress, S = Abbruch aus sonstigen Gründen, V = Patient:in lehnt
+    die weitere Therapie ab, T = Patient:in verstorben, U = unbekannt. Die uri nennt die passende Werteliste
+    der Medizininformatik-Initiative (MII). Übersetzung nach SNOMED CT: E = 168534004, A = 399119000,
+    P = 419835002, S = 74964007, V = 713247000, T = 419620001, U = 261665006. Die Codes für A und P sind
+    Näherungen: Sie nennen nur die Ursache, nicht den Abbruch, und 399119000 meint nur Folgen der Bestrahlung.
+    SNOMED CT 168533005 „Radiotherapy stopped“ nennt umgekehrt nur den Abbruch und keinen Grund. Für F
+    gibt es keinen passenden Code (Suche 2026-12-27). Die Übersetzungstabelle der MII weicht ab: E = 385656004
+    „Ended“, T = 419099009 „Dead“, für A und F kein Code, V = 183948000. Der letzte Code bedeutet, dass
+    die Eltern ablehnen, und passt nicht. LOINC 21965-9 „Completion status Radiation treatment“ bezeichnet
+    das Element selbst. Seine Antwortliste (LL116-5) unterscheidet Abschluss und Abbruch und nennt für
+    den Abbruch Gründe. Fortschreiten des Tumors und Unterbrechung fehlen darin; deshalb gelten ihre Antworten
+    hier nicht als Werte.'
+  codings:
+  - system: loinc
+    code: 21965-9
+    display: Completion status Radiation treatment
+    role: concept
+  - system: snomed-ct
+    code: '168534004'
+    display: Radiotherapy completed
+    role: value
+  - system: snomed-ct
+    code: '399119000'
+    display: Toxicity due to radiotherapy
+    role: value
+  - system: snomed-ct
+    code: '419835002'
+    display: Tumor progression
+    role: value
+  - system: snomed-ct
+    code: '74964007'
+    display: Other
+    role: value
+  - system: snomed-ct
+    code: '713247000'
+    display: Procedure discontinued by patient
+    role: value
+  - system: snomed-ct
+    code: '419620001'
+    display: Death
+    role: value
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: ST
+  path: ST/Ende_Grund
+  notes: Feld 14.13, im Schema 3.1.0 freiwillig (0..1). Schlüssel E, F, A, P, S, V, T und U. Der Grund
+    gilt für die ganze Meldung und nicht für die einzelne Bestrahlung.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie
+  resource: Procedure
+  path: Procedure.outcome
+  notes: MII KDS Onkologie 2026.0.3. Freiwillig (0..1), feste Werteliste mit denselben acht Schlüsseln.
+instruction_de: 'Beim Ende jeder Bestrahlungsserie einen Grund eintragen, auch beim regulären Ende. F
+  nur wählen, wenn die geplante Dosis erreicht wurde, die Bestrahlung aber mehr als 3 Kalendertage unterbrochen
+  war. Bei der Deutschen Krebsgesellschaft (DKG) gilt eine Therapie als abgebrochen, wenn weniger gegeben
+  wurde als ursprünglich geplant; was als vollständig gilt, legt die Einrichtung fest. Endet sie wegen
+  einer Nebenwirkung, die Nebenwirkung in adverseEventCtcaeTreatment erfassen. Verbindlichkeit: Krebsregister
+  (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG,
+  innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Feld 14.13, im Schema 3.1.0 freiwillig);
+  Zertifizierung (DKG, Erhebungsbogen Lunge 1.2.1.b, nur zertifizierte Zentren: Therapieabbrüche sind
+  im Tumordokumentationssystem anzugeben).'
+constraints_de: Nur der Grund. Beginn und Ende stehen in radiotherapyPeriod, eine Unterbrechung mit Beginn,
+  Ende und Grund in radiotherapyCourse, die gegebene Dosis und der Grund für eine Abweichung von der verordneten
+  Dosis in radiotherapyDoseFractionation. Weicht die Behandlung vom Beschluss des Tumorboards ab, steht
+  das in tumorBoardRecommendationDeviation. Den Grund für das Ende einer Systemtherapie hält systemicTherapyEndReason
+  fest; dort gibt es die Schlüssel R und W, aber kein F.
+care_process:
+  trigger: Eine Bestrahlungsserie ist beendet oder abgebrochen.
+  frequency:
+    patterns:
+    - once-per-treatment-completion
+    notes: Je Bestrahlungsserie ein Eintrag.
+  responsible_roles:
+  - radiation-oncologist
+  - tumor-documentalist
+  role_notes: Für die Dokumentation sind Tumordokumentar:innen benannt (DKG-Erhebungsbogen Lunge, Kap.
+    10.2.4).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 14.13: Grund für das Ende der Strahlentherapie mit acht festen Schlüsseln'
+    accessed: '2026-12-26'
+    locator: S. 25
+  - source: obds-xsd-3.1.0
+    section: 'ST_Typ, Ende_Grund: Freiwilliges Feld, höchstens einmal je Meldung, mit denselben acht Schlüsseln'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4 und § 7 Abs. 1: Der Abschluss einer Strahlentherapie ist Meldeanlass;
+      die Daten dazu gehen innerhalb von vier Wochen an das Krebsregister'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.2.1.b: Therapieabbrüche sind im Tumordokumentationssystem anzugeben, ebenso die Zahl
+      der betroffenen Patient:innen'
+    accessed: '2026-12-26'
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu 1.2.1.b (Stand 14.07.2016): Ein Abbruch liegt vor, wenn weniger gegeben wurde als ursprünglich
+      geplant; was als vollständig gilt, muss die Einrichtung festlegen'
+    accessed: '2026-12-26'
+    locator: S. 5
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.8: Wer von der verordneten Dosis abweicht, muss den Grund angeben und festhalten'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.67: NSCLC Stadium II/III ohne Operation: Die Bestrahlung soll nicht
+      durch Pausen länger dauern (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 273
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Strahlentherapie
+  - Therapieende
+  - Therapieabbruch
+  - Unterbrechung
+  - Nebenwirkung
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: 'Neues Element: Der Endegrund war im alten Entwurf ein Teil von radiotherapyCourse; das
+        Register führt ihn als eigenes Feld (14.13)'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: Das Register nimmt einen Grund je Meldung auf, der Katalog einen je Bestrahlungsserie. Was wird
+    gemeldet, wenn eine Bestrahlungsserie regulär endet und eine andere derselben Meldung abgebrochen
+    wird?
+- id: I2
+  type: source
+  status: open
+  text: Ab wann eine Therapie als vollständig gilt, legt nach der DKG-FAQ jede Einrichtung selbst fest.
+    Soll der Katalog eine gemeinsame Regel nennen, zum Beispiel einen Anteil der geplanten Dosis, damit
+    Abbrüche vergleichbar sind?
+- id: I3
+  type: terminology
+  status: open
+  text: Die Übersetzungstabelle der MII (mii-cm-onko-therapie-ende-sct) gibt V mit einem Code wieder,
+    der die Ablehnung durch die Eltern meint. Soll das der MII gemeldet werden?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1

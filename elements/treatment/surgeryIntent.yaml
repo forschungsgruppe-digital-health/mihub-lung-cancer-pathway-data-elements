@@ -1,0 +1,212 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.surgeryIntent.v0.1
+uuid: 113b464f-726a-4a97-b7c8-30b30cd58d0c
+schema_version: '2.1'
+name: surgeryIntent
+label_de: Ziel der Operation
+definition_de: Ziel, mit dem die Operation geplant wurde. Das Register unterscheidet kurativ, palliativ,
+  diagnostisch, Revision oder Komplikation, sonstiges Ziel und fehlende Angabe.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-operation-intention
+  notes: 'Verbindlich sind die Schlüssel des onkologischen Basisdatensatzes (oBDS 3.1.0): K = kurativ,
+    P = palliativ, D = diagnostisch, R = Revision oder Komplikation, S = sonstiges Ziel, X = fehlende
+    Angabe. Die uri nennt die passende Werteliste der Medizininformatik-Initiative (MII). Übersetzung
+    nach SNOMED CT: K = 373808002, P = 363676003, D = 261004008, R = 255231005, S = 74964007, X = 1287211007.
+    Der Code für R nennt nur die Revision, nicht die Komplikation.'
+  codings:
+  - system: snomed-ct
+    code: '373808002'
+    display: Curative - procedure intent
+    role: value
+  - system: snomed-ct
+    code: '363676003'
+    display: Palliative intent
+    role: value
+  - system: snomed-ct
+    code: '261004008'
+    display: Diagnostic intent
+    role: value
+  - system: snomed-ct
+    code: '255231005'
+    display: Revision - value
+    role: value
+  - system: snomed-ct
+    code: '74964007'
+    display: Other
+    role: value
+  - system: snomed-ct
+    code: '1287211007'
+    display: No information available
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP
+  path: OP/Intention
+  notes: Feld 13.1, Pflicht (1..1). Schlüssel K, P, D, R, S und X.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.extension:Intention
+  notes: MII KDS Onkologie 2026.0.3. Pflicht (1..1), feste Werteliste mit denselben sechs Schlüsseln.
+instruction_de: 'Zu jeder Lungenresektion das Ziel eintragen, das bei der Planung galt. Das Ergebnis der
+  Operation ändert den Eintrag nicht. R gilt für eine Revision oder eine Operation wegen einer Komplikation.
+  S gilt laut Schema zum Beispiel für einen Luftröhrenschnitt vor einer Radiochemotherapie bei Kopf-Hals-Tumoren.
+  X nur wählen, wenn die Angabe fehlt. Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach §
+  2 Abs. 5 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen; onkologischer
+  Basisdatensatz, oBDS, Pflichtfeld 13.1).'
+constraints_de: treatmentIntent beschreibt das Ziel der gesamten Therapie und kennt nur kurativ und palliativ.
+  Das Ziel einer Strahlentherapie steht in radiotherapyIntent, das einer Systemtherapie in systemicTherapyIntent.
+  Das Ziel einer Operation an einer Metastase steht mit denselben Schlüsseln in localAblativeTherapyOfMetastases.
+  Ob der Tumor vollständig entfernt wurde, steht in residualTumorClassification. Kennzahl 25 der Deutschen
+  Krebsgesellschaft (DKG) und Qualitätsindikator 10 der S3-Leitlinie nennen eine Resektion kurativ, wenn
+  sie anatomisch war und R0 erreicht hat. Das ist das Ergebnis und nicht das geplante Ziel.
+care_process:
+  trigger: Eine Lungenresektion wird geplant.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Operation ein Eintrag.
+  responsible_roles:
+  - thoracic-surgeon
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_1tnk1np
+    label: Resektion durchführen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 13.1: Ziel, mit dem die Operation geplant wurde, mit sechs festen Schlüsseln'
+    accessed: '2026-12-26'
+    locator: S. 18
+  - source: obds-xsd-3.1.0
+    section: 'OP_Typ, Intention: Pflichtfeld mit den Schlüsseln K, P, D, R, S und X; S gilt zum Beispiel
+      für einen Luftröhrenschnitt vor einer Radiochemotherapie bei Kopf-Hals-Tumoren'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, Abs. 5 Nr. 6, Abs. 7 Nr. 9 und § 7 Abs. 1: Nach Abschluss einer
+      operativen Therapie ist ihre Art innerhalb von vier Wochen zu melden; als Beispiele nennt das Gesetz
+      kurative und palliative Operationen'
+    accessed: '2026-12-26'
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 3 Buchst. a Doppelbuchst. cc: Die Krebsregister übermitteln die Intention
+      der Operation an das Zentrum für Krebsregisterdaten'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2, Empf. 8.13: Beim NSCLC im Stadium I soll bei ausreichender Lungenfunktion und
+      ohne Gegenanzeigen eine radikale Resektion angeboten werden; ihr Ziel ist die vollständige Entfernung
+      des Tumors (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 215
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.3, Hintergrund: Es gibt Operationen, die nur eine lebensbedrohliche Lage beherrschen
+      sollen, und Operationen nach einer kurativ gemeinten System- oder Strahlentherapie'
+    accessed: '2026-12-26'
+    locator: S. 272
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.2.1.1: Bei kurativem Ziel ist die Operation die wichtigste Behandlung'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 51
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.1: Beim SCLC im sehr frühen Stadium (Very Limited Disease) hat die Operation mit
+      Chemotherapie ein kuratives Ziel'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 16
+  - source: s3-lungenkarzinom-5.1
+    section: 'Qualitätsindikator 10: Als kurativ gilt hier eine anatomische Resektion, die R0 erreicht
+      hat'
+    accessed: '2026-12-26'
+    locator: S. 508
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 25: Als kurativ operiert gelten Fälle mit anatomischer Resektion und R0'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 25
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Operation
+  - Intention
+  - kurativ
+  - palliativ
+  - Revision
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: 'Neues Element: Die Intention war im alten Entwurf ein Teil von lungResectionProcedure;
+        das Register führt sie als eigenes Pflichtfeld (13.1)'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 10 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Welcher Schlüssel gilt für eine Nachresektion nach R1 oder R2: K (kurativ) oder R (Revision oder
+    Komplikation)?'
+- id: I2
+  type: clinical
+  status: open
+  text: 'Die S3-Leitlinie beschreibt Notoperationen ohne onkologisches Ziel (S. 272). Welcher Schlüssel
+    gilt dafür: P, R oder S? Die Dringlichkeit (geplant oder Notfall) führt der onkologische Basisdatensatz
+    nur im Darm-Modul, das Profil der Medizininformatik-Initiative als freiwilliges Feld (Procedure.extension:Urgency);
+    der Katalog hat dafür kein Element.'
+- id: I3
+  type: terminology
+  status: open
+  text: Für R (Revision oder Komplikation) wurde kein SNOMED-Code gefunden, der beides umfasst. Genügt
+    255231005 „Revision - value“, wie die Medizininformatik-Initiative übersetzt?
+- id: I4
+  type: scope
+  status: open
+  text: Der Schlüssel R gilt auch für Operationen wegen einer Komplikation, zum Beispiel einer Nachblutung,
+    bei denen kein Lungengewebe entfernt wird. lungResectionProcedure führt nur Resektionen. Soll der
+    Katalog solche Operationen aufnehmen, und wo?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1

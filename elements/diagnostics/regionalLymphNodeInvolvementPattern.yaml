@@ -1,0 +1,192 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.regionalLymphNodeInvolvementPattern.v0.1
+uuid: fbd5a5e7-0c76-4dc2-9434-224f028dcddc
+schema_version: '2.1'
+name: regionalLymphNodeInvolvementPattern
+label_de: Muster des Lymphknotenbefalls vor der Therapieentscheidung
+definition_de: Zusammenfassende Beschreibung der befallenen Lymphknoten beim nicht-kleinzelligen Lungenkarzinom
+  (NSCLC) im Stadium II oder III. Sie sagt, ob der Befall großknotig ist, in die Umgebung einwächst oder
+  Hinweise auf eine Überschreitung der Kapsel zeigt.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: Gesucht in SNOMED CT, LOINC und NCI Thesaurus; kein Code passt. 370068001 (Tumor invasion into
+    mediastinal lymph node with extracapsular extension) beschreibt festgestellten Befall und gilt nur
+    mediastinal. 396642005 (Presence of direct invasion by metastatic neoplasm of lymph node to perilymphatic
+    tissue) ist ein Merkmal, kein Wert. 260873006 „Bulky disease status“ ist ein Attribut. Im NCI Thesaurus
+    meint C38655 „Bulky Disease“ fast immer Lymphome; C178075 „Bulky Mediastinal Mass“ und C185476 „Bulky
+    Nodal Disease“ haben andere Größengrenzen (ein Drittel des Brustkorbdurchmessers oder 10 cm). LOINC
+    85350-7 (Extranodal extension of carcinoma [Presence] in Cancer specimen by Light microscopy) gilt
+    für Gewebe.
+  codings:
+  - system: local-no-standard-binding
+    code: bulky
+    display: großknotig (kleinerer Durchmesser über 2,5 cm)
+    role: value
+  - system: local-no-standard-binding
+    code: infiltrative
+    display: wächst in das umgebende Gewebe ein
+    role: value
+  - system: local-no-standard-binding
+    code: suspected-extracapsular-extension
+    display: Hinweise auf Überschreitung der Lymphknotenkapsel
+    role: value
+  - system: local-no-standard-binding
+    code: non-bulky-non-infiltrative
+    display: weder großknotig noch einwachsend
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept (Muster); Observation.component (Zahl und Größe der N1- und N2-Lymphknoten,
+    Grundlage)
+  notes: FHIR R4 (4.0.1), ohne Profil. Im oBDS 3.1.0 gibt es kein Feld dafür, in MII KDS Onkologie 2026.0.3
+    kein Profil; die Profile zur Anzahl befallener Lymphknoten gelten für das Präparat.
+instruction_de: 'Für die erste Besprechung im Tumorboard eintragen, wenn im Stadium II oder III die Resektabilität
+  beurteilt wird. Treffen mehrere Muster zu, mehrere Einträge anlegen; „weder großknotig noch einwachsend“
+  schließt die ersten beiden Werte aus. Dazu gehören Zahl und Größe der befallenen N1- und N2-Lymphknoten
+  und die Grundlage der Beurteilung (Empf. 8.29): CT (Computertomographie), PET/CT (Positronen-Emissions-Tomographie
+  mit CT), Ultraschall mit Probe über die Bronchien (EBUS) oder die Speiseröhre (EUS) oder ein chirurgisches
+  Verfahren am Mediastinum (Mittelfell). Verbindlichkeit: Leitlinie. Empf. 8.30 (soll, Expertenkonsens)
+  stützt die Entscheidung unter anderem auf Zahl, Größe und Einwachsen der Lymphknoten; die verlangte
+  Dokumentation gilt der Festlegung zur Resektabilität, nicht diesen Merkmalen. Großknotigen Befall und
+  Kapselüberschreitung nennt Empf. 8.30 nicht; sie stehen im Hintergrundtext (S. 237 und 240 bis 242)
+  und in Tab. 23 (S. 155).'
+constraints_de: Nur beim NSCLC im Stadium II oder III vor der Behandlung. Einzelbefunde je Station stehen
+  in regionalLymphNodeImagingFinding (Bildgebung) und regionalLymphNodePathologyFinding (Pathologie).
+  Die N-Kategorie mit N2a und N2b steht in clinicalTnmClassification, die Stadiengruppe in tnmStage, die
+  Untergruppe IIIA4 in stageIIIAN2Subgroup, die Festlegung zur Resektabilität in resectabilityClassification.
+  Lymphknoten am Resektat zählen examinedLymphNodeCount und involvedLymphNodeCount.
+care_process:
+  trigger: Das Tumorboard beurteilt im Stadium II oder III, ob der Tumor resektabel ist.
+  frequency:
+    patterns:
+    - per-event
+    notes: Bei der ersten Besprechung im Tumorboard (Empf. 8.30).
+  responsible_roles:
+  - tumor-board
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.30: Das erste Tumorboard soll die Resektabilität auch nach Zahl, Größe
+      und Einwachsen der befallenen Lymphknoten (N1, N2) beurteilen; diese Festlegung ist zu dokumentieren
+      (starker Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 234
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrundtext: Großknotige mediastinale Lymphknoten (kleinerer Durchmesser
+      über 2,5 cm), Einwachsen ins Mediastinum und Hinweise auf Kapselüberschreitung sind für Prognose
+      und Therapiewahl wichtig'
+    accessed: '2026-12-26'
+    locator: S. 237
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrundtext zur onkologischen Operabilität: Als großknotig gilt mehr als
+      2,5 cm in der kurzen Achse, als nicht großknotig meist weniger als 3 cm; feste Volumengrenzen fehlen'
+    accessed: '2026-12-26'
+    locator: S. 240
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrundtext zur onkologischen Operabilität: Ist der N2-Befall weder großknotig
+      noch einwachsend, sollte das Tumorboard die Resektabilität im Einzelfall beurteilen, auch nach Ausmaß
+      und Muster des Befalls'
+    accessed: '2026-12-26'
+    locator: S. 241
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrundtext: Einwachsender oder großknotiger N2-Befall gilt als primär nicht
+      resektabel, gleich ob eine oder mehrere Stationen befallen sind'
+    accessed: '2026-12-26'
+    locator: S. 242
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1.2, Tab. 23: Untergruppe IIIA4 umfasst großknotige oder fixierte N2-Metastasen,
+      Befall mehrerer Stationen und Lymphknoten über 2 bis 3 cm mit Kapselüberschreitung'
+    accessed: '2026-12-26'
+    locator: S. 155
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.3.1.3: Bei zweifelsfrei großknotigem Befall im Mediastinum kann die Tumorkonferenz
+      gemeinsam auf eine Gewebeprobe verzichten'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 18
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Staging
+  - Lymphknoten
+  - N2-Befall
+  - Resektabilität
+  - Tumorboard
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat mediastinalNodalDiseasePattern), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name mediastinalNodalDiseasePattern
+    - date: '2026-12-26'
+      change: Auf das Muster des Befalls begrenzt (Zahl und Größe als Teilangaben), lokale Werte, Statement
+        8.27 gestrichen, S. 240 bis 242, Tab. 23 und Onkopedia ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Die Grenze für großknotigen Befall ist uneinheitlich: über 2,5 cm im Text (S. 237 und 240), über
+    2 bis 3 cm in Tab. 23 (S. 155) und bei Onkopedia (S. 18). Nicht großknotig heißt meist unter 3 cm
+    (S. 240). Welche Grenze soll gelten?'
+- id: I2
+  type: terminology
+  status: open
+  text: Für die Muster gibt es keinen passenden Standardcode. Soll ein Antrag bei SNOMED CT gestellt werden?
+- id: I3
+  type: modelling
+  status: open
+  text: Die Untergruppe IIIA4 in stageIIIAN2Subgroup beruht zum Teil auf denselben Merkmalen. Soll sie
+    aus diesem Element abgeleitet werden?
+- id: I4
+  type: scope
+  status: open
+  text: Großknotigen Befall und Kapselüberschreitung nennt Empf. 8.30 nicht; sie stehen nur im Hintergrundtext
+    (S. 237 und 240 bis 242) und in Tab. 23 (S. 155). Sollen sie trotzdem erfasst werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.regionalLymphNodeImagingFinding.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.regionalLymphNodePathologyFinding.v0.1

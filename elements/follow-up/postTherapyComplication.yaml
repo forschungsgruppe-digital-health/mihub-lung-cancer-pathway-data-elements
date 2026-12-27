@@ -1,3 +1,4 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
 id: mihub.lung.followup.postTherapyComplication.v0.1
 uuid: 7a0cabf4-6853-5562-8e6c-d42815f41d89
 schema_version: '2.0'
@@ -7,8 +8,10 @@ definition_de: 'Erfassung von Komplikationen nach lokal-ablativer Therapie: nach
   Lungenfunktionsverlust, Post-Pneumonektomie-Syndrom), nach RTx/CTx-RTx (Ösophagitis, Pneumonitis, Strahlenfibrose,
   Affektionen von Haut, Herz oder Rückenmark) sowie neurokognitive Spätfolgen nach Schädelbestrahlung
   (PCI, Ganzhirnbestrahlung). Eingeschlossen sind bleibende oder anhaltende Toxizitäten der Systemtherapie
-  im kurativen bzw. multimodalen Konzept (z. B. periphere Polyneuropathie). Immunvermittelte Nebenwirkungen
-  (irAE) erfasst immuneRelatedAdverseEvent, Ereignisse während der Therapie adverseEventCtcae (beide surveillance).'
+  im kurativen bzw. multimodalen Konzept (z. B. periphere Polyneuropathie). Nebenwirkungen der ersten
+  Therapielinie und der Behandlungen rund um Operation und Bestrahlung stehen in adverseEventCtcaeTreatment,
+  auch immunvermittelte. Ab der zweiten Therapielinie stehen sie in adverseEventCtcae, immunvermittelte
+  in immuneRelatedAdverseEvent.'
 phase: followup
 tumor_entity:
 - NSCLC
@@ -69,7 +72,8 @@ standard_mappings:
     nennt dort akute Nebenwirkungen bis zum 90. Tag nach Bestrahlungsbeginn). Die Angaben gehören zur
     OP-, ST- bzw. SYST-Meldung; die Verlaufsmeldung (Verlauf_Typ) hat kein Feld für Komplikationen oder
     Nebenwirkungen, Spätfolgen aus der Nachsorge sind dort nicht meldbar. Feldseite 13.5: https://basisdatensatz.de/feld/194/op-komplikationen.
-    Feldnummern nach der oBDS-Feldliste, XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd.'
+    Feldnummern nach der oBDS-Feldliste, XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd.
+    Für die Meldung führen postoperativeComplication (13.5) und adverseEventCtcaeTreatment (15.1 bis 15.3).'
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
   resource: Procedure
@@ -100,6 +104,10 @@ standard_mappings:
     1..1; onset[x] dateTime, Period, Age oder Range. Auslösende Therapie seit 2027.0.0 über extension:Ursache
     (condition-dueTo, 0..*), z. B. Reference auf Procedure oder MedicationStatement; extension:ReferenzPrimaerdiagnose
     (condition-related, 0..1) verweist auf eine andere Diagnose.
+constraints_de: Hier steht, was in der Nachsorge neu auftritt oder fortbesteht. Komplikationen bis 30
+  Tage nach einer Operation stehen in postoperativeComplication, Nebenwirkungen einer Bestrahlung bis
+  zum 90. Tag nach ihrem Beginn und immunvermittelte Nebenwirkungen in adverseEventCtcaeTreatment, ab
+  der zweiten Therapielinie in immuneRelatedAdverseEvent.
 care_process:
   trigger: Bei Erstvorstellung innerhalb von 8 Wochen nach Therapieende (nach OP Stadium I–III; nach RT/RCT
     Stadium I–II; NSCLC Stadium III nach RT/RCT) und bei jeder Folgevisite
@@ -238,7 +246,10 @@ provenance:
     - date: '2026-12-25'
       change: 4 Schritte der Pfadmodelle (mihub-lung-cancer-pathway v0.7.0-rc.3) zugeordnet; Zuordnung
         als „sicher“ eingeschätzt.
-    reference: docs/audit-log.md §37; docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: Abgrenzung zu postoperativeComplication und adverseEventCtcaeTreatment ergänzt; Verweis
+        auf adverseEventCtcaeTreatment auch in der Definition; führende Elemente der Registerfelder genannt.
+    reference: docs/audit-log.md §37; docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings

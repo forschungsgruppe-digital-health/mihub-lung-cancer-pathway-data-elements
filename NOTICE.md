@@ -3,7 +3,8 @@
 Lungenkrebs-Datenelemente – MiHUB (Datenelement-Katalog)\
 Forschungsgruppe Digital Health (FGDH), Technische Universität Dresden (2026)
 
-> **Stand: 2026-12-25.** Ergänzt um die Phasen `screening` und `initialentry` (`docs/audit-log.md` §35);
+> **Stand: 2026-12-27.** Ergänzt um die Phasen `diagnostics` und `treatment` (`docs/audit-log.md` §41), davor um
+> `screening` und `initialentry` (§35);
 > überarbeitet nach der Lizenzprüfung vom 2026-12-20
 > ([`docs/reviews/2026-12-20-lizenzpruefung.md`](docs/reviews/2026-12-20-lizenzpruefung.md)) und
 > der dritten Gesamtprüfung vom 2026-12-21 (`docs/audit-log.md` §24). Die
@@ -67,7 +68,10 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
   etwa die deutschen Bezeichnungen der Germany Edition, ist eine SNOMED-CT-Lizenz nötig
   (Affiliate-Lizenz, Fassung April 2023). In Deutschland ist sie kostenfrei, wird über das National
   Release Center beim BfArM beantragt und gilt nur für die Nutzung in Deutschland.
-- **Abgleich (2026-12-25):** Alle 278 SNOMED-CT-Codes der 175 Elemente sind aktiv, gehören zur
+- **Abgleich (2026-12-26/27):** Alle 650 verschiedenen SNOMED-CT-Codes in den Codelisten der 320 Elemente sind am MII
+  TermServ (International Edition 2026-12-01) und an tx.fhir.de (Germany Edition 2026-11-15) mit derselben Bezeichnung
+  bestätigt. Mit dem RF2-Paket des GPS sind die 372 neuen Codes nicht verglichen.
+- **Abgleich (2026-12-25, Stand 175 Elemente):** Alle 278 SNOMED-CT-Codes der 175 Elemente sind aktiv, gehören zur
   International Edition 2026-07-01 und tragen deren englische Vorzugsbezeichnung (tx.fhir.org, in
   der International Edition abgefragt; die neuen Elemente zusätzlich am MII TermServ und an
   tx.fhir.de).
@@ -141,8 +145,20 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
     Conditions available at: http://www.assessmentcenter.net/TandC.aspx
   - 98070-6 „Medical Research Council breathlessness scale grade“: Used with the permission of the
     Medical Research Council
+  - 101807-6 „Malnutrition risk screen results indicator“: © Skipper A, Coltman A, Tomesko J, et
+    al. Position of the Academy of Nutrition and Dietetics: Malnutrition (Undernutrition) Screening
+    Tools for All Adults. J Acad Nutr Diet. Apr 2020;120(4):709-713.
+    doi:10.1016/j.jand.2019.09.011. Used with Permission.
+  - 70633-3 „Functional Assessment of Cancer Therapy for patients with neurotoxicity questionnaire - 12 items -
+    version 4 (FACT-GOG-NTX 12) [FACIT]“ (nur im Hinweistext von `neurotoxicityAssessment`): Copyright © 2010
+    FACIT.org. Used with permission. All translations, adaptations, symptom indices, computer programs, and scoring
+    algorithms, and any other related documents of the Functional Assessment of Chronic Illness Therapy (FACIT)
+    Measurement System, including the Functional Assessment of Cancer Therapy (FACT), are owned and copyrighted by, and
+    the intellectual property of, David Cella, Ph.D.
 
-  Diese Vermerke sind wörtlich aus LOINC übernommen (Detailseiten gelesen 2026-12-20). „Used with permission“ ist dort die
+  Diese Vermerke sind wörtlich aus LOINC übernommen (Detailseiten gelesen 2026-12-20; 70633-3 an tx.fhir.org,
+  2026-12-27). Am 2026-12-27 sind alle LOINC-Codes der 320 Elemente an tx.fhir.org auf solche Vermerke abgefragt;
+  weitere gibt es nicht. „Used with permission“ ist dort die
   Aussage von Regenstrief über die eigene Erlaubnis, keine Aussage dieses Repositorys.
 - **Hinweise Dritter zu LOINC-Begriffen, die nur in `docs/reviews/` und `docs/screening/` vorkommen**
   (Entwürfe und Prüfberichte, nicht im Katalog):
@@ -162,10 +178,6 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
     confusion: The Confusion Assessment Method. A new method for detection of delirium. Ann Intern
     Med. 1990; 113: 941-948. Confusion Assessment Method: Training Manual and Coding Guide. Used with
     permission.
-  - 101807-6 „Malnutrition risk screen results indicator“: © Skipper A, Coltman A, Tomesko J, et
-    al. Position of the Academy of Nutrition and Dietetics: Malnutrition (Undernutrition) Screening
-    Tools for All Adults. J Acad Nutr Diet. Apr 2020;120(4):709-713.
-    doi:10.1016/j.jand.2019.09.011. Used with Permission.
   - 89204-2 „Patient Health Questionnaire-9: Modified for Teens total score [Reported.PHQ.Teen]“:
     © 2010 The Reach Institute. Used with permission. Permission granted from the GLAD-PC Steering
     Committee and the REACH Institute (www.TheReachInstitute.org)
@@ -305,8 +317,9 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
 - **Rechteinhaber:** WHO Collaborating Centre for Drug Statistics Methodology, Oslo
   (ATC/DDD-System).
 - **Quellenangabe:** © WHO Collaborating Centre for Drug Statistics Methodology, Oslo, Norway.
-  ATC/DDD Index, https://atcddd.fhi.no/atc_ddd_index/ (Namen abgerufen 2026-12-21).
-- **Im Katalog:** elf Codes mit Bezeichnung (zehn Wirkstoffnamen, ein Gruppenname), in den
+  ATC/DDD Index, https://atcddd.fhi.no/atc_ddd_index/ (Namen abgerufen 2026-12-21, alle 44
+  erneut verglichen 2026-12-27).
+- **Im Katalog:** 44 Codes mit Bezeichnung (42 Wirkstoffe, zwei Gruppen), in den
   Entwürfen 39 verschiedene. Seit 2026-12-21 stehen dort die **englischen Namen des
   WHO-Zentrums**, unverändert in dessen Schreibweise (Wirkstoffe klein, Gruppen wie im Index).
   Die Namen der amtlichen deutschen Fassung (WIdO) sind entfernt.
@@ -380,8 +393,13 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
 
 ### RadLex, NCI Thesaurus, DICOM, openEHR, RadElement und EBM
 
-Diese Systeme kommen seit 2026-12-25 auch in Elementen der Phase `screening`
-vor (und damit in `catalog/`), außerdem in `docs/screening/`.
+Diese Systeme kommen in Elementen der Phase `screening` (seit 2026-12-25) und seit 2026-12-27 auch in
+weiteren Phasen vor: NCI Thesaurus in `diagnostics` und `treatment` (ein Code auch im Mapping von `tnmStage`, Phase `primarycare`),
+DICOM in `treatment`. Sie stehen damit auch in `catalog/`, außerdem in `docs/screening/`. Die Codelisten aller Elemente enthalten
+5 RadLex-, 17 NCIt- und 6 DICOM-Codes, alle am MII TermServ bestätigt. Mit Hinweisen und Mappings nennen die Elemente
+58 NCIt-Codes; alle sind bei den NCI Enterprise Vocabulary Services vorhanden (2026-12-27).
+
+Stand 2026-12-25, Phase `screening`:
 In den Codelisten der Elemente stehen 5 RadLex-, 2 NCIt- und 4 DICOM-Codes; der MII TermServ kennt alle
 elf mit diesem Namen (2026-12-25; für RID12357 zeigt er die deutsche Bezeichnung, der englische Name
 stimmt mit tx.fhir.org überein). Zählt man Hinweise und Mappings mit, nennen die Elemente 26 RadLex-,
@@ -435,7 +453,7 @@ oben (tx.fhir.de: https://tx.fhir.de/de/terms ; MII TermServ: https://mii-termse
 - **Rechteinhaber:** Health Level Seven International (HL7).
 - **Vermerk:** HL7® und FHIR® sind eingetragene Marken von Health Level Seven International.
 - **Im Katalog:** Adressen und Pfade von FHIR-Ressourcen, Profilen und ValueSets. In den
-  Elementen der Phase `screening`, den Entwürfen und der Screening-Mappe außerdem einzelne Codes mit Anzeigetext aus HL7
+  Elementen der Phasen `screening` und `diagnostics`, den Entwürfen und der Screening-Mappe außerdem einzelne Codes mit Anzeigetext aus HL7
   Terminology (THO), z. B. `v3-ParticipationMode`, `v3-ActReason`, `consentscope`. Vermerk der
   Codesysteme: „This material derives from the HL7 Terminology THO. THO is copyright ©1989+ Health
   Level Seven International and is made available under the CC0 designation.“
@@ -480,11 +498,11 @@ liegen bei den Herausgebern:
 | Onkopedia NSCLC, SCLC, Impfungen | DGHO Deutsche Gesellschaft für Hämatologie und Medizinische Onkologie e. V. | urheberrechtlich geschützt; Kopien nur für den privaten, nicht-kommerziellen Gebrauch; Verwertung außerhalb des Urheberrechts nur mit schriftlicher Zustimmung der DGHO |
 | OCP Lung (AU) | Cancer Council Victoria and Department of Health Victoria | im Dokument keine Lizenz angegeben |
 | AG LONKO (Nationaler Krebsplan) | Bundesministerium für Gesundheit | Bedingungen nicht geprüft |
-| G-BA Krebsfrüherkennungs-Richtlinie | Gemeinsamer Bundesausschuss | Bedingungen nicht geprüft |
+| G-BA Krebsfrüherkennungs-Richtlinie, Mindestmengenregelungen, ASV-Richtlinie | Gemeinsamer Bundesausschuss | Bedingungen nicht geprüft |
 | EORTC QLQ-C30 Scoring Manual | EORTC Quality of Life Group | © EORTC; Vervielfältigung nur mit Erlaubnis |
 | Klein A-A et al., Die Onkologie 32(1):91–99, 2026, doi:10.1007/s00761-025-01867-1 | Autor:innen; Springer | CC BY 4.0 laut Crossref-Metadaten des Artikels |
 | STIKO-Empfehlungen 2026, Epidemiologisches Bulletin 4/2026 und 28/2026 | Robert Koch-Institut | CC BY 4.0 |
-| DKG-Erhebungsbogen Lungenkrebszentren (Quelle „andere“ in `elements/`) | Deutsche Krebsgesellschaft (DKG), OnkoZert | Bedingungen nicht geprüft |
+| DKG-Erhebungsbogen Lungenkrebszentren mit Datenblatt und FAQ, Erhebungsbögen Pathologie, Radioonkologie und ambulante Onkologie | Deutsche Krebsgesellschaft (DKG), OnkoZert | Bedingungen nicht geprüft |
 | ACR Lung-RADS v2022 und Data Dictionary | American College of Radiology | Bedingungen nicht geprüft |
 | DRG/DGP/DGT-Positionspapier, Whitepaper Blum et al. | Autor:innen; Georg Thieme Verlag (Pneumologie, RöFo) | Bedingungen nicht geprüft |
 | KBV PraxisInfoSpezial, KV-Berichtsvorlagen (KVBW, KVBB) | Kassenärztliche Bundesvereinigung; Kassenärztliche Vereinigungen | Bedingungen nicht geprüft |
@@ -495,7 +513,8 @@ liegen bei den Herausgebern:
 | Ratsempfehlung 2022/C 473/01 | Rat der Europäischen Union (EUR-Lex) | Weiterverwendung von EU-Dokumenten mit Quellenangabe erlaubt (Beschluss 2011/833/EU); nicht im Einzelnen geprüft |
 | Vorgaben zu Fortbildungsmaßnahmen nach § 43 KFE-RL | Bundesärztekammer | Bedingungen nicht geprüft |
 | BfS-35/21, wissenschaftliche Bewertung der Lungenkrebsfrüherkennung | Bundesamt für Strahlenschutz | Bedingungen nicht geprüft |
-| LuKrFrühErkV, StrlSchG, StrlSchV, BKV, SGB V, SGB VII, BKRG, BGB (`elements/`, `docs/screening/`, Quellen-Extraktion); Sächsisches Krebsregistergesetz (Quellen-Extraktion) | Bund; Freistaat Sachsen | amtliche Werke nach § 5 Abs. 1 UrhG, kein Urheberrechtsschutz |
+| Onkologischer Basisdatensatz: Feldbeschreibung 2021 und XML-Schema 3.1.0 | Arbeitsgemeinschaft Deutscher Tumorzentren, GEKID, basisdatensatz.de | Bedingungen nicht geprüft; der Katalog nennt Feldnummern, Feldnamen und Schlüssel |
+| LuKrFrühErkV, StrlSchG, StrlSchV, BKV, SGB V, SGB VII, BKRG, BGB, GenDG, GenDV, UVAV; Sächsisches Krebsregistergesetz (`elements/`, `docs/screening/`, Quellen-Extraktion) | Bund; Freistaat Sachsen | amtliche Werke nach § 5 Abs. 1 UrhG, kein Urheberrechtsschutz |
 | BPMN-Modelle und Quellenlisten des Pfad-Repositorys (`elements/`, `docs/screening/`) | Forschungsgruppe Digital Health, TU Dresden | eigenes Projekt |
 | Expert:innen-Erhebung MiHUB | Beitragende der Erhebung | eigene Projektinhalte, keine fremde Quelle; Beiträge erfolgen laut `templates/README.md` unter CC BY 4.0. Ob die Zustimmung der Beitragenden dokumentiert ist, wurde nicht geprüft |
 
@@ -537,7 +556,8 @@ genannten Hinweisen Dritter. Die Rechte an den Instrumenten liegen bei ihren Inh
 (QLQ-C30, QLQ-C15-PAL), NCCN (Distress Thermometer), Pfizer Inc. (PHQ-9), NCS Pearson, Inc.
 (BDI-II), MedChi (Barthel Index). Für den Einsatz eines Instruments gelten die Bedingungen des
 jeweiligen Inhabers; viele verlangen eine Erlaubnis. Nicht geprüft sind die Bedingungen für
-HADS, ESAS-r, IPOS/POS, MIDOS 2, Zarit Burden Interview, CAREPAL und die Häusliche Pflegeskala.
+HADS, ESAS-r, IPOS/POS, MIDOS 2, Zarit Burden Interview, CAREPAL und die Häusliche Pflegeskala, seit 2026-12-27
+auch GAD-7, FBK, VES-13, HFA-ICOS-Score, Nutritional Risk Screening und FACT/GOG-Ntx (Rechte: FACIT.org).
 
 ECOG Performance Status: Laut ECOG-ACRIN ist die Skala gemeinfrei und ohne Erlaubnis nutzbar.
 Für gedruckte Materialien erbittet ECOG-ACRIN den formalen Namen der Skala über der Skala, die

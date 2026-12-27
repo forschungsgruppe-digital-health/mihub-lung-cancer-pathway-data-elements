@@ -1,5 +1,7 @@
 # Phase `screening` — Krebsfrüherkennung (Lungenkrebs-Früherkennung mit Niedrigdosis-CT)
 
+> ⚠️ **Entwurf – mit KI-Unterstützung erstellt.** Status `AuthorDraft`, klinisch noch nicht geprüft; siehe [`AI_USAGE.md`](../../AI_USAGE.md) und [`DISCLAIMER.md`](../../DISCLAIMER.md).
+
 51 Datenelemente von der Raucheranamnese bis zur Abklärung eines auffälligen Befunds.
 
 - **Geltung:** nur Personen ohne Symptome (KFE-RL § 38 Abs. 3). Wer über Symptome, Notfall oder Zufallsbefund kommt,

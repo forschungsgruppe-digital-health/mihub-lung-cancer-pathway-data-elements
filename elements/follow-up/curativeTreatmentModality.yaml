@@ -1,3 +1,4 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
 id: mihub.lung.followup.curativeTreatmentModality.v0.1
 uuid: 4cc40010-ff86-505f-bc6d-604b70406e27
 schema_version: '2.0'
@@ -99,7 +100,9 @@ standard_mappings:
     die Bestrahlung; die begleitende Chemotherapie ist eine SYST-Meldung. Feldnummern nach der oBDS-Feldliste,
     XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd. Abgeglichen mit oBDS 3.1.0 (XSD vom
     14.10.2026; Annahme durch die Landeskrebsregister geplant ab 01.04.2027): diese Felder unverändert
-    gegenüber 3.0.5.'
+    gegenüber 3.0.5. Für die Meldung führen die Elemente der Phase Therapie: surgeryIntent (13.1), radiotherapyIntent
+    (14.1), systemicTherapyIntent (16.1), lungResectionProcedure (13.3), systemicTherapyRegimenTreatment
+    (16.3) und chemoradiotherapySequence (14.7).'
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
   resource: Procedure
@@ -284,7 +287,12 @@ provenance:
     - date: '2026-12-25'
       change: 2 Schritte der Pfadmodelle (mihub-lung-cancer-pathway v0.7.0-rc.3) zugeordnet; Zuordnung
         als „wahrscheinlich“ eingeschätzt.
-    reference: docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: chemoradiotherapySequence als Teil verknüpft; führende Elemente der Registerfelder genannt;
+        neuen offenen Punkt zur photodynamischen Therapie ergänzt.
+    - date: '2026-12-27'
+      change: Verweis im offenen Punkt I2 auf systemicTherapyRegimenTreatment umgestellt.
+    reference: docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -337,7 +345,15 @@ issues:
   text: 'Zählt eine noch laufende zielgerichtete oder Immuntherapie schon als Teil der „abgeschlossenen“
     kurativen Therapie (z. B. adjuvant Osimertinib über 3 Jahre, S3 Empf. 8.46, oder Konsolidierung bis
     zur Krankheitsprogression, Empf. 8.69)? Optionen: (a) ja, ab Abschluss der lokalen Therapie erfassen;
-    (b) erst nach Ende der Systemtherapie, bis dahin nur systemicTherapyRegimen (surveillance).'
+    (b) erst nach Ende der Systemtherapie, bis dahin nur systemicTherapyRegimenTreatment (treatment).'
+- id: I3
+  type: scope
+  status: open
+  text: Frühe Tumoren unter 1 cm, die auf die Schleimhaut beschränkt sind, sollten mit einer photodynamischen
+    Therapie beseitigt werden (S3-Leitlinie Lungenkarzinom 5.1, Empf. 10.17, S. 465). Dieses Element hat
+    dafür keinen Wert; der Eingriff selbst steht in localInterventionalProcedure. Soll ein Wert dazukommen?
 related_elements:
 - relation: specializes
   target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.chemoradiotherapySequence.v0.1

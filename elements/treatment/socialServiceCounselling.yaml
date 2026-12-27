@@ -1,0 +1,183 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.socialServiceCounselling.v0.1
+uuid: 2f7d0bcc-6921-45c3-91f8-bf3185031f9b
+schema_version: '2.1'
+name: socialServiceCounselling
+label_de: Beratung durch den Sozialdienst
+definition_de: Tag, an dem der Sozialdienst die Patient:in beraten hat, stationär oder ambulant. Festgehalten
+  wird auch, wenn feststeht, dass kein Kontakt stattfand.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: mitbetreuung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist ein Zeitpunkt; der Code bezeichnet das Element. Eine Beratung ohne persönliche
+    Begegnung, zum Beispiel am Telefon, hat einen eigenen Code: 1371266008 Social service non-presential
+    interview. Er ist kein Unterbegriff von 2658000. OPS 9-401.0 (sozialrechtliche Beratung) zählt erst
+    ab 50 Minuten und eignet sich deshalb nicht, um jede Beratung zu erkennen.'
+  codings:
+  - system: snomed-ct
+    code: '2658000'
+    display: Social service interview of patient
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose, OP, ST, SYST, Verlauf
+  path: Modul_Allgemein/Sozialdienstkontakt (Datum oder N)
+  notes: 'oBDS 3.1.0, je Meldung höchstens ein Eintrag, kein Pflichtfeld. In der Feldbeschreibung von
+    2021 sind es die Felder 25.1 (Kontakt Art = S), 25.2 (Kontakt Status) und 25.3 (Kontakt Datum). Vorschlag
+    des Projekts: das Datum der ersten Beratung seit dem Anlass der Meldung melden; N nur, wenn ausdrücklich
+    feststeht, dass kein Kontakt stattfand, sonst das Feld weglassen; ein Angebot oder eine Vermittlung
+    nicht als Kontakt melden.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.performed[x]; Procedure.code.coding:sct; Procedure.status; Procedure.encounter; Procedure.reasonCode
+  notes: MII KDS Basismodule 2027.0.0 (Prozedur). performed[x] ist Pflicht und trägt den Tag, encounter
+    verweist auf den Fall (stationär oder ambulant), reasonCode nennt die Themen. MII KDS Onkologie 2026.0.3
+    hat ein Profil zum Sozialdienst nur für Brustkrebs (mii-pr-onko-mamma-sozialdienst). Sein fester Code
+    306238000 Referral to Social Services meint die Überweisung, nicht die Beratung.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.status; Procedure.code
+  notes: FHIR R4 (4.0.1), ohne Profil, nur für „kein Kontakt“ (status = not-done). Das MII-Profil verlangt
+    immer einen Zeitpunkt, den es hier nicht gibt.
+instruction_de: 'Für jede Beratung, die stattgefunden hat, den Tag eintragen. Dazu gehören: stationär
+  oder ambulant; Themen, zum Beispiel soziale oder finanzielle Not, Rehabilitation, Sozialrecht, Anträge,
+  Versorgung zu Hause oder Hospiz. „Kein Kontakt“ nur eintragen, wenn das ausdrücklich feststeht; fehlt
+  der Eintrag, ist es unbekannt. Ein Angebot oder eine Vermittlung allein zählt nicht. Für Kennzahl 6
+  zählt jede Patient:in nur einmal, auch bei mehreren Beratungen. Bezugsgröße sind Primärfälle (centreCaseStatus)
+  und neu aufgetretene Rezidive oder Fernmetastasen (recurrenceOrSecondPrimary). Ans Krebsregister geht
+  das Datum der ersten Beratung seit dem Anlass der Meldung; das ist ein Vorschlag des Projekts. Verbindlichkeit:
+  Krebsregister (onkologischer Basisdatensatz, oBDS 3.1.0, Feld Sozialdienstkontakt, kein Pflichtfeld)
+  und Zertifizierung (Deutsche Krebsgesellschaft, DKG: Erhebungsbogen 1.5.2 und 1.5.4 sowie Kennzahl 6,
+  derzeit ohne Zielwert); dazu Empf. 4.3 und 8.27 der S3-Leitlinie Psychoonkologie (beide soll; sie betreffen
+  das Angebot).'
+constraints_de: Hier steht nur die geführte Beratung, auch bei einem Rezidiv oder neuen Fernmetastasen.
+  Das Angebot steht in supportServicesInformation. Die Information und Vermittlung zu Rehabilitation und
+  Sozialrecht ab dem Ende der Behandlung, also in der Nachsorge, steht in rehabilitationAndSocialCounselling,
+  die Rehabilitation selbst in rehabilitationMeasure. Die soziale Lage steht in socialSituation, psychoonkologische
+  Gespräche stehen in psychoOncologyContact.
+care_process:
+  trigger: Der Sozialdienst hat die Patient:in beraten, oder es steht fest, dass kein Kontakt stattfand.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Beratung ein Eintrag. Angeboten werden muss sie in allen Phasen der Erkrankung (DKG 1.5.2).
+  responsible_roles:
+  - social-worker
+  role_notes: Es beraten Sozialarbeiter:innen oder Sozialpädagog:innen (DKG 1.5.1).
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_04dz2ib
+    label: Supportive und psychosoziale Versorgung einbinden
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Felder 25.1 bis 25.3: Zusätzliche Kontakte mit Art (Sozialdienst), Status (ja oder kein
+      Kontakt) und taggenauem Datum'
+    accessed: '2026-12-26'
+    locator: S. 31
+  - source: obds-xsd-3.1.0
+    section: 'Modul_Allgemein_Typ, Element Sozialdienstkontakt: höchstens einmal je Meldung, als Datum
+      oder N'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 6: Zähler sind vom Sozialdienst Beratene, ob stationär oder ambulant, Nenner Primärfälle
+      und neu aufgetretene Rezidive oder Fernmetastasen; derzeit kein Zielwert'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 6
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.5.2 und 1.5.4: Allen muss eine Beratung durch den Sozialdienst angeboten werden;
+      seine Tätigkeit und die Zahl der Betreuten sind zu dokumentieren und auszuwerten'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.5.3: Themen sind zum Beispiel Notlagen, Rehabilitation, Sozialrecht, Anträge, ambulante
+      und stationäre Versorgung, Wiedereingliederung, Entlassung und Hospiz'
+    accessed: '2026-12-26'
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu Kap. 1.5.1: Wer mehrfach beraten wurde, zählt nur einmal (Antwort vom 13.07.2018)'
+    accessed: '2026-12-26'
+    locator: S. 6
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 4.1.3, Empf. 4.3: Alle Einrichtungen der onkologischen Versorgung sollen soziale Beratung
+      durch Fachkräfte der Sozialdienste anbieten (starker Konsens, neu 2023)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 30
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 8.7, Empf. 8.27: Psychosoziale Beratung zu seelischen und sozialen Fragen soll Patient:innen
+      und Angehörigen in jeder Phase früh und nach Bedarf angeboten werden (starker Konsens, modifiziert
+      2023)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 101
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Sozialdienst
+  - Sozialberatung
+  - Sozialrecht
+  - Rehabilitation
+  - Kennzahl 6
+  - Krebsregister
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat socialServiceCounselling), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: 'Nur noch geführte Beratungen: Vermittlung und Ablehnung entfernt, „kein Kontakt“ und die
+        Regel für das Krebsregister festgelegt, Fundstellen auf Erhebungsbogen K1 und Datenblatt K1.1
+        (Kennzahl 6) umgestellt, FAQ zur Zählweise ergänzt'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: 'Der onkologische Basisdatensatz legt nicht fest, welche von mehreren Beratungen gemeldet wird.
+    Vorschlag des Projekts: das Datum der ersten Beratung seit dem Anlass der Meldung. Soll diese Regel
+    gelten?'
+- id: I2
+  type: clinical
+  status: open
+  text: Zählt eine Beratung am Telefon oder per Video für Kennzahl 6 und für das Krebsregister? Die Quellen
+    sagen dazu nichts.
+- id: I3
+  type: privacy
+  status: open
+  text: Die Themen der Beratung können finanzielle Not und familiäre Probleme offenlegen. Vor der produktiven
+    Nutzung ist ein Zugriffskonzept nötig.

@@ -7,7 +7,7 @@ Dieses Dokument bündelt zwei Audit-Funktionen:
 
 Beide Funktionen erfüllen gemeinsam die Audit-Pflicht aus `AGENTS.md` §3 und dienen als operative Evidenz menschlicher Aufsicht im Sinne der EU-AI-Act-Transparenzpflichten (siehe `AI_USAGE.md` §4).
 
-Stand: 2026-12-25 · Iteration v0.3.0 (zuletzt Schritte der Pfadmodelle zugeordnet, §39) · **175 Datenelemente** (112 aus v0.2 + 63 neu, §35). Stand v0.2 (2026-12-21): 112 Datenelemente (51 aus v0.1 + 61 aus Klinik-Erhebungen und Leitlinien-Abgleich 2026-10; siehe §13). Historischer Stand v0.1 (2026-05-04): 51 Datenelemente (44 Erhebungs- + 7 Ergebnis-Artefakte).
+Stand: 2026-12-27 · Iteration v0.3.0 (zuletzt Diagnostik und Therapie aufgenommen, §41) · **320 Datenelemente** (112 aus v0.2 + 63 neu, §35, + 145 neu, §41). Stand v0.2 (2026-12-21): 112 Datenelemente (51 aus v0.1 + 61 aus Klinik-Erhebungen und Leitlinien-Abgleich 2026-10; siehe §13). Historischer Stand v0.1 (2026-05-04): 51 Datenelemente (44 Erhebungs- + 7 Ergebnis-Artefakte).
 
 ## 1 Vorgehen
 
@@ -2392,3 +2392,291 @@ bei elf Elementen und der Zusatz „(nach den Untersuchungen)“ beim Lungentumo
   - Ein Schritt für die Aufnahme von Patient:innen mit Stammdaten fehlt in allen Modellen.
 - **Bei neuen Fassungen der Pfadmodelle** die IDs erneut abgleichen; eine automatische Prüfung gibt es nicht.
 - ~~**Abnahmemappe** (§38): Nach dem Zusammenführen beider Pull Requests neu erzeugen, damit die Spalte „Schritt im Pfadmodell“ stimmt.~~ erledigt 2026-12-25, siehe §38
+
+---
+
+## 40 Kennzeichnung als Entwurf und als KI-gestützt erstellt (2026-12-26)
+
+**Anlass:** Weisung der Maintainer:in vom 2026-12-26: Der Katalog soll überall als Entwurf erkennbar sein, die KI-Nutzung ebenso.
+**Umsetzung:** KI-gestützt (Claude Opus 5.6). **Inhalt der Datenelemente:** unverändert, ebenso Versionen und Status.
+
+### 40.1 Ausgangslage
+
+| Ort | Entwurf erkennbar | KI-Nutzung erkennbar |
+| --- | --- | --- |
+| `README.md`, `AI_USAGE.md`, `NOTICE.md`, Abnahmemappe | ja | ja |
+| Elementdateien (175) | nur im Feld `publication_status` am Ende der Datei | nur bei den 51 Elementen der Früherkennung (`authors`) |
+| `docs/phases-overview.md`, `catalog/README.md`, `catalog/statistics.md`, `catalog/data-dictionary.md` | kein Hinweis am Anfang | nein |
+| `catalog/data-dictionary.csv` | Spalte `publication_status` | nein |
+| `catalog/codings.csv`, `mappings.csv`, `references.csv` | nein | nein |
+| `DISCLAIMER.md`, `CITATION.cff`, `.zenodo.json` | ja | nein |
+| FHIR Logical Model (auf Abruf erzeugt) | nur Feld je Element | nein |
+
+### 40.2 Änderungen
+
+| Gegenstand | Änderung | Grund |
+| --- | --- | --- |
+| alle 175 Elementdateien | erste Zeile als Kommentar: Status, „klinisch nicht geprüft“, „KI-gestützt erstellt“, Verweis auf `AI_USAGE.md` und `DISCLAIMER.md` | auch eine einzeln geöffnete oder weitergegebene Datei soll erkennbar sein |
+| `scripts/_marking.py` (neu) | setzt die Zeile aus `publication_status`, `--check` prüft; Texte für die Sichten an einer Stelle | eine Quelle für alle Hinweise |
+| `scripts/validate.py` | fehlende oder veraltete Zeile ist ein Fehler (läuft in der CI) | die Zeile geht beim Neuschreiben einer YAML-Datei sonst verloren |
+| `scripts/build-catalog.py` | Hinweis am Anfang der vier Markdown-Sichten, Zahl und Status aus dem Bestand berechnet; Spalten `publication_status` und `ai_usage` in allen vier CSV-Dateien (flache CSV 34 → 35 Spalten) | Sichten werden getrennt vom Repository weitergegeben |
+| `scripts/build-fhir-logical-models.py` | Hinweis in README, Logical Model und SUSHI-Konfiguration, Kopfzeile je Instanz | wie oben |
+| `scripts/import-elicitation-workbook.py`, `schemas/TEMPLATE.element.yaml` | neue Entwürfe tragen die Zeile von Anfang an | Vollständigkeit |
+| `elements/README.md` (neu), `elements/screening/README.md`, `elements/initial-entry/README.md` | Hinweis am Anfang | Einstieg über die Ordneransicht |
+| `README.md` | Badge „Status: Entwurf, nicht klinisch geprüft“; Spaltenzahl und Beschreibung der Sichten | Erkennbarkeit auf den ersten Blick |
+| `DISCLAIMER.md` (deutsch und englisch), `CITATION.cff`, `.zenodo.json` | KI-Nutzung ergänzt; auf Zenodo wirkt das erst mit dem nächsten Release | Metadaten stehen ohne das Repository |
+| `AI_USAGE.md` | §5.2 neu gefasst, §3 (Einsatz am 2026-12-25 vervollständigt, 2026-12-26 ergänzt), §9, §11 Nr. 4 | Disklosure auf aktuellem Stand |
+| `AGENTS.md`, `docs/howto-add-element.md`, `docs/methodology.md`, `GLOSSARY.md` §21 | Regel und Begriff `ai_usage` erklärt | Doku-Konsistenz |
+
+### 40.3 Prüfergebnisse
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `scripts/_marking.py --check` | 175 von 175 Dateien mit aktueller Zeile |
+| Vergleich mit `dev`, maschinell | in jeder Elementdatei genau eine Zeile mehr, sonst nichts geändert; die CSV-Dateien enthalten außer den neuen Spalten dieselben Werte |
+| `scripts/validate.py`, `scripts/build-catalog.py --check`, `scripts/check-license-privacy.py`, `scripts/check-zenodo-metadata.py`, Skill-Prüfung | ohne neuen Befund |
+| FHIR-Export mit SUSHI 3.20.0 übersetzt | 52 Fehler, vor und nach der Kennzeichnung dieselben (siehe 40.4) |
+
+### 40.4 Offen
+
+- **GitHub-Seite des Repositorys:** Die Kurzbeschreibung nennt weder Entwurf noch KI-Nutzung, das Thema `ai-assisted` fehlt
+  (`AI_USAGE.md` §11 Nr. 3). Beides ist eine Einstellung auf GitHub und braucht eine eigene Freigabe.
+- **Zenodo:** Der veröffentlichte Eintrag zu `v0.3.0-rc.1` nennt den Entwurfsstatus, die KI-Nutzung noch nicht.
+- **FHIR-Export:** Er lässt sich seit der Aufnahme der Früherkennung nicht fehlerfrei übersetzen. 51 Fehler kommen daher, dass das
+  Modell die Tumorentität als Pflichtfeld führt, 51 Elemente der Früherkennung aber keine haben. Ein Fehler steckt in
+  `pulmonaryNoduleFinding` (Text statt Adresse in `profile_or_url`). Behoben am 2026-12-27 (§41.4).
+
+## 41 Diagnostik und Therapie in den Katalog aufgenommen (2026-12-27)
+
+Auftrag der Maintainer:in (Chat, 2026-12-26): für die verbleibenden Phasen Diagnostik (`diagnostics`) und Therapie
+(`treatment`) die Datenelemente entlang der Pfadmodelle aus den Primärquellen ziehen, nichts vermuten und immer nachlesen.
+Modell der Hauptsitzung und der KI-Agenten: Claude Opus 5.6.
+
+### 41.1 Quellen (Abruf 2026-12-26)
+
+| Quelle | Stand | Prüfung auf neuere Fassung |
+| --- | --- | --- |
+| Pfadmodelle Diagnostik, Behandlungsplanung, Behandlung, übergreifendes Modell | `v0.7.0-rc.3` (Commit `288f678`) | im Branch `dev` unverändert (Commit `dba99d6`) |
+| S3-LL Lungenkarzinom | 5.1, Juli 2026 | keine |
+| S3-LL Supportive Therapie | 2.1, Juni 2026 | keine |
+| S3-LL Psychoonkologie | 2.1, August 2023 | keine |
+| S3-LL Palliativmedizin | 3.1, Dezember 2026 | keine; mehrere Qualitätsindikatoren sind neu oder geändert, darunter QI 13 zur nicht medikamentösen Hilfe bei Atemnot (41.6) |
+| Onkopedia NSCLC, SCLC | April 2025, August 2026 | keine |
+| Deutsche Krebsgesellschaft: Erhebungsbogen Lunge K1, Datenblatt K1.1, FAQ, Erhebungsbögen Pathologie P1, Radioonkologie O1, ambulante Onkologie E1 | 11.12.2026; 15.12.2026; 11.12.2026; 11.12.2026; 30.10.2026; 28.07.2026 | Fassungen für das Auditjahr 2027. Durchgestrichene Stellen der Word-Dateien gelten nicht und wurden vor der Auswertung entfernt |
+| Einheitlicher onkologischer Basisdatensatz | Feldbeschreibung 2021 (BAnz AT 12.07.2021 B4), XML-Schema 3.1.0 vom 14.10.2026 | Schema 3.1.0 ist die neueste Fassung; die Register wollen es ab 01.04.2027 annehmen |
+| G-BA Mindestmengenregelungen, ASV-Richtlinie | in Kraft 06.08.2026 bzw. 22.09.2026 | keine |
+| SGB V §§ 27b, 64e, 65c; SGB VII §§ 9, 193, 202; UVAV §§ 2, 3, 5, 7; StrlSchG §§ 83, 85; StrlSchV §§ 115, 119, 124; GenDG §§ 3, 8, 9, 14; GenDV; BKRG; Sächsisches Krebsregistergesetz; BGB §§ 630c–630f; BKV | Online-Fassungen vom 2026-12-26 | gelesen |
+
+Nur das Landesrecht von Sachsen wurde gelesen. Das Modell zum Studieneinschluss blieb außen vor, weil es das
+Programm MASTER beschreibt. Internationale Leitlinien dienen nicht als Grundlage.
+
+### 41.2 Entscheidungen der Maintainer:in (2026-12-27)
+
+Freigabe im Chat: „Ja, alles übernehmen“. Grundlage war eine Liste mit allen 145 neuen Elementen (Definition, Werte, Codes,
+Belege, offene Punkte, Empfehlung je Element), den Änderungen an 70 vorhandenen Elementen, Glossar, Quellen, Kennzeichnung (§40)
+und den Korrekturen am FHIR-Export.
+
+| Nr. | Frage | Freigegeben |
+| --- | --- | --- |
+| 1 | Sieben Elemente mit schwächerer Grundlage aufnehmen? | Ja, alle sieben: `sharedDecisionDocumentation`, `spreadThroughAirSpaces`, `paraneoplasticSyndrome`, `palliativeCareInTreatmentPlanning`, `fertilityPreservationCounselling`, `tumorCellContent`, `offLabelUse`. |
+| 2 | Erste Therapielinie in der Phase Therapie führen, alle weiteren Linien in der Verlaufskontrolle (Surveillance)? | Ja. |
+| 3 | Bekommt eine Erhaltungstherapie einen eigenen Eintrag mit derselben Liniennummer? | Ja. |
+| 4 | Lungenfunktion und Operationsrisiko aufnehmen, obwohl Kapitel 6.7 der S3-Leitlinie Lunge ausgesetzt ist? | Ja, aber ohne Grenzwerte. |
+| 5 | Bei diesen Punkten von früheren Entscheidungen abweichen? | Ja, bei allen elf Punkten (Tabelle unten). |
+| 6 | Vorhandene Elemente in den neuen Phasen mitnutzen, statt sie zu verdoppeln? | Ja. |
+| 7 | Drei neue Elemente in der Phase Palliativversorgung führen? | Ja: `goalOfCare`, `dateOfDeath` und `tumorRelatedDeath`. |
+| 8 | Die Lesart „0..* gilt je Patient:in über alle Linien und Behandlungen“ im Glossar festhalten? | Ja, in GLOSSARY § 21. |
+| 9 | Aufzeichnungen zum Strahlenschutz und Angaben für andere Phasen später behandeln? | Ja, in eigenen Durchgängen. |
+| 10 | Wer prüft Thoraxchirurgie, Strahlentherapie und Pathologie? | offen, siehe 41.6 |
+
+Abweichungen von Entscheidungen und Empfehlungen vom Dezember 2026:
+
+| Früher | Jetzt | Grund |
+| --- | --- | --- |
+| Datum und Zugang der Operation nur als Teilangaben (r1-8) | Eigene Elemente `lungResectionDate` und `surgicalApproach` | Kennzahl 14 der DKG und das Krebsregister brauchen das Datum, Kennzahl 13 zählt den Zugang (videoassistiert, VATS, oder roboterassistiert, RATS). |
+| Zählung der Lymphknoten in einem Element (r1-2) | Zwei Elemente: `examinedLymphNodeCount` und `involvedLymphNodeCount` | Das Register führt zwei Felder (6.7 und 6.8). |
+| Empfehlung des molekularen Tumorboards nur als Teilangabe | Eigenes Element `molecularTumorBoardRecommendation` | Die Genomdatenverordnung verlangt feste Felder dafür. |
+| `treatmentRelatedDeath` als eigenes Element (Entscheidung der Maintainer:in Nr. 15; r3-3, r5-2) | Nicht aufgenommen | Nur eine internationale Quelle nennt die Angabe. Die 30-Tage-Letalität ergibt sich aus Operations- und Sterbedatum. |
+| `reasonForNoAnticancerTreatment` als eigenes Element (r5-5) | Zurückgestellt | Keine gelesene deutsche Quelle fragt nach dem Grund. |
+| Je Phase ein eigenes Element (Entscheidung 4) | `palliativeNeedsAssessment` gilt in jeder Phase | Es ist dieselbe Erhebung mit denselben Instrumenten. Mitgenutzte vorhandene Elemente: siehe Frage 6. |
+| Ende der Lokaltherapie als eigenes Element `localTherapyCompletionDate` (Entscheidung der Maintainer:in Nr. 5) | Nicht aufgenommen | Das Ende steht in `lungResectionDate` und `radiotherapyPeriod`. Ein eigenes Feld würde das Datum doppelt führen. |
+| Information über Psychoonkologie, Selbsthilfe und psychosoziale Beratung als drei Elemente (ergaenzungen-3, -21, -22) | Ein Element `supportServicesInformation` mit Liste | Es ist dieselbe Angabe mit Datum. Die Qualitätsindikatoren lassen sich aus den Werten zählen. |
+| Schwere einer Komplikation nach Clavien-Dindo (ergaenzungen-26, D42) | Skala entfällt; die Frage bleibt beim Element offen | Die gelesenen deutschen Quellen nennen die Skala für die Lunge nicht. |
+| Pathologischer Befund nur für die einzelne Metastase (D6, Empfehlung) | `metastasisPathologyFinding` gilt für jeden metastasenverdächtigen Befund | Empf. 6.13 der S3-Leitlinie Lunge verlangt die Sicherung nicht nur bei einer einzelnen Metastase. |
+| Ansprechen nach Radiochemotherapie: U = SNOMED CT 385432009 „Not applicable“ (D44) | U = 1156316003 „Cannot be determined“, dazu alle zehn Schlüssel des Registers | Eine Beurteilung, die unmöglich ist, ist nicht dasselbe wie eine, die nicht zutrifft. |
+
+### 41.3 Vorgehen und Gegenprüfung
+
+1. **Quellentexte:** alle Quellen als Text mit gedruckter Seitenzahl aufbereitet; Kennzahlen, Empfehlungen und Felder als Liste.
+2. **Auszug je Pfadschritt:** zwölf Bereiche, je ein KI-Agent mit eigener Quellenlektüre. Ergebnis: 353 Kandidaten mit
+   1716 Belegen. Ein Skript hat jede Belegstelle im Volltext gesucht (Seite und Wortlaut); es blieb kein Fehler.
+3. **Zusammenführung** in der Hauptsitzung: 145 neue Elemente, 41 vorhandene mitgenutzt, 46 nicht aufgenommen (mit Grund).
+4. **Kritik der Liste:** drei unabhängige KI-Agenten suchten nach Lücken, Dubletten und falschem Zuschnitt
+   (27 mögliche Lücken und 72 Hinweise zum Zuschnitt; alle bearbeitet).
+5. **Entwürfe:** 24 Pakete, je ein KI-Agent; danach je Paket ein zweiter Agent, der jede Angabe widerlegen sollte
+   (681 Berichtigungen).
+6. **Schlussprüfung** in der Hauptsitzung: Harmonisierung verwandter Elemente, Codes, Beziehungen, Pfadschritte.
+7. **Prüfung der Freigabeliste** durch vier weitere KI-Agenten: 41 Befunde, alle eingearbeitet.
+
+Die 119 nicht freigegebenen Entwürfe zu diesen Phasen vom Dezember 2026 (`docs/reviews/2026-12-03-quellen-extraktion/`) dienten nur
+als Hinweis. Kein Text wurde ungeprüft übernommen.
+
+### 41.4 Änderungen
+
+**145 neue Elemente**, Version 0.1.0, Status `AuthorDraft`. Quellen und Fundstellen stehen in jedem Element.
+
+| Gruppe | Elemente |
+| --- | --- |
+| Diagnostik: Bildgebung und Ausbreitung | `stagingCtThoraxAbdomen`, `stagingPetCt`, `stagingBrainImaging`, `supplementaryStagingImaging`, `regionalLymphNodeImagingFinding`, `regionalLymphNodeInvolvementPattern`, `clinicalTnmClassification`, `distantMetastasisSite`, `stageIIIAN2Subgroup`, `sclcDiseaseExtent`, `oligometastaticDiseaseStatus`, `oligometastaticBurden` |
+| Diagnostik: Gewebeprobe und Sicherung der Diagnose | `tissueSamplingProcedure`, `tissueSamplingDate`, `diagnosticProcedureInformedConsent`, `lungLesionPathologyFinding`, `regionalLymphNodePathologyFinding`, `metastasisPathologyFinding`, `pleuralFluidCytologyFinding`, `diagnosisConfirmationMethod`, `cancerDiagnosisDate`, `reasonForNoPathologicalConfirmation` |
+| Diagnostik: Pathologie und molekulare Befunde | `structuredPathologyReport`, `pathologySpecimen`, `immunohistochemicalMarkerExpression`, `proliferationIndexKi67`, `histologicGradeDiagnostics`, `pdl1TumorProportionScore`, `pdl1ImmuneCellScore`, `molecularPathologyTesting`, `driverAlterationFinding`, `tumorCellContent`, `specimenAdequacyForBiomarkerTesting`, `tumorClonalityAnalysis`, `geneticTestingConsent` |
+| Diagnostik: Vorstellung, Mitteilung und Meldung | `occupationalDiseaseSuspicionReport`, `pretherapeuticWeightLoss`, `paraneoplasticSyndrome`, `primaryTumorLaterality`, `previousMalignancy`, `primaryTumorImagingFinding`, `ecogPerformanceStatusDiagnostics`, `diagnosisCommunication`, `cancerRegistryNotification`, `cancerRegistryPatientInformation` |
+| Therapie: Operabilität und Tumorboard | `operabilityAssessment`, `resectabilityClassification`, `pulmonaryFunctionTestTreatment`, `surgicalRiskAssessment`, `geriatricAssessment`, `tumorBoardPresentation`, `finalPretherapeuticTumorBoardDecisionDate`, `tumorBoardTherapyRecommendation`, `tumorBoardRecommendationAgainstResection`, `tumorBoardRecommendationDeviation`, `tumorBoardGuidelineDeviation`, `molecularTumorBoardPresentation`, `molecularTumorBoardRecommendation` |
+| Therapie: Gespräche, Aufklärung und Einwilligung | `tumorBoardRecommendationDisclosure`, `sharedDecisionDocumentation`, `secondOpinionInformation`, `treatmentInformedConsent`, `dischargeConversation`, `illnessDisclosureStatus`, `patientEducationAndCounselling` |
+| Therapie: Operation | `lungResectionProcedure`, `lungResectionDate`, `surgicalApproach`, `surgeryIntent`, `lymphNodeDissectionExtent`, `operativeReport`, `postoperativeComplication`, `postNeoadjuvantRestaging` |
+| Therapie: Pathologie nach der Operation | `resectionPathologyReport`, `resectionSpecimen`, `pathologicalTumorSize`, `tumorExtentAndPleuralInvasion`, `resectionMarginDistance`, `additionalTumorFoci`, `nonNeoplasticLungFinding`, `spreadThroughAirSpaces`, `examinedLymphNodeCount`, `involvedLymphNodeCount`, `pathologicalTnmClassification`, `lymphovascularPerineuralInvasion`, `residualTumorClassification`, `histologicGrade`, `tumorRegressionGrade` |
+| Therapie: Bestrahlung und örtliche Verfahren | `radiotherapyCourse`, `radiotherapyPeriod`, `radiotherapyIntent`, `radiotherapyDoseFractionation`, `radiotherapyFractionationScheme`, `radiotherapyTechnique`, `chemoradiotherapySequence`, `radiotherapyEndReason`, `radiotherapyPlanAndRecord`, `justifyingIndicationTreatment`, `priorRadiotherapy`, `radiotherapyReviewVisit`, `localAblativeTherapyOfMetastases`, `responseAfterChemoradiotherapy`, `localInterventionalProcedure` |
+| Therapie: Systemtherapie | `systemicTherapyRegimenTreatment`, `systemicTherapyPeriod`, `systemicTherapyCycleCount`, `systemicTherapyEndReason`, `adverseEventCtcaeTreatment`, `checkpointInhibitorEligibility`, `offLabelUse`, `thromboembolismProphylaxis`, `laboratoryPanelTreatment`, `immunotherapySafetyAssessment`, `systemicTherapySetting`, `systemicTherapyIntent`, `platinumEligibility`, `plannedSystemicTherapyDuration` |
+| Therapie: Supportive Therapie | `supportiveMeasure`, `emetogenicRiskLevel`, `antiemeticProphylaxis`, `febrileNeutropeniaRiskClass`, `neurotoxicityAssessment`, `extravasationEvent`, `boneProtectiveTherapy`, `dentalExamForAntiresorptiveTherapy`, `audiometryForCisplatin`, `cardiovascularBaselineRisk`, `fertilityPreservationCounselling`, `nutritionalCounselling` |
+| Therapie: Psychosoziale Versorgung und Beratung | `malnutritionScreening`, `oncologicalBaselineScreening`, `psychoOncologicalDiagnosticInterview`, `supportServicesInformation`, `socialServiceCounselling`, `psychosocialDistressScreening` |
+| Therapie und Palliativversorgung: Nicht heilbare Erkrankung | `goalOfCare`, `palliativeNeedsAssessment`, `palliativeCareOfferDate`, `palliativeCareInTreatmentPlanning`, `incurableDiseaseStatus` |
+| Zentrum, Studie und Todesfall | `genomeSequencingProjectParticipation`, `centreCaseStatus`, `clinicalTrialParticipation`, `dateOfDeath`, `tumorRelatedDeath` |
+
+In der Phase `palliative` stehen davon `goalOfCare`, `dateOfDeath` und `tumorRelatedDeath`.
+
+**70 vorhandene Elemente**, davon vier brechend mit neuer ID (mit † markiert):
+
+| Element | Version | Änderung | Quelle / Begründung |
+| --- | --- | --- | --- |
+| `tnmStage` | 0.1.1 | Abgrenzung zu `clinicalTnmClassification` und `pathologicalTnmClassification` ergänzt; Wertebereich der Stadiengruppen genannt; offenen Punkt I1 entschieden; beide TNM-Elemente als Teile verknüpft; führende Elemente der Registerfelder genannt. | S3-LL Lungenkarzinom 5.1, Tab. 26, S. 161; MII KDS Onkologie 2026.0.3 |
+| `cancerDiagnosis` | 0.1.1 | Abgrenzung zu `cancerDiagnosisDate`, `diagnosisConfirmationMethod`, `primaryTumorLaterality` und `previousMalignancy` ergänzt; offenen Punkt I1 entschieden; neuen offenen Punkt zum Kennzeichen der Diagnosesicherheit ergänzt; führende Elemente der Registerfelder 5.6 und 5.9 genannt. | oBDS 3.1.0, Felder 5.6, 5.7, 5.8 und 5.9; ASV-Richtlinie, Anlage 1.1 a, Tumorgruppe 5, Nr. 3.3, S. 59 |
+| `tumorLocalisation` | 0.1.1 | Abgrenzung zu `primaryTumorLaterality`, `primaryTumorImagingFinding`, `resectionPathologyReport` und `distantMetastasisSite` ergänzt; offenen Punkt I1 entschieden; `primaryTumorLaterality` als Teil verknüpft. | oBDS 3.1.0, Feld 5.8; S3-LL Lungenkarzinom 5.1, Empf. 6.46, S. 162 |
+| `tumorHistology` | 0.1.1 | Abgrenzung zu den Berichten der Pathologie, zum Tag der Entnahme, zum Differenzierungsgrad und zu den Markern ergänzt. | S3-LL Lungenkarzinom 5.1, Kap. 6.6, S. 162 ff., und Tab. 47, S. 515; oBDS 3.1.0, Feld 6.1 |
+| `diagnosticReportDocument` | 0.1.2 | Abgrenzung zu `structuredPathologyReport` und `resectionPathologyReport` ergänzt; beide Berichte als Teile verknüpft; Nuklearmedizin als Rolle ergänzt (Bericht zur PET/CT). | S3-LL Lungenkarzinom 5.1, Tab. 46 und 47, S. 514 bis 517 |
+| `molecularRetestingCtdna` | 0.1.2 | Abgrenzung zu `molecularPathologyTesting` ergänzt. | S3-LL Lungenkarzinom 5.1, Empf. 6.61, S. 175, und Empf. 8.151, S. 387 |
+| `molecularResistanceFinding` | 0.2.1 | Abgrenzung zu `driverAlterationFinding` ergänzt; Verweis im offenen Punkt I2 angepasst. | S3-LL Lungenkarzinom 5.1, Empf. 6.61, S. 175 |
+| `recurrenceOrSecondPrimary` | 0.1.2 | Abgrenzung zu `distantMetastasisSite`, `previousMalignancy` und `tumorClonalityAnalysis` ergänzt. | oBDS 3.1.0, Felder 11.1 und 11.2 |
+| `invasiveWorkupProcedure` | 0.1.1 | Abgrenzung und Beziehung zu `tissueSamplingProcedure` ergänzt; offenen Punkt I1 entschieden. | S3-LL Lungenkarzinom 5.1, Empf. 5.13, S. 80, und Kap. 6.3.3, S. 128 ff. |
+| `screeningCaseConference` | 0.1.1 | Abgrenzung zu `tumorBoardPresentation` ergänzt; offenen Punkt I1 entschieden; Fundstelle DKG 1.2.6.c ergänzt. | DKG-Erhebungsbogen Lunge K1, Nr. 1.2.6.c |
+| `justifyingIndication` | 0.1.1 | Abgrenzung zu `justifyingIndicationTreatment` ergänzt; offenen Punkt I2 ergänzt. | StrlSchG § 83 Abs. 3 und § 85 Abs. 1 |
+| `ecogPerformanceStatusInitialEntry` | 0.1.1 | Abgrenzung zu `ecogPerformanceStatusDiagnostics` ergänzt; offenen Punkt I1 angepasst; führendes Element des Registerfelds 12.1 genannt. | oBDS 3.1.0, Feld 12.1; S3-LL Lungenkarzinom 5.1, Empf. 8.80, S. 288 |
+| `presentingSymptom` | 0.1.1 | Abgrenzung zu `pretherapeuticWeightLoss` und `paraneoplasticSyndrome` ergänzt. | S3-LL Lungenkarzinom 5.1, Empf. 8.34, S. 235; Onkopedia SCLC (August 2026), Tab. 1 |
+| `patientContactMasterData` | 0.1.1 | Offenen Punkt I2 entschieden (eigene Elemente vorhanden). | S3-LL Lungenkarzinom 5.1, Empf. 3.1, S. 42; § 202 SGB VII |
+| `tumorBoardDecision` | 0.1.2 | Abgrenzung zu den Elementen der Tumorkonferenz und zur Operabilität ergänzt; offenen Punkt I1 entschieden; acht Teilangaben als Teile verknüpft; führende Elemente der Registerfelder genannt. | oBDS 3.1.0, Felder 18.1, 18.2, 19.1 und 19.2; S3-LL Lungenkarzinom 5.1, Empf. 8.26, S. 233, und Empf. 17.2, S. 501 |
+| `treatmentIntent` | 0.1.1 | Abgrenzung zu `surgeryIntent`, `radiotherapyIntent`, `systemicTherapyIntent` und `goalOfCare` ergänzt; offenen Punkt I1 entschieden; führende Elemente der Registerfelder genannt. Kardinalität von 1..1 auf 0..* gelockert; Häufigkeit von „je Linie“ auf „je Therapieentscheidung“ geändert; offenen Punkt I2 entschieden (ohne tumorgerichtete Therapie kein Eintrag, das Ziel steht in `goalOfCare`). | oBDS 3.1.0, Felder 13.1, 14.1 und 16.1; BPMN-Modell Übergreifender Pfad, Ergebnis „Keine tumorgerichtete Therapie (Best Supportive Care)“; S3-LL Palliativmedizin 3.1, S. 146 |
+| `patientGoalsAndPreferences` | 0.1.1 | Abgrenzung zu `goalOfCare` und `sharedDecisionDocumentation` ergänzt. | S3-LL Palliativmedizin 3.1, Kap. 8.2 und 8.3, S. 143 bis 147; S3-LL Lungenkarzinom 5.1, Empf. 7.1, S. 191 |
+| `treatmentDecisionDocumentation` | 0.1.1 | Abgrenzung zu `goalOfCare` und `sharedDecisionDocumentation` ergänzt; `goalOfCare` als Teil verknüpft. | S3-LL Palliativmedizin 3.1, Kap. 8.2 und 8.3, S. 143 bis 147 |
+| `cancerTreatmentHistory` | 0.1.1 | Abgrenzung zu den Elementen der Therapie und zu `priorRadiotherapy` ergänzt; Behandlungen der Therapiephase verknüpft; führende Elemente der Registerfelder genannt; offener Punkt zur Form der Beziehungen ergänzt. Verweis im offenen Punkt I1 um `systemicTherapyRegimenTreatment` ergänzt. | oBDS 3.1.0, Felder 13 bis 16; StrlSchV § 119 Abs. 3; Folge der neuen Grenze zwischen den beiden Regime-Elementen |
+| `ecogPerformanceStatusSurveillance` | 0.1.2 | Abgrenzung zu `ecogPerformanceStatusDiagnostics` ergänzt. | S3-LL Lungenkarzinom 5.1, Empf. 8.80, S. 288 |
+| `ecogPerformanceStatus` | 0.1.3 | Abgrenzung zu `ecogPerformanceStatusDiagnostics` und `ecogPerformanceStatusSurveillance` ergänzt; Beziehung zum neuen Element ergänzt. | S3-LL Lungenkarzinom 5.1, Empf. 8.80, S. 288 |
+| `weightChangePercent` | 0.1.2 | Abgrenzung zu `pretherapeuticWeightLoss` ergänzt. | S3-LL Lungenkarzinom 5.1, Empf. 8.34, S. 235 |
+| `treatmentSideEffectOrComplication` | 0.1.1 | Abgrenzung zu `adverseEventCtcaeTreatment`, `adverseEventCtcae` und `postoperativeComplication` ergänzt; beide neuen Elemente als Unterbegriffe verknüpft. | oBDS 3.1.0, Felder 13.5 und 15.1 bis 15.3 |
+| `postTherapyComplication` | 0.1.2 | Abgrenzung zu `postoperativeComplication` und `adverseEventCtcaeTreatment` ergänzt; Verweis auf `adverseEventCtcaeTreatment` auch in der Definition; führende Elemente der Registerfelder genannt. | oBDS 3.1.0, Felder 13.5 und 15.1 bis 15.3 |
+| `ctThoraxFinding` | 0.2.1 | Abgrenzung zu `responseAfterChemoradiotherapy` ergänzt; offenen Punkt I2 entschieden. | S3-LL Lungenkarzinom 5.1, Empf. 16.6, S. 497 |
+| `prophylacticCranialIrradiationStatus` | 0.1.1 | Abgrenzung zu `radiotherapyCourse` ergänzt; Verweis im offenen Punkt I1 angepasst. Wert „PCI nicht angezeigt“ in Werteliste, Definition und Anleitung ergänzt; offenen Punkt I1 entschieden, I2 um den neuen Wert ergänzt. | S3-LL Lungenkarzinom 5.1, Tab. 45, Qualitätsindikator 15; S3-LL Lungenkarzinom 5.1, Empf. 9.17, S. 427; Empf. 9.26, S. 443; Empf. 9.37, S. 450 |
+| `firstFollowUpVisitDate` | 0.1.2 | Offenen Punkt I1 angepasst (Bezugsdatum steht jetzt in drei Elementen der Therapie). | S3-LL Lungenkarzinom 5.1, Empf. 16.4 und 16.5, S. 497 |
+| `baselineLaboratoryPanel` | 0.1.1 | Abgrenzung zu `laboratoryPanelTreatment` ergänzt. | Folge des neuen Elements `laboratoryPanelTreatment` |
+| `laboratoryPanelSurveillance` | 0.1.1 | Abgrenzung zu `laboratoryPanelTreatment` und `immunotherapySafetyAssessment` ergänzt; offenen Punkt I3 ergänzt. | S3-LL Supportive Therapie 2.1, Empf. 13.3 und Tab. 99, S. 630 |
+| `recistResponse` | 0.2.1 | Offenen Punkt I1 um die Werteliste des neuen Elements ergänzt; neuen offenen Punkt zur Datenquelle im Modellvorhaben ergänzt. | oBDS 3.1.0, Feld 17.2 |
+| `bodyMassIndex` | 0.1.1 | Offenen Punkt I1 angepasst (Verweis auf `pretherapeuticWeightLoss` statt auf den nicht aufgenommenen Entwurf `bodySurfaceArea`). | S3-LL Lungenkarzinom 5.1, Empf. 8.34, S. 235; Prüfbericht vom Dezember 2026 (kein eigenes Element für die Körperoberfläche) |
+| `curativeTreatmentModality` | 0.1.1 | `chemoradiotherapySequence` als Teil verknüpft; führende Elemente der Registerfelder genannt; neuen offenen Punkt zur photodynamischen Therapie ergänzt. Verweis im offenen Punkt I2 auf `systemicTherapyRegimenTreatment` umgestellt. | Eigene Entscheidung r4-3 (Prüfbericht vom Dezember 2026); oBDS 3.1.0, Felder 13.1, 14.1, 14.7 und 16.1; S3-LL Lungenkarzinom 5.1, Empf. 10.17, S. 465; Folge der neuen Grenze zwischen den beiden Regime-Elementen |
+| `systemicTherapyRegimen` † | 0.2.0 | Fünf Teilangaben zur Systemtherapie verknüpft; in den Zuordnungen zum Krebsregister und zum FHIR-Profil genannt, wo sie stehen; offenen Punkt I1 um die Frage zur Intention gekürzt, sie ist beantwortet. Auf Systemtherapien ab der zweiten Therapielinie eingegrenzt (Bedeutungsänderung). Fundstellen zu Erstlinie und Konsolidierung stehen jetzt in `systemicTherapyRegimenTreatment`; Fundstellen zur Zweitlinie und zwei Wirkstoffe der Zweitlinie ergänzt. | oBDS 3.1.0, Felder 16.1, 16.2, 16.5, 16.7 und 16.8; S3-LL Lungenkarzinom 5.1, Empf. 9.23, S. 437; Onkopedia NSCLC (April 2025), Kap. 6.1.6.2.2.2, S. 50; Onkopedia SCLC (August 2026), Kap. 6.1.2, S. 26 bis 30 |
+| `postInductionEvaluationDate` | 0.1.1 | `adverseEventCtcaeTreatment` als Teil verknüpft. Zuordnung zur Linie um `systemicTherapyRegimenTreatment` ergänzt. | S3-LL Lungenkarzinom 5.1, Empf. 16.9, S. 499 |
+| `surveillanceVisit` | 0.1.1 | `adverseEventCtcaeTreatment` als Teil verknüpft. | S3-LL Lungenkarzinom 5.1, Empf. 16.9, S. 499 |
+| `pulmonaryFunctionTest` | 0.1.2 | Abgrenzung zu `pulmonaryFunctionTestTreatment` ergänzt. | Onkopedia NSCLC (April 2025), Kap. 5.6.1 mit Tab. 10, S. 20 und 21 |
+| `fev1PercentPredicted` | 0.1.2 | Abgrenzung zu `pulmonaryFunctionTestTreatment` ergänzt. | Onkopedia NSCLC (April 2025), Kap. 5.6.1 mit Tab. 10, S. 20 und 21 |
+| `dlcoPercentPredicted` | 0.1.2 | Abgrenzung zu `pulmonaryFunctionTestTreatment` ergänzt. | Onkopedia NSCLC (April 2025), Kap. 5.6.1 mit Tab. 10, S. 20 und 21 |
+| `noduleSizeMeasurement` | 0.1.1 | Offenen Punkt I3 berichtigt (250 mm³ gilt in drei Empfehlungen). | S3-LL Lungenkarzinom 5.1, Empf. 6.33, S. 137; Empf. 6.42, S. 140; Empf. 6.43 und 6.44, S. 141 |
+| `psychoOncologyReferral` | 0.2.1 | Abgrenzung zu `psychosocialDistressScreening` und `psychoOncologicalDiagnosticInterview` ergänzt; klargestellt, dass eine Vermittlung nicht an das Krebsregister gemeldet wird. | DKG-Erhebungsbogen Lunge K1, Nr. 1.4.2; S3-LL Psychoonkologie 2.1, Kap. 7, S. 49 ff. |
+| `psychoOncologyContact` | 0.1.1 | Abgrenzung zu `psychoOncologicalDiagnosticInterview` und `socialServiceCounselling` ergänzt. Tag und Dauer des Gesprächs als Teilangaben ergänzt, mit Registerfeld und Fundstellen. | DKG-Erhebungsbogen Lunge K1, Nr. 1.4.2 und 1.5; oBDS 3.1.0, Felder 25.1 und 25.3; DKG-Erhebungsbogen Lunge K1, Nr. 1.4.2; oBDS 2021, Felder 25.1 bis 25.3, S. 31; S3-LL Psychoonkologie 2.1, Kap. 12.2.4, S. 166 |
+| `distressThermometerScore` | 0.2.1 | Abgrenzung zu `psychosocialDistressScreening` ergänzt. | DKG-Datenblatt Lunge K1.1, Kennzahl 5; S3-LL Psychoonkologie 2.1, Tab. 8, S. 55 |
+| `rehabilitationAndSocialCounselling` | 0.1.1 | Abgrenzung zu `supportServicesInformation` und `socialServiceCounselling` ergänzt; offenen Punkt I2 entschieden; führendes Element des Registerfelds 25 genannt. | S3-LL Lungenkarzinom 5.1, Empf. 8.77, S. 287; DKG-Datenblatt Lunge K1.1, Kennzahl 6 |
+| `earlyPalliativeReferral` | 0.1.2 | Abgrenzung zu `palliativeCareOfferDate`, `palliativeCareInTreatmentPlanning` und `palliativeCareTier` ergänzt; `palliativeCareOfferDate` als Teil verknüpft. | S3-LL Lungenkarzinom 5.1, Empf. 8.2 und 8.3, S. 202 |
+| `symptomAssessmentInstrument` | 0.1.2 | Abgrenzung zu `palliativeNeedsAssessment` ergänzt. | DKG-Erhebungsbogen Lunge K1, Nr. 9.1 |
+| `birthYear` | 0.1.1 | Offenen Punkt I1 um die Vorgabe des Krebsregisters ergänzt. | SächsKRegG § 2 Abs. 4 Nr. 4; oBDS 2021, Feld 3.10 |
+| `occupationalHistory` | 0.1.1 | Offenen Punkt I3 um die Angaben für die Anzeige einer Berufskrankheit ergänzt. | UVAV § 5 Abs. 1 Nr. 1 Buchst. k und l |
+| `recommendedManagement` | 0.1.1 | Offenen Punkt I5 entschieden (Verfahren und Behandlung ohne Sicherung haben eigene Elemente). | S3-LL Lungenkarzinom 5.1, Empf. 6.37, S. 139, und Empf. 6.43 und 6.44, S. 141 |
+| `ctThoraxInitialEntry` | 0.1.1 | Offenen Punkt I3 an das neue Element `stagingCtThoraxAbdomen` angepasst; beide Schritte „CT durchführen“ des Diagnostikmodells ergänzt. | S3-LL Lungenkarzinom 5.1, Empf. 6.5, S. 121 |
+| `workupOutcome` | 0.1.1 | Neuen offenen Punkt zur Geltung in der Diagnostik ergänzt. | BPMN-Modell Übergreifender Pfad, Ereignis „Kein Lungenkarzinom“ |
+| `priorScreeningImagesAvailability` | 0.1.1 | Neuen offenen Punkt zu mitgebrachten CT-Bildern in der Diagnostik ergänzt. | BPMN-Modell Diagnostik, Entscheidung „Hat Patient:in CT-Befund/-Bild dabei?“ |
+| `comorbidity` | 0.1.2 | Neuen offenen Punkt zur Angabe „keine Begleiterkrankungen bekannt“ ergänzt. | BPMN-Modell Behandlungsplanung, Entscheidung „Komorbiditäten vorhanden?“ |
+| `initialEntryOutcome` | 0.1.1 | Neuen offenen Punkt zum Ende der Abklärung in der Klinik ergänzt. | BPMN-Modell Diagnostik, Entscheidung „Verdacht auf Lungenkarzinom?“ |
+| `abnormalResultDiscussion` | 0.1.1 | Offenen Punkt I4 um die Gespräche in der Klinik ergänzt. | BPMN-Modell Diagnostik, Schritt „Befundbesprechung mit Patient:in durchführen“ |
+| `phq9DepressionScore` | 0.1.2 | Abgrenzung zu `psychosocialDistressScreening` ergänzt. | S3-LL Psychoonkologie 2.1, Tab. 8, S. 55 |
+| `anxietyHadsScore` | 0.2.1 | Abgrenzung zu `psychosocialDistressScreening` ergänzt. | S3-LL Psychoonkologie 2.1, Tab. 8, S. 55 |
+| `occupationalCarcinogenExposure` | 0.1.1 | Abgrenzung zu `occupationalDiseaseSuspicionReport` ergänzt. | Siebtes Buch Sozialgesetzbuch, § 202 |
+| `pulmonaryNoduleFinding` | 0.1.1 | Abgrenzung zu `primaryTumorImagingFinding` ergänzt. Adresse in der openEHR-Zuordnung berichtigt (Text statt Kennung). | S3-LL Lungenkarzinom 5.1, Tab. 21, S. 152 und 153 |
+| `curativeRecurrencePotential` | 0.1.1 | Abgrenzung zu `incurableDiseaseStatus` ergänzt. | S3-LL Palliativmedizin 3.1, Kap. 3 (Glossar), S. 39 und 40 |
+| `laboratoryResultsReport` | 0.1.1 | Abgrenzung zu `laboratoryPanelTreatment` und `laboratoryPanelSurveillance` ergänzt. | S3-LL Lungenkarzinom 5.1, Empf. 8.34, S. 235; S3-LL Supportive Therapie 2.1, Tab. 98, S. 628 |
+| `spiritualNeedsAssessment` | 0.2.1 | Abgrenzung zu `palliativeNeedsAssessment` ergänzt. | S3-LL Palliativmedizin 3.1, Empf. 5.1, S. 52 |
+| `advanceCarePlanning` | 0.1.2 | Abgrenzung zu `goalOfCare` ergänzt. | S3-LL Palliativmedizin 3.1, S. 146 |
+| `therapyLineNumber` | 0.1.2 | Kardinalität von 0..1 auf 0..* gelockert (je Linie ein Eintrag); Beziehung zu `systemicTherapyRegimenTreatment` ergänzt. | Lesart von `0..*` bei Therapielinien, freigegeben als Frage 8 (41.2) |
+| `currentMedicationPlan` | 0.1.1 | Beziehung zu `systemicTherapyRegimenTreatment` ergänzt. | Folge der neuen Grenze zwischen den beiden Regime-Elementen |
+| `adverseEventCtcae` † | 0.2.0 | Auf Systemtherapien ab der zweiten Therapielinie eingegrenzt (Bedeutungsänderung); Abgrenzung zu `adverseEventCtcaeTreatment` und `postoperativeComplication` ergänzt. | oBDS 3.1.0, Felder 13.5 und 15.1 bis 15.3 |
+| `immuneRelatedAdverseEvent` † | 0.2.0 | Auf Therapien ab der zweiten Therapielinie eingegrenzt (Bedeutungsänderung); Abgrenzung zu `adverseEventCtcaeTreatment` ergänzt. | oBDS 3.1.0, Felder 15.1 bis 15.3 |
+| `adverseEventCtcaeGrade` † | 0.3.0 | Auf Systemtherapien ab der zweiten Therapielinie eingegrenzt (Bedeutungsänderung); Abgrenzung zu `adverseEventCtcaeTreatment` ergänzt. | oBDS 3.1.0, Feld 15.1 |
+| `dischargeOrVisitReport` | 0.1.1 | Vorgaben zu Inhalt, Empfänger und Frist des Arztbriefs mit Fundstellen ergänzt; Definition nennt die Hausarztpraxis nicht mehr als einzigen Empfänger. | DKG-Erhebungsbogen Lunge K1, Nr. 1.3.3; DKG-Erhebungsbogen Hämatologie und Onkologie E1, C19; ASV-Richtlinie, § 15, S. 13 |
+| `tobaccoCessationCounselling` | 0.1.3 | Geltung ab der Diagnose in allen Phasen festgehalten, mit zwei Fundstellen; Abgrenzung zu `tobaccoCessationOfferScreening` ergänzt; offenen Punkt I2 entschieden. | S3-LL Lungenkarzinom 5.1, Empf. 4.3 und 4.4, S. 62, Kap. 4.2.3.1, S. 66, und Empf. 9.14, S. 424; DKG-Erhebungsbogen Lunge K1, Nr. 1.9.2 |
+| `riskFactorAndAlert` | 0.1.1 | Aufzählung der Definition um Risiken für eine Immuntherapie ergänzt, mit vier Codes und einer Fundstelle; Abgrenzung zu `checkpointInhibitorEligibility` und offener Punkt zum Datenschutz ergänzt; zwei Pfadschritte ergänzt (Behandlungsplanung und Monitoring, dessen Anmerkung Empf. 8.87 nennt), dazu die Onkologie als erfassende Rolle in der Klinik. | S3-LL Lungenkarzinom 5.1, Empf. 8.87, S. 294, und Empf. 8.103, S. 314; Prüfbericht vom Dezember 2026 (ergaenzungen-17) |
+
+**Weitere Dateien**
+
+| Datei | Änderung | Begründung |
+| --- | --- | --- |
+| `registry/sources.yaml`, `registry/verification-runs.yaml` | 19 neue Quellen (jetzt 63), drei Prüfläufe | Fundstellen der neuen Elemente |
+| `scripts/build-fhir-logical-models.py` | Tumorentität im Logical Model von `1..*` auf `0..*` | 51 Elemente der Früherkennung haben keine Tumorentität; der Export ließ sich nicht fehlerfrei übersetzen (§40.4) |
+| `schemas/data-element.schema.json` | nur Beschreibungstexte zu den Phasen | Phasen sind jetzt befüllt |
+| `GLOSSARY.md` | neuer §24 mit 75 Begriffen; Lesart von `0..*` in §21 | Glossar-Pflicht, Frage 8 |
+| `NOTICE.md`, `README.md` | Zahlen, Quellentabelle, zwei Vermerke zu LOINC-Codes (101807-6 „Malnutrition risk screen results indicator“, 70633-3 „Functional Assessment of Cancer Therapy for patients with neurotoxicity questionnaire - 12 items - version 4 (FACT-GOG-NTX 12) [FACIT]“) | Lizenzbedingungen |
+| `templates/acceptance/`, `templates/datenelement-abnahme.xlsx` | Blätter Diagnostik (4 Themen) und Therapie (10 Themen); sieben erledigte Fragen entfernt, zwei angepasst | neue Elemente; Stellen sind Vorschläge |
+| `elements/diagnostics/README.md`, `elements/treatment/README.md` | neu gefasst | Einstieg je Phase |
+| `AGENTS.md`, `AI_USAGE.md`, `docs/methodology.md`, `docs/acceptance-procedure.md`, `docs/howto-add-element.md`, `docs/schema-2.0-migration.md`, `elements/initial-entry/README.md`, `docs/reviews/2026-12-03-quellen-extraktion/README.md` | Zahlen, Phasen, Verweise | Doku-Konsistenz |
+| `catalog/`, `docs/phases-overview.md` | neu erzeugt | Skript |
+
+**Nicht aufgenommen (46):** `diagnosticReferenceLevelExceedance`, `somatostatinReceptorImaging`, `examinationRadiationExposure`, `brainMetastasisStatus`, `histologySpecimenNumber`, `molecularActionabilityTier`, `genomicNetworkEnrolment`, `followUpStatus`, `healthInsuranceData`, `identityDataForRegistry`, `comorbidityIndexScore`, `expectedTreatmentAdherence`, `performanceStatusLimitationCause`, `preoperativeCardiacAssessment`, `primaryTherapyStartDate`, `reasonForNoAnticancerTreatment`, `immuneRelatedAdverseEventEducation`, `cardiacMonitoringDuringTherapy`, `glucocorticoidTherapyPrecautions`, `surgeryUrgency`, `intraoperativeFrozenSection`, `tumorFreeLungTissuePreservation`, `viableTumorPercentage`, `treatmentRelatedDeath`, `operatingSurgeon`, `localTherapyCompletionDate`, `organAtRiskDose`, `biologicallyEffectiveDose`, `palliativeRadiotherapyIndicationReview`, `progressionPattern`, `tumorStatusBySite`, `bodySurfaceArea`, `remissionPressureAssessment`, `systemicTherapyAdministration`, `tumorCavitation`, `therapyFreeInterval`, `complementaryMedicineUse`, `palliativeNeedsAssessmentTreatment`, `consentToInvolveRelatives`, `treatmentLimitation`, `preferredPlaceOfCareAndDeath`, `healthCareProxyPerson`, `caregiverSupportOffer`, `dyspneaTreatableCause`, `artificialNutritionHydration`, `nonPharmacologicalDyspneaMeasure`. Gründe: schon in einem anderen Element enthalten, berechenbar, ohne Beleg in den gelesenen Quellen, Verwaltungsdaten oder für eine andere Phase vorgemerkt.
+
+### 41.5 Prüfergebnisse
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `scripts/validate.py` | 320 von 320 Elementen gültig |
+| Belegstellen | alle Fundstellen der Kandidaten maschinell im Volltext gesucht; danach zweite Lesung je Paket |
+| MII TermServ (SNOMED CT 20261201, LOINC 2.83, NCIt 26.0.5, ATC 2026) | 1335 Codings bestätigt, keine Abweichung, 149 lokal |
+| tx.fhir.de | 1292 bestätigt; 43 dort nicht prüfbar (NCIt, ICD-O-3, DICOM, RadLex, HL7, ICF) |
+| Hinweise Dritter zu LOINC-Codes (tx.fhir.org) | zwei neue Vermerke in `NOTICE.md` |
+| FHIR-Export mit SUSHI | SUSHI 3.20.0: 0 Fehler, 0 Warnungen bei 320 Elementen (vorher 52 Fehler) |
+| Dubletten (`scripts/check-duplicates.py`) | keine Dublette; 170 ähnliche Paare mit einem neuen Element, davon 85 mit Verweis aufeinander und 85 ohne; 78 dieser 85 teilen nur Codes aus ihren Wertelisten (zum Beispiel „Unknown“), bei sieben ist der gemeinsame Code auf mindestens einer Seite der Elementcode (41.6) |
+| Lizenz und Datenschutz (`scripts/check-license-privacy.py`) | keine neuen Meldungen (318 bekannte) |
+| Generierte Sichten, Abnahme-Mappe | neu erzeugt, 320 Elemente |
+
+### 41.6 Offen
+
+- **Klinische Prüfung** aller 145 neuen und der geänderten Elemente. In den neuen Elementen stehen 725 offene Punkte, im ganzen
+  Katalog 1180.
+- **Mit den Antworten aus 41.2 erledigt** sind 14 Punkte in 12 neuen Elementen (`status: decided`). Alle anderen Fachfragen bleiben
+  offen, auch einzelne zur Aufnahme eines Elements; sie gehören in die klinische Prüfung.
+- **Ähnliche Paare mit demselben Elementcode, ohne Verweis aufeinander** (41.5): `postNeoadjuvantRestaging` mit `ctThoraxFinding` und mit
+  `currentTumorStatus`, `molecularTumorBoardPresentation` mit `screeningCaseConference`, `sharedDecisionDocumentation` mit
+  `participationDecision`. Zu klären ist, ob dort eine Abgrenzung im Text fehlt.
+- **Beziehungen nur in einer Richtung** (schon vorher so): `tumorBoardDecision` hasPart `curativeRecurrencePotential` und
+  `currentTumorStatus` generalizes `recurrenceOrSecondPrimary`; die Gegenrichtungen fehlen.
+- **Prüfende Stellen** für Thoraxchirurgie, Strahlentherapie und Pathologie fehlen in der Abnahme-Mappe.
+- **Schwächere Grundlage:** bei den sieben Elementen aus Frage 1; bei fünf Teilangaben der Lungenfunktion (ppoFEV1, ppoTLCO,
+  ppoVO2max, VO2max, SaO2) nur das Pfadmodell und das ausgesetzte Kap. 6.7.
+- **Für andere Phasen vorgemerkt:** Muster der Progression und Tumorstatus je Ort (Verlaufskontrolle), Vitalstatus (Nachsorge),
+  Therapiebegrenzung und nicht medikamentöse Hilfe bei Atemnot (Palliativversorgung); Aufzeichnungen nach § 85 StrlSchG.
+- **OPS 2027** gilt ab 2027-01-01: OPS-Codes danach neu prüfen.
+- **Nicht gelesen:** Krebsregistergesetze der anderen Länder, S3-Leitlinien Komplementärmedizin und Klinische Ernährung, Empfehlungen
+  europäischer und amerikanischer Fachgesellschaften zum Operationsrisiko, WHO-Klassifikation, Vertrag nach § 64e SGB V.
+- **Abbildungen** ohne lesbaren Text sind am Bild abgelesen, nicht maschinell geprüft.
+- **Auffälligkeiten in den Pfadmodellen** (hier nicht geändert, dem Pfad-Repository nicht gemeldet):
+  - Behandlungsplanung: Die Schritte zu Komorbiditäten und Lungenfunktion (Empf. 6.67 bis 6.71) und die Abschätzung der Letalität im Tumorboard stützen sich auf Kapitel 6.7. Es ist seit 2026 ausgesetzt.
+  - Therapie: Empf. 8.23 und 8.24 stehen als Expertenkonsens im Modell, laut Leitlinie haben sie Grad B (S. 228). Empf. 8.48 und 8.50 stehen mit Grad A, laut Leitlinie haben sie Grad B (S. 254).
+  - Therapie, Schritt Radiotherapie: Empf. 5.68 gibt es in der S3-Leitlinie Lunge 5.1 nicht.
+  - Therapie, Schritt Monitoring: Genannt sind Empf. 8.87 und 8.102. 8.87 passt. 8.102 regelt die Dauer der Therapie; gemeint ist wohl 8.103 (S. 314).
+  - Therapie, Verlaufskontrolle: Das Modell nennt unter zielgerichteter Therapie eine Bildgebung mit MRT des Gehirns alle 6–8 Monate. Die gelesenen Empfehlungen nennen Abstände nur für das Gehirn: bei EGFR zum Beispiel 6 oder 12 Monate (Empf. 8.120), bei anderen Veränderungen 3–9 Monate (zum Beispiel Empf. 8.132).
+  - Diagnostik: Der ECOG-Status ist mit Empf. 6.1 belegt. Sie nennt ihn nicht; er steht im Text auf S. 113 und in Tab. 19.
+  - Diagnostik: Das Basislabor nennt Schilddrüsenwerte („THS“) mit Verweis auf Kap. 6.2. Dort stehen keine.
+  - Diagnostik: Die Bedenkfrist von 24 Stunden steht in keiner gelesenen Quelle. § 630e BGB verlangt nur eine rechtzeitige Aufklärung.
+  - Übergreifendes Modell: Es nennt den DKG-Erhebungsbogen J2, an einer Stelle auch die Vorschau K1. Für Audits ab dem 1. Januar 2027 gilt K1 (Stand 11.12.2026).
+  - Die Modelle für Diagnostik und Behandlungsplanung haben keinen eigenen Schritt für die molekulare Testung oder die Einwilligung in eine genetische Untersuchung. Für PD-L1 hat kein Modell einen Schritt. Das Modell der Behandlung kennt nur die Resistenztestung, das Modell zum Studieneinschluss die Sequenzierung mit Einwilligung im Programm MASTER.

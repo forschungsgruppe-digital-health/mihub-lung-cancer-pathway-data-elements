@@ -1,0 +1,220 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.primaryTumorLaterality.v0.1
+uuid: 2223c64b-6d31-4a7f-8d31-d29b83b791d5
+schema_version: '2.1'
+name: primaryTumorLaterality
+label_de: Seite des Primärtumors
+definition_de: Angabe, auf welcher Körperseite der Primärtumor der Lunge sitzt (links, rechts, beidseitig
+  oder in der Mitte).
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: diagnose
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-seitenlokalisation
+  notes: 'Verbindlich sind die Schlüssel des onkologischen Basisdatensatzes (oBDS 3.1.0): L = links, R
+    = rechts, B = beidseitig, M = mittig, U = unbekannt, T = trifft nicht zu. Die uri nennt die passende
+    Werteliste der Medizininformatik-Initiative (MII). Übersetzung nach SNOMED CT laut Zuordnungstabelle
+    der MII (Paket Onkologie 2026.0.3): L = 7771000, R = 24028007, B = 51440002, M = 260528009, U = 261665006,
+    T = 385432009. Der Elementcode C198954 aus dem NCI Thesaurus (NCIt) meint die Seite des Körpers oder
+    Organs, auf der ein Primärtumor liegt; ihn kennt nur der MII TermServ (NCIt 26.0.5). SNOMED CT hat
+    solche Codes nur für andere Organe, zum Beispiel für den Kehlkopf. LOINC 20228-3 „Anatomic part Laterality“
+    meint die Seite eines beliebigen Körperteils, nicht die eines Tumors, und steht in der LOINC-Klasse
+    für Herzultraschall (CARD.US); er ist deshalb nicht eingetragen (Suche 2026-12-27).'
+  codings:
+  - system: ncit
+    code: C198954
+    display: Primary Tumor Laterality
+    role: concept
+  - system: snomed-ct
+    code: '7771000'
+    display: Left
+    role: value
+  - system: snomed-ct
+    code: '24028007'
+    display: Right
+    role: value
+  - system: snomed-ct
+    code: '51440002'
+    display: Right and left
+    role: value
+  - system: snomed-ct
+    code: '260528009'
+    display: Median
+    role: value
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+    role: value
+  - system: snomed-ct
+    code: '385432009'
+    display: Not applicable
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tumorzuordnung
+  path: Meldung/Tumorzuordnung/Seitenlokalisation
+  notes: Feld 5.8, freiwillig (0..1), in jeder Meldung vorgesehen. Schlüssel L, R, B, M, U und T. Zu B
+    sagt nur eine Erläuterung im Schema, dass für bestimmte Tumoren zwei Meldungen nötig sind; geprüft
+    wird das nicht, und welche Tumoren gemeint sind, steht dort nicht.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-diagnose-primaertumor
+  resource: Condition
+  path: Condition.bodySite.coding:primaertumorSeitenlokalisation
+  notes: MII KDS Onkologie 2026.0.3. Freiwillig (0..1), feste Werteliste mit den sechs Schlüsseln des
+    oBDS. Eine zweite Stelle für die Seite gibt es am ICD-10-GM-Code (Condition.code.coding:icd10-gm.extension:Seitenlokalisation);
+    ihre Werteliste kennt nur links, rechts und beidseitig.
+instruction_de: 'Bei der Diagnose je Primärtumor einen Wert eintragen. Es zählt die Seite, auf der der
+  Primärtumor sitzt; Metastasen auf der anderen Seite ändern sie nicht. Zwei Primärtumoren auf verschiedenen
+  Seiten ergeben zwei Einträge (L und R). Auch das Krebsregister sieht bei Tumoren auf beiden Seiten eines
+  paarigen Organs zwei Meldungen vor (onkologischer Basisdatensatz, oBDS, Feld 5.8, sollte). Ist die Seite
+  nicht bekannt, U eintragen. Verbindlichkeit: Krebsregister (Meldepflicht bei paarigen Organen, in Sachsen
+  nach § 2 Abs. 5 Nr. 3 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von vier
+  Wochen; oBDS, Feld 5.8, im Schema 3.1.0 freiwillig). Die Leitlinie nennt die Seite nicht als eigene
+  Angabe. Sie verlangt aber die genaue TNM-Klassifikation (Empf. 6.45), und dafür muss die Seite bekannt
+  sein (Tab. 21, 22 und 25).'
+constraints_de: Der Lungenlappen oder Bronchus steht in tumorLocalisation, die zentrale oder periphere
+  Lage in primaryTumorImagingFinding, das Segment am Operationspräparat in resectionPathologyReport. Auf
+  welcher Seite auffällige oder befallene Lymphknoten liegen, zeigt ihre Station in regionalLymphNodeImagingFinding
+  und regionalLymphNodePathologyFinding, soweit die Station eine Seite hat. Fernmetastasen stehen in distantMetastasisSite,
+  weitere Herde am Operationspräparat in additionalTumorFoci. Ob ein zweiter Herd ein eigener Primärtumor
+  ist, steht in tumorClonalityAnalysis. Wie viele Primärfälle ein Zentrum bei Tumoren auf beiden Seiten
+  zählt, gehört zu centreCaseStatus.
+care_process:
+  trigger: Die Krebsdiagnose wird gestellt.
+  frequency:
+    patterns:
+    - once
+    notes: Je Primärtumor einmal. Der onkologische Basisdatensatz sieht die Angabe in jeder Meldung vor.
+  responsible_roles:
+  - radiologist
+  - physician
+  - tumor-documentalist
+  role_notes: Im Pfadmodell führt die Radiologie die CT durch. Welche Berufsgruppe die Seite einträgt,
+    nennen die gelesenen Quellen nicht. Für die Meldung an das Krebsregister ist in einer Einrichtung
+    die ärztliche Leitung zuständig; sie kann die Pflicht auf eine Ärzt:in übertragen (SächsKRegG § 7
+    Abs. 2).
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1hdu93w
+    label: CT durchführen Thorax + Oberbauch (EK 6.4), Zugang über Überweisung
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_07er6xk
+    label: CT durchführen Thorax + Oberbauch (EK 6.4), Zugang über Notaufnahme
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 5.8 Primärtumor Seitenlokalisation: Betroffene Seite des Organs mit den Schlüsseln
+      L, R, B, M, U und T; bei paarigen Organen sollten aus B zwei Meldungen werden'
+    accessed: '2026-12-26'
+    locator: S. 10
+  - source: obds-xsd-3.1.0
+    section: 'Tumorzuordnung_Typ, Seitenlokalisation: Freiwilliges Feld in der Tumorzuordnung jeder Meldung,
+      sechs Schlüssel'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 5 Nr. 3 und § 7 Abs. 1: Der Tumorsitz, bei paarigen Organen mit Seite, gehört zu
+      den Angaben, die innerhalb von vier Wochen an das Krebsregister zu melden sind'
+    accessed: '2026-12-26'
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 2 Buchst. d: Die Krebsregister melden den Tumorsitz, bei paarigen Organen
+      mit Seite, einmal im Jahr an das Zentrum für Krebsregisterdaten'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1, Empf. 6.45: Zur Diagnose soll immer eine genaue TNM-Klassifikation gehören (starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 148
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1, Tab. 21 und 25: Ein getrennter Herd in einem anderen Lappen derselben Seite
+      zählt als T4, in einem Lappen der Gegenseite als Fernmetastase (M1a)'
+    accessed: '2026-12-26'
+    locator: S. 153, 159
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1.2, Tab. 22 mit Erläuterungen: Befallene Lymphknoten am Hilus und im Mediastinum
+      zählen auf der Tumorseite als N1 oder N2, auf der Gegenseite als N3; auch die zu untersuchenden
+      Stationen hängen von der Seite ab'
+    accessed: '2026-12-26'
+    locator: S. 154
+  - source: dkg-eb-lunge-k1
+    section: '1.2.1.a: Gleichzeitig behandelte Lungentumoren sind ein Primärfall; nacheinander behandelte
+      sind zwei, wenn sie auf verschiedenen Seiten liegen'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Primärtumor
+  - Seite
+  - Seitenlokalisation
+  - Krebsregister
+  - TNM
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Neues Element für das Registerfeld 5.8; greift den offenen Punkt I1 von tumorLocalisation
+        auf (dort fehlt die Seite)
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Wann ist beim Lungenkarzinom der Wert B (beidseitig) richtig? Bei Tumoren in paarigen Organen
+    sieht das Register zwei Meldungen vor. Dass die Lunge dazu zählt, sagt keine der gelesenen Quellen
+    ausdrücklich; der Abstimmungsentwurf der MII für 2027 nennt als Ausnahmen nur andere Organe, zum Beispiel
+    den Eierstock. Soll B hier entfallen?
+- id: I2
+  type: clinical
+  status: open
+  text: Welcher Wert gilt, wenn der Tumor in der Mitte liegt, zum Beispiel an der Teilungsstelle der Luftröhre
+    (Carina), oder wenn kein Primärtumor zu finden ist (T0)? Die gelesenen Quellen erklären M, U und T
+    nicht eigens für die Lunge.
+- id: I3
+  type: mapping
+  status: open
+  text: 'Das MII-Profil hat zwei Stellen für die Seite: an der Körperstelle mit sechs Schlüsseln und am
+    ICD-10-GM-Code mit drei. Welche Stelle soll ein System füllen, und müssen beide übereinstimmen?'
+- id: I4
+  type: scope
+  status: open
+  text: Kein Schritt der Pfadmodelle nennt die Seite des Tumors. An welchem Schritt soll sie festgehalten
+    werden?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorLocalisation.v0.1

@@ -1,0 +1,205 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.illnessDisclosureStatus.v0.1
+uuid: 48c2a650-5032-4359-9e07-a17cf06c5bc0
+schema_version: '2.1'
+name: illnessDisclosureStatus
+label_de: Stand der Aufklärung über Krankheit und Verlauf
+definition_de: 'Thema, über das die Patient:in schon aufgeklärt ist, mit dem Tag der Aufklärung. Themen
+  sind: Diagnose und Verlauf, Behandlungsmöglichkeiten, Behandlungsziel und Prognose. Jedes Thema ist
+  ein eigener Eintrag; alle Einträge zusammen zeigen den Stand der Aufklärung.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungskontext
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Die Codes stehen für die erfolgte Aufklärung über ein Thema. Diagnose und Verlauf: 310867007,
+    der Code nennt nur die Diagnose. Prognose: 310868002. Behandlungsmöglichkeiten: 223484005, eine Näherung,
+    denn der Code meint jedes Gespräch über eine Behandlung. Für das Behandlungsziel als Thema, für den
+    Verzicht auf die Aufklärung und für den Stand der Aufklärung insgesamt fanden sich in SNOMED CT und
+    LOINC keine passenden Codes (Suche an drei Servern, Dezember 2026); Behandlungsziel und Verzicht werden
+    als Text eingetragen. Codes wie 162564003 Awareness of diagnosis meinen, was die Patient:in weiß,
+    nicht worüber sie aufgeklärt wurde. Teilangaben: Tag der Aufklärung; Verzicht auf die Aufklärung mit
+    Grund.'
+  codings:
+  - system: snomed-ct
+    code: '310867007'
+    display: Informing patient of diagnosis
+    role: value
+  - system: snomed-ct
+    code: '310868002'
+    display: Informing patient of prognosis
+    role: value
+  - system: snomed-ct
+    code: '223484005'
+    display: Discussion about treatment
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct; Procedure.performed[x]; Procedure.status; Procedure.statusReason
+  notes: MII KDS Basismodule 2027.0.0 (Prozedur). Je Thema eine Ressource. performed[x] ist Pflicht und
+    trägt den Tag. Auch ein Code ist Pflicht; das Thema Behandlungsziel hat keinen und passt deshalb nur
+    in die zweite Zuordnung. Bei einem Verzicht ist status not-done, und statusReason nennt den Grund.
+    Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld für den Stand der Aufklärung.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.topic; Communication.sent; Communication.status; Communication.statusReason; Communication.recipient
+  notes: 'FHIR R4 (4.0.1), ohne Profil. Je Thema eine Ressource: topic ist das Thema, sent der Tag. Bei
+    einem Verzicht ist status not-done, und statusReason nennt den Grund.'
+instruction_de: 'Nach jedem Gespräch über die Krankheit oder die Behandlung fortschreiben: je besprochenes
+  Thema ein Eintrag mit dem Tag. Wurde auf die Aufklärung über ein Thema verzichtet, auch das mit Tag
+  und Grund eintragen. Die S3-Leitlinie Lungenkarzinom nennt zwei Gründe: Die Patient:in war schon aufgeklärt,
+  oder sie hat selbst verzichtet. Verbindlichkeit: Leitlinie. Wie weit die Aufklärung ist, soll in der
+  Akte nachzulesen sein (S3-Leitlinie Lungenkarzinom, Empf. 7.3; bei nicht heilbarer Erkrankung auch S3-Leitlinie
+  Palliativmedizin, Empf. 6.4). Den Verzicht zu dokumentieren verlangt der Hintergrundtext (S3-Leitlinie
+  Lungenkarzinom, Kap. 7.1). Der Erhebungsbogen Lunge der Deutschen Krebsgesellschaft (DKG, 2.1.8 und
+  6.2.11) verlangt, Informationen und Gespräche zu Diagnose und Therapieplanung je Patient:in zu dokumentieren;
+  vom Stand der Aufklärung spricht er nicht.'
+constraints_de: 'Nicht das einzelne Gespräch: Die erste Mitteilung der Diagnose steht in diagnosisCommunication,
+  das Gespräch über die Empfehlung der Tumorkonferenz in tumorBoardRecommendationDisclosure. Hier steht
+  nur, dass über das Behandlungsziel gesprochen wurde. Das Ziel selbst, heilen oder lindern, steht in
+  treatmentIntent, das vereinbarte Ziel bei einer nicht heilbaren Erkrankung in goalOfCare. Wünsche und
+  Ziele der Patient:in stehen in patientGoalsAndPreferences, die Aufklärung und Einwilligung zu einer
+  Maßnahme in treatmentInformedConsent.'
+care_process:
+  trigger: Über die Krankheit oder die Behandlung wurde gesprochen, oder es wurde auf die Aufklärung verzichtet.
+  frequency:
+    patterns:
+    - per-update
+    notes: Nach jedem Gespräch fortschreiben.
+  responsible_roles:
+  - physician
+  - treatment-team
+  role_notes: Es klärt vor allem die behandelnde Ärzt:in auf. Alle beteiligten Berufsgruppen unterstützen
+    die Patient:in und tauschen sich über den Stand aus (S3-Leitlinie Lungenkarzinom, Kap. 7.3.1).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_PatGespr
+    label: Patientengespräch führen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_03l52fk
+    label: Patientengespräch (Diagnosestellung?)
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_07ykmjo
+    label: Behandlung planen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.3.1, Empf. 7.3: Über Krankheit und Verlauf soll vor allem die behandelnde Ärzt:in
+      aufklären; wie weit die Aufklärung ist, soll nachvollziehbar in der Akte stehen (Konsens, geprüft
+      2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 193
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 6.3, Empf. 6.4: Bei nicht heilbarer Krebserkrankung soll früh über schwerwiegende Änderungen
+      gesprochen werden; wie weit die Aufklärung ist, soll in der Akte stehen (Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 106
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.3.1, Hintergrundtext: Weil alle Berufsgruppen die Patient:in begleiten, ist es wichtig,
+      den Stand der Aufklärung festzuhalten und im Team zu besprechen'
+    accessed: '2026-12-26'
+    locator: S. 194
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.3.2, Hintergrundtext: Themen sind neben Diagnose und Behandlungsmöglichkeiten auch
+      die Prognose'
+    accessed: '2026-12-26'
+    locator: S. 196
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.3.1, Hintergrundtext: Im Gespräch soll klar werden, ob die Behandlung heilen oder
+      Beschwerden lindern soll'
+    accessed: '2026-12-26'
+    locator: S. 195
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.1, Hintergrundtext: Inhalt und Zeitpunkt eines Aufklärungsgesprächs gehören in die
+      Akte, ebenso ein Verzicht auf die Aufklärung'
+    accessed: '2026-12-26'
+    locator: S. 190 und 191
+  - source: bgb
+    section: '§ 630c Abs. 2 S. 1 und Abs. 4: Zu erklären sind Diagnose, erwartete gesundheitliche Entwicklung
+      und Therapie; ausnahmsweise entfällt das, etwa bei ausdrücklichem Verzicht'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 2.1.8 und 6.2.11: Gespräche über Diagnose, Therapieplanung und andere Behandlungswege
+      werden je Patient:in dokumentiert'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Aufklärung
+  - Prognose
+  - Behandlungsziel
+  - Verzicht auf Aufklärung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat illnessDisclosureStatus), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Phase Therapie statt Palliativ; statt des Kenntnisstands der Patient:in steht hier je Thema,
+        worüber und wann aufgeklärt wurde, die Codes dazu sind entsprechend getauscht
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Keine der gelesenen Quellen sagt, in welcher Form der Stand anzugeben ist. Genügt je Thema der
+    Tag der Aufklärung, oder braucht es eine Werteliste, zum Beispiel für eine erst begonnene Aufklärung?
+- id: I2
+  type: modelling
+  status: open
+  text: Ein Teil des Stands ließe sich aus diagnosisCommunication und tumorBoardRecommendationDisclosure
+    ableiten. Soll er trotzdem eigens eingetragen werden?
+- id: I3
+  type: scope
+  status: open
+  text: Die Aufklärung geht in der Palliativversorgung weiter (Empf. 6.4 der S3-Leitlinie Palliativmedizin).
+    Reicht dieses Element für alle Phasen, oder braucht die Palliativversorgung ein eigenes?
+- id: I4
+  type: terminology
+  status: open
+  text: Für das Behandlungsziel als Thema und für den Verzicht auf die Aufklärung fehlt ein Standardcode.
+    Reicht der Text, oder sollen Codes beantragt werden?
+- id: I5
+  type: privacy
+  status: open
+  text: Die Einträge zeigen, worüber die Patient:in aufgeklärt ist und ob sie auf die Aufklärung verzichtet
+    hat, zum Beispiel über ihre Prognose. Vor der produktiven Nutzung ist ein Zugriffskonzept nötig.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.diagnosisCommunication.v0.1

@@ -1,0 +1,227 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.fertilityPreservationCounselling.v0.1
+uuid: 3b207fbf-aff3-4fb6-9cf8-b96b187edad6
+schema_version: '2.1'
+name: fertilityPreservationCounselling
+label_de: Hinweis auf Maßnahmen zum Fertilitätserhalt
+definition_de: Angabe, ob die Patient:in vor einer Tumortherapie erfahren hat, wie sie ihre Fruchtbarkeit
+  erhalten kann. Vor einer Chemotherapie (Zytostatika) betrifft das Patient:innen, deren Familienplanung
+  nicht abgeschlossen ist, vor einer Immuntherapie (Immuncheckpoint-Inhibitoren) alle, die fruchtbar sind.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 385658003 Done = Hinweis gegeben; 385660001 Not done = kein Hinweis gegeben; 410529002 Not needed
+    = nicht nötig, mit Grund. Die drei Codes beschreiben allgemein den Stand einer Maßnahme; um welche
+    es geht, sagt der Code des Elements. 702595009 Counseling for fertility preservation meint eine Beratung.
+    Das passt zur Aufklärung in Empf. 13.19; Onkopedia verlangt nur einen Hinweis. Keine Quelle gibt eine
+    Werteliste vor.
+  codings:
+  - system: snomed-ct
+    code: '702595009'
+    display: Counseling for fertility preservation
+    role: concept
+  - system: snomed-ct
+    code: '385658003'
+    display: Done
+    role: value
+  - system: snomed-ct
+    code: '385660001'
+    display: Not done
+    role: value
+  - system: snomed-ct
+    code: '410529002'
+    display: Not needed
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct; Procedure.status; Procedure.performed[x]
+  notes: 'MII KDS Basismodule 2027.0.0. Für einen gegebenen Hinweis: status completed, der Tag steht in
+    performed[x] (Pflicht). Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.status; Procedure.statusReason
+  notes: 'FHIR R4 (4.0.1), ohne Profil. Für „kein Hinweis gegeben“ und „nicht nötig“: status not-done,
+    der Grund steht in statusReason. Das MII-Profil verlangt auch dann einen Tag in performed[x], FHIR
+    R4 nicht.'
+instruction_de: 'Vor Beginn der Therapie eintragen, ob der Hinweis gegeben wurde, mit Tag und geplanter
+  Therapie (Zytostatika oder Immuncheckpoint-Inhibitor). „Nicht nötig“ immer mit Grund: vor Zytostatika,
+  weil die Familienplanung abgeschlossen ist, vor Immuncheckpoint-Inhibitoren, weil die Patient:in nicht
+  fruchtbar ist. Vor einer weiteren Therapie dieser Art einen neuen Eintrag anlegen. Verbindlichkeit:
+  Leitlinie; empfohlen ist der Hinweis, nicht seine Dokumentation. Onkopedia NSCLC verlangt ihn vor Zytostatika
+  („sollen“), die S3-Leitlinie Supportive Therapie vor Immuncheckpoint-Inhibitoren (Empf. 13.19, sollte,
+  Grad B).'
+constraints_de: Hier steht nur der Hinweis, nicht die Maßnahme zum Erhalt der Fruchtbarkeit; für sie hat
+  der Katalog kein Element. Beratungen zu anderen Themen stehen in patientEducationAndCounselling, Aufklärung
+  und Einwilligung zur Therapie in treatmentInformedConsent. Ziele und Wünsche der Patient:in zur Behandlung
+  stehen in patientGoalsAndPreferences.
+care_process:
+  trigger: Eine Therapie mit Zytostatika oder Immuncheckpoint-Inhibitoren ist geplant.
+  frequency:
+    patterns:
+    - once-per-line
+    notes: Vor der ersten Gabe jeder Therapie dieser Art.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - radiation-oncologist
+  role_notes: Die Therapie führen Fachärzt:innen für Hämatologie und Onkologie, Pneumologie oder Strahlentherapie
+    durch (DKG-Erhebungsbogen, Kap. 6.2.1.a). Wer den Hinweis zur Fruchtbarkeit gibt, sagt keine Quelle.
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_03l52fk
+    label: Patientengespräch (Diagnosestellung?)
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_PatGespr
+    label: Patientengespräch führen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Immun
+    label: Immuntherapie durchführen
+evidence:
+  guideline_references:
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.2.3.1: Zytostatika schädigen die Keimdrüsen; Patient:innen mit nicht abgeschlossener
+      Familienplanung sollen von Maßnahmen zum Fertilitätserhalt erfahren'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 53
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.2.4.2, Empf. 13.19: Fruchtbare Patient:innen sollten vor einer Therapie mit Immuncheckpoint-Inhibitoren
+      über Maßnahmen zum Fertilitätserhalt aufgeklärt werden (starker Konsens, neu 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 649
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.2.4.2, Hintergrund: Die Wirkung auf die Fruchtbarkeit ist ungeklärt; einzelne
+      Fallberichte beschreiben Hodenentzündung und fehlende Samenzellen'
+    accessed: '2026-12-26'
+    locator: S. 650
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 12: Die S3-Leitlinie Supportive Therapie gilt auch beim Lungenkarzinom; bei immunvermittelten
+      Nebenwirkungen verweist die Leitlinie auf sie'
+    accessed: '2026-12-26'
+    locator: S. 471
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 8.3.1.7: Auch beim SCLC werden Immuncheckpoint-Inhibitoren empfohlen, etwa Durvalumab
+      nach der Radiochemotherapie im Stadium Limited Disease'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 36
+  - source: gba-asv-rl
+    section: 'Anlage 1.1, Tumorgruppe 5, Nr. 2: Zur ambulanten spezialfachärztlichen Versorgung gehört
+      auch die Beratung zu Sexualität und Familienplanung'
+    accessed: '2026-12-26'
+    locator: S. 55
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 10.7: Fragen zu Fruchtbarkeit und Familienplanung belasten junge erwachsene Krebspatient:innen
+      besonders stark'
+    accessed: '2026-12-26'
+    locator: S. 142
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Fertilitätserhalt
+  - Fruchtbarkeit
+  - Familienplanung
+  - Zytostatika
+  - Immuncheckpoint-Inhibitoren
+  - Beratung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat fertilityPreservationCounselling),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Gilt jetzt auch beim SCLC und vor Immuncheckpoint-Inhibitoren (Empf. 13.19), mehrere Einträge
+        möglich, Gründe für „nicht nötig“ je Therapie festgelegt und Code dafür ersetzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: decided
+  text: Eigenes Element oder nur ein Thema in patientEducationAndCounselling? Kein Register und keine
+    Kennzahl verlangt die Angabe. Für ein eigenes Element spricht der Wert „nicht nötig“, den das Sammelelement
+    nicht kennt.
+  resolved: '2026-12-27'
+  resolution: 'Entschieden am 2026-12-27 (docs/audit-log.md §41.2, Frage 1): Es ist ein eigenes Element.'
+- id: I2
+  type: clinical
+  status: open
+  text: Wer braucht den Hinweis? Onkopedia NSCLC meint Patient:innen mit nicht abgeschlossener Familienplanung,
+    Empf. 13.19 alle fruchtbaren. Eine Altersgrenze nennt keine der beiden; die S3-Leitlinie Supportive
+    Therapie gilt für alle Altersgruppen (S. 57). Welche Gruppe gilt, wenn Chemotherapie und Immuntherapie
+    zusammen gegeben werden?
+- id: I3
+  type: clinical
+  status: open
+  text: Ist der Hinweis auch vor einer zielgerichteten Therapie oder einer Strahlentherapie nötig? Keine
+    gelesene Quelle verlangt ihn dort. Die S3-Leitlinie Psychoonkologie beschreibt Folgen einer Bestrahlung
+    für die Fruchtbarkeit nur bei anderen Krebsarten (S. 136 und 138).
+- id: I4
+  type: clinical
+  status: open
+  text: Gilt der Hinweis vor Zytostatika auch beim SCLC? Onkopedia SCLC und die S3-Leitlinie Lungenkarzinom
+    nennen das Thema nicht.
+- id: I5
+  type: source
+  status: open
+  text: Onkopedia verweist auf eine eigene Leitlinie zum Fertilitätserhalt, die hier nicht vorlag. Nennt
+    sie Angaben, die festgehalten werden müssen?
+- id: I6
+  type: source
+  status: open
+  text: Keine Quelle gibt eine Werteliste vor. Reichen die drei Werte, oder fehlt „abgelehnt“?
+- id: I7
+  type: modelling
+  status: open
+  text: Das Rollenregister kennt keine Rolle für Reproduktionsmedizin, Gynäkologie oder Andrologie. Auch
+    die Richtlinie des Gemeinsamen Bundesausschusses zur ambulanten spezialfachärztlichen Versorgung führt
+    keines dieser Fächer im Team für Lungentumoren auf (S. 57). Soll das Register ergänzt werden?
+- id: I8
+  type: privacy
+  status: open
+  text: Angaben zu Fruchtbarkeit und Familienplanung sind besonders schutzbedürftig. Vor der produktiven
+    Nutzung braucht es ein Zugriffskonzept.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

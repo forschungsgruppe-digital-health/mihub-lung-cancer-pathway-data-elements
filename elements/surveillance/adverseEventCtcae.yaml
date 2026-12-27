@@ -1,9 +1,11 @@
-id: mihub.lung.surveillance.adverseEventCtcae.v0.1
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.surveillance.adverseEventCtcae.v0.2
 uuid: a8826e92-f2ff-5f96-9e1f-cddf2377edfb
 schema_version: '2.0'
 name: adverseEventCtcae
 label_de: Unerwünschtes Ereignis (CTCAE)
-definition_de: Therapieassoziiertes unerwünschtes Ereignis nach NCI CTCAE v5.0/v6.0 mit Grad 1–5.
+definition_de: Unerwünschtes Ereignis durch eine Systemtherapie ab der zweiten Therapielinie, nach NCI
+  CTCAE v5.0/v6.0 mit Grad 1–5.
 phase: surveillance
 tumor_entity:
 - NSCLC
@@ -25,7 +27,7 @@ value_set:
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
-  resource: 15 Nebenwirkungen von Strahlentherapie oder systemischer Therapie (Meldung SYST bzw. ST)
+  resource: 15 Nebenwirkungen von Strahlentherapie oder systemischer Therapie (Meldung SYST)
   path: '15.2 Nebenwirkungen nach CTCAE Art: SYST/Nebenwirkungen/Menge_Nebenwirkung/Nebenwirkung/Art (MedDRA_Code
     oder Bezeichnung) mit Version (15.3) und Grad (15.1)'
   notes: 'Pflichtmeldung gem. § 65c SGB V. Feldseite 15.2: https://www.basisdatensatz.de/feld/206/nebenwirkungen-nach-ctcae-art.
@@ -34,8 +36,8 @@ standard_mappings:
     ab Grad 3 gemeldet (MedDRA_Code 8-stellig oder Bezeichnung als Freitext); bei Grad ≤ 2 entfällt die
     Art, gemeldet wird nur Grad_maximal2_oder_unbekannt. Ein 8-stelliger MedDRA-Code aus mii-vs-onko-nebenwirkung-art
     passt ohne Umsetzung in MedDRA_Code; das Element selbst führt keine MedDRA-Codes. Version (15.3):
-    4, 4.03, 5.0, 6.0 oder Sonstige. Der Grad ist das Element adverseEventCtcaeGrade. Für Strahlentherapie
-    analog ST/Nebenwirkungen.'
+    4, 4.03, 5.0, 6.0 oder Sonstige. Der Grad ist das Element adverseEventCtcaeGrade. Nebenwirkungen einer
+    Strahlentherapie (ST/Nebenwirkungen) stehen in adverseEventCtcaeTreatment.'
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event
   resource: AdverseEvent
@@ -47,9 +49,12 @@ standard_mappings:
     fehlt); neu sind dort der Slice coding:snomed und die Extension ctcaeVersion. Pflichtangaben des Profils,
     die andere Elemente liefern: seriousness 1..1 (Element adverseEventCtcaeGrade) und suspectEntity 1..*
     (auslösende Therapie als Procedure bzw. MedicationStatement).'
+constraints_de: Eine Nebenwirkung steht bei der Therapie, die sie ausgelöst hat, auch wenn sie erst danach
+  auftritt. Nebenwirkungen der ersten Therapielinie und aller Behandlungen rund um Operation und Bestrahlung
+  stehen in adverseEventCtcaeTreatment, Komplikationen einer Operation in postoperativeComplication.
 care_process:
-  trigger: bei jedem Kontakt unter Therapie sowie bei der Evaluation einen Monat nach Abschluss der (Induktions-)Behandlung
-    (S3-LL Lungenkarzinom 5.1, Empf. 16.9)
+  trigger: bei jedem Kontakt unter einer Systemtherapie ab der zweiten Linie sowie bei der Evaluation
+    einen Monat nach Abschluss dieser Behandlung (S3-LL Lungenkarzinom 5.1, Empf. 16.9)
   frequency:
     patterns:
     - per-event
@@ -87,7 +92,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.2
+  version_number: 0.2.0
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -105,12 +110,14 @@ provenance:
     reference: docs/audit-log.md §1–§2
   history:
   - version: 0.1.0
+    id: mihub.lung.surveillance.adverseEventCtcae.v0.1
     date: '2026-05-04'
     changes:
     - date: '2026-05-04'
       change: Erstfassung; veröffentlicht in v0.1.0-rc.1 (2026-06-30) und v0.1.0-rc.2 (2026-07-01)
     reference: Zenodo 10.5281/zenodo.21083230, 10.5281/zenodo.21106995
   - version: 0.1.1
+    id: mihub.lung.surveillance.adverseEventCtcae.v0.1
     date: '2026-10-15'
     changes:
     - date: '2026-10-15'
@@ -143,13 +150,16 @@ provenance:
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §16; docs/audit-log.md §17; docs/audit-log.md §21; docs/audit-log.md §22; docs/audit-log.md §25;
       docs/audit-log.md §32
-  - version: 0.1.2
-    date: '2026-12-25'
+  - version: 0.2.0
+    date: '2026-12-27'
     changes:
     - date: '2026-12-25'
       change: Schritt der Pfadmodelle (mihub-lung-cancer-pathway v0.7.0-rc.3) zugeordnet; Zuordnung als
         „grob“ eingeschätzt.
-    reference: docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: Auf Systemtherapien ab der zweiten Therapielinie eingegrenzt (Bedeutungsänderung); Abgrenzung
+        zu adverseEventCtcaeTreatment und postoperativeComplication ergänzt.
+    reference: docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -204,11 +214,11 @@ issues:
     die irAE, DE-032, ausdrücklich „Befund“) und bleiben bis zur Klärung unverändert.'
 related_elements:
 - relation: hasPart
-  target: mihub.lung.surveillance.adverseEventCtcaeGrade.v0.2
+  target: mihub.lung.surveillance.adverseEventCtcaeGrade.v0.3
 - relation: specializes
   target: mihub.lung.primarycare.treatmentSideEffectOrComplication.v0.1
 - relation: generalizes
-  target: mihub.lung.surveillance.immuneRelatedAdverseEvent.v0.1
+  target: mihub.lung.surveillance.immuneRelatedAdverseEvent.v0.2
 - relation: isPartOf
   target: mihub.lung.surveillance.postInductionEvaluationDate.v0.1
 - relation: isPartOf

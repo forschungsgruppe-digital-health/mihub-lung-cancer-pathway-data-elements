@@ -1,0 +1,270 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.postoperativeComplication.v0.1
+uuid: 5baab91b-9ac7-466f-aa20-5a26d0d9705f
+schema_version: '2.1'
+name: postoperativeComplication
+label_de: Postoperative Komplikation (bis 30 Tage nach der Operation)
+definition_de: Unerwünschte Folge einer Operation wegen des Lungenkarzinoms in den ersten 30 Tagen danach,
+  zum Beispiel eine undichte Naht am Bronchusstumpf nach einer Lungenresektion. Auch die Angabe, dass
+  keine Komplikation aufgetreten ist, wird erfasst.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: diagnose
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Werte mit dem Kürzel des onkologischen Basisdatensatzes (oBDS 13.5) und dem SNOMED-Code: keine
+    Komplikation = N, 1373687003; unbekannt = U, 261665006; Bronchusstumpfinsuffizienz = BSI, 1366730005
+    (genannt ist die Fistel am Stumpf); Nachblutung = RNB (Revision nötig) oder NAB (keine Revision nötig),
+    beide 110265006; Pneumonie = PMN, 233604007; Pleuraempyem = PEY, 58554001; Pleuraerguss = PLE, 60046008;
+    Pneumothorax = PNT, 36118008; Herzrhythmusstörung = HRS, 698247007; respiratorische Insuffizienz =
+    RIN, 409623005; Pulmonalarterienembolie = PAE, 59282003; Rekurrensparese = RPA, 42998008; Lymphfistel
+    = LYF, 234105001. Kein eigenes Kürzel haben die Insuffizienz einer Bronchusanastomose (233801001;
+    am nächsten liegt NIN, Nahtinsuffizienz ohne nähere Angabe) und der Chylothorax (83035003). Andere
+    Komplikation: 385486001 mit einem weiteren der 77 Kürzel oder einem ICD-10-GM-Code mit Version. Das
+    Schema nimmt nur ICD-Codes an, die mit E, G, I, K, M, R oder T beginnen; J95.82 und J94.0 „Chylöser
+    (Pleura-) Erguss“ lassen sich so nicht melden. Teilangabe Schwere: geringfügig oder schwerwiegend,
+    ohne Code.'
+  codings:
+  - system: snomed-ct
+    code: '385486001'
+    display: Postoperative complication
+    role: concept
+  - system: snomed-ct
+    code: '1373687003'
+    display: No postoperative disorder
+    role: value
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+    role: value
+  - system: snomed-ct
+    code: '1366730005'
+    display: Fistula of bronchial stump
+    role: value
+  - system: snomed-ct
+    code: '233801001'
+    display: Bronchial anastomotic leak
+    role: value
+  - system: snomed-ct
+    code: '110265006'
+    display: Postoperative hemorrhage
+    role: value
+  - system: snomed-ct
+    code: '233604007'
+    display: Pneumonia
+    role: value
+  - system: snomed-ct
+    code: '58554001'
+    display: Empyema of pleura
+    role: value
+  - system: snomed-ct
+    code: '60046008'
+    display: Pleural effusion
+    role: value
+  - system: snomed-ct
+    code: '36118008'
+    display: Pneumothorax
+    role: value
+  - system: snomed-ct
+    code: '698247007'
+    display: Cardiac arrhythmia
+    role: value
+  - system: snomed-ct
+    code: '409623005'
+    display: Respiratory insufficiency
+    role: value
+  - system: snomed-ct
+    code: '59282003'
+    display: Pulmonary embolism
+    role: value
+  - system: snomed-ct
+    code: '42998008'
+    display: Vagus nerve laryngeal paralysis
+    role: value
+  - system: snomed-ct
+    code: '234105001'
+    display: Lymph fistula
+    role: value
+  - system: snomed-ct
+    code: '83035003'
+    display: Chylothorax
+    role: value
+  - system: snomed-ct
+    code: '385486001'
+    display: Postoperative complication
+    role: value
+  - system: icd-10-gm
+    code: J95.82
+    display: Insuffizienzen von Anastomosen und Nähten nach Operationen an Trachea, Bronchien und Lunge
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP
+  path: OP/Komplikationen/Komplikation_nein_oder_unbekannt; OP/Komplikationen/Menge_Komplikation/Komplikation/Kuerzel;
+    OP/Komplikationen/Menge_Komplikation/Komplikation/ICD
+  notes: 'Feld 13.5, Pflicht (1..1): N (nein), U (unbekannt) oder je Komplikation eines von 77 Kürzeln
+    oder ein ICD-10-GM-Code mit Version. Für Datum und Schwere gibt es kein Feld.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.complication:compl_obds; Procedure.complication:compl_icd10
+  notes: MII KDS Onkologie 2026.0.3. Die Kürzel des Registers einschließlich N und U (feste Werteliste)
+    oder ein ICD-10-GM-Code.
+instruction_de: 'Nach jeder Operation eintragen, ob bis zum 30. Tag eine Komplikation aufgetreten ist
+  und welche. Jede Komplikation ist ein eigener Eintrag. Gab es keine, „keine Komplikation“ wählen. Passt
+  kein Wert, „andere Komplikation“ mit dem Kürzel des Registers oder einem Diagnosecode (ICD-10-GM) angeben.
+  Die Schwere kann dazu angegeben werden: geringfügig oder schwerwiegend. Das Fenster von 30 Tagen steht
+  nur im Hintergrundtext der S3-Leitlinie (S. 217); das Register nennt keine Frist. Verbindlichkeit: Krebsregister
+  (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG,
+  innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Pflichtfeld 13.5); Zertifizierung (Deutsche
+  Krebsgesellschaft, DKG, Kennzahl 15, nur zertifizierte Zentren: Insuffizienz von Bronchusstumpf oder
+  Anastomose, höchstens 5 %).'
+constraints_de: Gilt für Lungenresektionen (lungResectionProcedure) und für die operative Entfernung einer
+  Metastase (localAblativeTherapyOfMetastases). Folgen, die in der Nachsorge festgestellt werden, stehen
+  in postTherapyComplication, die Diagnose in der Hausarztakte in treatmentSideEffectOrComplication, Nebenwirkungen
+  von Medikamenten und Bestrahlung in adverseEventCtcaeTreatment. Ob jemand bis 30 Tage nach der Operation
+  gestorben ist, wird aus lungResectionDate und dateOfDeath berechnet.
+care_process:
+  trigger: Nach einer Operation tritt eine Komplikation auf, oder die ersten 30 Tage sind vorbei.
+  frequency:
+    patterns:
+    - per-procedure
+    - per-event
+    notes: Je Komplikation ein Eintrag; ohne Komplikation ein Eintrag je Operation.
+  responsible_roles:
+  - thoracic-surgeon
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_1tnk1np
+    label: Resektion durchführen
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 13.5: Angabe, ob keine oder welche Komplikation aufgetreten ist, nach einer festen
+      Liste von Kürzeln; fehlende nach ICD-10-GM'
+    accessed: '2026-12-26'
+    locator: S. 19–20
+  - source: obds-xsd-3.1.0
+    section: 'OP_Typ, Komplikationen: Pflichtangabe; entweder nein oder unbekannt oder je Komplikation
+      ein Kürzel oder ein ICD-10-GM-Code mit Version'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 Nr. 6 und § 7 Abs. 1: Nach Abschluss einer operativen
+      Therapie sind die Therapiedaten des Basisdatensatzes, darunter Nebenwirkungen und Ergebnis, innerhalb
+      von vier Wochen zu melden'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 5.2.5.b: Eine Insuffizienz von Bronchusstumpf oder Anastomose soll in weniger als 5
+      % der Fälle auftreten'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 15: Anteil der Operierten mit Insuffizienz von Bronchusstumpf oder Anastomose nach
+      anatomischer Resektion, höchstens 5 %'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 15
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2, Hintergrund: Zur Operationsmorbidität zählen unerwünschte Folgen bis 30 Tage
+      nach der Operation; sie lassen sich in geringfügige und schwerwiegende einteilen'
+    accessed: '2026-12-26'
+    locator: S. 217
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2, Hintergrund: Nachblutung, Chylothorax und Rekurrensparese können durch die systematische
+      Lymphadenektomie entstehen'
+    accessed: '2026-12-26'
+    locator: S. 220
+  - source: gba-mm-r
+    section: 'Spezifikation zur Auswertung der Mindestmenge (Beschluss vom 18.06.2026), Filterlisten:
+      Feste ICD- und OPS-Codes zeigen eine Komplikation der Behandlung an, darunter Anastomoseninsuffizienz
+      (J95.82), Chylothorax (J94.0), Pneumonie und Pleuraempyem'
+    accessed: '2026-12-26'
+    locator: Spezifikation S. 30 und 31
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Komplikation
+  - Lungenresektion
+  - Bronchusstumpfinsuffizienz
+  - Anastomoseninsuffizienz
+  - Nachblutung
+  - 30-Tage-Morbidität
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat postoperativeComplication), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Werte an die Kürzel des Registers angeglichen und „andere Komplikation“ ergänzt, Clavien-Dindo
+        gestrichen, Kennzahl 15 und Fundstellen nach Leitlinie 5.1 ergänzt; gilt auch nach der Operation
+        einer Metastase
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Das Fenster von 30 Tagen stammt aus dem Hintergrundtext der S3-Leitlinie (S. 217). Register und
+    DKG-Kennzahl 15 nennen keine Frist. In Sachsen ist der Abschluss der Operation schon innerhalb von
+    vier Wochen zu melden (§ 7 Abs. 1 SächsKRegG), also vor dem Ende des Fensters. Soll das Fenster gelten,
+    und werden spätere Komplikationen nachgemeldet?
+- id: I2
+  type: clinical
+  status: open
+  text: Soll die Schwere nach Clavien-Dindo eingestuft werden? Die gelesenen deutschen Quellen nennen
+    für die Lunge nur geringfügig und schwerwiegend; das Register führt die Skala nur im Prostata-Modul.
+- id: I3
+  type: clinical
+  status: open
+  text: Soll das Datum der Komplikation erfasst werden? Ohne Datum lässt sich das Fenster von 30 Tagen
+    nicht prüfen; das Register hat dafür kein Feld.
+- id: I4
+  type: mapping
+  status: open
+  text: Für die Insuffizienz einer Bronchusanastomose und den Chylothorax hat das Register kein eigenes
+    Kürzel, und das Schema nimmt ICD-Codes mit J nicht an. Wie sollen sie gemeldet werden?
+- id: I5
+  type: scope
+  status: open
+  text: Das Pfadmodell hat keinen Schritt für die Zeit nach der Operation. Wo soll die Angabe im Pfad
+    entstehen?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1
+- relation: specializes
+  target: mihub.lung.primarycare.treatmentSideEffectOrComplication.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.localAblativeTherapyOfMetastases.v0.1

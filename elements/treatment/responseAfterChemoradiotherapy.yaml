@@ -1,0 +1,258 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.responseAfterChemoradiotherapy.v0.1
+uuid: 8dfc789f-269e-40ae-b3d7-7768eed24b23
+schema_version: '2.1'
+name: responseAfterChemoradiotherapy
+label_de: Ansprechen nach definitiver Radiochemotherapie
+definition_de: Gesamtbeurteilung der Erkrankung mit allen Tumorherden nach dem Abschluss einer definitiven
+  Radiochemotherapie, zum Beispiel Rückbildung, keine Änderung oder Fortschreiten. Sie stützt sich auf
+  die letzte Untersuchung vor der Entscheidung über die weitere Behandlung.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-verlauf-gesamtbeurteilung
+  notes: 'Verbindlich sind die Schlüssel des onkologischen Basisdatensatzes (oBDS 3.1.0, Feld 17.2): V
+    = Vollremission, T = Teilremission, K = keine Änderung, P = Progression, D = divergentes Geschehen,
+    B = klinische Besserung ohne Teilremission, R = Vollremission mit restlichen Auffälligkeiten, Y =
+    Rezidiv, U = Beurteilung unmöglich, X = fehlende Angabe. Die uri nennt die passende Werteliste der
+    Medizininformatik-Initiative (MII). Übersetzung nach SNOMED CT: V = 550991000124107, T = 551001000124108,
+    K = 260388006, P = 419835002, B = 84190002, Y = 1259237005, U = 1156316003, X = 1287211007. Für D
+    und R gibt es keinen eigenen Code; die MII übersetzt R mit dem weiter gefassten Code für V. Für U
+    nennt die MII 385432009 „Not applicable“. Das passt nicht: Eine Beurteilung, die unmöglich ist, ist
+    nicht dasselbe wie eine, die nicht zutrifft. Der Elementcode 396432002 ist im MII-Profil fest vorgegeben,
+    LOINC 88040-1 „Response to cancer treatment“ gilt für jede Krebstherapie. Teilangaben sind das Datum
+    und die Art der letzten Untersuchung und die Angabe, ob es Zeichen einer Pneumonitis gibt (ja, nein).'
+  codings:
+  - system: snomed-ct
+    code: '396432002'
+    display: Status of regression of tumor
+    role: concept
+  - system: loinc
+    code: 88040-1
+    display: Response to cancer treatment
+    role: concept
+  - system: snomed-ct
+    code: '550991000124107'
+    display: Malignant neoplasm in full remission
+    role: value
+  - system: snomed-ct
+    code: '551001000124108'
+    display: Malignant neoplasm in partial remission
+    role: value
+  - system: snomed-ct
+    code: '260388006'
+    display: No status change
+    role: value
+  - system: snomed-ct
+    code: '419835002'
+    display: Tumor progression
+    role: value
+  - system: snomed-ct
+    code: '84190002'
+    display: Minimal therapeutic response
+    role: value
+  - system: snomed-ct
+    code: '1259237005'
+    display: Recurrent malignant neoplasm
+    role: value
+  - system: snomed-ct
+    code: '1156316003'
+    display: Cannot be determined
+    role: value
+  - system: snomed-ct
+    code: '1287211007'
+    display: No information available
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Verlauf
+  path: Verlauf/Gesamtbeurteilung_Tumorstatus; Verlauf/Untersuchungsdatum_Verlauf
+  notes: Felder 17.2 und 17.1, beide Pflicht in jeder Verlaufsmeldung (1..1). Zehn Schlüssel. Y (Rezidiv)
+    setzt laut Schema voraus, dass der Tumor vorher klinisch vollständig verschwunden war. Für Zeichen
+    einer Pneumonitis gibt es kein Feld.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-verlauf
+  resource: Observation
+  path: Observation.value[x]:valueCodeableConcept; Observation.effective[x]:effectiveDateTime
+  notes: MII KDS Onkologie 2026.0.3. Fester Code SNOMED CT 396432002, Verweis auf den Primärtumor Pflicht.
+    Der Wert ist freiwillig (0..1), die Werteliste mit den zehn Schlüsseln erweiterbar.
+instruction_de: 'Nach dem Abschluss einer definitiven Radiochemotherapie und vor der Entscheidung über
+  die weitere Behandlung eintragen, mit Datum und Art der letzten Untersuchung. Beim nicht-kleinzelligen
+  Lungenkarzinom (NSCLC) im Stadium III gelten die Empfehlungen zur anschließenden Behandlung nur ohne
+  Progress: Durvalumab (Empf. 8.68) oder bei typischer EGFR-Mutation Osimertinib (Empf. 8.69). Vor Durvalumab
+  soll eine Computertomographie des Thorax einen Progress ausschließen (Empf. 16.6). Beim kleinzelligen
+  (SCLC) im Stadium III hängen die prophylaktische Schädelbestrahlung (Empf. 9.17, bei Remission) und
+  die Erhaltung mit Durvalumab (Empf. 9.18, ohne Progress) davon ab. Angeben, ob es Zeichen einer Pneumonitis
+  gibt; Onkopedia empfiehlt Durvalumab nur ohne solche Zeichen. Verbindlichkeit: Krebsregister (Meldepflicht,
+  in Sachsen nach § 2 Abs. 5 Nr. 6 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb
+  von vier Wochen; onkologischer Basisdatensatz, oBDS, Felder 17.1 und 17.2, Pflicht in der Verlaufsmeldung);
+  Zertifizierung (Deutsche Krebsgesellschaft, DKG, Kennzahl 23, nur zertifizierte Zentren, derzeit ohne
+  Vorgabe); Qualitätsindikatoren 13 und 15 der S3-Leitlinie; Leitlinie (beim NSCLC im Stadium III Empf.
+  16.6, soll).'
+constraints_de: Nur nach definitiver Radiochemotherapie, also ohne geplante Operation. Die CT zwischen
+  neoadjuvanter Therapie und Operation steht in postNeoadjuvantRestaging, das Ansprechen unter Systemtherapie
+  im Stadium IV in recistResponse, CT-Befunde der Nachsorge in ctThoraxFinding, ein späteres Rezidiv in
+  recurrenceOrSecondPrimary. Eine Pneumonitis als Nebenwirkung steht mit Grad in adverseEventCtcaeTreatment.
+  Ob danach das Gehirn bestrahlt wurde, steht in prophylacticCranialIrradiationStatus, die Immuntherapie
+  in systemicTherapyRegimenTreatment.
+care_process:
+  trigger: Eine definitive Radiochemotherapie ist abgeschlossen.
+  frequency:
+    patterns:
+    - once-per-treatment-completion
+    notes: Einmal nach jeder definitiven Radiochemotherapie.
+  responsible_roles:
+  - radiation-oncologist
+  - oncologist
+  - radiologist
+  - tumor-board
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Radiol
+    label: radiologische Verlaufskontrolle durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Felder 17.1 und 17.2: Gesamtbeurteilung der Erkrankung mit allen Tumorherden, zehn Schlüssel;
+      dazu das Datum der letzten Untersuchung, auf die sie sich stützt'
+    accessed: '2026-12-26'
+    locator: S. 27
+  - source: saechskrg
+    section: '§ 2 Abs. 5 Nr. 6 und § 7 Abs. 1: Das Ergebnis der Therapie gehört zu den Daten, die nach
+      einem Meldeanlass innerhalb von vier Wochen an das Krebsregister gehen'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 23: Anteil mit begonnener Durvalumab-Therapie bei NSCLC im Stadium III ohne Progress
+      nach definitiver Radiochemotherapie, ohne typische EGFR-Mutation, PD-L1 ab 1 %'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 23
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.68 und Kap. 16.3, Empf. 16.6: NSCLC Stadium III: Eine Thorax-CT soll
+      einen Progress ausschließen; ohne Progress, bei PD-L1 ab 1 % und ohne typische EGFR-Mutation soll
+      Durvalumab angeboten werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 274 und 497
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.2.4, Empf. 9.17: SCLC Stadium III: Hat sich der Tumor nach der Radiochemotherapie
+      zurückgebildet, soll eine vorbeugende Bestrahlung des Gehirns angeboten werden (Konsens, geprüft
+      2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 427
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.3, Empf. 9.18: SCLC Stadium III: Ist der Tumor nach der Radiochemotherapie nicht
+      fortgeschritten, soll Durvalumab zwei Jahre lang als Erhaltung angeboten werden (starker Konsens,
+      geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 428
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, Qualitätsindikatoren 13 und 15 (neu 2022): Nenner sind Behandelte ohne
+      Progress (NSCLC) oder mit Remission (SCLC) nach Radiochemotherapie'
+    accessed: '2026-12-26'
+    locator: S. 509 und 513
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.4.4 und 6.1.4.5: Durvalumab folgt nur ohne Progress, ohne Zeichen einer Pneumonitis
+      und bei PD-L1 ab 1 %'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 30
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Radiochemotherapie
+  - Ansprechen
+  - Remission
+  - Progress
+  - Durvalumab
+  - prophylaktische Schädelbestrahlung
+  - Pneumonitis
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat responseAfterChemoradiotherapy), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Alle zehn Schlüssel des Krebsregisters statt fünf Werte, dazu die Codes der MII-Übersetzung
+        und für U ein passender Code; Zeichen einer Pneumonitis, Kennzahl 23 und Empf. 8.69, 9.18 und
+        16.6 ergänzt; Zuordnung zu mCODE entfernt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Nach welchen Kriterien wird beurteilt, zum Beispiel nach RECIST, und wie lange nach dem Ende der
+    Bestrahlung? Die gelesenen Quellen legen beides nicht fest. Empf. 16.5 (S. 497) nennt für das NSCLC
+    im Stadium III nur 8 Wochen bis zur ersten Vorstellung nach der Bestrahlung.
+- id: I2
+  type: source
+  status: open
+  text: Onkopedia empfiehlt Durvalumab nur ohne Zeichen einer Pneumonitis, Empf. 8.68 der S3-Leitlinie
+    nennt diese Bedingung nicht. Soll die Angabe immer erfasst werden?
+- id: I3
+  type: source
+  status: open
+  text: Kennzahl 23 schließt typische EGFR-Mutationen aus, Qualitätsindikator 13 der S3-Leitlinie (S.
+    509) nicht. Welche Fassung gilt für die Auswertung?
+- id: I4
+  type: terminology
+  status: open
+  text: Die Übersetzungstabelle der MII gibt U (Beurteilung unmöglich) mit SNOMED CT 385432009 „Not applicable“
+    wieder. Soll das der MII gemeldet werden?
+- id: I5
+  type: modelling
+  status: open
+  text: Das Pfadmodell hat keinen eigenen Schritt für die Beurteilung nach der Radiochemotherapie. Reicht
+    die Zuordnung zur radiologischen Verlaufskontrolle?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.chemoradiotherapySequence.v0.1

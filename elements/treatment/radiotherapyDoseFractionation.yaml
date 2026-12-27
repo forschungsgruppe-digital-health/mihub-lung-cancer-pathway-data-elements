@@ -1,0 +1,211 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.radiotherapyDoseFractionation.v0.1
+uuid: ba9a57c2-5baa-43e4-be93-eeabc98d504e
+schema_version: '2.1'
+name: radiotherapyDoseFractionation
+label_de: Dosis und Fraktionen der Strahlentherapie
+definition_de: Gesamtdosis, mit der ein Zielgebiet bestrahlt wurde, in Gray. Dazu gehören die Einzeldosis,
+  die Zahl der Fraktionen und ein möglicher Boost.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: messwert
+datatype: Quantity
+cardinality: 0..*
+units:
+- Gy
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Code des Elements bezeichnet die Gesamtdosis. LOINC hat keinen Code für die Gesamtdosis
+    einschließlich Boost (Suche 2026-12-27); 21958-4 „Regional radiation treatment Dose“ und 42119-8 „Boost
+    radiation dose [Energy/mass]“ trennen die beiden Anteile, 77304-4 „Radiation dose [Energy/mass]“ sagt
+    nicht, welche Dosis gemeint ist. Die übrigen Angaben sind Zusatzangaben und deshalb keine Codings
+    des Elements: Einzeldosis SNOMED CT 1389198001 „Dose per fraction“, Zahl der Fraktionen 228862004
+    „Number of fractions“, Boost 445232009 „Boost radiation therapy“, Fraktionen je Tag NCIt C175034 „Number
+    of Fractions Per Day“, verordnete Gesamtbehandlungszeit NCIt C139276 „Planned Treatment Duration“
+    (allgemeiner Begriff für die geplante Dauer einer Behandlung). SNOMED CT 399111002 (Prescribed duration
+    - external beam radiation therapy) ist dort der Dauer einer einzelnen Behandlung untergeordnet und
+    deshalb nicht eindeutig. Die NCIt-Codes kennt nur der MII TermServ (NCIt 26.0.5). Für die Art des
+    Boosts gelten die Schlüssel des Registers: J (ja, ohne nähere Angabe), SIB (simultan integriert, auch
+    OPS 8-52e), SEQ (sequenziell), KON (konkomitant), N (kein Boost). Die Abweichung von der verordneten
+    Dosis wird als Text erfasst.'
+  codings:
+  - system: snomed-ct
+    code: '445461008'
+    display: Total radiation dose delivered
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: ST
+  path: ST/Menge_Bestrahlung/Bestrahlung/Applikationsart/Perkutan/Gesamtdosis; …/Perkutan/Einzeldosis;
+    …/Perkutan/Boost
+  notes: Felder 14.9 bis 14.12, freiwillig (je 0..1), Einheit Gy. Dieselben Felder gibt es bei Kontakt
+    und, ohne Boost, bei Sonstige. Bei Metabolisch steht dort eine Aktivität in GBq, MBq oder kBq. Kein
+    Feld gibt es für die Zahl der Fraktionen, die Fraktionen je Tag, die verordnete Gesamtbehandlungszeit
+    und die Abweichung von der Verordnung.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie
+  resource: Procedure
+  path: Procedure.extension:Gesamtdosis; Procedure.extension:Einzeldosis; Procedure.extension:Boost
+  notes: MII KDS Onkologie 2026.0.3, alle freiwillig (0..1), Dosis mit UCUM-Einheit, Boost mit den Schlüsseln
+    des Registers. Auch hier fehlt ein Feld für die Zahl der Fraktionen.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-radiotherapy-course-summary
+  resource: Procedure
+  path: Procedure.extension:doseDeliveredToVolume (totalDoseDelivered, fractionsDelivered)
+  notes: 'mCODE 4.0.0 (USA), nur als Ergänzung: Das Profil hat ein Feld für die Zahl der gegebenen Fraktionen.
+    Die Gesamtdosis steht dort in cGy (100 cGy = 1 Gy).'
+instruction_de: 'Nach dem Ende jeder Bestrahlungsserie für jedes Zielgebiet eintragen. Es zählt die Dosis,
+  die tatsächlich gegeben wurde, einschließlich Boost. Dazu kommen die häufigste Einzeldosis ohne Boost,
+  die Zahl der Fraktionen, die Fraktionen je Tag, die Art des Boosts und die verordnete Gesamtbehandlungszeit.
+  Weicht die gegebene Dosis von der verordneten ab, den Grund angeben. Verbindlichkeit: Gesetz (Angaben
+  zur Exposition sind aufzuzeichnen, § 85 Abs. 1 Strahlenschutzgesetz, StrlSchG); Krebsregister (Meldepflicht,
+  in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von
+  vier Wochen; onkologischer Basisdatensatz, oBDS, Felder 14.9 bis 14.12, im Schema 3.1.0 freiwillig);
+  Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Radioonkologie 7.8 und 7.14, nur zertifizierte
+  Zentren).'
+constraints_de: Das Schema steht in radiotherapyFractionationScheme, die Technik in radiotherapyTechnique.
+  Die tatsächliche Dauer wird aus radiotherapyPeriod berechnet. Die verordnete Dosis steht im Bestrahlungsplan
+  (radiotherapyPlanAndRecord). Die Dosis an gesunden Organen und die biologisch effektive Dosis gehören
+  nicht hierher. Die Dosis einer früheren Bestrahlung steht in priorRadiotherapy. Bei einer metabolischen
+  Therapie meldet das Register eine Aktivität in Becquerel; sie ist keine Dosis in Gray und gehört nicht
+  hierher.
+care_process:
+  trigger: Eine Bestrahlungsserie ist beendet.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Bestrahlungsserie und Zielgebiet ein Eintrag.
+  responsible_roles:
+  - radiation-oncologist
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+evidence:
+  guideline_references:
+  - source: strlschg
+    section: '§ 85 Abs. 1 Satz 2 Nr. 3 Buchst. a: Die Aufzeichnungen müssen die Exposition der behandelten
+      Person nennen oder Angaben, aus denen sie ermittelt werden kann'
+    accessed: '2026-12-26'
+  - source: obds-2021
+    section: 'Felder 14.9 bis 14.12: Gesamtdosis einschließlich Boost, häufigste Einzeldosis pro Tag ohne
+      Boost, Einheit und Art des Boosts; bei metabolischer Therapie die Aktivität'
+    accessed: '2026-12-26'
+    locator: S. 24 und 25
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.8 und 7.14: Einzeldosis, Gesamtdosis und Gesamtbehandlungszeit erfassen, Abweichungen
+      von der verordneten Dosis begründen; die Behandlungszeit sollte höchstens 10 % über der verordneten
+      liegen, außer bei begründeten Pausen'
+    accessed: '2026-12-26'
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu Kennzahl 19 (Stand 21.07.2022): Zur Stereotaxie an der Lunge gehören höchstens 12 Fraktionen
+      mit Einzeldosen von mindestens 5 Gy'
+    accessed: '2026-12-26'
+    locator: S. 13
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.66: NSCLC Stadium II/III ohne Operation: Die Dosis soll biologisch 60
+      bis 70 Gy bei täglich 1,8 bis 2 Gy entsprechen (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 273
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.2.3, Empf. 9.16: Beim SCLC im Stadium III sollten mindestens 45 Gy hyperfraktioniert
+      akzeleriert oder 60 bis 66 Gy konventionell gegeben werden (Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 425
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.2.4, Empf. 9.17: Für die prophylaktische Schädelbestrahlung beim SCLC im Stadium
+      III werden bis 25 Gy mit 2,5 Gy oder 30 Gy mit 2 Gy je Fraktion bevorzugt (Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 427
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.1.2: Bevorzugt werden zweimal täglich 1,5 Gy bis 45 Gy oder einmal täglich 1,8
+      bis 2 Gy bis höchstens 66 Gy'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 18
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 und § 7 Abs. 1: Nach Abschluss einer Strahlentherapie
+      sind die medizinischen Daten des Basisdatensatzes innerhalb von vier Wochen zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Strahlentherapie
+  - Gesamtdosis
+  - Einzeldosis
+  - Fraktionierung
+  - Boost
+  - Gray
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat radiotherapyDoseFractionation), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Einheit Gy ergänzt; der Code des Elements ist jetzt nur die Gesamtdosis, die übrigen Codes
+        stehen in den Hinweisen; Boost, verordnete Gesamtbehandlungszeit und Abweichung von der Verordnung
+        ergänzt; Belege aus Strahlenschutzgesetz, Basisdatensatz und DKG-Bogen ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: 'Feld 14.10 fragt nach der Einzeldosis pro Tag, das Schema 3.1.0 nur nach der Einzeldosis. Welcher
+    Wert gilt bei zwei Fraktionen am Tag, zum Beispiel zweimal 1,5 Gy: 1,5 Gy oder 3 Gy?'
+- id: I2
+  type: mapping
+  status: open
+  text: Weder das Register noch der MII KDS Onkologie 2026.0.3 hat ein Feld für die Zahl der Fraktionen
+    und die Fraktionen je Tag. Die DKG-FAQ braucht die Zahl der Fraktionen für die Stereotaxie. Wo wird
+    sie gespeichert?
+- id: I3
+  type: scope
+  status: open
+  text: Bei metabolischer Therapie meldet das Register eine Aktivität in GBq, MBq oder kBq. Braucht der
+    Katalog dafür ein eigenes Element?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1

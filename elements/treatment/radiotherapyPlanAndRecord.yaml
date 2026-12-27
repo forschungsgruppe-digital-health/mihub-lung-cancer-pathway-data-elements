@@ -1,0 +1,197 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.radiotherapyPlanAndRecord.v0.1
+uuid: 908aa70a-860b-4425-8e27-e67f1176b307
+schema_version: '2.1'
+name: radiotherapyPlanAndRecord
+label_de: Bestrahlungsplan und Bestrahlungsprotokoll
+definition_de: 'Dokumente zu einer Strahlentherapie: der Bestrahlungsplan und das Protokoll der durchgeführten
+  Bestrahlung.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: dokument
+datatype: Reference
+cardinality: 0..*
+reference_targets:
+- DocumentReference
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Die Codes bezeichnen die Art des Dokuments. Für den Bestrahlungsplan gelten TH020101 aus der
+    Klinischen Dokumentenklassen-Liste (KDL) und RTPLAN aus DICOM (Standard für medizinische Bilddaten),
+    für das Bestrahlungsprotokoll TH020102 und RTRECORD. Die DICOM-Codes stehen für die Datensätze aus
+    dem Planungs- und dem Bestrahlungssystem; tx.fhir.de kennt sie nicht, geprüft sind sie am MII TermServ
+    und an tx.fhir.org. LOINC und SNOMED CT haben keinen passenden Dokumentcode (Suche 2026-12-27): LOINC
+    80785-9 „Radiation Oncology Plan of Care Note“, 68602-2 „Radiation Oncology Summary Note“ und 101136-0
+    (Radiation Oncology End of Treatment Letter) sind ärztliche Notizen oder Briefe. SNOMED CT 736249004
+    „Radiotherapy care plan“ gehört zu den Versorgungsplänen, und 1255724003 „Radiotherapy treatment plan“
+    bezeichnet eine Behandlung und kein Dokument. Teilangaben sind die Bildgebung, auf der der Plan beruht
+    (PET/CT oder CT, mit Datum), und die Unterschriften zum gemeinsamen Behandlungsplan.'
+  codings:
+  - system: kdl
+    code: TH020101
+    role: document-class
+  - system: kdl
+    code: TH020102
+    role: document-class
+  - system: dicom-dcm
+    code: RTPLAN
+    display: RT Plan
+    role: document-class
+  - system: dicom-dcm
+    code: RTRECORD
+    display: RT Treatment Record
+    role: document-class
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
+  resource: DocumentReference
+  path: DocumentReference.type.coding:KDL; DocumentReference.type.coding:XDS; DocumentReference.category.coding:XDS;
+    DocumentReference.content.attachment
+  notes: MII KDS Dokument 2027.0.1. Pflicht ist der Inhalt mit der Datei (content.attachment); Art und
+    Kategorie des Dokuments sind freiwillig. Nach den deutschen Wertelisten von IHE (Integrating the Healthcare
+    Enterprise) passen der Dokumenttyp BSTR und die Klassen PLA (Plan) und DUR (Protokoll). Der onkologische
+    Basisdatensatz (oBDS 3.1.0) hat kein Feld für diese Dokumente.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie
+  resource: Procedure
+  path: Procedure.report
+  notes: MII KDS Onkologie 2026.0.3. Verweis der Bestrahlung auf die Dokumente, freiwillig (0..*).
+instruction_de: 'Zu jeder Bestrahlungsserie den Plan und das Protokoll als zwei Dokumente verknüpfen.
+  Beim Plan die Bildgebung nennen, auf der er beruht, mit Datum. Beim nicht-kleinzelligen Lungenkarzinom
+  (NSCLC) im Stadium II oder III, das nicht operiert werden kann, sollte das eine aktuelle, für die Planung
+  gemachte Positronen-Emissions-Tomographie mit Computertomographie (PET/CT) sein (Empf. 8.65). Unterschriften
+  gehören nur in zwei Fällen dazu: Wechselt bei einer kombinierten Therapie die Verantwortung, unterschreiben
+  alle verantwortlichen Behandelnden den gemeinsamen Behandlungsplan vor dem Beginn. Gibt die Radioonkologie
+  die Systemtherapie nicht selbst, unterschreibt auch die Fachärzt:in für Strahlentherapie. Die Aufzeichnungen
+  unverzüglich anfertigen, vor unbefugtem Zugriff und unbefugter Änderung schützen und 30 Jahre aufbewahren.
+  Verbindlichkeit: Gesetz (§ 85 Abs. 1 und 2 Strahlenschutzgesetz, StrlSchG); Zertifizierung (Deutsche
+  Krebsgesellschaft, DKG, Erhebungsbogen Radioonkologie 7.8 und 7.12, nur zertifizierte Zentren: Unterschriften);
+  Leitlinie (Empf. 8.65, sollte: PET/CT als Grundlage).'
+constraints_de: Hier stehen die Dokumente und die Grundlage der Planung, keine Messwerte. Art und Zielgebiet
+  stehen in radiotherapyCourse, die gegebene Dosis in radiotherapyDoseFractionation, die Technik in radiotherapyTechnique.
+  Verordnete Dosis und Dosis an gesunden Organen bleiben im Bestrahlungsplan und werden nicht einzeln
+  erfasst. Die ärztliche Entscheidung vor der Bestrahlung steht in justifyingIndicationTreatment, die
+  Empfehlung der Tumorkonferenz in tumorBoardTherapyRecommendation, der Arztbrief in dischargeOrVisitReport.
+  Eine PET/CT, die vor der Behandlung die Ausbreitung klärt, steht in stagingPetCt.
+care_process:
+  trigger: Der Bestrahlungsplan ist fertig, oder die Bestrahlung ist abgeschlossen.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Bestrahlungsserie ein Plan und ein Protokoll.
+  responsible_roles:
+  - radiation-oncologist
+  - radiation-protection-responsible
+  role_notes: Die strahlenschutzverantwortliche Person sorgt dafür, dass die Aufzeichnungen angefertigt
+    und aufbewahrt werden (§ 85 Abs. 1 und 2 StrlSchG).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+evidence:
+  guideline_references:
+  - source: strlschg
+    section: '§ 85 Abs. 1 Satz 1 und Satz 2 Nr. 5: Bestrahlungsplan und Bestrahlungsprotokoll einer Behandlung
+      gehören zu den Aufzeichnungen, die unverzüglich anzufertigen sind'
+    accessed: '2026-12-26'
+  - source: strlschg
+    section: '§ 85 Abs. 1 Satz 3 und Abs. 2 Satz 1 Nr. 1: Die Aufzeichnungen sind vor unbefugtem Zugriff
+      und unbefugter Änderung zu schützen und bei Behandlungen 30 Jahre aufzubewahren'
+    accessed: '2026-12-26'
+  - source: strlschg
+    section: '§ 85 Abs. 3 Satz 1 Nr. 3 und Satz 3: Weiterbehandelnde bekommen Auskunft und die Aufzeichnungen
+      auf Zeit, die behandelte Person auf Wunsch eine Abschrift'
+    accessed: '2026-12-26'
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.3: Mehrere Bestrahlungsserien mit jeweils eigenem Bestrahlungsplan dürfen einzeln
+      gezählt werden'
+    accessed: '2026-12-26'
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.8: Lässt sich bei kombinierter Therapie ein Wechsel der Verantwortung nicht vermeiden,
+      müssen alle verantwortlichen Behandelnden den Behandlungsplan vorher abstimmen und unterschreiben'
+    accessed: '2026-12-26'
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.12: Gibt die Radioonkologie die Systemtherapie nicht selbst, muss auch die Fachärzt:in
+      für Strahlentherapie den gemeinsamen Behandlungsplan unterschreiben'
+    accessed: '2026-12-26'
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.9, Zeile Lungenkrebszentren: Daten der PET oder PET/CT fließen in die Bestrahlungsplanung
+      ein'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.65: NSCLC Stadium II/III ohne Operation: Grundlage der Bestrahlung sollten
+      eine aktuelle, für die Planung gemachte PET/CT und das Staging mit Gewebeproben sein (starker Konsens,
+      modifiziert 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 273
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Strahlentherapie
+  - Bestrahlungsplan
+  - Bestrahlungsprotokoll
+  - Strahlenschutz
+  - Aufbewahrung
+  - Dokument
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Neues Element nach § 85 Abs. 1 Satz 2 Nr. 5 StrlSchG; einen alten Entwurf gab es nicht
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Sollen Plan und Protokoll zwei eigene Elemente werden? Das Gesetz nennt sie zusammen, sie entstehen
+    aber zu verschiedenen Zeiten.
+- id: I2
+  type: source
+  status: open
+  text: § 85 StrlSchG sagt nicht, wann der Bestrahlungsplan vorliegen muss und wer ihn freigibt. Welche
+    Vorschrift der Strahlenschutzverordnung regelt das? Gelesen wurden bisher nur § 115, § 119 und § 124.
+    Auch die Richtlinie „Strahlenschutz in der Medizin“, die der DKG-Erhebungsbogen Radioonkologie (Kap.
+    7.8) nennt, lag nicht vor.
+- id: I3
+  type: mapping
+  status: open
+  text: Das MII-Dokumentprofil hat nur ein Feld für eine bestätigende Person (authenticator, 0..1). Wo
+    werden mehrere Unterschriften zum gemeinsamen Behandlungsplan mit Datum gespeichert?
+- id: I4
+  type: modelling
+  status: open
+  text: Das Pfadmodell der Therapie hat keinen Schritt für die Bestrahlungsplanung. Soll er ergänzt werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1

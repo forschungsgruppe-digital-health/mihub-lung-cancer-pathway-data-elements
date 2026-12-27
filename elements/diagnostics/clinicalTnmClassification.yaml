@@ -1,0 +1,292 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.clinicalTnmClassification.v0.1
+uuid: 407baf1c-f2ac-483a-a901-722e8005658c
+schema_version: '2.1'
+name: clinicalTnmClassification
+label_de: Klinische TNM-Klassifikation (cTNM) mit Zusätzen und Auflage
+definition_de: Klinische Einteilung der Tumorausbreitung nach Primärtumor (T), regionären Lymphknoten
+  (N) und Fernmetastasen (M). Sie stützt sich auf Befunde vor der Behandlung, zum Beispiel aus Untersuchung,
+  Bildgebung, Endoskopie und Biopsie. Dazu gehören die Zusätze y, r, a und m, die Auflage der TNM-Klassifikation
+  und das Datum.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Die Codes bezeichnen die Kategorien T, N und M, die Auflage und die Zusätze y, r, a und m. Die
+    Werte stehen nicht hier, sondern in den Wertelisten der Medizininformatik-Initiative (MII KDS Onkologie
+    2026.0.3, System https://www.uicc.org/resources/tnm): mii-vs-onko-tnm-t-kategorie-werte, mii-vs-onko-tnm-n-kategorie-werte,
+    mii-vs-onko-tnm-m-kategorie-werte, mii-vs-onko-tnm-cp-praefix (Präfix) und mii-vs-onko-tnm-m-symbol
+    (m oder Anzahl). Die Auflage kommt aus mii-vs-onko-tnm-version. Feste Werte der Zusätze: y = SNOMED
+    CT 421755005, r = 421188008, a = 421426001. Kategorien beim Lungenkarzinom (S3-Leitlinie, Tab. 21,
+    22 und 25): TX, T0, Tis, T1mi, T1a, T1b, T1c, T2a, T2b, T3, T4; NX, N0, N1, N2a, N2b, N3; M0, M1a,
+    M1b, M1c1, M1c2. M1c1 und M1c2 fehlen in der MII-Werteliste 2026.0.3; sie stehen erst im Abstimmungsentwurf
+    2027.0.0-ballot.1. SNOMED CT hat dafür 1389084006 „cM1c1 (UICC)“ und 1389085007 „cM1c2 (UICC)“.'
+  codings:
+  - system: snomed-ct
+    code: '399504009'
+    display: cT category
+    role: concept
+  - system: snomed-ct
+    code: '399534004'
+    display: cN category
+    role: concept
+  - system: snomed-ct
+    code: '399387003'
+    display: cM category
+    role: concept
+  - system: loinc
+    code: 21905-5
+    display: Primary tumor.clinical [Class] Cancer
+    role: concept
+  - system: loinc
+    code: 21906-3
+    display: Regional lymph nodes.clinical [Class] Cancer
+    role: concept
+  - system: loinc
+    code: 21907-1
+    display: Distant metastases.clinical [Class] Cancer
+    role: concept
+  - system: loinc
+    code: 21917-0
+    display: Version used [Identifier] TNM classification
+    role: concept
+  - system: loinc
+    code: 101658-3
+    display: Cancer staging after multimodality therapy
+    role: concept
+  - system: loinc
+    code: 101659-1
+    display: Cancer staging after tumor recurrence
+    role: concept
+  - system: loinc
+    code: 101660-9
+    display: Cancer staging during autopsy
+    role: concept
+  - system: loinc
+    code: 42030-7
+    display: Multiple tumors reported as single primary Cancer
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose
+  path: 'cTNM: Datum, Version, y_Symbol, r_Symbol, a_Symbol, c_p_u_Praefix_T, T, m_Symbol, c_p_u_Praefix_N,
+    N, c_p_u_Praefix_M, M'
+  notes: 'oBDS 3.1.0; Felder 8.1 bis 8.12 der Feldbeschreibung von 2021. Das Schema nennt cTNM das prätherapeutische
+    TNM. Die Meldung Pathologie hat dieselben Felder; OP und Verlauf haben ein gemeinsames Feld TNM. Version:
+    6 bis 9. Fehlt das Präfix, gilt c. Das Schema lässt auch das Präfix u (Ultraschall, eine Unterform
+    von c) zu; sein Beispiel ist das Rektumkarzinom. UICC_Stadium (8.17) gehört zu tnmStage; L, V, LV
+    und Pn gehören zu lymphovascularPerineuralInvasion.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tnm-t-kategorie
+  resource: Observation
+  path: Observation.code, Observation.code.extension:cpPraefix, Observation.valueCodeableConcept, Observation.method,
+    Observation.effectiveDateTime
+  notes: MII KDS Onkologie 2026.0.3. Je Kategorie eine Observation; für N und M gelten mii-pr-onko-tnm-n-kategorie
+    und mii-pr-onko-tnm-m-kategorie. Wert und Auflage kommen verbindlich aus den MII-Wertelisten. Die
+    M-Kategorie verweist über Observation.hasMember auf die Orte der Fernmetastasen (distantMetastasisSite).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tnm-klassifikation
+  resource: Observation
+  path: Observation.hasMember, Observation.method, Observation.effectiveDateTime, Observation.focus
+  notes: MII KDS Onkologie 2026.0.3. Klammer um Kategorien und Zusätze mit Auflage, Datum und Bezug zum
+    Primärtumor. Observation.code und Observation.valueCodeableConcept tragen die Stadiengruppe und gehören
+    zu tnmStage.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tnm-y-symbol
+  resource: Observation
+  path: Observation.code, Observation.valueCodeableConcept
+  notes: 'MII KDS Onkologie 2026.0.3. Code fest: LOINC 101658-3 „Cancer staging after multimodality therapy“;
+    Wert fest: SNOMED CT 421755005. Für r, a und m gelten mii-pr-onko-tnm-r-symbol, mii-pr-onko-tnm-a-symbol
+    und mii-pr-onko-tnm-m-symbol. Im Abstimmungsentwurf 2027.0.0-ballot.1 sind diese vier Profile abgelöst:
+    y, r und a stehen dort als Erweiterung an T, N und M, m als Komponente der T-Kategorie.'
+instruction_de: 'Nach dem Staging und vor Beginn der Behandlung eintragen. Je Primärtumor gibt es einen
+  Eintrag mit Auflage und taggenauem Datum. Zu jeder Kategorie gehört das Präfix c (klinisch) oder p (pathologisch);
+  ohne Angabe gilt c. pM1 ist auch nach einer Biopsie der Metastase erlaubt. Eine festgelegte Einteilung
+  bleibt stehen. Nach einer Vorbehandlung (y) oder bei einem Rezidiv (r) kommt ein neuer Eintrag dazu.
+  M0 ist auch ohne Magnetresonanztomographie des Schädels und ohne Positronen-Emissions-Tomographie richtig,
+  wenn klinisch nichts auf Metastasen hinweist. MX wird nicht verwendet. Im Zweifel gilt die niedrigere
+  Kategorie. Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 Nr. 4 und § 7 Abs.
+  1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz,
+  oBDS, Felder 8.1 bis 8.12); Zertifizierung (Deutsche Krebsgesellschaft, DKG, Kennzahlen 10, 21 und 26,
+  nur zertifizierte Zentren); Richtlinie zur ambulanten spezialfachärztlichen Versorgung (ASV, nur dort:
+  TNM-Status); Leitlinie (Empf. 6.45, soll).'
+constraints_de: Die Stadiengruppe steht in tnmStage, die Einteilung am Resektat in pathologicalTnmClassification.
+  Ein Lymphknotenbefund aus endobronchialem Ultraschall (EBUS) oder Mediastinoskopie zählt zur klinischen
+  Einteilung, solange der Primärtumor nicht pathologisch untersucht ist; der Befund selbst steht in regionalLymphNodePathologyFinding.
+  Die Orte der Fernmetastasen stehen in distantMetastasisSite, der Befall von Lymphgefäßen, Venen und
+  Nervenscheiden in lymphovascularPerineuralInvasion, der Tumorrest nach der Operation in residualTumorClassification.
+care_process:
+  trigger: Das Staging ist abgeschlossen und der Fall wird im Tumorboard besprochen.
+  frequency:
+    patterns:
+    - per-event
+    notes: Ein Eintrag vor der Behandlung; weitere Einträge nach einer Vorbehandlung (y) oder bei einem
+      Rezidiv (r).
+  responsible_roles:
+  - tumor-board
+  - pulmonologist
+  role_notes: Im Pfadmodell steht der cTNM-Status im Bericht aus der Besprechung im Tumorboard; zuständig
+    ist zum Beispiel die Pneumologie.
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sshh3r
+    label: Patient:in im Lungentumorboard besprechen (vor den Untersuchungen)
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Gateway_1e565nj
+    label: Metastasen vorhanden?
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1, Empf. 6.45: Zur Diagnose Lungenkarzinom soll immer eine genaue TNM-Klassifikation
+      gehören (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 148
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1, Hintergrund zu Empf. 6.45: Einteilung nach Befunden vor der Behandlung, danach
+      unverändert; Zusätze y, r, a, m; im Zweifel niedrigere Kategorie; M0 auch ohne Schädel-MRT und PET/CT;
+      kein MX'
+    accessed: '2026-12-26'
+    locator: S. 148–151
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1, Tab. 21, 22 und 25: Kategorien T, N und M beim Lungenkarzinom, darunter N2a
+      und N2b sowie M1c1 und M1c2'
+    accessed: '2026-12-26'
+    locator: S. 152–154, 159
+  - source: obds-2021
+    section: 'Felder 8.1 bis 8.12: Taggenaues Datum, Auflage, Zusätze y, r, a und m, Präfix c oder p je
+      Kategorie sowie T, N und M'
+    accessed: '2026-12-26'
+    locator: S. 13–15
+  - source: saechskrg
+    section: '§ 2 Abs. 5 Nr. 4 und § 7 Abs. 1: Das Stadium mit dem Schlüssel nach TNM gehört zu den Angaben,
+      die innerhalb von vier Wochen an das Krebsregister zu melden sind'
+    accessed: '2026-12-26'
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 2 Buchst. f Doppelbuchst. aa: Die Krebsregister übermitteln das Stadium nach
+      dem aktuellen TNM-Schlüssel mit den vorgesehenen Kennzeichen'
+    accessed: '2026-12-26'
+  - source: gba-asv-rl
+    section: 'Anlage 1.1, Tumorgruppe 5, Nr. 3.3: Der TNM-Status gehört zu den Befunden, die dokumentiert
+      werden müssen'
+    accessed: '2026-12-26'
+    locator: S. 59
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahlen 10, 21 und 26, Matrix_Lunge: Grundlage sind das klinische Stadium oder cT, N
+      und M; ohne Operation zählt der klinische Tumorstatus; bis Diagnosejahr 2025 gilt die 8. Auflage'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahlen 10, 21 und 26; Matrix_Lunge, Fußnote 1
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - TNM
+  - cTNM
+  - Staging
+  - Tumorausbreitung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat clinicalTnmClassification), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Definition auf Befunde vor der Behandlung gestellt, Wertecodes der Zusätze und der Auflage
+        aus der Codeliste genommen, Regeln zu Präfix, M0 und MX, gesetzliche Meldepflicht sowie Fundstellen
+        aus Register, Gesetzen, ASV-Richtlinie und DKG-Datenblatt ergänzt, als Teil von tnmStage verknüpft,
+        Zuordnung zu mCODE entfernt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Welche Auflage gilt für Tumoren mit Diagnosejahr 2025? Die S3-Leitlinie (S. 147) und Onkopedia
+    (NSCLC S. 13, SCLC S. 12) nennen die 9. Auflage ab Januar 2025. Das DKG-Datenblatt (Matrix, Fußnote
+    1) rechnet bis einschließlich Diagnosejahr 2025 mit der 8. Auflage.
+- id: I2
+  type: source
+  status: open
+  text: T1 N1 M0 ist in der S3-Leitlinie (Tab. 26, S. 161) und im DKG-Datenblatt (Basisdaten) Stadium
+    IIA, in Onkopedia (NSCLC S. 17, SCLC S. 14) Stadium IIB. Welche Zuordnung gilt für tnmStage? Die Kategorien
+    selbst sind nicht betroffen.
+- id: I3
+  type: source
+  status: open
+  text: T1 N2a M0 ist in Tab. 26 der S3-Leitlinie (S. 161), im DKG-Datenblatt und in Onkopedia (NSCLC
+    S. 17, SCLC S. 14) Stadium IIB. Der Text der Leitlinie auf S. 235 zählt es zu Stadium IIIA. Gilt die
+    Tabelle?
+- id: I4
+  type: terminology
+  status: open
+  text: 'M1c1 und M1c2 fehlen in der MII-Werteliste 2026.0.3. Wie werden sie bis zur Fassung 2027 übertragen:
+    als M1c, als Text oder mit den SNOMED-Codes?'
+- id: I5
+  type: mapping
+  status: open
+  text: Die Feldbeschreibung von 2021 (oBDS 8.12) kennt nur M0 und M1. Das Schema 3.1.0 lässt Zusätze
+    wie M1c1 zu. Nehmen die Register die feinere Einteilung an?
+- id: I6
+  type: mapping
+  status: open
+  text: In welches Registerfeld gehört eine klinische Einteilung nach Vorbehandlung (y) oder bei einem
+    Rezidiv (r)? Das Feld cTNM steht für das prätherapeutische TNM; OP und Verlauf haben nur ein Feld
+    TNM ohne Trennung nach klinisch und pathologisch.
+- id: I7
+  type: clinical
+  status: open
+  text: Dürfen TX und NX eingetragen werden? Die Leitlinie führt sie in Tab. 21 und 22 (S. 152, 154),
+    rät aber, „x“ für unbekannt zu vermeiden (S. 150).
+- id: I8
+  type: clinical
+  status: open
+  text: Der Zusatz a gilt nur für Tumoren, die erst bei einer Autopsie entdeckt werden (S. 148). Wird
+    er bei der klinischen Einteilung gebraucht?
+- id: I9
+  type: modelling
+  status: open
+  text: In einer Region wird der Fall schon vor dem Staging im Tumorboard besprochen (Activity_1sshh3r).
+    Der Bericht nennt im Pfadmodell auch dort den TNM-Status. Soll dann schon ein vorläufiger Eintrag
+    entstehen, obwohl eine festgelegte Einteilung stehen bleibt (S. 150)?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.distantMetastasisSite.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.tnmStage.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.primaryTumorImagingFinding.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.regionalLymphNodeImagingFinding.v0.1

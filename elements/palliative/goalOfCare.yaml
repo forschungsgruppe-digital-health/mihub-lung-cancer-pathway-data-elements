@@ -1,0 +1,219 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.palliative.goalOfCare.v0.1
+uuid: baa75edd-0f9f-4d19-a4e9-be5ee48f35a0
+schema_version: '2.1'
+name: goalOfCare
+label_de: Vereinbartes Therapieziel
+definition_de: Ziel der Behandlung bei einer nicht heilbaren Krebserkrankung, das gemeinsam mit der Patient:in
+  festgelegt wurde. Es bezieht sich auf die Entscheidung, die gerade ansteht, und wird im Verlauf überprüft.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Drei Werte nach der S3-Leitlinie Palliativmedizin (S. 146): Lebenszeit verlängern; Lebensqualität
+    erhalten oder verbessern, Beschwerden lindern (713148004); Sterben in Würde ermöglichen (710819007).
+    Beide Codes bezeichnen die Versorgung, die dem Ziel dient, nicht das Ziel selbst. Der Inhalt passt:
+    713148004 ist definiert als Versorgung, die bei schwerer Krankheit die Lebensqualität verbessern und
+    Beschwerden verhindern oder behandeln soll; 710819007 hat keine Definition, nur den Namen. Für das
+    Verlängern der Lebenszeit gibt es in SNOMED CT und LOINC keinen passenden Begriff (Suche am MII TermServ,
+    an tx.fhir.de und an tx.fhir.org, Stand 2026-12-26); der Wert steht als Text. 1290527003 Life-sustaining
+    intent hat keine Definition und meint dem Namen nach lebenserhaltende Maßnahmen. LOINC 52685-5 „Care
+    goals documented“ und SNOMED CT 722504006 Care plan goal agreed sagen dem Namen nach nur, dass Ziele
+    dokumentiert oder vereinbart sind, nicht welche. Teilangabe Anlass: Beginn, Änderung oder Ende der
+    tumorspezifischen Therapie, als Text.'
+  codings:
+  - system: snomed-ct
+    code: '713148004'
+    display: Symptom management
+    role: value
+  - system: snomed-ct
+    code: '710819007'
+    display: Support for dignified dying
+    role: value
+standard_mappings:
+- standard: other
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_Base_Treatment_Goal
+  resource: Goal
+  path: Goal.description; Goal.start[x]:startDate
+  notes: kbv.basis#1.10.0, stabil (KBV-Basisprofil, kein MIO). description nimmt Code und Freitext auf.
+    Der onkologische Basisdatensatz (oBDS 3.1.0) und der MII KDS Onkologie 2026.0.3 haben kein Feld für
+    das vereinbarte Ziel.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Goal
+  resource: Goal
+  path: Goal.description; Goal.startDate; Goal.statusDate; Goal.statusReason; Goal.addresses
+  notes: lifecycleStatus ist Pflicht. Je Ziel ein eigener Eintrag; ein früheres Ziel wird über lifecycleStatus
+    beendet. Der Anlass steht als Text in statusReason, addresses verweist auf die Krebsdiagnose.
+instruction_de: 'Das Ziel gemeinsam mit der Patient:in festlegen und mit Datum und Anlass eintragen: bei
+  Beginn, bei jeder Änderung und am Ende der tumorspezifischen Therapie. Mehrere Ziele nebeneinander sind
+  möglich. Best Supportive Care, also eine unterstützende Behandlung nach den Beschwerden, gehört zum
+  Ziel, die Lebensqualität zu erhalten oder zu verbessern und Beschwerden zu lindern. Verbindlichkeit:
+  Qualitätsindikator (QI 9 der S3-Leitlinie Palliativmedizin; er zählt nur Patient:innen in allgemeiner
+  oder spezialisierter Palliativversorgung). Gemeinsam festlegen nach Empf. 8.1 (soll, Expertenkonsens).
+  Geänderte Ziele zu dokumentieren verlangt Empf. 21.40 (soll, Expertenkonsens) für die Begleitung Sterbender.
+  Ein Datum verlangt keine Quelle ausdrücklich.'
+constraints_de: Ob die Tumortherapie heilen oder lindern soll, steht in treatmentIntent, für einzelne
+  Verfahren in systemicTherapyIntent, radiotherapyIntent und surgeryIntent. Persönliche Wünsche und Erwartungen
+  stehen in patientGoalsAndPreferences; das Therapieziel gilt dagegen für die konkrete Entscheidung. Die
+  ganze Entscheidung mit den Maßnahmen steht in treatmentDecisionDocumentation, die Wahl der Patient:in
+  nach der Aufklärung in sharedDecisionDocumentation. Ob die Erkrankung heilbar ist, steht in incurableDiseaseStatus.
+care_process:
+  trigger: Gespräch über Beginn, Änderung oder Ende der tumorspezifischen Therapie bei nicht heilbarer
+    Erkrankung.
+  frequency:
+    patterns:
+    - per-event
+    - per-update
+    notes: Empf. 8.4 setzt voraus, dass das Ziel im Verlauf neu geprüft wird. Auch die regelmäßige Prüfung
+      von Indikation und Einwilligung kann zu einem neuen Ziel führen (Empf. 8.10). Einen festen Abstand
+      nennt die S3-Leitlinie Palliativmedizin nicht.
+  responsible_roles:
+  - primary-treating
+  - palliative-team
+  - patient
+  role_notes: Bei niedriger Komplexität stimmen die primär Behandelnden das Ziel mit der Patient:in ab
+    (S3-Leitlinie Palliativmedizin, Empf. 5.5).
+  pathway_refs:
+  - model: lung-cancer-palliative-care-pathway.bpmn
+    element_id: Activity_0opq8yz
+    label: Partizipative Therapiezielfindung und -dokumentation
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_PatGespr
+    label: Patientengespräch führen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_1vyn60u
+    label: Versorgung am Lebensende / Best Supportive Care durchführen
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Event_0i29fxn
+    label: Therapieentscheidung (Shared Decision Making)
+evidence:
+  guideline_references:
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 24, QI 9: Gezählt werden nicht heilbar Erkrankte mit dokumentiertem Therapieziel bei
+      Beginn, Änderung oder Ende der tumorspezifischen Therapie, in allgemeiner oder spezialisierter Palliativversorgung'
+    accessed: '2026-12-26'
+    locator: S. 641
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 8.2, Empf. 8.1: Therapieziele sollen unter aktiver Beteiligung der Patient:in festgelegt
+      werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 143
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 8.3, Empf. 8.4: Beim Festlegen und erneuten Prüfen sollen die Krankheitslage, die möglichen
+      Therapien und die Vorstellungen der Patient:in zählen (starker Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 146
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 8.3, Hintergrund: Ohne Aussicht auf Heilung bleiben drei allgemeine Ziele: längere
+      Lebenszeit, Lebensqualität mit weniger Beschwerden, Sterben in Würde'
+    accessed: '2026-12-26'
+    locator: S. 146
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 8.3, Hintergrund: Das Therapieziel gilt für die konkrete Entscheidung und ist von allgemeinen
+      Vorstellungen der Patient:in zu trennen'
+    accessed: '2026-12-26'
+    locator: S. 147
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 8.4, Empf. 8.10: Indikation und Einwilligung sollen regelmäßig geprüft werden; wenn
+      nötig, wird der Therapieplan oder das Therapieziel geändert (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 148
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 5.4.1, Empf. 5.5: Bei niedriger Komplexität gehört das Abstimmen des persönlichen Therapieziels
+      zu den Aufgaben der primär Behandelnden (starker Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 58
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 21.7, Empf. 21.40: Geänderte Therapieziele sollen für das ganze Team nachvollziehbar
+      dokumentiert werden; das Kapitel betrifft die Begleitung Sterbender (Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 556
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Therapieziel
+  - Lebensqualität
+  - Best Supportive Care
+  - QI 9
+  - Palliativversorgung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat goalOfCare), 2026-12-26 an den Primärquellen
+      neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Als Teil von treatmentDecisionDocumentation verknüpft; drei Ziele als Werte und Anlass als
+        Teilangabe, Code 225353007 durch den passenderen 713148004 ersetzt, Zähler von QI 9 berichtigt,
+        Seitenzahlen auf Fassung 3.1 umgestellt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Best Supportive Care ist in den Quellen eine Behandlung: Onkopedia führt sie beim nicht-kleinzelligen
+    Lungenkarzinom als eigene Möglichkeit (Druckfassung S. 50), die FAQ der DKG zählt sie bei den Primärfällen
+    als Behandlung. Im Katalog wird sie hier als Ziel eingetragen. Reicht das, oder braucht es dafür eine
+    eigene Angabe?'
+- id: I2
+  type: scope
+  status: open
+  text: QI 9 zählt nur Patient:innen in allgemeiner oder spezialisierter Palliativversorgung. Soll das
+    Ziel bei allen nicht heilbar Erkrankten dokumentiert werden?
+- id: I3
+  type: source
+  status: open
+  text: QI 9 verlangt ein dokumentiertes Ziel, nennt aber weder Form noch Werte noch ein Datum. Genügen
+    die drei allgemeinen Ziele, oder gehört ein Freitext zum konkreten Ziel dazu?
+- id: I4
+  type: terminology
+  status: open
+  text: Für das Verlängern der Lebenszeit fehlt ein Standardcode. Die Codes der beiden anderen Werte bezeichnen
+    eine Versorgung, kein Ziel. Genügen sie, oder soll für die drei Ziele ein Vorschlag bei SNOMED CT
+    eingereicht werden?
+- id: I5
+  type: privacy
+  status: open
+  text: Das Ziel kann das Lebensende betreffen und ist schutzbedürftig. Vor der produktiven Nutzung braucht
+    es ein Zugriffskonzept.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.incurableDiseaseStatus.v0.1
+- relation: isPartOf
+  target: mihub.lung.palliative.treatmentDecisionDocumentation.v0.1

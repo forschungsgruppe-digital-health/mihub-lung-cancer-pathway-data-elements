@@ -1,0 +1,199 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.cancerRegistryPatientInformation.v0.1
+uuid: 5c96140d-70a0-4a6c-b52d-4ced6402df86
+schema_version: '2.1'
+name: cancerRegistryPatientInformation
+label_de: Information der Patient:in über die Krebsregistermeldung und Widerspruch
+definition_de: Angabe, ob die Patient:in über die Meldung an das Krebsregister informiert wurde und ob
+  sie der Verarbeitung ihrer Personendaten widersprochen hat.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: administrativ
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: Die Werte sind die Schlüssel des onkologischen Basisdatensatzes (oBDS 3.1.0, Feld 1.1 Meldebegründung).
+    Die Feldbeschreibung von 2021 nennt zusätzlich E für die Einwilligung bei Anlässen ohne Meldepflicht;
+    im Schema 3.1.0 ist das ein eigenes Feld, das derzeit nur für Niedersachsen gilt. SNOMED CT und LOINC
+    haben keine passenden Begriffe (Suche an den drei Terminologieservern MII TermServ, tx.fhir.de und
+    tx.fhir.org, 2026-12-26). SNOMED CT 103313004 und 103314005 sagen nur, ob Patient:innen informiert
+    wurden; 416308001 meint den Widerspruch gegen eine nationale elektronische Akte. Beim Schlüssel W
+    spricht der oBDS von der Speicherung der Personendaten, das sächsische Gesetz (§ 9 Abs. 1) umfassender
+    von ihrer Verarbeitung.
+  codings:
+  - system: local-no-standard-binding
+    code: I
+    display: informiert, kein Widerspruch
+    role: value
+  - system: local-no-standard-binding
+    code: A
+    display: nicht informiert, weil die Information der Gesundheit schaden könnte
+    role: value
+  - system: local-no-standard-binding
+    code: D
+    display: Meldung durch Ärzt:innen ohne direkten Kontakt zur Patient:in
+    role: value
+  - system: local-no-standard-binding
+    code: W
+    display: Widerspruch gegen die Speicherung der Personendaten
+    role: value
+  - system: local-no-standard-binding
+    code: V
+    display: verstorben
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Meldung
+  path: Meldung/Meldebegruendung
+  notes: Feld 1.1, Pflicht in jeder Meldung (1..1), Schlüssel I, A, D, W und V. Das Feld Einwilligung_nicht_meldepflichtig
+    (J, N) ist davon getrennt und gilt derzeit nur für Niedersachsen.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Consent
+  resource: Consent
+  path: Consent.status; Consent.scope; Consent.category; Consent.patient; Consent.policyRule; Consent.provision.provision.type
+  notes: 'FHIR R4 (4.0.1), ohne Profil, nur für den Widerspruch: scope = patient-privacy, provision.provision.type
+    = deny (in der obersten Regel ist type nicht erlaubt). Ohne Widerspruch entsteht kein Eintrag, denn
+    die Meldung braucht keine Einwilligung. Das Modul Consent der Medizininformatik-Initiative (MII KDS
+    Consent 2026.0.0) passt nicht; es ist auf Forschung festgelegt.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.status; Communication.statusReason; Communication.recipient; Communication.sent
+  notes: 'FHIR R4 (4.0.1), ohne Profil, für die Information der Patient:in: status = completed (informiert)
+    oder not-done (nicht informiert), dann mit dem Grund in statusReason.'
+instruction_de: 'Die Patient:in über die Meldung an das Krebsregister informieren und zu jeder Meldung
+  den passenden Schlüssel eintragen. Ein Widerspruch braucht keine bestimmte Form, aber Familienname,
+  Vornamen, Geburtsdatum und Anschrift. Er geht mit der Meldung an das Krebsregister und gilt auch für
+  alle späteren Meldungen. Er betrifft nur die Personendaten: Gemeldet wird trotzdem, und die medizinischen
+  Daten darf das Register unter einem Pseudonym weiter nutzen. Verbindlichkeit: Krebsregister (onkologischer
+  Basisdatensatz, oBDS, Pflichtfeld 1.1 jeder Meldung; in Sachsen gibt die behandelnde Stelle einen Widerspruch
+  mit der Meldung weiter, § 9 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG); Gesetz für die Information
+  (Informationspflicht der Leistungserbringer nach Artikel 13 und 14 der Datenschutz-Grundverordnung,
+  auf die § 9 Abs. 4 SächsKRegG verweist).'
+constraints_de: 'Dies ist keine Einwilligung: Die Meldung ist gesetzlich vorgeschrieben, die Patient:in
+  kann nur der Verarbeitung ihrer Personendaten widersprechen. Anlass und Tag der Meldung stehen in cancerRegistryNotification.
+  Die Einwilligung in eine Untersuchung oder einen Eingriff der Diagnostik steht in diagnosticProcedureInformedConsent,
+  die in eine Behandlung in treatmentInformedConsent. Die freiwillige Einwilligung, Daten der Früherkennung
+  zentral zu speichern, mit Melde- und Krebsregistern abzugleichen oder für die Forschung zu nutzen, steht
+  in screeningDataUseConsent.'
+care_process:
+  trigger: Eine Meldung an das Krebsregister steht an.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Meldung ein Eintrag, weil das Register den Schlüssel in jeder Meldung verlangt.
+  responsible_roles:
+  - physician
+  - patient
+  role_notes: Die meldenden Ärzt:innen und Einrichtungen informieren die Patient:in; das Krebsregister
+    stellt dafür Material bereit (SächsKRegG § 9 Abs. 4). Den Widerspruch erklärt die Patient:in.
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 1.1 Meldebegründung: Schlüssel für informiert ohne Widerspruch, nicht informiert wegen
+      möglicher Nachteile, Meldung ohne Patientenkontakt, Widerspruch und verstorben'
+    accessed: '2026-12-26'
+    locator: S. 5
+  - source: obds-xsd-3.1.0
+    section: 'Meldebegruendung_Typ: Pflicht in jeder Meldung, fünf Schlüssel; die Einwilligung für Anlässe
+      ohne Meldepflicht ist ein eigenes Feld nur für Niedersachsen'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 9 Abs. 1: Die Patient:in kann der Verarbeitung ihrer Identitätsdaten formlos widersprechen;
+      der Widerspruch geht mit der Meldung mit und gilt auch später'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 9 Abs. 2 und 3: Nach einem Widerspruch werden Personendaten teils gelöscht, teils gesondert
+      gespeichert; medizinische Daten bleiben pseudonymisiert nutzbar'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 9 Abs. 4: Leistungserbringer haben eine Informationspflicht nach der Datenschutz-Grundverordnung
+      (Artikel 13 und 14); das Krebsregister stellt dazu Material bereit'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 7 Abs. 2 Satz 3: Meldet eine diagnostizierende Einrichtung ohne Patientenkontakt, übermittelt
+      sie auch Daten zum Leistungserbringer, der sie beauftragt hat'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Krebsregister
+  - Widerspruch
+  - Informationspflicht
+  - Meldebegründung
+  - Datenschutz
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat cancerRegistryPatientInformation),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Anzeigetexte in eigene Worte gefasst, Reichweite des Widerspruchs und Informationspflicht
+        nach § 9 SächsKRegG ergänzt, Zuordnung zu FHIR Consent berichtigt, Zuordnung für die Information
+        ergänzt, Schlüssel A als offener Punkt genannt, weil das sächsische Gesetz diese Ausnahme nicht
+        kennt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 6 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Ausgewertet ist nur das sächsische Gesetz. Wie regeln andere Bundesländer Information und Widerspruch?
+- id: I2
+  type: source
+  status: open
+  text: Der Schlüssel A (nicht informiert, weil es der Gesundheit schaden könnte) steht im oBDS. Das sächsische
+    Gesetz nennt diese Ausnahme nicht. Darf er in Sachsen verwendet werden?
+- id: I3
+  type: source
+  status: open
+  text: § 9 Abs. 4 verweist auf die Datenschutz-Grundverordnung; sie ist hier nicht ausgewertet. Was muss
+    die Information enthalten, und wann muss sie gegeben werden?
+- id: I4
+  type: modelling
+  status: open
+  text: Keine der gelesenen Quellen verlangt den Tag der Information oder des Widerspruchs. Soll der Katalog
+    ihn als Teilangabe aufnehmen?
+- id: I5
+  type: privacy
+  status: open
+  text: 'Zugriffskonzept vor der produktiven Nutzung: Wer darf den Eintrag sehen? Der Schlüssel A zeigt,
+    dass der Patient:in etwas nicht gesagt wurde, der Schlüssel W, dass sie widersprochen hat.'
+- id: I6
+  type: scope
+  status: open
+  text: Kein Schritt der Pfadmodelle zeigt die Information über das Krebsregister. An welchem Schritt
+    soll sie stehen?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.cancerRegistryNotification.v0.1

@@ -1,3 +1,4 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
 id: mihub.lung.primarycare.tnmStage.v0.1
 uuid: 4d044a25-2ac3-5647-b2fd-3bcc5f3d8132
 schema_version: '2.0'
@@ -40,6 +41,11 @@ value_set:
     code: 21917-0
     display: Version used [Identifier] TNM classification
     role: concept
+  uri: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-tnm-uicc-stadium
+  binding_strength: preferred
+  notes: 'Stadiengruppen beim Lungenkarzinom: 0, IA1, IA2, IA3, IB, IIA, IIB, IIIA, IIIB, IIIC, IVA und
+    IVB (S3-LL Lungenkarzinom 5.1, Tab. 26, S. 161). Das ValueSet der MII enthält auch Stadien anderer
+    Tumoren.'
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -50,7 +56,9 @@ standard_mappings:
   notes: 'Feldnummern nach der oBDS-Feldliste (BAnz 12.07.2021), XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd.
     TNM-Version 9 ist seit oBDS 3.0.4 meldbar. oBDS 3.1.0 (XSD vom 14.10.2026; Annahme ab 01.04.2027)
     ergänzt in TNM_Typ das optionale Feld LV (lymphvaskuläre Invasion: LVX, LV0, LV1) sowie B (peripheres
-    Blut) und das UICC-Stadium IB3; B und IB3 sind für das Lungenkarzinom nicht einschlägig.'
+    Blut) und das UICC-Stadium IB3; B und IB3 sind für das Lungenkarzinom nicht einschlägig. Für die Meldung
+    führen T, N und M (8.1 bis 8.12) in clinicalTnmClassification und pathologicalTnmClassification, die
+    Stadiengruppe (8.17) in diesem Element.'
 - standard: mcode
   profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-tnm-stage-group
   resource: Observation (Profil TNMStageGroup)
@@ -72,6 +80,10 @@ standard_mappings:
     Cancer“ und 21902-2 „Stage group.pathology Cancer“ sind als alleiniger Observation.code nicht zulässig,
     allenfalls als Zusatz-Coding neben 399537006 bzw. 399588009; die TNM-Version (LOINC 21917-0 „Version
     used [Identifier] TNM classification“) gehört in Observation.method (mii-cs-onko-tnm-version).
+constraints_de: Sammelangabe, zum Beispiel aus dem Arztbrief. Einzeln stehen T, N und M mit ihren Zusätzen
+  in clinicalTnmClassification und pathologicalTnmClassification, der Ort von Fernmetastasen in distantMetastasisSite.
+  Die Stadiengruppe nach UICC steht nur hier, mit der Auflage der TNM-Klassifikation und der Angabe, ob
+  sie klinisch oder pathologisch bestimmt wurde.
 care_process:
   trigger: Staging bei Erstdiagnose (cTNM) bzw. nach Resektion (pTNM); nach neoadjuvanter Therapie (yTNM);
     Re-Staging bei Rezidiv (rTNM); Übernahme in die Hausarztakte
@@ -186,7 +198,11 @@ provenance:
     - date: '2026-12-25'
       change: 3 Schritte der Pfadmodelle (mihub-lung-cancer-pathway v0.7.0-rc.3) zugeordnet; Zuordnung
         als „sicher“ eingeschätzt.
-    reference: docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: Abgrenzung zu clinicalTnmClassification und pathologicalTnmClassification ergänzt; Wertebereich
+        der Stadiengruppen genannt; offenen Punkt I1 entschieden; beide TNM-Elemente als Teile verknüpft;
+        führende Elemente der Registerfelder genannt.
+    reference: docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -216,15 +232,23 @@ provenance:
 issues:
 - id: I1
   type: terminology
-  status: open
+  status: decided
   text: 'Das Element bündelt T/N/M-Kategorien (Präfixe c/p/y/r), UICC-Stadiengruppe und TNM-Auflage in
     einem CodeableConcept. Die Codings sind nur Element-Codes; LOINC 21917-0 „Version used [Identifier]
     TNM classification“ (TNM-Auflage) ist eine andere Frage. Ein Wertebereich (UICC-Stadien 0–IVB nach
     TNM 9, S3 Tab. 26) fehlt. Empfehlung: Teilelemente (Stadiengruppe, T, N, M, TNM-Auflage) oder ein
     Wertebereich plus TNM-Auflage als eigene Angabe. Das ist relevant, weil Befunde vor 01/2025 nach TNM
     8 klassifiziert sind.'
+  resolved: '2026-12-27'
+  resolution: 'Eigene Elemente angelegt: T, N und M mit ihren Zusätzen stehen in clinicalTnmClassification
+    und pathologicalTnmClassification. Dieses Element trägt die Stadiengruppe mit der Auflage; der Wertebereich
+    ist genannt.'
 related_elements:
 - relation: isPartOf
   target: mihub.lung.primarycare.cancerDiagnosis.v0.1
 - relation: isPartOf
   target: mihub.lung.followup.survivorshipCarePlan.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.clinicalTnmClassification.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.pathologicalTnmClassification.v0.1

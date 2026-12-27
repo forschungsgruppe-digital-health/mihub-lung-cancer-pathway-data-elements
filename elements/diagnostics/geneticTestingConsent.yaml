@@ -1,0 +1,238 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.geneticTestingConsent.v0.1
+uuid: 8d273b2e-14b2-418a-99cb-25ce6c3e0ffa
+schema_version: '2.1'
+name: geneticTestingConsent
+label_de: Aufklärung und Einwilligung in eine genetische Untersuchung
+definition_de: Entscheidung der Patient:in nach ärztlicher Aufklärung, ob sie einer Untersuchung ihrer
+  ererbten oder bis zur Geburt erworbenen Erbinformationen zustimmt. Sie legt auch den Umfang fest und
+  ob sie das Ergebnis erfahren will. Kann die Person nicht selbst einwilligen, ist die Einwilligung ihrer
+  Vertretung nötig.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Erteilt: 47511000087103, sonst der Oberbegriff 408835000. Durch die Vertretung erteilt, weil
+    die Person nicht selbst einwilligen kann: 442633000. Nicht erteilt: 1296859006, ein allgemeiner Code
+    für eine abgelehnte Maßnahme. Für „widerrufen“ gibt es keinen passenden Code in SNOMED CT; der Wert
+    wird als Text eingetragen. Auch für die Einwilligung gerade in eine genetische Untersuchung wurde
+    kein Code gefunden (Suche an drei Servern, 2026-12-26). Das unterschriebene Dokument bekommt den Code
+    AM010302 der Klinischen Dokumentenklassen-Liste (KDL) und LOINC 64293-4 „Procedure Consent Document“.
+    Teilangaben: Umfang der Untersuchung, Umgang mit dem Ergebnis, Inhalt der Aufklärung, Nachweis für
+    die beauftragte Stelle, zum Beispiel ein Labor.'
+  codings:
+  - system: snomed-ct
+    code: '182771004'
+    display: Informed consent for procedure
+    role: concept
+  - system: snomed-ct
+    code: '47511000087103'
+    display: Free and informed consent for procedure given
+    role: value
+  - system: snomed-ct
+    code: '408835000'
+    display: Consent for procedure given
+    role: value
+  - system: snomed-ct
+    code: '442633000'
+    display: Legal agent consented
+    role: value
+  - system: snomed-ct
+    code: '1296859006'
+    display: Procedure declined
+    role: value
+  - system: kdl
+    code: AM010302
+    role: document-class
+  - system: loinc
+    code: 64293-4
+    display: Procedure Consent Document
+    role: document-class
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct (182771004); Procedure.performed[x]; Procedure.performer.actor; Procedure.outcome
+  notes: 'MII KDS Basismodule 2027.0.0. Für die Aufklärung: Zeitpunkt, aufklärende Person und als Ergebnis
+    die Entscheidung. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
+  resource: DocumentReference
+  path: DocumentReference.type.coding:KDL; DocumentReference.type.coding:LNC; DocumentReference.content.attachment
+  notes: MII KDS Dokument 2027.0.1. Für die unterschriebene Einwilligung; sie kann auch als Nachweis für
+    eine beauftragte Stelle dienen.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Consent
+  resource: Consent
+  path: Consent.scope (treatment); Consent.category; Consent.status; Consent.dateTime; Consent.performer;
+    Consent.sourceReference; Consent.policyRule; Consent.provision.provision
+  notes: 'FHIR R4 (4.0.1), ohne Profil. Alternative für die Entscheidung: status active = erteilt, rejected
+    = nicht erteilt, inactive = widerrufen; performer nennt, wer einwilligt (Person oder Vertretung);
+    provision.provision nimmt den Umfang und den Umgang mit dem Ergebnis auf. scope treatment meint die
+    Einwilligung in eine bestimmte Behandlung und ist hier nur eine Näherung. dateTime ist der Zeitpunkt
+    des Eintrags; das Datum der Einwilligung steht im verknüpften Dokument. Die Aufklärung selbst bleibt
+    eine Prozedur. Das MII-Modul Consent (2026.0.0) gilt nur für die Einwilligung in die Forschung.'
+instruction_de: 'Vor der Entnahme der Probe und vor der Untersuchung einen Eintrag anlegen. Zuerst aufklären,
+  dann Zeit zum Nachdenken geben, dann die Entscheidung eintragen; der Inhalt der Aufklärung muss vor
+  der Untersuchung dokumentiert sein. Zum Eintrag gehören: geplante Untersuchung; Zeitpunkt und Inhalt
+  der Aufklärung; aufklärende Person; Entscheidung mit Datum; erlaubter Umfang der Untersuchung; ob und
+  wie weit das Ergebnis mitgeteilt oder vernichtet wird; unterschriebenes Dokument. Die Einwilligung muss
+  ausdrücklich und schriftlich sein. Kann die Person nicht selbst einwilligen, muss die Untersuchung nötig
+  sein und möglichst wenig Risiko und Belastung bringen. Die Person wird so weit wie möglich informiert;
+  lehnt sie ab, ist die Untersuchung nicht erlaubt. Ihre Vertretung wird aufgeklärt und muss einwilligen.
+  Eine beauftragte Stelle, zum Beispiel ein Labor, darf erst untersuchen, wenn ihr ein Nachweis der Einwilligung
+  vorliegt. Ein Widerruf ist jederzeit schriftlich oder mündlich möglich; ihn sofort als neuen Eintrag
+  anlegen und der beauftragten Stelle nachweisen. Verbindlichkeit: Gesetz (Gendiagnostikgesetz, GenDG,
+  §§ 3, 8, 9 und 14; nach § 64e Abs. 2 und 15 des Fünften Buches Sozialgesetzbuch, SGB V, auch im Modellvorhaben
+  Genomsequenzierung).'
+constraints_de: Nur für Untersuchungen auf ererbte oder bis zur Geburt erworbene Erbinformationen (§ 3
+  GenDG). Sucht eine Untersuchung des Tumors nur nach später erworbenen Veränderungen, fällt sie nach
+  dem Wortlaut nicht darunter; sie steht in molecularPathologyTesting. Wird zum Vergleich auch die Keimbahn
+  untersucht, zum Beispiel im Modellvorhaben Genomsequenzierung, ist nach dem Wortlaut eine Einwilligung
+  nötig. Je Untersuchung gilt der jüngste Eintrag; „widerrufen“ setzt eine erteilte Einwilligung voraus.
+  Die Teilnahme am Modellvorhaben steht in genomeSequencingProjectParticipation, die Einwilligung in eine
+  andere Untersuchung oder einen Eingriff der Diagnostik in diagnosticProcedureInformedConsent, in die
+  Früherkennungs-CT in ldctInformedConsent, in eine Behandlung in treatmentInformedConsent.
+care_process:
+  trigger: Eine Untersuchung auf ererbte oder bis zur Geburt erworbene Erbinformationen ist geplant, zum
+    Beispiel an einer Keimbahnprobe im Modellvorhaben Genomsequenzierung.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je geplante Untersuchung ein Eintrag; ein Widerruf ist ein weiterer Eintrag.
+  responsible_roles:
+  - physician
+  - patient
+  role_notes: Es klärt die Ärzt:in auf, die für die genetische Untersuchung verantwortlich ist (§ 3 Nr.
+    5 und § 9 GenDG). Es entscheidet die Patient:in; kann sie nicht selbst einwilligen, muss ihre Vertretung
+    einwilligen (§ 14 GenDG).
+evidence:
+  guideline_references:
+  - source: gendg
+    section: '§ 8 Abs. 1 S. 1: Untersuchung und Entnahme der Probe sind nur erlaubt, wenn die betroffene
+      Person ausdrücklich und schriftlich eingewilligt hat'
+    accessed: '2026-12-26'
+  - source: gendg
+    section: '§ 8 Abs. 1 S. 2 und 3: Zur Einwilligung gehören der Umfang der Untersuchung, der Umgang
+      mit dem Ergebnis (mitteilen oder vernichten) und die Verarbeitung der genetischen Daten'
+    accessed: '2026-12-26'
+  - source: gendg
+    section: '§ 8 Abs. 1 S. 4: Eine beauftragte Stelle, zum Beispiel ein Labor, darf erst untersuchen,
+      wenn ihr die Einwilligung nachgewiesen ist'
+    accessed: '2026-12-26'
+  - source: gendg
+    section: '§ 8 Abs. 2: Der Widerruf ist jederzeit schriftlich oder mündlich möglich; ein mündlicher
+      wird sofort dokumentiert, und die beauftragte Stelle bekommt einen Nachweis'
+    accessed: '2026-12-26'
+  - source: gendg
+    section: '§ 9 Abs. 1 bis 3: Erst wird aufgeklärt, dann folgt eine angemessene Bedenkzeit; der Inhalt
+      der Aufklärung ist vorgegeben und vor der Untersuchung zu dokumentieren'
+    accessed: '2026-12-26'
+  - source: gendg
+    section: '§ 14 Abs. 1: Kann die Person nicht selbst einwilligen, muss die Untersuchung nötig und möglichst
+      wenig belastend sein; die Person lehnt nicht ab, die aufgeklärte Vertretung willigt ein'
+    accessed: '2026-12-26'
+  - source: gendg
+    section: '§ 3 Nr. 1, 2 und 4: Eine genetische Untersuchung soll Erbinformationen feststellen, die
+      ererbt oder bis zur Geburt erworben sind'
+    accessed: '2026-12-26'
+  - source: sgb-5
+    section: '§ 64e Abs. 2 S. 2 und Abs. 15: Das Gendiagnostikgesetz gilt auch im Modellvorhaben Genomsequenzierung'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Gendiagnostikgesetz
+  - Einwilligung
+  - Aufklärung
+  - Keimbahn
+  - Widerruf
+  - Recht auf Nichtwissen
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Neu angelegt; kein alter Entwurf deckt die Einwilligung nach dem Gendiagnostikgesetz ab.
+        Aufbau wie diagnosticProcedureInformedConsent
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: Der Eintrag ist hier auch vorgesehen, wenn die Keimbahnprobe nur dem Vergleich mit dem Tumor dient.
+    Ist die Einwilligung dann rechtlich nötig? § 3 GenDG stellt darauf ab, was die Untersuchung feststellen
+    soll.
+- id: I2
+  type: modelling
+  status: open
+  text: Den Wert „nicht erteilt“ nennen §§ 8 und 9 GenDG nicht ausdrücklich; er folgt daraus, dass die
+    Person entscheidet. § 14 kennt nur die Ablehnung durch eine Person, die nicht selbst einwilligen kann.
+    ldctInformedConsent führt „abgelehnt“; diagnosticProcedureInformedConsent und treatmentInformedConsent
+    haben keinen solchen Wert. Sollen alle Elemente zur Einwilligung dieselben Werte haben?
+- id: I3
+  type: modelling
+  status: open
+  text: Im Modellvorhaben enthält die Teilnahmeerklärung schon die Einwilligung in die Sequenzierung.
+    Reicht sie, oder wird dieses Element zusätzlich ausgefüllt?
+- id: I4
+  type: modelling
+  status: open
+  text: In den Modellen für Diagnostik und Behandlungsplanung nennt kein Schritt diese Einwilligung; die
+    Aufklärung dort betrifft die CT und die Gewebeentnahme. Soll das Diagnostikmodell einen Schritt dafür
+    bekommen?
+- id: I5
+  type: source
+  status: open
+  text: §§ 8 und 9 GenDG verlangen kein Datum, weder für die Aufklärung noch für die Einwilligung. Ohne
+    Datum lässt sich nicht prüfen, ob beide vor der Untersuchung lagen. Soll es Pflicht sein?
+- id: I6
+  type: scope
+  status: open
+  text: Die S3-Leitlinie Lungenkarzinom und Onkopedia nennen keine Untersuchung der Keimbahn. Gebraucht
+    wird das Element im Modellvorhaben Genomsequenzierung und bei Tests, ob Erbanlagen die Wirkung eines
+    Arzneimittels beeinflussen (§ 3 Nr. 7 Buchst. c GenDG). Einen solchen Test (UGT1A1) sollte man laut
+    S3-Leitlinie Supportive Therapie (S. 173) nur im Einzelfall erwägen, wenn Irinotecan schwere Nebenwirkungen
+    hatte. Soll das Element im Katalog bleiben?
+- id: I7
+  type: source
+  status: open
+  text: 'Kann die Person nicht selbst einwilligen, verlangt § 14 GenDG weitere Punkte: einen medizinischen
+    Grund (Abs. 1 Nr. 1), keine Ablehnung durch die Person und die Regeln zur genetischen Beratung der
+    Vertretung (§ 10). § 10 lag nicht vor. Welche dieser Angaben soll der Katalog führen?'
+- id: I8
+  type: privacy
+  status: open
+  text: Einwilligung und Wunsch zum Ergebnis sind besonders zu schützen; der Eintrag zeigt auch, ob die
+    Person selbst entscheiden konnte. Vor der produktiven Nutzung ist ein Zugriffskonzept nötig.

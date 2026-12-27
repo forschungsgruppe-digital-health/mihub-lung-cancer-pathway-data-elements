@@ -1,0 +1,230 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.tumorBoardPresentation.v0.1
+uuid: d81ef662-eb0f-4026-808c-f45c41f2ac24
+schema_version: '2.1'
+name: tumorBoardPresentation
+label_de: Vorstellung in der Tumorkonferenz (Datum, Art, Anlass)
+definition_de: Tag, an dem der Fall der Patient:in in der interdisziplinären Tumorkonferenz (Thorax-Onkologisches
+  Tumorboard) besprochen oder die Therapie ohne Tumorkonferenz geplant wurde. Dazu gehören die Art der
+  Konferenz, der Anlass und die beteiligten Fachgebiete. Jede Vorstellung ist ein eigener Eintrag.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist ein Datum; die beiden Codes bezeichnen das Element. SNOMED CT 399414003 meint die
+    Tumorkonferenz selbst, LOINC 21875-0 „Cancer conference [Date and time]“ ihren Zeitpunkt. Die weiteren
+    Angaben sind Komponenten. Art der Konferenz mit den Schlüsseln des onkologischen Basisdatensatzes
+    (oBDS 18.2): praeth = prätherapeutisch (Therapiestrategie festlegen); postop = postoperativ (weitere
+    Therapie nach der Operation planen); postth = posttherapeutisch (der Basisdatensatz merkt dazu an,
+    dass manche Tumoren nicht operiert werden); ther = Therapieplanung ohne Tumorkonferenz. Dieselbe Liste
+    führt die Medizininformatik-Initiative (MII): https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-therapieplanung-typ.
+    Ihre Übersetzung nach SNOMED CT nennt nur allgemeinere Begriffe und ist hier nicht übernommen. Anlass:
+    Erstmanifestation, neu aufgetretenes Rezidiv oder neu aufgetretene Fernmetastasierung. Beteiligte
+    Fachgebiete: alle Fächer, die teilgenommen haben. Für Anlass und Fachgebiete hat das Register keine
+    Schlüssel.'
+  codings:
+  - system: snomed-ct
+    code: '399414003'
+    display: Multidisciplinary care conference for cancer care planning
+    role: concept
+  - system: loinc
+    code: 21875-0
+    display: Cancer conference [Date and time]
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tumorkonferenz
+  path: Meldung/Tumorkonferenz/Datum (Attribut Datumsgenauigkeit); Meldung/Tumorkonferenz/Typ
+  notes: 'Felder 18.1 und 18.2, beide Pflicht (1..1), sobald eine Tumorkonferenz gemeldet wird. Die Genauigkeit
+    des Datums ist ebenfalls Pflicht: E = taggenau, T = Tag geschätzt, M = Monat geschätzt, V = vollständig
+    geschätzt. Für Anlass und Fachgebiete gibt es kein Feld. Das Feld Meldeanlass (Diagnose, Behandlungsbeginn,
+    Behandlungsende, Statusänderung) sagt nur, wann gemeldet wird, nicht warum der Fall besprochen wurde.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.created; CarePlan.category.coding; CarePlan.contributor
+  notes: MII KDS Onkologie 2026.0.3. Datum (created) und Art (category) sind Pflicht und im Paket den
+    oBDS-Feldern 18.1 und 18.2 zugeordnet; die Art hat eine feste Werteliste. Beteiligte Fachgebiete lassen
+    sich über contributor angeben, mit Verweis auf PractitionerRole; das Fach steht dort in specialty.
+    Für den Anlass hat das Profil kein eigenes Feld.
+instruction_de: 'Für jede Vorstellung einen Eintrag anlegen: genauer Tag, Art, Anlass und beteiligte Fachgebiete.
+  In zertifizierten Zentren ist auch ein neues Rezidiv oder eine neue Fernmetastasierung vorzustellen.
+  Wurde die Therapie ohne Tumorkonferenz geplant, den Tag der Planung mit der Art „ther“ eintragen. Verbindlichkeit:
+  Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches Krebsregistergesetz,
+  SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Felder 18.1 und 18.2); Zertifizierung
+  (Deutsche Krebsgesellschaft, DKG, nur zertifizierte Zentren: Erhebungsbogen Lunge 1.2.4, Kennzahlen
+  2 und 3); Qualitätsindikator 5 der S3-Leitlinie; Leitlinie (Empf. 17.1). In der ambulanten spezialfachärztlichen
+  Versorgung (ASV) verlangt die Richtlinie des Gemeinsamen Bundesausschusses, Teilnehmende und Ergebnisse
+  zu dokumentieren.'
+constraints_de: Dieses Element ist eine Teilangabe zum Tumorboardbeschluss; dessen Wortlaut steht in tumorBoardDecision.
+  Die empfohlene Behandlung steht in tumorBoardTherapyRecommendation, der Tag des abschließenden Beschlusses
+  vor der Therapie in finalPretherapeuticTumorBoardDecisionDate. Das molekulare Tumorboard steht in molecularTumorBoardPresentation.
+  Ein auffälliger Befund der Früherkennung, der vor der Diagnose besprochen wird, steht in screeningCaseConference.
+  Zertifizierte Zentren dokumentieren solche Fälle getrennt, auch wenn sie in der Tumorkonferenz besprochen
+  werden (DKG 1.2.6.c).
+care_process:
+  trigger: Der Fall wird in der Tumorkonferenz besprochen.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Vorstellung ein Eintrag. In zertifizierten Zentren tagt die Konferenz mindestens einmal
+      pro Woche (DKG 1.2.3.a).
+  responsible_roles:
+  - tumor-board
+  - tumor-documentalist
+  role_notes: 'In zertifizierten Zentren nehmen verbindlich teil: Pneumologie, Thoraxchirurgie, internistische
+    Onkologie (oder Pneumologie mit entsprechender Fachkenntnis), Strahlentherapie, Radiologie und Pathologie,
+    diese ersatzweise auf Abruf (DKG 1.2.3.b; FAQ S. 5). Nuklearmedizin und Palliativmedizin sollten regelmäßig
+    teilnehmen. Zentren mit mehr als 500 Primärfällen dürfen die Konferenz vor der Therapie in kleinerer
+    Runde abhalten (DKG 1.2.6.b).'
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sshh3r
+    label: Patient:in im Lungentumorboard besprechen (vor den Untersuchungen)
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Felder 18.1 und 18.2 Tumorkonferenz: Tag der Konferenz oder der sonstigen Therapieplanung,
+      taggenau, und ihre Art mit vier Schlüsseln'
+    accessed: '2026-12-26'
+    locator: S. 28 und 29
+  - source: obds-xsd-3.1.0
+    section: 'Tumorkonferenz_Typ, Datum und Typ: Beide Angaben sind Pflicht, sobald eine Tumorkonferenz
+      gemeldet wird; geschätzte Daten sind mit Kennzeichen erlaubt'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 17, Empf. 17.1: Alle neu an Lungenkrebs Erkrankten sollen im Thorax-Onkologischen Tumorboard
+      vorgestellt werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 501
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Qualitätsindikator 5: Anteil der Neuerkrankten, die vor der Therapie in der Tumorkonferenz
+      vorgestellt wurden; nennt auch die teilnehmenden Fächer (modifiziert 2022)'
+    accessed: '2026-12-26'
+    locator: S. 505 und 506
+  - source: dkg-eb-lunge-k1
+    section: '1.2.4: Erstmanifestation, neues Rezidiv und neue Fernmetastasierung müssen vor der Therapie
+      und/oder nach Abschluss der Primärtherapie vorgestellt werden'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahlen 2 und 3: Vorstellung der Primärfälle vor der Therapie und der anatomisch resezierten
+      Primärfälle im Stadium IB bis IIIB nach der Operation, jeweils mindestens 90 %'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahlen 2 und 3
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu Kennzahl 1b (26.08.2026): Neue Lokalrezidive und neue Fernmetastasen sind weiterhin in
+      der Tumorkonferenz vorzustellen'
+    accessed: '2026-12-26'
+    locator: S. 11
+  - source: gba-asv-rl
+    section: 'Anlage 1.1, Tumorgruppe 5, Nr. 3.2 Buchst. d: Vorstellung vor der Primär- oder Rezidivtherapie;
+      Teilnehmende und Ergebnisse sind zu dokumentieren'
+    accessed: '2026-12-26'
+    locator: S. 58
+  - source: saechskrg
+    section: '§ 2 Abs. 5 und § 7 Abs. 1: Die Angaben des onkologischen Basisdatensatzes zu Diagnose, Therapie
+      und Verlauf sind innerhalb von vier Wochen an das Krebsregister zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Tumorkonferenz
+  - Tumorboard
+  - Vorstellung
+  - prätherapeutisch
+  - postoperativ
+  - Krebsregister
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat tumorBoardPresentation), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Anlass und beteiligte Fachgebiete ergänzt, Therapieplanung ohne Konferenz zugelassen, LOINC-Code
+        für den Zeitpunkt aufgenommen, angenäherte SNOMED-Codes für die Art entfernt, Fundstellen aus
+        oBDS, DKG-FAQ und ASV-Richtlinie ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: 'Für Anlass und beteiligte Fachgebiete gibt es im oBDS keine Schlüssel. Welche Listen sollen gelten?
+    Bei den Fächern weichen die Quellen voneinander ab: Die DKG (1.2.3.b) verlangt die Pathologie und
+    empfiehlt Nuklearmedizin und Palliativmedizin. Qualitätsindikator 5 der Leitlinie (S. 506) nennt die
+    Nuklearmedizin, aber weder Pathologie noch Palliativmedizin. Empf. 8.22 (S. 228, nur zum Pancoast-Tumor)
+    nennt Pathologie und Nuklearmedizin.'
+- id: I2
+  type: mapping
+  status: open
+  text: Im Diagnostikmodell gibt es für die Region Cottbus eine Vorstellung schon vor den weiteren Untersuchungen.
+    Welche Art gilt dafür? Keiner der vier Schlüssel passt genau.
+- id: I3
+  type: source
+  status: open
+  text: 'Die DKG (1.2.4) lässt die Vorstellung vor der Therapie, nach Abschluss der Primärtherapie oder
+    beides zu. Die S3-Leitlinie (S. 205) gibt dieselbe Anforderung strenger wieder: alle Fälle vor der
+    Therapie. Was soll der Katalog verlangen?'
+- id: I4
+  type: clinical
+  status: open
+  text: 'Zur kleineren Konferenz in großen Zentren (1.2.6.b) sagt die DKG-FAQ (S. 6): Fälle im Stadium
+    IV müssen in der Konferenz vor der Therapie vorgestellt werden, Fälle im Stadium I dürfen als Tischvorlage
+    vorbereitet werden. Zählt eine Tischvorlage als Vorstellung?'
+- id: I5
+  type: source
+  status: open
+  text: Die Feldbeschreibung 18.1 verlangt den genauen Tag, das XML-Schema 3.1.0 erlaubt auch geschätzte
+    Daten. Soll der Katalog nur genaue Tage zulassen?
+- id: I6
+  type: source
+  status: open
+  text: Das Sächsische Krebsregistergesetz verweist auf den oBDS (§ 2 Abs. 5), nennt die Tumorkonferenz
+    aber nicht als Meldeanlass (§ 2 Abs. 3). Ist sie in Sachsen mit dem nächsten Meldeanlass zu melden?
+related_elements:
+- relation: hasPart
+  target: mihub.lung.treatment.finalPretherapeuticTumorBoardDecisionDate.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1

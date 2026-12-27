@@ -1,0 +1,196 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.systemicTherapyPeriod.v0.1
+uuid: c3634d36-e7cd-4dba-bd99-505d114a33c4
+schema_version: '2.1'
+name: systemicTherapyPeriod
+label_de: 'Systemtherapie: Beginn und Ende'
+definition_de: Tag, an dem eine Systemtherapie begonnen wurde, und Tag, an dem sie beendet wurde. Solange
+  die Therapie läuft, gibt es nur den Beginn.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: medikation
+datatype: Period
+cardinality: 0..*
+value_set:
+  standard_binding_status: n/a
+  notes: 'Der Wert besteht aus zwei Daten, eine Werteliste ist nicht nötig. Einen Code für den ganzen
+    Zeitraum gibt es weder in SNOMED CT noch in LOINC oder im NCI Thesaurus (Suche 2026-12-27). Für Beginn
+    und Ende einzeln gibt es Codes, die für jede Behandlung gelten: LOINC 63936-9 „Start date of treatment
+    or therapy“ und 63939-3 „End date of treatment or therapy“, SNOMED CT 413946009 „Date treatment started“
+    und 413947000 „Date treatment stopped“. Enger gefasste Codes passen nicht für jede Systemtherapie:
+    LOINC 39809-9 „Date 1st systemic treatment Cancer“ meint nur den Beginn der ersten, SNOMED CT 413943001
+    „Date chemotherapy completed“ und 413944007 „Date chemotherapy stopped“ nur das Ende einer Chemotherapie,
+    LOINC 88374-4 (Chemotherapy infusion start and stop date and time panel) nur die einzelne Infusion.'
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: SYST
+  path: SYST/Beginn; SYST/Ende
+  notes: Felder 16.5 und 16.8. Der Beginn ist Pflicht (1..1) und darf im Schema 3.1.0 auch nur auf den
+    Monat genau sein. Das Ende ist freiwillig (0..1) und nur taggenau möglich. Der Meldeanlass kennt Behandlungsbeginn
+    und Behandlungsende.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie
+  resource: Procedure
+  path: Procedure.performedPeriod
+  notes: MII KDS Onkologie 2026.0.3. Der Beginn (start) ist Pflicht, das Ende (end) freiwillig. Für den
+    einzelnen Wirkstoff gibt es MedicationStatement.effectivePeriod im Profil mii-pr-onko-systemische-therapie-medikation.
+instruction_de: 'Den ersten Tag der Systemtherapie beim Beginn eintragen und das Ende nach dem Abschluss
+  ergänzen, beide taggenau. Eine Erhaltung hat einen eigenen Beginn und ein eigenes Ende. Dauer und Fristen
+  werden aus den Daten berechnet und nicht eingetragen. Beispiele: Zwischen dem abschließenden Beschluss
+  der Tumorkonferenz (finalPretherapeuticTumorBoardDecisionDate) und dem Therapiebeginn sollen beim nicht-kleinzelligen
+  Lungenkarzinom (NSCLC) im Stadium I bis III möglichst höchstens 14 Tage liegen (Kennzahl 4 der Deutschen
+  Krebsgesellschaft, DKG). Eine adjuvante Chemotherapie soll spätestens 60 Tage nach der Operation folgen
+  (Empf. 8.42). Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 Nr. 6 und § 7
+  Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz,
+  oBDS, Felder 16.5 und 16.8; im Schema 3.1.0 ist der Beginn Pflicht, das Ende freiwillig); Zertifizierung
+  (DKG, Kennzahl 4, nur zertifizierte Zentren, derzeit ohne Vorgabe).'
+constraints_de: Der Grund für das Ende steht in systemicTherapyEndReason, die vorgesehene Dauer in plannedSystemicTherapyDuration,
+  die Zahl der Zyklen in systemicTherapyCycleCount. Das Datum einer Operation steht in lungResectionDate,
+  der Zeitraum einer Strahlentherapie in radiotherapyPeriod. Die Zeit seit der letzten Chemotherapie,
+  nach der sich beim kleinzelligen Lungenkarzinom (SCLC) die Behandlung eines Rückfalls richtet (Empf.
+  9.25), wird berechnet.
+care_process:
+  trigger: Eine Systemtherapie beginnt oder endet.
+  frequency:
+    patterns:
+    - per-line
+    - once-per-treatment-completion
+    notes: Je Systemtherapie ein Eintrag; das Ende wird nachgetragen.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - radiation-oncologist
+  - tumor-documentalist
+  role_notes: Die Therapie führen Fachärzt:innen für Hämatologie und Onkologie, Pneumologie oder Strahlentherapie
+    durch (DKG-Erhebungsbogen, Kap. 6.2.1.a). Für die Dokumentation sind Tumordokumentar:innen benannt
+    (Kap. 10.2.4).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Immun
+    label: Immuntherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Target
+    label: zielgerichtete Therapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Gateway_Fortsetzen
+    label: Systemtherapie fortsetzen?
+evidence:
+  guideline_references:
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 3, § 2 Abs. 5 Nr. 6 und § 7 Abs. 1: Beginn und Abschluss einer Systemtherapie
+      sind Meldeanlässe; gemeldet wird innerhalb von vier Wochen'
+    accessed: '2026-12-26'
+  - source: obds-2021
+    section: 'Felder 16.5 und 16.8: Tag, an dem die Systemtherapie begann, und Tag, an dem sie beendet
+      wurde, beide taggenau'
+    accessed: '2026-12-26'
+    locator: S. 26 und 27
+  - source: obds-xsd-3.1.0
+    section: 'SYST_Typ, Beginn und Ende: Der Beginn ist Pflicht, der Monat genügt; das Ende ist freiwillig
+      und nur als genauer Tag möglich'
+    accessed: '2026-12-26'
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. aa bis cc: Die Krebsregister übermitteln Monat
+      und Jahr des Beginns, Abstand zur Diagnose und Dauer in Tagen an das Zentrum für Krebsregisterdaten'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 4: Vom abschließenden Beschluss der Tumorkonferenz bis zum Therapiebeginn möglichst
+      höchstens 14 Tage; NSCLC Stadium I bis III, derzeit keine Vorgabe'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 4
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Empf. 8.42: Stadium II/III: Die adjuvante Chemotherapie soll spätestens 60 Tage
+      nach der vollständigen Resektion folgen, sobald die Wunde verheilt ist (starker Konsens, modifiziert
+      2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 251
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.6.2, Empf. 9.25: Beim erneuten Wachstum eines SCLC hängt die Therapie davon ab, ob
+      die Chemotherapie weniger oder mehr als 6 Monate zurückliegt (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 438
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.2.2: Das platinfreie Intervall reicht von der letzten Platingabe bis zum erkannten
+      Progress; je später der Progress, desto besser wirkt die Zweitlinie'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 29
+iso13972_metadata:
+  type: medication
+  keywords:
+  - Lungenkarzinom
+  - Systemtherapie
+  - Beginn
+  - Ende
+  - Therapiebeginn
+  - Meldeanlass
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat systemicTherapyPeriod), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Meldeanlässe und Fristen aus Landes- und Bundesrecht, Kennzahl 4 und Empf. 9.25 als Fundstellen
+        ergänzt; Qualitätsindikatoren als Beleg entfernt; allgemeine SNOMED-CT-Codes nur noch als Hinweis,
+        wie bei radiotherapyPeriod
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: Das Register sagt nicht, ob das Ende der Tag der letzten Gabe oder der Tag der Entscheidung ist.
+    Der DKG-Erhebungsbogen für die ambulante Onkologie (E1, Kap. C19) setzt den Abschluss der Therapie
+    mit der letzten Gabe gleich. Soll das auch hier gelten, zum Beispiel wenn die Therapie in einer Pause
+    abgebrochen wird?
+- id: I2
+  type: source
+  status: open
+  text: Die Feldbeschreibung von 2021 verlangt für den Beginn den genauen Tag, das Schema 3.1.0 lässt
+    auch den Monat zu. Soll der Katalog den genauen Tag verlangen?
+- id: I3
+  type: source
+  status: open
+  text: Kennzahl 4 zählt im Datenblatt K1.1 höchstens 14 Tage, in der DKG-FAQ vom 11.12.2026 (S. 11) weniger
+    als 14 Tage. Welche Grenze gilt?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.systemicTherapyRegimen.v0.2

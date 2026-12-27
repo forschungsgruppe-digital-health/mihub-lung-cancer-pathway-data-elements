@@ -1,0 +1,164 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.tissueSamplingDate.v0.1
+uuid: 71686c99-2184-4b31-93ca-29f187d890be
+schema_version: '2.1'
+name: tissueSamplingDate
+label_de: Datum der Gewebe- oder Zellentnahme
+definition_de: Tag, an dem Gewebe oder Zellen für die Untersuchung in der Pathologie entnommen wurden.
+  Das Krebsregister führt ihn als Histologiedatum.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: Der Wert ist ein Datum; die beiden Codes bezeichnen das Element. LOINC 33882-2 „Collection date
+    of Specimen“ und SNOMED CT 399445004 meinen beide den Tag, an dem die Probe gewonnen wurde.
+  codings:
+  - system: snomed-ct
+    code: '399445004'
+    display: Specimen collection date
+    role: concept
+  - system: loinc
+    code: 33882-2
+    display: Collection date of Specimen
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose, Pathologie, OP oder Verlauf
+  path: Histologie/Tumor_Histologiedatum (Attribut Datumsgenauigkeit)
+  notes: 'Feld 6.1, freiwillig (0..1). Die Genauigkeit ist Pflicht: E = taggenau, T = Tag geschätzt, M
+    = Monat geschätzt, V = vollständig geschätzt. Je Meldung gibt es höchstens einen Block Histologie.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-specimen
+  resource: Specimen
+  path: Specimen.collection.collectedDateTime
+  notes: MII KDS Onkologie 2026.0.3; im Paket dem oBDS-Feld 6.1 zugeordnet. Der Tag der histologischen
+    Untersuchung ist ein anderes Feld (Observation.effective[x] in mii-pr-onko-histologie-icdo3).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.performedDateTime
+  notes: MII KDS Basismodule 2027.0.0. Datum des Eingriffs aus tissueSamplingProcedure, dort Pflicht.
+instruction_de: 'Zu jedem Eintrag in tissueSamplingProcedure den genauen Tag eintragen. Ist er nicht bekannt,
+  genügt ausnahmsweise Monat oder Jahr, mit Angabe der Genauigkeit. Hier steht das führende Datum; Pathologiebericht
+  und Probe verweisen darauf. Mit dem Datum lässt sich prüfen, ob die Befunde für die Entscheidung über
+  eine Resektion im Stadium II/III höchstens vier Wochen alt sind (Empf. 8.29). Verbindlichkeit: Krebsregister
+  (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG,
+  innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Feld 6.1, im Schema 3.1.0 freiwillig).'
+constraints_de: Der Eingang des Materials und der Ausgang des Befunds stehen in structuredPathologyReport,
+  das Datum der Krebsdiagnose in cancerDiagnosisDate, das Datum einer Lungenresektion in lungResectionDate.
+  Wann eine Fernmetastase festgestellt wurde, steht in distantMetastasisSite (oBDS 11.2).
+care_process:
+  trigger: Gewebe oder Zellen werden entnommen.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Entnahme ein Datum.
+  responsible_roles:
+  - pulmonologist
+  - radiologist
+  - thoracic-surgeon
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_091fe3d
+    label: Gewebeentnahme durchführen, Lane Pneumologie
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_11lo34m
+    label: Gewebeentnahme durchführen, Lane Radiologie
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 6.1 Tumor Histologiedatum: Tag, an dem die Gewebeprobe entnommen wurde; taggenau, nur
+      ausnahmsweise Monat oder Jahr mit Angabe der Genauigkeit'
+    accessed: '2026-12-26'
+    locator: S. 11
+  - source: obds-xsd-3.1.0
+    section: 'Histologie_Typ, Tumor_Histologiedatum: Freiwilliges Datum mit Pflichtangabe der Genauigkeit;
+      möglich in den Meldungen zu Diagnose, Pathologie, Operation und Verlauf'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.29: Bildgebung und Lymphknotenpunktion sollen höchstens vier Wochen
+      alt sein, wenn die Resektabilität im Stadium II/III beurteilt wird (starker Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 234
+  - source: saechskrg
+    section: '§ 2 Abs. 5 und § 7 Abs. 1: Die Angaben des onkologischen Basisdatensatzes zu Diagnose, Therapie
+      und Verlauf sind innerhalb von vier Wochen an das Krebsregister zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Biopsie
+  - Histologiedatum
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Aus dem alten Entwurf tissueSamplingProcedure herausgelöst, weil das Krebsregister das Datum
+        einzeln führt; führende Stelle für das Entnahmedatum
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 4 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Feld 6.1 des oBDS spricht nur von der Gewebeprobe. Gilt das Datum auch, wenn nur Zellen für die
+    Zytologie entnommen wurden?
+- id: I2
+  type: mapping
+  status: open
+  text: Eine Meldung an das Krebsregister hat höchstens einen Block Histologie. Welcher Tag wird gemeldet,
+    wenn mehrmals Gewebe entnommen wurde?
+- id: I3
+  type: source
+  status: open
+  text: Darf der Tag des Eingangs in der Pathologie eingetragen werden, wenn der Tag der Entnahme unbekannt
+    ist? Ein Literaturhinweis zu Feld 6.1 nennt die Reihenfolge Entnahme, Eingang, Bericht; das Feld selbst
+    sagt dazu nichts.
+- id: I4
+  type: clinical
+  status: open
+  text: Empf. 8.29 nennt keinen Tag, auf den sich die vier Wochen beziehen. Zählt der Tag der Tumorkonferenz,
+    der Operation oder ein anderer?
+- id: I5
+  type: source
+  status: open
+  text: Die Deutsche Krebsgesellschaft (DKG) verlangt den ersten pathologischen Befund innerhalb von drei
+    Arbeitstagen (Lunge 2.1.5), nennt aber keinen Beginn. Ihr Erhebungsbogen für die Pathologie (8.9)
+    zählt ab dem Eingang des Materials. Beginnt die Frist mit der Entnahme oder mit dem Eingang?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.tissueSamplingProcedure.v0.1

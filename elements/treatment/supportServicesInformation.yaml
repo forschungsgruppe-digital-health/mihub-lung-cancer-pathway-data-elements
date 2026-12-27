@@ -1,0 +1,255 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.supportServicesInformation.v0.1
+uuid: 01c41dbe-ced2-46f2-b0e3-84782832323c
+schema_version: '2.1'
+name: supportServicesInformation
+label_de: Information über Unterstützungsangebote
+definition_de: Unterstützungsangebot, über das die Patient:in oder ihre Angehörigen informiert wurden
+  oder das ihnen persönlich angeboten wurde. Je Angebot und Gespräch gibt es einen Eintrag mit Datum.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: mitbetreuung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Werte: Beratung durch den Sozialdienst = 2658000; Psychoonkologie = 413736002; Selbsthilfe =
+    698631004; psychosoziale Beratung = 428997004; Rehabilitation = 52052004; spirituelle Begleitung =
+    386444001. Die Codes nennen hier das Thema der Information, nicht eine erbrachte Leistung. Der Elementcode
+    meint allgemein eine Information über Gesundheitsangebote.'
+  codings:
+  - system: snomed-ct
+    code: '1156521001'
+    display: Education about health service
+    role: concept
+  - system: snomed-ct
+    code: '2658000'
+    display: Social service interview of patient
+    role: value
+  - system: snomed-ct
+    code: '413736002'
+    display: Cancer emotional and psychosocial support and education
+    role: value
+  - system: snomed-ct
+    code: '698631004'
+    display: Education about self-help group
+    role: value
+  - system: snomed-ct
+    code: '428997004'
+    display: Psychosocial counseling about cancer
+    role: value
+  - system: snomed-ct
+    code: '52052004'
+    display: Rehabilitation therapy
+    role: value
+  - system: snomed-ct
+    code: '386444001'
+    display: Spiritual support
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.topic; Communication.category; Communication.sent; Communication.sender; Communication.recipient;
+    Communication.payload
+  notes: FHIR R4 (4.0.1), ohne Profil. topic trägt das Angebot, category die Art (informiert oder persönlich
+    angeboten), sent den Tag, payload die Ansprechstelle. MII KDS Basismodule 2027.0.0 und MII KDS Onkologie
+    2026.0.3 haben kein Profil dafür. Der onkologische Basisdatensatz (oBDS 3.1.0) kennt nur die Kontakte
+    zu Sozialdienst und Psychoonkologie, nicht die Information darüber.
+instruction_de: 'Für jedes Angebot, über das gesprochen wurde, einen Eintrag machen. Dazu gehören: Tag;
+  Art (nur informiert oder persönlich angeboten); wer informiert oder angeboten hat; wer die Information
+  bekam (Patient:in oder Angehörige); genannte Ansprechstelle. Über die Selbsthilfe kann ein Flyer informieren;
+  er sollte persönlich übergeben werden. Für die Qualitätsindikatoren (QI) der S3-Leitlinie Psychoonkologie
+  gilt: QI 1 zählt Psychoonkologie und psychosoziale Beratung, QI 2 Selbsthilfe, QI 6 nur die persönlich
+  angebotene psychosoziale Beratung zu seelischen und sozialen Fragen. Bezugsgröße sind Patient:innen
+  mit Erstdiagnose (cancerDiagnosisDate), Rezidiv oder erster Fernmetastase (recurrenceOrSecondPrimary).
+  Eine Information nur an Angehörige zählt nicht. Verbindlichkeit: Zertifizierung (Erhebungsbogen der
+  Deutschen Krebsgesellschaft, DKG: 1.5.2, das Angebot einer Beratung durch den Sozialdienst ist nachzuweisen;
+  1.6.4, bei der Entlassung sind psychoonkologische Betreuung und Sozialberatung anzusprechen); dazu QI
+  1, 2 und 6 mit Empf. 4.10, 4.7 und 8.2 sowie Empf. 8.27 (alle soll). Über Rehabilitation und sozialrechtliche
+  Ansprüche soll nach Onkopedia früh informiert werden (nichtkleinzelliges Karzinom Kap. 7, kleinzelliges
+  Karzinom Kap. 9). Empf. 8.77 der S3-Leitlinie Lungenkarzinom nennt die Rehabilitation nur für das nichtkleinzellige
+  Karzinom im Stadium IV (sollte); ihr Kapitel zur Rehabilitation ist 2026 ausgesetzt. Auf spirituelle
+  Begleitung oder Seelsorge weist in dieser Leitlinie nur der Text hin (S. 190 und 196), keine Empfehlung.'
+constraints_de: Hier stehen nur Information und Angebot. Ob die Beratung stattfand, steht in socialServiceCounselling,
+  psychoOncologicalDiagnosticInterview oder psychoOncologyContact. Wurde nach auffälligem Screening ein
+  Gespräch zur Abklärung angeboten, steht das in psychoOncologicalDiagnosticInterview. Ab dem Ende der
+  Behandlung, also in der Nachsorge, steht die Information zu Rehabilitation und Sozialrecht in rehabilitationAndSocialCounselling
+  und die Vermittlung bei festgestelltem Bedarf in psychoOncologyReferral. Eigene Elemente haben die Palliativversorgung
+  (palliativeCareOfferDate), die Ernährungsberatung (nutritionalCounselling) und die Tabakentwöhnung (tobaccoCessationCounselling).
+  Die Beratung zur Therapie steht in patientEducationAndCounselling. Das Entlassungsgespräch steht in
+  dischargeConversation, der dabei gegebene Hinweis auf Psychoonkologie und Sozialdienst hier.
+care_process:
+  trigger: Gespräch mit der Patient:in oder ihren Angehörigen, zum Beispiel über die Diagnose, die geplante
+    Behandlung oder das Ergebnis des Screenings, und bei der Entlassung.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Angebot und Gespräch ein Eintrag. Über psychoonkologische Angebote soll früh und während
+      der ganzen Erkrankung informiert werden, über die Selbsthilfe in jeder Phase; psychosoziale Beratung
+      soll nach Bedarf früh und in jeder Phase angeboten werden (S3-Leitlinie Psychoonkologie, Empf. 4.10,
+      4.7 und 8.27). Auch wer im Screening unauffällig ist, sollte über Angebote informiert werden (S.
+      58).
+  responsible_roles:
+  - physician
+  - social-worker
+  - psycho-oncologist
+  role_notes: Bei der Aufklärung über die Behandlung spricht die Ärzt:in die Angebote an (S3-Leitlinie
+    Lungenkarzinom, S. 196). Psychosoziale Beratung sollen Fachkräfte der Sozialarbeit und der Psychoonkologie
+    persönlich anbieten (S3-Leitlinie Psychoonkologie, S. 171).
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_04dz2ib
+    label: Supportive und psychosoziale Versorgung einbinden
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_03l52fk
+    label: Patientengespräch (Diagnosestellung?)
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_1bivdpi
+    label: Entlassungsgespräch durchführen (nach Ende der Therapie)
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_08dp53e
+    label: Entlassungsgespräch durchführen (ohne tumorgerichtete Therapie)
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.4.6.a, 1.5.2 und 1.6.4: Psychoonkologische Betreuung und Beratung durch den Sozialdienst
+      sind in allen Phasen anzubieten (Sozialdienst mit Nachweis) und bei der Entlassung anzusprechen'
+    accessed: '2026-12-26'
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 13, QI 1, 2 und 6: Gezählt wird, wer über Psychoonkologie (QI 1) oder Selbsthilfe (QI
+      2) informiert wurde und wem Fachkräfte persönlich psychosoziale Beratung anboten (QI 6) (QI 1 seit
+      2014, QI 2 und 6 modifiziert 2023)'
+    accessed: '2026-12-26'
+    locator: S. 169 und 171
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 4.4, 4.5 und 8.7, Empf. 4.7, 4.10 und 8.27: Während der ganzen Erkrankung sollen Patient:innen
+      über Psychoonkologie informiert werden, sie und ihre Angehörigen auch über Selbsthilfe; beiden soll
+      bei Bedarf psychosoziale Beratung angeboten werden (starker Konsens; 8.27 modifiziert 2023, sonst
+      geprüft 2023)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 35, 36 und 101
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.3.1 und 8.6.1, Empf. 7.6 und 8.77: Angehörige sollen bei Bedarf ermutigt werden,
+      Angebote anzunehmen (Konsens); beim nichtkleinzelligen Karzinom im Stadium IV sollten Rehabilitation,
+      Psychoonkologie, Sozialberatung oder Selbsthilfe und frühe Palliativtherapie angesprochen werden
+      (starker Konsens; beide geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 194 und 287
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.1 und 7.3.2: Bei der Aufklärung sollte auf Psychoonkologie, Seelsorge und Selbsthilfe
+      hingewiesen werden; beim Gespräch über die Behandlung sollen Rehabilitation, Sozialrecht und spirituelle
+      Unterstützung zur Sprache kommen'
+    accessed: '2026-12-26'
+    locator: S. 190 und 196
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 7: Patient:innen sollen früh erfahren, welche ambulante und stationäre Rehabilitation
+      möglich ist und welche sozialrechtlichen Ansprüche sie haben'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 66
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 9: Dieselbe Aussage für das kleinzellige Karzinom: früh über Rehabilitation und sozialrechtliche
+      Ansprüche informieren (soll)'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 40
+  - source: gba-asv-rl
+    section: 'Anlage 1.1, Tumorgruppe 5, Nr. 2: Zur ambulanten spezialfachärztlichen Versorgung gehört
+      die Beratung zu psychosozialen und psychoonkologischen Angeboten, zu Rehabilitation und Selbsthilfe'
+    accessed: '2026-12-26'
+    locator: S. 55
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Unterstützungsangebote
+  - Selbsthilfe
+  - Psychoonkologie
+  - Sozialdienst
+  - psychosoziale Beratung
+  - Rehabilitation
+  - QI 1
+  - QI 2
+  - QI 6
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat psychoOncologySupportInformation),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name psychoOncologySupportInformation
+    - date: '2026-12-26'
+      change: Drei Entwürfe (Information über Psychoonkologie, Information über Selbsthilfe, Angebot psychosozialer
+        Beratung) sind ein Element mit Liste; Sozialdienst, Rehabilitation und spirituelle Begleitung
+        ergänzt; Art und Berufsgruppe als Teilangaben, damit QI 6 auswertbar bleibt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: decided
+  text: Die Information über Psychoonkologie, Selbsthilfe, Sozialdienst und andere Angebote steht in einem
+    gemeinsamen Element mit einer Liste. Soll es dabei bleiben, oder braucht es je Angebot ein eigenes
+    Element?
+  resolved: '2026-12-27'
+  resolution: 'Entschieden am 2026-12-27 (docs/audit-log.md §41.2, Frage 5): Es bleibt bei einem Element mit einer Liste.'
+- id: I2
+  type: clinical
+  status: open
+  text: QI 6 zählt nur ein Angebot zu seelischen und sozialen Fragen und nennt dafür Sozialarbeit und
+    Psychoonkologie (S3-Leitlinie Psychoonkologie, S. 171). Genügt es, wenn nur eine der beiden Berufsgruppen
+    die Beratung persönlich anbietet?
+- id: I3
+  type: scope
+  status: open
+  text: In der Nachsorge gibt es kein Element für die Information über Psychoonkologie und Selbsthilfe,
+    obwohl die S3-Leitlinie Psychoonkologie sie während der ganzen Erkrankung verlangt (Empf. 4.7 und
+    4.10, S. 35 und 36). Auch in der Palliativversorgung fehlt eines; dort sollen die Angehörigen über
+    Hilfen für sie informiert werden (S3-Leitlinie Palliativmedizin, Empf. 7.9, S. 129). Soll dieses Element
+    in beiden Phasen gelten?
+- id: I4
+  type: modelling
+  status: open
+  text: Soll festgehalten werden, ob die Patient:in das Angebot annimmt oder ablehnt? Die S3-Leitlinie
+    Psychoonkologie will die Nutzung der Angebote auswerten (S. 58) und nennt den Wunsch nach weiteren
+    Angeboten bei der Dokumentation des psychoonkologischen Dienstes (S. 166).
+- id: I5
+  type: modelling
+  status: open
+  text: 'Die Werte „Beratung durch den Sozialdienst“ und „psychosoziale Beratung“ überschneiden sich:
+    Nach der S3-Leitlinie Psychoonkologie gehören soziale und sozialrechtliche Fragen zur psychosozialen
+    Beratung (S. 101 bis 103), und der DKG-Erhebungsbogen nennt die Arbeit des Sozialdienstes ebenso (1.5.3).
+    Welcher Wert gilt, wenn der Sozialdienst berät?'
+- id: I6
+  type: privacy
+  status: open
+  text: Angaben zu Psychoonkologie und spiritueller Begleitung sind schutzbedürftig. Vor der produktiven
+    Nutzung ist ein Zugriffskonzept nötig.

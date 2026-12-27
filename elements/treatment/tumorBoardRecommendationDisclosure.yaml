@@ -1,0 +1,196 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.tumorBoardRecommendationDisclosure.v0.1
+uuid: 3ef13b90-3efe-4261-a40d-1152e9e0e848
+schema_version: '2.1'
+name: tumorBoardRecommendationDisclosure
+label_de: Aufklärungsgespräch über die Empfehlung der Tumorkonferenz
+definition_de: Tag des ärztlichen Gesprächs, in dem die Patient:in über die Empfehlung der Tumorkonferenz
+  und die Möglichkeiten der Behandlung aufgeklärt wurde. Dazu gehören die besprochenen Themen.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: kontakt-visite
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist der Tag des Gesprächs; der Code bezeichnet das Element. Er ist ein Oberbegriff:
+    Er meint jedes Gespräch über eine Behandlung und nennt die Tumorkonferenz nicht. Ein genauerer Begriff
+    fand sich in SNOMED CT und LOINC nicht (Suche an drei Servern, Dezember 2026). 709139009 Patient notified
+    of treatment plan bezeichnet eine Situation, nicht das Gespräch selbst, und ist im Profil Prozedur
+    der Medizininformatik-Initiative (MII) nicht zugelassen. 709138001 Notification of treatment plan
+    meint nur die Mitteilung eines Behandlungsplans, kein Gespräch. Teilangaben: Themen als Text. Protokoll
+    oder eigene Aufzeichnung übergeben: 699823003 Provision of written information.'
+  codings:
+  - system: snomed-ct
+    code: '223484005'
+    display: Discussion about treatment
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct (223484005); Procedure.performed[x]; Procedure.performer.actor
+  notes: MII KDS Basismodule 2027.0.0 (Prozedur). performed[x] ist Pflicht und trägt den Tag des Gesprächs,
+    performer nennt, wer es geführt hat. Für die Themen gibt es kein eigenes Feld. Der onkologische Basisdatensatz
+    (oBDS 3.1.0) hat kein Feld für dieses Gespräch.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.sent; Communication.topic (223484005); Communication.payload; Communication.sender;
+    Communication.recipient; Communication.about
+  notes: FHIR R4 (4.0.1), ohne Profil. sent ist der Tag des Gesprächs, payload nennt die Themen, sender
+    und recipient die Beteiligten. status ist Pflicht. about verweist auf die Empfehlung, im MII KDS Onkologie
+    2026.0.3 ein CarePlan (Tumorkonferenz).
+instruction_de: 'Nach jedem Gespräch über eine Empfehlung der Tumorkonferenz einen Eintrag anlegen. Dazu
+  gehören: Tag; besprochene Themen; ob das Protokoll der Tumorkonferenz oder eine eigene Aufzeichnung
+  übergeben wurde; ob Angehörige oder andere Nahestehende dabei waren. Themen sind: Behandlungsziel (heilen
+  oder Beschwerden lindern); Nutzen und Risiken; andere Möglichkeiten, auch in Studien; Prognose. Das
+  Protokoll bekommt die Patient:in auf Wunsch. Sie entscheidet auch, wer dabei ist. Verbindlichkeit: Zertifizierung.
+  Der Erhebungsbogen Lunge der Deutschen Krebsgesellschaft (DKG) verlangt die Aufklärung über die Empfehlung
+  (1.6.5) und je Patient:in die Dokumentation der Gespräche über Diagnose und Therapieplanung (2.1.8 und
+  6.2.11). In der ambulanten spezialfachärztlichen Versorgung (ASV) ist das Ergebnis der Tumorkonferenz
+  zu erklären; einen Eintrag über das Gespräch verlangt die Richtlinie dort nicht (Tumorgruppe 5, Nr.
+  3.2 Buchst. e). Die S3-Leitlinie Lungenkarzinom empfiehlt Gespräche, die eine gemeinsame Entscheidung
+  möglich machen (Empf. 7.1, soll); nach ihrem Hintergrundtext gehören Inhalt, Zeitpunkt, Ort und Dauer
+  eines Aufklärungsgesprächs in die Akte (Kap. 7.1).'
+constraints_de: Nur das einzelne Gespräch. Worüber die Patient:in insgesamt schon aufgeklärt ist, steht
+  in illnessDisclosureStatus. Die Empfehlung selbst steht in tumorBoardTherapyRecommendation, das Behandlungsziel
+  in treatmentIntent, die erste Mitteilung der Diagnose in diagnosisCommunication, der Hinweis auf eine
+  Zweitmeinung in secondOpinionInformation. Die Entscheidung der Patient:in steht in sharedDecisionDocumentation,
+  die Aufklärung und Einwilligung zu einer Maßnahme in treatmentInformedConsent.
+care_process:
+  trigger: Die Empfehlung der Tumorkonferenz liegt vor.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Gespräch über eine Empfehlung ein Eintrag.
+  responsible_roles:
+  - physician
+  role_notes: Der Erhebungsbogen (1.6.5) nennt keine Berufsgruppe. Die Leitlinie spricht von der aufklärenden
+    Ärzt:in (S3-Leitlinie Lungenkarzinom, Kap. 7.3.2).
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_03l52fk
+    label: Patientengespräch (Diagnosestellung?)
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_PatGespr
+    label: Patientengespräch führen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Event_07chlkt
+    label: Gespräch zur Diagnose und Behandlungsoptionen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Pat_Gespraech
+    label: an Patientengespräch teilnehmen
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.6.5: Über die Empfehlungen der Tumorkonferenz muss die Patient:in aufgeklärt werden'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 2.1.8 und 6.2.11: Zum Gespräch über Diagnose und Therapieplanung gehören andere Behandlungswege;
+      es wird je Patient:in dokumentiert'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.2.9: Wer es wünscht, bekommt das Protokoll der Tumorkonferenz oder eine eigene Aufzeichnung'
+    accessed: '2026-12-26'
+  - source: gba-asv-rl
+    section: 'Anlage 1.1, Tumorgruppe 5, Nr. 3.2 Buchst. e: Der Patient:in ist zu erklären, was die Tumorkonferenz
+      ergeben hat und welche Risiken, Nebenwirkungen und Folgen zu erwarten sind'
+    accessed: '2026-12-26'
+    locator: S. 58
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.2, Empf. 7.1: Die Aufklärung soll so geführt werden, dass Patient:in und Behandelnde
+      gemeinsam entscheiden können (Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 191
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.3.2, Hintergrundtext: Zur Aufklärung gehören Nutzen, Risiken, Nebenwirkungen und
+      andere Möglichkeiten, etwa in Studien; auch die Prognose sollte Thema sein'
+    accessed: '2026-12-26'
+    locator: S. 196
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.3.1, Hintergrundtext: Im Gespräch soll klar werden, ob die Behandlung heilen oder
+      lindern soll; ob Angehörige dabei sind, entscheidet die Patient:in'
+    accessed: '2026-12-26'
+    locator: S. 194 und 195
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.1, Hintergrundtext: Inhalt, Zeitpunkt, Ort und Dauer eines Aufklärungsgesprächs gehören
+      in die Akte'
+    accessed: '2026-12-26'
+    locator: S. 190 und 191
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Tumorkonferenz
+  - Patientengespräch
+  - Aufklärung
+  - Therapieempfehlung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat tumorBoardRecommendationDisclosure),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Themen und beteiligte Angehörige als Teilangaben ergänzt, Code 709139009 durch den Oberbegriff
+        223484005 ersetzt, Fundstellen auf den gültigen Erhebungsbogen Lunge (K1) umgestellt und um ASV-Richtlinie
+        und Leitlinie ergänzt, Beziehung zur Empfehlung der Tumorkonferenz als dependsOn und zu tumorBoardDecision
+        als isPartOf
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Das Gespräch kann zugleich die Aufklärung vor der Einwilligung sein (treatmentInformedConsent).
+    Wird es dann zweimal eingetragen, oder genügt ein Verweis?
+- id: I2
+  type: clinical
+  status: open
+  text: Die S3-Leitlinie Lungenkarzinom will Inhalt, Ort und Dauer eines Aufklärungsgesprächs in der Akte
+    haben (S. 190 und 191). Welche Themen mindestens einzutragen sind, sagt keine der gelesenen Quellen.
+    Welche Angaben sollen Pflicht sein, und kommen Ort und Dauer dazu?
+- id: I3
+  type: clinical
+  status: open
+  text: Soll auch die Form des Gesprächs eingetragen werden (persönlich, per Video oder am Telefon), wie
+    in diagnosisCommunication? Nach dem Erhebungsbogen Lunge (2.1.8) ist allgemein zu beschreiben, wie
+    solche Gespräche ablaufen. Ob das auch je Patient:in einzutragen ist, geht daraus nicht klar hervor.
+- id: I4
+  type: terminology
+  status: open
+  text: Für das Gespräch über die Empfehlung einer Tumorkonferenz fehlt ein eigener Code. Genügt der Oberbegriff,
+    oder soll ein Code beantragt werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.tumorBoardTherapyRecommendation.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1

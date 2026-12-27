@@ -1,0 +1,276 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.surgicalRiskAssessment.v0.1
+uuid: f89a3343-7408-4811-be3c-9f397850575b
+schema_version: '2.1'
+name: surgicalRiskAssessment
+label_de: Operationsrisiko vor einer Lungenresektion
+definition_de: Einschätzung vor einer Operation an der Lunge, wie hoch das Risiko des Eingriffs für die
+  Patient:in ist. Die drei Stufen hoch, mittel und gering beschreiben nur das Risiko für Herz und Kreislauf.
+  Das Elektrokardiogramm (EKG) und der Blutwert Troponin gehören dazu.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  standard_binding_status: mapped
+  notes: 'hoch = LA19541-4 „High risk“, mittel = LA22380-2 „Intermediate risk“, gering = LA19542-2 „Low
+    risk“. Das ist die allgemeine LOINC-Antwortliste LL3198-0. Für das Operationsrisiko als Frage fand
+    sich in SNOMED CT, LOINC und NCI Thesaurus kein Code; SNOMED CT 1255619009 „Risk level“ ist zu allgemein.
+    Codes der Teilangaben: EKG mit 12 Ableitungen SNOMED CT 268400002 „12 lead ECG“ und LOINC 34534-8
+    „12 lead EKG panel“, unauffällig SNOMED CT 164854000 „ECG normal“, auffällig SNOMED CT 102594003 „Electrocardiogram
+    abnormal“; hochsensitives Troponin T LOINC 67151-1 (Troponin T.cardiac [Mass/volume] in Serum or Plasma
+    by High sensitivity method), Troponin I LOINC 89579-7 (Troponin I.cardiac [Mass/volume] in Serum or
+    Plasma by High sensitivity method). Weitere Teilangabe: die Erkrankung oder der Befund, aus dem die
+    Stufe folgt.'
+  codings:
+  - system: loinc
+    code: LA19541-4
+    display: High risk
+    role: value
+  - system: loinc
+    code: LA22380-2
+    display: Intermediate risk
+    role: value
+  - system: loinc
+    code: LA19542-2
+    display: Low risk
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ObservationLab
+  resource: Observation
+  path: Observation.code.coding:loinc; Observation.value[x]:valueQuantity; Observation.effective[x]
+  notes: MII KDS Laborbefund 2027.0.1. Hochsensitives Troponin T oder I mit Zeitpunkt. Für die drei Risikostufen
+    und das EKG hat der MII-Kerndatensatz kein Profil; das Profil mii-pr-onko-asa-klassifikation (MII
+    KDS Onkologie 2026.0.3) trägt eine andere Einteilung, die ASA-Klassifikation (American Society of
+    Anesthesiologists). Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld für das Operationsrisiko
+    beim Lungenkarzinom; die ASA-Klassifikation fragt er nur im Modul Darm ab.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/RiskAssessment
+  resource: RiskAssessment
+  path: RiskAssessment.prediction.qualitativeRisk; RiskAssessment.basis; RiskAssessment.occurrence[x]
+  notes: FHIR R4 (4.0.1), ohne Profil. qualitativeRisk trägt die Stufe, basis verweist auf die maßgebliche
+    Erkrankung, das EKG und das Troponin.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.valueCodeableConcept; Observation.effectiveDateTime
+  notes: 'FHIR R4 (4.0.1), ohne Profil: EKG-Befund mit Datum. Das deutsche Basisprofil observation-de-ekg
+    (1.6.0) und das darauf aufbauende ISiK-Profil ISiKEKG (6.0.0) sind für die Messkurven gedacht und
+    lassen kein Ergebnis in Observation.value[x] zu.'
+instruction_de: 'Vor der Entscheidung über eine Lungenresektion eine Stufe mit Datum eintragen, dazu die
+  Erkrankung oder den Befund, aus dem sie folgt. Die Stufen stammen aus einer Tabelle der Onkopedia-Leitlinie
+  zum nicht-kleinzelligen Lungenkarzinom (NSCLC) und gelten nur für Herz und Kreislauf. Beispiele für
+  hoch: instabile koronare Herzkrankheit, dekompensierte Herzinsuffizienz, schwere Herzklappenerkrankung.
+  Beispiele für mittel: leichte Angina pectoris, früherer Herzinfarkt, Diabetes mellitus. Beispiele für
+  gering: Alter über 70 Jahre, Linksschenkelblock im EKG, schlecht eingestellter Bluthochdruck. Teilangaben
+  sind auch das EKG mit 12 Ableitungen vor der Operation (Datum, unauffällig oder auffällig, dann mit
+  Art der Auffälligkeit) und hochsensitives Troponin T oder I vor der Operation (Wert und Einheit). Beides
+  sollte bei einer Erkrankung von Herz und Kreislauf, bei Risikofaktoren (auch einem Alter ab 65 Jahren)
+  oder passenden Beschwerden erfolgen. Verbindlichkeit: Leitlinie. EKG und Troponin: S3-Leitlinie Supportive
+  Therapie, Empf. 14.11 und 14.12 (sollte). Abschätzung des Risikos für Herz und Lunge: S3-Leitlinie Lungenkarzinom,
+  Empf. 8.33, vor einer multimodalen Behandlung des NSCLC im Stadium III. Beim kleinzelligen Lungenkarzinom
+  (SCLC) beeinflusst das Operationsrisiko die Wahl der Behandlung (Empf. 9.4 und 9.11). Keine Quelle verlangt,
+  die Stufe zu dokumentieren.'
+constraints_de: Die Diagnosen selbst stehen in comorbidity, die Messwerte der Lunge in pulmonaryFunctionTestTreatment,
+  der Allgemeinzustand in ecogPerformanceStatusDiagnostics. Ob eine Operation möglich ist, steht in operabilityAssessment.
+  Das Herzrisiko vor einer Tumortherapie, die das Herz schädigen kann, steht in cardiovascularBaselineRisk;
+  es hat andere Stufen und einen anderen Zweck. EKG und Troponin aus diesem Anlass stehen dort, wegen
+  einer Immuntherapie in immunotherapySafetyAssessment. Komplikationen nach dem Eingriff stehen in postoperativeComplication.
+care_process:
+  trigger: Eine Lungenresektion kommt als Behandlung in Frage.
+  frequency:
+    patterns:
+    - per-event
+    notes: Stufe, EKG und Troponin vor der Operation. Nach neoadjuvanter Therapie ist die funktionelle
+      Operabilität neu zu prüfen (Empf. 8.31); ändert sich dabei die Stufe, neu eintragen.
+  responsible_roles:
+  - physician
+  role_notes: Empf. 8.33 nennt eine internistische und geriatrische Beurteilung, das Pfadmodell nur Klinik
+    oder Zentrum. Wer die Stufe festlegt, sagt keine der gelesenen Quellen.
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_16uhp3o
+    label: Risiko für Resektion bewerten
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Gateway_1milyrh
+    label: Risiko hoch?
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_0oitch6
+    label: Komorbiditäten klinisch bewerten
+evidence:
+  guideline_references:
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.6.1 mit Tab. 11: Vor einer Operation zählt das Risiko für Herz und Kreislauf; die
+      Tabelle ordnet Erkrankungen und Befunde den Stufen hoch, mittel und gering zu'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 20-21
+  - source: s3-supportive-2.1
+    section: 'Kap. 14.3.3.5, Text: Auch vor Tumoroperationen muss das Risiko für Herz und Kreislauf eingestuft
+      werden, damit Behandlung und Überwachung dazu passen'
+    accessed: '2026-12-26'
+    locator: S. 773
+  - source: s3-supportive-2.1
+    section: 'Kap. 14.3.3.5, Empf. 14.11: Bei Erkrankung von Herz und Kreislauf, Risikofaktoren oder passenden
+      Beschwerden sollte vor Operationen mit mäßigem oder hohem Risiko ein EKG mit 12 Ableitungen erfolgen
+      (starker Konsens, neu 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 773
+  - source: s3-supportive-2.1
+    section: 'Kap. 14.3.3.5, Empf. 14.12: Bei denselben Personen sollte hochsensitives Troponin T oder
+      I vor der Operation sowie 24 und 48 Stunden danach gemessen werden (starker Konsens, neu 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 773
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.33: Das Alter allein soll im Stadium III nicht gegen eine multimodale
+      Therapie sprechen; nötig ist eine Beurteilung, die das Risiko für Herz und Lunge abschätzt (starker
+      Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 235
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.4, Empf. 9.4: Beim SCLC im Stadium I/II ohne Befall der Lymphknoten im Mittelfell
+      soll zur Chemotherapie eine Operation oder, vor allem bei hohem Operationsrisiko, eine Bestrahlung
+      kommen (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 413
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.4.5, Empf. 9.11 (Grad A/0): Beim SCLC im Stadium I/II ist statt der Operation auch
+      eine definitive Radiochemotherapie möglich, vor allem bei hohem Operationsrisiko (starker Konsens,
+      geprüft 2026)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 418
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.4.6, Zusammenfassung: Bei niedrigem Operationsrisiko kann ein SCLC im Stadium I/II
+      zuerst operiert werden, wenn die Lymphknoten im Mittelfell nicht befallen sind'
+    accessed: '2026-12-26'
+    locator: S. 419
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Operationsrisiko
+  - kardiovaskuläres Risiko
+  - Herz und Kreislauf
+  - Lungenresektion
+  - EKG
+  - Troponin
+  - Komorbidität
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Neu; Stufen aus Tab. 11 der Onkopedia-Leitlinie zum nicht-kleinzelligen Lungenkarzinom,
+        EKG und Troponin aus der S3-Leitlinie Supportive Therapie, ohne Inhalte aus dem ausgesetzten Kap.
+        6.7
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: Die drei Stufen gelten nur für Herz und Kreislauf. Empf. 8.33 meint auch das Risiko für die Lunge,
+    dafür gibt es in den gelesenen Quellen keine Stufen. Soll das Element auf das Herzrisiko beschränkt
+    und so benannt werden?
+- id: I2
+  type: clinical
+  status: open
+  text: Beim SCLC spricht die S3-Leitlinie Lungenkarzinom von hohem und niedrigem Operationsrisiko, nennt
+    aber keine Kriterien (S. 413, 418 und 419). S. 451 nennt als Einfluss nur das Alter und die Art der
+    Resektion und verweist für die Kriterien auf Kap. 4.1, das von der Vorbeugung handelt. Welche Kriterien
+    sollen gelten?
+- id: I3
+  type: clinical
+  status: open
+  text: Empf. 14.11 gilt vor Operationen mit mäßigem oder hohem Risiko. Zählt dazu jede Lungenresektion?
+    Die Leitlinie sagt es nicht.
+- id: I4
+  type: clinical
+  status: open
+  text: 'Was gilt bei mehreren Erkrankungen: die höchste Stufe? Und was wird eingetragen, wenn kein Befund
+    aus der Tabelle vorliegt? Onkopedia sagt zu beidem nichts.'
+- id: I5
+  type: clinical
+  status: open
+  text: Soll zusätzlich eine allgemeine Skala eingetragen werden? Ein Score für alle Begleiterkrankungen
+    sagt Komplikationen nach der Operation besser voraus als einzelne Erkrankungen (S3-Leitlinie Lungenkarzinom,
+    S. 200). Für die ASA-Klassifikation gibt es ein Profil im MII-Kerndatensatz Onkologie; die gelesenen
+    Quellen zum Lungenkarzinom nennen sie nicht.
+- id: I6
+  type: clinical
+  status: open
+  text: Der Pfadschritt Tumorboard nennt eine Abschätzung der Letalität. In der S3-Leitlinie Lungenkarzinom
+    steht sie nur im 2026 ausgesetzten Kap. 6.7. Womit soll sie geschätzt werden?
+- id: I7
+  type: source
+  status: open
+  text: Die Tabelle in Onkopedia beruht auf einer Einteilung amerikanischer Fachgesellschaften (ACC und
+    AHA), die hier nicht gelesen wurde. Fast dieselbe Tabelle steht im 2026 ausgesetzten Kap. 6.7 der
+    S3-Leitlinie Lungenkarzinom (Tab. 29, S. 187). Ist die Einteilung noch aktuell?
+- id: I8
+  type: modelling
+  status: open
+  text: Das Pfadmodell der Behandlungsplanung fragt nur, ob das Risiko hoch ist, und lässt dann die Lungenfunktion
+    aus; ohne Begleiterkrankungen entfällt der Risikoschritt. Diese Abfolge entspricht Abb. 11 des 2026
+    ausgesetzten Kap. 6.7. Soll sie bleiben?
+- id: I9
+  type: modelling
+  status: open
+  text: EKG und Troponin kommen auch in cardiovascularBaselineRisk und immunotherapySafetyAssessment vor.
+    Sollen sie eigene Elemente werden, damit nichts doppelt erfasst wird?
+- id: I10
+  type: scope
+  status: open
+  text: Kap. 6.7 der S3-Leitlinie Lungenkarzinom ist seit 2026 ausgesetzt. EKG und Troponin empfiehlt
+    auch die S3-Leitlinie Supportive Therapie. Ultraschall von Herz und Halsgefäßen, den das Pfadmodell
+    ebenfalls nennt, fehlt hier, weil ihn vor einer Lungenresektion nur das ausgesetzte Kapitel empfiehlt.
+    Genügt das, bis das Kapitel überarbeitet ist?
+- id: I11
+  type: modelling
+  status: open
+  text: Empf. 14.12 der S3-Leitlinie Supportive Therapie (S. 773) nennt Troponin auch 24 und 48 Stunden
+    nach der Tumoroperation. Diese Werte gehören nicht mehr zur Einschätzung vor dem Eingriff, und ein
+    anderes Element dafür gibt es nicht. Wo sollen sie stehen?

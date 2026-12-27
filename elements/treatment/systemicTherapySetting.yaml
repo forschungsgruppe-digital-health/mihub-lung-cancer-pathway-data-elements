@@ -1,0 +1,266 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.systemicTherapySetting.v0.1
+uuid: 2d6dcd3c-815e-4bd0-a70a-63e8d4109626
+schema_version: '2.1'
+name: systemicTherapySetting
+label_de: Stellung der Systemtherapie im Behandlungskonzept
+definition_de: 'Stellung einer Systemtherapie im Behandlungskonzept: vor, während oder nach einer Operation,
+  davor und danach oder ohne Operation. Ohne Operation wird auch festgehalten, ob sie Teil einer Radiochemotherapie
+  ist oder ob sie als Konsolidierung oder Erhaltung auf eine andere Behandlung folgt. Je Systemtherapie
+  gibt es eine Angabe.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungskontext
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Werte mit dem Schlüssel des onkologischen Basisdatensatzes (oBDS 16.2) und dem SNOMED-CT-Code:
+    neoadjuvant, vor der Operation (N, 373847000); adjuvant, nach der Operation (A, 373846009); intraoperativ
+    (I, 277671009); Teil einer definitiven Radiochemotherapie ohne Operation (O, 373808002); Konsolidierung
+    oder Erhaltung nach Radiochemotherapie (O, 816151001); Erhaltung nach einer Chemotherapie oder Chemo-Immuntherapie
+    (O, 1345242003); palliativ ohne Bezug zu einer Operation (O, 363676003); Sonstiges (S, 74964007).
+    373808002 ist eine Näherung: Der Code sagt nur, dass das Ziel kurativ ist. 816151001 gilt nach dem
+    vollständigen Namen für jedes Tumormittel, also auch für Durvalumab. Für perioperativ (vor der Operation
+    begonnen, danach fortgesetzt) gibt es weder einen Schlüssel noch einen passenden Code (Suche 2026-12-27);
+    diesen Wert als Text eintragen. Für das Element selbst ist LOINC 42039-8 „Systemic therapy/surgery
+    sequence Cancer“ nur eine Näherung und deshalb nicht eingetragen: Der Code fragt nur nach der Reihenfolge
+    von Systemtherapie und Operation. Im NCI Thesaurus (NCIt) meint C16031 „Perioperative Adjuvant Therapy“
+    eine Behandlung zum Zeitpunkt der Operation, C28374 „Perioperative“ ist eine Zeitangabe ohne Erklärung.'
+  codings:
+  - system: snomed-ct
+    code: '373847000'
+    display: Neoadjuvant intent
+    role: value
+  - system: snomed-ct
+    code: '373846009'
+    display: Adjuvant - intent
+    role: value
+  - system: snomed-ct
+    code: '277671009'
+    display: Intraoperative
+    role: value
+  - system: snomed-ct
+    code: '373808002'
+    display: Curative - procedure intent
+    role: value
+  - system: snomed-ct
+    code: '816151001'
+    display: Consolidation antineoplastic chemotherapy
+    role: value
+  - system: snomed-ct
+    code: '1345242003'
+    display: Maintenance antineoplastic therapy
+    role: value
+  - system: snomed-ct
+    code: '363676003'
+    display: Palliative intent
+    role: value
+  - system: snomed-ct
+    code: '74964007'
+    display: Other
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: SYST
+  path: SYST/Stellung_OP
+  notes: Feld 16.2, Pflicht (1..1), gilt für die ganze Meldung. Schlüssel O (ohne Bezug zu einer Operation),
+    A, N, I und S. Für perioperativ und für die Stellung zu einer Radiochemotherapie gibt es keinen Schlüssel.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie
+  resource: Procedure
+  path: Procedure.extension:StellungZurOp
+  notes: MII KDS Onkologie 2026.0.3. Freiwillig (0..*), feste Werteliste mit denselben fünf Schlüsseln.
+instruction_de: 'Mit dem Behandlungsplan für jede Systemtherapie eintragen und bei jeder Änderung des
+  Plans prüfen. Für die Meldung an das Krebsregister den Schlüssel N, A, I, O oder S angeben; alle Werte
+  ohne Operation werden zu O. Ob Bestrahlung und Chemotherapie gleichzeitig laufen, wird hier nicht eingetragen.
+  Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches
+  Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Pflichtfeld
+  16.2; das Register gibt die Angabe nach § 5 Abs. 1 Nr. 3 Buchst. c Bundeskrebsregisterdatengesetz, BKRG,
+  weiter); Zertifizierung (Deutsche Krebsgesellschaft, DKG, Kennzahlen 21 und 23, nur zertifizierte Zentren).'
+constraints_de: Das Ziel der einzelnen Systemtherapie steht in systemicTherapyIntent, das Ziel der gesamten
+  Therapie in treatmentIntent. Der Stand der Behandlung steht in treatmentStatus, das Verfahren der kurativen
+  Behandlung in curativeTreatmentModality. Ob Strahlen- und Chemotherapie gleichzeitig oder nacheinander
+  gegeben werden, steht nur in chemoradiotherapySequence. Art der Therapie und Wirkstoffe stehen in systemicTherapyRegimenTreatment,
+  ab der zweiten Therapielinie in systemicTherapyRegimen.
+care_process:
+  trigger: Eine Systemtherapie wird geplant, oder der Behandlungsplan ändert sich.
+  frequency:
+    patterns:
+    - per-line
+    notes: Je Systemtherapie ein Eintrag.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - tumor-board
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Immun
+    label: Immuntherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Target
+    label: zielgerichtete Therapie durchführen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 16.2: Bezug der Systemtherapie zu einer Operation mit den Schlüsseln O, A, N, I und
+      S'
+    accessed: '2026-12-26'
+    locator: S. 26
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 6.2.1.b und 6.2.3: Zentren bieten Chemotherapie neoadjuvant, adjuvant, palliativ und
+      als Radiochemotherapie an; Cisplatin während einer Operation dürfen auch Thoraxchirurg:innen geben'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahlen 21 und 23: Gezählt werden neoadjuvante und perioperative Systemtherapien bei
+      operierten Primärfällen sowie die Erhaltung mit Durvalumab nach definitiver Radiochemotherapie'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahlen 21 und 23
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.3, Empf. 8.56: Stadium IIIA/IIIB: Operation nach neoadjuvanter Therapie oder definitive
+      Radiochemotherapie ohne Operation, je nach Zulassung ergänzt um Durvalumab oder Osimertinib (starker
+      Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 265
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.3, Empf. 8.58: Resektable Tumoren im Stadium IIIA/IIIB: neoadjuvant soll eine Immunchemotherapie
+      angeboten werden; der Antikörper kann nach der Operation weitergegeben werden (starker Konsens,
+      modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 266
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.68: Stadium III ohne typische aktivierende EGFR-Mutation: nach definitiver
+      Radiochemotherapie ohne Progress und bei PD-L1 ab 1 % Konsolidierung mit Durvalumab über ein Jahr
+      (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 274
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.2.1, Empf. 8.85: Stadium IV: Spricht der Tumor an oder bleibt er stabil, soll auf
+      die platinhaltige Chemo- oder Immuntherapie eine Erhaltung folgen (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: 1a
+      scale: oxford-2009
+    accessed: '2026-12-26'
+    locator: S. 293
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.3, Empf. 9.18: SCLC im Stadium III ohne Progress nach Radiochemotherapie: Erhaltung
+      mit Durvalumab über 24 Monate (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 428
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 3, § 2 Abs. 5 und § 7 Abs. 1: Beginn und Abschluss einer Systemtherapie
+      sind Meldeanlässe; die Daten dazu sind innerhalb von vier Wochen zu melden'
+    accessed: '2026-12-26'
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. dd: Die Krebsregister übermitteln die Stellung
+      der Systemtherapie zur Operation an das Zentrum für Krebsregisterdaten'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Systemtherapie
+  - neoadjuvant
+  - adjuvant
+  - perioperativ
+  - Konsolidierung
+  - Erhaltungstherapie
+  - Radiochemotherapie
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat systemicTherapySetting), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Werte für perioperativ, intraoperativ, definitive Radiochemotherapie ohne Operation und
+        Sonstiges ergänzt; Konsolidierung und Erhaltung nach Radiochemotherapie zu einem Wert zusammengefasst;
+        Schlüssel des Krebsregisters zugeordnet; Ziel der Therapie in systemicTherapyIntent ausgelagert
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 10 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: Das Register hat keinen Schlüssel für perioperativ. Wird eine Therapie, die vor der Operation
+    beginnt und danach weitergeht, einmal mit N oder zweimal mit N und A gemeldet?
+- id: I2
+  type: source
+  status: open
+  text: Die Quellen nennen dieselbe Behandlung nach einer Radiochemotherapie Konsolidierung (Empf. 8.68)
+    oder Erhaltung (Kennzahl 23, Qualitätsindikator 13, Empf. 9.18). Reicht dafür der gemeinsame Wert?
+- id: I3
+  type: scope
+  status: open
+  text: Bei Oligometastasierung sollte vor der örtlichen Behandlung von Primärtumor und Metastasen eine
+    Induktionstherapie über 3 bis 4 Monate stehen (Empf. 8.158). Dafür fehlt ein Wert. Soll er ergänzt
+    werden?
+- id: I4
+  type: scope
+  status: open
+  text: Wird der Wert intraoperativ beim Lungenkarzinom gebraucht? Der DKG-Erhebungsbogen regelt nur,
+    wer Cisplatin während einer Operation geben darf (Kap. 6.2.1.b); S3-Leitlinie und Onkopedia nennen
+    diese Behandlung nicht.
+- id: I5
+  type: modelling
+  status: open
+  text: Das Wort palliativ steht hier und in systemicTherapyIntent. Reicht hier „ohne Bezug zu einer Operation“?
+    Auch der Code für die definitive Radiochemotherapie (373808002) nennt nur das kurative Ziel, das schon
+    in systemicTherapyIntent steht.
+- id: I6
+  type: mapping
+  status: open
+  text: 'Das MII-Paket Onkologie 2026.0.3 nennt für StellungZurOp zwei Adressen des Codesystems: Das Profil
+    der Systemtherapie legt mii-cs-therapie-stellungzurop fest; Erweiterung, Werteliste, Codesystem und
+    Beispiele verwenden mii-cs-onko-therapie-stellungzurop. Welche gilt?'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.systemicTherapyRegimen.v0.2

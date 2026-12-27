@@ -13,9 +13,8 @@ pfads (NSCLC/SCLC) im Projekt **MiHUB** (TU Dresden / Forschungsgruppe Digital H
 in den Use-Case-Arbeitspaketen AP6/AP7/AP8 mit Bezug zum BPMN-Pfad aus AP3
 ([`mihub-lung-cancer-pathway`](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway)).
 Befüllt: Krebsfrüherkennung / LDCT-Screening (`screening`), Konventioneller Einstieg (`initialentry`, Ordner
-`elements/initial-entry/`), Nachsorge (`followup`), Surveillance, Palliativ, Hausärztliche Versorgung (`primarycare`) —
-**175 Datenelemente** (Stand 2026-12-25; aktuelle Zahl in `docs/phases-overview.md`). Angelegt, noch ohne Elemente:
-Diagnostik (`diagnostics`) und Therapie (`treatment`).
+`elements/initial-entry/`), Diagnostik und Staging (`diagnostics`), Therapie (`treatment`), Nachsorge (`followup`), Surveillance, Palliativ, Hausärztliche Versorgung (`primarycare`) —
+**320 Datenelemente** (Stand 2026-12-27; aktuelle Zahl in `docs/phases-overview.md`).
 
 ## Repository-Konventionen
 
@@ -29,6 +28,8 @@ Diagnostik (`diagnostics`) und Therapie (`treatment`).
   Querprüfung an zwei Servern:** `python scripts/verify-terminology.py --cert <crt> --key <key>` (MII TermServ, mTLS)
   und `python scripts/verify-terminology.py --base-url https://tx.fhir.de/fhir` (HL7 Deutschland, ohne Zertifikat).
   **Code-Suche:** an beiden Servern und zusätzlich an tx.fhir.org (`https://tx.fhir.org/r4`, HL7 International, öffentlich).
+- **Kennzeichnung:** Die erste Zeile jeder Elementdatei nennt Status und KI-Nutzung (Kommentar). Wer ein YAML neu schreibt,
+  setzt sie mit `python scripts/_marking.py` wieder; `validate.py` prüft sie. Texte für die Sichten: `scripts/_marking.py`.
 - **Branching:** Beiträge per Pull Request gegen **`dev`** (Integrations-/Review-Branch);
   **`main`** ist die Release-Branch. Nicht direkt auf `main` pushen, nicht selbst mergen.
 - **Drei Beitrags-Spuren** (siehe [`CONTRIBUTING.md`](CONTRIBUTING.md)): GitHub-Issue-Formular ·

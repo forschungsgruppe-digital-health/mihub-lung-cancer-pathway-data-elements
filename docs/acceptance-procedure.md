@@ -31,11 +31,11 @@ Je Datenelement fünf Fragen:
 4. **Passende Werte?** Sind die Antwortmöglichkeiten vollständig? Stimmen Einheit und Häufigkeit?
 5. **Erfassbar?** Mit vertretbarem Aufwand, zum genannten Zeitpunkt und durch die genannte Rolle?
 
-Antworten je Element: `OK`, `OK, Hinweis`, `Ändern`, `Nicht nötig`, `Nicht mein Gebiet`. Bei 137 Elementen steht außerdem eine gelb hinterlegte Frage zu
-einem offenen Punkt, die in einem Satz beantwortet wird. Am Ende jedes Blatts folgen zwei Fragen zur ganzen Phase (vollständig und schlank, stimmig) mit
+Antworten je Element: `OK`, `OK, Hinweis`, `Ändern`, `Nicht nötig`, `Nicht mein Gebiet`. Bei 130 Elementen steht außerdem eine gelb hinterlegte Frage zu
+einem offenen Punkt, die in einem Satz beantwortet wird; die Blätter Diagnostik und Therapie enthalten noch keine solchen Fragen. Am Ende jedes Blatts folgen zwei Fragen zur ganzen Phase (vollständig und schlank, stimmig) mit
 `ja`, `nein` oder `teilweise`.
 
-Form, Codes, Fundstellen und Lizenzen prüft die Medizininformatik vorab; die Fachseite muss sie nicht ansehen. Offene Datenschutzfragen (40 Elemente, in der
+Form, Codes, Fundstellen und Lizenzen prüft die Medizininformatik vorab; die Fachseite muss sie nicht ansehen. Offene Datenschutzfragen (74 Elemente, in der
 Gesamtdatei gekennzeichnet) klärt das Projekt gesondert.
 
 ## 3 Regeln
@@ -77,7 +77,7 @@ nicht in der Mappe und nicht im Repository.
 ([`howto-add-element.md`](howto-add-element.md) §C). Ohne Auflage wird `CommitteeDraft` dabei übersprungen, anders als in der Statusfolge in
 [`CONTRIBUTING.md`](../CONTRIBUTING.md). Für den Einsatz in der Versorgung reicht die Abnahme nicht; `ApprovedForProductionUse` setzt eine Erprobung voraus.
 
-**Aufwand, geschätzt:** 3 Minuten je Element mit offener Frage, 1,5 Minuten ohne. Das ergibt je Stelle etwa 1 bis 4 Stunden. Es sind Annahmen, keine
+**Aufwand, geschätzt:** 3 Minuten je Element mit offener Frage, 1,5 Minuten ohne. Das ergibt je Stelle etwa 1 bis 7 Stunden. Es sind Annahmen, keine
 Messwerte; der Probelauf soll sie prüfen.
 
 ## 5 Warum dieses Verfahren
@@ -124,8 +124,8 @@ Ergebnisdatei ein.
 **Was die Mappe je Element zeigt:** deutsche Bezeichnung, Definition aus dem Katalog, einzutragende Werte, Zeitpunkt und Rolle, Schritt im Pfadmodell und
 offene Frage. Auswahlwerte aus fremden Terminologien stehen aus Lizenzgründen teils auf Englisch.
 
-**Schritt im Pfadmodell:** Die Angabe kommt aus `care_process.pathway_refs`. Hinterlegt ist sie bei 165 von 175 Elementen. Bei den übrigen zehn wurde kein
-passender Schritt gefunden ([Audit-Log](audit-log.md) §39); dort steht „kein Schritt hinterlegt“. Kommt ein Schritt nicht aus dem Modell der eigenen Phase,
+**Schritt im Pfadmodell:** Die Angabe kommt aus `care_process.pathway_refs`. Hinterlegt ist sie bei 306 von 320 Elementen. Bei den übrigen 14 wurde kein
+passender Schritt gefunden ([Audit-Log](audit-log.md) §39 und §41); dort steht „kein Schritt hinterlegt“. Kommt ein Schritt nicht aus dem Modell der eigenen Phase,
 steht der Name des Modells in Klammern dahinter. Die Zuordnung ist KI-gestützt und noch nicht klinisch geprüft.
 
 **Pflege:** Stellen, Themen, Namen der Pfadmodelle und Texte stehen in [`config.yaml`](../templates/acceptance/config.yaml), die Fragen je Element in
@@ -135,12 +135,13 @@ wurde. Vorhandene Dateien überschreibt es nicht, nur die Vorlage selbst. Nach �
 ## 7 Offen
 
 - Zuordnung der Stellen bestätigen, PRAXIS und PALL benennen.
+- Stellen für Thoraxchirurgie, Strahlentherapie und Pathologie benennen ([Audit-Log](audit-log.md) §41.6).
+- Fragen für die Blätter Diagnostik und Therapie auswählen.
 - Fristen bestätigen (zwei Wochen, eine Erinnerung).
 - Wirkung auf den Status bestätigen, auch den Sprung auf Version 1.0.0 mit neuer ID.
   `CommitteeDraft` ist bisher uneinheitlich beschrieben: „in Konsultation“ im [Glossar](../GLOSSARY.md), „nach interner
   Konsultation“ in [`methodology.md`](methodology.md) §7.
 - Probelauf durchführen; die Mappe ist mit LibreOffice geprüft, nicht mit Microsoft Excel.
 - Zuordnung der Pfadschritte klinisch prüfen, vor allem die 19 groben ([Audit-Log](audit-log.md) §39).
-- Eintrag in [`AI_USAGE.md`](../AI_USAGE.md) ergänzen, nach Zustimmung der Maintainer:in.
 
 Verfahren, Fragen und Skripte sind KI-gestützt entstanden (Claude Opus 5.6, 2026-12-25) und von Menschen noch nicht fachlich geprüft.

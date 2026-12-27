@@ -1,0 +1,246 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.offLabelUse.v0.1
+uuid: 6e7af1fa-8e13-46dc-b885-671bcaabfba6
+schema_version: '2.1'
+name: offLabelUse
+label_de: 'Systemtherapie: Einsatz innerhalb oder außerhalb der Zulassung'
+definition_de: Angabe, ob ein Wirkstoff innerhalb seiner Zulassung, außerhalb der Zulassung (Off-Label-Use)
+  oder über ein Härtefallprogramm eingesetzt wird. Ist der Einsatz nicht oder nicht sicher von der Zulassung
+  gedeckt, gehört die Begründung dazu.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: medikation
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Gesucht am MII TermServ, an tx.fhir.de und an tx.fhir.org. SNOMED CT hat nur 439821009 (Prescription
+    of medication for unlicensed indication); der Code bezeichnet eine Verordnung und nur den Einsatz
+    außerhalb der Zulassung. LOINC hat keinen Code. Im NCI Thesaurus (die folgenden Begriffe sind nur
+    am MII TermServ abrufbar) passt nichts genau: C125600 „Off-Label Treatment“ meint laut Definition
+    Mittel, die die US-Behörde FDA zugelassen hat, C94303 „Off-label“ hat keine Definition, C71724 „Compassionate
+    Treatment“ kommt dem Härtefallprogramm nahe. Für den Einsatz innerhalb der Zulassung gibt es dort
+    nur ein Merkmal (C88084 „Used According to Label Indicator“), keinen Wert. C63082 „Off-Label Use“
+    passt nicht, er meint Probleme mit Medizinprodukten. Die Werteliste zum Zulassungsstatus im MII KDS
+    MTB 2026.0.1 hat die Werte in-label, off-label und leitlinie, aber kein Härtefallprogramm; ihr Codesystem
+    liegt auf keinem der drei Server. Das Datenmodell der Medizininformatik-Initiative (MII) zum Modellvorhaben
+    Genomsequenzierung nennt das Härtefallprogramm als Beispiel, gibt aber keine Codeliste vor. Teilangaben:
+    Wirkstoff, Begründung und Antrag auf Kostenübernahme.'
+  codings:
+  - system: local-no-standard-binding
+    code: in-label
+    display: innerhalb der Zulassung
+    role: value
+  - system: local-no-standard-binding
+    code: off-label
+    display: außerhalb der Zulassung (Off-Label-Use)
+    role: value
+  - system: local-no-standard-binding
+    code: compassionate-use
+    display: Härtefallprogramm (Compassionate Use)
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-systemische-vortherapie
+  resource: Procedure
+  path: Procedure.extension:Leitlinie.extension:Zulassungsstatus.valueCodeableConcept
+  notes: MII KDS MTB 2026.0.1. Die Erweiterung mii-ex-mtb-leitlinie-dokumentation hat die festen Werte
+    in-label, off-label und leitlinie (Einsatz nach einer Leitlinie); das Härtefallprogramm fehlt. Sie
+    ist nur für Vortherapien vorgesehen, nicht für die laufende Therapie.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-antrag-kostenuebernahme
+  resource: Claim
+  path: Claim.prescription
+  notes: MII KDS MTB 2026.0.1, für die Teilangabe Antrag auf Kostenübernahme. Die Antwort der Krankenkasse
+    bildet das Profil mii-pr-mtb-antwort-kostenuebernahme ab (angenommen, abgelehnt, unbekannt).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/LogicalModel/mii-lm-mvgenomseq-onkologie
+  resource: OnkologiePlan
+  path: OnkologiePlan.Therapieempfehlung.EmpfehlungTyp
+  notes: MII KDS Onkologie 2026.0.3, logisches Modell für das Modellvorhaben Genomsequenzierung (0..1).
+    Beispiele sind der Einsatz innerhalb und außerhalb der Zulassung, das Härtefallprogramm, die vorbeugende
+    Behandlung und unbekannt; eine Codeliste gibt es nicht. Gemeint ist die Empfehlung der Fallkonferenz,
+    nicht der tatsächliche Einsatz.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie-medikation
+  resource: MedicationStatement
+  path: MedicationStatement.medicationCodeableConcept; MedicationStatement.note
+  notes: MII KDS Onkologie 2026.0.3. Nennt den Wirkstoff; für den Zulassungsstatus gibt es kein eigenes
+    Feld, die Begründung kann in note stehen. Auch der onkologische Basisdatensatz (oBDS 3.1.0) hat kein
+    Feld dafür.
+instruction_de: 'Beim Festlegen der Therapie je Wirkstoff eintragen, ob er innerhalb der Zulassung, außerhalb
+  der Zulassung oder über ein Härtefallprogramm eingesetzt wird. Ist der Einsatz nicht oder nicht sicher
+  gedeckt, die Begründung dazuschreiben. Wurde ein Antrag auf Kostenübernahme gestellt, auch das festhalten.
+  Verbindlichkeit: Leitlinie (Dokumentation), aber nur für einen Wirkstoff: Die Onkopedia-Leitlinie zum
+  kleinzelligen Lungenkarzinom (SCLC) empfiehlt, die Begründung für Tarlatamab ab der dritten Linie in
+  den Krankenunterlagen festzuhalten, bis die Auslegung der Zulassung geklärt ist. Die S3-Leitlinie Lungenkarzinom
+  lässt in mehreren Empfehlungen den Einsatz unabhängig vom Zulassungsstatus zu, verlangt aber keine Dokumentation.
+  Im Modellvorhaben Genomsequenzierung schreibt die Genomdatenverordnung (GenDV) die Angabe für die Empfehlung
+  der Fallkonferenz vor. Ein Registerfeld gibt es nicht.'
+constraints_de: Den Wirkstoff selbst nennt systemicTherapyRegimenTreatment, bei Folgelinien systemicTherapyRegimen.
+  Eine Behandlung in einer Studie steht in clinicalTrialParticipation. Die Empfehlung des molekularen
+  Tumorboards steht in molecularTumorBoardRecommendation, die Teilnahme am Modellvorhaben in genomeSequencingProjectParticipation.
+  Ob die Empfehlung der Tumorkonferenz von der Leitlinie abweicht, steht in tumorBoardGuidelineDeviation;
+  ein Einsatz außerhalb der Zulassung ist nicht immer eine Abweichung. Ob ein Mittel in Deutschland erhältlich
+  ist, gehört nicht hierher. Ob ein Immuncheckpoint-Inhibitor medizinisch möglich ist, steht in checkpointInhibitorEligibility.
+care_process:
+  trigger: Ein Wirkstoff der Systemtherapie wird festgelegt.
+  frequency:
+    patterns:
+    - per-line
+    notes: Je Wirkstoff ein Eintrag, bei jeder neuen Therapielinie neu.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - tumor-board
+  role_notes: Vor einem Einsatz unabhängig vom Zulassungsstatus nennt die S3-Leitlinie die Besprechung
+    im molekularen Tumorboard (Empf. 8.138, bei G2032R-Mutation auch 8.137) oder gegebenenfalls im Thorax-Onkologischen
+    Tumorboard (Empf. 8.119, 8.128, 8.131 und 8.133). Wer die Angabe einträgt, sagt keine Quelle.
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_114o8ft
+    label: molekulares Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Target
+    label: zielgerichtete Therapie durchführen
+evidence:
+  guideline_references:
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 8.3.1.14: Solange unklar ist, ob die Zulassung von Tarlatamab auch ab der dritten Linie
+      gilt, wird empfohlen, die Begründung in den Krankenunterlagen festzuhalten'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 38
+  - source: gendv
+    section: 'Anlage, Abschnitt V Nr. 1 Buchst. d Doppelbuchst. cc: Für die Empfehlung der Fallkonferenz
+      wird gemeldet, ob der Einsatz innerhalb der Zulassung, außerhalb oder über ein Härtefallprogramm
+      erfolgen soll'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.4.2 und 8.6.5.3 bis 8.6.5.5, Empf. 8.119, 8.128, 8.131 und 8.133: Ist bei behandelbarer
+      Resistenz gegen EGFR- oder ALK-Hemmer keine Studie möglich, sollten wirksame Mittel unabhängig vom
+      Zulassungsstatus erwogen werden (starker Konsens, 8.131 Konsens; geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 355, 366, 368 und 370
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.6.2, Empf. 8.137 und 8.138: Bei Resistenz gegen Crizotinib (ROS1-Fusion) sollten
+      je nach Befund Mittel außerhalb der Zulassung angeboten werden, zum Teil erst nach Beratung im molekularen
+      Tumorboard (beide starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 374
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.13, Empf. 8.151: Eine breite Genanalyse sollte erfolgen, um eine gezielte Therapie
+      innerhalb der Zulassung, in einer Studie oder außerhalb der Zulassung zu ermöglichen (starker Konsens,
+      modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 387
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.4.1 (Hintergrundtext): Bei einer Exon-20-Insertion sollte für die Erstlinie ein
+      Antrag auf Einsatz außerhalb der Zulassung gestellt werden'
+    accessed: '2026-12-26'
+    locator: S. 353
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.4.2, 8.6.5.3 bis 8.6.5.5 und 8.6.6.2 (Hintergrundtext): Bei weiteren behandelbaren
+      Veränderungen ist die Behandlung in einer Studie, außerhalb der Zulassung oder über ein Härtefallprogramm
+      möglich'
+    accessed: '2026-12-26'
+    locator: S. 357, 367, 369, 370 und 376
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.4.4: Osimertinib nach Radiochemotherapie im Stadium III gilt hier als Einsatz außerhalb
+      der Zulassung; nötig ist ein Antrag auf Kostenübernahme bei der Krankenkasse'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 30
+iso13972_metadata:
+  type: medication
+  keywords:
+  - Lungenkarzinom
+  - Off-Label-Use
+  - Zulassung
+  - Härtefallprogramm
+  - Tarlatamab
+  - Systemtherapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat offLabelUse), 2026-12-26 an den Primärquellen
+      neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Von Freitext zu einer Auswahl mit drei Werten geändert; Begründung und Antrag sind Teilangaben;
+        Genomdatenverordnung und weitere Empfehlungen der S3-Leitlinie als Belege ergänzt; Webseite eines
+        Netzwerks als Quelle gestrichen; Beziehung zur Systemtherapie als dependsOn auf systemicTherapyRegimenTreatment;
+        Onkopedia NSCLC als Beleg und das Datenmodell der Medizininformatik-Initiative zum Modellvorhaben
+        Genomsequenzierung als Zuordnung ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: Nur Onkopedia SCLC empfiehlt, die Begründung festzuhalten, und nur für einen Wirkstoff. Soll die
+    Angabe für jeden Wirkstoff erhoben werden oder nur, wenn der Einsatz nicht sicher gedeckt ist?
+- id: I2
+  type: scope
+  status: open
+  text: Viele Belege betreffen Folgelinien im Stadium IV, zum Beispiel Empf. 8.119, 8.128 und 8.138 und
+    Tarlatamab ab der dritten Linie. Folgelinien führt der Katalog sonst in der Phase Surveillance (systemicTherapyRegimen).
+    Reicht dieses eine Element für alle Linien, oder braucht die Phase Surveillance ein eigenes?
+- id: I3
+  type: scope
+  status: open
+  text: Auch Begleitmedikamente werden außerhalb der Zulassung eingesetzt; die S3-Leitlinie Supportive
+    Therapie kennzeichnet sie (zum Beispiel S. 640). Soll die Angabe auch für sie gelten?
+- id: I4
+  type: source
+  status: open
+  text: 'Einen Antrag nennen nur zwei Textstellen: die S3-Leitlinie einen Antrag auf Einsatz außerhalb
+    der Zulassung (S. 353), Onkopedia NSCLC einen Antrag auf Kostenübernahme bei der Krankenkasse (Druckfassung
+    S. 30). Das Beispiel in Onkopedia (Osimertinib nach Radiochemotherapie) passt nicht zu S. 22 und S.
+    62 derselben Leitlinie, wo der Einsatz als zugelassen gilt. Soll der Antrag Teilangabe bleiben?'
+- id: I5
+  type: terminology
+  status: open
+  text: Der MII KDS MTB 2026.0.1 hat für den Zulassungsstatus die Werte in-label, off-label und leitlinie.
+    Das Datenmodell der MII zum Modellvorhaben Genomsequenzierung nennt auch das Härtefallprogramm, hat
+    aber keine Codeliste. Sollen die Werte in-label und off-label übernommen werden, und wie wird das
+    Härtefallprogramm abgebildet?
+- id: I6
+  type: clinical
+  status: open
+  text: Ein Wirkstoff kann in der EU zugelassen, in Deutschland aber nicht mehr im Handel sein. Onkopedia
+    NSCLC nennt den Einsatz dann off-label (Druckfassung S. 43). Welcher Wert gilt? Und welcher Tag zählt,
+    wenn sich die Zulassung während der Therapie ändert?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

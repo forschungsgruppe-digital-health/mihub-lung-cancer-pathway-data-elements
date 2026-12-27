@@ -1,0 +1,223 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.emetogenicRiskLevel.v0.1
+uuid: 99b95b4d-941f-4867-a52b-124134b3107b
+schema_version: '2.1'
+name: emetogenicRiskLevel
+label_de: Emetogenes Risiko der Tumortherapie
+definition_de: Einstufung, wie häufig die geplante Tumortherapie ohne Vorbeugung zu Erbrechen führt. Enthält
+  die Therapie mehrere Bestandteile, zählt der mit dem höchsten Risiko.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Gesucht in SNOMED CT, LOINC und NCI Thesaurus am MII TermServ, an tx.fhir.de und tx.fhir.org
+    (Stand 2026-12-27). SNOMED CT 704413004 „At increased risk of vomiting“ hat keine Stufen. Allgemeine
+    Risikocodes gibt es in SNOMED CT nur für hoch, moderat und gering. Der NCI Thesaurus führt auch C139268
+    „Minimal Risk“, den aber nur der MII TermServ kennt. Keiner dieser Codes bezieht sich auf Erbrechen.
+    Als Infusion zählt hier jede parenterale Gabe, also auch eine Spritze (Tab. 16). Die Prozentwerte
+    sagen, wie viele Patient:innen ohne Vorbeugung erbrechen; bei Tabletten gelten sie für einen ganzen
+    Zyklus. Für Bestrahlung gelten dieselben vier Stufen nach Körperregion, aber ohne Prozentwerte. Die
+    Leitlinie stuft nicht getrennt nach akuter und verzögerter Phase ein; die Phasen unterscheidet sie
+    erst bei der Vorbeugung (siehe antiemeticProphylaxis). Teilangaben: Art der Therapie (Infusion, Tabletten,
+    Bestrahlung, Radiochemotherapie) und maßgeblicher Wirkstoff oder maßgebliche Bestrahlungsregion.'
+  codings:
+  - system: local-no-standard-binding
+    code: high
+    display: 'hoch (Infusion: mindestens 90 %)'
+    role: value
+  - system: local-no-standard-binding
+    code: moderate
+    display: 'moderat (Infusion: über 30 bis 90 %)'
+    role: value
+  - system: local-no-standard-binding
+    code: low
+    display: 'gering (Infusion: 10 bis 30 %)'
+    role: value
+  - system: local-no-standard-binding
+    code: minimal
+    display: 'minimal (Infusion: höchstens 10 %)'
+    role: value
+  - system: local-no-standard-binding
+    code: oral-high-moderate
+    display: 'hoch oder moderat (Tabletten: mindestens 30 %)'
+    role: value
+  - system: local-no-standard-binding
+    code: oral-low-minimal
+    display: 'gering oder minimal (Tabletten: unter 30 %)'
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/RiskAssessment
+  resource: RiskAssessment
+  path: RiskAssessment.prediction.qualitativeRisk; RiskAssessment.prediction.outcome; RiskAssessment.basis;
+    RiskAssessment.occurrence[x]
+  notes: 'FHIR R4 (4.0.1), ohne Profil. qualitativeRisk trägt die Stufe, outcome das Ereignis (SNOMED
+    CT 18846006 „Chemotherapy-induced nausea and vomiting“, bei anderen Medikamenten 419219000 „Nausea
+    and vomiting caused by drug“, bei Bestrahlung 91173007: Nausea and vomiting caused by ionizing radiation),
+    basis verweist auf die geplante Therapie. Weder der onkologische Basisdatensatz (oBDS 3.1.0) noch
+    das MII KDS Onkologie 2026.0.3 hat ein Feld dafür.'
+instruction_de: 'Bei der Therapieplanung nach dem Regime einstufen und bei jedem neuen Regime neu eintragen:
+  Infusionen nach Tab. 16, Tabletten nach Tab. 17 der S3-Leitlinie Supportive Therapie. Beispiele: Cisplatin
+  hoch; Carboplatin moderat, am oberen Ende; Pemetrexed, Docetaxel, Paclitaxel und Etoposid gering; Pembrolizumab,
+  Atezolizumab oder Durvalumab allein minimal; Osimertinib gering oder minimal. Der Weg der Gabe zählt:
+  Vinorelbin ist als Infusion minimal, zum Einnehmen hoch oder moderat eingestuft. Bei einer Radiochemotherapie
+  zählt die höhere der beiden Stufen; die Bestrahlung des Brustkorbs allein hat ein geringes Risiko. Nach
+  der Stufe richtet sich die Vorbeugung gegen Übelkeit und Erbrechen. Verbindlichkeit: Qualitätsindikator
+  1 der S3-Leitlinie Supportive Therapie; sein Nenner sind alle Patient:innen mit hoch emetogener Therapie.
+  Krebsregister und Deutsche Krebsgesellschaft (DKG) verlangen die Stufe nicht als eigene Angabe.'
+constraints_de: Nur das Risiko der Therapie. Persönliche Faktoren wie Alter, Geschlecht oder frühere Übelkeit
+  gehören nicht zur Stufe; die Leitlinie misst ihnen nur eine untergeordnete Rolle bei (S. 127). Die gegebenen
+  Medikamente stehen in antiemeticProphylaxis, aufgetretene Übelkeit und aufgetretenes Erbrechen in adverseEventCtcaeTreatment,
+  die Wirkstoffe in systemicTherapyRegimenTreatment, die Bestrahlung in radiotherapyCourse.
+care_process:
+  trigger: Eine Systemtherapie oder Radiochemotherapie wird geplant oder umgestellt.
+  frequency:
+    patterns:
+    - once-per-line
+    - per-update
+    notes: Vor Beginn der Therapie, erneut bei jedem neuen Regime.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - radiation-oncologist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Target
+    label: zielgerichtete Therapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+evidence:
+  guideline_references:
+  - source: s3-supportive-2.1
+    section: 'Kap. 5.4.1, Statement 5.2: Vier Stufen für Infusionen, eingeteilt nach der Häufigkeit von
+      Erbrechen ohne Vorbeugung; danach richtet sich die Vorbeugung (starker Konsens, modifiziert 2025)'
+    recommendation_grade: Statement
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 120
+  - source: s3-supportive-2.1
+    section: 'Kap. 5.4.1, Statement 5.3: Für Tabletten gibt es nur zwei Stufen mit der Grenze 30 % (starker
+      Konsens, neu 2025)'
+    recommendation_grade: Statement
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 121
+  - source: s3-supportive-2.1
+    section: 'Kap. 5.4.1, Hintergrundtext: Bei Kombinationen zählt der Wirkstoff mit dem höchsten Risiko;
+      bei Tabletten gilt die Angabe für einen ganzen Zyklus'
+    accessed: '2026-12-26'
+    locator: S. 121
+  - source: s3-supportive-2.1
+    section: 'Kap. 5.4.1, Tab. 16: Einstufung der Infusionen (Stand Januar 2023), zum Beispiel Cisplatin
+      hoch, Carboplatin moderat, Pemetrexed gering, Pembrolizumab minimal'
+    accessed: '2026-12-26'
+    locator: S. 122–124
+  - source: s3-supportive-2.1
+    section: 'Kap. 5.4.1, Tab. 17: Einstufung der Tabletten, zum Beispiel Crizotinib und Vinorelbin hoch
+      oder moderat, Osimertinib, Alectinib und Lorlatinib gering oder minimal'
+    accessed: '2026-12-26'
+    locator: S. 124–126
+  - source: s3-supportive-2.1
+    section: 'Kap. 11.12.5.2, Statement 11.123: Bei Bestrahlung bestimmt die Körperregion die Stufe; für
+      Brustkorb und Gehirn ist sie gering (Konsens, modifiziert 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 564
+  - source: s3-supportive-2.1
+    section: 'Kap. 15, Tab. 161, Qualitätsindikator 1: Der Nenner zählt alle Patient:innen mit hoch emetogener
+      Tumortherapie; dazu gehört Cisplatin'
+    accessed: '2026-12-26'
+    locator: S. 814
+  - source: dkg-eb-haematoonkologie-e1
+    section: 'Kap. C12: Bei hoch oder moderat emetogener Therapie soll die leitliniengerechte Vorbeugung
+      und Behandlung von Übelkeit und Erbrechen im Therapieplan stehen'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Übelkeit
+  - Erbrechen
+  - emetogenes Risiko
+  - Antiemese
+  - Chemotherapie
+  - Qualitätsindikator
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat emetogenicRiskLevel), 2026-12-26 an
+      den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Bestrahlung und Radiochemotherapie ergänzt; Definition wie in der Leitlinie nur auf Erbrechen
+        bezogen; SNOMED CT 18846006 aus der Werteliste in die Zuordnung verschoben; Statement 5.3, Tab.
+        16 und 17 und der DKG-Bogen als Belege ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Welche Grenze gilt? Statement 5.2 (S. 120) nennt 90 % bei hoch und bei moderat, 10 % bei gering
+    und bei minimal. Empf. 5.15 und 5.16 (S. 145) sprechen bei minimal von unter 10 %.
+- id: I2
+  type: source
+  status: open
+  text: Gilt ein Anthrazyklin mit Cyclophosphamid beim kleinzelligen Lungenkarzinom (SCLC) als hoch? Tab.
+    16 stuft die Kombination nur beim Mammakarzinom so ein (S. 122), Qualitätsindikator 1 ohne diese Einschränkung
+    (S. 814). Beim SCLC kommt sie in Frage, wenn Platin nicht möglich ist, und oft als zweite Linie (Onkopedia
+    SCLC, Druckfassung S. 36).
+- id: I3
+  type: modelling
+  status: open
+  text: Die Stufe wird eingetragen. Soll sie aus dem Regime vorbelegt werden?
+- id: I4
+  type: source
+  status: open
+  text: Für Tabletten gibt es keine eigene Stufe „hoch“, und die Liste zu Qualitätsindikator 1 (S. 814)
+    nennt keine. Zählen sie dort nie mit?
+- id: I5
+  type: source
+  status: open
+  text: Tarlatamab, Serplulimab, Tislelizumab und Lazertinib fehlen in Tab. 16 und 17; die Einstufung
+    hat den Stand Januar 2023 (S. 124). Welche Stufe gilt für sie?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

@@ -1,0 +1,356 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.laboratoryPanelTreatment.v0.1
+uuid: 4550b2bf-4377-403b-92dd-323cd99429fa
+schema_version: '2.1'
+name: laboratoryPanelTreatment
+label_de: Laborwerte vor und während einer Behandlung
+definition_de: Laborwerte mit Datum der Blutabnahme und Laborgruppe, bestimmt vor Beginn oder während
+  einer Systemtherapie, Strahlentherapie, Radiochemotherapie oder knochenschützenden Behandlung der Therapiephase.
+  Kontrollen unter einer Systemtherapie im Stadium IV gehören nicht dazu.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: laborbefund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Code des Elements: SNOMED CT 15220000, als Dokumentklasse LOINC 11502-2 „Laboratory report“.
+    Die Laborgruppen Blutbild, Elektrolyte, Leberwerte, Nierenwerte, Gerinnung und LDH sind dieselben
+    wie in baselineLaboratoryPanel. Dazu kommen Einzelwerte, die die S3-Leitlinie Supportive Therapie
+    für die Behandlung nennt: Calcium (Empf. 10.37), Blutglukose, HbA1c, CRP, CK, hochsensitives Troponin,
+    TSH, freies T4 (fT4) und Cortisol (Tab. 98 bis 100). Diese Tabellen lassen offen, ob Troponin T oder
+    I gemeint ist; Empf. 14.4 derselben Leitlinie lässt für den Ausgangswert beide zu (S. 768). Deshalb
+    stehen beide Codes da. Je nach Einheit des Labors kann ein anderer LOINC-Code passen (Masse oder Stoffmenge
+    je Volumen). Ohne eigenen Code hier: CD4-Zellen, CD8-Zellen und Viruslast bei HIV. Die Quellen legen
+    Einheiten und Grenzwerte nicht fest, deshalb Bindung example.'
+  codings:
+  - system: snomed-ct
+    code: '15220000'
+    display: Laboratory test
+    role: concept
+  - system: loinc
+    code: 11502-2
+    display: Laboratory report
+    role: document-class
+  - system: loinc
+    code: 57021-8
+    display: CBC W Auto Differential panel - Blood
+    role: value
+  - system: loinc
+    code: 24326-1
+    display: Electrolytes 1998 panel - Serum or Plasma
+    role: value
+  - system: loinc
+    code: 24325-3
+    display: Hepatic function 2000 panel - Serum or Plasma
+    role: value
+  - system: loinc
+    code: 24362-6
+    display: Renal function 2000 panel - Serum or Plasma
+    role: value
+  - system: snomed-ct
+    code: '3116009'
+    display: Blood coagulation panel
+    role: value
+  - system: loinc
+    code: 34529-8
+    display: PT and aPTT panel - Platelet poor plasma by Coagulation assay
+    role: value
+  - system: loinc
+    code: 14804-9
+    display: Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate
+      reaction
+    role: value
+  - system: loinc
+    code: 2000-8
+    display: Calcium [Moles/volume] in Serum or Plasma
+    role: value
+  - system: loinc
+    code: 2345-7
+    display: Glucose [Mass/volume] in Serum or Plasma
+    role: value
+  - system: loinc
+    code: 4548-4
+    display: Hemoglobin A1c/Hemoglobin.total in Blood
+    role: value
+  - system: loinc
+    code: 1988-5
+    display: C reactive protein [Mass/volume] in Serum or Plasma
+    role: value
+  - system: loinc
+    code: 2157-6
+    display: Creatine kinase [Enzymatic activity/volume] in Serum or Plasma
+    role: value
+  - system: loinc
+    code: 67151-1
+    display: Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method
+    role: value
+  - system: loinc
+    code: 89579-7
+    display: Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method
+    role: value
+  - system: loinc
+    code: 3016-3
+    display: Thyrotropin [Units/volume] in Serum or Plasma
+    role: value
+  - system: loinc
+    code: 3024-7
+    display: Thyroxine (T4) free [Mass/volume] in Serum or Plasma
+    role: value
+  - system: loinc
+    code: 2143-6
+    display: Cortisol [Mass/volume] in Serum or Plasma
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/DiagnosticReportLab
+  resource: DiagnosticReport
+  path: DiagnosticReport.code.coding:loinc-labReport (LOINC 11502-2 „Laboratory report“); DiagnosticReport.effective[x]
+    (Abnahme); DiagnosticReport.result
+  notes: MII KDS Laborbefund 2027.0.1. Die Laborgruppe steht nicht in DiagnosticReport.code, sondern je
+    Gruppe in einer ObservationLab mit Observation.code.coding:loinc und hasMember auf die Einzelwerte.
+    Pflicht sind außerdem identifier, basedOn, category, subject und issued. Der onkologische Basisdatensatz
+    (oBDS 3.1.0) hat für das Lungenkarzinom kein Feld für Laborwerte.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/DiagnosticReport
+  resource: DiagnosticReport
+  path: DiagnosticReport.code (Laborgruppe); DiagnosticReport.effectiveDateTime (Abnahme); DiagnosticReport.result
+    (Einzelwerte als Observation)
+  notes: FHIR R4 (4.0.1), ohne Profil. Rückfallziel, wenn das MII-Modul Labor nicht genutzt wird.
+instruction_de: 'Je Laborgruppe einen Eintrag mit Abnahmedatum anlegen; Einzelwerte mit Einheit und Referenzbereich
+  aus dem Laborbefund übernehmen. Welche Werte nötig sind, hängt von der Behandlung ab. Vor einer Therapie
+  mit Immuncheckpoint-Inhibitoren: Differenzialblutbild, Elektrolyte, Blutglukose, Langzeit-Blutzucker
+  (HbA1c), Nieren- und Leberwerte, C-reaktives Protein (CRP), Kreatinkinase (CK), hochsensitives Troponin,
+  die Schilddrüsenwerte TSH und fT4 und Cortisol (S3-Leitlinie Supportive Therapie, Tab. 98, S. 628).
+  Danach vor jeder Gabe Blutbild und dieselben Werte ohne HbA1c, Cortisol, TSH und fT4; TSH und fT4 vor
+  jeder zweiten Gabe (Tab. 99, S. 630). Bei Verdacht auf eine immunvermittelte Nebenwirkung wie vor Beginn,
+  aber ohne HbA1c (Tab. 100, S. 637), je nach betroffenem Organ mit weiteren Werten (Empf. 13.11, S. 636),
+  zum Beispiel dem Gerinnungswert INR und Albumin bei Verdacht auf eine Leberentzündung (Tab. 115, S.
+  672). Unter Mitteln gegen den Knochenabbau das Calcium regelmäßig kontrollieren; ein zu niedriges Calcium
+  ist eine Gegenanzeige (Empf. 10.37 und Hintergrundtext, S. 436). Vor jedem Zyklus einer Systemtherapie
+  die Risikofaktoren für Fieber bei Neutropenie prüfen; dazu zählen Anämie, zu wenige Lymphozyten, niedriges
+  Albumin und hohes Bilirubin (Empf. 4.3 und Statement 4.4, S. 94). Bei einer HIV-Infektion während der
+  Therapie regelmäßig CD4-Zellen und Viruslast eintragen (Onkopedia NSCLC, S. 66), unter Immuncheckpoint-Inhibitoren
+  auch die CD8-Zellen (S3-Leitlinie Lungenkarzinom, Hintergrundtext zum Stadium IV, S. 326). Die Laktatdehydrogenase
+  (LDH) vor der Entscheidung über die Therapie eintragen, wenn sie nicht schon beim Basislabor bestimmt
+  wurde (S3-Leitlinie Lungenkarzinom, Empf. 8.34, S. 235, vor allem nicht-kleinzelliges Lungenkarzinom,
+  NSCLC, im Stadium III; Statement 9.2, S. 410, kleinzelliges Lungenkarzinom, SCLC). Verbindlichkeit:
+  Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Radioonkologie 7.12, nur zertifizierte
+  Zentren: Die Radioonkologie muss Blutbildkontrollen und Laboruntersuchungen dokumentieren, wenn sie
+  bei soliden Tumoren selbst eine Systemtherapie zusammen mit der Bestrahlung gibt); Leitlinie (S3-Leitlinie
+  Supportive Therapie, Empf. 10.37, soll, Empf. 13.1, 13.3 und 13.11, sollte; S3-Leitlinie Lungenkarzinom,
+  Empf. 8.34 und Statement 9.2, soll). Die Empfehlungen der Supportivleitlinie verlangen die Untersuchung,
+  nicht ihre Dokumentation. Für andere Fachrichtungen nennen die gelesenen Quellen keine Dokumentationspflicht.'
+constraints_de: Labor zu Beginn der Abklärung steht in baselineLaboratoryPanel, Labor unter einer Systemtherapie
+  im Stadium IV in laboratoryPanelSurveillance (auch das Calcium, wenn daneben eine knochenschützende
+  Behandlung läuft), Labor in der Nachsorge in laboratoryTestFollowUp, der Laborbefund der Hausarztpraxis
+  oder der Nachsorge als Dokument in laboratoryResultsReport. Dass und in welchem Umfang wegen einer Immuntherapie
+  untersucht wurde, hält immunotherapySafetyAssessment fest; hier stehen die Werte. Blutfette, HbA1c,
+  Troponin und natriuretische Peptide zur Einstufung des Herzrisikos stehen in cardiovascularBaselineRisk,
+  Troponin vor einer Operation in surgicalRiskAssessment. Die knochenschützende Behandlung selbst steht
+  in boneProtectiveTherapy, die Risikostufe für Fieber bei Neutropenie in febrileNeutropeniaRiskClass,
+  die Eignung für Cisplatin in platinumEligibility, eine Nebenwirkung mit Schweregrad in adverseEventCtcaeTreatment.
+  Wirkstoffe und Protokoll stehen in systemicTherapyRegimenTreatment. Tumormarker werden bei der Erstdiagnostik
+  und bei der Suche nach einem Rezidiv nicht routinemäßig empfohlen (S3-Leitlinie Lungenkarzinom, S. 113);
+  zur Kontrolle während der Behandlung sagt die Stelle nichts.
+care_process:
+  trigger: Eine Systemtherapie, Strahlentherapie, Radiochemotherapie oder knochenschützende Behandlung
+    soll beginnen, oder während der Behandlung wird Blut abgenommen.
+  frequency:
+    patterns:
+    - per-cycle
+    - once-per-line
+    - per-encounter-if-indicated
+    notes: 'Feste Zeitpunkte nennt nur die S3-Leitlinie Supportive Therapie für Immuncheckpoint-Inhibitoren:
+      vor Beginn, vor jeder Gabe (TSH und fT4 vor jeder zweiten) und bei Verdacht auf eine Nebenwirkung.
+      Die Risikofaktoren für Fieber bei Neutropenie sind vor jedem Zyklus einer Systemtherapie zu prüfen
+      (Empf. 4.3); feste Laborwerte schreibt die Empfehlung dafür nicht vor. Für Calcium heißt es nur
+      „regelmäßig“, für Chemotherapie, zielgerichtete Therapie und Bestrahlung steht kein Abstand für
+      Laborkontrollen in den gelesenen Quellen.'
+  responsible_roles:
+  - radiation-oncologist
+  - oncologist
+  - pulmonologist
+  - laboratory
+  role_notes: 'Die Radioonkologie dokumentiert, wenn sie die Systemtherapie zusammen mit der Bestrahlung
+    selbst gibt (DKG-Erhebungsbogen Radioonkologie 7.12). Sonst die Fachrichtung, die die Therapie durchführt:
+    Hämatologie und Onkologie oder Pneumologie (DKG-Erhebungsbogen Lunge 6.2.1.a). Das Labor liefert die
+    Werte.'
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Immun
+    label: Immuntherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Monitoring
+    label: Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+evidence:
+  guideline_references:
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.12: Gibt die Radioonkologie bei soliden Tumoren eine Systemtherapie zusammen mit
+      der Bestrahlung, muss sie Kontrollen von Blutbild und Labor dokumentieren'
+    accessed: '2026-12-26'
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.1.1, Empf. 13.1 mit Tab. 98: Vor einer Therapie mit Immuncheckpoint-Inhibitoren
+      sollte ein festgelegtes Labor bestimmt werden, vom Differenzialblutbild bis zum Cortisol (starker
+      Konsens, neu 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '5'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 627 und 628
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.1.2, Empf. 13.3 mit Tab. 99: Während dieser Therapie sollte das Labor vor jeder
+      Gabe folgen, TSH und fT4 vor jeder zweiten (starker Konsens, neu 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '5'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 629 und 630
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.2.1, Empf. 13.11 mit Tab. 100: Bei Verdacht auf eine immunvermittelte Nebenwirkung
+      sollte ein breites Labor bestimmt werden (starker Konsens, neu 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 636 und 637
+  - source: s3-supportive-2.1
+    section: 'Kap. 10.6.4.1.2, Empf. 10.37: Unter Mitteln gegen den Knochenabbau soll das Calcium regelmäßig
+      kontrolliert werden; der Hintergrundtext bezieht Knochenmetastasen ein (starker Konsens, geprüft
+      2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 436
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.34: Die LDH soll als Prognosefaktor besonders beim NSCLC im Stadium
+      III erfasst werden und in die Therapieentscheidung eingehen (starker Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 235
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.2, Statement 9.2: Beim SCLC soll die LDH wegen ihrer Bedeutung für die Prognose erhoben
+      werden (Konsens, geprüft 2026)'
+    recommendation_grade: Statement
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 410
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.3.7: Bei einer HIV-Infektion sollten während der Tumortherapie regelmäßig CD4-Zellen
+      und Viruslast bestimmt werden'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 66
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Labor
+  - Blutbild
+  - Systemtherapie
+  - Radiochemotherapie
+  - Immuncheckpoint-Inhibitoren
+  - Calcium
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Neu angelegt; einen alten Entwurf gibt es nicht.
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: decided
+  text: Soll das Labor unter der ersten Therapielinie im Stadium IV hier oder weiter in laboratoryPanelSurveillance
+    stehen? Regime und Nebenwirkungen der ersten Linie gehören zur Therapiephase, das Labor nach der Definition
+    im Bestand zur Verlaufsbeobachtung.
+  resolved: '2026-12-27'
+  resolution: 'Entschieden am 2026-12-27 (docs/audit-log.md §41.2, Frage 2): Das Labor während der ersten Linie im Stadium IV steht weiter in laboratoryPanelSurveillance.'
+- id: I2
+  type: modelling
+  status: open
+  text: Wohin gehört das Labor vor der ersten Gabe im Stadium IV? Nach der Definition steht es hier, erst
+    die Kontrollen unter der Therapie stehen in laboratoryPanelSurveillance. So liegen Ausgangswert und
+    Verlauf in zwei Elementen.
+- id: I3
+  type: clinical
+  status: open
+  text: Welche Laborwerte sind vor und unter Cisplatin nötig, und wie oft? Die gelesenen Quellen nennen
+    Nierenschäden, Blutbildschäden und verschobene Elektrolyte als Nebenwirkungen (Onkopedia NSCLC S.
+    54, SCLC S. 35 und 36) und eine Niereninsuffizienz als Risiko bei Cisplatin und Pemetrexed (S3-Leitlinie
+    Lungenkarzinom S. 259). Eine Vorgabe, Kreatinin oder GFR deswegen zu bestimmen, wurde nicht gefunden.
+- id: I4
+  type: clinical
+  status: open
+  text: Welche Werte und Abstände gelten unter Radiochemotherapie, alleiniger Bestrahlung und zielgerichteter
+    Therapie? Der DKG-Erhebungsbogen Radioonkologie (7.12) verlangt die Dokumentation, nennt aber weder
+    Werte noch Abstände. Zur zielgerichteten Therapie wurde keine Vorgabe gefunden.
+- id: I5
+  type: clinical
+  status: open
+  text: Wie oft ist das Calcium zu kontrollieren? Empf. 10.37 nennt keinen Abstand. Sie steht im Kapitel
+    zur Osteoporose durch die Tumortherapie; nur der Hintergrundtext nennt Knochenmetastasen (S. 436).
+- id: I6
+  type: clinical
+  status: open
+  text: 'Gehört die Gerinnung in der Therapiephase als eigene Laborgruppe dazu? Die Gruppe stammt aus
+    dem Basislabor. Für die Behandlung nennt die S3-Leitlinie Supportive Therapie Gerinnungswerte nur
+    bei einzelnen Anlässen: Abklärung einer Anämie (Tab. 7, S. 68), Blutungen aus dem Enddarm nach Bestrahlung
+    (S. 456) und Verdacht auf eine immunvermittelte Leberentzündung (Tab. 115, S. 672).'
+- id: I7
+  type: terminology
+  status: open
+  text: Die LOINC-Gruppen sind Beispiele; die Zusammensetzung in deutschen Laboren kann abweichen. Tab.
+    98 nennt zum Beispiel Gamma-GT und GFR eigens. Sollen dafür eigene Codes geführt werden?
+- id: I8
+  type: scope
+  status: open
+  text: Wohin gehören natriuretische Peptide (BNP, NT-proBNP) während der Therapie? Die S3-Leitlinie Supportive
+    Therapie nutzt sie zusammen mit Troponin zur Überwachung des Herzens, angepasst an das Ausgangsrisiko,
+    und nennt Herzwerte im Blut bei neuen Herzbeschwerden (Empf. 14.14 und 14.17, S. 776 und 777). cardiovascularBaselineRisk
+    schließt Kontrollen während der Therapie aus. Sollen sie hier einen Code bekommen?
+- id: I9
+  type: privacy
+  status: open
+  text: CD4-Zellen, CD8-Zellen und vor allem die Viruslast können auf eine HIV-Infektion hinweisen. Sollen
+    sie hier erfasst werden, und wer darf sie sehen? Zugriffskonzept vor der produktiven Nutzung nötig.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

@@ -1,0 +1,175 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.justifyingIndicationTreatment.v0.1
+uuid: 7a8f0124-4cfa-464d-b443-e1234697880d
+schema_version: '2.1'
+name: justifyingIndicationTreatment
+label_de: Rechtfertigende Indikation zur Strahlentherapie
+definition_de: Ärztliche Entscheidung vor der Strahlentherapie, dass und auf welche Weise bestrahlt wird.
+  Sie setzt voraus, dass der gesundheitliche Nutzen größer ist als das Strahlenrisiko.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  concept_binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: Für die rechtfertigende Indikation im Sinn des Strahlenschutzrechts gibt es weder in SNOMED CT
+    noch in LOINC einen Code (Suche am MII TermServ, an tx.fhir.de und tx.fhir.org, 2026-12-27). SNOMED
+    CT 432678004 „Indication for procedure“ meint den klinischen Grund einer Maßnahme, 1255360006 „Consultation
+    for radiotherapy“ einen Beratungstermin. Die lokalen Codes sind dieselben wie bei justifyingIndication.
+    Teilangaben sind der Zeitpunkt der Entscheidung, die Art der Durchführung, das Verfahren (anerkannt
+    oder Heilversuch, beim Heilversuch mit Begründung) und der Anlass, zum Beispiel Schmerz, drohender
+    Knochenbruch, Zustand nach operativer Stabilisierung oder neurologische Symptome, auch wenn sie erst
+    drohen.
+  codings:
+  - system: local-no-standard-binding
+    code: rechtfertigende-indikation
+    display: rechtfertigende Indikation
+    role: concept
+  - system: local-no-standard-binding
+    code: gestellt
+    display: rechtfertigende Indikation gestellt
+    role: value
+  - system: local-no-standard-binding
+    code: nicht-gestellt
+    display: rechtfertigende Indikation nicht gestellt
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (lokal); Procedure.performedDateTime (Zeitpunkt der Entscheidung); Procedure.performer.actor;
+    Procedure.outcome (gestellt, nicht gestellt); Procedure.reasonCode (Anlass); Procedure.note (Art der
+    Durchführung, Begründung eines Heilversuchs); Procedure.partOf
+  notes: FHIR R4 (4.0.1), ohne Profil, aufgebaut wie bei justifyingIndication. Das MII-Prozedurprofil
+    verlangt einen Code aus SNOMED CT oder dem Operationen- und Prozedurenschlüssel (OPS), den es hier
+    nicht gibt. Auch der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür.
+instruction_de: 'Vor der ersten Bestrahlung jeder Serie eintragen: Ergebnis, Zeitpunkt, Art der Durchführung,
+  Verfahren und Anlass. Die Entscheidung trifft eine Ärzt:in mit der erforderlichen Fachkunde im Strahlenschutz,
+  die die Person vor Ort untersuchen kann. Eine Überweisung zur Bestrahlung ersetzt sie nicht. Ein Heilversuch
+  ist besonders zu begründen. Aufzuzeichnen sind Angaben zur Indikation und ihr Zeitpunkt; welche Angaben
+  im Einzelnen, sagt das Gesetz nicht. Verbindlichkeit: Gesetz und Verordnung (§ 83 Abs. 3 und § 85 Abs.
+  1 Strahlenschutzgesetz, StrlSchG; § 119 Strahlenschutzverordnung, StrlSchV).'
+constraints_de: justifyingIndication gilt nur für die Niedrigdosis-CT der Früherkennung. Die Empfehlung
+  der Tumorkonferenz (tumorBoardTherapyRecommendation) ersetzt diese Entscheidung nicht. Das Ziel der
+  Bestrahlung (kurativ, palliativ) steht in radiotherapyIntent, die Antwort auf die Frage nach früheren
+  Bestrahlungen in priorRadiotherapy, die durchgeführte Bestrahlung in radiotherapyCourse. Sollen einzelne
+  Metastasen beseitigt werden, steht der Anlass auch in localAblativeTherapyOfMetastases.
+care_process:
+  trigger: Eine Strahlentherapie ist vorgesehen.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Bestrahlungsserie ein Eintrag.
+  responsible_roles:
+  - radiation-oncologist
+  - radiation-protection-responsible
+  role_notes: Die Ärzt:in mit Fachkunde im Strahlenschutz entscheidet (§ 83 Abs. 3 StrlSchG). Die strahlenschutzverantwortliche
+    Person sorgt für die Aufzeichnung (§ 85 Abs. 1 StrlSchG).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+evidence:
+  guideline_references:
+  - source: strlschg
+    section: '§ 83 Abs. 3 Satz 1: Bestrahlt werden darf erst, nachdem eine Ärzt:in mit Fachkunde im Strahlenschutz
+      über das Ob und das Wie entschieden hat'
+    accessed: '2026-12-26'
+  - source: strlschg
+    section: '§ 83 Abs. 3 Satz 2 und 4: Der gesundheitliche Nutzen der einzelnen Anwendung muss überwiegen;
+      eine persönliche Untersuchung vor Ort muss möglich sein'
+    accessed: '2026-12-26'
+  - source: strlschg
+    section: '§ 85 Abs. 1 Satz 2 Nr. 1: Aufzuzeichnen sind Angaben zur rechtfertigenden Indikation und
+      der Zeitpunkt, an dem sie gestellt wurde'
+    accessed: '2026-12-26'
+  - source: strlschv
+    section: '§ 119 Abs. 1: Zu prüfen ist, ob es ein anerkanntes Verfahren oder ein Heilversuch ist; ein
+      Heilversuch ist besonders zu begründen'
+    accessed: '2026-12-26'
+  - source: strlschv
+    section: '§ 119 Abs. 2: Die rechtfertigende Indikation ist auch dann zu stellen, wenn eine Ärzt:in
+      die Bestrahlung angefordert hat'
+    accessed: '2026-12-26'
+  - source: s3-supportive-2.1
+    section: 'Kap. 10.4.1, Statement 10.21: Anlässe bei Knochenmetastasen können Schmerz, eingeschränkte
+      Bewegung, drohender Bruch, Zustand nach Stabilisierung und neurologische Symptome sein, auch drohende
+      (starker Konsens, geprüft 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 418
+  - source: s3-supportive-2.1
+    section: 'Kap. 10.4.1, Empf. 10.22: Bei Knochenmetastasen soll die Indikation interdisziplinär gestellt
+      werden, auch um eine Operation zu prüfen (starker Konsens, modifiziert 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 418
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Strahlentherapie
+  - rechtfertigende Indikation
+  - Strahlenschutz
+  - Heilversuch
+  - Fachkunde
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Neues Element nach dem Muster von justifyingIndication aus der Früherkennung, jetzt für
+        die Behandlung; Anlass, Art der Durchführung und Verfahren als Teilangaben
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: justifyingIndication (Früherkennung) und dieses Element sind gleich aufgebaut. Soll daraus ein
+    gemeinsames Element für Untersuchung und Behandlung werden?
+- id: I2
+  type: source
+  status: open
+  text: Nach § 83 Abs. 3 StrlSchG muss der Nutzen der einzelnen Anwendung überwiegen. Reicht ein Eintrag
+    je Bestrahlungsserie, und braucht eine Änderung des Bestrahlungsplans eine neue Entscheidung?
+- id: I3
+  type: clinical
+  status: open
+  text: § 85 StrlSchG verlangt Aufzeichnungen über durchgeführte Anwendungen. Soll auch erfasst werden,
+    dass die Indikation nicht gestellt wurde, und mit welchem Grund?
+- id: I4
+  type: modelling
+  status: open
+  text: Das Pfadmodell der Therapie hat keinen Schritt für die rechtfertigende Indikation. Soll er ergänzt
+    werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.priorRadiotherapy.v0.1

@@ -1,0 +1,277 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.resectionPathologyReport.v0.1
+uuid: e7fe2cda-aeb7-43a4-b05e-5c4b608b09ee
+schema_version: '2.1'
+name: resectionPathologyReport
+label_de: Pathologiebericht zum Resektat
+definition_de: Strukturierter Bericht der Pathologie über das bei der Operation entfernte Lungengewebe
+  (Resektat) bei einem Lungenkarzinom. Er enthält Makroskopie, Mikroskopie und Beurteilung und fasst die
+  Einzelbefunde am Resektat zusammen.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: dokument
+datatype: Reference
+cardinality: 0..*
+reference_targets:
+- DiagnosticReport
+- DocumentReference
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Im Kerndatensatz der Medizininformatik-Initiative (MII) ist LOINC 60568-3 „Pathology synoptic
+    report“ der feste Code für den Pathologiebericht und LOINC 22034-3 „Pathology report Cancer Narrative“
+    der feste Code für den Befundtext im Modul Onkologie. LOINC 11529-5 „Surgical pathology study“ steht
+    allgemein für die Untersuchung von operativ entnommenem Gewebe. Ein eigener Code für den Bericht zum
+    Lungenresektat wurde in LOINC 2.83 nicht gefunden; 66107-4 „Lung Pathology biopsy report“ gilt nur
+    für Biopsien. SNOMED CT 371528001 und PT080102 der Klinischen Dokumentenklassen-Liste (KDL) bezeichnen
+    die Art des Dokuments. Teilangabe Lage des Tumors im Resektat: SNOMED CT 1287146008 (Macroscopic anatomic
+    location of primary malignant neoplasm). Antwort ist das Lungensegment, ein Unterbegriff von 72674008
+    (Bronchopulmonary segment structure). Für „zentral“ und „subpleural“ gibt es nur die allgemeinen Codes
+    26216008 (Central) und 68599007 (Subpleural tissue).'
+  codings:
+  - system: loinc
+    code: 60568-3
+    display: Pathology synoptic report
+    role: concept
+  - system: loinc
+    code: 22034-3
+    display: Pathology report Cancer Narrative
+    role: concept
+  - system: loinc
+    code: 11529-5
+    display: Surgical pathology study
+    role: concept
+  - system: snomed-ct
+    code: '371528001'
+    display: Pathology report
+    role: document-class
+  - system: kdl
+    code: PT080102
+    role: document-class
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Pathologie
+  path: Befundtext; Histologie/Tumor_Histologiedatum; Histologie/Histologie_EinsendeNr
+  notes: Felder 6.11, 6.1 und 6.2, alle freiwillig (0..1). Befundtext nimmt den ganzen Bericht als Freitext
+    auf. Tumor_Histologiedatum ist beim Resektat der Tag der Operation (aus lungResectionDate). Der Block
+    Histologie steht auch in der Meldung OP. Den Eingang des Präparats und den Ausgang des Befunds führt
+    das Register nicht.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-report
+  resource: DiagnosticReport
+  path: DiagnosticReport.code; DiagnosticReport.identifier:Set-ID; DiagnosticReport.basedOn; DiagnosticReport.performer;
+    DiagnosticReport.specimen; DiagnosticReport.effectiveDateTime; DiagnosticReport.issued; DiagnosticReport.result;
+    DiagnosticReport.presentedForm; DiagnosticReport.extension:related-report
+  notes: MII KDS Pathologie 2026.0.2. Pflicht sind der feste Code LOINC 60568-3 „Pathology synoptic report“,
+    die Befund- oder Eingangsnummer (identifier:Set-ID), der Untersuchungsauftrag (basedOn, dort stehen
+    die klinischen Angaben und die Fragestellung), die befundende Person oder Stelle (performer), die
+    Probe und die Beurteilung (result:diagnostic-conclusion). effectiveDateTime ist der Zeitpunkt, zu
+    dem der Befund erstellt wurde, issued der Zeitpunkt, ab dem er vorliegt. related-report verweist auf
+    frühere Berichte. Die Lage des Tumors gehört zu result:macroscopic-observations, die mikroskopische
+    Beschreibung zu result:microscopic-observations. Der Grund für eine fehlende Angabe steht in Observation.dataAbsentReason
+    der Einzelbeobachtung (mii-pr-patho-finding).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-befund
+  resource: DiagnosticReport
+  path: DiagnosticReport.conclusion; DiagnosticReport.specimen; DiagnosticReport.issued
+  notes: MII KDS Onkologie 2026.0.3. Fester Code LOINC 22034-3 „Pathology report Cancer Narrative“; der
+    Befundtext ist Pflicht (conclusion).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-specimen
+  resource: Specimen
+  path: Specimen.accessionIdentifier; Specimen.collection.collectedDateTime; Specimen.receivedTime
+  notes: MII KDS Onkologie 2026.0.3. Einsendenummer, Tag der Entnahme (aus lungResectionDate) und Tag
+    des Eingangs.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
+  resource: DocumentReference
+  path: DocumentReference.type.coding:KDL; DocumentReference.content.attachment
+  notes: MII KDS Dokument 2027.0.1. Für den Bericht als Datei.
+instruction_de: 'Nach der Untersuchung jedes Resektats den Bericht verknüpfen; ein ergänzender Bericht,
+  zum Beispiel zur molekularen Untersuchung, ist ein eigener Eintrag. Dazu gehören: klinische Angaben
+  und Fragestellung der einsendenden Stelle, Lage des Tumors im Resektat, mikroskopische Beschreibung
+  als Freitext, Einsendenummer der Pathologie, Tag des Eingangs und Tag des Befundausgangs. Zur Lage gehören
+  der Lungenlappen (aus tumorLocalisation) und, soweit erkennbar, das Lungensegment und ob der Tumor zentral
+  oder subpleural liegt. Der Tag der Gewebeentnahme ist der Tag der Operation und steht in lungResectionDate.
+  Die Bearbeitungszeit wird aus Eingang und Ausgang berechnet; die Deutsche Krebsgesellschaft (DKG) sieht
+  bei Resektaten sieben Arbeitstage vor. Fehlt eine Angabe, die die Leitlinie fordert, den Grund nennen.
+  Eine Vorlage für den Bericht steht in der S3-Leitlinie (Tab. 47). Verbindlichkeit: Krebsregister (Meldepflicht
+  für den histologischen Befund, in Sachsen nach § 2 Abs. 5 Nr. 1 und § 7 Abs. 1 Sächsisches Krebsregistergesetz,
+  SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Feld 6.11 mit dem ganzen
+  Text, im Schema 3.1.0 freiwillig); Zertifizierung (DKG, Erhebungsbogen Pathologie 8.11, nur zertifizierte
+  Zentren: strukturierter Bericht, fehlende Angaben begründen); Leitlinie (Empf. 6.46, soll: Angaben zum
+  Resektat).'
+constraints_de: Nur Berichte zu Operationspräparaten. Der Bericht zu Biopsie oder Zytologie steht in structuredPathologyReport,
+  der Operationsbericht in operativeReport. Der Tumortyp mit seinem ICD-O-3-Code steht in tumorHistology,
+  der betroffene Lungenlappen oder Bronchus in tumorLocalisation, die Seite in primaryTumorLaterality,
+  der Tag der Operation in lungResectionDate. diagnosticReportDocument ist das allgemeine Befunddokument
+  für alle Untersuchungen; dieser Bericht ist ein Teil davon.
+care_process:
+  trigger: Die Pathologie hat das Resektat untersucht.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Resektat ein Bericht; ergänzende Berichte sind eigene Einträge.
+  responsible_roles:
+  - pathologist
+  role_notes: Klinische Angaben und Fragestellung kommen von der einsendenden Stelle.
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Felder 6.1, 6.2 und 6.11: Das Register führt den Tag der Gewebeentnahme, die Einsendenummer
+      der Pathologie und den vollständigen Bericht als Freitext'
+    accessed: '2026-12-26'
+    locator: S. 11–12
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 Nr. 1 und § 7 Abs. 1: Nach Abschluss einer operativen
+      Therapie sind die medizinischen Daten mit dem histologischen Befund innerhalb von vier Wochen zu
+      melden'
+    accessed: '2026-12-26'
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.11: Berichte der Pathologie müssen strukturiert sein und die Angaben enthalten, die
+      die Leitlinie für Makroskopie und Mikroskopie fordert; fehlende Angaben sind zu begründen'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.2, Tab. 47 (Stand 03/2025): Vorlage für den Bericht zum Resektat von den klinischen
+      Angaben bis zur Beurteilung; molekulare Ergebnisse stehen in der Regel in einem ergänzenden Bericht'
+    accessed: '2026-12-26'
+    locator: S. 515–517
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.2, Empf. 6.46 und 6.47: Präparat, Tumor mit Lage und Rändern, weitere Herde und
+      tumorfreies Gewebe sollen beschrieben, Tumor, Lymphknoten und tumorfreies Gewebe histologisch untersucht
+      werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 162–163
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.9: Für Resektate sind vom Eingang des Materials bis zum Ausgang des Befunds sieben
+      Arbeitstage vorgesehen; begründete Abweichungen sind erlaubt'
+    accessed: '2026-12-26'
+  - source: obds-xsd-3.1.0
+    section: 'Pathologie_Typ, Befundtext: Freiwilliges Textfeld für den vollständigen Bericht der Pathologie'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Hintergrund zum Resektionsstatus: Nach einer R1- oder R2-Resektion soll die
+      Tumorkonferenz anhand von Operationsbefund und Pathologiebefund des Resektats über das weitere Vorgehen
+      entscheiden'
+    accessed: '2026-12-26'
+    locator: S. 255
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Resektat
+  - Operationspräparat
+  - Pathologie
+  - Befundbericht
+  - oBDS
+  - Tumorlage
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat resectionPathologyReport), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: 'Fundstellen ergänzt: DKG-Erhebungsbogen Pathologie (Kap. 8.9 und 8.11), Sächsisches Krebsregistergesetz,
+        Registerfelder 6.1, 6.2 und 6.11, S3-Leitlinie S. 255; R-Klassifikation, molekulare Befunde und
+        PD-L1 als Teile aufgenommen; Lage des Tumors im Resektat und Grund für fehlende Angaben als Teilangaben
+        ergänzt; Tag der Gewebeentnahme verweist auf das Operationsdatum; Tumorkonferenz als zweiter Pfadschritt;
+        als Teil des allgemeinen Befunddokuments diagnosticReportDocument verknüpft'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: Das Pfadmodell der Therapie hat keinen eigenen Schritt für die Untersuchung des Resektats. Am
+    nächsten liegt „pTNM-Staging durchführen“. Soll das Modell einen Schritt dafür bekommen?
+- id: I2
+  type: source
+  status: open
+  text: Der Erhebungsbogen Pathologie der DKG (Kap. 8.11) verweist auf eine eigene Vorlage für Berichte
+    zum Lungenkarzinom. Sie lag nicht vor. Stimmt sie mit Tab. 47 der S3-Leitlinie überein?
+- id: I3
+  type: terminology
+  status: open
+  text: Für die Lunge wurde in LOINC nur ein Code für den Bericht zur Biopsie gefunden. Reicht für das
+    Resektat der allgemeine Code 11529-5 „Surgical pathology study“, oder soll ein eigener Code beantragt
+    werden?
+- id: I4
+  type: privacy
+  status: open
+  text: Die Einsendenummer kann über die Akten der Pathologie zu einer Person führen, und der Freitext
+    kann Angaben zur Person enthalten. Wer darf beides sehen und weitergeben? Vor der produktiven Nutzung
+    ist ein Zugriffskonzept nötig.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.resectionSpecimen.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.pathologicalTumorSize.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.tumorExtentAndPleuralInvasion.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.resectionMarginDistance.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.additionalTumorFoci.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.nonNeoplasticLungFinding.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.examinedLymphNodeCount.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.involvedLymphNodeCount.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.pathologicalTnmClassification.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.residualTumorClassification.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.histologicGrade.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.tumorRegressionGrade.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.spreadThroughAirSpaces.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.driverAlterationFinding.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.pdl1TumorProportionScore.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.immunohistochemicalMarkerExpression.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.proliferationIndexKi67.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.diagnosticReportDocument.v0.1

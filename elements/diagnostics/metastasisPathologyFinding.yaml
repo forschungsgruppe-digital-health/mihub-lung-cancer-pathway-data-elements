@@ -1,0 +1,216 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.metastasisPathologyFinding.v0.1
+uuid: 578d45b0-9be3-40cb-9434-5da67570d3c4
+schema_version: '2.1'
+name: metastasisPathologyFinding
+label_de: Pathologische Sicherung einer Fernmetastase
+definition_de: Ergebnis der histologischen oder zytologischen Untersuchung eines Befunds, der in der Bildgebung
+  wie eine Fernmetastase aussieht. Es sagt, ob die Metastase bestätigt ist. Je Befund und Entnahme gibt
+  es einen Eintrag; wird auf die Untersuchung verzichtet, steht dort der Grund.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Werte: Metastase bestätigt, also Tumorzellen nachgewiesen = 399409002; Metastase nicht bestätigt
+    = 89474008, auch wenn die Probe einen gutartigen Befund zeigt. SNOMED CT ordnet 89474008 den histologischen
+    Befunden zu; für die Zytologie ist der Code eine Näherung. Teilangaben: Art der Untersuchung, histologisch
+    (252416005 „Histopathology test“) oder zytologisch (1348332002 „Cytopathology procedure“); Ort nach
+    der Liste der Krebsregister (oBDS 11.1, zum Beispiel HEP für Leber); Grund bei Verzicht (Text). Der
+    Elementcode 399608002 ist eine Näherung, denn er nennt nur den Status von Fernmetastasen, nicht die
+    Pathologie. Für die Histologie ist LOINC 84890-3 (Distant metastases confirmed by histology [Presence]
+    in Cancer specimen) genauer; ein Gegenstück für die Zytologie wurde nicht gefunden.'
+  codings:
+  - system: snomed-ct
+    code: '399608002'
+    display: Status of distant metastasis
+    role: concept
+  - system: snomed-ct
+    code: '399409002'
+    display: Distant metastasis present
+    role: value
+  - system: snomed-ct
+    code: '89474008'
+    display: Negative for metastatic tumor
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.method; Observation.bodySite; Observation.specimen;
+    Observation.partOf; Observation.dataAbsentReason; Observation.note
+  notes: MII KDS Pathologie 2026.0.2. Das Profil verlangt einen Code für die Beobachtung (bevorzugt LOINC),
+    die Kategorie laboratory und den Abschnitt des Befundberichts. Art der Untersuchung in method, Ort
+    in bodySite (SNOMED CT), Probe in specimen, Bezug zur Entnahme in partOf. Bei Verzicht dataAbsentReason
+    (not-performed) und der Grund in note. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld
+    dafür, ob eine einzelne Metastase pathologisch gesichert ist; die Diagnosesicherung (Feld 5.7) gilt
+    für die Krebsdiagnose insgesamt.
+instruction_de: 'Je verdächtigem Befund und Entnahme einen Eintrag anlegen, sobald der Befund der Pathologie
+  vorliegt, auch wenn er negativ ist. Den Eintrag mit der Entnahme verknüpfen (tissueSamplingProcedure),
+  Ort und Art der Untersuchung angeben. Die Klärung soll erfolgen, bevor jemand wegen dieses Befunds keine
+  möglicherweise heilende Behandlung bekommt (Empf. 6.13). Wird nach Abwägung von Nutzen und Risiko auf
+  die Untersuchung verzichtet (S3-Leitlinie S. 396, dort für wenige Metastasen beim nicht-kleinzelligen
+  Lungenkarzinom), einen Eintrag ohne Ergebnis anlegen und den Grund nennen. Verbindlichkeit: Leitlinie
+  (Empf. 6.13 zur Untersuchung); eine eigene Pflicht zur Dokumentation nennt sie nicht.'
+constraints_de: Das Verfahren der Entnahme steht in tissueSamplingProcedure, der ganze Bericht in structuredPathologyReport.
+  Alle Orte von Fernmetastasen, auch die nicht gesicherten, stehen in distantMetastasisSite, die M-Kategorie
+  in clinicalTnmClassification. Regionäre Lymphknoten stehen in regionalLymphNodePathologyFinding, Zellen
+  im Pleuraerguss in pleuralFluidCytologyFinding. Ein zweiter verdächtiger Lungenherd steht in lungLesionPathologyFinding,
+  denn er kann auch ein eigener Tumor oder gutartig sein (S3-Leitlinie S. 159); ob er Metastase oder eigener
+  Tumor ist, steht in tumorClonalityAnalysis. Metastasen nach der Behandlung stehen in recurrenceOrSecondPrimary.
+  Worauf die Krebsdiagnose insgesamt beruht, steht in diagnosisConfirmationMethod, und warum ein Lungentumor
+  ohne pathologische Sicherung behandelt wird, in reasonForNoPathologicalConfirmation.
+care_process:
+  trigger: Der Befund der Pathologie zu einer verdächtigen Fernmetastase liegt vor, oder es wird auf die
+    Untersuchung verzichtet.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je verdächtigem Befund und Entnahme ein Eintrag; bei Verzicht ein Eintrag mit dem Grund.
+  responsible_roles:
+  - pathologist
+  - tumor-board
+  role_notes: Den Befund erstellt die Pathologie. Ob auf die Untersuchung verzichtet wird, sollte ein
+    interdisziplinäres Team abwägen (S3-Leitlinie S. 396).
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.2.4, Empf. 6.13: Ein metastasenverdächtiger Befund der Bildgebung soll histologisch
+      gesichert werden, bevor jemand von einer möglicherweise heilenden Behandlung ausgeschlossen wird
+      (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 127
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Staging: Beim oligometastasierten NSCLC ist die pathologische Sicherung der
+      Metastasen grundsätzlich empfohlen; ein interdisziplinäres Team sollte Nutzen und Risiko bewerten'
+    accessed: '2026-12-26'
+    locator: S. 396
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Empf. 8.154: Zeigt die Bildgebung mögliche isolierte Pleurametastasen, sollte
+      eine Thorakoskopie mit Biopsie folgen (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 389
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 5.2.1, Tab. 2, Stufe 4: Auffällige Befunde in der PET sollten histologisch oder zytologisch
+      gesichert werden, wenn sie das Behandlungskonzept ändern'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 11
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1, Erläuterungen zur M-Klassifikation: Die Kategorie pM1 darf auch nach zytologischer
+      oder histologischer Biopsie gelten; befallene Lymphknoten außerhalb der Region zählen als Fernmetastasen'
+    accessed: '2026-12-26'
+    locator: S. 151
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1.4, Erläuterung zu Tab. 25: Ein zweiter verdächtiger Lungenherd kann ein Zweittumor,
+      eine Fernmetastase oder gutartig sein; das weitere Vorgehen sollte die Tumorkonferenz entscheiden'
+    accessed: '2026-12-26'
+    locator: S. 159
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Hintergrund: Ist bei bekannter Krebserkrankung eine Nebenniere vergrößert,
+      steckt in 50 bis 75 % der Fälle ein bösartiger Befund dahinter; die histologische Sicherung sollte
+      angestrebt werden'
+    accessed: '2026-12-26'
+    locator: S. 401–402
+  - source: obds-2021
+    section: 'Feld 11.1: Orte von Fernmetastasen mit Kürzeln, zum Beispiel HEP für Leber oder ADR für
+      Nebennieren'
+    accessed: '2026-12-26'
+    locator: S. 17
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Fernmetastase
+  - Biopsie
+  - Histologie
+  - Zytologie
+  - Staging
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat metastasisPathologicalConfirmation),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name metastasisPathologicalConfirmation
+    - date: '2026-12-26'
+      change: Gilt jetzt für jeden metastasenverdächtigen Befund bei NSCLC und SCLC (Empf. 6.13), nicht
+        nur für die einzelne Metastase wie in Frage D6 empfohlen; Mediastinalbefall herausgenommen, deutsche
+        Quellen statt ESMO, Ort nach der Liste der Krebsregister, genauere Codes
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Empf. 6.13 verlangt eine histologische Sicherung. Onkopedia SCLC (Druckfassung S. 11) und die
+    Regeln zur M-Kategorie (S3-Leitlinie S. 151) lassen auch die Zytologie zu. Genügt die Zytologie, um
+    eine Metastase beim NSCLC zu sichern?
+- id: I2
+  type: clinical
+  status: open
+  text: Für einen unklaren Befund und für eine nicht verwertbare Probe nennen die Quellen bei Fernmetastasen
+    keinen Wert. Soll es sie geben, zum Beispiel „Befund unklar“ wie in regionalLymphNodePathologyFinding
+    oder SNOMED CT 112631006 „Specimen unsatisfactory for diagnosis“?
+- id: I3
+  type: modelling
+  status: open
+  text: Ein zweiter verdächtiger Lungenherd steht nach dieser Abgrenzung nur in lungLesionPathologyFinding,
+    auch wenn er am Ende als Fernmetastase gilt (M1a bei einem Herd der Gegenseite, S3-Leitlinie S. 159).
+    Ist das so gewünscht?
+- id: I4
+  type: modelling
+  status: open
+  text: Eine Thorakoskopie bei ungeklärtem Pleuraerguss (Empf. 6.26) liefert Gewebe der Pleura, auch wenn
+    die Bildgebung dort keine Metastase zeigt. Soll dieser Befund hier mit dem Ort Pleura stehen?
+- id: I5
+  type: source
+  status: open
+  text: Den Grund für einen Verzicht verlangt keine Quelle ausdrücklich; Empf. 17.2 der S3-Leitlinie fordert
+    nur, abweichende Therapieentscheidungen im Protokoll des Tumorboards zu begründen. Reicht Freitext,
+    oder passt ein Wert wie SNOMED CT 52691008 (No microscopic confirmation - clinically metastatic tumor
+    (cancer))?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.tissueSamplingProcedure.v0.1
+- relation: isPartOf
+  target: mihub.lung.diagnostics.structuredPathologyReport.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.distantMetastasisSite.v0.1

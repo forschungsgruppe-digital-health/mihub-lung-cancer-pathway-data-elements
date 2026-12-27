@@ -1,0 +1,236 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.immunotherapySafetyAssessment.v0.1
+uuid: 327e38d8-ccba-409a-a25d-75d1a9b3fc28
+schema_version: '2.1'
+name: immunotherapySafetyAssessment
+label_de: Untersuchung vor und während einer Immuncheckpoint-Therapie
+definition_de: Tag und Umfang der Untersuchungen vor Beginn einer Therapie mit Immuncheckpoint-Inhibitoren,
+  vor den einzelnen Gaben und bei Verdacht auf eine immunvermittelte Nebenwirkung. Dazu gehören Anamnese,
+  körperliche Untersuchung, Labor und je nach Zeitpunkt Elektrokardiogramm (EKG) und weitere Untersuchungen.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: '395170001 „Medication monitoring“ ist eine Näherung: Der Code meint die Überwachung einer Arzneimitteltherapie
+    allgemein. Ein Code für die Überwachung einer Immuntherapie wurde nicht gefunden. 1177155004 (Assessment
+    of side effects of medication) trifft nur die Suche nach Nebenwirkungen, nicht die Untersuchung vor
+    Beginn. Teilangaben: Anlass (vor Beginn, vor einer Gabe, bei Verdacht), Anamnese, körperliche Untersuchung,
+    Labor, EKG, weitere Untersuchungen (Lungenfunktion, Echokardiografie) und engmaschige Überwachung
+    (ja oder nein).'
+  codings:
+  - system: snomed-ct
+    code: '395170001'
+    display: Medication monitoring
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.performedDateTime; Procedure.code; Procedure.reasonCode; Procedure.report
+  notes: MII KDS Basismodule 2027.0.0, Profil Prozedur. code und performed sind Pflicht; vorgesehen sind
+    OPS- und SNOMED-CT-Codes. reasonCode nennt den Anlass, report verweist auf Befunde wie das EKG. Der
+    onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür.
+instruction_de: 'Vor der ersten Gabe einen Eintrag mit dem Umfang der Ausgangsuntersuchung anlegen (S3-Leitlinie
+  Supportive Therapie, Tab. 98): Vorerkrankungen, Medikamente und Beschwerden je Organsystem, Allgemeinzustand,
+  Gewicht und Body-Mass-Index (BMI), Vitalwerte mit Sauerstoffsättigung, Labor und EKG. Bei Atembeschwerden,
+  Vorerkrankung oder niedriger Sauerstoffsättigung gegebenenfalls Lungenfunktion und Echokardiografie.
+  Danach vor jeder Gabe einen Eintrag (Tab. 99): neue Beschwerden, körperliche Untersuchung, Allgemeinzustand,
+  Vitalwerte und Labor; die Schilddrüsenwerte TSH und fT4 vor jeder zweiten Gabe. Bei Verdacht auf eine
+  immunvermittelte Nebenwirkung einen Eintrag nach Tab. 100 anlegen. Bei Kombinationen den Umfang an die
+  erwarteten Nebenwirkungen anpassen (Empf. 13.10). Beim nicht-kleinzelligen Lungenkarzinom (NSCLC) im
+  Stadium IV mit Autoimmunerkrankung, kontrollierter Hepatitis B oder C oder kontrollierter HIV-Infektion
+  engmaschig überwachen (S3-Leitlinie Lungenkarzinom, Empf. 8.87 und 8.103), bei HIV auch die CD4- und
+  CD8-Zellen (S. 326). Beim kleinzelligen Lungenkarzinom (SCLC) unter Atezolizumab gezielt darauf achten,
+  ob paraneoplastische Beschwerden zunehmen (Onkopedia SCLC). Verbindlichkeit: Leitlinie (Maßnahme; Supportive
+  Therapie, Empf. 13.1 und 13.3, Empfehlungsgrad B). Eine Pflicht zur Dokumentation nennen die gelesenen
+  Quellen nicht.'
+constraints_de: Nur, dass und in welchem Umfang untersucht wurde. Laborwerte stehen in laboratoryPanelTreatment,
+  Kontrollen unter der Therapie im Stadium IV in laboratoryPanelSurveillance, Werte der ersten Abklärung
+  in baselineLaboratoryPanel, der Allgemeinzustand unter der Therapie in ecogPerformanceStatusSurveillance
+  und davor in ecogPerformanceStatusDiagnostics, die Verlaufskontrolle im Stadium IV in surveillanceVisit.
+  Eine gefundene Nebenwirkung steht in adverseEventCtcaeTreatment, bei Folgelinien in immuneRelatedAdverseEvent.
+  Ob die Therapie möglich ist, steht in checkpointInhibitorEligibility. Die Risikostufe für Herz und Gefäße
+  steht in cardiovascularBaselineRisk; dass wegen der Immuntherapie ein EKG geschrieben oder Troponin
+  bestimmt wurde, steht hier. Die Aufklärung über Zeichen immunvermittelter Nebenwirkungen (Empf. 13.2)
+  steht in patientEducationAndCounselling.
+care_process:
+  trigger: Eine Therapie mit einem Immuncheckpoint-Inhibitor soll beginnen, die nächste Gabe steht an,
+    oder es besteht der Verdacht auf eine immunvermittelte Nebenwirkung.
+  frequency:
+    patterns:
+    - per-cycle
+    - once-per-line
+    - per-encounter-if-indicated
+    notes: Einmal vor Beginn, dann vor jeder Gabe, zusätzlich bei Verdacht. Solche Nebenwirkungen können
+      auch nach dem Ende der Therapie auftreten.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - nurse
+  role_notes: Wer untersucht, sagt die Leitlinie nicht. Die alleinige Systemtherapie führen Fachärzt:innen
+    für Hämatologie und Onkologie oder für Pneumologie durch (DKG-Erhebungsbogen Lunge, Kap. 6.2.1.a und
+    6.2.1.b), die onkologische Pflege erfasst Nebenwirkungen mit (Kap. 1.8.2). Bei erhöhtem Troponin und
+    neuen EKG-Veränderungen sollte sofort die Kardiologie dazukommen (Supportive Therapie, Empf. 13.46).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Monitoring
+    label: Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Immun
+    label: Immuntherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Gateway_Monit_S
+    label: Monitoring in Behandlungsplan vorgesehen?
+evidence:
+  guideline_references:
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.1.1, Empf. 13.1 mit Tab. 98: Vor Beginn sollten Vorgeschichte, Untersuchung, Labor
+      und EKG erhoben werden, bei Bedarf auch Lungenfunktion und Echokardiografie (starker Konsens, neu
+      2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '5'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 627 und 628
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.1.2, Empf. 13.3 mit Tab. 99: Vor jeder Gabe sollten Befragung, Untersuchung und
+      Labor erfolgen, vor jeder zweiten Gabe auch TSH und fT4 (starker Konsens, neu 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '5'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 629 und 630
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.1.3.4, Empf. 13.10: Bei Kombinationstherapien sollte die Überwachung an die erwarteten
+      Nebenwirkungen angepasst werden (starker Konsens, neu 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 635
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.2.1, Empf. 13.11 mit Tab. 100: Bei Verdacht sollten festgelegte Untersuchungen
+      folgen, je nach betroffenem Organ ergänzt (starker Konsens, neu 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 636 und 637
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.10.2, Empf. 13.46: Bei erhöhtem Troponin und neuen EKG-Veränderungen sollte sofort
+      eine kardiologische Abklärung folgen (starker Konsens, neu 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 730
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.2.1 und 8.6.3.1, Empf. 8.87 und 8.103: Beim NSCLC im Stadium IV mit Autoimmunerkrankung,
+      kontrollierter Hepatitis B oder C oder HIV-Infektion ist eine engmaschige Überwachung besonders
+      nötig (8.87 starker Konsens, modifiziert 2026; 8.103 Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 294 und 314
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.3.1 (Hintergrundtext): Bei einer HIV-Infektion wird empfohlen, CD4- und CD8-Zellen
+      unter Checkpoint-Inhibitoren engmaschig zu kontrollieren'
+    accessed: '2026-12-26'
+    locator: S. 326
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 8.3.1.2: Unter Atezolizumab können sich paraneoplastische Beschwerden verschlimmern;
+      darauf ist gezielt zu achten'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 35
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Immuntherapie
+  - Immuncheckpoint-Inhibitor
+  - Überwachung
+  - EKG
+  - Labor
+  - immunvermittelte Nebenwirkung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: Vorerkrankungen wie eine HIV-Infektion oder Hepatitis sind besonders schutzbedürftig. Welche Angaben
+    dazu gehören in diesen Eintrag, und wer darf sie sehen? Zugriffskonzept vor der produktiven Nutzung
+    nötig.
+- id: I2
+  type: modelling
+  status: open
+  text: Im Stadium IV stehen die Laborkontrollen unter der Therapie in laboratoryPanelSurveillance. Dort
+    fehlen Blutglukose, CRP, CK, Troponin, TSH, fT4 und Cortisol sowie bei HIV die CD4- und CD8-Zellen;
+    ein offener Punkt dort nennt bisher nur die Werte aus Tab. 99. Sollen sie ergänzt werden?
+- id: I3
+  type: clinical
+  status: open
+  text: Tab. 99 nennt im Verlauf kein EKG. Das Kapitel zu Herzkontrollen verweist für Checkpoint-Inhibitoren
+    nur auf Kap. 13.10 (S. 794); auch dort steht kein Abstand. Empfohlen ist ein EKG vor Beginn (Tab.
+    98), bei neuen Herzbeschwerden (Empf. 14.17, S. 777) und bei Verdacht auf eine Herzmuskelentzündung
+    (S. 727). Soll es unter der Therapie regelmäßig wiederholt werden, und wie oft?
+- id: I4
+  type: clinical
+  status: open
+  text: Empf. 8.87 und 8.103 verlangen eine engmaschige Überwachung, nennen aber keinen Abstand. Was gilt
+    als engmaschig?
+- id: I5
+  type: clinical
+  status: open
+  text: Immunvermittelte Nebenwirkungen können auch nach dem Ende der Therapie auftreten. Die Leitlinie
+    rät zu anhaltender Aufmerksamkeit, nennt aber keine Dauer (S. 630). Wie lange nach der letzten Gabe
+    soll weiter untersucht werden?
+- id: I6
+  type: source
+  status: open
+  text: Die Empfehlungen verlangen die Untersuchungen, aber nicht, dass sie dokumentiert werden. Reicht
+    das für die Aufnahme?
+- id: I7
+  type: modelling
+  status: open
+  text: Der Schritt „Monitoring“ im Pfadmodell nennt Empf. 8.102, die nur die Dauer der Therapie betrifft.
+    Die engmaschige Überwachung steht in Empf. 8.103. Soll das Modell berichtigt werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

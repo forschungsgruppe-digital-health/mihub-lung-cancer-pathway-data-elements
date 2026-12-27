@@ -1,13 +1,14 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
 id: mihub.lung.followup.prophylacticCranialIrradiationStatus.v0.1
 uuid: fc877f9f-2c14-51b2-ab7d-4bf9c47e34f2
 schema_version: '2.0'
 name: prophylacticCranialIrradiationStatus
 label_de: Prophylaktische Schädelbestrahlung (PCI) — Status
 definition_de: Dokumentiert, ob nach Abschluss der Erstlinientherapie beim SCLC eine prophylaktische Schädelbestrahlung
-  durchgeführt oder nicht durchgeführt wurde (zugunsten einer MRT-Überwachung bzw. ohne Überwachung).
-  Eine Ablehnung durch die Patient:in ist kein eigener Status, sondern der Grund der Nicht-Durchführung
-  (Procedure.statusReason). Steuerbedingung für das Schädel-MRT bei LD ohne PCI (Onkopedia SCLC Tab. 9)
-  und die MRT-Überwachung bei ED (Watch-and-Wait).
+  durchgeführt wurde, nicht durchgeführt wurde (zugunsten einer MRT-Überwachung bzw. ohne Überwachung)
+  oder nicht angezeigt war. Eine Ablehnung durch die Patient:in ist kein eigener Status, sondern der Grund
+  der Nicht-Durchführung (Procedure.statusReason). Steuerbedingung für das Schädel-MRT bei LD ohne PCI
+  (Onkopedia SCLC Tab. 9) und die MRT-Überwachung bei ED (Watch-and-Wait).
 phase: followup
 tumor_entity:
 - SCLC
@@ -34,6 +35,10 @@ value_set:
   - system: local-no-standard-binding
     code: not-performed-no-surveillance
     display: PCI nicht durchgeführt — keine strukturierte MRT-Überwachung
+    role: value
+  - system: local-no-standard-binding
+    code: not-indicated
+    display: PCI nicht angezeigt
     role: value
 standard_mappings:
 - standard: obds
@@ -65,7 +70,12 @@ standard_mappings:
     Abbildung der lokalen Statuscodes siehe offener Punkt.
 instruction_de: Lehnt die Patient:in die PCI ab, den Status nach der tatsächlichen Überwachung wählen
   (not-performed-mri-surveillance oder not-performed-no-surveillance) und die Ablehnung als Grund angeben
-  (Procedure.statusReason).
+  (Procedure.statusReason). Den Wert „PCI nicht angezeigt“ wählen, wenn die Voraussetzung fehlt, zum Beispiel
+  Remission oder Ansprechen (Empf. 9.17 und 9.26), oder wenn die Leitlinie wegen schlechtem Allgemeinzustand
+  oder kognitiver Einschränkungen abrät (Empf. 9.37). Der Wert gilt dann auch, wenn das Gehirn per MRT
+  überwacht wird.
+constraints_de: Nur der Status. Die Bestrahlung selbst steht in radiotherapyCourse, das Ansprechen auf
+  die Radiochemotherapie in responseAfterChemoradiotherapy.
 care_process:
   trigger: 'PCI-Entscheidung nach der Erstlinientherapie: nach kurativer Resektion und adjuvanter Chemotherapie
     (VLD: S3 Empf. 9.7; operierte LD: Onkopedia SCLC Kap. 8.1); nach Abschluss der (simultanen) Chemo-Strahlentherapie
@@ -226,7 +236,12 @@ provenance:
     - date: '2026-12-25'
       change: 2 Schritte der Pfadmodelle (mihub-lung-cancer-pathway v0.7.0-rc.3) zugeordnet; Zuordnung
         als „wahrscheinlich“ eingeschätzt.
-    reference: docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: Abgrenzung zu radiotherapyCourse ergänzt; Verweis im offenen Punkt I1 angepasst.
+    - date: '2026-12-27'
+      change: Wert „PCI nicht angezeigt“ in Werteliste, Definition und Anleitung ergänzt; offenen Punkt
+        I1 entschieden, I2 um den neuen Wert ergänzt.
+    reference: docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -256,7 +271,7 @@ provenance:
 issues:
 - id: I1
   type: terminology
-  status: open
+  status: decided
   text: 'Wertebereich/Kardinalität: Bei cardinality 1..1 fehlt ein Status „PCI nicht indiziert“. Er betrifft
     (a) fehlende Remission bzw. fehlendes Ansprechen oder Progress nach der Erstlinientherapie (S3-LL
     Lungenkarzinom 5.1, Empf. 9.11, 9.17 und 9.26 setzen Remission bzw. Ansprechen voraus) und (b) ältere
@@ -267,21 +282,23 @@ issues:
     (SCLC nach kurativer Resektion oder mit Remission/Ansprechen nach Erstlinientherapie) festlegen und
     mit care_process.trigger abstimmen. Den Nenner von QI 15 (S3 Kap. 18, Tab. 45: LD mit Remission nach
     Chemo-Strahlentherapie) über das Ansprechen nach Chemo-Strahlentherapie ableiten, nicht über diesen
-    Status; recistResponse deckt diesen Anlass nicht ab (Entwurf responseAfterChemoradiotherapy, Phase
-    treatment, noch nicht freigegeben; dependsOn erst nach dessen Freigabe ergänzen). Der Bezug zu recistResponse
-    bleibt für das ED-SCLC.'
+    Status; recistResponse deckt diesen Anlass nicht ab (dafür gibt es responseAfterChemoradiotherapy
+    in der Phase treatment). Der Bezug zu recistResponse bleibt für das ED-SCLC.'
+  resolved: '2026-12-27'
+  resolution: Lokaler Wert not-indicated ergänzt; die Kardinalität bleibt 1..1. Das Ansprechen auf die
+    Radiochemotherapie steht in responseAfterChemoradiotherapy (Phase treatment).
 - id: I2
   type: mapping
   status: open
   text: 'Lokale Statuscodes von prophylacticCranialIrradiationStatus auf MII und oBDS abbilden. MII mii-pr-onko-strahlentherapie:
-    performed → Procedure.status completed; not-performed-mri-surveillance und not-performed-no-surveillance
-    → status not-done mit statusReason (z. B. Ablehnung durch die Patient:in; example-gebunden, lokale
-    Gründe möglich). Das Profil verlangt aber auch bei not-done performed[x] (Period) 1..1 und eine Intention
-    (K, P, S, X, O). oBDS: Meldbar ist nur die durchgeführte PCI (14.3 Zielgebiet 1.1, 14.1 Intention
-    K oder P); eine Ablehnung nur über 19.2 bei vorliegender Therapieempfehlung; für die MRT-Überwachung
-    käme allenfalls 19.1 Therapieempfehlung AS (Active Surveillance) in Frage. Zu entscheiden: Nicht-Durchführung,
-    Ablehnung und MRT-Überwachung als Procedure not-done oder als eigene Observation führen und die Intention
-    der PCI (K oder P) festlegen.'
+    performed → Procedure.status completed; not-performed-mri-surveillance, not-performed-no-surveillance
+    und not-indicated → status not-done mit statusReason (z. B. Ablehnung durch die Patient:in; example-gebunden,
+    lokale Gründe möglich). Das Profil verlangt aber auch bei not-done performed[x] (Period) 1..1 und
+    eine Intention (K, P, S, X, O). oBDS: Meldbar ist nur die durchgeführte PCI (14.3 Zielgebiet 1.1,
+    14.1 Intention K oder P); eine Ablehnung nur über 19.2 bei vorliegender Therapieempfehlung; für die
+    MRT-Überwachung käme allenfalls 19.1 Therapieempfehlung AS (Active Surveillance) in Frage. Zu entscheiden:
+    Nicht-Durchführung, Ablehnung und MRT-Überwachung als Procedure not-done oder als eigene Observation
+    führen und die Intention der PCI (K oder P) festlegen.'
 - id: I3
   type: source
   status: open

@@ -117,8 +117,11 @@ git checkout -b feat/<phase>/<elementName>
 cp schemas/TEMPLATE.element.yaml elements/<phase>/<elementName>.yaml
 ```
 
-`<phase>` ist der Ordner `screening`, `initial-entry`, `follow-up`, `surveillance`, `palliative`, `primary-care` (oder eine neue Phase, siehe §D).
+`<phase>` ist der Ordner `screening`, `initial-entry`, `diagnostics`, `treatment`, `follow-up`, `surveillance`, `palliative`, `primary-care` (oder eine neue Phase, siehe §D).
 `<elementName>` ist der camelCase-Name aus dem Schema-Pattern, z. B. `dysphagiaIntensity`.
+
+Die **erste Zeile** der Vorlage nennt Status und KI-Nutzung; sie bleibt stehen. Fehlt sie oder ändert sich der Status, setzt
+`python scripts/_marking.py` sie neu. `validate.py` meldet eine fehlende oder veraltete Zeile als Fehler.
 
 ### Schritt B4 — Felder befüllen
 
@@ -131,7 +134,7 @@ Pflichtfelder (Schema `required`, im CSV mit `*` markiert):
 | `name` | technischer camelCase-Name (identisch mit Dateiname ohne `.yaml`) |
 | `label_de` | klinisch verständliche deutsche Bezeichnung |
 | `definition_de` | semantische Definition (1–3 Sätze) |
-| `phase` | `screening`, `initialentry`, `followup`, `surveillance`, `palliative` oder `primarycare`; angelegt, noch ohne Elemente: `diagnostics`, `treatment` |
+| `phase` | `screening`, `initialentry`, `diagnostics`, `treatment`, `followup`, `surveillance`, `palliative` oder `primarycare` |
 | `category` (optional) | klinische Kategorie aus dem Schema-Enum (z. B. `befund`, `bildgebung`, `assessment`; siehe `GLOSSARY.md` §20) |
 | `datatype` | aus dem Schema-Enum (z. B. `integer`, `CodeableConcept`, `Quantity`) |
 | `cardinality` | `0..1`, `1..1`, `0..*`, `1..*` |
@@ -259,7 +262,7 @@ stehen in `provenance.verification[]` (`run` = id aus [`registry/verification-ru
 
 ## D · Neue Versorgungsphase aufnehmen
 
-Wenn z. B. eine Phase „Rehabilitation" oder „Diagnostik" ergänzt werden soll, sind **zehn Stellen** zu ändern (Beispiel: PR „Phase `primarycare`", 2026-10):
+Wenn z. B. eine Phase „Rehabilitation" oder „Sektorenübergang" ergänzt werden soll, sind **zehn Stellen** zu ändern (Beispiel: PR „Phase `primarycare`", 2026-10):
 
 1. `schemas/data-element.schema.json` — Enum `phase` ergänzen, ID-Pattern erweitern (ggf. `tumor_entity`).
 2. `elements/<neue-phase>/` Ordner anlegen (bei zusammengesetzten Namen Ordner mit Bindestrich, Enum-Wert ohne: `primary-care` ↔ `primarycare`).

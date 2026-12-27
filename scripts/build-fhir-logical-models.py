@@ -58,6 +58,7 @@ from pathlib import Path
 import yaml
 
 from _codesystems import SYSTEM_URL as _SYSTEM_URL
+from _marking import AI_USAGE_VALUE, catalog_note, header_line
 import importlib.util as _ilu
 
 _spec = _ilu.spec_from_file_location("_catalog", Path(__file__).with_name("build-catalog.py"))
@@ -91,6 +92,8 @@ Patientenpfads (Lungenkarzinom). Strukturiert gemäß ISO 13972:2022 §6+§7 (CI
 und ISO 13606-2 §6.2 (Archetyp-Governance), kompatibel mit HL7 HSRA und nationalen
 wie internationalen Implementation Guides (oBDS, MII KDS, KBV MIO, gematik ePA,
 mCODE, OMOP CDM u. a.).
+Das Modell und seine Inhalte sind mit KI-Unterstützung entstanden (AI_USAGE.md), nicht klinisch validiert und nicht
+für die Versorgung bestimmt (DISCLAIMER.md); den Reifegrad je Datenelement nennt metadata.publicationStatus.
 """
 Parent: Base
 Characteristics: #can-be-target
@@ -107,7 +110,7 @@ Characteristics: #can-be-target
 // --- Versorgungs-Kontext --------------------------------------------
 * phase 1..1 code "Versorgungsphase"
 * phase from PhasesVS (required)
-* tumorEntity 1..* code "Tumorentität"
+* tumorEntity 0..* code "Tumorentität"
 * tumorEntity from TumorEntityVS (extensible)
 * category 0..1 code "Klinische Kategorie (optional; Sortier-/Review-Hilfe)"
 * category from CategoryVS (extensible)
@@ -493,6 +496,7 @@ def render_instance(doc: dict) -> str:
     label = doc.get("label_de", "")
     definition = doc.get("definition_de", "")
 
+    out.append("//" + header_line(md.get("publication_status", "AuthorDraft"))[1:])
     out.append(f"// Auto-generated from {yaml_id}")
     phase_dir = {"followup": "follow-up", "primarycare": "primary-care", "screening": "screening", "initialentry": "initial-entry"}.get(doc["phase"], doc["phase"])
     out.append(f"// Source: elements/{phase_dir}/{name}.yaml")
@@ -667,6 +671,8 @@ Dieser Ordner ist **autogeneriert** durch `scripts/build-fhir-logical-models.py`
 
 Single Source of Truth bleibt `elements/<phase>/*.yaml`.
 
+{MARKING_NOTE}
+
 **Was das ist:** ein Meta-Modell der Katalogeinträge. Je Datenelement gibt es eine Instanz von
 `BaseDataElement`. Es ist kein klinisches Datenmodell und es sind keine FHIR-Profile; für eine
 FHIR-Fassade oder ein Erfassungsformular braucht es weitere Schritte. **Nicht abgebildet** sind
@@ -709,6 +715,7 @@ einen IG ein Projekt mit `sushi init` anlegen und den HL7 IG Publisher verwenden
 '''
 
 SUSHI_CONFIG = '''# Autogeneriert durch scripts/build-fhir-logical-models.py — minimale SUSHI-Konfiguration.
+# Inhalte {AI_USAGE}, Reifegrad je Element in metadata.publicationStatus; siehe AI_USAGE.md und DISCLAIMER.md.
 # Titel des Modells: {TITLE}
 canonical: {NAMESPACE_BASE}
 status: draft
@@ -804,9 +811,8 @@ def main() -> int:
 
     (schema_dir / "base-data-element.fsh").write_text(logical_fsh, encoding="utf-8")
     (schema_dir / "codesystems-valuesets.fsh").write_text(valuesets_fsh, encoding="utf-8")
-    (out_root / "README.md").write_text(README_TEXT, encoding="utf-8")
     (out_root / "sushi-config.yaml").write_text(
-        SUSHI_CONFIG.replace("{NAMESPACE_BASE}", namespace_base)
+        SUSHI_CONFIG.replace("{NAMESPACE_BASE}", namespace_base).replace("{AI_USAGE}", AI_USAGE_VALUE)
         .replace("{TITLE}", args.title.replace('"', "'"))
         .replace("{VERSION}", catalog_version()),
         encoding="utf-8",
@@ -815,14 +821,18 @@ def main() -> int:
     # 2. Instances aus YAMLs
     files = sorted(ELEMS.glob("*/*.yaml"))
     altered: list[str] = []
+    statuses: list[str] = []
     for fp in files:
         with fp.open(encoding="utf-8") as f:
             doc = yaml.safe_load(f)
+        statuses.append(_catalog.status_of(doc))
         phase_dir = instances_dir / fp.parent.name
         phase_dir.mkdir(parents=True, exist_ok=True)
         fsh = render_instance(doc)
         (phase_dir / (fp.stem + ".fsh")).write_text(fsh, encoding="utf-8")
         altered.extend(f"{fp.stem}: {code}" for code in check_codes_preserved(doc, fsh))
+
+    (out_root / "README.md").write_text(README_TEXT.replace("{MARKING_NOTE}", catalog_note(statuses)), encoding="utf-8")
 
     if altered:
         print("FEHLER: Codes/Einheiten stehen nicht unverändert in der FSH-Ausgabe: " + "; ".join(altered),

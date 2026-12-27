@@ -1,0 +1,194 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.lymphNodeDissectionExtent.v0.1
+uuid: 449c18dd-a190-4220-b550-1ea18d399d99
+schema_version: '2.1'
+name: lymphNodeDissectionExtent
+label_de: Art und Umfang der Lymphknotenentfernung bei der Lungenresektion
+definition_de: 'Art der Lymphknotenentfernung bei einer Lungenresektion: systematische Dissektion, systematisches
+  Sampling, punktuelles Sampling oder keine Entfernung. Dazu gehören die entfernten Lymphknotenstationen.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Die Codes sind Näherungen. 178284008 passt zur systematischen Dissektion, nennt aber nur das
+    Mediastinum. 178297005 passt zum Sampling im Mediastinum und trennt systematisches und punktuelles
+    Sampling nicht; die Art deshalb zusätzlich als Text angeben. 385660001 heißt: keine Entfernung. Ein
+    Code für das Element selbst wurde nicht gefunden. Operationen- und Prozedurenschlüssel (OPS), Version
+    2026: 5-322 und 5-323 nennen die Lymphknotenentfernung an der sechsten Stelle (keine, einzelne, radikal),
+    5-324 und 5-327 an der fünften Stelle (mit oder ohne radikale Entfernung). 5-325 und 5-328 nennen
+    sie nicht; dafür gibt es Zusatzcodes wie 5-407.1 (mediastinal) und 5-407.5 (peribronchial). Teilangabe
+    Stationen mit Nummer und Seite nach der Karte der IASLC (International Association for the Study of
+    Lung Cancer; S3-Leitlinie Tab. 24, S. 155 bis 157); die SNOMED-Codes der Stationen stehen in regionalLymphNodeImagingFinding.'
+  codings:
+  - system: snomed-ct
+    code: '178284008'
+    display: Block dissection of mediastinal lymph nodes
+    role: value
+  - system: snomed-ct
+    code: '178297005'
+    display: Mediastinal lymph nodes sampling
+    role: value
+  - system: snomed-ct
+    code: '385660001'
+    display: Not done
+    role: value
+  - system: ops
+    code: 5-407.1
+    display: 'Radikale (systematische) Lymphadenektomie im Rahmen einer anderen Operation: Mediastinal'
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.code.coding:ops; Procedure.code.coding:sct; Procedure.partOf
+  notes: MII KDS Onkologie 2026.0.3. Die Lymphknotenentfernung als eigene Procedure mit Verweis auf die
+    Resektion (partOf). Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld für Art und Stationen,
+    nur für die Zahl der Lymphknoten.
+instruction_de: 'Nach jeder Lungenresektion die Art der Entfernung und die entfernten Stationen eintragen,
+  getrennt nach N1 (Lunge und Hilus) und N2 (Mediastinum). Systematische Dissektion heißt: In festgelegten
+  Bereichen werden alle Lymphknoten entfernt. Systematisches Sampling heißt: aus festgelegten Stationen
+  einzelne Lymphknoten. Punktuelles Sampling heißt: nur einzelne auffällige Lymphknoten. Bei kurativer
+  Resektion soll die Dissektion systematisch sein und Station 7 (subkarinal) einschließen. Verbindlichkeit:
+  Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Lunge 5.2.2, nur zertifizierte Zentren:
+  bei C34 Teil der anatomischen Resektion); Qualitätsindikator 6 der S3-Leitlinie; Leitlinie (Empf. 8.16
+  und 8.38, soll).'
+constraints_de: Die Zahlen der Lymphknoten stehen in examinedLymphNodeCount und involvedLymphNodeCount,
+  die N-Kategorie in pathologicalTnmClassification. Entnahmen aus Lymphknoten vor der Behandlung, zum
+  Beispiel mit endobronchialem Ultraschall (EBUS) oder Mediastinoskopie, stehen in tissueSamplingProcedure
+  und regionalLymphNodePathologyFinding.
+care_process:
+  trigger: Eine Lungenresektion wurde durchgeführt.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Operation ein Eintrag.
+  responsible_roles:
+  - thoracic-surgeon
+  - tumor-documentalist
+  role_notes: Die Pathologie bezeichnet die mediastinalen Stationen nach den klinischen Angaben der einsendenden
+    Stelle (S3-Leitlinie, Tab. 47, S. 515 und 516).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_1tnk1np
+    label: Resektion durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2 (NSCLC im Stadium II/III), Empf. 8.38: Bei kurativer Resektion soll die Lymphknotendissektion
+      systematisch nach den Kriterien der European Society of Thoracic Surgeons (ESTS) erfolgen (starker
+      Konsens, neu 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 249
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Hintergrund zu Empf. 8.38: Nach ESTS mindestens drei hiläre und interlobäre
+      und drei mediastinale Lymphknoten aus drei Stationen, immer mit Station 7'
+    accessed: '2026-12-26'
+    locator: S. 249
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2 (NSCLC im Stadium I), Empf. 8.16: Bei kurativer Resektion soll eine systematische
+      Lymphknotendissektion erfolgen, um das Stadium genau zu bestimmen (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 216
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 5.2.2: Bei C34 gehört zur anatomischen Resektion eine systematische Lymphadenektomie
+      mit mindestens drei N1- und drei N2-Stationen, subkarinal immer'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, Qualitätsindikator 6: Der Nenner (NSCLC im Stadium II, IIIA1 oder IIIA2)
+      verlangt eine R0-Resektion und eine Lymphknotendissektion (geprüft 2022)'
+    accessed: '2026-12-26'
+    locator: S. 506
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.2.1.2: Unterschieden werden systematische Dissektion, systematisches Sampling und
+      punktuelles Sampling; Standard ist die systematische Dissektion'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 52
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.1.1: Auch beim SCLC sollte die primäre Operation eine systematische Lymphadenektomie
+      einschließen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 17
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrund: Beim lokal fortgeschrittenen NSCLC gilt eine Resektion nur als
+      R0, wenn unter anderem mindestens drei mediastinale und eine hiläre Station entfernt wurden'
+    accessed: '2026-12-26'
+    locator: S. 237
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Lymphknotendissektion
+  - Lymphadenektomie
+  - Sampling
+  - Lymphknotenstation
+  - IASLC
+  - ESTS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat lymphNodeDissectionExtent), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Art der Entfernung mit vier Werten nach Onkopedia, Stationen getrennt nach N1 und N2; Fundstellen
+        nach Leitlinie 5.1, DKG-Bogen K1 und Onkopedia neu gelesen, Qualitätsindikator 6 ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Die Mindestkriterien unterscheiden sich: European Society of Thoracic Surgeons (ESTS) drei N1-
+    und drei N2-Lymphknoten (S. 249), Union for International Cancer Control (UICC) für pN0 sechs Lymphknoten
+    oder Stationen (S. 154). Auch die Kriterien der International Association for the Study of Lung Cancer
+    (IASLC) werden verschieden wiedergegeben: in der S3-Leitlinie drei mediastinale und eine hiläre Station
+    (S. 237, für R0 im Stadium II/III), im Erhebungsbogen der DKG je drei N1- und N2-Stationen (5.2.2).
+    Welche gelten für den Wert „systematische Dissektion“?'
+- id: I2
+  type: terminology
+  status: open
+  text: SNOMED CT und OPS trennen systematisches und punktuelles Sampling nicht. Genügt die Angabe als
+    Text, oder braucht der Katalog eigene Codes?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1

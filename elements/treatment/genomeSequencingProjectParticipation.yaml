@@ -1,0 +1,199 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.genomeSequencingProjectParticipation.v0.1
+uuid: 434be737-a953-4b48-b6d7-86a28e330691
+schema_version: '2.1'
+name: genomeSequencingProjectParticipation
+label_de: Teilnahme am Modellvorhaben Genomsequenzierung
+definition_de: Angabe, ob die Patient:in am Modellvorhaben Genomsequenzierung nach § 64e des Fünften Buches
+  Sozialgesetzbuch (SGB V) teilnimmt. Dazu gehören Datum, Version und Umfang der Teilnahmeerklärung und
+  eine spätere Kündigung.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: administrativ
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Für die Teilnahme an diesem Modellvorhaben und ihre Kündigung wurde kein Standardcode gefunden
+    (Suche an drei Servern, 2026-12-26). SNOMED CT kennt nur Codes für die Teilnahme an Forschungsstudien;
+    sie passen nicht. Die beiden Werte sind lokale Platzhalter. Teilangaben: Einrichtung, die die Erklärung
+    eingeholt hat; Datum, Version und Umfang der Erklärung; Datum und Umfang der Kündigung; Entscheidung
+    und Datum der Fallkonferenz; Datum und Umfang eines Widerrufs der Forschungseinwilligung. Für die
+    unterschriebene Erklärung als Dokument passen der Code AM050199 der Klinischen Dokumentenklassen-Liste
+    (KDL) und LOINC 59284-0 „Consent Document“.'
+  codings:
+  - system: local-no-standard-binding
+    code: participation-declared
+    display: Teilnahme erklärt
+    role: value
+  - system: local-no-standard-binding
+    code: participation-terminated
+    display: Teilnahme gekündigt
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Consent
+  resource: Consent
+  path: Consent.scope; Consent.category; Consent.status; Consent.dateTime; Consent.organization; Consent.sourceReference;
+    Consent.policyRule; Consent.provision.provision
+  notes: 'FHIR R4 (4.0.1), ohne Profil. status: active = Teilnahme erklärt, inactive = gekündigt oder
+    durch eine neue Fassung ersetzt. scope und category sind Pflicht; die Liste für scope hat keinen Wert
+    für ein Modellvorhaben. provision.provision nimmt die drei Teile der Erklärung auf. organization ist
+    die Einrichtung, die die Erklärung verwaltet; sie dient hier als Näherung für die einholende Einrichtung.
+    dateTime ist der Zeitpunkt des Eintrags; Datum und Version der Erklärung stehen im verknüpften Dokument.
+    Das MII-Modul Consent (2026.0.0) gilt nur für die Einwilligung in die Forschung, das Profil mii-pr-mtb-consent-given
+    (MII KDS Molekulares Tumorboard 2026.0.1) nur für die Einwilligung zur Aufnahme in das molekulare
+    Tumorboard. Das logische Modell der MII zum Modellvorhaben (MII KDS Onkologie 2026.0.3) hat kein Feld
+    für Teilnahme oder Einwilligung. Der onkologische Basisdatensatz (oBDS 3.1.0) kennt nur die Teilnahme
+    an Studien mit Ethikvotum (Feld 24.1).'
+instruction_de: 'Einen Eintrag anlegen, wenn die Patient:in die Teilnahme erklärt hat; bei einer neuen
+  Fassung oder einer Kündigung einen weiteren. Dazu gehören Datum und Version der Erklärung und die Einrichtung,
+  die sie eingeholt hat. Die drei Teile der Erklärung einzeln festhalten: Teilnahme mit Sequenzierung;
+  Austausch unter Behandelnden über den Fall; Zuordnung der Daten zur Person und Kontakt bei einem neuen
+  Befund aus der Forschung. Bei einer Kündigung Datum und Umfang nennen, ebenso beim Widerruf der Einwilligung
+  in die Forschung. Auch Entscheidung und Datum der Fallkonferenz eintragen, die über die Aufnahme entscheidet.
+  Nur für Patient:innen, die über ein teilnehmendes Zentrum in das Modellvorhaben kommen. Verbindlichkeit:
+  Gesetz (§ 64e Abs. 10 SGB V und Genomdatenverordnung; Pflicht der Zentren für jede teilnehmende Person).'
+constraints_de: 'Die Teilnahme an einer klinischen Studie steht in clinicalTrialParticipation, die Einwilligung
+  nach dem Gendiagnostikgesetz in geneticTestingConsent, die Einwilligung zu Daten der Früherkennung in
+  screeningDataUseConsent. Die Sequenzierung selbst steht in molecularPathologyTesting. Die spätere Besprechung
+  des Ergebnisses steht in molecularTumorBoardPresentation, die Empfehlung daraus in molecularTumorBoardRecommendation.
+  Weitere Angaben, die für teilnehmende Personen zu übermitteln sind, stehen in ihren eigenen Elementen:
+  Diagnose, Diagnosedatum und Allgemeinzustand in cancerDiagnosis, cancerDiagnosisDate und ecogPerformanceStatusDiagnostics;
+  Tumorstadium und Differenzierungsgrad in clinicalTnmClassification, pathologicalTnmClassification und
+  histologicGradeDiagnostics; Angaben zur Probe in tissueSamplingDate, pathologySpecimen und tumorCellContent;
+  frühere genetische Befunde in molecularPathologyTesting und driverAlterationFinding; Behandlung und
+  Verlauf in systemicTherapyRegimenTreatment, systemicTherapyPeriod und dateOfDeath. Kennnummern und Pseudonyme
+  der Person gehören nicht hierher. Dass ein Zentrum zu einem Netzwerk wie dem Nationalen Netzwerk Genomische
+  Medizin Lungenkrebs (nNGM) gehört, ist ein Merkmal der Einrichtung.'
+care_process:
+  trigger: Das Modellvorhaben wird empfohlen, und die Patient:in erklärt die Teilnahme.
+  frequency:
+    patterns:
+    - once
+    - per-update
+    notes: Eine neue Fassung, eine Kündigung oder ein Widerruf ist ein weiterer Eintrag.
+  responsible_roles:
+  - physician
+  - tumor-board
+  - patient
+  role_notes: Die Patient:in erklärt die Teilnahme. Empfehlen kann sie, wer behandelt, oder ein teilnehmendes
+    Zentrum (§ 64e Abs. 5 SGB V). Über die Aufnahme entscheidet eine multidisziplinäre Fallkonferenz.
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_114o8ft
+    label: molekulares Tumorboard
+evidence:
+  guideline_references:
+  - source: gendv
+    section: '§ 2 Abs. 1 Nr. 3 Buchst. c mit Anlage, Abschnitt III Nr. 1 Buchst. b bis e: Übermittelt
+      werden die einholende Einrichtung sowie Datum, Version und Umfang der Teilnahmeerklärung; der Umfang
+      hat drei Teile'
+    accessed: '2026-12-26'
+  - source: gendv
+    section: '§ 2 Abs. 1 Nr. 3 Buchst. c mit Anlage, Abschnitt III Nr. 1 Buchst. f und g: Bei einer Kündigung
+      werden Datum und Umfang übermittelt'
+    accessed: '2026-12-26'
+  - source: gendv
+    section: '§ 2 Abs. 1 Nr. 3 Buchst. c mit Anlage, Abschnitt III Nr. 2: Wird die Forschungseinwilligung
+      widerrufen, werden Datum und Umfang übermittelt'
+    accessed: '2026-12-26'
+  - source: gendv
+    section: '§ 2 Abs. 1 Nr. 3 Buchst. d mit Anlage, Abschnitt IV Nr. 4: Übermittelt werden die Entscheidung
+      der Fallkonferenz über die Aufnahme und das Datum der Konferenz'
+    accessed: '2026-12-26'
+  - source: sgb-5
+    section: '§ 64e Abs. 5 S. 1: Teilnehmen kann, wer eine vereinbarte Indikation und eine Empfehlung
+      der behandelnden Stelle oder eines teilnehmenden Zentrums hat'
+    accessed: '2026-12-26'
+  - source: sgb-5
+    section: '§ 64e Abs. 6 S. 2: Wer die Daten nutzen will, um ähnliche Fälle zu finden oder zu forschen,
+      braucht vorher eine schriftliche oder elektronische Einwilligung'
+    accessed: '2026-12-26'
+  - source: sgb-5
+    section: '§ 64e Abs. 10 S. 1 Nr. 3: Für jede teilnehmende Person gehen klinische Daten und die Daten
+      der Einwilligung an einen klinischen Datenknoten'
+    accessed: '2026-12-26'
+  - source: gendv
+    section: '§ 2 Abs. 1 Nr. 2 und 3 mit Anlage, Abschnitte II und V bis VII: Übermittelt werden auch
+      Angaben zu Probe, Diagnose, Stadium, genetischen Vorbefunden, Behandlung und Nachverfolgung'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Modellvorhaben Genomsequenzierung
+  - § 64e SGB V
+  - Teilnahmeerklärung
+  - Kündigung
+  - Fallkonferenz
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Neu angelegt an Stelle des alten Entwurfs genomicNetworkEnrolment (Teilnahme am nNGM), weil
+        das Gesetz nur die Teilnahme am Modellvorhaben als Angabe zur Person kennt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: In den Modellen für Diagnostik und Behandlungsplanung nennt kein Schritt das Modellvorhaben; das
+    molekulare Tumorboard ist fachlich zugeordnet. Ist es dieselbe Runde wie die Fallkonferenz, die über
+    die Aufnahme entscheidet?
+- id: I2
+  type: modelling
+  status: open
+  text: Die Teilnahmeerklärung schließt die Einwilligung in die Sequenzierung ein. Wird geneticTestingConsent
+    dann zusätzlich ausgefüllt oder daraus übernommen?
+- id: I3
+  type: source
+  status: open
+  text: Für welche Fälle von Lungenkrebs das Modellvorhaben gilt, steht im Vertrag nach § 64e Abs. 7 SGB
+    V. Er lag nicht vor. Sind NSCLC und SCLC beide erfasst?
+- id: I4
+  type: modelling
+  status: open
+  text: Die Fallkonferenz kann die Aufnahme auch ablehnen. Soll das eingetragen werden, obwohl dann keine
+    Teilnahme erklärt ist?
+- id: I5
+  type: source
+  status: open
+  text: Die Genomdatenverordnung verlangt die Einrichtung, die die Erklärung eingeholt hat, sagt aber
+    nicht, wie sie anzugeben ist. Reicht der Name, oder soll das bundeseinheitliche Kennzeichen nach §
+    293 SGB V dazu?
+- id: I6
+  type: privacy
+  status: open
+  text: Der Eintrag zeigt, dass eine genetische Untersuchung geplant ist oder stattfand. Vor der produktiven
+    Nutzung ist ein Zugriffskonzept nötig.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.geneticTestingConsent.v0.1

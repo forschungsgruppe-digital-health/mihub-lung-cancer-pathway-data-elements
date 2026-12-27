@@ -1,0 +1,290 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.antiemeticProphylaxis.v0.1
+uuid: f484c78e-af46-4dec-a726-69372b09c9af
+schema_version: '2.1'
+name: antiemeticProphylaxis
+label_de: Antiemetische Prophylaxe
+definition_de: Medikamente, die vor einer Tumortherapie und an den Tagen danach gegeben werden, damit
+  Übelkeit und Erbrechen nicht auftreten. Erfasst wird je Zyklus die Substanzklasse oder der Wirkstoff,
+  auch wenn bewusst keine Vorbeugung gegeben wird.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: medikation
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'SNOMED CT nennt die Substanzklasse, ATC den Wirkstoff. Für die Neurokinin-1-Rezeptorantagonisten
+    (NK1) gibt es keine eigene ATC-Gruppe. Netupitant und Fosnetupitant haben keinen eigenen ATC-Code;
+    ihre festen Kombinationen mit Palonosetron stehen unter A04AA55. A04AD12 umfasst in der amtlichen
+    deutschen Fassung auch Fosaprepitant. Olanzapin wird außerhalb der Zulassung gegeben (S3-Leitlinie
+    Supportive Therapie, Empf. 5.5). Für „keine Prophylaxe“ gibt es keinen Code; in FHIR zeigt das der
+    Status not-done. Teilangaben: Zyklus und Zeitpunkt (vor der Therapie für die akute Phase oder an den
+    Tagen danach für die verzögerte Phase). Die akute Phase reicht bis 24 Stunden nach Beginn der Therapie,
+    die verzögerte folgt darauf und dauert bis zu fünf Tage (Statement 5.1, S. 117).'
+  codings:
+  - system: snomed-ct
+    code: '1373568003'
+    display: Administration of prophylactic antiemetic
+    role: concept
+  - system: snomed-ct
+    code: '108417002'
+    display: 5-HT3 receptor antagonist-containing product
+    role: value
+  - system: snomed-ct
+    code: '409206005'
+    display: Neurokinin 1 receptor antagonist-containing product
+    role: value
+  - system: snomed-ct
+    code: '7561000'
+    display: Dexamethasone-containing product
+    role: value
+  - system: snomed-ct
+    code: '108441004'
+    display: Olanzapine-containing product
+    role: value
+  - system: snomed-ct
+    code: '56549003'
+    display: Metoclopramide-containing product
+    role: value
+  - system: atc
+    code: A04AA01
+    display: ondansetron
+    role: value
+  - system: atc
+    code: A04AA02
+    display: granisetron
+    role: value
+  - system: atc
+    code: A04AA03
+    display: tropisetron
+    role: value
+  - system: atc
+    code: A04AA05
+    display: palonosetron
+    role: value
+  - system: atc
+    code: A04AA55
+    display: palonosetron, combinations
+    role: value
+  - system: atc
+    code: A04AD12
+    display: aprepitant
+    role: value
+  - system: atc
+    code: H02AB02
+    display: dexamethasone
+    role: value
+  - system: atc
+    code: N05AH03
+    display: olanzapine
+    role: value
+  - system: atc
+    code: A03FA01
+    display: metoclopramide
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationAdministration
+  resource: MedicationAdministration
+  path: MedicationAdministration.medication[x]:medicationCodeableConcept.coding:atcClassDe; MedicationAdministration.effective[x];
+    MedicationAdministration.status; MedicationAdministration.reasonCode
+  notes: MII KDS Medikation 2027.0.0. Je Gabe ein Eintrag; effective[x] ist Pflicht und zeigt, ob vor
+    der Therapie oder an den Tagen danach gegeben wurde. Der onkologische Basisdatensatz (oBDS 3.1.0)
+    hat kein Feld dafür.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct; Procedure.status; Procedure.statusReason; Procedure.performed[x]
+  notes: 'MII KDS Basismodule 2027.0.0, Modul Prozedur. Nur für „keine Prophylaxe“: SNOMED CT 1373568003
+    mit dem Status not-done und dem Grund in statusReason; performed[x] ist auch dann Pflicht.'
+instruction_de: 'Je Zyklus alle Substanzklassen eintragen, getrennt nach der Gabe vor der Therapie (akute
+  Phase) und an den Tagen danach (verzögerte Phase), meist Tag 2 bis 3 oder 2 bis 4. Schon beim ersten
+  Zyklus beginnen (Empf. 5.22). Dauert die Chemotherapie mehrere Tage, sollte sich die Vorbeugung an jedem
+  Tag nach dem Risiko der Therapie richten und bis zwei Tage nach dem Ende weitergehen (Empf. 5.18, S.
+  146). Wird bewusst nichts gegeben, „keine Prophylaxe“ eintragen; bei minimalem Risiko soll nichts gegeben
+  werden (Empf. 5.15). Enthält das Protokoll schon ein gleichwertiges Glukokortikoid, das vermerken. Qualitätsindikator
+  1 misst, wie viele Patient:innen mit hoch emetogener Therapie (Nenner) vor der Gabe einen Serotonin-Rezeptorantagonisten
+  (5-HT3), einen Neurokinin-1-Rezeptorantagonisten (NK1) und Dexamethason bekamen (Zähler); das Ziel nennt
+  die erste Gabe. Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Lunge,
+  Kap. 6.2.5: Dokumentation je Patient:in, Antiemese als Beispiel); dazu Leitlinie (S3-Leitlinie Supportive
+  Therapie, Empf. 5.4, 5.6 und 5.8, soll) und Qualitätsindikator 1. Das Krebsregister verlangt die Angabe
+  nicht.'
+constraints_de: Nur die Vorbeugung. Medikamente, die erst nach dem Auftreten von Beschwerden gegeben werden,
+  stehen in supportiveMeasure; so geht man auch bei einer Bestrahlung nur von Brustkorb oder Gehirn vor
+  (Empf. 11.129). Das Risiko der Therapie steht in emetogenicRiskLevel, aufgetretene Übelkeit und aufgetretenes
+  Erbrechen in adverseEventCtcaeTreatment, Dauermedikamente in currentMedicationPlan.
+care_process:
+  trigger: Ein Zyklus einer Tumortherapie mit Risiko für Erbrechen steht an.
+  frequency:
+    patterns:
+    - per-cycle
+    notes: Vor jedem Zyklus prüfen, ob die bisherige Vorbeugung gewirkt hat, und sie wenn nötig anpassen
+      (S3-Leitlinie Supportive Therapie, S. 127).
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - radiation-oncologist
+  - nurse
+  role_notes: In der ambulanten Onkologie verlangt die DKG, die Mittel in den Therapieplan aufzunehmen
+    (Erhebungsbogen ambulante Onkologie, C12). Bevor ein Therapieschema freigegeben oder geändert wird,
+    soll dort eine Apothekerin oder ein Apotheker zu Rate gezogen werden (ebenda).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Target
+    label: zielgerichtete Therapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 6.2.5: Supportive Maßnahmen, darunter die Antiemese, sind je Therapiekonzept zu beschreiben
+      und je Patient:in zu dokumentieren'
+    accessed: '2026-12-26'
+  - source: s3-supportive-2.1
+    section: 'Kap. 15, Tab. 161, Qualitätsindikator 1: Anteil der Patient:innen mit hoch emetogener Therapie,
+      die vorher einen 5-HT3-, einen NK1-Rezeptorantagonisten und Dexamethason bekamen'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 814
+  - source: s3-supportive-2.1
+    section: 'Kap. 5.5.1, Empf. 5.4: Bei hohem Risiko sollen vor der Therapie ein 5-HT3-, ein NK1-Rezeptorantagonist
+      und Dexamethason gegeben werden (starker Konsens, modifiziert 2025)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 131
+  - source: s3-supportive-2.1
+    section: 'Kap. 5.5.1, Empf. 5.5: Bei hohem Risiko kann vor der Therapie zusätzlich Olanzapin gegeben
+      werden, außerhalb der Zulassung (starker Konsens, modifiziert 2025)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 131
+  - source: s3-supportive-2.1
+    section: 'Kap. 5.5.1, Empf. 5.6: Bei hohem Risiko soll an den Tagen 2 bis 4 Dexamethason gegeben werden
+      (starker Konsens, modifiziert 2025)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 132
+  - source: s3-supportive-2.1
+    section: 'Kap. 5.5.2, Empf. 5.8: Bei moderatem Risiko sollen vor der Therapie ein 5-HT3-Rezeptorantagonist
+      und Dexamethason gegeben werden (starker Konsens, modifiziert 2025)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 134
+  - source: s3-supportive-2.1
+    section: 'Kap. 5.5.2, Empf. 5.11: Bei Carboplatin sollte zusätzlich ein NK1-Rezeptorantagonist gegeben
+      werden (starker Konsens, modifiziert 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 135
+  - source: s3-supportive-2.1
+    section: 'Kap. 5.5.3, Empf. 5.13: Bei geringem Risiko kann die Vorbeugung entfallen oder aus einem
+      Mittel bestehen, zum Beispiel Metoclopramid (starker Konsens, geprüft 2025)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '5'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 144
+iso13972_metadata:
+  type: medication
+  keywords:
+  - Lungenkarzinom
+  - Antiemese
+  - Übelkeit
+  - Erbrechen
+  - Dexamethason
+  - Qualitätsindikator
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat antiemeticProphylaxis), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Elementcode 1373568003 statt 1373564001 (nicht nur Chemotherapie); Wirkstoffe statt der
+        Gruppe A04AA; Rolapitant gestrichen; Metoclopramid, „keine Prophylaxe“ und die Abgrenzung zu später
+        gegebenen Mitteln ergänzt; DKG als Verbindlichkeit
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Ein Eintrag je Substanzklasse oder ein Eintrag je Zyklus mit allen Klassen? Qualitätsindikator
+    1 braucht die Kombination der drei Klassen.
+- id: I2
+  type: clinical
+  status: open
+  text: Enthält das Protokoll ein gleichwertiges Glukokortikoid, ist zusätzliches Dexamethason nicht nötig
+    (S. 156). Der Zähler von Qualitätsindikator 1 verlangt aber Dexamethason (S. 814). Wie zählen diese
+    Fälle?
+- id: I3
+  type: clinical
+  status: open
+  text: 'Was wird für die Tage nach der Therapie eingetragen: die Verordnung oder die Einnahme zu Hause?
+    Die Leitlinie sagt dazu nichts.'
+- id: I4
+  type: clinical
+  status: open
+  text: Für eine dauernde Therapie mit Tabletten gibt es keinen Standard zur Vorbeugung (Statement 5.21,
+    S. 148). Wie oft wird dort eingetragen, wenn es keine klaren Zyklen gibt?
+- id: I5
+  type: mapping
+  status: open
+  text: Qualitätsindikator 1 lässt sich mit dem onkologischen Basisdatensatz nicht berechnen (S. 813).
+    Aus welchem System soll die Angabe kommen?
+related_elements:
+- relation: specializes
+  target: mihub.lung.treatment.supportiveMeasure.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.emetogenicRiskLevel.v0.1

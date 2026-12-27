@@ -1,0 +1,198 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.priorRadiotherapy.v0.1
+uuid: b0748481-b936-4cb0-b2cb-97818ca1b564
+schema_version: '2.1'
+name: priorRadiotherapy
+label_de: Frühere Strahlentherapie
+definition_de: Angabe, ob schon vor der jetzt geplanten Bestrahlung einmal bestrahlt wurde, und wenn ja,
+  in welcher Körperregion.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Drei Werte: keine frühere Strahlentherapie = 712751006, frühere Bestrahlung im Brustraum = 77941000119104,
+    frühere Bestrahlung einer anderen Region = 429479009. ICD-10-GM Z92.3 gilt für jede frühere Bestrahlung
+    und nennt keine Region. Die drei SNOMED-CT-Codes sind Näherungen: 712751006 sagt nur, dass nicht bestrahlt
+    wurde, und nennt keinen Zeitraum. 77941000119104 schließt die Bestrahlung der Brust ein. 429479009
+    gilt für jede frühere Bestrahlung, auch im Brustraum, und nennt keine Region; deshalb die Region immer
+    dazu angeben. Einen Code für „noch nie bestrahlt“ gibt es nicht (Suche 2026-12-27). Teilangaben sind
+    die bestrahlte Region mit Seite, am besten mit den Schlüsseln für das Zielgebiet aus radiotherapyCourse,
+    der Zeitraum und die Gesamtdosis, soweit bekannt. Für die Befragung selbst gibt es SNOMED CT 372049008
+    (Assessment of history of previous radiation exposure); sie ist ein eigener Schritt und kein Wert.'
+  codings:
+  - system: snomed-ct
+    code: '712751006'
+    display: Radiation therapy not done
+    role: value
+  - system: snomed-ct
+    code: '77941000119104'
+    display: History of radiation therapy to chest
+    role: value
+  - system: snomed-ct
+    code: '429479009'
+    display: History of radiation therapy
+    role: value
+  - system: icd-10-gm
+    code: Z92.3
+    display: Bestrahlung in der Eigenanamnese
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
+  resource: Condition
+  path: Condition.code.coding:sct; Condition.code.coding:icd10-gm; Condition.bodySite; Condition.recordedDate;
+    Condition.note
+  notes: MII KDS Basismodule 2027.0.0, Modul Diagnose. recordedDate ist Pflicht (1..1). Der Code trägt
+    den Wert, auch „keine frühere Strahlentherapie“. Der onkologische Basisdatensatz (oBDS 3.1.0) hat
+    kein Feld für frühere Bestrahlungen.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie
+  resource: Procedure
+  path: Procedure.bodySite; Procedure.extension:Gesamtdosis; Procedure.performedPeriod
+  notes: MII KDS Onkologie 2026.0.3. Nur wenn die Einzelheiten der früheren Bestrahlung bekannt sind;
+    Code und Zeitpunkt sind Pflicht, bei einem Zeitraum der Beginn.
+instruction_de: 'Vor jeder geplanten Bestrahlung die Person nach früheren Bestrahlungen fragen und die
+  Antwort eintragen, auch wenn es keine gab. Bei einer früheren Bestrahlung Region, Seite, Zeitraum und
+  Gesamtdosis angeben, soweit bekannt; die Unterlagen kann man bei der Stelle anfordern, die damals bestrahlt
+  hat (§ 85 Abs. 3 Strahlenschutzgesetz, StrlSchG). Verbindlichkeit: Gesetz zur Befragung, soweit frühere
+  Anwendungen für die geplante wichtig sein können (§ 119 Abs. 3 Strahlenschutzverordnung, StrlSchV).
+  Dass die Antwort aufzuzeichnen ist, steht weder dort noch in § 85 StrlSchG; die Anamnese gehört aber
+  allgemein in die Behandlungsakte (§ 630f Abs. 2 Bürgerliches Gesetzbuch, BGB). Kennzahl 18 der Deutschen
+  Krebsgesellschaft (DKG, nur zertifizierte Zentren) zählt nur die erste Bestrahlung im Brustraum und
+  braucht deshalb diese Angabe.'
+constraints_de: Bestrahlungen der jetzigen Behandlung stehen in radiotherapyCourse und seinen Teilen.
+  Die gesamte Vorbehandlung, auch Operationen und Systemtherapien, steht in cancerTreatmentHistory. Zu
+  „im Brustraum“ zählen wie in der DKG-FAQ zu Kennzahl 18 nur Herde in der Lunge und Lymphknoten im Mediastinum;
+  eine Bestrahlung von Knochen des Brustkorbs oder der Brust als andere Region eintragen. Frühere Untersuchungen
+  mit Strahlung, zum Beispiel eine Computertomographie, gehören nicht hierher.
+care_process:
+  trigger: Eine Strahlentherapie wird geplant.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Vor jeder geplanten Bestrahlungsserie.
+  responsible_roles:
+  - radiation-oncologist
+  role_notes: Die Ärzt:in, die die rechtfertigende Indikation stellt, zieht vorhandene Informationen heran,
+    wenn nötig zusammen mit der überweisenden Ärzt:in; dazu gehört die Befragung (§ 119 Abs. 3 StrlSchV).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+evidence:
+  guideline_references:
+  - source: strlschv
+    section: '§ 119 Abs. 3 Satz 2: Vor der Anwendung ist nach früheren Anwendungen von Strahlung zu fragen,
+      die für die vorgesehene wichtig sein können'
+    accessed: '2026-12-26'
+  - source: bgb
+    section: '§ 630f Abs. 2 Satz 1: Zu den wesentlichen Angaben, die in die Behandlungsakte gehören, zählt
+      die Anamnese'
+    accessed: '2026-12-26'
+  - source: strlschg
+    section: '§ 85 Abs. 3 Satz 1 Nr. 3: Weiterbehandelnde bekommen Auskunft über die Aufzeichnungen einer
+      Bestrahlung und die Aufzeichnungen auf Zeit'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 18: Zahl der Patient:innen mit Lungenkarzinom und erster Bestrahlung im Brustraum,
+      nicht nur Primärfälle; Vorgabe mindestens 50'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 18
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu Kennzahl 18 (Stand 26.08.2026): Gemeint sind Herde in der Lunge und Lymphknotenmetastasen
+      im Mediastinum, nicht Knochenmetastasen des Brustkorbs'
+    accessed: '2026-12-26'
+    locator: S. 12 und 13
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 10.2.2, Empf. 10.7: Blutet der Tumor nach einer Bestrahlung erneut, sollte gut überlegt
+      sein, ob noch einmal bestrahlt wird (starker Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 457
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 10.4, Tab. 40: Bei verengten Atemwegen schränkt eine Vorbestrahlung die endobronchiale
+      Brachytherapie und die perkutane Bestrahlung ein'
+    accessed: '2026-12-26'
+    locator: S. 461
+  - source: s3-supportive-2.1
+    section: 'Kap. 10.4.4, Statement 10.27: Skelettmetastasen lassen sich zur Linderung ein zweites Mal
+      bestrahlen, wenn die Technik die Dosis sehr genau an das Zielgebiet anpasst (starker Konsens, modifiziert
+      2025)'
+    recommendation_grade: Statement
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 422
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Strahlentherapie
+  - Vorbestrahlung
+  - Re-Bestrahlung
+  - Anamnese
+  - Strahlenschutz
+  - Kennzahl 18
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: 'Neues Element: Die Befragung zu früheren Bestrahlungen ist vorgeschrieben (§ 119 Abs. 3
+        StrlSchV), und Kennzahl 18 zählt nur die erste Bestrahlung im Brustraum'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: § 119 StrlSchV verlangt die Frage, sagt aber nicht, dass die Antwort aufzuzeichnen ist. Genügt
+    die allgemeine Pflicht zur Behandlungsakte (§ 630f BGB) als Grundlage?
+- id: I2
+  type: scope
+  status: open
+  text: Zu fragen ist auch nach früheren Untersuchungen mit Strahlung. Dafür hat der Katalog kein Element.
+    Ist eines nötig?
+- id: I3
+  type: clinical
+  status: open
+  text: Welche Einzelheiten braucht die Entscheidung über eine erneute Bestrahlung derselben Region, zum
+    Beispiel Einzeldosis, Mindestabstand oder den früheren Bestrahlungsplan? Die gelesenen Quellen legen
+    es nicht fest.
+- id: I4
+  type: modelling
+  status: open
+  text: Soll es einen Wert für „unbekannt“ geben, wenn sich die Person nicht sicher erinnert und Unterlagen
+    fehlen?

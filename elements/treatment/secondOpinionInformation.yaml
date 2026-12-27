@@ -1,0 +1,158 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.secondOpinionInformation.v0.1
+uuid: 073919b2-dd78-4321-9231-7227309bc882
+schema_version: '2.1'
+name: secondOpinionInformation
+label_de: Hinweis auf eine ärztliche Zweitmeinung
+definition_de: Tag, an dem die Patient:in auf die Möglichkeit einer ärztlichen Zweitmeinung hingewiesen
+  wurde. Dazu gehört, ob ihr Hilfe beim Einholen angeboten wurde.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: administrativ
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist der Tag des Hinweises; der Code bezeichnet das Element. Er ist ein Oberbegriff
+    und meint die Aufklärung über die Rechte von Patient:innen allgemein. Ein Code für den Hinweis auf
+    eine Zweitmeinung fand sich in SNOMED CT und LOINC nicht (Suche an drei Servern, Dezember 2026). 310343007
+    Further opinion sought und 77406008 Confirmatory medical consultation meinen die Zweitmeinung selbst,
+    nicht den Hinweis darauf. Teilangabe: Hilfe beim Einholen angeboten (ja oder nein).'
+  codings:
+  - system: snomed-ct
+    code: '722442003'
+    display: Explanation of patient's rights
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct (722442003); Procedure.performed[x]; Procedure.performer.actor
+  notes: MII KDS Basismodule 2027.0.0 (Prozedur). performed[x] ist Pflicht und trägt den Tag des Hinweises.
+    Für die angebotene Hilfe gibt es kein eigenes Feld. Der onkologische Basisdatensatz (oBDS 3.1.0) hat
+    kein Feld für die Zweitmeinung.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.sent; Communication.topic (722442003); Communication.payload; Communication.sender;
+    Communication.recipient
+  notes: FHIR R4 (4.0.1), ohne Profil. sent ist der Tag des Hinweises, payload nennt die Zweitmeinung
+    und die angebotene Hilfe. status ist Pflicht.
+instruction_de: 'Im Gespräch über Diagnose und Therapieplanung auf die Zweitmeinung hinweisen. Danach
+  den Tag eintragen und ob Hilfe beim Einholen angeboten wurde. Verbindlichkeit: Zertifizierung. Die Erhebungsbögen
+  der Deutschen Krebsgesellschaft (DKG) verlangen, eine Zweitmeinung anzubieten und dabei zu helfen, und
+  die Gespräche je Patient:in zu dokumentieren (Lunge 2.1.8 und 6.2.11, Radioonkologie 7.15, ambulante
+  Onkologie C18). Einen eigenen Eintrag für den Hinweis nennen sie nicht. Die S3-Leitlinie Lungenkarzinom
+  nennt den Hinweis im Hintergrundtext (Kap. 7.3.2, soll).'
+constraints_de: 'Nur der Hinweis und die angebotene Hilfe, nicht ob eine Zweitmeinung eingeholt wurde.
+  Das Gespräch über die Empfehlung der Tumorkonferenz steht in tumorBoardRecommendationDisclosure. Wer
+  nur für eine Zweitmeinung ins Zentrum kommt, zählt dort nicht als Primärfall (centreCaseStatus). Der
+  gesetzliche Anspruch auf eine Zweitmeinung (§ 27b Fünftes Buch Sozialgesetzbuch, SGB V) ist nicht gemeint:
+  Er gilt nur für Eingriffe, die der Gemeinsame Bundesausschuss festlegt. In dessen Richtlinie (Fassung
+  vom 20.08.2026) stehen 13 Eingriffe, keiner davon an der Lunge.'
+care_process:
+  trigger: Über Diagnose und Therapieplanung wird gesprochen.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Hinweis ein Eintrag.
+  responsible_roles:
+  - physician
+  role_notes: Die S3-Leitlinie Lungenkarzinom ordnet den Hinweis dem ärztlichen Aufklärungsgespräch zu
+    (Kap. 7.3.2).
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_03l52fk
+    label: Patientengespräch (Diagnosestellung?)
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_PatGespr
+    label: Patientengespräch führen
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 2.1.8 und 6.2.11: Zum Gespräch über Diagnose und Therapieplanung gehört, eine Zweitmeinung
+      anzubieten und dabei zu helfen; dokumentiert wird je Patient:in'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.6.3: Es muss möglich sein, eine Zweitmeinung einzuholen'
+    accessed: '2026-12-26'
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.15: Zum Gespräch in der Radioonkologie gehört, Zweitmeinungen anzubieten und zu vermitteln;
+      Gespräche werden je Patient:in dokumentiert'
+    accessed: '2026-12-26'
+  - source: dkg-eb-haematoonkologie-e1
+    section: 'Kap. C18: Zum Gespräch in der ambulanten Onkologie gehört, Zweitmeinungen anzubieten und
+      zu vermitteln; Gespräche werden je Patient:in dokumentiert'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.3.2, Hintergrundtext: Die Patient:in soll erfahren, dass sie eine zweite Meinung
+      einholen darf, und dabei Hilfe bekommen'
+    accessed: '2026-12-26'
+    locator: S. 196
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Zweitmeinung
+  - Patientenrechte
+  - Patientengespräch
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat secondOpinionInformation), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Tag des Hinweises statt Ja/Nein und mehrfach erfassbar, gestützt auf die Erhebungsbögen
+        der DKG statt nur auf den Text der Leitlinie; die Teilangabe „eingeholt“ und die Beziehung isPartOf
+        entfallen
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 5 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Verlangt sind das Angebot und die Dokumentation des Gesprächs, kein eigenes Datum. Braucht der
+    Hinweis ein eigenes Element, oder genügt er als Thema in tumorBoardRecommendationDisclosure?
+- id: I2
+  type: scope
+  status: open
+  text: Soll auch eingetragen werden, ob eine Zweitmeinung eingeholt wurde? Keine der gelesenen Quellen
+    verlangt es.
+- id: I3
+  type: source
+  status: open
+  text: Der Gemeinsame Bundesausschuss soll jedes Jahr weitere Eingriffe für den Anspruch nach § 27b SGB
+    V bestimmen. Wer prüft, ob ein Eingriff an der Lunge dazukommt und das Element dann angepasst werden
+    muss?
+- id: I4
+  type: terminology
+  status: open
+  text: Für den Hinweis auf eine Zweitmeinung fehlt ein eigener Code. Genügt der Oberbegriff, oder soll
+    ein Code beantragt werden?

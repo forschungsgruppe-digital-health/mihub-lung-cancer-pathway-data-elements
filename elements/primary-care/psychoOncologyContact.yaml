@@ -1,3 +1,4 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
 id: mihub.lung.primarycare.psychoOncologyContact.v0.1
 uuid: 2d063b29-3cfa-5ead-a648-7c85cb1a839d
 schema_version: '2.0'
@@ -31,7 +32,21 @@ value_set:
 standard_mappings:
 - standard: fhir-r4-base
   resource: Procedure
-  path: Procedure.code
+  path: Procedure.code; Procedure.performedPeriod
+  notes: performedPeriod enthält Beginn und Ende des Gesprächs; daraus ergeben sich Tag und Dauer.
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose, OP, ST, SYST, Verlauf
+  path: Modul_Allgemein/Psychoonkologiekontakt (Datum oder N)
+  notes: oBDS 3.1.0, je Meldung höchstens ein Eintrag, kein Pflichtfeld; in der Feldbeschreibung von 2021
+    die Felder 25.1 bis 25.3. Gemeldet wird nur der Tag, nicht die Dauer. Welcher Kontakt gemeldet wird,
+    wenn es mehrere gibt, steht in psychoOncologicalDiagnosticInterview als Vorschlag.
+instruction_de: 'Jedes Gespräch einzeln eintragen, mit Tag und Dauer in Minuten. Das Element gilt in allen
+  Phasen, auch während der Behandlung. Verbindlichkeit: Zertifizierung (Erhebungsbogen der Deutschen Krebsgesellschaft,
+  DKG, Nr. 1.4.2: Versorgung laufend dokumentieren, Häufigkeit und Dauer erfassen; nur Zentren) und Krebsregister
+  (onkologischer Basisdatensatz, oBDS 3.1.0, Feld Psychoonkologiekontakt, kein Pflichtfeld).'
+constraints_de: Das Gespräch zur Abklärung nach auffälligem Screening steht in psychoOncologicalDiagnosticInterview,
+  die Beratung durch den Sozialdienst in socialServiceCounselling. Ein Gespräch nur an einer Stelle eintragen.
 care_process:
   trigger: bei Bedarf / nach positivem Distress-Screening
   frequency:
@@ -81,6 +96,15 @@ evidence:
       review points); Appendix B Psychological needs (Überweisungsanlässe; Unterstützung für Angehörige)
     accessed: '2026-10-15'
     locator: Principle 4 Supportive care, S. 13; Appendix B Psychological needs, S. 58
+  - source: dkg-eb-lunge-k1
+    section: 'Nr. 1.4.2: Psychoonkologische Versorgung laufend dokumentieren; Zahl der versorgten Patient:innen,
+      Häufigkeit und Dauer erfassen'
+    accessed: '2026-12-27'
+    locator: EB Kap. 1.4, Nr. 1.4.2
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 12.2.4: Die Dokumentation sollte Dauer und Zahl der Kontakte enthalten'
+    accessed: '2026-12-27'
+    locator: S. 166
 iso13972_metadata:
   type: procedure
   keywords:
@@ -127,7 +151,11 @@ provenance:
     - date: '2026-12-25'
       change: 2 Schritte der Pfadmodelle (mihub-lung-cancer-pathway v0.7.0-rc.3) zugeordnet; Zuordnung
         als „sicher“ eingeschätzt.
-    reference: docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: Abgrenzung zu psychoOncologicalDiagnosticInterview und socialServiceCounselling ergänzt.
+    - date: '2026-12-27'
+      change: Tag und Dauer des Gesprächs als Teilangaben ergänzt, mit Registerfeld und Fundstellen.
+    reference: docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings

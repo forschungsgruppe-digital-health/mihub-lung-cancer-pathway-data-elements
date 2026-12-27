@@ -1,0 +1,172 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.reasonForNoPathologicalConfirmation.v0.1
+uuid: b4de6907-ab32-469d-bac7-ea962b25af02
+schema_version: '2.1'
+name: reasonForNoPathologicalConfirmation
+label_de: Grund für eine fehlende pathologische Sicherung der Diagnose
+definition_de: Grund, warum ein Lungentumor ohne histologische oder zytologische Sicherung behandelt wird,
+  zum Beispiel ein zu hohes Risiko der Gewebeentnahme. Dazu gehören die Befunde, die den Verdacht stützen,
+  und die Empfehlung der Tumorkonferenz.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'SNOMED CT 445032002 bezeichnet das Element. Der Code meint den Grund für jeden unterbliebenen
+    Eingriff und nennt die Gewebeentnahme nicht. Als Wert nennen die Quellen nur einen Grund: Das Risiko
+    der Gewebeentnahme ist zu hoch. 762450006 sagt nur, dass ein Eingriff wegen einer Gegenanzeige unterblieben
+    ist, und ist deshalb eine Näherung. Andere Gründe als Text eintragen.'
+  codings:
+  - system: snomed-ct
+    code: '445032002'
+    display: Reason procedure not performed
+    role: concept
+  - system: snomed-ct
+    code: '762450006'
+    display: Procedure not done because contraindicated
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.status (not-done); Procedure.statusReason; Procedure.code
+  notes: 'FHIR R4 (4.0.1), ohne Profil: die unterbliebene Gewebeentnahme mit dem Grund. 762450006 gehört
+    zur Beispielliste von FHIR für statusReason. Das Profil Prozedur der Medizininformatik-Initiative
+    (MII, Basismodule 2027.0.0) hat dieselben Felder, verlangt aber immer ein Datum der Durchführung.
+    Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld für den Grund.'
+instruction_de: 'Nur ausfüllen, wenn eine Behandlung ohne pathologische Sicherung geplant ist. Den Grund
+  eintragen. Dazu gehören: ob es nur einen verdächtigen Lungenherd gibt; ob Computertomographie (CT) und
+  Positronenemissionstomographie (FDG-PET) typisch für einen bösartigen Tumor sind; ob der Herd gleich
+  groß blieb oder wuchs, und in welchem Zeitraum; Datum und Empfehlung der Tumorkonferenz zur Bestrahlung
+  ohne Sicherung. Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Lunge
+  1.2.1.a, nur zertifizierte Zentren): Ohne pathologische Sicherung zählt der Fall nur als Primärfall,
+  wenn alle fünf Bedingungen erfüllt sind. Die S3-Leitlinie knüpft die Stereotaxie an ähnliche Bedingungen
+  (Empf. 8.12).'
+constraints_de: Wie die Diagnose gesichert ist, steht in diagnosisConfirmationMethod. Der Wortlaut des
+  Beschlusses steht in tumorBoardDecision, die Vorstellung selbst in tumorBoardPresentation. Es geht nur
+  um den Lungentumor. Nicht hierher gehört, warum eine einzelne Fernmetastase nicht gesichert wurde (metastasisPathologyFinding),
+  warum Lymphknoten nicht biopsiert wurden (siehe regionalLymphNodePathologyFinding) oder warum schon
+  die ambulante Abklärung endete (initialEntryOutcome).
+care_process:
+  trigger: Eine Behandlung ohne pathologische Sicherung ist geplant.
+  frequency:
+    patterns:
+    - ad-hoc
+    notes: Nur in Ausnahmefällen; je Lungentumor ein Eintrag.
+  responsible_roles:
+  - tumor-board
+  - physician
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sshh3r
+    label: Patient:in im Lungentumorboard besprechen (vor den Untersuchungen)
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: '1.2.1.a: Ohne pathologische Sicherung zählt ein Fall nur unter fünf Bedingungen als Primärfall,
+      darunter ein hohes Risiko der Sicherung und die Empfehlung der Tumorkonferenz zur Bestrahlung'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.1, Empf. 8.12: Fehlt die Sicherung wegen zu hohen Risikos, soll stereotaktisch
+      bestrahlt werden, wenn CT, FDG-PET und Verlauf passen und das Tumorboard es empfiehlt (starker Konsens,
+      geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 210
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Empf. 6.44: Ein solider Herd über 8 mm kann bei Inoperabilität ohne Biopsie bestrahlt
+      werden, wenn deren Risiko zu hoch ist und CT, FDG-PET und Verlauf passen (starker Konsens, geprüft
+      2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 141
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.1, Hintergrundtext: Bestrahlung ohne Histologie ist nur in begründeten Ausnahmen
+      vertretbar, wenn bei stark eingeschränkter Funktion das Pneumothorax-Risiko der Punktion unverhältnismäßig
+      ist'
+    accessed: '2026-12-26'
+    locator: S. 213
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Hintergrundtext: Vor einer Stereotaxie wird die pathologische Sicherung klar empfohlen,
+      wenn ihr Risiko im Einzelfall vertretbar ist'
+    accessed: '2026-12-26'
+    locator: S. 147
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu Kennzahl 19: Stereotaxien ohne histologische Sicherung zählen in dieser Kennzahl nicht,
+      auch wenn der Fall ein Primärfall ist'
+    accessed: '2026-12-26'
+    locator: S. 13
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Diagnosesicherung
+  - Stereotaxie
+  - Biopsierisiko
+  - Tumorkonferenz
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Aus dem alten Entwurf diagnosisConfirmationMethod herausgelöst; Bedingungen aus dem DKG-Erhebungsbogen
+        K1 (1.2.1.a) und Empf. 6.44 ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 6 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Die Quellen verlangen einen verschiedenen Verlauf: gleich bleibende Größe oder Wachstum über
+    mindestens vier Wochen (Empf. 6.44), Fortbestehen über mindestens einen Monat (Empf. 8.12) oder Wachstum
+    über mindestens acht Wochen (DKG 1.2.1.a). Welche Regel soll der Katalog abfragen?'
+- id: I2
+  type: clinical
+  status: open
+  text: Die S3-Leitlinie nennt den Allgemeinzustand (Empf. 6.31 und 6.35) und den Wunsch der Patient:in
+    (S. 146) bei der Frage, ob ein Rundherd abgeklärt wird, aber nicht als Grund für eine Behandlung ohne
+    Sicherung. Sollen sie hier als Gründe zulässig sein?
+- id: I3
+  type: modelling
+  status: open
+  text: CT, FDG-PET und Tumorkonferenz haben eigene Elemente. Werden die Befunde hier noch einmal eingetragen,
+    oder genügt ein Verweis?
+- id: I4
+  type: terminology
+  status: open
+  text: Für „Risiko der Gewebeentnahme zu hoch“ gibt es nur einen angenäherten Code. Soll ein genauerer
+    beantragt werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.diagnosisConfirmationMethod.v0.1

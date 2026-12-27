@@ -1,0 +1,214 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.geriatricAssessment.v0.1
+uuid: b96b5f85-7d15-4dd9-b22c-28eb4e7858b2
+schema_version: '2.1'
+name: geriatricAssessment
+label_de: Geriatrisches Assessment vor der Behandlung
+definition_de: Tag einer Untersuchung mit Tests aus der Altersmedizin (Geriatrie), die den Allgemeinzustand
+  objektiv erfasst, vor allem bei älteren Patient:innen. Geprüft werden zum Beispiel Beweglichkeit und
+  Begleiterkrankungen. Umfang, Test und Ergebnis gehören dazu.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'OPS 1-770 steht für Vortest und kleines Assessment, OPS 1-771 für das Basisassessment, NCI Thesaurus
+    C116565 für das umfassende Assessment. SNOMED CT hat nur Näherungen: 134427001 „Frail elderly assessment“
+    (gebrechliche ältere Menschen) und 171313004 „Geriatric screening“ (Reihenuntersuchung nach Alter).
+    Für das umfassende Assessment und den Test VES-13 (Vulnerable Elders Survey) fand sich in SNOMED CT
+    und LOINC kein Code. Teilangaben: Umfang (kurzer Vortest oder umfassendes Assessment), Name des Tests,
+    untersuchte Bereiche, Ergebnis je Test und Einschätzung, ob die geplante Behandlung geeignet ist.'
+  codings:
+  - system: ops
+    code: 1-770
+    display: Multidimensionales geriatrisches Screening und Minimalassessment
+    role: concept
+  - system: ops
+    code: 1-771
+    display: Standardisiertes geriatrisches Basisassessment (GBA)
+    role: concept
+  - system: ncit
+    code: C116565
+    display: Comprehensive Geriatric Assessment
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:ops; Procedure.performed[x]
+  notes: MII KDS Basismodule 2027.0.0, Modul Prozedur. Tag des Assessments (Pflichtfeld). Der onkologische
+    Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-symptom/StructureDefinition/mii-pr-symptom-functional-assessment-observation
+  resource: Observation
+  path: Observation.code; Observation.value[x]; Observation.effective[x]; Observation.performer; Observation.partOf
+  notes: MII KDS Symptom 2027.0.0. Je Test zur Funktionsfähigkeit, zum Beispiel zur Beweglichkeit, ein
+    Ergebnis. Zeitpunkt und wer den Test gemacht hat, sind Pflicht; partOf verweist auf das Assessment.
+    Mehrere solche Tests fasst das Profil mii-pr-symptom-functional-assessment-collection zusammen (Observation.hasMember,
+    ohne eigenes Ergebnis).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.value[x]; Observation.partOf; Observation.effectiveDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil. Für andere Tests, zum Beispiel zu Begleiterkrankungen, und für
+    die Einschätzung, ob die geplante Behandlung geeignet ist.
+instruction_de: 'Vor der Entscheidung über die Behandlung eintragen, vor allem bei älteren Patient:innen
+  und vor einer multimodalen Behandlung im Stadium III. Zu jedem Assessment Tag, Umfang, Name des Tests
+  und Ergebnis angeben, zum Beispiel VES-13 als Vortest, dazu die Einschätzung, ob die geplante Behandlung
+  geeignet ist. Besonders geeignet sind Tests für Beweglichkeit und Begleiterkrankungen; weitere richten
+  sich nach dem klinischen Eindruck und der geplanten Behandlung. Eine feste Altersgrenze nennen die geltenden
+  Texte nicht. Verbindlichkeit: Leitlinie. Empf. 8.33 (soll) verlangt beim nicht-kleinzelligen Lungenkarzinom
+  (NSCLC) im Stadium III eine internistische und geriatrische Beurteilung, nennt aber keinen Test. Onkopedia
+  empfiehlt Tests aus dem geriatrischen Assessment. Keine Quelle verlangt die Dokumentation.'
+constraints_de: Der ECOG-Status steht in ecogPerformanceStatusDiagnostics, Diagnosen stehen in comorbidity,
+  das Risiko eines Eingriffs in surgicalRiskAssessment. Tests in der Hausarztpraxis stehen in standardizedAssessmentScore,
+  der Funktionsstatus in der Palliativversorgung in functionalStatus.
+care_process:
+  trigger: Über die Behandlung wird entschieden, vor allem bei älteren Patient:innen und vor einer multimodalen
+    Behandlung.
+  frequency:
+    patterns:
+    - per-event
+    notes: Vor der Entscheidung über die Behandlung. Einen Abstand für Wiederholungen nennen die Quellen
+      nicht.
+  responsible_roles:
+  - physician
+  role_notes: Empf. 8.33 nennt eine internistische und geriatrische Beurteilung; wer die Tests durchführt,
+    sagen die Quellen nicht. Das Rollenverzeichnis des Katalogs hat keine eigene Rolle für die Geriatrie.
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_0oitch6
+    label: Komorbiditäten klinisch bewerten
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+evidence:
+  guideline_references:
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.6.2: Um den Allgemeinzustand objektiv zu erfassen, werden Tests aus dem geriatrischen
+      Assessment empfohlen, vor allem zu Beweglichkeit und Begleiterkrankungen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 21
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 5.6: Bei älteren Patient:innen werden dieselben Tests empfohlen; weitere richten sich
+      nach klinischem Eindruck und geplanter Behandlung'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 15
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.33: Das Alter allein soll im Stadium III nicht gegen eine multimodale
+      Therapie sprechen; nötig ist auch eine internistische und geriatrische Beurteilung (starker Konsens,
+      modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 235
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.1, Empf. 8.1: Beim NSCLC sollte höheres Alter allein keine Behandlungsart ausschließen;
+      wichtiger sind die Begleiterkrankungen (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 200
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrundtext: Voraussetzung für eine multimodale Therapie im höheren Alter
+      ist im Stadium III, dass Begleiterkrankungen einbezogen und die Betroffenen geriatrisch beurteilt
+      werden'
+    accessed: '2026-12-26'
+    locator: S. 246
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrundtext: In einer Studie mit 85 Personen galten nach umfassendem Assessment
+      und VES-13 15 % als ungeeignet für die Radiochemotherapie; VES-13 kommt als Vortest in Frage'
+    accessed: '2026-12-26'
+    locator: S. 245-246
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrundtext: In der täglichen Praxis wird ein geriatrisches Assessment meist
+      nicht gemacht'
+    accessed: '2026-12-26'
+    locator: S. 245
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 10.8, Text: Ein geriatrisches Assessment kann helfen, Besonderheiten bei der Belastung
+      älterer Krebspatient:innen zu erkennen'
+    accessed: '2026-12-26'
+    locator: S. 143
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - geriatrisches Assessment
+  - VES-13
+  - Alter
+  - Allgemeinzustand
+  - Komorbidität
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat geriatricAssessment), 2026-12-26 an
+      den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Von der Diagnostik in die Therapie verschoben, Datum statt Code als Wert, Codes ersetzt
+        (OPS 1-770 und NCI Thesaurus statt der SNOMED-Näherungen), Fundstelle aus dem ausgesetzten Kap.
+        6.7 gestrichen, S. 245, Empf. 8.1 und S3-Leitlinie Psychoonkologie ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Wann ist das Assessment nötig? Die geltenden Texte nennen kein Alter. Das Pfadmodell der Behandlungsplanung
+    stützt sich noch auf Empf. 6.67 (über 70 Jahre) aus dem 2026 ausgesetzten Kap. 6.7. Welcher Auslöser
+    soll gelten?
+- id: I2
+  type: clinical
+  status: open
+  text: Keine Quelle legt einen festen Test fest. Onkopedia verweist auf eine Wissensdatenbank, die hier
+    nicht gelesen wurde. Soll der Katalog Tests vorgeben?
+- id: I3
+  type: scope
+  status: open
+  text: Empf. 8.33 gilt nur für das NSCLC im Stadium III; Onkopedia empfiehlt die Tests ohne Bezug auf
+    ein Stadium, auch beim kleinzelligen Lungenkarzinom. Für wen soll das Assessment erwartet werden?
+- id: I4
+  type: terminology
+  status: open
+  text: Was OPS 1-770 und 1-771 mindestens verlangen, wurde nicht nachgelesen. Passt 1-770 auch für einen
+    einzelnen Vortest wie VES-13?
+- id: I5
+  type: modelling
+  status: open
+  text: Soll auch eingetragen werden, dass kein Assessment erfolgt ist? Laut S3-Leitlinie ist das im Alltag
+    die Regel (S. 245).
+- id: I6
+  type: privacy
+  status: open
+  text: Ein umfassendes Assessment prüft auch Denken und Stimmung (so die Definition im NCI Thesaurus).
+    Braucht es für diese Ergebnisse ein Zugriffskonzept vor der produktiven Nutzung?

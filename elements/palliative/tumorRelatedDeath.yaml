@@ -1,0 +1,217 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.palliative.tumorRelatedDeath.v0.1
+uuid: f1c081e9-1056-43ee-a5d5-a005df63bbdf
+schema_version: '2.1'
+name: tumorRelatedDeath
+label_de: Tod durch die Tumorerkrankung und Todesursache
+definition_de: Angabe, ob die Patient:in an einer Tumorerkrankung oder ihren Folgen gestorben ist. Auch
+  ein Tod durch eine Komplikation der Behandlung zählt dazu. Teilangaben sind die Todesursache, also das
+  Grundleiden, und ob eine Autopsie stattfand.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: diagnose
+datatype: code
+cardinality: 0..1
+value_set:
+  binding_strength: required
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-tod
+  notes: 'Verbindlich sind die Schlüssel des onkologischen Basisdatensatzes (oBDS 3.1.0, Feld 20.2); die
+    uri nennt die passende Werteliste der Medizininformatik-Initiative (MII KDS Onkologie 2026.0.3). Übersetzung
+    nach SNOMED CT: J (ja) = 373066001, N (nein) = 373067005, U (unbekannt) = 261665006. SNOMED CT 184305005
+    und LOINC 79378-6 „Cause of death“ bezeichnen die Todesursache. Für die Frage, ob der Tod tumorbedingt
+    war, gibt es keinen eigenen Code (Suche an den drei Terminologieservern MII TermServ, tx.fhir.de und
+    tx.fhir.org, 2026-12-26). Teilangaben: Todesursache als Code der ICD-10-GM mit Version, wenn sie feststeht;
+    Autopsie durchgeführt, LOINC 85699-7 „Autopsy was performed“.'
+  codings:
+  - system: snomed-ct
+    code: '184305005'
+    display: Cause of death
+    role: concept
+  - system: loinc
+    code: 79378-6
+    display: Cause of death
+    role: concept
+  - system: snomed-ct
+    code: '373066001'
+    display: 'Yes'
+    role: value
+  - system: snomed-ct
+    code: '373067005'
+    display: 'No'
+    role: value
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tod
+  path: Meldung/Tod/Tod_tumorbedingt; Meldung/Tod/Menge_Todesursachen/Todesursache_ICD/Code; Meldung/Tod/Menge_Todesursachen/Todesursache_ICD/Version
+  notes: 'Feld 20.2 ist Pflicht in der Todesmeldung (1..1): J, N oder U. Die Todesursache (Felder 20.3
+    und 20.4) ist freiwillig; zum Code gehört immer die Version. Ob eine Autopsie stattfand, hat kein
+    eigenes Feld; das Schema nennt die Autopsie nur bei der Diagnosesicherung (Schlüssel 2 und 7.3) und
+    im Zusatz a der TNM-Klassifikation.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tod
+  resource: Observation
+  path: Observation.interpretation; Observation.value[x]; Observation.effective[x]; Observation.focus
+  notes: MII KDS Onkologie 2026.0.3. Fester Code 184305005. interpretation = tumorbedingt (feste Werteliste
+    J, N, U), value[x] = Todesursache nach ICD-10-GM mit Version, effective[x] = Sterbedatum, focus =
+    Primärtumor. Die Autopsie hat kein Feld.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-person/StructureDefinition/Todesursache
+  resource: Condition
+  path: Condition.code.coding:icd10-who
+  notes: MII KDS Basismodule 2027.0.0, Modul Person. Nur für die Todesursache. Das Profil verlangt einen
+    Code der ICD-10-WHO mit Version, nicht der ICD-10-GM.
+instruction_de: 'Eintragen, sobald der Tod und seine Ursache bekannt sind. „Ja“ gilt für jede Tumorerkrankung,
+  nicht nur für den Lungenkrebs, und auch dann, wenn die Patient:in an einer Komplikation der Behandlung
+  gestorben ist. Lässt sich die Ursache nicht klären, „unbekannt“ eintragen. Steht die Todesursache fest,
+  das Grundleiden als Code der ICD-10-GM (Internationale Klassifikation der Krankheiten, deutsche Fassung)
+  mit Version ergänzen. Auch angeben, ob eine Autopsie stattfand. Mit den Angaben schonend umgehen: Wer
+  davon erfahren darf, richtet sich auch nach dem Tod nach dem Willen der Patient:in. Verbindlichkeit:
+  Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 Nr. 9 und § 7 Abs. 1 Sächsisches Krebsregistergesetz,
+  SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Felder 20.2 und 20.3; in
+  der Todesmeldung ist „tumorbedingt“ Pflicht, die Todesursache freiwillig); Zertifizierung (Deutsche
+  Krebsgesellschaft, DKG, Matrix Ergebnisqualität, nur zertifizierte Zentren).'
+constraints_de: Der Tag des Todes steht in dateOfDeath. Komplikationen nach einer Operation stehen in
+  postoperativeComplication, tödliche Nebenwirkungen der Therapie (Grad 5) in adverseEventCtcaeTreatment,
+  unter Folgelinien in adverseEventCtcaeGrade. Die 30-Tage-Letalität fragt nicht nach der Ursache; sie
+  wird aus lungResectionDate und dateOfDeath berechnet.
+care_process:
+  trigger: Der Tod der Patient:in ist bekannt, und seine Ursache ist geklärt oder lässt sich nicht klären.
+  frequency:
+    patterns:
+    - once
+  responsible_roles:
+  - physician
+  - tumor-documentalist
+  role_notes: Das sächsische Krebsregister erhält zusätzlich die Todesbescheinigungen und kann bei der
+    Ärzt:in nachfragen, die sie ausgestellt oder die Person zuvor behandelt hat (SächsKRegG § 20 Abs.
+    3 und 4).
+  pathway_refs:
+  - model: lung-cancer-palliative-care-pathway.bpmn
+    element_id: Event_1ccabc5
+    label: Patient:in verstorben
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 20.2 Tod tumorbedingt: Ja, wenn die Person an einer Tumorerkrankung oder deren Folge
+      gestorben ist, auch an einer Komplikation der Behandlung; sonst nein oder unbekannt'
+    accessed: '2026-12-26'
+    locator: S. 30
+  - source: obds-2021
+    section: 'Felder 20.3 und 20.4: Als Todesursache gilt das Grundleiden, codiert nach ICD-10-GM, dazu
+      die verwendete Version'
+    accessed: '2026-12-26'
+    locator: S. 30
+  - source: obds-xsd-3.1.0
+    section: 'Tod_Typ: Tod_tumorbedingt ist Pflicht, die Todesursache mit Code und Version ist freiwillig;
+      mehrere Todesursachen sind möglich'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 5 Nr. 9 und § 7 Abs. 1: Zu melden sind Angaben zum Sterbefall, darunter die Ursache
+      und ob eine Autopsie stattfand'
+    accessed: '2026-12-26'
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 5: Die Krebsregister geben Sterbemonat und Sterbejahr, Todesursachen und
+      Tage seit der Diagnose an das Zentrum für Krebsregisterdaten weiter'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Matrix Ergebnisqualität, Spalten Y und Z: Trennt tumorbedingt Verstorbene (jede Tumorart)
+      von nicht tumorbedingt Verstorbenen und unbekannter Ursache'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Blatt Matrix_Lunge
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 24, Qualitätsindikator 11: Grundlage sind alle, die an einer Tumorerkrankung gestorben
+      sind'
+    accessed: '2026-12-26'
+    locator: S. 643
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 21.6, Hintergrund: Nach dem Tod zählt weiter der Wille der Person, etwa zur Obduktion
+      und dazu, wer informiert werden darf'
+    accessed: '2026-12-26'
+    locator: S. 554
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Todesursache
+  - tumorbedingter Tod
+  - Grundleiden
+  - Autopsie
+  - Krebsregister
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat causeOfDeath), 2026-12-26 an den Primärquellen
+      neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name causeOfDeath
+    - date: '2026-12-26'
+      change: Der Wert ist jetzt die Angabe ja, nein oder unbekannt zum tumorbedingten Tod, die Todesursache
+        ist Teilangabe; Autopsie nach § 2 Abs. 5 Nr. 9 SächsKRegG ergänzt, Beziehung zum früher geplanten
+        Element für den behandlungsbedingten Tod entfallen, Hinweise zum schonenden Umgang und zum Zugriff
+        aufgenommen
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: decided
+  text: Nach dem Krebsregister (oBDS 20.2) zählt ein Tod durch eine Komplikation der Behandlung als tumorbedingt.
+    Früher war für Todesfälle durch die Behandlung ein eigenes Element beschlossen; hier ist keines vorgesehen.
+    Soll es dabei bleiben?
+  resolved: '2026-12-27'
+  resolution: 'Entschieden am 2026-12-27 (docs/audit-log.md §41.2, Frage 5): Ein eigenes Element für Todesfälle durch die Behandlung wird nicht aufgenommen.'
+- id: I2
+  type: mapping
+  status: open
+  text: Das Krebsregister beschreibt die Todesursache nach ICD-10-GM; das Schema 3.1.0 lässt auch ICD-10-WHO
+    zu, und das MII-Modul Person verlangt ICD-10-WHO. Welche Fassung soll gelten?
+- id: I3
+  type: mapping
+  status: open
+  text: Die Feldbeschreibung meint ein Grundleiden, das Schema 3.1.0 lässt mehrere Todesursachen zu. Soll
+    der Katalog nur das Grundleiden erfassen?
+- id: I4
+  type: mapping
+  status: open
+  text: Das sächsische Gesetz zählt die Autopsie zu den Angaben zum Sterbefall. Der oBDS hat dafür kein
+    eigenes Feld und nennt sie nur bei der Diagnosesicherung und im TNM-Zusatz a. Wie wird sie gemeldet?
+- id: I5
+  type: privacy
+  status: open
+  text: 'Zugriffskonzept vor der produktiven Nutzung: Wer darf Todesursache und Autopsie sehen, und wie
+    wird beachtet, was die Patient:in dazu festgelegt hat?'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.palliative.dateOfDeath.v0.1

@@ -36,7 +36,8 @@ mapping to national/international implementation guides).
 
 ### 2. Not for clinical use
 
-These data elements are an **author draft** (`publication_status: AuthorDraft`), are **not
+These data elements are an **author draft** (`publication_status: AuthorDraft`), were **created
+with the support of AI language models** (see [`AI_USAGE.md`](AI_USAGE.md)), are **not
 clinically validated**, and the suggested codes (SNOMED CT, LOINC, ICD-10-GM, OPS, KDL …)
 have **not** been fully verified against terminology servers. They are **not** intended for
 use in direct patient care or for clinical decision-making, are **not medical advice**, are
@@ -137,7 +138,8 @@ Mapping auf nationale/internationale Implementation Guides).
 
 ### 2. Kein Einsatz in der Versorgung
 
-Die Datenelemente sind ein **Author Draft** (`publication_status: AuthorDraft`), **nicht
+Die Datenelemente sind ein **Author Draft** (`publication_status: AuthorDraft`), **mit
+Unterstützung von KI-Sprachmodellen erstellt** (siehe [`AI_USAGE.md`](AI_USAGE.md)), **nicht
 klinisch validiert**, und die vorgeschlagenen Codes (SNOMED CT, LOINC, ICD-10-GM, OPS, KDL …)
 sind **nicht** vollständig gegen Terminologie-Server verifiziert. Sie sind **nicht** für den
 Einsatz in der unmittelbaren Patient:innenversorgung oder zur klinischen Entscheidungsfindung

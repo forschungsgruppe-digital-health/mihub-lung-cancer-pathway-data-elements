@@ -1,3 +1,4 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
 id: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
 uuid: 6538983e-79df-57d1-8cdf-1763c68714b4
 schema_version: '2.0'
@@ -69,7 +70,9 @@ standard_mappings:
     SYST: Therapieart (16.3), Protokoll (16.4), Beginn (16.5), Menge_Substanz/Substanz (16.6), Ende (16.8)'
   notes: 'Feldnummern nach der oBDS-Feldliste (BAnz 12.07.2021), XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
     (OP_Typ, ST_Typ, SYST_Typ). Abgeglichen mit oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die Landeskrebsregister
-    geplant ab 01.04.2027): diese Felder unverändert gegenüber 3.0.5.'
+    geplant ab 01.04.2027): diese Felder unverändert gegenüber 3.0.5. Für die Meldung führen lungResectionProcedure,
+    radiotherapyCourse, systemicTherapyRegimenTreatment und, ab der zweiten Therapielinie, systemicTherapyRegimen,
+    jeweils mit ihren Teilen.'
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
   resource: Procedure
@@ -106,6 +109,10 @@ standard_mappings:
   path: MedicationStatement.medication[x] (coding:atcClassDe bzw. :atcClassEn, PZN, UNII); MedicationStatement.partOf
     (1..*) → Systemische Therapie (Procedure); MedicationStatement.effective[x]
   notes: Medikationsanteil der Systemtherapie (Basis MII MedicationStatement), Modul Onkologie 2026.0.3.
+constraints_de: Kurzform für die Hausarztpraxis. Ausführlich stehen die Behandlungen in lungResectionProcedure,
+  radiotherapyCourse und systemicTherapyRegimenTreatment, Systemtherapien ab der zweiten Therapielinie
+  in systemicTherapyRegimen. Frühere Bestrahlungen, nach denen vor einer neuen Strahlentherapie gefragt
+  wird, stehen in priorRadiotherapy.
 care_process:
   trigger: Therapieabschluss je Modalität; Übergabe an die Hausarztpraxis
   frequency:
@@ -219,7 +226,13 @@ provenance:
     - date: '2026-12-25'
       change: 2 Schritte der Pfadmodelle (mihub-lung-cancer-pathway v0.7.0-rc.3) zugeordnet; Zuordnung
         als „wahrscheinlich“ eingeschätzt.
-    reference: docs/audit-log.md §37; docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: Abgrenzung zu den Elementen der Therapie und zu priorRadiotherapy ergänzt; Behandlungen
+        der Therapiephase verknüpft; führende Elemente der Registerfelder genannt; offener Punkt zur Form
+        der Beziehungen ergänzt.
+    - date: '2026-12-27'
+      change: Verweis im offenen Punkt I1 um systemicTherapyRegimenTreatment ergänzt.
+    reference: docs/audit-log.md §37; docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -253,10 +266,10 @@ issues:
   status: open
   text: 'definition_de verlangt ''Schema, Zeitraum, Port'', mit datatype CodeableConcept ist aber nur
     die Modalität abbildbar. Vorschlag: Zeitraum über Procedure.performed[x] bzw. MedicationStatement.effective[x],
-    Schema über MedicationStatement/Regime (vgl. systemicTherapyRegimen). Der Port ist keine Tumortherapie
-    (Device/Portimplantation); ein eigenes Element erwägen oder den Port aus der Definition nehmen. Außerdem
-    die Rolle der ICD-10-GM-Z-Codes (Eigenanamnese, Condition im PVS) gegenüber den SNOMED-Prozedurcodes
-    in value_set.notes festhalten.'
+    Schema über MedicationStatement/Regime (vgl. systemicTherapyRegimenTreatment und systemicTherapyRegimen).
+    Der Port ist keine Tumortherapie (Device/Portimplantation); ein eigenes Element erwägen oder den Port
+    aus der Definition nehmen. Außerdem die Rolle der ICD-10-GM-Z-Codes (Eigenanamnese, Condition im PVS)
+    gegenüber den SNOMED-Prozedurcodes in value_set.notes festhalten.'
 - id: I2
   type: mapping
   status: open
@@ -268,10 +281,22 @@ issues:
     und 703423002 (Radiochemotherapie) gibt es dort kein direktes Ziel. Zu entscheiden: eine Abbildungstabelle
     Element-Code → Onko-Profil (Operation, Strahlentherapie, Systemische Therapie) und oBDS-Therapieart
     festlegen, insbesondere für Checkpoint-Inhibitor-, Erhaltungs- und Radiochemotherapie.'
+- id: I3
+  type: modelling
+  status: open
+  text: 'Die einzelnen Behandlungen hängen verschieden an diesem Element: Operation und Strahlentherapie
+    als Teile (Entscheidung vom 4.12.2026 zu Teilangaben), kurative Modalität und Systemtherapie als Unterbegriffe.
+    Welche Form soll für alle gelten?'
 related_elements:
 - relation: generalizes
   target: mihub.lung.followup.curativeTreatmentModality.v0.1
 - relation: generalizes
-  target: mihub.lung.surveillance.systemicTherapyRegimen.v0.1
+  target: mihub.lung.surveillance.systemicTherapyRegimen.v0.2
 - relation: isPartOf
   target: mihub.lung.followup.survivorshipCarePlan.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1
+- relation: generalizes
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

@@ -1,0 +1,194 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.pdl1ImmuneCellScore.v0.1
+uuid: d70aab8d-bc33-4067-90c8-add91022eef8
+schema_version: '2.1'
+name: pdl1ImmuneCellScore
+label_de: PD-L1-Expression auf Immunzellen (IC-Score)
+definition_de: Flächenanteil in Prozent, den Immunzellen mit PD-L1 (Programmed Death-Ligand 1) einnehmen
+  (Immune Cell Score, IC-Score), bestimmt mit Immunhistochemie an einer Gewebeprobe. Der Wert ergänzt
+  beim nicht-kleinzelligen Lungenkarzinom im Stadium IV den Anteil der Tumorzellen (TPS).
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: messwert
+datatype: Quantity
+cardinality: 0..*
+units:
+- '%'
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: Der Wert ist eine Prozentzahl. LOINC 105305-7 (Tumor area infiltrated with PD-L1 expressing immune
+    cells/Total tumor area [Area Fraction] in Tissue by Immune stain) bezieht sie auf die gesamte Tumorfläche.
+    SNOMED CT hat keinen Code für den Wert (Suche 2026-12-27).
+  codings:
+  - system: loinc
+    code: 105305-7
+    display: Tumor area infiltrated with PD-L1 expressing immune cells/Total tumor area [Area Fraction]
+      in Tissue by Immune stain
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-immunohistochemistry-pdl1
+  resource: Observation
+  path: Observation.component:ics-score.valueQuantity; Observation.component:ics-score.dataAbsentReason;
+    Observation.effectiveDateTime; Observation.specimen
+  notes: MII KDS Molekulares Tumorboard 2026.0.1. Pflicht sind der feste Code SNOMED CT 1234806008 „Observation
+    using immunohistochemistry“ und die Kategorien laboratory und biomarker-category. Der Wert steht in
+    component:ics-score mit dem festen Code C199175 des NCI Thesaurus; der Anzeigetext dort gehört zu
+    einem anderen Code, LOINC 83053-9 (Cells.programmed cell death ligand 1/Viable tumor cells in Tissue
+    by Immune stain). Das Profil beschreibt den Wert als Anteil an allen Zellen, die S3-Leitlinie als
+    Anteil an der Fläche. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld für PD-L1.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.code; Observation.valueQuantity; Observation.dataAbsentReason; Observation.effectiveDateTime;
+    Observation.specimen
+  notes: MII KDS Pathologie 2026.0.2. Für den Wert im Befundbericht; Einheit % (UCUM). Pflicht sind ein
+    Code (bevorzugt LOINC), die Kategorie laboratory und der Abschnitt des Berichts.
+instruction_de: 'Im Stadium IV vor der ersten Therapie zusammen mit pdl1TumorProportionScore aus dem Befund
+  übernehmen, mit Tag der Testung und Material. An zytologischen Präparaten und an vielen Proben aus einer
+  EBUS-TBNA (Nadelprobe mit Ultraschall über die Bronchien) lässt sich der Wert nicht bestimmen; dann
+  ohne Wert eintragen und diesen Grund nennen. Therapieempfehlungen im Stadium IV nutzen eine Grenze von
+  10 % (zum Beispiel Empf. 8.83 und 8.99). Verbindlichkeit: Leitlinie (Empf. 6.62, soll; das Ergebnis
+  ist als TPS und als IC-Score anzugeben).'
+constraints_de: Der Anteil der Tumorzellen steht in pdl1TumorProportionScore; für die Stadien IB bis III
+  verlangt die S3-Leitlinie nur diesen Wert (Empf. 6.60). Das Material steht in pathologySpecimen. Beim
+  kleinzelligen Lungenkarzinom wird der Wert nicht gebraucht; dort ist PD-L1 laut S3-Leitlinie kein verlässlicher
+  Biomarker (S. 435).
+care_process:
+  trigger: Bei einem nicht-kleinzelligen Lungenkarzinom im Stadium IV wird eine Gewebeprobe auf PD-L1
+    untersucht.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je untersuchte Probe ein Wert.
+  responsible_roles:
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Empf. 6.62: Im Stadium IV soll PD-L1 vor der ersten Therapie bestimmt werden;
+      anzugeben sind zwei Prozentwerte, einer für Tumorzellen (TPS) und einer für Immunzellen (IC-Score)
+      (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 176
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Hintergrund zu Empf. 6.62: Der IC-Score misst die Fläche der PD-L1-positiven
+      Immunzellen; an Zytologie und vielen EBUS-TBNA-Proben lässt er sich nicht angeben'
+    accessed: '2026-12-26'
+    locator: S. 178
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.2.1, Empf. 8.83: Beim Plattenepithelkarzinom im Stadium IV ohne behandelbare Mutation
+      soll eine Immuntherapie allein auch bei PD-L1 über 10 % auf Immunzellen angeboten werden (starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: ⊕⊕⊕⊝
+      scale: grade
+    accessed: '2026-12-26'
+    locator: S. 292
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.3.1, Empf. 8.99: Beim Nicht-Plattenepithelkarzinom gilt dieselbe Grenze; für Atezolizumab
+      nennt die Empfehlung 10 % der tumorinfiltrierenden Lymphozyten (Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: ⊕⊕⊕⊝
+      scale: grade
+    accessed: '2026-12-26'
+    locator: S. 313
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.3.1, Einleitung: Für die Monotherapie mit Atezolizumab nennt der Text mindestens
+      10 % der tumorinfiltrierenden Immunzellen'
+    accessed: '2026-12-26'
+    locator: S. 311
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.6.2, Abb. 7, Fußnote 2 (am Kasten zur Immuntherapie allein, Zweig PD-L1 ab 50 %):
+      Alternativ zählt ein IC-Score ab 10 %'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 35
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.6.2.2.1.2.1: Die Erhaltungstherapie mit Atezolizumab folgt auf eine Monotherapie
+      bei PD-L1 ab 50 % oder IC über 10 %'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 48
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - PD-L1
+  - IC-Score
+  - Immunzellen
+  - Immunhistochemie
+  - Immuntherapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pdl1ImmuneCellScore), 2026-12-26 an
+      den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kardinalität auf 0..* gesetzt; Grenzwerte mit Fundstellen und MII-Profil für PD-L1 ergänzt;
+        Umgang mit Proben, an denen der Wert nicht bestimmbar ist, beschrieben
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Keines der Pfadmodelle nennt PD-L1. Zugeordnet sind deshalb „Material untersuchen“ und „Tumorboard“.
+    Soll das Diagnostikmodell die Testung nennen?
+- id: I2
+  type: clinical
+  status: open
+  text: 'Die Grenze ist nicht einheitlich: über 10 % (Empf. 8.83 und 8.99; Onkopedia, S. 48), 10 % (Aufzählung
+    in denselben Empfehlungen) und ab 10 % (S3-Leitlinie, S. 311; Onkopedia, S. 35). Außerdem nennt die
+    S3-Leitlinie in der Aufzählung der Wirkstoffe die Grenze nur bei Atezolizumab. In Onkopedia steht
+    die Fußnote hinter dem letzten von drei Wirkstoffen, Pembrolizumab (Abb. 7, S. 35); ob sie für alle
+    drei gilt, bleibt offen. Welche Grenze gilt, und für welchen Wirkstoff?'
+- id: I3
+  type: clinical
+  status: open
+  text: Die S3-Leitlinie nennt den Wert einen Anteil an der Fläche (S. 178), sagt aber nicht, an welcher.
+    LOINC meint die gesamte Tumorfläche. Einmal ist von Immunzellen die Rede, einmal von tumorinfiltrierenden
+    Lymphozyten. Ist dasselbe gemeint, und welche Bezugsfläche gilt?
+- id: I4
+  type: source
+  status: open
+  text: Empf. 6.62 verlangt im Stadium IV auch den IC-Score, die Vorlage für den Bericht zur Biopsie (Tab.
+    46, S. 514) fragt nur allgemein nach PD-L1. Gehört er zu den Angaben, deren Fehlen im Bericht zu begründen
+    ist (Erhebungsbogen Pathologie der Deutschen Krebsgesellschaft, Kap. 8.11)?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.structuredPathologyReport.v0.1

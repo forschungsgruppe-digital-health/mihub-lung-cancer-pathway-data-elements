@@ -1,0 +1,168 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.cancerDiagnosisDate.v0.1
+uuid: 5393a6b3-cae4-4dd5-88de-ae9420ef0e54
+schema_version: '2.1'
+name: cancerDiagnosisDate
+label_de: Datum der Krebsdiagnose
+definition_de: Tag, an dem eine Ärztin oder ein Arzt die Krebsdiagnose zum ersten Mal gestellt hat, klinisch
+  oder mikroskopisch. Je Primärtumor gibt es ein Datum.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: diagnose
+datatype: date
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: Der Wert ist ein Datum; die Codes bezeichnen das Element. LOINC 21854-5 „Date first Dx Cancer“
+    meint das Datum der ersten Krebsdiagnose. SNOMED CT 432213005 ist allgemeiner und gilt für jede Diagnose.
+  codings:
+  - system: loinc
+    code: 21854-5
+    display: Date first Dx Cancer
+    role: concept
+  - system: snomed-ct
+    code: '432213005'
+    display: Date of diagnosis
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tumorzuordnung
+  path: Meldung/Tumorzuordnung/Diagnosedatum (Attribut Datumsgenauigkeit)
+  notes: 'Feld 5.6, Pflicht (1..1) in jeder Meldung. Die Genauigkeit ist ebenfalls Pflicht: E = taggenau,
+    T = Tag geschätzt, M = Monat geschätzt, V = vollständig geschätzt. Auch ein geschätztes Datum steht
+    im Schema als vollständiges Datum.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-diagnose-primaertumor
+  resource: Condition
+  path: Condition.extension:Feststellungsdatum (condition-assertedDate, valueDateTime)
+  notes: MII KDS Onkologie 2026.0.3. Pflicht (1..1), im Paket dem oBDS-Feld 5.6 zugeordnet. Condition.recordedDate
+    (Tag der Dokumentation) und Condition.onset[x] (Beginn der Krankheit) sind andere Angaben.
+instruction_de: 'Bei der Diagnosestellung je Primärtumor den genauen Tag eintragen. Nur ausnahmsweise
+  genügt Monat oder Jahr, dann mit Angabe der Genauigkeit. Es zählt die erste ärztliche Diagnose, auch
+  wenn sie noch nicht durch Gewebe gesichert ist. Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen
+  nach § 2 Abs. 5 Nr. 2 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von vier
+  Wochen; onkologischer Basisdatensatz, oBDS, Pflichtfeld 5.6).'
+constraints_de: Die Diagnose selbst steht in cancerDiagnosis, die Art der Sicherung in diagnosisConfirmationMethod.
+  Der Tag der Entnahme steht in tissueSamplingDate, die Daten der Pathologie stehen in structuredPathologyReport.
+  Der Tag, ab dem die Deutsche Krebsgesellschaft (DKG) einen Primärfall zählt, gehört zu centreCaseStatus.
+  Der Tag der Mitteilung an die Patient:in steht in diagnosisCommunication. Wann eine Fernmetastase festgestellt
+  wurde, steht in distantMetastasisSite (oBDS 11.2).
+care_process:
+  trigger: Die Krebsdiagnose wird zum ersten Mal gestellt.
+  frequency:
+    patterns:
+    - once
+    notes: Je Primärtumor einmal.
+  responsible_roles:
+  - physician
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Gateway_055e2yv
+    label: Lungenkarzinom gesichert?
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 5.6 Primärtumor Diagnosedatum: Tag der ersten ärztlichen Diagnose, klinisch oder mikroskopisch;
+      taggenau, nur ausnahmsweise Monat oder Jahr mit Angabe der Genauigkeit'
+    accessed: '2026-12-26'
+    locator: S. 10
+  - source: obds-xsd-3.1.0
+    section: 'Tumorzuordnung_Typ, Diagnosedatum: Pflichtfeld in jeder Meldung, mit Pflichtangabe der Genauigkeit'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 5 Nr. 2 und § 7 Abs. 1: Das Datum der Diagnosesicherung gehört zu den Angaben,
+      die innerhalb von vier Wochen an das Krebsregister zu melden sind'
+    accessed: '2026-12-26'
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 2 Buchst. b und Nr. 3: Zu den Angaben auf Bundesebene gehören Monat und Jahr
+      der Erstdiagnose und die Tage von der Diagnose bis zu Operation oder Therapiebeginn'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: '1.2.1.a: Ein Primärfall zählt ab der pathologischen Sicherung; ohne Sicherung gilt der Tag
+      der Tumorkonferenz'
+    accessed: '2026-12-26'
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu 1.2.1.a: Ein Fall zählt nach dem Datum der Erstdiagnose, auch wenn erst im folgenden
+      Jahr operiert wird'
+    accessed: '2026-12-26'
+    locator: S. 4
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.1, Empf. 8.79: Im Stadium IV sollte ein interdisziplinäres Zentrum möglichst innerhalb
+      von 10 Arbeitstagen nach der Diagnosestellung über die Behandlung entscheiden (starker Konsens,
+      geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 288
+  - source: obds-2021
+    section: 'Feld 6.1, Literaturhinweis zum Datum der Erkrankung: Folgt innerhalb von drei Monaten eine
+      höherwertige Sicherung, soll deren Datum gelten'
+    accessed: '2026-12-26'
+    locator: S. 11
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Diagnosedatum
+  - Erstdiagnose
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Eigenes Datumselement; greift den offenen Punkt I1 von cancerDiagnosis auf (dort fehlt ein
+        Feld für das Diagnosedatum)
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: 'Die Quellen meinen nicht denselben Tag: oBDS 5.6 die erste ärztliche Diagnose, auch ohne Gewebe;
+    das sächsische Krebsregistergesetz das Datum der Diagnosesicherung; die DKG die pathologische Sicherung
+    (1.2.1.a), in ihrer FAQ aber die Erstdiagnose. Die S3-Leitlinie setzt eine Frist ab der Diagnosestellung
+    (Empf. 8.79), sagt aber nicht, welcher Tag gemeint ist. Soll oBDS 5.6 für den Katalog gelten, wie
+    hier vorgeschlagen?'
+- id: I2
+  type: clinical
+  status: open
+  text: Ein Literaturhinweis im oBDS (zu Feld 6.1) verschiebt das Datum, wenn innerhalb von drei Monaten
+    eine höherwertige Sicherung folgt, zum Beispiel durch Histologie. Feld 5.6 nennt diese Regel nicht.
+    Soll das Datum dann geändert werden oder bleiben?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.primarycare.cancerDiagnosis.v0.1

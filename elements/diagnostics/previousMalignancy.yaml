@@ -1,0 +1,237 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.previousMalignancy.v0.1
+uuid: 02573842-72a2-494d-88ad-3f41f09cb695
+schema_version: '2.1'
+name: previousMalignancy
+label_de: Frühere Krebserkrankung
+definition_de: Krebserkrankung, die vor der jetzigen Diagnose festgestellt oder behandelt wurde. Dazu
+  gehört das Jahr der Diagnose.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: diagnose
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Eine bekannte Erkrankung mit ihrem ICD-10-GM-Code eintragen (http://fhir.de/CodeSystem/bfarm/icd-10-gm),
+    früheren Lungenkrebs zum Beispiel mit C34.9 (Bösartige Neubildung: Bronchus oder Lunge, nicht näher
+    bezeichnet). Das Registerfeld nimmt nur Codes an, die mit C oder D beginnen, und M72.4; Z85.- „Bösartige
+    Neubildung in der Eigenanamnese“ passt dort nicht. Ist kein ICD-Code bekannt: SNOMED CT 266987004
+    und die Krankheit als Text. Keine frühere Krebserkrankung bekannt: 700363003. Unbekannt: 261665006.
+    Der Elementcode LOINC 111843-9 „Previous history cancer“ steht in LOINC bei der Endoskopie des Verdauungstrakts
+    (Klasse ENDO.GI); sein Name ist aber allgemein gefasst.'
+  codings:
+  - system: loinc
+    code: 111843-9
+    display: Previous history cancer
+    role: concept
+  - system: snomed-ct
+    code: '266987004'
+    display: 'H/O: malignant neoplasm'
+    role: value
+  - system: snomed-ct
+    code: '700363003'
+    display: No history of malignant neoplastic disease
+    role: value
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose
+  path: Diagnose/Menge_Fruehere_Tumorerkrankung/Fruehere_Tumorerkrankung (Freitext, ICD, Diagnosedatum)
+  notes: 'Feld 5.9, freiwillig (0..1), nur in der Meldung der Diagnose; je frühere Erkrankung ein Eintrag.
+    Alle drei Teile sind freiwillig: Freitext (höchstens 255 Zeichen), ICD (Code und Version) und Diagnosedatum
+    (nur das Jahr). Einen Schlüssel für „keine“ oder „unbekannt“ gibt es nicht.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-fruehere-tumorerkrankung
+  resource: Condition
+  path: Condition.code.coding:icd10-gm; Condition.code.text; Condition.category:oncology; Condition.extension:assertedDate
+    (Diagnosedatum)
+  notes: MII KDS Onkologie 2026.0.3. Pflicht sind der Text zur Erkrankung (1..1) und die Kategorie mit
+    dem festen Code SNOMED CT 394593009 „Medical oncology“ (1..1). ICD-10-GM-Code und Diagnosedatum sind
+    freiwillig (0..1). Zum Code gehört immer die Version, als Datum genügt das Jahr. Das Profil Diagnose
+    Primärtumor verweist mit Condition.extension:occurredFollowing auf diese Einträge. Die Angabe „keine
+    bekannt“ ist nicht vorgesehen.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept
+  notes: FHIR R4 (4.0.1), ohne Profil. Nur für „keine bekannt“ (700363003) und „unbekannt“ (261665006),
+    weil das Register und das MII-Profil dafür nichts vorsehen. Observation.code ist LOINC 111843-9 „Previous
+    history cancer“.
+instruction_de: 'In der Anamnese nach früheren Krebserkrankungen fragen. Je Erkrankung einen Eintrag anlegen:
+  Name der Krankheit, ICD-10-GM-Code (falls bekannt) und Jahr der Diagnose. Den Code der Krankheit selbst
+  nehmen, nicht Z85.- (Krebs in der Vorgeschichte). Ist keine frühere Krebserkrankung bekannt, einen einzigen
+  Eintrag „keine bekannt“ anlegen. So ist zu erkennen, dass gefragt wurde. Gibt es keine Auskunft, „unbekannt“
+  eintragen. Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 Nr. 7 und § 7 Abs.
+  1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz,
+  oBDS, Feld 5.9, im Schema 3.1.0 freiwillig). In zertifizierten Zentren zählen Personen mit einem früheren
+  Tumor in der Auswertung zum Follow-up (Nachbeobachtung) und zum Gesamtüberleben nicht mit (Datenblatt
+  der Deutschen Krebsgesellschaft, DKG, Matrix, Fußnoten 2 und 7). Nach der Leitlinie soll die Angabe
+  einfließen, wenn abgeschätzt wird, ob ein Lungenrundherd bösartig ist (Empf. 6.29 und 6.38). Ohne anderen
+  Hinweis gelten ihre Empfehlungen zum zufällig entdeckten Rundherd nur, wenn weder jetzt noch früher
+  eine Krebserkrankung bekannt ist (S. 143).'
+constraints_de: Das jetzige Lungenkarzinom steht in cancerDiagnosis. Ein Rückfall oder ein neuer Zweittumor
+  in der Nachsorge steht in recurrenceOrSecondPrimary; wird der Zweittumor als neue Diagnose gemeldet,
+  ist der erste Tumor die frühere Krebserkrankung. Gleichzeitig entdeckte weitere Tumoren gehören nicht
+  hierher. Ob zwei Lungentumoren zusammengehören, steht in tumorClonalityAnalysis. Krebs bei Verwandten
+  steht in familyHistoryOfCancer, die frühere Krebsbehandlung in cancerTreatmentHistory, eine frühere
+  Bestrahlung in priorRadiotherapy. Andere Begleiterkrankungen stehen in comorbidity.
+care_process:
+  trigger: Die Anamnese wird bei Verdacht auf Lungenkrebs oder nach der Diagnose erhoben.
+  frequency:
+    patterns:
+    - once
+    notes: Je Primärtumor einmal. Der onkologische Basisdatensatz sieht die Angabe in der Meldung der
+      Diagnose vor.
+  responsible_roles:
+  - physician
+  - tumor-documentalist
+  role_notes: Welche Berufsgruppe nach früheren Krebserkrankungen fragt, sagen die gelesenen Quellen nicht.
+    Für die Meldung an das Krebsregister ist in einer Einrichtung die ärztliche Leitung zuständig; sie
+    kann die Pflicht auf eine Ärzt:in übertragen (SächsKRegG § 7 Abs. 2).
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0frr8ic
+    label: Anamnese & körperl. Untersuchung durchführen
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1nls1q7
+    label: Rundherdabklärung durchführen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_0oitch6
+    label: Komorbiditäten klinisch bewerten
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 5.9 Frühere Tumorerkrankungen: Tumoren aus der Vorgeschichte, früher festgestellt oder
+      behandelt; als Freitext oder ICD-10-GM-Code, mit Jahr der Diagnose'
+    accessed: '2026-12-26'
+    locator: S. 10
+  - source: obds-xsd-3.1.0
+    section: 'Diagnose_Typ, Menge_Fruehere_Tumorerkrankung: Freiwillig; je Erkrankung Freitext, ICD-Code
+      und Jahr; ein Schlüssel für „keine“ fehlt'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 5 Nr. 7 und § 7 Abs. 1: Frühere Tumoren samt Diagnosedatum gehören zu den Angaben,
+      die innerhalb von vier Wochen an das Krebsregister zu melden sind'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Blatt Matrix_Lunge, Fußnoten 2 und 7: Wer schon früher einen Tumor hatte, gleich welcher
+      Art, zählt in den Spalten zum Follow-up (N bis Z) und beim Gesamtüberleben nicht mit'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Matrix_Lunge, Fußnoten 2 und 7
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Empf. 6.29: Bei einem neuen Lungenrundherd unter 3 cm soll eine bekannte Krebserkrankung
+      in die Schätzung eingehen, ob er bösartig ist (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 136
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Empf. 6.38: Besteht ein subsolider Rundherd ab 5 mm nach drei Monaten weiter,
+      soll die Einschätzung auch früheren Lungenkrebs berücksichtigen (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 139
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Empf. 6.32: Bei Rundherden unter 5 mm sollte die CT-Kontrolle entfallen, wenn
+      das Risiko gering ist und keine Krebserkrankung besteht oder bestand (starker Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 137
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Patientengruppe und Hintergrundtext: Ohne anderen Hinweis gelten die Empfehlungen
+      nur, wenn weder jetzt noch früher Krebs bekannt ist; das Mayo-Modell entstand ohne Personen mit
+      früherem Lungenkrebs oder mit Krebs außerhalb des Brustkorbs in den letzten fünf Jahren'
+    accessed: '2026-12-26'
+    locator: S. 143, 144
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Frühere Krebserkrankung
+  - Anamnese
+  - Vorerkrankung
+  - Zweittumor
+  - Krebsregister
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Neues Element für das Registerfeld 5.9; bisher kam das Feld nur in den Zuordnungen von cancerDiagnosis
+        und recurrenceOrSecondPrimary vor
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: Welche Krankheiten zählen? Das Registerfeld heißt „Frühere Tumorerkrankungen“ und nimmt auch D-Codes
+    an, zum Beispiel D00-D09 „In-situ-Neubildungen“ und D10-D36 „Gutartige Neubildungen“. Die Beispiele
+    der MII enthalten eine In-situ-Erkrankung und einen Hautkrebs. C44 „Sonstige bösartige Neubildungen
+    der Haut“ ist in Sachsen dagegen nur bei ungünstiger Prognose zu melden (SächsKRegG § 2 Abs. 3 Satz
+    2). Sollen Vorstufen, gutartige Tumoren und C44 hier stehen?
+- id: I2
+  type: source
+  status: open
+  text: Das Sächsische Krebsregistergesetz nennt das Datum der Diagnose, das Registerfeld nimmt nur das
+    Jahr auf, das MII-Profil beides. Genügt das Jahr, oder soll ein bekanntes genaues Datum eingetragen
+    werden?
+- id: I3
+  type: mapping
+  status: open
+  text: Das Registerfeld kennt weder „keine“ noch „unbekannt“. Bleibt es leer, ist nicht zu erkennen,
+    ob gefragt wurde. Bleibt „keine bekannt“ nur im eigenen System, oder soll es als Freitext gemeldet
+    werden?
+- id: I4
+  type: modelling
+  status: open
+  text: cancerDiagnosis darf für die Hausarztpraxis alle Krebsdiagnosen enthalten und führt auch den Code
+    Z85.1 für früheren Lungenkrebs (dort offener Punkt I2). Für das Krebsregister (Feld 5.9) gilt dieses
+    Element. Soll Z85.1 dort entfallen?
+- id: I5
+  type: scope
+  status: open
+  text: Die Anmerkung am Pfadschritt zur Anamnese nennt Raucher-, Berufs- und Familienanamnese, aber keine
+    frühere Krebserkrankung. Soll das Pfadmodell ergänzt werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.primarycare.cancerDiagnosis.v0.1

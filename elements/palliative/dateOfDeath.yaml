@@ -1,0 +1,184 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.palliative.dateOfDeath.v0.1
+uuid: df703d60-13b9-42a4-bdaf-d7791bf6aa23
+schema_version: '2.1'
+name: dateOfDeath
+label_de: Sterbedatum
+definition_de: Tag, an dem die Patient:in gestorben ist. Ist auch die Uhrzeit bekannt, gehört sie dazu.
+phase: palliative
+tumor_entity:
+- NSCLC
+- SCLC
+category: stammdaten
+datatype: dateTime
+cardinality: 0..1
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist ein Datum, bei bekannter Uhrzeit mit Uhrzeit. Die Codes bezeichnen das Element:
+    SNOMED CT 399753006 und LOINC 81954-0 „Date of death [Date]“ für den Tag, LOINC 81956-5 „Date and
+    time of death [TimeStamp]“, wenn auch die Uhrzeit angegeben ist.'
+  codings:
+  - system: snomed-ct
+    code: '399753006'
+    display: Date of death
+    role: concept
+  - system: loinc
+    code: 81954-0
+    display: Date of death [Date]
+    role: concept
+  - system: loinc
+    code: 81956-5
+    display: Date and time of death [TimeStamp]
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tod
+  path: Meldung/Tod/Sterbedatum
+  notes: Feld 20.1, Pflicht in der Todesmeldung (1..1), genauer Tag ohne Uhrzeit.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-person/StructureDefinition/Patient
+  resource: Patient
+  path: Patient.deceased[x]:deceasedDateTime
+  notes: MII KDS Basismodule 2027.0.0, Modul Person. Freiwillig (0..1). Statt des Datums lässt das Profil
+    auch nur ja oder nein zu (deceasedBoolean).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tod
+  resource: Observation
+  path: Observation.effective[x]
+  notes: MII KDS Onkologie 2026.0.3. In diesem Profil zum tumorbedingten Tod ist das Sterbedatum (Feld
+    20.1) der Zeitpunkt der Beobachtung; Wert und Einstufung gehören zur Todesursache.
+instruction_de: 'Eintragen, sobald der Tod bekannt ist. Den genauen Tag angeben, die Uhrzeit nur, wenn
+  sie bekannt ist. Zeitspannen nicht eintragen, sie werden aus diesem Datum berechnet: die ersten 30 Tage
+  nach einer Operation, die letzten 72 Stunden, 7 Tage, 14 Tage und 2 Jahre vor dem Tod und die Tage seit
+  der Diagnose. Mit der Angabe schonend umgehen: Angehörige sollen einfühlsam und zeitnah informiert werden,
+  und wer davon erfahren darf, richtet sich weiter nach dem Willen der Patient:in. Verbindlichkeit: Krebsregister
+  (Meldepflicht, in Sachsen nach § 2 Abs. 3 Satz 1 Nr. 7, Abs. 4 Nr. 7 und § 7 Abs. 1 Sächsisches Krebsregistergesetz,
+  SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Pflichtfeld 20.1 der Todesmeldung);
+  Zertifizierung (Deutsche Krebsgesellschaft, DKG, nur zertifizierte Zentren: 10.3.2, 10.6.1 und Kennzahl
+  14).'
+constraints_de: Woran die Patient:in gestorben ist, steht in tumorRelatedDeath. Dass die Sterbephase begonnen
+  hat, steht in dyingPhaseDiagnosed. Dass eine Therapie durch den Tod endete, steht in radiotherapyEndReason
+  und systemicTherapyEndReason. Die Meldung an das Krebsregister steht in cancerRegistryNotification.
+  Die 30-Tage-Letalität ist kein eigenes Element; sie wird aus lungResectionDate und dem Sterbedatum berechnet.
+care_process:
+  trigger: Der Tod der Patient:in wird bekannt.
+  frequency:
+    patterns:
+    - once
+    notes: Einmal, auch wenn die Patient:in erst nach dem Ende der Behandlung stirbt.
+  responsible_roles:
+  - physician
+  - tumor-documentalist
+  role_notes: Zertifizierte Zentren erheben Sterbefälle für alle ihre Patient:innen (DKG 10.6.1). Das
+    sächsische Krebsregister gleicht das Sterbedatum zusätzlich mit dem Melderegister ab und erhält die
+    Todesbescheinigungen (SächsKRegG § 20).
+  pathway_refs:
+  - model: lung-cancer-palliative-care-pathway.bpmn
+    element_id: Event_1ccabc5
+    label: Patient:in verstorben
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 20.1 Sterbedatum: Datum des Todes, taggenau'
+    accessed: '2026-12-26'
+    locator: S. 29
+  - source: obds-xsd-3.1.0
+    section: 'Tod_Typ, Sterbedatum: Pflicht in jeder Todesmeldung, nur als genauer Tag'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 7, Abs. 4 Nr. 7 und § 7 Abs. 1: Der Tod ist Meldeanlass, das Sterbedatum
+      gehört zu den Identitätsdaten, die Frist beträgt vier Wochen'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 14 und Matrix Ergebnisqualität: Anteil der Primärfälle, die innerhalb von 30 Tagen
+      nach anatomischer Lungenresektion gestorben sind (höchstens 5 %); freiwillig auch das Gesamtüberleben'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 14 und Blatt Matrix_Lunge
+  - source: dkg-eb-lunge-k1
+    section: '10.3.2 und 10.6.1: Die Tumordokumentation muss Sterbefälle mit Datum auswerten können; Sterbefälle
+      sind für alle Patient:innen des Zentrums zu erheben'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3, Hintergrund: Operationsletalität meint nach üblicher Definition Todesfälle innerhalb
+      von 30 Tagen nach der Operation'
+    accessed: '2026-12-26'
+    locator: S. 217
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 24, Qualitätsindikatoren 3, 4, 6 und 11: Sie beziehen sich auf die letzten 7 Tage,
+      72 Stunden, 14 Tage und 2 Jahre vor dem Tod'
+    accessed: '2026-12-26'
+    locator: S. 638 bis 640 und 643
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 21.6, Empf. 21.37: Angehörige sollen einfühlsam und zeitnah informiert werden (starker
+      Konsens, geprüft 2026); laut Hintergrund gelten Kontaktsperren weiter'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 554
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Sterbedatum
+  - Tod
+  - 30-Tage-Letalität
+  - Überlebenszeit
+  - Krebsregister
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat dateOfDeath), 2026-12-26 an den Primärquellen
+      neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Verweis auf Qualitätsindikator 5 entfernt (in der Leitlinie 3.1 unbesetzt), Seitenangabe
+        zu Indikator 11 berichtigt, Indikator 3, Kennzahl 14, DKG-Erhebungsbogen, S3-Leitlinie Lungenkarzinom
+        und sächsisches Gesetz ergänzt, Hinweise zum schonenden Umgang und zum Zugriff aufgenommen
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: 'Zugriffskonzept vor der produktiven Nutzung: Wer darf das Sterbedatum sehen, und wie werden Kontaktsperren
+    beachtet, die die Patient:in zu Lebzeiten festgelegt hat?'
+- id: I2
+  type: modelling
+  status: open
+  text: Qualitätsindikator 4 der Palliativleitlinie misst die letzten 72 Stunden vor dem Tod, das Krebsregister
+    kennt nur den Tag. Soll die Uhrzeit in der Palliativversorgung Pflicht sein?
+- id: I3
+  type: scope
+  status: open
+  text: Nur das Palliativmodell hat einen Schritt für den Tod. Patient:innen sterben auch nach einer Operation,
+    während der Therapie oder in der Nachsorge. Soll das Element trotzdem in der Phase Palliativ stehen,
+    und brauchen die anderen Modelle einen solchen Schritt?
+- id: I4
+  type: scope
+  status: open
+  text: Die DKG (10.6.1) verlangt auch die Angabe, dass der Kontakt zu einer Patient:in verloren ging
+    (Lost to Follow-up). Dafür gibt es kein Element. Soll es im nächsten Durchgang der Nachsorge entstehen?

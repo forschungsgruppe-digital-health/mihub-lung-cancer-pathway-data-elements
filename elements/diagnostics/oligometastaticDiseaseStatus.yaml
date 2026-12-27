@@ -1,0 +1,212 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.oligometastaticDiseaseStatus.v0.1
+uuid: d3c32698-9c9a-47d2-867a-189774d6003b
+schema_version: '2.1'
+name: oligometastaticDiseaseStatus
+label_de: Oligometastasierung – Ergebnis der Prüfung
+definition_de: Ergebnis der Prüfung, ob beim nicht-kleinzelligen Lungenkarzinom (NSCLC) nur wenige Fernmetastasen
+  vorliegen und eine Behandlung aller Herde mit Heilungsabsicht in Frage kommt. Geprüft wird vor Beginn
+  einer Therapie und noch einmal, wenn zuerst eine Systemtherapie gegeben wurde.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: diagnose
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Elementcode bezeichnet die Erkrankung; der Wert sagt, ob sie vorliegt oder nicht. Weitere
+    Angaben sind Komponenten: der Zeitbezug mit NCIt C213959 „Synchronous Metastasis“ (synchron) oder
+    C213957 „Metachronous Metastasis“ (metachron) und die verwendete Definition als Text. C213957 ist
+    eine Näherung, denn der Begriff setzt eine gescheiterte erste Behandlung voraus. Beide NCIt-Codes
+    kennt nur der MII TermServ (NCIt 26.0.5). SNOMED CT hat 255237009 „Synchronous“, aber keinen Begriff
+    für metachron; 255215002 „Asynchronous“ sagt nur, dass etwas nicht gleichzeitig ist.'
+  codings:
+  - system: snomed-ct
+    code: '1255358009'
+    display: Oligometastatic malignant neoplasm
+    role: concept
+  - system: snomed-ct
+    code: '52101004'
+    display: Present
+    role: value
+  - system: snomed-ct
+    code: '2667000'
+    display: Absent
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code, Observation.valueCodeableConcept, Observation.component, Observation.method,
+    Observation.effectiveDateTime
+  notes: Zeitbezug in Observation.component, verwendete Definition als Text in Observation.method. Der
+    onkologische Basisdatensatz (oBDS 3.1.0) und der MII KDS Onkologie 2026.0.3 haben kein Feld für dieses
+    Ergebnis. Das Register kennt die Oligometastasierung nur als Ziel einer Bestrahlung (Schlüssel O);
+    das steht in radiotherapyIntent.
+instruction_de: 'Vor Beginn der Therapie im Tumorboard prüfen und das Ergebnis eintragen. Beginnt die
+  Behandlung mit der Systemtherapie, nach 3 bis 4 Monaten erneut prüfen und einen neuen Eintrag machen
+  (S3-Leitlinie, Abb. 17). Die verwendete Definition nennen, zum Beispiel höchstens 5 Metastasen in 3
+  Organen. Liegt eine Oligometastasierung vor, den Zeitbezug angeben. Synchron heißt: Primärtumor und
+  Metastasen werden zur selben Zeit festgestellt. Metachron heißt: Die Metastasen treten mindestens 6
+  Monate nach der Erstdiagnose auf; damals gab es keine Fernmetastasen, und die Behandlung hatte Heilungsabsicht.
+  Zur Bestätigung sollten Ganzkörper-FDG-PET/CT und Schädel-MRT vorliegen (Empf. 8.154). Verbindlichkeit:
+  Leitlinie (Empf. 8.81, soll). Bei Oligometastasierung verlangt die Deutsche Krebsgesellschaft (DKG,
+  nur zertifizierte Zentren) weitere Angaben für die Tumorkonferenz (Erhebungsbogen 1.2.5).'
+constraints_de: Zahl und Größe der Herde stehen in oligometastaticBurden, die Orte in distantMetastasisSite,
+  die Sicherung durch die Pathologie in metastasisPathologyFinding. Die örtliche Behandlung der Herde
+  steht in localAblativeTherapyOfMetastases, das Ziel der gesamten Therapie in treatmentIntent. Nicht
+  gemeint sind wenige Metastasen, die nach einer Systemtherapie von vielen übrig bleiben, und ein Fortschreiten
+  an einzelnen Stellen unter Therapie (S3-Leitlinie S. 396). Ein europäischer Konsens zur synchronen Form
+  schließt auch einen diffusen Befall von Hirnhäuten, Herzbeutel, Pleura, Mesenterium oder Knochenmark
+  und einen malignen Pleuraerguss aus (S3-Leitlinie S. 393).
+care_process:
+  trigger: Fernmetastasen sind nachgewiesen und eine Therapie wird geplant.
+  frequency:
+    patterns:
+    - per-event
+    notes: Beginnt die Behandlung mit der Systemtherapie, wird nach 3 bis 4 Monaten mit CT und Schädel-MRT
+      erneut geprüft, ob höchstens 5 Fernmetastasen vorliegen (S3-Leitlinie, Abb. 17).
+  responsible_roles:
+  - tumor-board
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Gateway_1e565nj
+    label: Metastasen vorhanden?
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.1, Empf. 8.81: Vor einer Therapie soll geprüft werden, ob eine Oligometastasierung
+      mit möglicher Heilungsabsicht vorliegt (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 288
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Statement 8.152: Begrenzte Metastasierung, bei der alle Herde mit Heilungsabsicht
+      behandelt werden; die Definitionen reichen von einer bis zu höchstens 3 bis 5 Fernmetastasen (Konsens,
+      geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 389
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Statement 8.153: Synchron heißt zeitgleich mit dem Primärtumor, metachron mindestens
+      6 Monate nach der Erstdiagnose ohne Fernmetastasen (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 389
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Empf. 8.154: Zur Bestätigung sollten Ganzkörper-FDG-PET/CT und Schädel-MRT
+      erfolgen (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 389
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Hintergrund: Europäischer Konsens zur synchronen Form: höchstens 5 Metastasen
+      in 3 Organen, kein diffuser Befall; davon getrennt sind Restmetastasen nach Systemtherapie und Oligoprogression'
+    accessed: '2026-12-26'
+    locator: S. 393, 396
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Abb. 17: Prüfung auf höchstens 5 Fernmetastasen nach der Bildgebung; ohne örtliche
+      Behandlung vorab erneut nach 3 bis 4 Monaten Systemtherapie'
+    accessed: '2026-12-26'
+    locator: S. 405
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.2.5: Definition der Oligometastasierung; Zahl, Ort und Größe der Metastasen müssen
+      zur prätherapeutischen Tumorkonferenz vorliegen'
+    accessed: '2026-12-26'
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.6.1: Bis zu 5 Metastasen in 3 Organen; die Definition ist umstritten'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 31
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Oligometastasierung
+  - OMD
+  - synchron
+  - metachron
+  - Stadium IV
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat oligometastaticDiseaseStatus), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kardinalität auf 0..* gesetzt, Codes für den Zeitbezug aus der Codeliste genommen, verwendete
+        Definition als Angabe aufgenommen, erneute Prüfung nach Systemtherapie (Abb. 17) und DKG-Erhebungsbogen
+        ergänzt, Zuordnung zum Registerfeld der Bestrahlung entfernt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Welche Definition gilt im Katalog? Statement 8.152 (S. 389) nennt eine Spanne von einer bis zu
+    höchstens 3 bis 5 Fernmetastasen und weist darauf hin, dass die Daten meist von Menschen mit höchstens
+    zwei stammen. Der Text auf S. 393 nennt höchstens 5 in 3 Organen. Onkopedia (S. 31) nennt die Definition
+    umstritten.
+- id: I2
+  type: clinical
+  status: open
+  text: Wann ist eine Oligometastasierung metachron? Statement 8.153 (S. 389) verlangt mindestens 6 Monate
+    nach einer Erstdiagnose ohne Fernmetastasen und eine Behandlung mit Heilungsabsicht. Der Text auf
+    S. 395 nennt meist mehr als 6 Monate, weniger als 5 Metastasen und keine Bedingung für den Primärtumor.
+    Für Metastasen, die früher auftreten, fehlt ein Wert.
+- id: I3
+  type: scope
+  status: open
+  text: Metachrone Metastasen zeigen sich oft erst in der Nachsorge oder Surveillance. Soll das Element
+    auch dort gelten?
+- id: I4
+  type: modelling
+  status: open
+  text: Das Pfadmodell hat keinen eigenen Schritt für diese Prüfung. Reicht die Zuordnung zum Tumorboard?
+- id: I5
+  type: terminology
+  status: open
+  text: Für metachron fehlt ein passender Standardcode. Soll die NCIt-Näherung gelten oder ein Text?
+related_elements:
+- relation: hasPart
+  target: mihub.lung.diagnostics.oligometastaticBurden.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.distantMetastasisSite.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.stagingPetCt.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.stagingBrainImaging.v0.1

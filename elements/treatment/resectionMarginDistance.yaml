@@ -1,0 +1,194 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.resectionMarginDistance.v0.1
+uuid: cb7741ab-57ff-43fe-861e-af5fe796ab82
+schema_version: '2.1'
+name: resectionMarginDistance
+label_de: Abstand des Tumors zum Resektionsrand
+definition_de: Kleinster Abstand des Tumors zu einem Resektionsrand des Resektats in Millimetern. Zu jedem
+  Wert gehört die Angabe, welcher Rand gemeint ist, zum Beispiel der Rand am Bronchus.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: messwert
+datatype: Quantity
+cardinality: 0..*
+units:
+- mm
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'SNOMED CT 395550003 passt für jeden einzelnen Rand; 384891002 und LOINC 33737-8 „Distance of
+    tumor from closest margin“ gelten nur für den Rand, der dem Tumor am nächsten liegt. Welcher Rand
+    das ist, bezeichnen 1268605007 (Surgical margin closest to primary malignant neoplasm in lung resection
+    specimen) und LOINC 33738-6 „Closest margin“. Werte für die Teilangabe Resektionsrand: Bronchus 1156995007
+    (Bronchial surgical margin), Gefäße 1156996008 (Vascular surgical margin), nur Arterien 1366075002
+    (Arterial surgical margin), Lungengewebe 1156988003 (Parenchymal surgical margin). Für die Ränder
+    an Perikard, Mediastinum und Thoraxwand hat SNOMED CT keinen eigenen Code. Teilangabe Tumor am Rand:
+    1156492001 (Presence of primary malignant neoplasm of lung at surgical margin in resected lung specimen),
+    für den Bronchus 1156621005 (Presence of primary malignant neoplasm of lung at bronchial surgical
+    margin in resected lung specimen), entsprechend für Gefäße 1156622003 und für Lungengewebe 1156623008,
+    mit den Antworten 52101004 (Present) und 2667000 (Absent). Für die Lage zur Klammernaht wurde kein
+    Code gefunden.'
+  codings:
+  - system: snomed-ct
+    code: '395550003'
+    display: Distance of malignant neoplasm from surgical margin in excised specimen
+    role: concept
+  - system: snomed-ct
+    code: '384891002'
+    display: Distance of malignant neoplasm from closest surgical margin in excised specimen
+    role: concept
+  - system: loinc
+    code: 33737-8
+    display: Distance of tumor from closest margin
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.valueQuantity; Observation.component; Observation.specimen
+  notes: MII KDS Pathologie 2026.0.2. Je Rand eine Beobachtung; Resektionsrand, Tumor am Rand und Klammernaht
+    stehen in component. Pflicht sind ein Code (bevorzugt LOINC), die Kategorie laboratory und der Abschnitt
+    des Berichts. Der onkologische Basisdatensatz (oBDS 3.1.0) hat für die Lunge kein Feld; Abstände führt
+    er nur in den Modulen für Darmkrebs und malignes Melanom.
+instruction_de: 'Für jedes Resektat und jeden untersuchten Rand den kleinsten Abstand in mm eintragen,
+  vor allem für Bronchus und Gefäße. Nach einer anatomischen Resektion gehört auch der Rand am Lungengewebe
+  dazu, bei örtlich fortgeschrittenem Tumor oder erweiterter Resektion zum Beispiel auch der Rand an Perikard,
+  Mediastinum oder Thoraxwand. Angeben, ob der Tumor sichtbar in den Rand eingewachsen ist und wie er
+  zur Klammernaht liegt, wenn der Rand geklammert ist. Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft,
+  DKG, Erhebungsbogen Lunge 5.2.2, nur zertifizierte Zentren: Ränder an Arterien, Bronchus und Lungengewebe
+  getrennt untersuchen; Erhebungsbogen Pathologie 8.11: Angaben, die die Leitlinie fordert); Leitlinie
+  (Empf. 6.46 und 6.54, soll).'
+constraints_de: Nur am Resektat gemessen. Ob nach der Operation Tumor zurückgeblieben ist, steht in residualTumorClassification.
+  Einwachsen in Nachbarstrukturen steht in tumorExtentAndPleuralInvasion, die Tumorgröße in pathologicalTumorSize.
+care_process:
+  trigger: Die Pathologie untersucht das Resektat.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Resektat und Rand ein Wert.
+  responsible_roles:
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.2, Empf. 6.46: Es soll erfasst werden, wie der Tumor zu den Rändern liegt und wie
+      weit er von ihnen entfernt ist, vor allem am Bronchus (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 162
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.7, Empf. 6.54: Die histologische Untersuchung der Ränder soll Standard sein, vor
+      allem an Bronchus und Gefäßen, bei erweiterter Resektion zum Beispiel auch an Perikard, Mediastinum
+      oder Thoraxwand (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 171
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.7, Hintergrund zu Empf. 6.54: Bei geklammertem Rand wird die Lage des Tumors zur
+      Naht erfasst und der Rand untersucht, der nach dem Abschneiden der Naht entsteht'
+    accessed: '2026-12-26'
+    locator: S. 171
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.2, Tab. 47 (Stand 03/2025): Die Vorlage fragt, ob der Tumor sichtbar in einen Rand
+      einwächst, und nach dem kleinsten Abstand in mm'
+    accessed: '2026-12-26'
+    locator: S. 515–516
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 5.2.2: Zu einer anatomischen Lungenresektion gehört, dass die Ränder an Arterien, Bronchus
+      und Lungengewebe getrennt pathologisch untersucht werden'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2, Empf. 8.14: Bei Tumoren bis 2 cm im äußeren Lungendrittel und gesichertem N0
+      ist die Segmentresektion gleichwertig, wenn der Abstand am Lungengewebe den Tumordurchmesser übertrifft
+      (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 215
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.11: Die Berichte müssen für Makroskopie und Mikroskopie die Angaben enthalten, die
+      die Leitlinie fordert; fehlende Angaben sind zu begründen'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Resektionsrand
+  - Sicherheitsabstand
+  - Bronchus
+  - Klammernaht
+  - Resektat
+  - Pathologie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat resectionMarginDistance), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kategorie Messwert statt Befund; Empf. 6.54, die Regel zur Klammernaht (S. 171), DKG-Erhebungsbogen
+        Lunge 5.2.2 und Pathologie 8.11 als Fundstellen ergänzt; Codes für die einzelnen Ränder und die
+        Teilangabe Klammernaht ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Welcher Wert gilt, wenn der Tumor bis in den Rand reicht: 0 mm oder kein Wert? Die Quellen sagen
+    dazu nichts.'
+- id: I2
+  type: clinical
+  status: open
+  text: Bei einem geklammerten Rand wird die Naht abgeschnitten und der neue Rand untersucht (S. 171).
+    Wird der Abstand bis zur Klammernaht oder bis zum neuen Rand gemessen?
+- id: I3
+  type: modelling
+  status: open
+  text: Die Vorlage (Tab. 47) fragt nur nach sichtbarem Einwachsen in den Rand. Soll auch mikroskopischer
+    Tumor hier je Rand stehen, oder genügt R1 in residualTumorClassification?
+- id: I4
+  type: terminology
+  status: open
+  text: Für die Ränder an Perikard, Mediastinum und Thoraxwand und für die Lage zur Klammernaht fehlen
+    Standardcodes. Sollen sie beantragt werden?
+- id: I5
+  type: source
+  status: open
+  text: Die FAQ der Deutschen Krebsgesellschaft (Stand 11.12.2026, S. 10) führt noch die Anforderung 8.13,
+    nach der die Pathologie die Resektionsränder angeben muss. Im Erhebungsbogen Pathologie ist dieses
+    Kapitel gestrichen. Gilt die Anforderung noch, oder deckt Kap. 8.11 sie ab?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1

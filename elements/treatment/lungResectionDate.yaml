@@ -1,0 +1,148 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.lungResectionDate.v0.1
+uuid: 0e16bec6-6eb8-4bda-8c1c-8300c0fdf109
+schema_version: '2.1'
+name: lungResectionDate
+label_de: Datum der Lungenresektion
+definition_de: Tag, an dem die Lungenresektion durchgeführt wurde. Jede Operation hat ihr eigenes Datum.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: Der Wert ist ein Datum; die Codes bezeichnen das Element. SNOMED CT 439272007 ist allgemeiner
+    und gilt für jedes Verfahren. In FHIR steht das Datum direkt an der Operation (Procedure.performedDateTime)
+    und braucht dort keinen Code.
+  codings:
+  - system: loinc
+    code: 80992-1
+    display: Date and time of surgery
+    role: concept
+  - system: snomed-ct
+    code: '439272007'
+    display: Date of procedure
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP
+  path: OP/Datum
+  notes: Feld 13.2, Pflicht (1..1), nur taggenau.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.performedDateTime
+  notes: MII KDS Onkologie 2026.0.3. Pflicht (1..1), nur als Zeitpunkt, nicht als Zeitraum.
+instruction_de: 'Zu jeder Lungenresektion das Datum taggenau eintragen. Fristen werden daraus berechnet
+  und nicht einzeln erfasst, zum Beispiel die 30 Tage für die Letalität nach der Operation und beim nicht-kleinzelligen
+  Lungenkarzinom (NSCLC) die 60 Tage bis zur adjuvanten Chemotherapie. Auch für die Mindestmenge zählt
+  der Tag der Operation, nicht der Tag der Aufnahme. Verbindlichkeit: Krebsregister (Meldepflicht, in
+  Sachsen nach § 2 Abs. 5 Nr. 6 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb
+  von vier Wochen; onkologischer Basisdatensatz, oBDS, Pflichtfeld 13.2); Mindestmengenregelungen des
+  Gemeinsamen Bundesausschusses (§ 3 Abs. 4); Zertifizierung (Deutsche Krebsgesellschaft, DKG, Kennzahl
+  14, nur zertifizierte Zentren).'
+constraints_de: Nicht das Datum des Pathologiebefunds (resectionPathologyReport) und nicht das Datum der
+  TNM-Klassifikation (pathologicalTnmClassification). Das Sterbedatum steht in dateOfDeath.
+care_process:
+  trigger: Eine Lungenresektion wurde durchgeführt.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Operation ein Eintrag.
+  responsible_roles:
+  - thoracic-surgeon
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_1tnk1np
+    label: Resektion durchführen
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 13.2: Datum der Operation, taggenau anzugeben'
+    accessed: '2026-12-26'
+    locator: S. 18
+  - source: obds-xsd-3.1.0
+    section: 'OP_Typ, Datum: Pflichtfeld, nur als taggenaues Datum'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 Nr. 6 und § 7 Abs. 1: Der Abschluss einer operativen
+      Therapie ist Meldeanlass; ihr Beginn gehört zu den Daten, die innerhalb von vier Wochen zu melden
+      sind'
+    accessed: '2026-12-26'
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 3 Buchst. a Doppelbuchst. aa und bb: Die Krebsregister übermitteln Monat
+      und Jahr der Operation und die Tage seit der Diagnose an das Zentrum für Krebsregisterdaten'
+    accessed: '2026-12-26'
+  - source: gba-mm-r
+    section: '§ 3 Abs. 4: Für die Mindestmenge zählt bei Operationen der Tag, an dem operiert wurde'
+    accessed: '2026-12-26'
+    locator: S. 5
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 14: Anteil der Operierten, die innerhalb von 30 Tagen nach der Resektion gestorben
+      sind'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 14
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2, Hintergrund: Zur Operationsletalität zählen Todesfälle bis 30 Tage nach der
+      Operation'
+    accessed: '2026-12-26'
+    locator: S. 217
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Empf. 8.42: Beim NSCLC im Stadium II/III soll nach R0-Resektion ohne Vorbehandlung
+      und ohne EGFR- oder ALK-Veränderung die adjuvante Chemotherapie innerhalb von 60 Tagen erfolgen
+      (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 251
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Operationsdatum
+  - Lungenresektion
+  - 30-Tage-Letalität
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: 'Neues Element: Das Datum war im alten Entwurf ein Teil von lungResectionProcedure; das
+        Register führt es als eigenes Pflichtfeld (13.2)'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1

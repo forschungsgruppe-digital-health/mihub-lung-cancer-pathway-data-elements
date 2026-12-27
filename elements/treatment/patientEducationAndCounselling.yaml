@@ -1,0 +1,231 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.patientEducationAndCounselling.v0.1
+uuid: ea48f7a7-15fa-41ad-9902-c24598c8eab7
+schema_version: '2.1'
+name: patientEducationAndCounselling
+label_de: Beratung und Anleitung zur Therapie
+definition_de: Tag einer strukturierten Beratung oder Anleitung der Patient:in oder ihrer Angehörigen
+  zur Therapie. Dazu gehören das Thema und die Angabe, ob eine schriftliche Information ausgehändigt wurde.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: kontakt-visite
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist der Tag der Beratung; der Code bezeichnet das Element. Für einzelne Themen gibt
+    es eigene Codes. Unterbegriffe des Elementcodes sind 385787006 Chemotherapy care education (Chemotherapie)
+    und 410168004 Radiation therapy care education (Bestrahlung). Keine Unterbegriffe sind 304531008 Treatment
+    side effects education (Nebenwirkungen einer Behandlung) und 396080005 Medication side effect education
+    (Nebenwirkungen von Arzneimitteln). Für den Hinweis auf das Risiko für Blutgerinnsel ist 725256009
+    „Education about prevention of thromboembolism“ eine Näherung. Für die Information über die ambulante
+    spezialfachärztliche Versorgung passt keiner dieser Codes. Teilangaben: Themen als Text. Schriftliche
+    Information ausgehändigt: 699823003 Provision of written information. Beraten wurden: Patient:in,
+    Angehörige oder Pflegende. Beratende Berufsgruppe.'
+  codings:
+  - system: snomed-ct
+    code: '710534005'
+    display: Education about treatment regime
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct (710534005); Procedure.performed[x]; Procedure.performer.actor
+  notes: MII KDS Basismodule 2027.0.0 (Prozedur). performed[x] ist Pflicht und trägt den Tag des Gesprächs,
+    performer nennt, wer es geführt hat. Für die Themen gibt es kein eigenes Feld. Der onkologische Basisdatensatz
+    (oBDS 3.1.0) hat kein Feld für dieses Gespräch.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.sent; Communication.topic (710534005); Communication.payload; Communication.sender;
+    Communication.recipient
+  notes: FHIR R4 (4.0.1), ohne Profil. sent ist der Tag des Gesprächs, payload nennt die Themen, sender
+    und recipient die Beteiligten. status ist Pflicht.
+instruction_de: 'Für jede strukturierte Beratung oder Anleitung einen Eintrag anlegen. Dazu gehören: Tag;
+  Thema; ob eine schriftliche Information ausgehändigt wurde; wer beraten wurde (Patient:in, Angehörige
+  oder Pflegende); welche Berufsgruppe beraten hat. Themen sind zum Beispiel: medikamentöse Tumortherapie;
+  Verhalten während und nach der Bestrahlung; Zeichen von Nebenwirkungen; Vorbeugen gegen Nebenwirkungen,
+  etwa mit Mundspülungen. Bei einer Immuntherapie gehören die Zeichen immunvermittelter Nebenwirkungen
+  dazu, auch solcher nach dem Ende der Therapie, bei einer ROS1-Fusion der Hinweis auf das erhöhte Risiko
+  für Blutgerinnsel. In der ambulanten spezialfachärztlichen Versorgung (ASV) gehört die Information beim
+  ersten Kontakt hierher: über diese Versorgungsform sowie das behandelnde Team und seine Leistungen.
+  Verbindlichkeit: Zertifizierung. Die Erhebungsbögen der Deutschen Krebsgesellschaft (DKG) für Lunge
+  (1.8.2 und 6.2.2) und ambulante Onkologie (C6) verlangen den Nachweis, aber nur für die Beratung durch
+  die Pflege. In der ASV ist die Information beim ersten Kontakt zu dokumentieren (ASV-Richtlinie, § 15).
+  Die S3-Leitlinie Supportive Therapie empfiehlt Beratung zu einzelnen Themen, zum Beispiel zu immunvermittelten
+  Nebenwirkungen (Empf. 13.2, soll), zu Mundspülungen bei Risiko für eine Entzündung der Mundschleimhaut
+  (Empf. 7.3, soll) und zum Schutz vor dem Hand-Fuß-Syndrom (Empf. 8.18, soll). Auf das Risiko für Blutgerinnsel
+  bei einer ROS1-Fusion soll nach der S3-Leitlinie Lungenkarzinom hingewiesen werden (Empf. 8.140).'
+constraints_de: 'Die Aufklärung vor der Einwilligung steht in treatmentInformedConsent. Der Hinweis auf
+  Angebote wie Sozialdienst oder Selbsthilfe steht in supportServicesInformation. Eigene Elemente haben:
+  Tabakentwöhnung (tobaccoCessationCounselling), Sozialdienst (socialServiceCounselling), Rehabilitation
+  und Sozialrecht (rehabilitationAndSocialCounselling), psychoonkologische Gespräche (psychoOncologyContact),
+  Ernährungsberatung (nutritionalCounselling) und Erhalt der Fruchtbarkeit (fertilityPreservationCounselling).
+  Die Untersuchungen vor und während einer Immuntherapie stehen in immunotherapySafetyAssessment, die
+  Maßnahme gegen eine Nebenwirkung selbst in supportiveMeasure, die Vorbeugung gegen Blutgerinnsel in
+  thromboembolismProphylaxis.'
+care_process:
+  trigger: Die Patient:in oder ihre Angehörigen brauchen eine Beratung oder Anleitung zur Therapie. In
+    der ASV ist auch der erste Kontakt ein Anlass.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Beratung oder Anleitung ein Eintrag, während des ganzen Verlaufs (Erhebungsbogen Lunge 1.8.2).
+  responsible_roles:
+  - nurse
+  - physician
+  role_notes: Die Nachweispflicht der DKG gilt nur für die Beratung durch die Pflege (Erhebungsbögen Lunge
+    1.8.2 und 6.2.2, ambulante Onkologie C6). Wer beraten hat, steht in der Teilangabe Berufsgruppe.
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Immun
+    label: Immuntherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_10yzvbq
+    label: an Behandlungstermin(en) teilnehmen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Monitoring
+    label: Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.8.2 und 6.2.2: Die onkologische Pflege berät Patient:innen strukturiert und leitet
+      sie an, auch Angehörige; die Beratung ist nachzuweisen'
+    accessed: '2026-12-26'
+  - source: dkg-eb-haematoonkologie-e1
+    section: 'Kap. C6 und C18: Die Beratung durch die Pflege ist nachzuweisen; schriftliche Informationen,
+      etwa zu Immuntherapie und Impfungen, sollen ausgehändigt werden'
+    accessed: '2026-12-26'
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.15: Patient:innen müssen schriftliche Hinweise zum Verhalten während und nach der
+      Bestrahlung bekommen, beim Lungenkrebs auch zur Raucherentwöhnung; Gespräche werden je Patient:in
+      dokumentiert'
+    accessed: '2026-12-26'
+  - source: gba-asv-rl
+    section: '§ 15 S. 1 und 2; Anlage 1.1, Tumorgruppe 5, Nr. 2 und 3.2 Buchst. o: Die Information beim
+      ersten Kontakt ist zu dokumentieren; Beratung zu Medikamenten und Nebenwirkungen gehört zum Umfang,
+      Informationsmaterial ist bereitzustellen'
+    accessed: '2026-12-26'
+    locator: S. 13, 55 und 59
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.1.2, Empf. 13.2: Nicht nur Patient:innen, auch Angehörige und Pflegende sollen
+      erfahren, woran sie immunvermittelte Nebenwirkungen erkennen, auch nach dem Ende der Therapie (starker
+      Konsens, neu 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 629
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.1.3.1, Empf. 13.5: Wer schon eine Autoimmunerkrankung hat, sollte vor der Immuntherapie
+      erfahren, dass das Risiko für Schübe und immunvermittelte Nebenwirkungen höher ist (starker Konsens,
+      neu 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 632
+  - source: s3-supportive-2.1
+    section: 'Kap. 7.3.1.2, Empf. 7.3 und Kap. 8.3.4.1, Empf. 8.18: Droht eine Entzündung der Mundschleimhaut,
+      sollen Patient:innen zu vorbeugenden Mundspülungen angeleitet werden; zum Schutz vor dem Hand-Fuß-Syndrom
+      sollen sie beraten werden (beide starker Konsens, geprüft 2025)'
+    recommendation_grade: A
+    evidence_level:
+      value: '5'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 202 und 276
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.6.2, Empf. 8.140: Bei einer ROS1-Fusion sollen Patient:innen auf das erhöhte Risiko
+      für Blutgerinnsel in Venen und Arterien hingewiesen werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 375
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Beratung
+  - Patientenschulung
+  - Pflegeberatung
+  - Nebenwirkungen
+  - Immuntherapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat immuneRelatedAdverseEventEducation),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name immuneRelatedAdverseEventEducation
+    - date: '2026-12-26'
+      change: Aus der Aufklärung über immunvermittelte Nebenwirkungen wird ein Element für jede strukturierte
+        Beratung oder Anleitung zur Therapie; die Aufklärung ist darin ein Thema, ihre Fundstellen sind
+        übernommen
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Empf. 13.2 der S3-Leitlinie Supportive Therapie sagt nicht, wann über immunvermittelte Nebenwirkungen
+    aufzuklären ist. Soll es vor der ersten Gabe sein, und soll es wiederholt werden?
+- id: I2
+  type: clinical
+  status: open
+  text: Keine der gelesenen Quellen gibt eine vollständige Liste der Themen vor. Welche Themen soll der
+    Katalog festlegen?
+- id: I3
+  type: clinical
+  status: open
+  text: Soll auch die Form der Beratung eingetragen werden (persönlich, per Video oder am Telefon), wie
+    in diagnosisCommunication? Keine der gelesenen Quellen verlangt es.
+- id: I4
+  type: source
+  status: open
+  text: Empf. 13.2 der S3-Leitlinie Supportive Therapie nennt auch Pflegende. Sind Pflegefachpersonen
+    gemeint oder Angehörige, die pflegen?
+- id: I5
+  type: modelling
+  status: open
+  text: Den Nachweis verlangt die DKG nur für die Beratung durch die Pflege. Soll auch die ärztliche Beratung
+    eingetragen werden, oder steht sie schon in treatmentInformedConsent?
+- id: I6
+  type: source
+  status: open
+  text: Schriftliche Informationen müssen in der Radioonkologie ausgehändigt werden (7.15), in der ambulanten
+    Onkologie sollen sie es (C18). Dass die Übergabe zu dokumentieren ist, sagen beide Stellen nicht ausdrücklich.
+    Soll die Teilangabe trotzdem Pflicht sein?
+- id: I7
+  type: scope
+  status: open
+  text: Die Information nach § 15 der ASV-Richtlinie betrifft die Versorgungsform und das Team, nicht
+    die Therapie. Passt sie als Thema hierher, oder braucht sie ein eigenes Element?

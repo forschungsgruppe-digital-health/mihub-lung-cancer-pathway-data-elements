@@ -1,3 +1,4 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
 id: mihub.lung.primarycare.diagnosticReportDocument.v0.1
 uuid: 9b1bd81c-3174-5d5c-b0fb-d31dec7cd833
 schema_version: '2.0'
@@ -88,6 +89,9 @@ standard_mappings:
   notes: Strukturierte Alternative für Biopsie-, Histologie- und Zytologiebefunde (das Modul typisiert
     Pathologiebefunde u. a. als KDL PT080102 und PT260102, ValueSet mii-vs-patho-composition-type-kdl);
     Modul Patho 2026.0.2 (Profilversion 2026.0.0).
+constraints_de: Allgemeines Befunddokument für alle Untersuchungen, auch für die Bildgebung vor der Therapie.
+  Berichte der Pathologie mit einzelnen Angaben stehen in structuredPathologyReport (Biopsie und Zytologie)
+  und resectionPathologyReport (Operationspräparat).
 care_process:
   trigger: nach jeder diagnostischen Untersuchung; Übergabe
   frequency:
@@ -97,10 +101,12 @@ care_process:
   - radiologist
   - pathologist
   - pulmonologist
+  - nuclear-medicine-physician
   data_flows:
   - system: ris-pacs
     actor_roles:
     - radiologist
+    - nuclear-medicine-physician
     usage_type: capture
     sector: sektorenuebergreifend
   - system: lis-patho
@@ -229,7 +235,10 @@ provenance:
     - date: '2026-12-25'
       change: 4 Schritte der Pfadmodelle (mihub-lung-cancer-pathway v0.7.0-rc.3) zugeordnet; Zuordnung
         als „sicher“ eingeschätzt.
-    reference: docs/audit-log.md §37; docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: Abgrenzung zu structuredPathologyReport und resectionPathologyReport ergänzt; beide Berichte
+        als Teile verknüpft; Nuklearmedizin als Rolle ergänzt (Bericht zur PET/CT).
+    reference: docs/audit-log.md §37; docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -278,3 +287,7 @@ related_elements:
   target: mihub.lung.followup.brainMriFinding.v0.2
 - relation: generalizes
   target: mihub.lung.screening.structuredScreeningReport.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.structuredPathologyReport.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1

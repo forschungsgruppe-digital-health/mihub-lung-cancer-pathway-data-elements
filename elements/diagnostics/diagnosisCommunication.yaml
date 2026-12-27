@@ -1,0 +1,211 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.diagnosisCommunication.v0.1
+uuid: ac7276e0-7461-4188-9af3-41243526118d
+schema_version: '2.1'
+name: diagnosisCommunication
+label_de: Mitteilung der Diagnose an die Patient:in (Datum, Form)
+definition_de: Tag des Gesprächs, in dem die behandelnde Ärzt:in der Patient:in die Diagnose Lungenkrebs
+  mitgeteilt hat, und die Form des Gesprächs. Gemeint ist die erste Mitteilung einer Diagnose, nicht jedes
+  spätere Gespräch.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: kontakt-visite
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist der Tag des Gesprächs; der Code bezeichnet das Element. Teilangaben: Thema ist
+    hier immer die Diagnose. Form: persönlich (1269515004 Face to face consultation with patient), Video
+    (719410009 Consultation via video conference) oder Telefon (386472008 Telephone consultation), dieselbe
+    Werteliste wie in consultationModality. 395672005 Cancer diagnosis discussed with patient bezeichnet
+    eine Situation, nicht das Gespräch selbst, und ist im Profil Prozedur der Medizininformatik-Initiative
+    (MII) nicht zugelassen.'
+  codings:
+  - system: snomed-ct
+    code: '310867007'
+    display: Informing patient of diagnosis
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct (310867007); Procedure.performed[x]; Procedure.performer.actor
+  notes: MII KDS Basismodule 2027.0.0 (Prozedur). performed[x] ist Pflicht und trägt den Tag des Gesprächs,
+    performer nennt, wer es geführt hat. Für Themen und Form gibt es kein eigenes Feld. Der onkologische
+    Basisdatensatz (oBDS 3.1.0) hat kein Feld für dieses Gespräch.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.sent; Communication.topic (310867007); Communication.medium; Communication.payload;
+    Communication.sender; Communication.recipient; Communication.about
+  notes: 'FHIR R4 (4.0.1), ohne Profil. sent ist der Tag des Gesprächs, payload nennt die Themen, sender
+    und recipient die Beteiligten. medium ist die Form (HL7 v3-ParticipationMode: FACE „face-to-face“,
+    VIDEOCONF „videoconferencing“, PHONE „telephone“). status ist Pflicht. about verweist auf die Diagnose.'
+instruction_de: 'Nach dem Gespräch den Tag und die Form eintragen: persönlich, per Video oder am Telefon.
+  Die Diagnose soll persönlich mitgeteilt werden. Video oder Telefon kommen nur infrage, wenn es dafür
+  besondere Gründe gibt oder die Patient:in es ausdrücklich wünscht. Die Zeit bis zur Mitteilung wird
+  berechnet und nicht eingetragen; ab wann sie zählt, ist noch offen. Verbindlichkeit: Gesetz für das
+  Gespräch (die Diagnose ist zu Beginn der Behandlung verständlich zu erklären, § 630c Abs. 2 Bürgerliches
+  Gesetzbuch, BGB; ob auch der Eintrag Pflicht ist, ist offen) und Zertifizierung. Der Erhebungsbogen
+  Lunge der Deutschen Krebsgesellschaft (DKG) verlangt das persönliche Gespräch mit einer Ärzt:in und
+  nennt als Frist weniger als eine Woche (2.1.6). Gespräche über Diagnose und Therapieplanung sind je
+  Patient:in zu dokumentieren (2.1.8). Nach der S3-Leitlinie Lungenkarzinom soll vor allem die behandelnde
+  Ärzt:in über die Krankheit aufklären (Empf. 7.3); nach ihrem Hintergrundtext gehören Inhalt, Zeitpunkt,
+  Ort und Dauer eines Aufklärungsgesprächs in die Akte (Kap. 7.1). Die S3-Leitlinie Psychoonkologie empfiehlt
+  das persönliche Gespräch (Empf. 11.7, soll) und nennt die Ausnahmen (Empf. 11.8, kann).'
+constraints_de: Nur die erste Mitteilung einer Diagnose. Das Datum der Diagnose selbst steht in cancerDiagnosisDate.
+  Ein Gespräch über einen auffälligen Befund, bevor die Diagnose feststeht, gehört nicht hierher; in der
+  Früherkennung steht es in abnormalResultDiscussion. Wann der Befundbericht der Früherkennung übermittelt
+  wurde, steht in resultCommunicationToPatient. Das Gespräch über die Empfehlung der Tumorkonferenz steht
+  in tumorBoardRecommendationDisclosure. Worüber die Patient:in insgesamt schon aufgeklärt ist und ob
+  sie auf die Aufklärung verzichtet hat, steht in illnessDisclosureStatus.
+care_process:
+  trigger: Die Diagnose Lungenkrebs ist gesichert.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Diagnose ein Eintrag, für die erste Mitteilung.
+  responsible_roles:
+  - physician
+  role_notes: Die Diagnose teilt immer die behandelnde Ärzt:in mit (Erhebungsbogen Lunge 1.6.3). Auch
+    nach der S3-Leitlinie Lungenkarzinom soll vor allem sie aufklären (Empf. 7.3).
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Event_0prcubq
+    label: 'Zeit bis zur Mitteilung der Diagnose: < 1 Woche'
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_03l52fk
+    label: Patientengespräch (Diagnosestellung?)
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Event_07chlkt
+    label: Gespräch zur Diagnose und Behandlungsoptionen
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0prym4y
+    label: Befundergebnisse besprechen
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 2.1.6 und 1.6.3: Eine Diagnose, vor allem eine bösartige, teilt immer die behandelnde
+      Ärzt:in persönlich mit; bis dahin vergeht weniger als eine Woche'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 2.1.8: Gespräche und Informationen zu Diagnose und Therapieplanung werden für jede
+      Patient:in in Arztbriefen und Aufzeichnungen dokumentiert'
+    accessed: '2026-12-26'
+  - source: bgb
+    section: '§ 630c Abs. 2 S. 1 und Abs. 4: Zu Beginn der Behandlung ist die Diagnose verständlich zu
+      erklären; ausnahmsweise entfällt das, etwa wenn die Patient:in ausdrücklich verzichtet'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.3.1, Empf. 7.3: Über Krankheit und Verlauf soll vor allem die behandelnde Ärzt:in
+      aufklären; wie weit die Aufklärung ist, soll nachvollziehbar in der Akte stehen (Konsens, geprüft
+      2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 193
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.2 und 7.3.1, Hintergrundtext: Ist der Lungenkrebs gesichert, soll die behandelnde
+      Ärzt:in aufklären; schwerwiegende Diagnosen sollten grundsätzlich persönlich mitgeteilt werden,
+      nicht am Telefon oder digital'
+    accessed: '2026-12-26'
+    locator: S. 193 und 194
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.1, Hintergrundtext: Inhalt, Zeitpunkt, Ort und Dauer eines Aufklärungsgesprächs gehören
+      in die Akte'
+    accessed: '2026-12-26'
+    locator: S. 190 und 191
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 11.1, Empf. 11.7: Schlechte Nachrichten sollen in einem persönlichen Gespräch überbracht
+      werden, nicht telefonisch oder digital (starker Konsens, neu 2023)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 148
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 11.1, Empf. 11.8: Telemedizinische Wege sind möglich, wenn besondere Gründe vorliegen
+      oder die Patient:in es ausdrücklich wünscht (starker Konsens, neu 2023)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 148
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Diagnosemitteilung
+  - Patientengespräch
+  - Aufklärung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat diagnosisCommunication), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Mehrfach erfassbar (0..*), Form als Teilangabe mit der Werteliste von consultationModality
+        statt eigener Codes, Fundstellen auf den gültigen Erhebungsbogen Lunge (K1) umgestellt und um
+        § 630c BGB sowie die S3-Leitlinien Lungenkarzinom und Psychoonkologie ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Der Erhebungsbogen (2.1.6) sagt nicht, wann die Woche bis zur Mitteilung beginnt. Zählt der Befund
+    der Pathologie, cancerDiagnosisDate oder ein anderes Ereignis?
+- id: I2
+  type: source
+  status: open
+  text: Der Erhebungsbogen (2.1.6) verlangt das persönliche Gespräch und nennt keine Ausnahme. Die S3-Leitlinie
+    Psychoonkologie (Empf. 11.8) lässt in besonderen Fällen telemedizinische Wege zu. Erfüllt ein solches
+    Gespräch die Anforderung des Erhebungsbogens?
+- id: I3
+  type: modelling
+  status: open
+  text: Sollen auch die Mitteilung eines gutartigen Ergebnisses und die eines Rezidivs hier stehen? Der
+    Erhebungsbogen spricht allgemein von der Diagnose, vor allem bei bösartigem Befund.
+- id: I4
+  type: source
+  status: open
+  text: § 630c Bürgerliches Gesetzbuch (BGB) verlangt, die Diagnose zu erklären. § 630f BGB nennt Aufklärungen
+    als Inhalt der Behandlungsakte, diese Information aber nicht ausdrücklich; die S3-Leitlinie Lungenkarzinom
+    (S. 190) liest ihn weiter. Ist der Eintrag gesetzlich Pflicht?
+- id: I5
+  type: modelling
+  status: open
+  text: Das übergreifende Modell setzt die Mitteilung vor die Behandlungsplanung, das Planungsmodell setzt
+    das Gespräch zur Diagnose hinter die Tumorkonferenz. Im Diagnostikmodell nennt kein Schritt die Mitteilung
+    der Diagnose; dort werden nur Befunde besprochen, zuletzt nach der Tumorkonferenz („Befund-ergebnisse
+    besprechen“). An welcher Stelle des Pfads soll die Mitteilung stehen?
+- id: I6
+  type: modelling
+  status: open
+  text: Die S3-Leitlinie Lungenkarzinom will auch Ort und Dauer eines Aufklärungsgesprächs in der Akte
+    haben (S. 190 und 191). Sollen beide als Teilangaben dazukommen, wie in treatmentInformedConsent?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.cancerDiagnosisDate.v0.1

@@ -1,0 +1,283 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.adverseEventCtcaeTreatment.v0.1
+uuid: 48643127-1b87-4f29-a3f2-3f72bb021c85
+schema_version: '2.1'
+name: adverseEventCtcaeTreatment
+label_de: Nebenwirkung der Tumortherapie in der Therapiephase (CTCAE)
+definition_de: Nebenwirkung einer Systemtherapie oder Strahlentherapie der Therapiephase, mit Art und
+  Schweregrad nach den Common Terminology Criteria for Adverse Events (CTCAE) und der benutzten CTCAE-Version.
+  Festgehalten wird auch, wenn keine Nebenwirkung aufgetreten ist oder wenn es nicht bekannt ist.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  uri: https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events
+  notes: 'Die Art ist ein Begriff aus den CTCAE des National Cancer Institute (Adresse unter uri). Die
+    SNOMED-CT-Codes sind Beispiele: Strahlenpneumonitis 84004001, Nervenschaden 767659008, Paravasat 95384003,
+    Übelkeit und Erbrechen 18846006, immunvermittelte Darmentzündung 1345085000. Je nach auslösender Therapie
+    passen allgemein auch 62014003 „Adverse reaction to drug“ und 1336223005 „Disorder due to radiotherapy“.
+    Teilangaben: Schweregrad (1: 255604002 „Mild“, 2: 6736007 „Moderate severity“, 3: 24484000 „Severe“,
+    4: 442452003 „Life threatening severity“, 5: 399166001 „Fatal“, wie in adverseEventCtcaeGrade; keine:
+    260413007 „None“, unbekannt: 261665006 „Unknown“); CTCAE-Version (4, 4.03, 5.0, 6.0, Sonstige); Datum;
+    auslösende Therapie; immunvermittelt (ja oder nein); Folge für die Therapie (unverändert fortgeführt,
+    unterbrochen, Dosis verringert, beendet). Für die Folge bei Medikamenten hat der NCI Thesaurus passende
+    Begriffe (vollständig nur am MII TermServ abrufbar): C49504 „Dose Not Changed“, C49501 „Drug Interrupted“,
+    C49505 „Dose Reduced“ und C49502 „Drug Withdrawn“. Der Katalog führt keine MedDRA-Codes, weil ihre
+    Weitergabe beschränkt ist.'
+  codings:
+  - system: snomed-ct
+    code: '281647001'
+    display: Adverse reaction
+    role: concept
+  - system: snomed-ct
+    code: '84004001'
+    display: Radiation pneumonitis
+    role: value
+  - system: snomed-ct
+    code: '767659008'
+    display: Peripheral neuropathy due to and following antineoplastic therapy
+    role: value
+  - system: snomed-ct
+    code: '95384003'
+    display: Injection site extravasation
+    role: value
+  - system: snomed-ct
+    code: '18846006'
+    display: Chemotherapy-induced nausea and vomiting
+    role: value
+  - system: snomed-ct
+    code: '1345085000'
+    display: Immune checkpoint inhibitor therapy induced enterocolitis
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: SYST
+  path: SYST/Nebenwirkungen (Grad_maximal2_oder_unbekannt oder Menge_Nebenwirkung/Nebenwirkung mit Art,
+    Grad und Version)
+  notes: 'Felder 15.1 bis 15.3, Pflicht (1..1). Entweder der höchste Grad K (keine), 1, 2 oder U (unbekannt),
+    oder jede Nebenwirkung ab Grad 3 einzeln (3, 4, 5) mit Art und Version (4, 4.03, 5.0, 6.0, Sonstige).
+    Die Art kann als Bezeichnung gemeldet werden. Keine Felder für Datum und immunvermittelt. Zur Folge
+    für die Therapie gibt es nur den Grund des Endes (Feld 16.7): A = Abbruch wegen Nebenwirkungen, R
+    = reguläres Ende mit Dosisreduktion; er steht in systemicTherapyEndReason.'
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: ST
+  path: ST/Nebenwirkungen (Grad_maximal2_oder_unbekannt oder Menge_Nebenwirkung/Nebenwirkung mit Art,
+    Grad und Version)
+  notes: Gleicher Aufbau wie bei der Systemtherapie, ebenfalls Pflicht (1..1). Nach der Feldbeschreibung
+    von 2021 zählen hier akute Nebenwirkungen bis zum 90. Tag nach Beginn der Bestrahlung. Einen Abbruch
+    wegen Nebenwirkungen meldet der Grund des Endes (Feld 14.13, Schlüssel A); er steht in radiotherapyEndReason.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event
+  resource: AdverseEvent
+  path: AdverseEvent.event.text; AdverseEvent.event.coding.version; AdverseEvent.seriousness; AdverseEvent.suspectEntity.instance;
+    AdverseEvent.date
+  notes: MII KDS Onkologie 2026.0.3. Der Grad ist Pflicht (seriousness, feste Liste 1 bis 5, K, U), ebenso
+    der Verweis auf die auslösende Therapie (suspectEntity). Die CTCAE-Version steht in event.coding.version.
+    Keine Felder für immunvermittelt und Folge für die Therapie. event.coding ist fest an eine MedDRA-Liste
+    gebunden; ohne einen solchen Code steht die Art in event.text, und für die Version bleibt kein Platz.
+    Der Abstimmungsentwurf 2027.0.0-ballot.1 bringt ein eigenes Feld für die Version und einen Platz für
+    SNOMED-CT-Codes.
+instruction_de: 'Unter der Therapie regelmäßig nach Nebenwirkungen fragen und jede mit Art, Grad, CTCAE-Version
+  und Tag des Auftretens eintragen, dazu die auslösende Therapie. Bei einer Immuntherapie wird vor jeder
+  Gabe gefragt (S3-Leitlinie Supportive Therapie, Tab. 99). Ist keine aufgetreten, „keine“ eintragen;
+  ist nichts bekannt, „unbekannt“. Grad 5 heißt, dass die Nebenwirkung zum Tod geführt hat. Eintragen,
+  was mit der Therapie geschah: unverändert fortgeführt, unterbrochen, Dosis verringert oder beendet.
+  Bei Checkpoint-Inhibitoren auch angeben, ob die Nebenwirkung immunvermittelt ist. Für das Register gilt:
+  bis Grad 2 nur der höchste Grad je Therapie, ab Grad 3 jede Nebenwirkung einzeln; bei einer Bestrahlung
+  nur bis zum 90. Tag nach dem Beginn. Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach §
+  2 Abs. 5 Nr. 6 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen;
+  onkologischer Basisdatensatz, oBDS, Felder 15.1 bis 15.3); Zertifizierung (Deutsche Krebsgesellschaft,
+  DKG, nur zertifizierte Zentren: Erhebungsbogen Lunge 6.2.10.a, Radioonkologie 7.12 und 7.13).'
+constraints_de: 'Eine Nebenwirkung steht bei der Therapie, die sie ausgelöst hat. Nebenwirkungen einer
+  Systemtherapie ab der zweiten Therapielinie stehen in adverseEventCtcae mit adverseEventCtcaeGrade,
+  immunvermittelte dort in immuneRelatedAdverseEvent. Komplikationen einer Operation stehen in postoperativeComplication.
+  Nach dem Ende der Therapie gehören noch hierher: Nebenwirkungen einer Bestrahlung bis zum 90. Tag nach
+  ihrem Beginn und immunvermittelte Nebenwirkungen. Was sonst in der Nachsorge neu auftritt oder fortbesteht,
+  steht in postTherapyComplication, die Diagnose in der Hausarztakte in treatmentSideEffectOrComplication.
+  Eine Polyneuropathie oder ein Paravasat steht mit Art und Grad hier; den Nervenstatus vor der Therapie
+  hält neurotoxicityAssessment, die Angaben des Dokumentationsbogens zum Paravasat hält extravasationEvent.
+  Auch eine Thrombose unter der Therapie gehört hierher, ihre Vorbeugung in thromboembolismProphylaxis.
+  Die Behandlung der Nebenwirkung steht in supportiveMeasure, die Untersuchung unter Immuntherapie in
+  immunotherapySafetyAssessment. Endet die Therapie, steht der Grund in systemicTherapyEndReason oder
+  radiotherapyEndReason. Beginn, Ende und Grund einer Bestrahlungspause stehen in radiotherapyCourse,
+  eine von Beginn an verringerte Dosis in systemicTherapyRegimenTreatment. Die Todesursache steht in tumorRelatedDeath.'
+care_process:
+  trigger: Unter oder nach einer Systemtherapie oder Strahlentherapie tritt eine Nebenwirkung auf, oder
+    die Therapie wird dem Krebsregister gemeldet.
+  frequency:
+    patterns:
+    - per-event
+    - once-per-treatment-completion
+    notes: Je Nebenwirkung ein Eintrag; ohne Nebenwirkung ein Eintrag je Therapie mit „keine“ oder „unbekannt“.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - radiation-oncologist
+  - nurse
+  - tumor-documentalist
+  role_notes: Die onkologische Pflege erfasst Nebenwirkungen mit (DKG-Erhebungsbogen Lunge 1.8.2). Bei
+    kombinierten Therapien müssen sich die Fachrichtungen schwere Nebenwirkungen (vor allem Grad 3 und
+    4) sofort mitteilen (DKG-Bogen Radioonkologie 7.1).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Monitoring
+    label: Monitoring (während Immun-(Kombinations-)Therapie) durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Immun
+    label: Immuntherapie durchführen
+evidence:
+  guideline_references:
+  - source: saechskrg
+    section: '§ 2 Abs. 5 Nr. 6: In Sachsen gehören auch die Nebenwirkungen der Therapie zu den medizinischen
+      Daten, die gemeldet werden'
+    accessed: '2026-12-26'
+  - source: obds-xsd-3.1.0
+    section: 'ST_Typ und SYST_Typ, Nebenwirkungen: Pflichtangabe bei Bestrahlung und Systemtherapie; bis
+      Grad 2 nur der höchste Grad, ab Grad 3 jede Nebenwirkung mit Art, Grad und Version'
+    accessed: '2026-12-26'
+  - source: obds-2021
+    section: 'Felder 15.1 bis 15.3: Grad, Art und CTCAE-Version; bei der Bestrahlung zählen akute Nebenwirkungen
+      bis zum 90. Tag nach dem Beginn'
+    accessed: '2026-12-26'
+    locator: S. 25
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 6.2.10.a: Bei Metastasen ist die Verträglichkeit der Therapie regelmäßig anhand festgelegter
+      und dokumentierter Messgrößen zu beurteilen'
+    accessed: '2026-12-26'
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.12, 7.13 und 7.20: Nebenwirkungen sind bei kombinierter Therapie zu erfassen und
+      auszuwerten, bei palliativer Bestrahlung je Patient:in zu dokumentieren; eine Erfassung nach Organen
+      muss möglich sein'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 16.4, Empf. 16.9: Im Stadium IV sollte das betreuende Team die Nebenwirkungen einen
+      Monat nach dem Ende der Behandlung beurteilen (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 499
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.2.2 mit Tab. 101: Den Grad bestimmt die neueste CTCAE-Version; bei Grad 1 kann
+      die Immuntherapie meist weiterlaufen, ab Grad 2 wird sie unterbrochen und ein Glukokortikoid gegeben'
+    accessed: '2026-12-26'
+    locator: S. 637 und 638
+  - source: s3-supportive-2.1
+    section: 'Kap. 8.1.5, Empf. 8.9: Bei schwerem akneähnlichem Ausschlag durch EGFR-Hemmer (ab Grad 3)
+      sollte eine Pause erwogen werden; danach ist die Dosis je nach Wirkstoff anzupassen (starker Konsens,
+      modifiziert 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 253
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Nebenwirkung
+  - CTCAE
+  - Toxizität
+  - Strahlentherapie
+  - Systemtherapie
+  - immunvermittelt
+  - Dosisreduktion
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat adverseEventCtcaeTreatment), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: „keine“ und „unbekannt“ als Angaben ergänzt; immunvermittelt und Folge für die Therapie
+        (auch „Dosis verringert“) als Teilangaben; Codes für den Grad aus der Werteliste in die Hinweise
+        verschoben; Belege aus Krebsregistergesetz, Basisdatensatz, DKG-Bögen und S3-Leitlinie Supportive
+        Therapie ergänzt; Kennzahl 29 des alten Datenblatts als Beleg gestrichen
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: 'Vorschlag des Projekts für Nebenwirkungen nach dem Ende der Therapie: Hier stehen die einer Bestrahlung
+    bis zum 90. Tag nach ihrem Beginn (Frist des Krebsregisters) und immunvermittelte ohne Frist, weil
+    sie auch nach dem Ende vorkommen (S3-Leitlinie Supportive Therapie, S. 630). Alles andere steht in
+    postTherapyComplication. Soll das so gelten?'
+- id: I2
+  type: modelling
+  status: open
+  text: Der Bestand trennt in der Phase Surveillance Art, Grad und immunvermittelte Nebenwirkung in drei
+    Elemente; hier sind Grad und immunvermittelt Teilangaben. Soll der Bestand angeglichen werden?
+- id: I3
+  type: mapping
+  status: open
+  text: Das Register nimmt bis Grad 2 nur den höchsten Grad je Therapie auf. Leitet das System ihn aus
+    den einzelnen Einträgen ab, oder wird er zusätzlich eingetragen?
+- id: I4
+  type: clinical
+  status: open
+  text: Keine der gelesenen Quellen verlangt ausdrücklich das Datum der Nebenwirkung. Ohne Datum lässt
+    sich die Grenze von 90 Tagen nach Bestrahlungsbeginn nicht prüfen. Soll das Datum Pflicht werden?
+- id: I5
+  type: clinical
+  status: open
+  text: Für die Folge für die Therapie geben die gelesenen Quellen keine Liste vor. Einzeln nennen sie
+    Fortführung und Unterbrechung (S3-Leitlinie Supportive Therapie, Tab. 101), Unterbrechung und Dosisreduktion
+    (DKG-Erhebungsbogen Radioonkologie 7.12), Abbruch (oBDS 14.13 und 16.7) und ein Ende mit verringerter
+    Dosis (oBDS 16.7). Die vier Werte sind daraus gebildet. Reichen sie, zum Beispiel wenn nur ein Wirkstoff
+    einer Kombination entfällt?
+- id: I6
+  type: terminology
+  status: open
+  text: Im Profil der Medizininformatik-Initiative ist die Art an eine MedDRA-Liste gebunden, die der
+    Katalog wegen der Lizenz nicht führt. Genügt die Art als Text, oder codieren Einrichtungen mit Lizenz
+    selbst?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1
+- relation: generalizes
+  target: mihub.lung.treatment.extravasationEvent.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.postInductionEvaluationDate.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.surveillanceVisit.v0.1
+- relation: specializes
+  target: mihub.lung.primarycare.treatmentSideEffectOrComplication.v0.1

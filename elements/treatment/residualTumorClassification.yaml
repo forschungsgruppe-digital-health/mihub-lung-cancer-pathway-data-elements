@@ -1,0 +1,303 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.residualTumorClassification.v0.1
+uuid: c28c29e7-3520-47f3-b743-fd1d68630144
+schema_version: '2.1'
+name: residualTumorClassification
+label_de: Residualtumor nach der Resektion (R-Klassifikation)
+definition_de: 'Angabe, ob nach der Operation Tumor zurückgeblieben ist: nein (R0), nur unter dem Mikroskop
+  sichtbar (R1), mit bloßem Auge sichtbar (R2) oder nicht beurteilbar (RX). Zusätze kennzeichnen unsichere
+  Fälle, einen Rest von Carcinoma in situ und Tumorzellen in der Spülflüssigkeit aus dem Brustfellraum.
+  Angegeben wird auch, ob die Einstufung für das Operationsgebiet oder für die ganze Erkrankung gilt.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-gesamtbeurteilung-residualstatus
+  notes: 'Die uri nennt die Werteliste der Medizininformatik-Initiative (MII KDS Onkologie 2026.0.3) mit
+    R0, R1, R1(is), R1(cy+), R2, RX und U; für die lokale Beurteilung gibt es die gleiche Liste als mii-vs-onko-beurteilung-lokaler-residualstatus.
+    R0(un) fehlt dort und steht hier als Text; R1(un) ist in der Leitlinie der Oberbegriff für R1(is)
+    und R1(cy+) (S. 149, 151), hier steht der genaue Wert. SNOMED CT: R0 = 1352526005, R1 = 1352529003,
+    R2 = 1352528006, RX = 1352527001; für R0(un), R1(is) und R1(cy+) gibt es dort keinen Code (gesucht
+    am MII TermServ, an tx.fhir.de und an tx.fhir.org). U heißt: Der Status ist nicht bekannt. Teilangabe
+    Bezug: lokal, lokoregionär oder gesamte Erkrankung mit Fernmetastasen. Teilangabe Grund der Einstufung
+    als Text, zum Beispiel Wachstum über die Lymphknotenkapsel, höchste Station befallen oder zu wenige
+    Lymphknoten untersucht.'
+  codings:
+  - system: snomed-ct
+    code: '445200009'
+    display: Status of residual neoplasm
+    role: concept
+  - system: loinc
+    code: 84892-9
+    display: Residual tumor classification [Type] in Cancer specimen
+    role: concept
+  - system: snomed-ct
+    code: '1352526005'
+    display: R0 (UICC)
+    role: value
+  - system: snomed-ct
+    code: '1352529003'
+    display: R1 (UICC)
+    role: value
+  - system: snomed-ct
+    code: '1352528006'
+    display: R2 (UICC)
+    role: value
+  - system: snomed-ct
+    code: '1352527001'
+    display: RX (UICC)
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP
+  path: Residualstatus/Lokale_Beurteilung_Residualstatus; Residualstatus/Gesamtbeurteilung_Residualstatus
+  notes: 'oBDS 3.1.0; Felder 10.1 und 10.2 der Feldbeschreibung von 2021, freiwillig (0..1). Schlüssel:
+    R0, R1, R2, R1(is), R1(cy+), RX und U. Den Zusatz „un“ kennt das Schema nicht: R0(un) wird als R0
+    gemeldet, R1(un) als R1(is) oder R1(cy+) (siehe offene Punkte). Für lokoregionär und für den Grund
+    der Einstufung gibt es kein Feld.'
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Pathologie
+  path: Lokale_Beurteilung_Residualstatus
+  notes: oBDS 3.1.0; Feld 10.1, gleiche Schlüssel. Die Meldung Pathologie hat keine Gesamtbeurteilung.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.outcome
+  notes: MII KDS Onkologie 2026.0.3. Lokale Beurteilung (oBDS 10.1) als Ergebnis der Operation, Werteliste
+    verbindlich; R0(un) lässt sich nur als R0 übertragen.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-residualstatus
+  resource: Observation
+  path: Observation.code, Observation.valueCodeableConcept, Observation.focus
+  notes: MII KDS Onkologie 2026.0.3. Gesamtbeurteilung (oBDS 10.2), unabhängig von der einzelnen Operation;
+    Wert Pflicht, Werteliste verbindlich; R0(un) lässt sich nur als R0 übertragen. In beiden Profilen
+    kann der Zusatz als Text danebenstehen (text).
+instruction_de: 'Nach dem Pathologiebefund eintragen, je Bezug (lokal, lokoregionär oder gesamte Erkrankung)
+  ein Eintrag. Die 9. Auflage der TNM-Klassifikation rät, Fernmetastasen immer einzubeziehen (S. 171);
+  deshalb den Bezug stets angeben. R0 verlangt freie Ränder, eine ausreichende Lymphknotenentfernung und
+  einen freien höchsten Lymphknoten (S. 151). Beim lokal fortgeschrittenen nicht-kleinzelligen Lungenkarzinom
+  (NSCLC) heißt das: mindestens drei mediastinale Stationen und eine hiläre sind entfernt, der oberste
+  und der unterste entfernte mediastinale Lymphknoten sind frei (S. 237). R1 heißt Tumor am Rand, den
+  nur das Mikroskop zeigt; R1 gilt auch nach Entfernung einer begrenzten Pleurakarzinose (Tumoraussaat
+  im Brustfell) und wenn eine entfernte Lymphknotenmetastase über die Kapsel hinausgewachsen ist (S. 152).
+  R1(is) ist ein Carcinoma in situ am Bronchusrand, R1(cy+) heißt Tumorzellen in der Spülflüssigkeit aus
+  dem Brustfellraum (Pleuralavage). R2 heißt, dass sichtbarer Tumor oder befallene Lymphknoten zurückgeblieben
+  sind; dafür braucht die Pathologie Angaben der operierenden Person (S. 171). R0(un) ist möglich, wenn
+  die Lymphknoten unvollständig beurteilt sind oder die höchste Station befallen ist (S. 149, 151). Bei
+  R0(un), R1 und R2 den Grund dazuschreiben: Beim NSCLC im Stadium II/III soll das Tumorboard den R-Status
+  an Lymphknoten und Rändern genau betrachten (Empf. 8.41). Nach R1 sollte es die weitere Behandlung besprechen
+  (Empf. 8.18). Beim kleinzelligen Lungenkarzinom im Stadium I/II soll nach R1 oder R2 auch das Mediastinum
+  bestrahlt werden (Empf. 9.10, S. 417). Nach einer Nachresektion einen neuen Eintrag anlegen: Die Deutsche
+  Krebsgesellschaft (DKG) zählt den Stand nach Abschluss der operativen Therapie. Für 2026 zählt sie R0(un)
+  als R0 und R1(un) als R1. Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 und
+  § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz,
+  oBDS, Felder 10.1 und 10.2, im Schema 3.1.0 freiwillig); Zertifizierung (DKG, nur zertifizierte Zentren:
+  Erhebungsbogen Pathologie 8.11; Kennzahlen 16 und 17, im Nenner auch 25); Qualitätsindikatoren 6 und
+  10 der S3-Leitlinie (S. 506 und 508); Leitlinie (Empf. 8.41, soll).'
+constraints_de: 'Gilt für die Resektion des Lungentumors; der lokale Residualstatus nach Resektion einer
+  Metastase steht in localAblativeTherapyOfMetastases. Der gemessene Abstand steht in resectionMarginDistance,
+  die Zahl der befallenen Lymphknoten in involvedLymphNodeCount, Art und Umfang der Lymphknotenentfernung
+  in lymphNodeDissectionExtent. RX und U nicht verwechseln: RX heißt „nicht beurteilbar“, U heißt „nicht
+  bekannt“. Wie stark sich der Tumor durch eine Vorbehandlung zurückgebildet hat, steht in tumorRegressionGrade.'
+care_process:
+  trigger: Der Pathologiebefund zu einer Lungenresektion oder Nachresektion liegt vor.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Resektion ein Eintrag für jeden Bezug, der beurteilt wurde.
+  responsible_roles:
+  - pathologist
+  - thoracic-surgeon
+  role_notes: Die Pathologie beurteilt Ränder und Lymphknoten. Ob sichtbarer Tumor zurückgeblieben ist,
+    sagt die operierende Person.
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.7, Empf. 6.54: Die Resektionsränder sollen immer histologisch untersucht werden;
+      daraus ergibt sich laut Hintergrund die R-Klassifikation (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 171
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1, 8.5.1 und 8.5.2, Hintergrund: Bedeutung von R0, R0(un), R1, R1(is), R1(cy+),
+      R2 und RX; Bedingungen für R0 beim lokal fortgeschrittenen NSCLC; unsicher auch bei weniger als
+      drei N1- oder N2-Lymphknoten'
+    accessed: '2026-12-26'
+    locator: S. 149, 151–152, 237, 263
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Empf. 8.41: Nach Resektion eines NSCLC im Stadium II/III soll das Tumorboard
+      den genauen R-Status an Lymphknoten und Rändern betrachten (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 251
+  - source: obds-2021
+    section: 'Felder 10.1 und 10.2: Residualstatus lokal nach der Operation und für die ganze Erkrankung
+      mit Fernmetastasen'
+    accessed: '2026-12-26'
+    locator: S. 17
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 3 Buchst. a Doppelbuchst. ee und Buchst. d: Die Krebsregister übermitteln
+      den lokalen Residualstatus nach der Operation und den Status nach der Primärtherapie'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahlen 16 und 17: Anteil lokaler R0-Resektionen nach Abschluss der operativen Therapie,
+      Ziel mindestens 95 % (Stadium IA bis IIB) und 85 % (Stadium IIIA/B)'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahlen 16 und 17
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.11: Der Befundbericht muss die Angaben enthalten, die die Leitlinie fordert, darunter
+      die R-Klassifikation; fehlende Angaben sind zu begründen'
+    accessed: '2026-12-26'
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu Kap. 8.13 des Erhebungsbogens Pathologie (Stand 26.08.2026): Für 2026 zählt R0(un) als
+      R0 und R1(un) als R1'
+    accessed: '2026-12-26'
+    locator: S. 10
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.4.3, Empf. 9.10: Nach R1- oder R2-Resektion eines SCLC im Stadium I/II soll zusätzlich
+      das Mediastinum bestrahlt werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 417
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2, Empf. 8.18: Nach einer R1-Resektion sollte das Tumorboard die weitere Behandlung
+      besprechen, zum Beispiel Nachresektion oder Bestrahlung (starker Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 216
+  - source: s3-lungenkarzinom-5.1
+    section: 'Qualitätsindikatoren 6 und 10: Beide zählen nur Fälle mit R0-Resektion und brauchen deshalb
+      den Residualstatus'
+    accessed: '2026-12-26'
+    locator: S. 506 und 508
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 und § 7 Abs. 1: Nach Abschluss einer operativen Therapie
+      sind die medizinischen Daten des Basisdatensatzes innerhalb von vier Wochen zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Residualtumor
+  - R-Klassifikation
+  - R0
+  - Resektionsrand
+  - Resektat
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat residualTumorClassification), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Werte R0(un), R1(is), R1(cy+) und U, Bezug und Grund der Einstufung sowie die Abbildung
+        von R0(un) und R1(un) auf Register und MII ergänzt; Widersprüche der Leitlinie und die Zählweise
+        der DKG für 2026 als offene Punkte aufgenommen, Fundstellen auf Datenblatt K1.1, Erhebungsbogen
+        Pathologie und Gesetz umgestellt, gehört jetzt zum Pathologiebericht
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 12 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: terminology
+  status: open
+  text: R0(un) fehlt im Schema des Krebsregisters (oBDS 3.1.0), in der MII-Werteliste und in SNOMED CT.
+    Hier ist vorgesehen, dafür R0 zu melden, so wie es die DKG für 2026 zählt. Eine Regel der Krebsregister
+    dazu steht in keiner gelesenen Quelle. Ist R0 richtig, und soll der Zusatz an anderer Stelle erhalten
+    bleiben?
+- id: I2
+  type: clinical
+  status: open
+  text: Carcinoma in situ am Bronchusrand heißt in der Leitlinie (S. 149, 151 und 516) und im Krebsregister
+    R1(is); nach S. 149 und 151 ist das ein Fall von R1(un). S. 263 zählt es zum unsicheren Status R(un).
+    Gilt es für die weitere Behandlung als R1 oder als unsicher?
+- id: I3
+  type: clinical
+  status: open
+  text: 'Welcher Wert gilt, wenn zu wenige Lymphknoten entfernt wurden und sonst alles für R0 spricht?
+    Die Leitlinie nennt Verschiedenes: R0(un) ist möglich (S. 149, 151). Weniger als drei untersuchte
+    N1- oder N2-Lymphknoten und weniger Stationen als bei einer lappenspezifischen Dissektion zählen zu
+    R(un) (S. 263). R0 soll trotzdem gelten (S. 154). Beim lokal fortgeschrittenen NSCLC gilt R0 nur,
+    wenn mindestens drei mediastinale Stationen und eine hiläre entfernt sind; dort muss auch der unterste
+    entfernte mediastinale Lymphknoten frei sein (S. 237).'
+- id: I4
+  type: source
+  status: open
+  text: Bleibt bei der Operation Tumor in Lymphknoten zurück, ist das in der Leitlinie R2 (S. 149, 152),
+    in Onkopedia NSCLC R1 oder R2 (Druckfassung S. 28). Was gilt?
+- id: I5
+  type: modelling
+  status: open
+  text: Das Krebsregister trennt die lokale Beurteilung und die Gesamtbeurteilung in zwei Felder. Hier
+    ist es ein Element mit der Teilangabe Bezug. Reicht das? Den Zusatz lokoregionär aus der Vorlage der
+    Leitlinie (S. 516) kennt das Register nicht.
+- id: I6
+  type: mapping
+  status: open
+  text: Das Bundeskrebsregisterdatengesetz nennt auch den Residualstatus nach Abschluss der Primärtherapie
+    (§ 5 Abs. 1 Nr. 3 Buchst. d). Ist das die Gesamtbeurteilung (oBDS 10.2)?
+- id: I7
+  type: source
+  status: open
+  text: Die Zählweise der DKG für R0(un) und R1(un) steht in der FAQ zu Kap. 8.13 des Erhebungsbogens
+    Pathologie. Im gültigen Erhebungsbogen ist dieses Kapitel gestrichen. Gilt die Zählweise trotzdem?
+- id: I8
+  type: clinical
+  status: open
+  text: Wer trägt die R-Klassifikation ein? Nach S. 171 und nach dem Erhebungsbogen Pathologie der DKG
+    (Kap. 8.11) gehört sie in den Bericht der Pathologie. Nach S. 152 dokumentiert die operierende Person
+    R1, wenn eine begrenzte Pleurakarzinose entfernt wurde oder eine Lymphknotenmetastase über die Kapsel
+    hinausgewachsen ist.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.resectionMarginDistance.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.lymphNodeDissectionExtent.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1

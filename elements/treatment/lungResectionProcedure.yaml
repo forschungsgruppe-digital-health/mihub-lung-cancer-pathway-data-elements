@@ -1,0 +1,281 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.lungResectionProcedure.v0.1
+uuid: de941202-8601-4887-81ff-f9ad19a7c158
+schema_version: '2.1'
+name: lungResectionProcedure
+label_de: Lungenresektion (Verfahren)
+definition_de: Art der Lungenresektion, die wegen eines Lungenkarzinoms durchgeführt wurde, zum Beispiel
+  Segmentresektion, Lobektomie oder Pneumonektomie. Jede Operation ist ein eigener Eintrag, auch eine
+  Nachresektion.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Zuordnung SNOMED CT und Operationen- und Prozedurenschlüssel (OPS), Version 2026: Keilresektion
+    232632009 und 5-322 (atypische Resektion; fünfte Stelle d, e, g und h = Keilresektion, c und f = Enukleation);
+    Segmentresektion 173172000 und 5-323; Lobektomie 173171007 und Bilobektomie 173170008 mit 5-324 (einfach)
+    oder 5-325 (erweitert); Pneumonektomie 49795001 mit 5-327 (einfach) oder 5-328 (erweitert). Manschettenresektion
+    am Bronchus 116165008, an der Lungenarterie 261563006; im OPS zeigt sie in 5-324 die sechste, in 5-325
+    die fünfte Stelle, bei der Pneumonektomie 5-328.1 oder 5-328.4. Für eine Restpneumonektomie (Entfernung
+    der restlichen Lunge nach einer früheren Resektion) hat SNOMED CT den engeren Code 232646009 „Completion
+    pneumonectomy“. Eine mitentfernte Brustwand zeigt in 5-325 und 5-328 die sechste Stelle (4). Für die
+    extrapleurale Lyse wurde kein OPS-Code gefunden. Die OPS-Codes hier sind Gruppen; eingetragen wird
+    der genaueste Code. 5-326 gibt es im OPS 2026 nicht, auch wenn die Deutsche Krebsgesellschaft (DKG)
+    den Bereich 5-323 bis 5-328 nennt.'
+  codings:
+  - system: snomed-ct
+    code: '119746007'
+    display: Lung excision
+    role: concept
+  - system: snomed-ct
+    code: '232632009'
+    display: Wedge excision of lung
+    role: value
+  - system: snomed-ct
+    code: '173172000'
+    display: Excision of segment of lung
+    role: value
+  - system: snomed-ct
+    code: '173171007'
+    display: Lobectomy of lung
+    role: value
+  - system: snomed-ct
+    code: '173170008'
+    display: Bilobectomy of lung
+    role: value
+  - system: snomed-ct
+    code: '49795001'
+    display: Total pneumonectomy
+    role: value
+  - system: snomed-ct
+    code: '116165008'
+    display: Bronchial sleeve resection with pulmonary resection
+    role: value
+  - system: snomed-ct
+    code: '261563006'
+    display: Sleeve pulmonary artery excision
+    role: value
+  - system: ops
+    code: 5-322
+    display: Atypische Lungenresektion
+    role: value
+  - system: ops
+    code: 5-323
+    display: Segmentresektion der Lunge
+    role: value
+  - system: ops
+    code: 5-324
+    display: Einfache Lobektomie und Bilobektomie der Lunge
+    role: value
+  - system: ops
+    code: 5-325
+    display: Erweiterte Lobektomie und Bilobektomie der Lunge
+    role: value
+  - system: ops
+    code: 5-327
+    display: Einfache (Pleuro-)Pneum(on)ektomie
+    role: value
+  - system: ops
+    code: 5-328
+    display: Erweiterte (Pleuro-)Pneum(on)ektomie
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP
+  path: OP/Menge_OPS/OPS/Code; OP/Menge_OPS/OPS/Version
+  notes: 'Felder 13.3 und 13.4, Pflicht: mindestens ein OPS-Code mit Versionsjahr, mehrere sind möglich
+    (1..n). Die Seite steht als R, L oder B am Ende des Codes. Für die Nachresektion und den Krankenhausstandort
+    hat die Meldung OP kein Feld.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.code.coding:ops; Procedure.code.coding:ops.extension:Seitenlokalisation; Procedure.code.coding:sct;
+    Procedure.partOf; Procedure.location
+  notes: MII KDS Onkologie 2026.0.3. Je Procedure höchstens ein OPS-Code, das Versionsjahr ist Pflicht.
+    Weitere Codes derselben Operation brauchen eigene Procedures; partOf kann sie verknüpfen, das Profil
+    schreibt es nicht vor. Der Krankenhausstandort wird als Location verknüpft (location, 0..1).
+- standard: fhir-isik
+  profile_or_url: https://gematik.de/fhir/isik/StructureDefinition/ISiKStandort
+  resource: Location
+  path: Location.identifier:standortnummer-dkg
+  notes: ISiK 6.0.0. Eigenes Feld für die Standortnummer (0..1) nach dem deutschen Basisprofil identifier-standortnummer,
+    System http://fhir.de/sid/dkgev/standortnummer.
+instruction_de: 'Nach jeder Lungenresektion einen Eintrag anlegen: das Verfahren, alle Codes des Operationen-
+  und Prozedurenschlüssels (OPS) mit Versionsjahr und die Seite (R, L oder B). Dazu gehören drei Teilangaben:
+  ob Brustwand mit entfernt wurde (extrapleurale Lyse oder volle Dicke), ob es eine Nachresektion ist,
+  weil Tumor zurückgeblieben war (R1 oder R2), und der Krankenhausstandort, an dem operiert wurde, mit
+  seiner Nummer aus dem Standortverzeichnis (§ 293 Abs. 6 Fünftes Buch Sozialgesetzbuch, SGB V). Als anatomische
+  Resektion zählen bei der Deutschen Krebsgesellschaft (DKG) Segmentresektion, Lobektomie, Pneumonektomie
+  und Operationen mit Bronchus- oder Gefäßmanschette. Eine Keilresektion zählt nicht. Verbindlichkeit:
+  Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 Nr. 6 und § 7 Abs. 1 Sächsisches Krebsregistergesetz,
+  SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Pflichtfelder 13.3 und 13.4);
+  Mindestmengenregelungen des Gemeinsamen Bundesausschusses (G-BA, Anlage Nr. 11: 75 Operationen im Jahr
+  je Standort); Zertifizierung (DKG, Kennzahlen 11a, 11b und 12, nur zertifizierte Zentren); Qualitätsindikator
+  10 der S3-Leitlinie.'
+constraints_de: Nur Resektionen wegen eines Lungenkarzinoms. Kennzahl 11b und die Mindestmenge zählen
+  auch anatomische Resektionen bei Lungenmetastasen (C78.0); diese Operationen stehen hier nicht. Operationen
+  an Metastasen des Lungenkarzinoms stehen in localAblativeTherapyOfMetastases. Datum, Zugang, Ziel und
+  Lymphknotenentfernung stehen in lungResectionDate, surgicalApproach, surgeryIntent und lymphNodeDissectionExtent.
+  Ein Eingriff nur zur Gewebeentnahme gehört zu tissueSamplingProcedure. Der Standort, dem das Zentrum
+  den Fall zurechnet, gehört zu centreCaseStatus. Die Behandlungsart für die Nachsorge steht in curativeTreatmentModality,
+  die Behandlungen aus Sicht der Hausarztpraxis in cancerTreatmentHistory. Keine Namen operierender Personen
+  eintragen, auch wenn das Schema des Registers dafür ein freiwilliges Feld hat.
+care_process:
+  trigger: Eine Lungenresektion wegen eines Lungenkarzinoms wurde durchgeführt.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Operation ein Eintrag.
+  responsible_roles:
+  - thoracic-surgeon
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_1tnk1np
+    label: Resektion durchführen
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Felder 13.3 und 13.4: OPS-Code der durchgeführten Operation, in begründeten Ausnahmen auch
+      außerhalb von Kapitel 5, und Versionsjahr'
+    accessed: '2026-12-26'
+    locator: S. 18
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 Nr. 6 und § 7 Abs. 1: Der Abschluss einer operativen
+      Therapie ist Meldeanlass; ihre Art ist innerhalb von vier Wochen an das Krebsregister zu melden'
+    accessed: '2026-12-26'
+  - source: gba-mm-r
+    section: '§ 2 Abs. 1, § 3 Abs. 3 und Anlage Nr. 11: Die Mindestmenge von 75 Operationen im Jahr gilt
+      je Krankenhausstandort; gezählt wird nach OPS- und ICD-Code (C34 und C78.0)'
+    accessed: '2026-12-26'
+    locator: S. 4, 5, 31 und 40
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 5.2.2: Anatomische Resektionen sind Segmentresektion, Lobektomie, Pneumonektomie und
+      Operationen mit Bronchus- oder Gefäßmanschette, belegt mit sechsstelligen OPS-Codes; Keilresektionen
+      zählen nicht'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahlen 11a, 11b und 12: Zahl der anatomischen Resektionen (11a nur C34, 11b auch C78.0)
+      und Verhältnis der Manschettenoperationen zu Pneumonektomien; Zentren mit mehreren Standorten weisen
+      sie je Standort nach'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahlen 11a, 11b und 12
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, Qualitätsindikator 10: Der Nenner verlangt eine anatomische Lungenresektion
+      (OPS 5-323 bis 5-328) mit R0 beim NSCLC im Stadium IB bis IIIA (Konsens, neu 2022)'
+    accessed: '2026-12-26'
+    locator: S. 508
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2, Empf. 8.14: Beim NSCLC im Stadium I soll eine Lobektomie erfolgen; bis 2 cm
+      im äußeren Drittel, mit gesichertem N0 und ausreichendem Abstand ist die Segmentresektion gleichwertig
+      (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 215
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2, Hintergrund: Nach R1 oder R2 sollte, wenn technisch möglich, nachreseziert werden;
+      bei Einwachsen in die Brustwand richtet sich das Verfahren nach der Tiefe'
+    accessed: '2026-12-26'
+    locator: S. 221
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Lungenresektion
+  - Segmentresektion
+  - Lobektomie
+  - Pneumonektomie
+  - Manschettenresektion
+  - Nachresektion
+  - OPS
+  - Mindestmenge
+  - Krankenhausstandort
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat lungResectionProcedure), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Datum, Zugang, Ziel und Lymphknotenentfernung sind jetzt eigene Elemente; Krankenhausstandort,
+        Registerfelder, Meldepflicht in Sachsen, Mindestmenge und DKG-Kennzahlen nach Stand K1.1 ergänzt;
+        als Teil von cancerTreatmentHistory verknüpft
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: 'Das Register hat kein Feld für eine Nachresektion nach R1 oder R2. Die DKG braucht die Angabe
+    für Kennzahl 12: Folgt auf eine Manschettenoperation eine Restpneumonektomie, zählt der Fall dort
+    nicht (FAQ der DKG, S. 12). Genügt die Teilangabe, oder soll zusätzlich ein OPS-Zusatzcode verschlüsselt
+    werden: 5-349.6 (Andere Operationen am Thorax: Reoperation an Lunge, Bronchus, Brustwand, Pleura,
+    Mediastinum oder Zwerchfell) oder der allgemeine Code 5-983 „Reoperation“?'
+- id: I2
+  type: scope
+  status: open
+  text: Laut Onkopedia NSCLC (Druckfassung S. 27) kann ein Eingriff bei befallenen mediastinalen Lymphknoten
+    ohne Resektion enden. Für die Mindestmenge zählt ein abgebrochener Eingriff nur, wenn er mit einem
+    der gelisteten OPS-Codes zu verschlüsseln ist (§ 3 Abs. 6 der Mindestmengenregelungen). Soll ein solcher
+    Abbruch hier stehen (OPS-Zusatzcode 5-995) oder bei der Diagnostik?
+- id: I3
+  type: modelling
+  status: open
+  text: Eine Operation kann mehrere OPS-Codes haben, das Profil der Medizininformatik-Initiative lässt
+    je Eintrag nur einen zu. Für die Mindestmenge genügt je Operation ein gelisteter Code (Anlage Nr.
+    11, S. 40), für Kennzahl 11b zählt die DKG je Operationstag in der Regel einen Code (Datenblatt, Basisdaten).
+    Welcher Code soll das Verfahren führen?
+- id: I4
+  type: mapping
+  status: open
+  text: Das Register hat in der Meldung OP kein Feld für den Krankenhausstandort. Soll die Standortnummer
+    je Operation eingetragen oder aus den Falldaten des Krankenhauses übernommen werden? Operiert werden
+    kann an einem anderen Standort als dem, dem das Zentrum den Fall zurechnet (FAQ der DKG zu 1.1.1.i,
+    S. 3).
+related_elements:
+- relation: hasPart
+  target: mihub.lung.treatment.lungResectionDate.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.surgicalApproach.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.surgeryIntent.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.lymphNodeDissectionExtent.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.treatmentInformedConsent.v0.1

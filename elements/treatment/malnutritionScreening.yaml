@@ -1,0 +1,174 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.malnutritionScreening.v0.1
+uuid: 902e6809-9d7c-4fda-ae76-7bcbc0bd45d8
+schema_version: '2.1'
+name: malnutritionScreening
+label_de: Screening auf Mangelernährung
+definition_de: Ergebnis eines Screenings, das zeigt, ob ein Risiko für Mangelernährung besteht. Dazu gehören
+  der Tag und das benutzte Instrument.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Die beiden Werte (Risiko, kein Risiko) sind die Antwortliste LL6346-2 zur LOINC-Frage 101807-6
+    „Malnutrition risk screen results indicator“. Codes für die Teilangabe Instrument, wenn das Nutritional
+    Risk Screening (NRS) benutzt wird: SNOMED CT 1287375008 Nutritional Risk Screening 2002, LOINC 98967-3
+    „Nutritional Risk Screening 2002 panel“. Eine Punktgrenze nennt keine der gelesenen Quellen.'
+  codings:
+  - system: loinc
+    code: 101807-6
+    display: Malnutrition risk screen results indicator
+    role: concept
+  - system: snomed-ct
+    code: '171184005'
+    display: Malnutrition screening
+    role: concept
+  - system: loinc
+    code: LA27538-0
+    display: At risk for malnutrition
+    role: value
+  - system: loinc
+    code: LA33699-2
+    display: Not at risk for malnutrition
+    role: value
+standard_mappings:
+- standard: kbv-mio
+  profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ULB_Observation_Risk
+  resource: Observation
+  path: Observation.value[x]:valueCodeableConcept.coding:codeSnomed
+  notes: 'PIO Überleitungsbogen 1.0.0 der Kassenärztlichen Bundesvereinigung (KBV). Bildet nur ein bestehendes
+    Risiko ab: 129845004 At increased risk for imbalanced nutrition, less than body requirements. Für
+    ein unauffälliges Screening gibt es dort keinen Wert. Observation.code ist fest 80943009 Risk factor.
+    Das Instrument lässt sich nicht angeben, weil method ausgeschlossen ist.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.code; Observation.method; Observation.effectiveDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil. method nennt das Instrument. Der onkologische Basisdatensatz (oBDS
+    3.1.0), MII KDS Onkologie 2026.0.3 und MII KDS PRO 2026.7.0 haben kein Feld und kein Profil dafür.
+instruction_de: 'Beim ersten Kontakt als Teil des Basisscreenings machen, spätestens bei der Aufnahme
+  ins Krankenhaus, und im Verlauf wiederholen. Für jedes Screening das Ergebnis eintragen. Dazu gehören:
+  Tag; Instrument, zum Beispiel das Nutritional Risk Screening (NRS). Welches Instrument und welche Punktgrenze
+  gelten, legt keine der gelesenen Quellen verbindlich fest. Besteht ein Risiko, geht es mit der Ernährungsberatung
+  weiter (nutritionalCounselling). Verbindlichkeit: Zertifizierung (Erhebungsbogen der Deutschen Krebsgesellschaft,
+  DKG: 1.2.13 verlangt das Screening, 1.9.3 empfiehlt das NRS spätestens bei stationärer Aufnahme). Eine
+  eigene Kennzahl gibt es nicht. Onkopedia empfiehlt beim nichtkleinzelligen Karzinom, es allen im Verlauf
+  wiederholt anzubieten.'
+constraints_de: 'Hier steht nur das Ergebnis des Screenings. Bedarf, Angebot und Durchführung der Ernährungsberatung
+  stehen in nutritionalCounselling, Tag und Überblick des ganzen Basisscreenings in oncologicalBaselineScreening.
+  Messwerte haben eigene Elemente: Gewichtsverlust vor der ersten Behandlung in pretherapeuticWeightLoss,
+  Gewichtsverlust seit Beginn der Behandlung in weightChangePercent, Body-Mass-Index in bodyMassIndex.'
+care_process:
+  trigger: Erster Kontakt der Patient:in mit dem Zentrum oder Aufnahme ins Krankenhaus; später im Verlauf.
+  frequency:
+    patterns:
+    - per-encounter-if-indicated
+    notes: Beim ersten Kontakt (DKG 1.2.13), spätestens bei der stationären Aufnahme (DKG 1.9.3), danach
+      wiederholt (Onkopedia NSCLC). Einen Abstand nennt keine der Quellen.
+  responsible_roles:
+  - primary-treating
+  - nurse
+  role_notes: Zuständig ist die Einheit, die die Patient:in hauptsächlich versorgt. Sie benennt eine verantwortliche
+    Person, zum Beispiel aus der onkologischen Fachpflege (DKG 1.2.13).
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_04dz2ib
+    label: Supportive und psychosoziale Versorgung einbinden
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.2.13: Das Risiko für Mangelernährung ist einer der vier Bereiche, die das onkologische
+      Basisscreening mindestens abdeckt'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.9.3: Das Risiko sollte spätestens bei stationärer Aufnahme mit dem Nutritional Risk
+      Screening erfasst werden; Bedarf für Ernährungsberatung ist aktiv zu ermitteln'
+    accessed: '2026-12-26'
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.6.3: Allen sollte mehrfach im Verlauf ein Screening mit geprüftem Instrument angeboten
+      werden, bei Risiko auch genauere Diagnostik und Ernährungsberatung'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 21
+  - source: s3-supportive-2.1
+    section: 'Kap. 6.4 und 6.4.1: Vor einer Therapie, die Durchfall auslösen kann, sind Risikofaktoren
+      zu erheben, darunter Mangelernährung oder ein erhöhtes Risiko dafür'
+    accessed: '2026-12-26'
+    locator: S. 172 und 173
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Mangelernährung
+  - Ernährungszustand
+  - NRS
+  - Ernährungsberatung
+  - Basisscreening
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat malnutritionScreening), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Phase Therapie statt Verlaufsüberwachung (ein Element für den ganzen Verlauf), Grundlage
+        ist jetzt der Erhebungsbogen K1 (1.2.13 und 1.9.3), Teil des Basisscreenings, Code eines Instruments
+        entfernt, das keine Quelle nennt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 4 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Welches Instrument und welche Punktgrenze sollen gelten? Die DKG empfiehlt das NRS ohne Punktgrenze
+    (1.9.3), Onkopedia nennt nur allgemein ein geprüftes Instrument (Kap. 5.6.3).
+- id: I2
+  type: terminology
+  status: open
+  text: Die DKG nennt das NRS mit der Jahreszahl 2003, SNOMED CT und LOINC führen es als NRS 2002. Onkopedia
+    verweist auf eine Leitlinie zum Ernährungsscreening mit der Jahreszahl 2002, die 2003 erschien (Literaturstelle
+    63). Ist dasselbe Instrument gemeint?
+- id: I3
+  type: clinical
+  status: open
+  text: 'Die S3-Leitlinie Supportive Therapie beschreibt ein erhöhtes Risiko auch ohne Fragebogen: Body-Mass-Index
+    unter 18 kg/m² oder mehr als 5 % Gewichtsverlust in drei Monaten (S. 173). Soll das hier ebenfalls
+    als Risiko gelten?'
+- id: I4
+  type: source
+  status: open
+  text: Die S3-Leitlinie Lungenkarzinom 5.1 enthält keine Empfehlung zum Screening auf Mangelernährung.
+    Ihr Abschnitt zum Ernährungszustand vor einer Operation (6.7.6, S. 188) ist 2026 ausgesetzt. Nach
+    der Überarbeitung prüfen, ob dort ein Screening vorgesehen ist.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.oncologicalBaselineScreening.v0.1

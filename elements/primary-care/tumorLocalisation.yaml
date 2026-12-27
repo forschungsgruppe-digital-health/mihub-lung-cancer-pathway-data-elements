@@ -1,3 +1,4 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
 id: mihub.lung.primarycare.tumorLocalisation.v0.1
 uuid: f13a89ec-d5f2-5de8-b7cb-8af67c18beda
 schema_version: '2.0'
@@ -49,7 +50,8 @@ standard_mappings:
     getrennt in Tumorzuordnung/Seitenlokalisation (5.8: L, R, B, M, U, T; siehe Issue)'
   notes: Feldnummern nach der oBDS-Feldliste (BAnz 12.07.2021), XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd.
     Ab oBDS 3.1.0 (XSD vom 14.10.2026) zusätzlich Version 40 (ICD-O-4, 2026) für die Topographie (5.5);
-    Meldung mit ICD-O-4 erst nach abgestimmter deutscher Übersetzung.
+    Meldung mit ICD-O-4 erst nach abgestimmter deutscher Übersetzung. Für die Meldung führt die Seite
+    (5.8) in primaryTumorLaterality.
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-diagnose-primaertumor
   resource: Condition
@@ -59,6 +61,9 @@ standard_mappings:
   notes: Das MII-Diagnose-Profil hat in Condition.bodySite nur einen SNOMED-Slice; einen ICD-O-3-Topographie-Slice
     (C34.x) für den Primärtumor bietet das Onko-Primärtumor-Profil (Modul Onkologie 2026.0.3). Die Konzeptcodes
     SNOMED 399687005 und LOINC 21855-2 „Primary site Cancer“ werden nicht übertragen.
+constraints_de: Nur der Ort in der Lunge (Lappen oder Bronchus). Die Seite steht in primaryTumorLaterality,
+  die Lage in der Bildgebung (zentral oder peripher) in primaryTumorImagingFinding, die Lage im Operationspräparat
+  in resectionPathologyReport, der Ort von Fernmetastasen in distantMetastasisSite.
 care_process:
   trigger: Diagnosestellung (Radiologie/Pathologie); Übernahme in die Hausarztakte
   frequency:
@@ -165,7 +170,11 @@ provenance:
     - date: '2026-12-25'
       change: 3 Schritte der Pfadmodelle (mihub-lung-cancer-pathway v0.7.0-rc.3) zugeordnet; Zuordnung
         als „wahrscheinlich“ eingeschätzt.
-    reference: docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: Abgrenzung zu primaryTumorLaterality, primaryTumorImagingFinding, resectionPathologyReport
+        und distantMetastasisSite ergänzt; offenen Punkt I1 entschieden; primaryTumorLaterality als Teil
+        verknüpft.
+    reference: docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -195,7 +204,7 @@ provenance:
 issues:
 - id: I1
   type: mapping
-  status: open
+  status: decided
   text: 'Seitenlokalisation des Primärtumors (rechts/links; ggf. beidseitig/unbekannt) als eigene Teilangabe
     bzw. Qualifier ergänzen: Die ICD-O-3-Topographie C34.x kodiert keine Seite, ‚Lungenoberlappen‘ allein
     ist daher mehrdeutig. National wird die Seite getrennt geführt (oBDS-Seitenlokalisation; MII KDS Onkologie:
@@ -205,6 +214,11 @@ issues:
     für die Zuordnung weiterer Herde (getrennter Herd in einem anderen Lappen derselben Seite = T4, in
     einem kontralateralen Lungenlappen = M1a; S3-LL Lungenkarzinom 5.1, Kap. 6.5.1.1.1 Tab. 21 und Kap.
     6.5.1.1.4 Tab. 25).'
+  resolved: '2026-12-27'
+  resolution: Eigenes Element primaryTumorLaterality angelegt. Die Seite wird nicht in die Topographie
+    gemischt.
 related_elements:
 - relation: isPartOf
   target: mihub.lung.primarycare.cancerDiagnosis.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.primaryTumorLaterality.v0.1

@@ -1,0 +1,234 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.clinicalTrialParticipation.v0.1
+uuid: 01a14487-f75d-429b-9652-453797ed9c7e
+schema_version: '2.1'
+name: clinicalTrialParticipation
+label_de: Teilnahme an einer klinischen Studie
+definition_de: Angabe je Studie, ob die Patient:in in eine klinische Studie mit Ethikvotum eingewilligt
+  hat und ob sie eingeschlossen wurde. Dazu gehören der Name der Studie und die Tage von Einwilligung
+  und Einschluss. Studien, die nur Material sammeln, zählen nicht dazu.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungskontext
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Eingewilligt = 1304233003, bei einer Beobachtungsstudie 736814000. Eingeschlossen = 1304232008,
+    bei einer Beobachtungsstudie 1304141009. Nicht eingeschlossen = 444734003, wenn die Voruntersuchung
+    für die Studie (Studienscreening) gegen eine Teilnahme spricht; andere Gründe als Text eintragen.
+    Die unterschriebene Einwilligung bekommt LOINC 77602-1 „Research Study Consent“ und den Code SF190102
+    der Klinischen Dokumentenklassen-Liste (KDL). Teilangaben: Name der Studie, Tag der Einwilligung,
+    Tag des Einschlusses, Bestätigung, dass ein gültiges Ethikvotum vorliegt (ohne Votum gehört die Studie
+    nicht hierher), und Ort des Einschlusses (eigener Standort, anderer Standort des Zentrums oder anderes
+    Zentrum). Freiwillig: ob die Patient:in dafür aus einem anderen Zentrum übernommen wurde.'
+  codings:
+  - system: snomed-ct
+    code: '709491003'
+    display: Enrollment in clinical trial
+    role: concept
+  - system: snomed-ct
+    code: '1304233003'
+    display: Consent given for clinical trial participation
+    role: value
+  - system: snomed-ct
+    code: '736814000'
+    display: Consent given for observational study participation
+    role: value
+  - system: snomed-ct
+    code: '1304232008'
+    display: Entered into clinical trial
+    role: value
+  - system: snomed-ct
+    code: '1304141009'
+    display: Participating in clinical research study
+    role: value
+  - system: snomed-ct
+    code: '444734003'
+    display: Does not meet eligibility criteria for clinical trial
+    role: value
+  - system: loinc
+    code: 77602-1
+    display: Research Study Consent
+    role: document-class
+  - system: kdl
+    code: SF190102
+    role: document-class
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose, OP, ST, SYST und Verlauf
+  path: Modul_Allgemein/Studienteilnahme/Datum; Modul_Allgemein/Studienteilnahme/NU
+  notes: 'Felder 24.1 und 24.2, freiwillig (0..1). Das Schema nimmt entweder ein genaues Datum oder N
+    (nein) oder U (unbekannt). Eingeschlossen: Tag des ersten Einschlusses melden; das Datum steht für
+    „ja“. „Nicht eingeschlossen“ gilt hier nur für die eine Studie und heißt noch nicht N: N nur melden,
+    wenn ausdrücklich feststeht, dass die Patient:in in keine Studie eingeschlossen ist; sonst das Feld
+    weglassen. Für eine Einwilligung ohne Einschluss, den Namen der Studie, das Ethikvotum und den Ort
+    gibt es dort kein Feld. Einen Studiennamen kennt nur das Modul DKKR, das für das Kinderkrebsregister
+    bestimmt ist.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-studienteilnahme
+  resource: Observation
+  path: Observation.value[x]; Observation.effective[x]; Observation.focus:studie; Observation.focus:primaertumor
+  notes: MII KDS Onkologie 2026.0.3. Fester Code 709491003. value[x] ist Pflicht und hat die feste Werteliste
+    J, N und U (Feld 24.1), effective[x] ist das Datum nach Feld 24.2. focus:studie verweist auf die Studie
+    (ResearchStudy); ihr Name steht in ResearchStudy.title. Die Einwilligung hat kein Feld.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ResearchSubject
+  resource: ResearchSubject
+  path: ResearchSubject.status; ResearchSubject.study; ResearchSubject.consent; ResearchSubject.period
+  notes: 'FHIR R4 (4.0.1), ohne Profil. status ist Pflicht: screening nach der Einwilligung, on-study
+    nach dem Einschluss, ineligible, wenn die Voruntersuchung gegen eine Teilnahme spricht. study = Studie,
+    consent = Einwilligung, period.start = Tag des Einschlusses.'
+instruction_de: 'Für jede Studie einen eigenen Eintrag anlegen, sobald die Patient:in die Einwilligung
+  unterschrieben hat. Den Namen der Studie, den Tag der Unterschrift und das Ethikvotum angeben. Nach
+  dem Einschluss den Wert ändern und den Tag des Einschlusses ergänzen. Ist eine Teilnahme nach der Voruntersuchung
+  nicht möglich, „nicht eingeschlossen“ eintragen; der Eintrag bleibt bestehen. Studien, in denen eine
+  Behandlung geprüft wird, gehören ebenso dazu wie Beobachtungsstudien, die eine bestimmte Frage untersuchen.
+  Verbindlichkeit: Zertifizierung der Deutschen Krebsgesellschaft (DKG 1.7.5, Kennzahl 7); im Krebsregister
+  freiwilliges Feld (onkologischer Basisdatensatz, oBDS 24.1 und 24.2).'
+constraints_de: Dass die Tumorkonferenz eine Studie empfiehlt, steht in tumorBoardDecision, beim molekularen
+  Tumorboard in molecularTumorBoardRecommendation. Die Teilnahme am Modellvorhaben Genomsequenzierung
+  steht in genomeSequencingProjectParticipation, die Einwilligung in die Behandlung in treatmentInformedConsent.
+  Eine reine Materialsammlung (Biobank) und ein Angebot ohne unterschriebene Einwilligung gehören nicht
+  hierher.
+care_process:
+  trigger: Die Patient:in unterschreibt die Einwilligung in eine Studie.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Studie ein Eintrag; eine Patient:in kann an mehreren Studien teilnehmen (DKG 1.7.5.b).
+  responsible_roles:
+  - physician
+  - tumor-documentalist
+  - patient
+  role_notes: Zu den Aufgaben der Studienassistenz kann gehören, alle Daten zur Studie zu erheben und
+    zu dokumentieren (DKG 1.7.3); eine eigene Rolle dafür hat der Katalog nicht. Die Einwilligung gibt
+    die Patient:in.
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Studie
+    label: Studieneinschluss durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Pat_Einwilligung
+    label: Einwilligung zur Studienteilnahme erteilen
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_1bp1ni9
+    label: Patient:in in klinische Studie einschließen
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: '1.7.5.b: Es zählen nur Studien mit gültigem Ethikvotum und keine reinen Materialsammlungen,
+      je Studie einmal, zum Tag der Einwilligung'
+    accessed: '2026-12-26'
+  - source: obds-2021
+    section: 'Felder 24.1 und 24.2: Ob die Patient:in in eine Studie mit Ethikvotum eingeschlossen ist
+      (ja, nein, unbekannt) und der Tag des ersten Einschlusses'
+    accessed: '2026-12-26'
+    locator: S. 31
+  - source: obds-xsd-3.1.0
+    section: 'Modul_Allgemein_Typ, Studienteilnahme: Freiwilliges Feld; möglich sind ein genaues Datum,
+      nein oder unbekannt'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 7: Anteil der Patient:innen in Studien mit Ethikvotum, gemessen an der Zahl der
+      Primärfälle; gefordert sind mindestens 5 %'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 7
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Blatt Studien_Lunge: Je Studie der Name und die Zahl der Eingeschlossenen am eigenen Standort
+      und an anderen Standorten, freiwillig auch in und aus anderen Zentren'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Blatt Studien_Lunge
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu 1.7.5.b: Beobachtungsstudien mit bestimmter Frage zählen mit; ebenso Patient:innen, die
+      unterschrieben haben und nach Spezialuntersuchungen des Studienscreenings (nicht Routinediagnostik)
+      nicht teilnehmen können'
+    accessed: '2026-12-26'
+    locator: S. 7
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.4 und 8.6.5, Empf. 8.119, 8.128, 8.131 und 8.133: Bei EGFR- oder ALK-positivem
+      NSCLC im Stadium IV mit behandelbarem Resistenzmechanismus sollten Patient:innen in Studien aufgenommen
+      werden (starker Konsens, 8.131 Konsens; geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 355, 366, 368 und 370
+  - source: gba-asv-rl
+    section: '§ 6 Satz 1: Geeignete Patient:innen sollen über klinische Studien informiert werden und
+      an ihnen teilnehmen können'
+    accessed: '2026-12-26'
+    locator: S. 10
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - klinische Studie
+  - Studieneinschluss
+  - Einwilligung
+  - Ethikvotum
+  - Studienscreening
+  - Krebsregister
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat clinicalTrialParticipation), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Ein Eintrag je Studie statt je Behandlungsabschnitt; Werte auf eingewilligt, eingeschlossen
+        und nicht eingeschlossen begrenzt, weil für geprüft, angeboten und abgelehnt keine Quelle eine
+        Angabe verlangt; Name der Studie statt Studienkennung, Ethikvotum und Ort ergänzt, Umgang mit
+        „nein“ im Registerfeld beschrieben
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: 'Das Gesamtmodell zeigt auch das Ende der Studienteilnahme, das Behandlungsmodell die Frage, ob
+    eine Studie angeboten wurde. Keine der gelesenen Quellen verlangt, Angebot, Ablehnung oder Ende festzuhalten.
+    Sollen sie ergänzt werden? Passende SNOMED-Codes gibt es: Angebot 780816009, Ablehnung 763284001,
+    Ausscheiden 1304234009, Ende 443729008.'
+- id: I2
+  type: terminology
+  status: open
+  text: Für „nicht eingeschlossen“ passt der Code 444734003 nur, wenn Kriterien der Studie nicht erfüllt
+    sind. Welche anderen Gründe soll der Katalog unterscheiden, zum Beispiel einen Widerruf der Einwilligung
+    vor dem Einschluss?
+- id: I3
+  type: mapping
+  status: open
+  text: 'Als Kennung der Studie ist nur ihr Name verlangt. Das Studienprofil im MII-Modul Molekulares
+    Tumorboard (mii-pr-mtb-studie, 2026.0.1) hat Felder für Registernummern: NCT, DRKS (Deutsches Register
+    Klinischer Studien) und EudraCT. Soll der Katalog zusätzlich eine solche Nummer verlangen?'
+- id: I4
+  type: modelling
+  status: open
+  text: Im Katalog fehlt eine Rolle für die Studienassistenz (DKG 1.7.3). Soll sie ergänzt werden?

@@ -1,0 +1,200 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.centreCaseStatus.v0.1
+uuid: 6eb6ad14-50da-4035-adab-bed42fc2fe90
+schema_version: '2.1'
+name: centreCaseStatus
+label_de: Zentrumsfall und Primärfall
+definition_de: Angabe, ob die Patient:in ein Zentrumsfall und dabei ein Primärfall des zertifizierten
+  Zentrums ist. Primärfall ist, wer neu diagnostizierten Lungenkrebs hat, im Zentrum oder in dessen Tumorkonferenz
+  vorgestellt wird und dort wesentliche Teile der Behandlung bekommt.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: administrativ
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Die Werte sind die Schlüssel des onkologischen Basisdatensatzes (oBDS 3.1.0, Feld 2.1). SNOMED
+    CT und LOINC haben dafür keinen Begriff (Suche an den drei Terminologieservern MII TermServ, tx.fhir.de
+    und tx.fhir.org, 2026-12-26). LOINC 42071-1 (Accession number and class of case and sequence number
+    override flag Cancer case) nennt zwar eine Fallklasse, ist aber ein Kennzeichen zum Übergehen einer
+    Prüfung und passt nicht. Teilangaben: das Zentrum, in dem der Fall zählt, und das Zähldatum. Hat das
+    Zentrum mehrere Standorte, zählt der Standort, der den Fall in der Tumorkonferenz vorstellt (Erhebungsbogen
+    der Deutschen Krebsgesellschaft, 1.1.1.i). Für die Kennzahlen 1b und 1c zählt nicht jedes Ereignis
+    (1.2.6.a): ein örtliches oder regionäres Rezidiv nur bei Primärfällen des Zentrums im Stadium I nach
+    kurativer (anatomischer) Resektion ohne Tumorrest (R0) oder nach ablativer stereotaktischer Bestrahlung;
+    eine Fernmetastasierung nur, wenn die Krankheit im Stadium I bis III begann und es die erste nach
+    mindestens drei Monaten ist.'
+  codings:
+  - system: local-no-standard-binding
+    code: '1'
+    display: Zentrumsfall und Primärfall
+    role: value
+  - system: local-no-standard-binding
+    code: '2'
+    display: Zentrumsfall, kein Primärfall
+    role: value
+  - system: local-no-standard-binding
+    code: '3'
+    display: kein Zentrumsfall
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Meldung
+  path: Meldung/Zertifizierung
+  notes: Feld 2.1, freiwillig (0..1), Schlüssel 1, 2 und 3 wie in der Werteliste. Laut Hinweis im Schema
+    gehört die Angabe in der Regel zu Diagnose- oder Verlaufsmeldungen. Für das Zentrum und das Zähldatum
+    gibt es kein eigenes Feld; die Meldung nennt nur die meldende Stelle (Melder).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/EpisodeOfCare
+  resource: EpisodeOfCare
+  path: EpisodeOfCare.type; EpisodeOfCare.managingOrganization; EpisodeOfCare.diagnosis.condition
+  notes: FHIR R4 (4.0.1), ohne Profil. type = Fallstatus, managingOrganization = Zentrum, diagnosis.condition
+    = Tumordiagnose. Für das Zähldatum gibt es kein Feld. Das Modul Onkologie der Medizininformatik-Initiative
+    (MII KDS Onkologie 2026.0.3) hat für den Fallstatus kein Profil.
+instruction_de: 'Eintragen, sobald feststeht, ob die Patient:in wesentliche Teile der Behandlung im Zentrum
+  bekommt. Auch eine Behandlung, die nur Beschwerden lindert (Best Supportive Care), und eine abgebrochene
+  Erstbehandlung zählen. Dazu das Zentrum und das Zähldatum angeben. Zähldatum ist der Tag der pathologischen
+  Sicherung. Fehlt sie, zählt der Fall nur unter fünf Bedingungen, die im Erhebungsbogen der Deutschen
+  Krebsgesellschaft (DKG, 1.2.1.a) stehen; dann gilt der Tag der Tumorkonferenz. Als Primärfall zählt
+  die Patient:in nur in einem Zentrum; eine Zweitmeinung zählt nicht. Gleichzeitig behandelte Lungentumoren
+  sind ein Primärfall, ein später entdeckter Tumor auf der anderen Seite ist ein zweiter. Bei einem neuen
+  Rezidiv, neuen Fernmetastasen oder einem weiteren Primärfall einen neuen Eintrag anlegen. Verbindlichkeit:
+  Zertifizierung (DKG 1.2.1, Kennzahlen 1a bis 1c; Erhebungsbogen Radioonkologie 7.20); im Krebsregister
+  freiwilliges Feld (onkologischer Basisdatensatz, oBDS 2.1).'
+constraints_de: 'Das Rezidiv oder der zweite Tumor selbst steht in recurrenceOrSecondPrimary, der Tag
+  der Diagnose in cancerDiagnosisDate und die Vorstellung in der Tumorkonferenz in tumorBoardPresentation.
+  Warum die pathologische Sicherung fehlt, steht in reasonForNoPathologicalConfirmation. Ob eine Einrichtung
+  zertifiziert ist, gehört nicht hierher: Das ist ein Merkmal der Einrichtung und keine Angabe zur Patient:in.'
+care_process:
+  trigger: Es steht fest, ob wesentliche Teile der Behandlung im Zentrum stattfinden, oder es tritt ein
+    neues Rezidiv, eine neue Fernmetastasierung oder ein weiterer Lungentumor auf.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Primärfall ein Eintrag, dazu je ein Eintrag bei neuem Rezidiv oder neuer Fernmetastasierung.
+  responsible_roles:
+  - tumor-documentalist
+  role_notes: Das Zentrum benennt verantwortliche Tumordokumentar:innen (DKG 10.2.4) und für inhaltliche
+    Fragen eine ärztliche Ansprechperson (DKG 10.2.3).
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 2.1 Zertifizierung: Zeigt, ob die gemeldeten Angaben für die Zertifizierung wichtig
+      sind; Schlüssel für Primärfall, Zentrumsfall ohne Primärfall und keinen Zentrumsfall'
+    accessed: '2026-12-26'
+    locator: S. 5
+  - source: obds-xsd-3.1.0
+    section: 'Zertifizierung_Typ: Freiwilliges Feld je Meldung mit denselben drei Schlüsseln; laut Hinweis
+      gehört es in der Regel zu Diagnose- oder Verlaufsmeldungen'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: '1.2.1.a: Primärfall ist, wer neu an Lungenkrebs erkrankt ist, im Zentrum oder in der Tumorkonferenz
+      vorgestellt und dort zu wesentlichen Teilen behandelt wird'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: '1.2.1.a und 1.2.1.b: Gezählt wird in einem Zentrum zum Tag der pathologischen Sicherung,
+      ohne Sicherung unter fünf Bedingungen zum Tag der Tumorkonferenz; bei Zentrumswechsel vor Therapiebeginn
+      nicht'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: '1.2.6.a: Als neu zählt ein Rezidiv nur im Stadium I nach kurativer Resektion oder ablativer
+      Stereotaxie, eine Fernmetastasierung nur die erste nach mindestens drei Monaten'
+    accessed: '2026-12-26'
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.20: Auch die Radioonkologie muss auswertbar festhalten, wer Patient:in eines Zentrums
+      ist und zu welchem Zentrum die Person gehört'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahlen 1a bis 1c: Gezählt werden Primärfälle (mindestens 200), Patient:innen mit neuem
+      Lokalrezidiv und Patient:innen mit neuen Fernmetastasen'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahlen 1a bis 1c
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu 1.2.1.a: Zähldatum ist die Erstdiagnose; lindernde Behandlung zählt; gleichzeitig entdeckte
+      Tumoren beider Seiten sind ein Primärfall, nacheinander entdeckte zwei'
+    accessed: '2026-12-26'
+    locator: S. 4 und 5
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Primärfall
+  - Zentrumsfall
+  - Zertifizierung
+  - Lungenkrebszentrum
+  - Krebsregister
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat certifiedCentreCare), 2026-12-26 an
+      den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name certifiedCentreCare
+    - date: '2026-12-26'
+      change: Umbenannt und auf den Fall statt auf die Einrichtung bezogen; Schlüssel des oBDS-Felds 2.1,
+        mehrere Einträge möglich, Zentrum und Zähldatum als Teilangaben, Definition nach DKG-Erhebungsbogen
+        K1, Empfehlung 8.76 als Beleg entfernt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: 'Wer Zentrumsfall, aber kein Primärfall ist, erklärt keine der gelesenen Quellen. Hinweise geben
+    das Kapitel zur Sozialarbeit (DKG 1.5.1) und die Kennzahlen 5 und 6: Dort zählen neben den Primärfällen
+    auch neue Rezidive und Fernmetastasen mit. Gilt das auch für diesen Schlüssel?'
+- id: I2
+  type: source
+  status: open
+  text: 'Das Zähldatum ist nicht eindeutig: Der Erhebungsbogen (1.2.1.a) nennt den Tag der pathologischen
+    Sicherung, die FAQ der DKG (S. 4) den Tag der Erstdiagnose. Welcher Tag gilt, wenn beide in verschiedenen
+    Kalenderjahren liegen?'
+- id: I3
+  type: source
+  status: open
+  text: Die FAQ der DKG (S. 4) geben den Erhebungsbogen mit dem Zusatz wieder, dass vorbehandelte Patient:innen
+    nicht zählen. Im gültigen Bogen K1 steht dieser Zusatz nur beim Mesotheliom. Zählen vorbehandelte
+    Patient:innen mit Lungenkrebs als Primärfall?
+- id: I4
+  type: source
+  status: open
+  text: Eine Fernmetastasierung zählt erst nach mindestens drei Monaten als neu (DKG 1.2.6.a). Ab welchem
+    Tag diese Frist läuft, steht dort nicht. Gilt der Tag der Diagnose oder das Ende der Behandlung?
+- id: I5
+  type: scope
+  status: open
+  text: Kein Schritt der Pfadmodelle nennt den Fallstatus oder das Zentrum, in dem der Fall zählt. An
+    welchem Schritt soll die Angabe entstehen?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.diagnosisConfirmationMethod.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.tumorBoardPresentation.v0.1

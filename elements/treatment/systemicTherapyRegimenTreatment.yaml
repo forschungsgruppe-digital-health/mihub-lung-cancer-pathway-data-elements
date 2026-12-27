@@ -1,0 +1,326 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1
+uuid: 0b79659d-6df7-49e7-a83f-fbf34e780e66
+schema_version: '2.1'
+name: systemicTherapyRegimenTreatment
+label_de: Systemtherapie-Regime der Therapiephase
+definition_de: Systemische Tumortherapie, die in der Therapiephase begonnen wird, mit Art der Therapie,
+  Wirkstoffen und, wenn vorhanden, dem Namen des Protokolls. Dazu gehören die erste Therapielinie im Stadium
+  IV und ihre Erhaltung, Systemtherapien vor oder nach einer Operation und Systemtherapien zusammen mit
+  einer Strahlentherapie oder nach ihr. Auch eine alleinige Systemtherapie im Stadium III gehört dazu,
+  wenn weder Operation noch Radiochemotherapie in Frage kommen.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: medikation
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Ein Eintrag steht für die ganze Therapie, auch bei mehreren Wirkstoffen. SNOMED CT 61371000210101
+    bezeichnet das Element. Jeder Wirkstoff wird einzeln angegeben, möglichst mit dem Code der Anatomisch-Therapeutisch-Chemischen
+    Klassifikation (ATC) und dem Jahr der Fassung, sonst mit seinem Namen. Die ATC-Codes sind Beispiele
+    aus den Empfehlungen 8.43, 8.46, 8.48, 8.64, 8.98, 8.123 und 9.19 der S3-Leitlinie; die Liste ist
+    nicht vollständig. Komponente Therapieart mit den Schlüsseln des onkologischen Basisdatensatzes (oBDS
+    16.3): CH = Chemotherapie, HO = Hormontherapie, IM = Immun- oder Antikörpertherapie, ZS = zielgerichtete
+    Substanzen, CI = CH und IM, CZ = CH und ZS, CIZ = CH, IM und ZS, IZ = IM und ZS, SZ = Stammzelltransplantation,
+    AS = Active Surveillance, WS = Wait and see, WW = Watchful Waiting (alle drei: abwartendes Vorgehen),
+    SO = Sonstiges. Entsprechungen in SNOMED CT nennt tumorBoardTherapyRecommendation. Komponente Protokoll:
+    Name in der üblichen Abkürzung als Text. Komponente Dosis: voll oder von Beginn an verringert, bei
+    verringerter Dosis mit dem Grund. Eine Erhaltung ist ein eigener Eintrag; dass es eine Erhaltung ist,
+    sagt systemicTherapySetting.'
+  codings:
+  - system: snomed-ct
+    code: '61371000210101'
+    display: Systemic anti cancer therapy regimen
+    role: concept
+  - system: atc
+    code: L01XA01
+    display: cisplatin
+    role: value
+  - system: atc
+    code: L01XA02
+    display: carboplatin
+    role: value
+  - system: atc
+    code: L01CA04
+    display: vinorelbine
+    role: value
+  - system: atc
+    code: L01BA04
+    display: pemetrexed
+    role: value
+  - system: atc
+    code: L01CB01
+    display: etoposide
+    role: value
+  - system: atc
+    code: L01CD01
+    display: paclitaxel
+    role: value
+  - system: atc
+    code: L01FF01
+    display: nivolumab
+    role: value
+  - system: atc
+    code: L01FF02
+    display: pembrolizumab
+    role: value
+  - system: atc
+    code: L01FF05
+    display: atezolizumab
+    role: value
+  - system: atc
+    code: L01FF03
+    display: durvalumab
+    role: value
+  - system: atc
+    code: L01FF12
+    display: serplulimab
+    role: value
+  - system: atc
+    code: L01FF09
+    display: tislelizumab
+    role: value
+  - system: atc
+    code: L01EB04
+    display: osimertinib
+    role: value
+  - system: atc
+    code: L01ED03
+    display: alectinib
+    role: value
+  - system: atc
+    code: L01ED05
+    display: lorlatinib
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: SYST
+  path: SYST/Therapieart; SYST/Protokoll; SYST/Menge_Substanz/Substanz
+  notes: Felder 16.3, 16.4 und 16.6. Die Therapieart ist Pflicht (1..1) und hat 13 Schlüssel. Protokoll
+    (Text) und Menge_Substanz sind freiwillig (je 0..1). Jede Substanz steht einzeln, als Bezeichnung
+    oder mit ATC-Code und Jahr der Fassung. Für Therapielinie, Zyklen und Dosis gibt es kein Feld.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie
+  resource: Procedure
+  path: Procedure.code.coding:systemische_therapie_art; Procedure.usedCode
+  notes: MII KDS Onkologie 2026.0.3. Die Prozedur steht für das ganze Regime. Die Therapieart (0..1) hat
+    eine feste Werteliste mit denselben 13 Schlüsseln. Das Protokoll steht in usedCode; seine Werteliste
+    ist erweiterbar.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie-medikation
+  resource: MedicationStatement
+  path: MedicationStatement.medicationCodeableConcept; MedicationStatement.partOf
+  notes: MII KDS Onkologie 2026.0.3. Je Wirkstoff ein Eintrag; mindestens ein Code ist Pflicht. Der ATC-Code
+    ist möglich, aber nicht vorgeschrieben; für UNII-Codes (Stoffkennungen der US-Behörde FDA) gibt es
+    eine erweiterbare Werteliste. partOf verweist auf die Prozedur der Systemtherapie und ist Pflicht
+    (1..*).
+instruction_de: 'Beim Beginn jeder Systemtherapie der Therapiephase einen Eintrag anlegen: Therapieart,
+  alle Wirkstoffe einzeln und, wenn vorhanden, das Protokoll. Eine Kombination aus mehreren Wirkstoffen
+  ist eine Therapie und bekommt nur einen Eintrag. Angeben, ob die Dosis voll oder von Beginn an verringert
+  ist, und bei verringerter Dosis den Grund: Beim kleinzelligen Lungenkarzinom (SCLC) sollte die Dosis
+  im Alter über 75 Jahren angepasst werden, über 85 Jahren sollten Protokolle mit verringerter Dosis genutzt
+  werden (Empf. 9.33 und 9.34). Folgt auf eine Kombination eine Erhaltung, dafür einen eigenen Eintrag
+  mit eigenem Beginn anlegen; die Nummer der Therapielinie bleibt gleich. Verbindlichkeit: Krebsregister
+  (Meldepflicht, in Sachsen nach § 2 Abs. 5 Nr. 6 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG,
+  innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Felder 16.3, 16.4 und 16.6; im Schema
+  3.1.0 ist nur die Therapieart Pflicht; das Register gibt nach § 5 Abs. 1 Nr. 3 Buchst. c Bundeskrebsregisterdatengesetz,
+  BKRG, auch Angaben zu Substanzen oder Protokoll weiter); Zertifizierung (Deutsche Krebsgesellschaft,
+  DKG, Kennzahlen 23 und 27, nur zertifizierte Zentren).'
+constraints_de: Nur Systemtherapien, die in der Therapiephase beginnen, im Stadium III auch die alleinige
+  Systemtherapie (Empf. 8.75). Jedes Regime wird einmal erfasst, in der Phase seines Beginns. Systemtherapien
+  ab der zweiten Therapielinie stehen in systemicTherapyRegimen, die Nummer der Linie in therapyLineNumber.
+  Abgeschlossene Krebstherapien, auch frühere, fasst cancerTreatmentHistory für die Hausarztpraxis zusammen;
+  die gesamte laufende Medikation steht in currentMedicationPlan. Mittel gegen Nebenwirkungen gehören
+  nicht hierher, sondern zu supportiveMeasure. Wird die Dosis erst später wegen einer Nebenwirkung verringert,
+  steht das in adverseEventCtcaeTreatment. Eigene Elemente sind Stellung (systemicTherapySetting), Ziel
+  (systemicTherapyIntent), Beginn und Ende (systemicTherapyPeriod), Zahl der Zyklen (systemicTherapyCycleCount),
+  geplante Dauer (plannedSystemicTherapyDuration) und Grund des Endes (systemicTherapyEndReason).
+care_process:
+  trigger: Eine Systemtherapie der Therapiephase beginnt.
+  frequency:
+    patterns:
+    - per-line
+    notes: Je Systemtherapie ein Eintrag.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - radiation-oncologist
+  - tumor-documentalist
+  role_notes: Die Therapie führen Fachärzt:innen für Hämatologie und Onkologie, Pneumologie oder Strahlentherapie
+    durch (DKG-Erhebungsbogen, Kap. 6.2.1.a). Für die Dokumentation sind Tumordokumentar:innen benannt
+    (Kap. 10.2.4).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Immun
+    label: Immuntherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Target
+    label: zielgerichtete Therapie durchführen
+evidence:
+  guideline_references:
+  - source: saechskrg
+    section: '§ 2 Abs. 5 Nr. 6 und § 7 Abs. 1: Art, Beginn, Dauer, Nebenwirkungen und Ergebnis der Therapie
+      sind innerhalb von vier Wochen an das Krebsregister zu melden'
+    accessed: '2026-12-26'
+  - source: obds-2021
+    section: 'Felder 16.3, 16.4 und 16.6: Art der Therapie mit 13 Schlüsseln, Name des Protokolls und
+      der Wirkstoff'
+    accessed: '2026-12-26'
+    locator: S. 26 und 27
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. ee und ff: Die Krebsregister übermitteln die Art
+      der Therapie und Angaben zu Substanzen oder Protokoll an das Zentrum für Krebsregisterdaten'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 6.2.4.a: Eine Kombination mehrerer Wirkstoffe zählt als eine Therapie; gezählt wird
+      sie im Jahr ihres Beginns'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 23: Anteil der Primärfälle mit NSCLC im Stadium III, die nach definitiver Radiochemotherapie
+      Durvalumab bekommen; Kennzahl 27: Anteil der Primärfälle mit SCLC im Stadium IV, die zu Platin und
+      Etoposid einen PD-1- oder PD-L1-Antikörper bekommen'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahlen 23 und 27
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.3.1, Empf. 8.98: Nicht-Plattenepithelkarzinom im Stadium IV, ECOG 0 bis 1, ohne
+      behandelbare Mutation und ohne Gegenanzeige: Chemo-Immuntherapie als Erstlinie, danach Erhaltung
+      (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: ⊕⊕⊕⊕ bis ⊕⊕⊕⊝
+      scale: grade
+    accessed: '2026-12-26'
+    locator: S. 312
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.6.1, Empf. 9.19: SCLC mit Fernmetastasen: zuerst Platin und Etoposid mit einem PD-1-
+      oder PD-L1-Antikörper, wenn nichts dagegen spricht (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: ⊕⊕⊕⊕
+      scale: grade
+    accessed: '2026-12-26'
+    locator: S. 431
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.7.1, Empf. 9.33 und 9.34: Beim SCLC sollte die Dosis im Alter über 75 Jahren angepasst
+      werden; über 85 Jahren sollten Protokolle mit verringerter Dosis oder wöchentlicher Gabe genutzt
+      werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 447
+iso13972_metadata:
+  type: medication
+  keywords:
+  - Lungenkarzinom
+  - Systemtherapie
+  - Chemotherapie
+  - Immuntherapie
+  - zielgerichtete Therapie
+  - Therapieart
+  - Wirkstoff
+  - ATC
+  - Protokoll
+  - Dosisreduktion
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat systemicTherapyRegimenTreatment),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Ein Eintrag je Therapie statt je Wirkstoff; Code für das Element, alle 13 Schlüssel der
+        Therapieart und Angabe zur Dosis ergänzt; Kennzahl 27 statt 28; Fundstellen aus Gesetz, Krebsregister
+        und DKG-Erhebungsbogen ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Das vorhandene Element systemicTherapyRegimen führt je Wirkstoff einen Wert. Hier steht ein Eintrag
+    für die ganze Kombination, wie beim Krebsregister und bei der DKG. Beide sollten gleich aufgebaut
+    sein. Welcher Aufbau soll gelten?
+- id: I2
+  type: modelling
+  status: decided
+  text: Eine Erhaltung bekommt hier einen eigenen Eintrag mit derselben Nummer der Therapielinie. Dafür
+    spricht, dass das Krebsregister ein reguläres Ende mit Substanzwechsel kennt (oBDS 16.7, Schlüssel
+    W) und das platinfreie Intervall ab der letzten Platingabe zählt (Onkopedia SCLC, S. 29). Ausdrücklich
+    verlangt es keine der gelesenen Quellen; die Deutsche Krebsgesellschaft (DKG) zählt je Therapielinie
+    (Kap. 6.2.4.a). Soll das so gelten?
+  resolved: '2026-12-27'
+  resolution: 'Entschieden am 2026-12-27 (docs/audit-log.md §41.2, Frage 3): Eine Erhaltungstherapie bekommt einen eigenen Eintrag mit derselben Liniennummer.'
+- id: I3
+  type: clinical
+  status: open
+  text: Wird Cisplatin während der Therapie durch Carboplatin ersetzt, bleibt es dann bei einem Eintrag?
+    Das Register kennt dafür nur den Endegrund W (reguläres Ende mit Substanzwechsel).
+- id: I4
+  type: clinical
+  status: open
+  text: Die Leitlinie sagt nicht, ab welcher Abweichung vom Protokoll eine Dosis als verringert gilt (Empf.
+    9.34). Reicht die Angabe voll oder verringert, oder soll der Anteil der vollen Dosis in Prozent dazu?
+- id: I5
+  type: mapping
+  status: open
+  text: 'Wird die Chemotherapie einer Radiochemotherapie auch als eigene Systemtherapie gemeldet? Das
+    vorhandene Element curativeTreatmentModality geht davon aus. Die gelesenen Registerquellen sagen es
+    nicht: Bei der Bestrahlung (oBDS 14.7) steht nur, ob eine Chemotherapie dazugehört.'
+- id: I6
+  type: scope
+  status: open
+  text: Gelesen wurde nur das Krebsregistergesetz von Sachsen. Welche Meldeanlässe und Fristen gelten
+    in den anderen Ländern?
+related_elements:
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapySetting.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapyIntent.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapyPeriod.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapyCycleCount.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapyEndReason.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.plannedSystemicTherapyDuration.v0.1
+- relation: specializes
+  target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.platinumEligibility.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.checkpointInhibitorEligibility.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.treatmentInformedConsent.v0.1

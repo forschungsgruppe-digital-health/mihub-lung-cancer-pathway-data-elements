@@ -1,0 +1,254 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.psychosocialDistressScreening.v0.1
+uuid: 4dc1c95f-78d0-4947-92eb-393d7745b750
+schema_version: '2.1'
+name: psychosocialDistressScreening
+label_de: Screening auf psychosoziale Belastung
+definition_de: Ergebnis eines Screenings auf psychische und soziale Belastung mit einem geprüften Fragebogen.
+  Dazu gehören der Tag, der Fragebogen, der Punktwert und die Angabe, ob die Patient:in selbst Bedarf
+  an Unterstützung sieht.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Werte: auffällig = 263654008; grenzwertig = 371932001 (nur bei der Hospital Anxiety and Depression
+    Scale, HADS, 8 bis 10 Punkte); unauffällig = 17621005; Screening abgelehnt = 31021000119100. Der Elementcode
+    nennt nur die psychische Belastung, nicht die soziale. Codes für die Teilangabe Fragebogen: 273524006
+    Hospital anxiety and depression scale, 704501007 Generalized Anxiety Disorder 7 item scale, LOINC
+    44249-1 (PHQ-9 quick depression assessment panel [Reported.PHQ]). Für das Distress-Thermometer und
+    den Fragebogen zur Belastung von Krebspatienten (FBK) gibt es in SNOMED CT und LOINC keinen Code (Suche
+    2026-12-27).'
+  codings:
+  - system: snomed-ct
+    code: '58351000087105'
+    display: Assessment of signs of psychological distress
+    role: concept
+  - system: snomed-ct
+    code: '263654008'
+    display: Abnormal
+    role: value
+  - system: snomed-ct
+    code: '371932001'
+    display: Borderline normal
+    role: value
+  - system: snomed-ct
+    code: '17621005'
+    display: Normal
+    role: value
+  - system: snomed-ct
+    code: '31021000119100'
+    display: Screening declined
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-score-instance
+  resource: Observation
+  path: Observation.value[x]; Observation.interpretation; Observation.method; Observation.effective[x];
+    Observation.derivedFrom
+  notes: MII KDS PRO 2026.7.0. value[x] trägt den Punktwert, interpretation das Ergebnis (A auffällig,
+    E grenzwertig, N unauffällig), method den Fragebogen. derivedFrom verweist auf den ausgefüllten Fragebogen.
+    Für den PHQ-9 gibt es ein eigenes Profil (mii-pr-pro-observation-phq-9). Der Fragebogenkatalog des
+    Pakets kennt HADS, PHQ-9 und GAD-7, aber nicht das Distress-Thermometer und den FBK. Der onkologische
+    Basisdatensatz (oBDS 3.1.0) hat kein Feld für das Screening, nur für den psychoonkologischen Kontakt.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.code; Observation.effectiveDateTime; Observation.method;
+    Observation.component; Observation.hasMember
+  notes: FHIR R4 (4.0.1), ohne Profil. valueCodeableConcept trägt das Ergebnis, auch wenn das Screening
+    abgelehnt wurde. component enthält den eigenen Bedarf an Unterstützung, hasMember verweist auf den
+    Punktwert.
+instruction_de: 'Beim ersten Kontakt screenen, danach bei Bedarf und wenn sich die Erkrankung ändert,
+  zum Beispiel bei einem Rezidiv. Für jedes Screening das Ergebnis eintragen. Dazu gehören: Tag; Fragebogen;
+  Punktwert; eigener Bedarf an Unterstützung, unabhängig vom Punktwert. Die S3-Leitlinie Psychoonkologie
+  empfiehlt fünf Fragebögen: Distress-Thermometer, Hospital Anxiety and Depression Scale (HADS), Fragebogen
+  zur Belastung von Krebspatienten (FBK), Depressionsmodul des Patient Health Questionnaire (PHQ-9) und
+  Generalized Anxiety Disorder Scale (GAD-7). Auffällig sind das Distress-Thermometer ab 5 und der HADS
+  ab 11 Punkten; beim HADS sind 8 bis 10 Punkte grenzwertig. Das Screening ist freiwillig; lehnt die Patient:in
+  ab, „Screening abgelehnt“ eintragen. Kennzahl 5 der Deutschen Krebsgesellschaft (DKG) und Qualitätsindikator
+  (QI) 3 der Leitlinie zählen jede gescreente Patient:in, gleich mit welchem Ergebnis; „Screening abgelehnt“
+  zählt nicht dazu. Bezugsgröße sind Primärfälle (centreCaseStatus) und neu aufgetretene Rezidive oder
+  Fernmetastasen (recurrenceOrSecondPrimary). Verbindlichkeit: Zertifizierung (DKG-Erhebungsbogen 1.2.13
+  und 1.4.2, Kennzahl 5 mit mindestens 65 %); dazu Empf. 7.2, 7.4 und 7.5 (alle soll) und QI 3 der Leitlinie.
+  Das Ergebnis zu dokumentieren, schreibt der Erhebungsbogen nicht mehr ausdrücklich vor. Gebraucht wird
+  es trotzdem: Die Versorgung der auffällig Belasteten ist laufend zu dokumentieren (1.4.2), und QI 4
+  bezieht sich auf auffällig Gescreente.'
+constraints_de: Tag und Überblick aller vier Bereiche des Basisscreenings stehen in oncologicalBaselineScreening.
+  Der Zahlenwert des Distress-Thermometers in der Nachsorge steht in distressThermometerScore; in der
+  Palliativversorgung stehen der PHQ-9 in phq9DepressionScore und der Angstteil des HADS in anxietyHadsScore.
+  Das Gespräch zur Abklärung steht in psychoOncologicalDiagnosticInterview, weitere Gespräche in psychoOncologyContact,
+  die Vermittlung in der Nachsorge in psychoOncologyReferral. Die Information über Angebote steht in supportServicesInformation,
+  die Einschätzung der Hausarztpraxis in mentalHealthStatus.
+care_process:
+  trigger: Erster Kontakt der Patient:in mit der Einrichtung, oder die Erkrankung hat sich geändert.
+  frequency:
+    patterns:
+    - per-encounter-if-indicated
+    notes: Zuerst beim ersten Kontakt. Danach wiederholen, wenn es klinisch nötig ist oder die Erkrankung
+      wiederkehrt oder fortschreitet (S3-Leitlinie Psychoonkologie, Empf. 7.3). Einen festen Abstand nennt
+      sie nicht.
+  responsible_roles:
+  - primary-treating
+  - nurse
+  - patient
+  role_notes: Zuständig ist die Einheit, die die Patient:in hauptsächlich versorgt (DKG 1.4.2). Jedes
+    eingearbeitete Mitglied des Behandlungsteams kann screenen (S3-Leitlinie Psychoonkologie, S. 51).
+    Den Fragebogen füllt die Patient:in selbst aus.
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_04dz2ib
+    label: Supportive und psychosoziale Versorgung einbinden
+evidence:
+  guideline_references:
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 5: Zähler sind psychoonkologisch Gescreente, Nenner Primärfälle und Patient:innen
+      mit neu aufgetretenem Rezidiv oder Fernmetastasen; mindestens 65 %'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 5
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.4.2: Die hauptsächlich versorgende Einheit muss im Basisscreening auf psychosoziale
+      Belastung screenen; danach richtet sich die Zuweisung'
+    accessed: '2026-12-26'
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 13, QI 3: Gezählt werden mit einem validen Instrument Gescreente; Nenner sind Primärfälle
+      und neu aufgetretene Rezidive oder Fernmetastasen (modifiziert 2023)'
+    accessed: '2026-12-26'
+    locator: S. 170
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 7.2, Empf. 7.2 und 7.3: Alle sollen gescreent werden; das Screening sollte früh beginnen
+      und bei Bedarf oder geänderter Erkrankung wiederholt werden (starker Konsens, modifiziert 2023)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 50
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 7.3.1, Empf. 7.4: Dafür sollen geprüfte Fragebögen dienen: Distress-Thermometer, HADS,
+      FBK, PHQ-9 oder GAD-7 (Konsens, modifiziert 2023)'
+    recommendation_grade: A
+    evidence_level:
+      value: 1b
+      scale: oxford-2009
+    accessed: '2026-12-26'
+    locator: S. 52
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 7.3.1, Empf. 7.5: Zusätzlich soll erfragt werden, ob die Patient:in selbst Bedarf an
+      psychosozialer Unterstützung sieht (Konsens, neu 2023)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 52
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 7.2, Hintergrund: Schon beim ersten Kontakt sollte gescreent werden; die Teilnahme
+      ist freiwillig, selten lehnt jemand ab'
+    accessed: '2026-12-26'
+    locator: S. 52
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 7.3.1, Tab. 8: Grenzwerte je Fragebogen; auffällig sind Distress-Thermometer ab 5 und
+      HADS ab 11 Punkten, grenzwertig HADS 8 bis 10'
+    accessed: '2026-12-26'
+    locator: S. 55 und 56
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Distress
+  - Belastungsscreening
+  - Psychoonkologie
+  - Distress-Thermometer
+  - HADS
+  - FBK
+  - PHQ-9
+  - GAD-7
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat psychosocialDistressScreening), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Phase Therapie statt Nachsorge, Werte „grenzwertig“ und „Screening abgelehnt“ sowie der
+        eigene Bedarf an Unterstützung (Empf. 7.5) ergänzt, Grenzwerte je Fragebogen genannt, gestrichene
+        DKG-Pflicht zum Ergebnis entfernt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Ab welchem Punktwert gelten PHQ-9 und GAD-7 als auffällig? Tab. 8 der S3-Leitlinie Psychoonkologie
+    (S. 56) nennt 0 bis 4 Punkte unauffällig und danach nur Stufen: ab 5 leicht, ab 10 moderat, ab 15
+    schwer. In phq9DepressionScore (Palliativversorgung) gelten beim PHQ-9 ab 10 Punkte als auffällig;
+    diese Grenze stammt dort aus der Literatur zum PHQ-9, nicht aus der S3-Leitlinie Palliativmedizin.'
+- id: I2
+  type: clinical
+  status: open
+  text: Gilt die Auswertungsregel für den FBK (S3-Leitlinie Psychoonkologie, Tab. 8, S. 55) auch für die
+    Kurzfassung mit 10 Fragen? Sie bezieht sich unter anderem auf Frage 22.
+- id: I3
+  type: clinical
+  status: open
+  text: Tab. 8 der S3-Leitlinie Psychoonkologie (S. 55) führt für den HADS Werte bis 21 Punkte. Sie sagt
+    nicht, ob das für den ganzen Fragebogen gilt oder einzeln für die Teile Angst und Depression. In anxietyHadsScore
+    (Palliativversorgung) gelten dieselben Grenzen für den Angstteil allein, der bis 21 Punkte reicht.
+    Soll der Punktwert auch hier je Teil eingetragen werden?
+- id: I4
+  type: clinical
+  status: open
+  text: Zählt ein grenzwertiges Ergebnis im HADS als auffällig? Davon hängt ab, wem ein Gespräch angeboten
+    wird und wer in Qualitätsindikator 4 zählt.
+- id: I5
+  type: clinical
+  status: open
+  text: Ist die Belastung schon im Gespräch aufgefallen, braucht es nach der S3-Leitlinie Psychoonkologie
+    kein Screening mehr (S. 57). Zählen diese Patient:innen trotzdem für Kennzahl 5 und Qualitätsindikator
+    3? Der Erhebungsbogen verweist zur Kennzahl auf die FAQ (1.4.2); deren Stand vom 11.12.2026 enthält
+    dazu nichts.
+- id: I6
+  type: source
+  status: open
+  text: Der Erhebungsbogen K1 verlangt nicht mehr ausdrücklich, das Ergebnis zu dokumentieren (1.4.2,
+    gestrichen). Er verlangt aber, die Versorgung der auffällig Belasteten laufend zu dokumentieren. Auch
+    Qualitätsindikator 4 und die Zuweisung brauchen das Ergebnis, und nach der S3-Leitlinie Psychoonkologie
+    sollte der Punktwert in der Dokumentation des psychoonkologischen Dienstes stehen (S. 166). Soll es
+    deshalb bei jedem Screening eingetragen werden?
+- id: I7
+  type: terminology
+  status: open
+  text: Für das Distress-Thermometer und den FBK fehlt ein Code in SNOMED CT und LOINC. Soll das Projekt
+    Codes beantragen?
+- id: I8
+  type: privacy
+  status: open
+  text: Angaben zur Psyche sind besonders schutzbedürftig. Vor der produktiven Nutzung ist ein Zugriffskonzept
+    nötig.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.oncologicalBaselineScreening.v0.1

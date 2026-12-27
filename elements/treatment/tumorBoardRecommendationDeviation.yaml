@@ -1,0 +1,178 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.tumorBoardRecommendationDeviation.v0.1
+uuid: 473ad18a-05d6-4f97-92c6-38e0d6558318
+schema_version: '2.1'
+name: tumorBoardRecommendationDeviation
+label_de: Abweichung von der Empfehlung der Tumorkonferenz
+definition_de: Angabe, ob die Behandlung von der Empfehlung der Tumorkonferenz abweicht. Bei einer Abweichung
+  gehören der Grund und die geänderte Therapie dazu.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  standard_binding_status: mapped
+  notes: 'Werte: ja, nein, unbekannt. Komponenten: Grund (Text; war es der Wunsch der Patient:in, zusätzlich
+    SNOMED CT 15635006 „Requested by patient“) und geänderte Therapie. Das Registerfeld 19.2 fragt nur
+    nach dem Wunsch der Patient:in und wird allein aus diesem Element gefüllt: J bei „ja“ mit dem Grund
+    Wunsch der Patient:in; N bei „nein“ oder bei „ja“ mit einem anderen Grund; U bei „unbekannt“, bei
+    „ja“ ohne Grund und wenn kein Eintrag vorliegt. Die Werteliste der Medizininformatik-Initiative (MII)
+    mit J, N und U (mii-vs-onko-therapieabweichung) meint ebenfalls nur den Wunsch der Patient:in.'
+  codings:
+  - system: snomed-ct
+    code: '373066001'
+    display: 'Yes'
+    role: value
+  - system: snomed-ct
+    code: '373067005'
+    display: 'No'
+    role: value
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tumorkonferenz
+  path: Meldung/Tumorkonferenz/Therapieempfehlung/Abweichung_Patientenwunsch
+  notes: Feld 19.2 mit den Schlüsseln J = ja, N = nein, U = unbekannt. Pflicht (1..1), sobald eine Therapieempfehlung
+    gemeldet wird, und nur einmal je Konferenz. Wie der Wert hier in den Schlüssel übersetzt wird, steht
+    in den Hinweisen zur Werteliste. Andere Gründe und die geänderte Therapie haben kein Feld.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.activity:obds.detail.statusReason; CarePlan.activity:obds.detail.status
+  notes: 'MII KDS Onkologie 2026.0.3. Angabe je empfohlener Behandlung: Wird sie nicht umgesetzt (zum
+    Beispiel status = cancelled), sagt statusReason mit J, N oder U, ob es der Wunsch der Patient:in war.
+    Dem oBDS-Feld 19.2 zugeordnet. Für andere Gründe hat das Profil keinen Schlüssel.'
+instruction_de: 'Zu jeder Therapieempfehlung einen Eintrag anlegen. Wird wie empfohlen behandelt, „nein“
+  eintragen; fehlt der Eintrag, geht „unbekannt“ an das Krebsregister. Weicht die Behandlung ab, „ja“
+  wählen, den Grund und die geänderte Therapie angeben und festhalten, ob es der Wunsch der Patient:in
+  war. In zertifizierten Zentren ist der Fall bei einer Abweichung im Verlauf der Therapie erneut vorzustellen.
+  Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches
+  Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Feld
+  19.2, nur für den Wunsch der Patient:in); Zertifizierung (Deutsche Krebsgesellschaft, DKG, nur zertifizierte
+  Zentren): Gründe und geänderte Therapie (Erhebungsbogen Lunge 1.2.8), Gründe (ambulante Onkologie C11),
+  Protokoll und Bewertung (Radioonkologie 7.1).'
+constraints_de: Weicht schon die Tumorkonferenz selbst von der Leitlinie ab, steht das in tumorBoardGuidelineDeviation.
+  Die empfohlene Behandlung steht in tumorBoardTherapyRecommendation, ebenso die neue Empfehlung nach
+  einer erneuten Vorstellung; die Vorstellung ist ein Eintrag in tumorBoardPresentation. Die Entscheidung
+  der Patient:in nach dem Gespräch steht in sharedDecisionDocumentation.
+care_process:
+  trigger: Es steht fest, ob der Empfehlung der Tumorkonferenz gefolgt wird, oder die Behandlung wird
+    später geändert.
+  frequency:
+    patterns:
+    - per-event
+    notes: Zu jeder Therapieempfehlung und bei jeder späteren Abweichung.
+  responsible_roles:
+  - physician
+  - tumor-documentalist
+  role_notes: Die Verantwortung für die Therapie liegt bei der behandelnden Ärzt:in (DKG 1.2.3.f).
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_18ch6ne
+    label: Patientenentscheidung dokumentieren
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 19.2 Therapieabweichung: Abweichung auf Wunsch der Patient:in mit den Werten ja, nein
+      und unbekannt'
+    accessed: '2026-12-26'
+    locator: S. 29
+  - source: obds-xsd-3.1.0
+    section: 'Tumorkonferenz_Typ, Abweichung_Patientenwunsch: Pflicht, sobald eine Therapieempfehlung
+      gemeldet wird; eine Angabe je Konferenz, nicht je Behandlung'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: '1.2.8: Weicht die Therapie im Verlauf von der Empfehlung ab, ist der Fall erneut vorzustellen;
+      Gründe und geänderte Therapie sind zu dokumentieren'
+    accessed: '2026-12-26'
+  - source: dkg-eb-haematoonkologie-e1
+    section: 'C11: Empfehlungen der Tumorkonferenz sind in der Regel bindend; Gründe für Abweichungen
+      müssen dokumentiert werden'
+    accessed: '2026-12-26'
+  - source: dkg-eb-radioonkologie-o1
+    section: '7.1: Abweichungen von der ursprünglichen Planung müssen festgehalten und bewertet werden'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 5 und § 7 Abs. 1: Die Angaben des onkologischen Basisdatensatzes zu Diagnose, Therapie
+      und Verlauf sind innerhalb von vier Wochen an das Krebsregister zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Tumorkonferenz
+  - Therapieabweichung
+  - Patientenwunsch
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat tumorBoardRecommendationDeviation),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Datentyp auf code mit ja, nein und unbekannt umgestellt, Codes für den Grund aus der Werteliste
+        genommen, Regel für das Registerfeld 19.2 um fehlende Einträge und fehlende Gründe ergänzt, Fundstellen
+        aus den DKG-Erhebungsbögen E1 und O1 ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 6 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: Das Registerfeld 19.2 fragt nur nach dem Wunsch der Patient:in. Eine Abweichung aus einem anderen
+    Grund wird nach der Regel hier als „nein“ gemeldet. Ist das Krebsregister damit einverstanden?
+- id: I2
+  type: modelling
+  status: open
+  text: Das Register nimmt je Konferenz eine Angabe auf, das MII-Profil eine je empfohlener Behandlung.
+    Was wird gemeldet, wenn die Patient:in nur eine von mehreren Behandlungen ablehnt?
+- id: I3
+  type: clinical
+  status: open
+  text: Keine Quelle nennt eine Liste der Gründe. Reicht ein Text, oder soll es eine feste Auswahl geben?
+- id: I4
+  type: clinical
+  status: open
+  text: Die DKG (1.2.8) verlangt eine erneute Vorstellung, wenn im Verlauf der Therapie abgewichen wird.
+    Gilt das auch, wenn die Patient:in die Empfehlung schon vor Therapiebeginn ablehnt?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.tumorBoardTherapyRecommendation.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1

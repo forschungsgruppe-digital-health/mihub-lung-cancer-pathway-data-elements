@@ -1,0 +1,209 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.psychoOncologicalDiagnosticInterview.v0.1
+uuid: d1be0dae-5721-4871-b35d-c40e3f52c0ac
+schema_version: '2.1'
+name: psychoOncologicalDiagnosticInterview
+label_de: Psychoonkologisches Gespräch zur Abklärung der Belastung
+definition_de: Tag, an dem eine Fachkraft der Psychoonkologie mit der Patient:in ein diagnostisches Gespräch
+  geführt hat. Es klärt psychosoziale Belastungen, psychische Begleiterkrankungen und den Bedarf an Unterstützung
+  und Behandlung.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: mitbetreuung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist ein Zeitpunkt; der Code bezeichnet das Element. Er ist eine Näherung: Er meint
+    allgemein eine psychosoziale Einschätzung und nennt weder das Gespräch noch Krebs. 165172002 Diagnostic
+    psychiatric interview meint ein psychiatrisches Gespräch und passt deshalb nicht.'
+  codings:
+  - system: snomed-ct
+    code: '371585000'
+    display: Psychosocial assessment
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose, OP, ST, SYST, Verlauf
+  path: Modul_Allgemein/Psychoonkologiekontakt (Datum oder N)
+  notes: 'oBDS 3.1.0, je Meldung höchstens ein Eintrag, kein Pflichtfeld. In der Feldbeschreibung von
+    2021 sind es die Felder 25.1 (Kontakt Art = PS), 25.2 (Kontakt Status) und 25.3 (Kontakt Datum). Das
+    Feld unterscheidet nicht zwischen diesem Gespräch und anderen psychoonkologischen Kontakten. Vorschlag
+    des Projekts: das Datum des ersten geführten Gesprächs seit dem Anlass der Meldung melden, aus diesem
+    Element und aus psychoOncologyContact; N nur, wenn ausdrücklich feststeht, dass kein Kontakt stattfand,
+    sonst das Feld weglassen; ein Angebot oder eine Vermittlung nicht als Kontakt melden.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.performed[x]; Procedure.code.coding:sct; Procedure.status; Procedure.reasonReference
+  notes: MII KDS Basismodule 2027.0.0 (Prozedur). performed[x] ist Pflicht und trägt den Tag, reasonReference
+    verweist auf das Screening als Anlass. MII KDS Onkologie 2026.0.3 hat kein eigenes Profil für psychoonkologische
+    Gespräche.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ServiceRequest
+  resource: ServiceRequest
+  path: ServiceRequest.authoredOn; ServiceRequest.intent; ServiceRequest.code; ServiceRequest.reasonReference
+  notes: FHIR R4 (4.0.1), ohne Profil, nur für die Teilangabe Angebot. authoredOn ist der Tag des Angebots,
+    intent hat den Wert proposal.
+instruction_de: 'Das Gespräch nach einem auffälligen Screening anbieten, ebenso wenn die Patient:in selbst
+  Bedarf an Unterstützung sieht. Ist eine Belastung schon in einem anderen Gespräch aufgefallen, folgt
+  die Abklärung ohne Screening. Den Tag eintragen, an dem das Gespräch stattfand. Dazu gehören: Tag des
+  Angebots; Anlass (auffälliges Screening, eigener Bedarf oder im Gespräch aufgefallene Belastung). Wurde
+  das Gespräch nur angeboten, bleibt der Tag des Gesprächs leer. Für Qualitätsindikator 4 der S3-Leitlinie
+  Psychoonkologie zählen nur geführte Gespräche nach auffälligem Screening, bei Erstdiagnose, Rezidiv
+  oder erster Fernmetastase. Ans Krebsregister geht das Datum des ersten psychoonkologischen Kontakts
+  seit dem Anlass der Meldung; das ist ein Vorschlag des Projekts. Verbindlichkeit: Krebsregister (onkologischer
+  Basisdatensatz, oBDS 3.1.0, Feld Psychoonkologiekontakt, kein Pflichtfeld) und Zertifizierung (Erhebungsbogen
+  der Deutschen Krebsgesellschaft, DKG, 1.4.2: Die Versorgung ist laufend zu dokumentieren); dazu Empf.
+  6.2 und 7.6 (beide soll) und Qualitätsindikator 4 der S3-Leitlinie Psychoonkologie.'
+constraints_de: Hier steht nur das Gespräch zur Abklärung. Weitere psychoonkologische Gespräche stehen
+  in psychoOncologyContact; ein Gespräch nur an einer Stelle eintragen. Das Screening davor steht in psychosocialDistressScreening,
+  die Vermittlung an einen Dienst in der Nachsorge in psychoOncologyReferral, die Information über psychoonkologische
+  Angebote in supportServicesInformation. Was im Gespräch herauskam, gehört nicht hierher.
+care_process:
+  trigger: Das Screening auf psychosoziale Belastung war auffällig, die Patient:in sieht selbst Bedarf
+    an Unterstützung, oder eine Belastung ist schon in einem anderen Gespräch aufgefallen. Vor allem bei
+    dauerhaften Schmerzen, starken körperlichen Beschwerden oder Fatigue soll die seelische Belastung
+    abgeklärt werden (S3-Leitlinie Psychoonkologie, Empf. 6.2).
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Gespräch ein Eintrag. Am Ende der Behandlung und bei Rezidiv oder Progress sollte die Abklärung
+      wiederholt werden (S3-Leitlinie Psychoonkologie, S. 58).
+  responsible_roles:
+  - psycho-oncologist
+  role_notes: Das Gespräch führen Fachkräfte der Psychoonkologie (S3-Leitlinie Psychoonkologie, Qualitätsindikator
+    4, S. 171). In die Wege leiten sollten es bei Bedarf die behandelnden Berufsgruppen (S. 51).
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_04dz2ib
+    label: Supportive und psychosoziale Versorgung einbinden
+evidence:
+  guideline_references:
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 13, QI 4: Zähler sind Patient:innen mit diagnostischem Gespräch, Nenner Erstdiagnose,
+      Rezidiv oder erste Fernmetastase mit auffälligem Screening; Fachkräfte der Psychoonkologie führen
+      es (seit 2014)'
+    accessed: '2026-12-26'
+    locator: S. 170 und 171
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 7.3.1, Empf. 7.6: Bei auffälligem Screening oder eigenem Unterstützungsbedarf soll
+      ein diagnostisches Gespräch angeboten werden (Konsens, geprüft 2023)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 53
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 7.3.1 und 7.4: Fällt eine Belastung schon im Gespräch auf, folgt die Abklärung ohne
+      Screening; ein Erstgespräch sollte Bedarf und Bereitschaft zur Behandlung klären'
+    accessed: '2026-12-26'
+    locator: S. 57 und 58
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 6, Empf. 6.2: Vor allem bei dauerhaften Schmerzen, starken körperlichen Beschwerden
+      oder Fatigue sollen seelische Belastung und psychische Störungen abgeklärt werden (Konsens, geprüft
+      2023)'
+    recommendation_grade: A
+    evidence_level:
+      value: 1b
+      scale: oxford-2009
+    accessed: '2026-12-26'
+    locator: S. 42
+  - source: s3-psychoonkologie-2.1
+    section: 'Kap. 12.2.4: Die Dokumentation des Dienstes sollte Anlass mit Screeningwert, Art der Diagnostik,
+      Dauer und Zahl der Kontakte sowie das Ergebnis der Beratung enthalten'
+    accessed: '2026-12-26'
+    locator: S. 166
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.4.2 und 1.4.6.a: Die Versorgung überschwellig Belasteter und von Patient:innen mit
+      eigenem Unterstützungsbedürfnis ist laufend zu dokumentieren; Abklären nach auffälligem Screening
+      ist Aufgabe der Psychoonkologie'
+    accessed: '2026-12-26'
+  - source: obds-2021
+    section: 'Felder 25.1 bis 25.3: Zusätzliche Kontakte mit Art (psychoonkologische Beratung), Status
+      (ja oder kein Kontakt) und taggenauem Datum'
+    accessed: '2026-12-26'
+    locator: S. 31
+  - source: obds-xsd-3.1.0
+    section: 'Modul_Allgemein_Typ, Element Psychoonkologiekontakt: höchstens einmal je Meldung, als Datum
+      oder N'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Psychoonkologie
+  - Erstgespräch
+  - Abklärung
+  - Belastung
+  - QI 4
+  - Krebsregister
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat psychoOncologicalDiagnosticInterview),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Der Wert ist jetzt der Tag des geführten Gesprächs statt eines Status, Angebot und Anlass
+        sind Teilangaben, Phase Therapie statt Nachsorge, Erhebungsbogen K1 (1.4.2 und 1.4.6.a) als Grundlage
+        ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: 'Der onkologische Basisdatensatz legt nicht fest, welcher von mehreren Kontakten gemeldet wird.
+    Vorschlag des Projekts: das Datum des ersten Kontakts seit dem Anlass der Meldung. Soll diese Regel
+    gelten?'
+- id: I2
+  type: modelling
+  status: open
+  text: 'Für die Meldung „kein Kontakt“ (N) fehlt eine Angabe: Weder dieses Element noch psychoOncologyContact
+    hält sie fest. Soll sie hier ergänzt werden, wie beim Sozialdienst?'
+- id: I3
+  type: modelling
+  status: open
+  text: Die DKG verlangt, Häufigkeit und Dauer der psychoonkologischen Versorgung zu erfassen (1.4.2);
+    auch die S3-Leitlinie Psychoonkologie nennt beides (S. 166). psychoOncologyContact führt Tag und Dauer
+    jedes Gesprächs, dieses Element nur den Tag. Soll die Dauer auch hier dazukommen?
+- id: I4
+  type: modelling
+  status: open
+  text: Soll auch das Ergebnis des Gesprächs erfasst werden? Nach ihm richten sich die weiteren Angebote
+    (S3-Leitlinie Psychoonkologie, Empf. 8.2 bis 8.5, S. 59 und 60), und die Leitlinie nennt es bei der
+    Dokumentation (S. 166). Ein eigenes Element dafür gibt es in der Therapie nicht.
+- id: I5
+  type: privacy
+  status: open
+  text: Schon der Tag und der Anlass des Gesprächs verraten eine seelische Belastung. Vor der produktiven
+    Nutzung ist ein Zugriffskonzept nötig.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.psychosocialDistressScreening.v0.1

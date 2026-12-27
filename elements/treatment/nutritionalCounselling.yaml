@@ -1,0 +1,212 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.nutritionalCounselling.v0.1
+uuid: 90e8fce3-55a6-4e5b-8423-7f440fa6e56c
+schema_version: '2.1'
+name: nutritionalCounselling
+label_de: 'Ernährungsberatung: Bedarf, Angebot und Durchführung'
+definition_de: Angabe, ob die Patient:in eine Ernährungsberatung durch eine Fachkraft braucht, ob sie
+  ihr angeboten wurde und ob sie stattfand. Dazu gehören Tag und Anlass.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: mitbetreuung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: '410529002 Not needed = kein Bedarf; 410527000 Offered = angeboten; 385658003 Done = durchgeführt.
+    Die drei Codes beschreiben allgemein den Stand einer Maßnahme; um welche es geht, sagt der Code des
+    Elements. Keine Quelle gibt eine Werteliste vor: Bedarf und Durchführung stammen aus dem Erhebungsbogen
+    der Deutschen Krebsgesellschaft (DKG, Kap. 1.9.3), das Angebot aus Onkopedia NSCLC (Kap. 5.6.3).'
+  codings:
+  - system: snomed-ct
+    code: '441041000124100'
+    display: Nutrition counseling
+    role: concept
+  - system: snomed-ct
+    code: '410529002'
+    display: Not needed
+    role: value
+  - system: snomed-ct
+    code: '410527000'
+    display: Offered
+    role: value
+  - system: snomed-ct
+    code: '385658003'
+    display: Done
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct; Procedure.status; Procedure.statusReason; Procedure.performed[x]; Procedure.reasonCode
+  notes: 'MII KDS Basismodule 2027.0.0. Durchgeführt: status completed, der Tag steht in performed[x]
+    (Pflicht). Kein Bedarf: status not-done mit dem Grund in statusReason; performed[x] ist auch dann
+    Pflicht. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld für die Ernährungsberatung.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/ServiceRequest
+  resource: ServiceRequest
+  path: ServiceRequest.code; ServiceRequest.status; ServiceRequest.intent; ServiceRequest.authoredOn;
+    ServiceRequest.reasonCode
+  notes: 'FHIR R4 (4.0.1), ohne Profil. Angeboten: status active, intent proposal, der Tag des Angebots
+    steht in authoredOn. So ist es auch bei tobaccoCessationCounselling geregelt.'
+instruction_de: 'Nach jedem Screening auf Mangelernährung eintragen, ob Bedarf besteht, auch wenn keiner
+  besteht. Bei Bedarf den Tag des Angebots eintragen. Hat die Beratung stattgefunden, einen neuen Eintrag
+  „durchgeführt“ mit ihrem Tag anlegen. Den Anlass nennen, zum Beispiel ein auffälliges Screening. Verbindlichkeit:
+  Zertifizierung; die Deutsche Krebsgesellschaft (DKG) verlangt, den Bedarf je Patient:in aktiv zu ermitteln
+  und die Beratung durchzuführen (Erhebungsbogen Lunge, Kap. 1.9.3). Supportive Maßnahmen bei einer medikamentösen
+  Tumortherapie, auch zur Ernährung, sind zu dokumentieren (Kap. 6.2.5); nach einem auffälligen Screening
+  empfiehlt die DKG, die weitere Versorgung zu erfassen (Kap. 1.2.13). Eine Kennzahl dazu gibt es nicht.
+  Onkopedia NSCLC empfiehlt das Angebot, wenn das Screening ein Risiko zeigt („sollten“).'
+constraints_de: Das Ergebnis des Screenings steht in malnutritionScreening, der Überblick über das ganze
+  Basisscreening und was danach veranlasst wurde in oncologicalBaselineScreening. Der Gewichtsverlust
+  steht in pretherapeuticWeightLoss (vor der Behandlung) und weightChangePercent (seit Therapiebeginn),
+  der Body-Mass-Index in bodyMassIndex. Ernährungsmaßnahmen, die Nebenwirkungen der Therapie verhindern
+  oder behandeln, stehen in supportiveMeasure, Beratungen zur Therapie in patientEducationAndCounselling,
+  Hinweise auf andere Angebote wie Sozialdienst oder Selbsthilfe in supportServicesInformation. Dass ein
+  Zentrum Ernährungsberatung vorhält, ist ein Merkmal der Einrichtung und gehört nicht hierher.
+care_process:
+  trigger: Der Bedarf an Ernährungsberatung wird geprüft, zum Beispiel nach einem Screening auf Mangelernährung.
+  frequency:
+    patterns:
+    - per-encounter-if-indicated
+    notes: Das Screening wird im Verlauf wiederholt (Onkopedia NSCLC, Kap. 5.6.3); jedes auffällige Ergebnis
+      ist ein neuer Anlass.
+  responsible_roles:
+  - nutrition-specialist
+  - primary-treating
+  - nurse
+  role_notes: Onkopedia NSCLC spricht von professioneller Beratung (Kap. 5.6.3), die S3-Leitlinie Palliativmedizin
+    bei Verstopfung von Ernährungsfachkräften (S. 306). Für das Screening benennt die versorgende Einheit
+    eine Person, zum Beispiel aus der onkologischen Fachpflege (DKG, Kap. 1.2.13).
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_04dz2ib
+    label: Supportive und psychosoziale Versorgung einbinden
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.9.3: Der Bedarf an Ernährungsberatung ist je Patient:in aktiv zu ermitteln und die
+      Beratung durchzuführen; ein schriftliches Verfahren sollte vorliegen'
+    accessed: '2026-12-26'
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.6.3: Wer im Screening ein Risiko für Mangelernährung hat, sollte weitere Untersuchungen
+      und eine Ernährungsberatung durch Fachleute angeboten bekommen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 21
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.2.13: Das Basisscreening erfasst auch das Risiko für Mangelernährung; ein schriftliches
+      Verfahren regelt das Vorgehen bei auffälligem Ergebnis; empfohlen wird, die weitere Versorgung zu
+      erfassen'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.9.1: Ernährungsberatung gehört zum Pflichtangebot des Zentrums; wer dafür zuständig
+      ist, muss geklärt sein'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 6.2.5: Supportive Maßnahmen zur medikamentösen Tumortherapie, zum Beispiel zur Ernährung,
+      sind je Patient:in zu dokumentieren'
+    accessed: '2026-12-26'
+  - source: gba-asv-rl
+    section: 'Anlage 1.1, Tumorgruppe 5, Nr. 2: Zur ambulanten spezialfachärztlichen Versorgung gehört
+      auch die Beratung zur Ernährung'
+    accessed: '2026-12-26'
+    locator: S. 55
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.1, Hintergrund: Patient:innen mit NSCLC im Stadium IV sollten Zugang zu einem Zentrum
+      haben, das auch Ernährungsberatung und Ernährungstherapie einbindet'
+    accessed: '2026-12-26'
+    locator: S. 291
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Ernährungsberatung
+  - Mangelernährung
+  - Ernährung
+  - Beratungsbedarf
+  - Supportivtherapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat nutritionalCounsellingOffer), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name nutritionalCounsellingOffer
+    - date: '2026-12-26'
+      change: Phase Therapie statt Surveillance, gilt auch beim SCLC, Grundlage ist der DKG-Erhebungsbogen
+        (Kap. 1.9.3), drei statt fünf Werte, Abbildung von Angebot und Durchführung in FHIR ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Reichen die drei Werte? Keine Quelle gibt eine Liste vor; auch die DKG nennt dort, wo sie die
+    Dokumentation verlangt oder empfiehlt (Kap. 6.2.5 und 1.2.13), weder Felder noch Werte. Für einen
+    Bedarf, auf den noch kein Angebot folgte, gibt es hier keinen Wert.
+- id: I2
+  type: modelling
+  status: open
+  text: Soll es den Wert „abgelehnt“ geben? Ohne ihn bleibt offen, warum auf ein Angebot keine Beratung
+    folgt. SNOMED CT hat dafür 443390004 Declined.
+- id: I3
+  type: modelling
+  status: open
+  text: tobaccoCessationCounselling zeigt Angebot, Durchführung und Ablehnung über den Status der FHIR-Ressource,
+    hier sind es Werte. Sollen beide Elemente gleich aufgebaut sein?
+- id: I4
+  type: modelling
+  status: open
+  text: Auch oncologicalBaselineScreening hält fest, was nach einem auffälligen Screening veranlasst wurde.
+    Genügt dort ein Verweis auf den Eintrag hier, damit nichts doppelt erfasst wird?
+- id: I5
+  type: clinical
+  status: open
+  text: Bis wann soll die Beratung nach einem auffälligen Screening stattfinden? Keine Quelle nennt eine
+    Frist.
+- id: I6
+  type: source
+  status: open
+  text: Die S3-Leitlinie Palliativmedizin verweist auf eine eigene S3-Leitlinie zur klinischen Ernährung
+    in der Onkologie (S. 5), die hier nicht vorlag. Nennt sie Angaben, die festgehalten werden müssen?
+- id: I7
+  type: clinical
+  status: open
+  text: Gilt die Empfehlung aus Onkopedia auch beim SCLC? Onkopedia SCLC nennt die Ernährungsberatung
+    nicht. Dort stützt sich das Element nur auf den DKG-Erhebungsbogen und die Richtlinie des Gemeinsamen
+    Bundesausschusses.
+- id: I8
+  type: modelling
+  status: open
+  text: Die Rolle nutrition-specialist heißt im Rollenregister „Ernährungsmedizin“. Umfasst sie auch nichtärztliche
+    Fachkräfte, die beraten?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.malnutritionScreening.v0.1

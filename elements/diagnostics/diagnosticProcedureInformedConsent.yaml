@@ -1,0 +1,249 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.diagnosticProcedureInformedConsent.v0.1
+uuid: 2eeb0794-3963-4125-9364-c703d38b6fbd
+schema_version: '2.1'
+name: diagnosticProcedureInformedConsent
+label_de: Aufklärung und Einwilligung vor einer Untersuchung oder einem Eingriff der Diagnostik
+definition_de: Entscheidung der Patient:in über eine Untersuchung oder einen Eingriff der Diagnostik,
+  nachdem sie darüber aufgeklärt wurde. Kann die Person nicht selbst einwilligen, entscheidet eine berechtigte
+  Person, oder es gilt die Patientenverfügung. Erfasst werden Aufklärung und Einwilligung, jeweils mit
+  Zeitpunkt.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Erteilt: 47511000087103, sonst der Oberbegriff 408835000. Durch eine berechtigte Person erteilt:
+    442633000. Für vier weitere Werte gibt es keinen passenden Code in SNOMED CT (Suche an drei Servern,
+    2026-12-26); sie werden als Text eingetragen: widerrufen; durch Patientenverfügung gestattet; durch
+    Patientenverfügung untersagt; ohne Einwilligung durchgeführt, weil unaufschiebbar. Der unterschriebene
+    Aufklärungsbogen bekommt den Code AM010302 der Klinischen Dokumentenklassen-Liste (KDL) und LOINC
+    64293-4 „Procedure Consent Document“; für eine Untersuchung der Radiologie ist LOINC 96347-0 „Radiology
+    Consent Document“ genauer.'
+  codings:
+  - system: snomed-ct
+    code: '182771004'
+    display: Informed consent for procedure
+    role: concept
+  - system: snomed-ct
+    code: '47511000087103'
+    display: Free and informed consent for procedure given
+    role: value
+  - system: snomed-ct
+    code: '408835000'
+    display: Consent for procedure given
+    role: value
+  - system: snomed-ct
+    code: '442633000'
+    display: Legal agent consented
+    role: value
+  - system: kdl
+    code: AM010302
+    role: document-class
+  - system: loinc
+    code: 64293-4
+    display: Procedure Consent Document
+    role: document-class
+  - system: loinc
+    code: 96347-0
+    display: Radiology Consent Document
+    role: document-class
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct (182771004); Procedure.performed[x]; Procedure.performer.actor; Procedure.location;
+    Procedure.outcome
+  notes: 'MII KDS Basismodule 2027.0.0. Für die Aufklärung: Zeitpunkt (als Zeitraum auch die Dauer), aufklärende
+    Person, Ort und als Ergebnis die Entscheidung. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein
+    Feld dafür.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
+  resource: DocumentReference
+  path: DocumentReference.type.coding:KDL; DocumentReference.type.coding:LNC; DocumentReference.content.attachment
+  notes: 'MII KDS Dokument 2027.0.1. Für den unterschriebenen Aufklärungsbogen. Bei LOINC gilt eine feste
+    Liste: Sie enthält 64293-4 „Procedure Consent Document“, aber nicht 96347-0 „Radiology Consent Document“.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Consent
+  resource: Consent
+  path: Consent.scope (treatment); Consent.category; Consent.status; Consent.dateTime; Consent.performer;
+    Consent.sourceReference; Consent.policyRule; Consent.provision.provision.type
+  notes: 'FHIR R4 (4.0.1), ohne Profil. Alternative für die Entscheidung: performer nennt, wer einwilligt;
+    Erlaubnis oder Ablehnung steht in der untergeordneten Regel, in der obersten Regel lässt FHIR R4 das
+    Feld type nicht zu. Die Aufklärung selbst bleibt eine Prozedur. Das MII-Modul Consent (2026.0.0) gilt
+    nur für die Einwilligung in die Forschung.'
+instruction_de: 'Vor jeder geplanten Untersuchung und jedem geplanten Eingriff der Diagnostik einen Eintrag
+  anlegen, zum Beispiel vor einer Computertomographie (CT) oder einer Gewebeentnahme. Zuerst mündlich
+  aufklären, dann Zeit zum Nachdenken geben, dann die Entscheidung eintragen. Dazu gehören: geplante Maßnahme;
+  Zeitpunkt, Ort und Dauer der Aufklärung; aufklärende Person; wesentlicher Inhalt; verwendeter Aufklärungsbogen;
+  ob die Person eine Abschrift der unterschriebenen Unterlagen bekommen hat; Zeitpunkt der Einwilligung.
+  Wurde nicht aufgeklärt, zum Beispiel weil die Person ausdrücklich verzichtet hat, den Grund eintragen.
+  Entscheidet eine berechtigte Person, ist sie ebenso aufzuklären. Ein Widerruf ist jederzeit möglich
+  und wird als neuer Eintrag angelegt. Verbindlichkeit: Gesetz (Bürgerliches Gesetzbuch, BGB, §§ 630d,
+  630e und 630f). Auch der Erhebungsbogen Lunge der Deutschen Krebsgesellschaft (DKG, 1.6.3) verlangt,
+  die Einwilligung nach Aufklärung sicherzustellen. Vor einer Anwendung ionisierender Strahlung ist auch
+  über das Strahlenrisiko zu informieren (Strahlenschutzverordnung, StrlSchV, § 124). Ort und Dauer der
+  Aufklärung nennt nur der Hintergrundtext der S3-Leitlinie (Kap. 7.1).'
+constraints_de: Je Maßnahme gilt der jüngste Eintrag. „Widerrufen“ setzt einen früheren Eintrag mit erteilter
+  Einwilligung voraus. Die Einwilligung in eine CT der Diagnostik steht hier, die in die Früherkennungs-CT
+  in ldctInformedConsent, die in eine genetische Untersuchung in geneticTestingConsent, die in eine Behandlung
+  in treatmentInformedConsent. Die Patientenverfügung selbst steht in advanceDirectiveDocument, die Gewebeentnahme
+  in tissueSamplingProcedure, die Mitteilung der Diagnose in diagnosisCommunication.
+care_process:
+  trigger: Eine Untersuchung oder ein Eingriff der Diagnostik ist geplant, zum Beispiel eine CT oder eine
+    Gewebeentnahme.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je geplanter Maßnahme ein Eintrag; ein Widerruf ist ein weiterer Eintrag.
+  responsible_roles:
+  - pulmonologist
+  - radiologist
+  - physician
+  - patient
+  role_notes: Es klärt auf, wer behandelt oder für die Maßnahme ausgebildet ist (§ 630e Abs. 2 BGB). Im
+    Pfadmodell klärt vor einer CT die Radiologie auf, vor einer Gewebeentnahme die Pneumologie oder die
+    Radiologie. Es entscheidet die Patient:in oder eine berechtigte Person.
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1gp7wx6
+    label: Patientenaufklärung (Gewebeentnahme), Lane Pneumologie
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1x169eb
+    label: Patientenaufklärung (Gewebeentnahme), Lane Radiologie
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0gzrsm0
+    label: Patientenaufklärung (CT)
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0roel2s
+    label: Patient:in aufklären (CT)
+evidence:
+  guideline_references:
+  - source: bgb
+    section: '§ 630d Abs. 1 S. 1 und 2: Vor jeder medizinischen Maßnahme ist die Einwilligung einzuholen;
+      ist die Person dazu nicht fähig, willigt ein Berechtigter ein, oder die Patientenverfügung gilt'
+    accessed: '2026-12-26'
+  - source: bgb
+    section: '§ 630d Abs. 1 S. 4: Eine unaufschiebbare Maßnahme ist ohne Einwilligung erlaubt, wenn sie
+      dem mutmaßlichen Willen entspricht'
+    accessed: '2026-12-26'
+  - source: bgb
+    section: '§ 630d Abs. 2 und 3: Die Einwilligung ist nur nach Aufklärung wirksam und kann jederzeit
+      formlos widerrufen werden'
+    accessed: '2026-12-26'
+  - source: bgb
+    section: '§ 630e Abs. 1 und 2: Nennt die Inhalte der Aufklärung; sie muss mündlich, rechtzeitig und
+      verständlich sein, unterschriebene Unterlagen gibt es in Abschrift'
+    accessed: '2026-12-26'
+  - source: bgb
+    section: '§ 630e Abs. 3: Die Aufklärung kann ausnahmsweise entfallen, etwa bei unaufschiebbaren Maßnahmen
+      oder ausdrücklichem Verzicht'
+    accessed: '2026-12-26'
+  - source: bgb
+    section: '§ 630f Abs. 2 S. 1: Einwilligungen und Aufklärungen gehören in die Behandlungsakte'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.1, Hintergrundtext: Inhalt, Zeitpunkt, Ort und Dauer der Aufklärung dokumentieren,
+      den benutzten Bogen beifügen, einen Verzicht festhalten'
+    accessed: '2026-12-26'
+    locator: S. 190 und 191
+  - source: strlschv
+    section: '§ 124 Abs. 1: Vor jeder Anwendung ionisierender Strahlung oder radioaktiver Stoffe ist die
+      Person über das Strahlenrisiko zu informieren'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.6.3: Das Zentrum muss sicherstellen, dass Patient:innen nach Aufklärung einwilligen'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Aufklärung
+  - Einwilligung
+  - Computertomographie
+  - Biopsie
+  - Patientenrechte
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Für Untersuchungen und Eingriffe der Diagnostik neu angelegt, angeregt durch den alten Entwurf
+        treatmentInformedConsent; statt eines Dokumentverweises steht hier die Entscheidung, Werte wie
+        in § 630d BGB
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Keine der gelesenen Quellen nennt den Wert „abgelehnt“. ldctInformedConsent führt ihn mit dem
+    allgemeinen Code SNOMED CT 1296859006 „Procedure declined“. Soll er auch hier und in treatmentInformedConsent
+    stehen?
+- id: I2
+  type: clinical
+  status: open
+  text: Das Pfadmodell sieht vor stationären oder invasiven Untersuchungen mindestens 24 Stunden Bedenkzeit
+    vor (Event_01cwsky). § 630e BGB verlangt nur, rechtzeitig aufzuklären, und nennt keine Stundenzahl.
+    Welche Frist soll gelten, und soll der Katalog sie prüfen?
+- id: I3
+  type: source
+  status: open
+  text: Das Element gilt auch vor einer Untersuchung wie der CT, weil § 630d BGB vor jeder medizinischen
+    Maßnahme eine Einwilligung verlangt. Vor jeder Anwendung ionisierender Strahlung ist außerdem über
+    das Strahlenrisiko zu informieren (§ 124 Abs. 1 der Strahlenschutzverordnung, StrlSchV). Wie ausführlich
+    beides vor einer CT festzuhalten ist, beschreibt keine der gelesenen Quellen; § 85 des Strahlenschutzgesetzes
+    (StrlSchG) nennt es bei den Aufzeichnungen nicht. Welche Angaben genügen vor einer CT?
+- id: I4
+  type: modelling
+  status: open
+  text: Dieses Element, ldctInformedConsent und treatmentInformedConsent sind gleich aufgebaut. Genügt
+    ein gemeinsames Element, das die geplante Maßnahme nennt?
+- id: I5
+  type: modelling
+  status: open
+  text: Sollen Aufklärung und Einwilligung als Prozedur, als FHIR Consent oder in beiden Formen geführt
+    werden? Dieselbe Frage ist bei ldctInformedConsent offen.
+- id: I6
+  type: source
+  status: open
+  text: § 630f BGB verlangt, Aufklärungen und Einwilligungen aufzuzeichnen. Den Widerruf und den Zeitpunkt
+    der Einwilligung nennt er nicht ausdrücklich. Sollen beide Angaben Pflicht sein?
+- id: I7
+  type: terminology
+  status: open
+  text: Für den Widerruf, die beiden Werte zur Patientenverfügung und die unaufschiebbare Maßnahme ohne
+    Einwilligung fehlt ein Standardcode. Reicht der Text, oder sollen Codes beantragt werden?
+- id: I8
+  type: privacy
+  status: open
+  text: Der Eintrag lässt erkennen, ob eine Person selbst entscheiden konnte. Vor der produktiven Nutzung
+    ist ein Zugriffskonzept nötig.

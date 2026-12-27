@@ -1,10 +1,12 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
 id: mihub.lung.primarycare.riskFactorAndAlert.v0.1
 uuid: 792d5313-7bd8-5c33-99aa-e489f4415a9c
 schema_version: '2.0'
 name: riskFactorAndAlert
 label_de: Risikofaktoren / Warnhinweise
 definition_de: 'Behandlungsrelevante Risikofaktoren und Warnhinweise: schwere Allergien, Gerinnungsstörung,
-  Vorliegen einer Patientenverfügung, besondere Konstellationen (z. B. junge Patient:innen nach Krebserkrankung).'
+  Vorliegen einer Patientenverfügung, Risiken für eine Immuntherapie (Autoimmunerkrankung, HIV-Infektion,
+  Hepatitis B oder C), besondere Konstellationen (z. B. junge Patient:innen nach Krebserkrankung).'
 phase: primarycare
 tumor_entity:
 - NSCLC
@@ -46,9 +48,26 @@ value_set:
     code: D68.9
     display: Koagulopathie, nicht näher bezeichnet
     role: value
+  - system: snomed-ct
+    code: '85828009'
+    display: Autoimmune disease
+    role: value
+  - system: snomed-ct
+    code: '86406008'
+    display: Human immunodeficiency virus infection
+    role: value
+  - system: snomed-ct
+    code: '66071002'
+    display: Type B viral hepatitis
+    role: value
+  - system: snomed-ct
+    code: '50711007'
+    display: Viral hepatitis C
+    role: value
   notes: SNOMED CT 80943009 und LOINC 8658-7 „History of Allergies“ sind Elementcodes. Der Schweregrad
     einer Allergie und besondere Konstellationen (z. B. junge Patient:innen nach Krebserkrankung) sind
-    mit den Codes nicht abbildbar, Angabe als Freitext.
+    mit den Codes nicht abbildbar, Angabe als Freitext. Ob eine Autoimmunerkrankung ruht oder eine Hepatitis
+    oder HIV-Infektion unter Kontrolle ist, sagen die Codes nicht; das steht als Text dabei.
 standard_mappings:
 - standard: kbv-mio
   profile_or_url: https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Allergy_Intolerance
@@ -70,6 +89,8 @@ standard_mappings:
   resource: Flag
   path: Flag.code
   notes: Für Warnhinweise.
+constraints_de: Hier steht das einzelne Risiko als Warnhinweis; die Diagnose selbst steht in comorbidity.
+  Ob ein Immuncheckpoint-Inhibitor möglich ist, steht als ärztliches Urteil in checkpointInhibitorEligibility.
 care_process:
   trigger: Anamnese; bei Bekanntwerden
   frequency:
@@ -77,6 +98,7 @@ care_process:
     - ad-hoc
   responsible_roles:
   - gp
+  - oncologist
   data_flows:
   - system: pvs
     actor_roles:
@@ -88,6 +110,11 @@ care_process:
     - oncologist
     usage_type: read
     sector: stationaer
+  - system: kis
+    actor_roles:
+    - oncologist
+    usage_type: capture
+    sector: stationaer
   pathway_refs:
   - model: lung-cancer-initial-entry-pathway.bpmn
     element_id: Activity_1p2a6bi
@@ -95,6 +122,12 @@ care_process:
   - model: lung-cancer-aftercare-pathway.bpmn
     element_id: Activity_0nwl5wt
     label: Anamnese durchführen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_0oitch6
+    label: Komorbiditäten klinisch bewerten
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Monitoring
+    label: Monitoring (während Immun-(Kombinations-)Therapie) durchführen
 evidence:
   guideline_references:
   - source: mihub-erhebung-allgemeinmedizin-2026-10
@@ -109,6 +142,13 @@ evidence:
       Lead clinician und Hausärzt:in u. a. über eine Patientenverfügung oder eine bevollmächtigte Vertretung)'
     accessed: '2026-10-15'
     locator: Step 2.3 Initial referral, S. 24; Step 4.5.4, S. 41
+  - source: s3-lungenkarzinom-5.1
+    section: 'Empf. 8.87 und 8.103: Beim NSCLC im Stadium IV und gutem Allgemeinzustand (ECOG 0 bis 1)
+      kann eine Immuntherapie auch angeboten werden, wenn eine Autoimmunerkrankung nicht aktiv und nicht
+      lebensbedrohlich ist oder eine Hepatitis B oder C oder eine HIV-Infektion unter Kontrolle ist'
+    recommendation_grade: EK
+    accessed: '2026-12-27'
+    locator: Kap. 8.6.2.1, Empf. 8.87, S. 294; Kap. 8.6.3.1, Empf. 8.103, S. 314
 iso13972_metadata:
   type: condition
   keywords:
@@ -162,7 +202,12 @@ provenance:
     - date: '2026-12-25'
       change: 2 Schritte der Pfadmodelle (mihub-lung-cancer-pathway v0.7.0-rc.3) zugeordnet; Zuordnung
         als „wahrscheinlich“ eingeschätzt.
-    reference: docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: Aufzählung der Definition um Risiken für eine Immuntherapie ergänzt, mit vier Codes und
+        einer Fundstelle; Abgrenzung zu checkpointInhibitorEligibility und offener Punkt zum Datenschutz
+        ergänzt; zwei Pfadschritte ergänzt (Behandlungsplanung und Monitoring, dessen Anmerkung Empf.
+        8.87 nennt), dazu die Onkologie als erfassende Rolle in der Klinik.
+    reference: docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -203,6 +248,11 @@ issues:
     aufnehmen oder Allergien nur als Hinweis (Condition bzw. Flag) führen. Ebenso festlegen, wie der Schweregrad
     der Allergie („schwere Allergien“ laut Definition) erfasst wird, und ob ein Wert für junge Krebsüberlebende
     (besondere Konstellation laut Definition) nötig ist.'
+- id: I3
+  type: privacy
+  status: open
+  text: Eine HIV-Infektion und eine Hepatitis sind besonders schützenswerte Angaben. Wer darf sie sehen?
+    Ein Zugriffskonzept ist vor der produktiven Nutzung nötig.
 related_elements:
 - relation: dependsOn
   target: mihub.lung.palliative.advanceDirectiveDocument.v0.1

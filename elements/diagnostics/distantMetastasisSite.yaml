@@ -1,0 +1,283 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.distantMetastasisSite.v0.1
+uuid: cc28ef1d-ac1d-4d0f-b771-256274941685
+schema_version: '2.1'
+name: distantMetastasisSite
+label_de: Fernmetastasen – Lokalisation
+definition_de: Organ oder Körperregion, in der Fernmetastasen festgestellt wurden. Je Ort gibt es einen
+  Eintrag mit dem Datum der Feststellung, der Angabe, ob dort eine oder mehrere Metastasen liegen, und
+  ihrer Zahl. Bei Hirnmetastasen gehört dazu, ob sie Beschwerden machen.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Reihenfolge der Werte wie im Krebsregister: PUL (Lunge), OSS (Knochen), HEP (Leber), BRA (Hirn),
+    LYM (Lymphknoten), MAR (Knochenmark), PLE (Pleura), PER (Peritoneum), ADR (Nebennieren), SKI (Haut),
+    OTH (andere Organe), GEN (generalisierte Metastasierung). Die Codes folgen der MII-ConceptMap mii-cm-onko-fernmetastasen-sct.
+    Für MAR und GEN hat SNOMED CT kein eigenes Staging-Kürzel: 14016003 ist die Körperstruktur, 405843009
+    bezeichnet eine Krankheit und keinen Ort. Teilangaben je Ort: eine oder mehrere Metastasen (SNOMED
+    CT 50607009 „Singular“ oder 255204007 „Multiple“); Zahl der Metastasen als ganze Zahl (252105006 „Number
+    of metastases“); bei Hirnmetastasen Beschwerden ja oder nein (264931009 „Symptomatic“ oder 67335000
+    „Asymptomatic“). LOINC hat für die Zahl keinen passenden Code.'
+  codings:
+  - system: snomed-ct
+    code: '385421009'
+    display: Site of distant metastasis
+    role: concept
+  - system: loinc
+    code: 21920-4
+    display: Site of distant metastasis Cancer
+    role: concept
+  - system: snomed-ct
+    code: '258332000'
+    display: PUL
+    role: value
+  - system: snomed-ct
+    code: '258333005'
+    display: OSS
+    role: value
+  - system: snomed-ct
+    code: '258334004'
+    display: HEP
+    role: value
+  - system: snomed-ct
+    code: '313367003'
+    display: BRA - tumor site notation
+    role: value
+  - system: snomed-ct
+    code: '258336002'
+    display: LYM
+    role: value
+  - system: snomed-ct
+    code: '14016003'
+    display: Bone marrow structure
+    role: value
+  - system: snomed-ct
+    code: '258337006'
+    display: PLE
+    role: value
+  - system: snomed-ct
+    code: '258338001'
+    display: PER
+    role: value
+  - system: snomed-ct
+    code: '258339009'
+    display: ADR
+    role: value
+  - system: snomed-ct
+    code: '258340006'
+    display: SKI
+    role: value
+  - system: snomed-ct
+    code: '258348004'
+    display: OTH
+    role: value
+  - system: snomed-ct
+    code: '405843009'
+    display: Widespread metastatic malignant neoplastic disease
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose
+  path: Menge_FM/Fernmetastase/Lokalisation; Menge_FM/Fernmetastase/Diagnosedatum
+  notes: oBDS 3.1.0; Felder 11.1 und 11.2 der Feldbeschreibung von 2021. Je Fernmetastase sind Ort und
+    Datum Pflicht; das Datum darf ungenau sein. Pathologie und Verlauf haben dieselben Felder. Felder
+    für eine oder mehrere Metastasen, für ihre Zahl und für Beschwerden fehlen.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-fernmetastasen
+  resource: Observation
+  path: Observation.valueCodeableConcept, Observation.effectiveDateTime, Observation.focus, Observation.component
+  notes: 'MII KDS Onkologie 2026.0.3. Code fest: SNOMED CT 385421009. Wert und Datum sind Pflicht; der
+    Wert kommt verbindlich aus mii-vs-onko-fernmetastasen (gleiche Schlüssel wie im Register). Für die
+    Teilangaben legt das Profil nichts fest; es lässt Komponenten zu.'
+instruction_de: 'Bei Fernmetastasen (M1) jeden befallenen Ort einzeln eintragen, mit dem Datum der Feststellung
+  und der Angabe, ob dort eine oder mehrere Metastasen liegen. Ist ihre Zahl bekannt, gehört sie dazu.
+  Bei Hirnmetastasen angeben, ob sie Beschwerden machen. Lymphknoten nur eintragen, wenn sie nicht zu
+  den regionären Lymphknoten gehören. Ohne Fernmetastasen gibt es keinen Eintrag; M0 steht in clinicalTnmClassification.
+  Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches
+  Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Felder
+  11.1 und 11.2, nur Ort und Datum). Bei oligometastasiertem nicht-kleinzelligem Lungenkarzinom (NSCLC)
+  muss der Ort zur prätherapeutischen Tumorkonferenz vorliegen (Erhebungsbogen der Deutschen Krebsgesellschaft,
+  DKG, 1.2.5, nur zertifizierte Zentren). Der Text der S3-Leitlinie (S. 159) nennt es wichtig, bei M1
+  alle Orte zu dokumentieren und je Ort anzugeben, ob dort eine oder mehrere Metastasen liegen. Die genaue
+  Zahl und die Beschwerden von Hirnmetastasen festzuhalten, verlangt keine der gelesenen Quellen eigens.
+  Von beidem hängt aber die Bestrahlung ab: beim kleinzelligen Lungenkarzinom (SCLC) nach der Leitlinie
+  (Empf. 9.28, sollte; Empf. 9.29, kann; Statement 9.30), bei der Zahl auch nach dem DKG-Erhebungsbogen
+  Radioonkologie (7.10, sollte).'
+constraints_de: Regionäre Lymphknoten gehören zur Kategorie N in clinicalTnmClassification. Hier steht
+  die Zahl der Metastasen je Ort; Gesamtzahl und größter Durchmesser bei Oligometastasierung stehen in
+  oligometastaticBurden, die Sicherung durch die Pathologie in metastasisPathologyFinding. Welche Beschwerden
+  bei der ersten Vorstellung bestanden, steht in presentingSymptom. Dass in der Nachsorge neue Fernmetastasen
+  aufgetreten sind, steht in recurrenceOrSecondPrimary, dort aber ohne den Ort.
+care_process:
+  trigger: Fernmetastasen wurden festgestellt.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je befallenem Ort ein Eintrag.
+  responsible_roles:
+  - radiologist
+  - nuclear-medicine-physician
+  - tumor-board
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Gateway_1e565nj
+    label: Metastasen vorhanden?
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0nm0rm6
+    label: Bildgebende Staging-Untersuchungen, Lane Radiologie
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0d1rr00
+    label: Bildgebende Staging-Untersuchungen, Lane Nuklearmedizin
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1 (Hintergrund zu Empf. 6.45) und Kap. 6.5.1.1.4 (Tab. 25): Bei M1 sind alle Orte
+      anzugeben, je Ort eine oder mehrere Metastasen; Kürzel PUL bis OTH; nicht regionäre Lymphknoten
+      zählen mit'
+    accessed: '2026-12-26'
+    locator: S. 148, 151, 159
+  - source: obds-2021
+    section: 'Felder 11.1 und 11.2: Ort der Fernmetastase mit zwölf Schlüsseln und taggenaues Datum der
+      Feststellung'
+    accessed: '2026-12-26'
+    locator: S. 17
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 4 Buchst. b: Die Krebsregister übermitteln bei neu aufgetretenen Metastasen
+      den Ort sowie Monat und Jahr der Feststellung an das Zentrum für Krebsregisterdaten'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.2.5: Bei oligometastasiertem NSCLC muss der Ort der Metastasen zur prätherapeutischen
+      Tumorkonferenz vorliegen'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.6.3.2, Empf. 9.28: Machen mehrere Hirnmetastasen beim SCLC Beschwerden, sollte das
+      ganze Hirn bald nach der Diagnose bestrahlt werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 444
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.6.3.2, Empf. 9.29: Ohne Beschwerden durch die Hirnmetastasen kann der Schädel beim
+      SCLC auch nach der Chemotherapie bestrahlt werden, wenn der Verlauf kontrolliert wird (starker Konsens,
+      geprüft 2026)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 444
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.6.3.2, Statement 9.30: Bis zu 3 einzelne Hirnmetastasen können beim SCLC stereotaktisch
+      bestrahlt werden; Rückfälle sind dabei häufig (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 444
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.10, Zeile Lungenkrebszentrum (LZ): Bei gutem Allgemeinzustand und 1 bis 4 stereotaktisch
+      behandelbaren Hirnmetastasen sollte die alleinige Ganzhirnbestrahlung nicht die erste Therapie sein'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 5 und § 7 Abs. 1: Die Angaben des onkologischen Basisdatensatzes zu Diagnose, Therapie
+      und Verlauf sind innerhalb von vier Wochen an das Krebsregister zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Fernmetastasen
+  - Metastasierung
+  - M-Kategorie
+  - Staging
+  - Hirnmetastasen
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat distantMetastasisSite), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Datum der Feststellung, Zahl der Metastasen je Ort und Beschwerden bei Hirnmetastasen ergänzt,
+        Bindung von required auf extensible gesetzt, Einzahl und Mehrzahl als Teilangabe statt als Wert
+        geführt, Fundstellen aus Register, Gesetz und DKG-Erhebungsbögen ergänzt, Zuordnung zu mCODE entfernt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: Weder das Register noch das MII-Profil hat eigene Felder dafür, ob an einem Ort eine oder mehrere
+    Metastasen liegen, für ihre Zahl und für Beschwerden bei Hirnmetastasen. Reichen Komponenten im FHIR-Eintrag?
+- id: I2
+  type: mapping
+  status: open
+  text: Die Feldbeschreibung von 2021 (oBDS 11.2) verlangt ein taggenaues Datum, das Schema 3.1.0 lässt
+    ungenaue Angaben zu. Welche Genauigkeit gilt?
+- id: I3
+  type: clinical
+  status: open
+  text: Wann darf GEN (generalisierte Metastasierung) stehen? Die S3-Leitlinie kennt das Kürzel nicht
+    (S. 148) und will jeden Ort einzeln (S. 159).
+- id: I4
+  type: clinical
+  status: open
+  text: Die S3-Leitlinie (S. 159) nennt auch Metastasen am Herzbeutel (Perikard), in der Brustwand und
+    im Zwerchfell. Das Register hat dafür keinen Schlüssel. Gilt OTH oder PLE? Offen ist auch, ob ein
+    maligner Pleuraerguss ohne sichtbare Metastasen als PLE eingetragen wird; im TNM ist er M1a.
+- id: I5
+  type: modelling
+  status: open
+  text: Das Register führt den Ort auch im Verlauf, und nach § 5 Abs. 1 Nr. 4 Buchst. b des Bundeskrebsregisterdatengesetzes
+    übermitteln die Register ihn auch für neu aufgetretene Metastasen. recurrenceOrSecondPrimary hält
+    nur fest, dass Fernmetastasen aufgetreten sind, nicht wo. Soll der Ort auch dann hier stehen?
+- id: I6
+  type: scope
+  status: open
+  text: Auch bei Knochenmetastasen hängt die Bestrahlung davon ab, ob sie schmerzen oder ein Knochenbruch
+    droht (S3-Leitlinie, Empf. 9.32 und Text, S. 446; Onkopedia NSCLC S. 65, SCLC S. 39). Soll die Angabe
+    zu Beschwerden auch für andere Orte gelten?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.stagingCtThoraxAbdomen.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.stagingPetCt.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.stagingBrainImaging.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.supplementaryStagingImaging.v0.1

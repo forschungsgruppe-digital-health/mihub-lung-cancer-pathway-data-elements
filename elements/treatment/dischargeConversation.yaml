@@ -1,0 +1,165 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.dischargeConversation.v0.1
+uuid: 104923db-6473-4a72-a873-d36d39a2379d
+schema_version: '2.1'
+name: dischargeConversation
+label_de: Entlassungsgespräch
+definition_de: Tag des Gesprächs, das bei der Entlassung oder zum Abschluss einer ambulanten Behandlung
+  mit der Patient:in geführt wurde. Dazu gehören die besprochenen Themen.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: kontakt-visite
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  notes: 'Der Wert ist der Tag des Gesprächs; der Code bezeichnet das Element. Er ist nur eine Näherung:
+    Er meint die letzte Visite im Krankenhaus mit Hinweisen zur Entlassung. Für das Abschlussgespräch
+    einer ambulanten Behandlung passt er nicht. Ein Begriff für das Entlassungsgespräch selbst fand sich
+    in SNOMED CT und LOINC nicht (Suche an drei Servern, Dezember 2026). Teilangaben: Themen als Text.
+    Nachweis: kurze Notiz oder Checkliste.'
+  codings:
+  - system: snomed-ct
+    code: '83362003'
+    display: Final inpatient visit with instructions at discharge
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct (83362003); Procedure.performed[x]; Procedure.performer.actor; Procedure.encounter
+  notes: MII KDS Basismodule 2027.0.0 (Prozedur). performed[x] ist Pflicht und trägt den Tag des Gesprächs,
+    performer nennt, wer es geführt hat. Für die Themen gibt es kein eigenes Feld. Der onkologische Basisdatensatz
+    (oBDS 3.1.0) hat kein Feld für dieses Gespräch.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.sent; Communication.topic (83362003); Communication.payload; Communication.sender;
+    Communication.recipient; Communication.encounter
+  notes: FHIR R4 (4.0.1), ohne Profil. sent ist der Tag des Gesprächs, payload nennt die Themen, sender
+    und recipient die Beteiligten. status ist Pflicht. encounter verweist auf den Aufenthalt.
+instruction_de: 'Bei jeder Entlassung und zum Abschluss einer ambulanten Behandlung mit der Patient:in
+  sprechen. Danach den Tag und die besprochenen Themen eintragen. Bei der Entlassung sind mindestens anzusprechen:
+  Therapieplanung; eigener Nachsorgeplan; psychoonkologische Betreuung; Sozialberatung. Als Nachweis genügt
+  eine kurze Notiz oder eine Checkliste. Verbindlichkeit: Zertifizierung. Der Erhebungsbogen Lunge der
+  Deutschen Krebsgesellschaft (DKG) verlangt das Gespräch und nennt die vier Themen (1.6.4); als Standard
+  nennt er es auch in 2.1.8 und 6.2.11. Als Standard nennen es auch die Erhebungsbögen Radioonkologie
+  (7.15) und, als Abschlussgespräch, ambulante Onkologie (C18).'
+constraints_de: Nur das Gespräch. Der Brief an die Hausarztpraxis steht in dischargeOrVisitReport, die
+  Aufgaben für die Praxis in recommendationsForPrimaryCare, der nächste Termin in plannedFollowUpAppointment.
+  Ob es einen Nachsorgeplan gibt, steht in structuredFollowUpPlan. Die Beratung durch den Sozialdienst
+  steht in socialServiceCounselling, das psychoonkologische Gespräch in psychoOncologyContact, der Hinweis
+  auf solche Angebote in supportServicesInformation.
+care_process:
+  trigger: Die Patient:in wird entlassen, oder eine ambulante Behandlung ist abgeschlossen.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Entlassung oder Abschluss ein Eintrag.
+  responsible_roles:
+  - treatment-team
+  role_notes: Welche Berufsgruppe das Gespräch führt, sagt keine der gelesenen Quellen.
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_1bivdpi
+    label: Entlassungsgespräch durchführen (nach Ende der Therapie)
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_08dp53e
+    label: Entlassungsgespräch durchführen (ohne tumorgerichtete Therapie)
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.6.4: Bei der Entlassung wird mit jeder Patient:in gesprochen und das kurz dokumentiert;
+      Themen sind mindestens Therapieplanung, Nachsorgeplan, psychoonkologische Betreuung und Sozialberatung'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 2.1.8 und 6.2.11: Gespräche bei der Entlassung sind Standard; dokumentiert wird je
+      Patient:in in Arztbriefen und Aufzeichnungen'
+    accessed: '2026-12-26'
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.15: Auch in der Radioonkologie sind Gespräche bei der Entlassung Standard; Gespräche
+      werden je Patient:in dokumentiert'
+    accessed: '2026-12-26'
+  - source: dkg-eb-haematoonkologie-e1
+    section: 'Kap. C18: In der ambulanten Onkologie sind Gespräche zum Abschluss Standard; Gespräche werden
+      je Patient:in dokumentiert'
+    accessed: '2026-12-26'
+  - source: mihub-bpmn-overarching
+    section: 'Aufgabe „Entlassungsgespräch durchführen“, zweimal: nach dem Ende der Therapie und wenn
+      die Planung keine Therapie gegen den Tumor ergibt'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Entlassung
+  - Abschlussgespräch
+  - Nachsorgeplan
+  - Patientengespräch
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat dischargeConversation), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Tag mit Themen statt einer Liste von Codes, Themen nach dem gültigen Erhebungsbogen Lunge
+        (K1, 1.6.4), dort ist die Übergabe des Nachsorgepasses gestrichen; das Abschlussgespräch der ambulanten
+        Onkologie ist neu dabei
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 5 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Keine der gelesenen Quellen sagt, welche Berufsgruppe das Gespräch führt. Soll das Projekt eine
+    festlegen?
+- id: I2
+  type: scope
+  status: open
+  text: Der Erhebungsbogen für die ambulante Onkologie spricht vom Abschlussgespräch, die anderen von
+    der Entlassung. Die vier Themen verlangt nur der Erhebungsbogen Lunge (1.6.4). Sollen beide Gespräche
+    in einem Element stehen, und gelten die Themen für beide?
+- id: I3
+  type: modelling
+  status: open
+  text: Das übergreifende Modell sieht das Gespräch nur nach dem Ende der Therapie vor und wenn keine
+    Therapie gegen den Tumor folgt. Für eine Entlassung zwischen zwei Abschnitten der Behandlung fehlt
+    ein Schritt. Soll das Modell ergänzt werden?
+- id: I4
+  type: clinical
+  status: open
+  text: Soll auch die Form des Gesprächs eingetragen werden (persönlich, per Video oder am Telefon), wie
+    in diagnosisCommunication? Nach dem Erhebungsbogen Lunge (2.1.8) ist allgemein zu beschreiben, wie
+    solche Gespräche ablaufen. Ob das auch je Patient:in einzutragen ist, geht daraus nicht klar hervor.
+- id: I5
+  type: terminology
+  status: open
+  text: Der gefundene Code meint die letzte Visite im Krankenhaus. Reicht diese Näherung, oder soll ein
+    Code für das Entlassungsgespräch beantragt werden?

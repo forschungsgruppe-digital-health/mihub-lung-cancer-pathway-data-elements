@@ -1,0 +1,201 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.pdl1TumorProportionScore.v0.1
+uuid: 78ad6db6-71c1-4530-a17a-7b9954d646af
+schema_version: '2.1'
+name: pdl1TumorProportionScore
+label_de: PD-L1-Expression auf Tumorzellen (TPS)
+definition_de: Anteil der Tumorzellen in Prozent, deren Zellmembran sich in der Immunhistochemie für PD-L1
+  (Programmed Death-Ligand 1) anfärbt (Tumour Proportion Score, TPS). Der Wert wird beim nicht-kleinzelligen
+  Lungenkarzinom ab Stadium IB an Biopsie, Zellblock oder Resektat bestimmt.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: messwert
+datatype: Quantity
+cardinality: 0..*
+units:
+- '%'
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: Der Wert ist eine Prozentzahl. LOINC 105304-0 (Tumor cells.Programmed cell death ligand 1/Viable
+    tumor cells in Tissue by Immune stain) bezieht sie auf die lebenden Tumorzellen. Ähnlich ist 83053-9
+    (Cells.programmed cell death ligand 1/Viable tumor cells in Tissue by Immune stain); der Code sagt
+    aber nicht, welche Zellen gezählt werden. SNOMED CT hat keinen Code für den Anteil (Suche 2026-12-27);
+    1255770005 (Presence of programmed cell death 1 ligand 1 in primary malignant neoplasm of lung by
+    immunohistochemistry) nennt nur den Nachweis.
+  codings:
+  - system: loinc
+    code: 105304-0
+    display: Tumor cells.Programmed cell death ligand 1/Viable tumor cells in Tissue by Immune stain
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-immunohistochemistry-pdl1
+  resource: Observation
+  path: Observation.component:tps-score.valueQuantity; Observation.effectiveDateTime; Observation.specimen
+  notes: MII KDS Molekulares Tumorboard 2026.0.1. Pflicht sind der feste Code SNOMED CT 1234806008 „Observation
+    using immunohistochemistry“ und die Kategorien laboratory und biomarker-category. Der Wert steht in
+    component:tps-score mit dem festen Code C184941 des NCI Thesaurus. Die Beschreibung im Profil bezieht
+    ihn auf alle Zellen; gemeint sind nach LOINC und S3-Leitlinie die Tumorzellen. Daneben hat das Profil
+    component:tc-score mit LOINC 83053-9 (Cells.programmed cell death ligand 1/Viable tumor cells in Tissue
+    by Immune stain), ebenfalls für den Anteil der Tumorzellen; hier gilt tps-score, weil die Leitlinie
+    den Wert TPS nennt. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld für PD-L1.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.code; Observation.valueQuantity; Observation.effectiveDateTime; Observation.specimen
+  notes: MII KDS Pathologie 2026.0.2. Für den Wert im Befundbericht; Einheit % (UCUM). Pflicht sind ein
+    Code (bevorzugt LOINC), die Kategorie laboratory und der Abschnitt des Berichts.
+instruction_de: 'Den Prozentwert mit Tag der Testung und Material aus dem Befund übernehmen. Im Stadium
+  IB bis III wird er zusammen mit der molekularen Untersuchung bestimmt (Empf. 6.60), im Stadium IV vor
+  der ersten Systemtherapie (Empf. 6.62; Deutsche Krebsgesellschaft, DKG, Anforderung 6.2.10.b). Ist im
+  Stadium III eine Radiochemotherapie geplant, vor deren Beginn testen; das Ergebnis muss dann noch nicht
+  vorliegen (Fragen und Antworten der DKG, zu Kennzahl 28). Therapieempfehlungen nutzen die Grenzen 1
+  % (zum Beispiel Empf. 8.68) und 50 % (zum Beispiel Empf. 8.49, 8.83 und 8.99). Im Stadium II mit Befall
+  der N1-Lymphknoten zählt der Wert zu den Kriterien für eine Systemtherapie vor der Operation (Empf.
+  8.53). Nach einer Resektion gehört er auch in den Bericht zum Resektat (S3-Leitlinie, Tab. 47, S. 517).
+  Verbindlichkeit: Zertifizierung (DKG, nur zertifizierte Zentren: Kennzahl 28 und Anforderung 6.2.10.b
+  zur Testung, Kennzahl 23 zum Wert); Qualitätsindikator 13 der S3-Leitlinie (S. 509, zum Wert); Leitlinie
+  (Empf. 6.60 und 6.62, soll).'
+constraints_de: Der Wert für die Immunzellen steht in pdl1ImmuneCellScore, Marker zur Bestimmung des Tumortyps
+  stehen in immunohistochemicalMarkerExpression. Das Material steht in pathologySpecimen oder resectionSpecimen.
+  Beim kleinzelligen Lungenkarzinom wird der Wert nicht gebraucht; dort ist PD-L1 laut S3-Leitlinie kein
+  verlässlicher Biomarker (S. 435). Ob das Labor an Ringversuchen teilnimmt, ist ein Merkmal der Einrichtung
+  und kein Datenelement.
+care_process:
+  trigger: Bei einem nicht-kleinzelligen Lungenkarzinom ab Stadium IB wird PD-L1 untersucht.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je untersuchte Probe ein Wert.
+  responsible_roles:
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Empf. 6.60: Im Stadium IB bis III soll PD-L1 zusammen mit der molekularen Untersuchung
+      immunhistochemisch bestimmt und als TPS in Prozent angegeben werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 175
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Empf. 6.62: Im Stadium IV soll PD-L1 vor der ersten Therapie bestimmt werden,
+      bei reiner Zytologie am Zellblock; anzugeben sind TPS und IC-Score (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 176
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 28: Anteil der Primärfälle mit NSCLC im Stadium III und Radiochemotherapie, bei
+      denen PD-L1 vor deren Beginn getestet wurde; Soll mindestens 75 %'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 28
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 23 (beruht auf Qualitätsindikator 13 der S3-Leitlinie, S. 509): Der Nenner zählt
+      Primärfälle im Stadium III ohne Progress nach Radiochemotherapie und ohne typische EGFR-Mutation,
+      wenn mindestens 1 % der Tumorzellen PD-L1 zeigen; ohne Sollvorgabe'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 23
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 6.2.10.b: Bei NSCLC im Stadium IV soll PD-L1 bestimmt werden, bevor die medikamentöse
+      Systemtherapie beginnt'
+    accessed: '2026-12-26'
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu Kennzahl 28 (Stand 22.10.2020): Ein noch fehlendes Testergebnis ist kein Grund, die Radiochemotherapie
+      später zu beginnen'
+    accessed: '2026-12-26'
+    locator: S. 14
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.68: Im Stadium III soll nach definitiver Radiochemotherapie ohne Progress
+      Durvalumab angeboten werden, wenn mindestens 1 % der Tumorzellen PD-L1 zeigen und eine typische
+      EGFR-Mutation fehlt (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 274
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.3.1, Empf. 8.99: Beim Nicht-Plattenepithelkarzinom im Stadium IV ohne behandelbare
+      Mutation soll ab 50 % PD-L1-positiver Tumorzellen eine Immuntherapie allein angeboten werden (Konsens,
+      geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: ⊕⊕⊕⊝
+      scale: grade
+    accessed: '2026-12-26'
+    locator: S. 313
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - PD-L1
+  - TPS
+  - Immunhistochemie
+  - Biomarker
+  - Immuntherapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pdl1TumorProportionScore), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kardinalität auf 0..* gesetzt; Kennzahlen der DKG auf den Stand K1.1 gebracht (28 und 23);
+        Teil beider Pathologieberichte; MII-Profil für PD-L1 und Fundstellen zu den Grenzwerten ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Keines der Pfadmodelle nennt PD-L1. Zugeordnet sind deshalb „Material untersuchen“, „Tumorboard“
+    und für das Resektat „pTNM-Staging durchführen“. Soll das Diagnostikmodell die Testung nennen?
+- id: I2
+  type: clinical
+  status: open
+  text: 'Kennzahl 28 der DKG zählt die Testung vor Beginn der Radiochemotherapie. Welcher Tag gilt als
+    Tag der Testung: der Auftrag, die Untersuchung oder der Befund?'
+- id: I3
+  type: clinical
+  status: open
+  text: Die Empfehlungen zur Testung (6.60 und 6.62) nennen weder Antikörper noch Testverfahren. Sollen
+    sie mit eingetragen werden?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.structuredPathologyReport.v0.1
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1

@@ -1,0 +1,204 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.neurotoxicityAssessment.v0.1
+uuid: 41237053-32d2-49fa-8a00-5bd7e80df27b
+schema_version: '2.1'
+name: neurotoxicityAssessment
+label_de: Nervenstatus bei nervenschädigender Therapie
+definition_de: Tag, an dem vor einer möglicherweise nervenschädigenden Tumortherapie der Nervenstatus
+  untersucht oder vor einem Zyklus gezielt nach Nervenbeschwerden gefragt wurde. Dazu gehört das Ergebnis.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Code ist weiter als SNOMED CT 84728005 „Neurological examination“, das nur die körperliche
+    Untersuchung meint. Genauer für die Untersuchung vor Beginn ist 372057006 „Assessment of baseline
+    neurological status“. Für die Befragung allein wurde kein Code gefunden (Stand 2026-12-27). Teilangaben:
+    Art (Untersuchung vor Beginn oder Befragung vor einem Zyklus); Ergebnis (keine Zeichen, Zeichen vorhanden
+    oder schon vorher bestehende Polyneuropathie, SNOMED CT 42345000 „Polyneuropathy“); geprüfte Bereiche
+    (Kraft, Reflexe, Berührung, Schmerzreiz, Vibration, Temperatur, Stand, Gang, Feinmotorik); Risikofaktoren
+    (zum Beispiel Diabetes, Alkohol, eingeschränkte Nierenfunktion, erbliche Neuropathie); Fragebogen,
+    zum Beispiel LOINC 70633-3 (Functional Assessment of Cancer Therapy for patients with neurotoxicity
+    questionnaire - 12 items - version 4 (FACT-GOG-NTX 12) [FACIT]). Stufen für das Ergebnis gibt die
+    Leitlinie nicht vor.'
+  codings:
+  - system: snomed-ct
+    code: '225398001'
+    display: Neurological assessment
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct; Procedure.performed[x]
+  notes: MII KDS Basismodule 2027.0.0, Modul Prozedur, für die Untersuchung. performed[x] ist Pflicht
+    und trägt den Tag. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.effectiveDateTime; Observation.valueCodeableConcept; Observation.component;
+    Observation.method; Observation.partOf
+  notes: FHIR R4 (4.0.1), ohne Profil, für das Ergebnis, auch aus der Befragung. Am nächsten kommt LOINC
+    80314-8 „Neurological assessment [Interpretation]“, das LOINC aber zur körperlichen Untersuchung zählt;
+    8705-6 „Physical findings of Nervous system“ nennt nur deren Befund. component trägt die geprüften
+    Bereiche, method den Fragebogen, partOf verweist auf die Untersuchung.
+instruction_de: 'Vor Beginn einer Therapie, die Nerven schädigen kann (zum Beispiel mit Platin, Taxanen
+  oder Vinca-Alkaloiden), den Nervenstatus untersuchen und Tag und Ergebnis eintragen. Danach vor jedem
+  Zyklus gezielt fragen, zum Beispiel nach Kribbeln, Taubheit, Schmerzen und Problemen mit der Feinmotorik;
+  wenn nötig, erneut untersuchen. Ein Fragebogen für Patient:innen hilft, Schäden früher zu erkennen.
+  Verbindlichkeit: Leitlinie (S3-Leitlinie Supportive Therapie, Empf. 9.15, soll, Expertenkonsens). Krebsregister
+  und Deutsche Krebsgesellschaft (DKG) verlangen die Angabe nicht.'
+constraints_de: Nur der Ausgangsbefund und die Befragung vor dem Zyklus. Eine neu eingetretene oder verschlechterte
+  Polyneuropathie steht mit Schweregrad in adverseEventCtcaeTreatment; bleibt sie nach einer heilenden
+  Behandlung bestehen, steht sie in postTherapyComplication. Begleiterkrankungen stehen in comorbidity,
+  der Hörtest vor Cisplatin in audiometryForCisplatin, der Nervenstatus in der Nachsorge in physicalExaminationFinding.
+care_process:
+  trigger: Eine Therapie mit möglicherweise nervenschädigenden Wirkstoffen ist geplant, oder ihr nächster
+    Zyklus steht an.
+  frequency:
+    patterns:
+    - once-per-line
+    - per-cycle
+    notes: Untersuchung einmal vor Beginn, Befragung vor jedem Zyklus.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - nurse
+  - patient
+  role_notes: Den Fragebogen mit zwölf Fragen können Patient:innen, Betreuende oder Pflegekräfte ausfüllen
+    (S3-Leitlinie Supportive Therapie, Tab. 66, S. 353). Wer untersucht, sagt die Leitlinie nicht.
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+evidence:
+  guideline_references:
+  - source: s3-supportive-2.1
+    section: 'Kap. 9.2.2.1, Empf. 9.15: Vor einer möglicherweise nervenschädigenden Therapie soll der
+      Nervenstatus untersucht, vor jedem Zyklus gezielt nach Beschwerden gefragt werden (starker Konsens,
+      modifiziert 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 351
+  - source: s3-supportive-2.1
+    section: 'Kap. 9.2.2.2, Statement 9.16: Angaben der Patient:innen, zusätzlich zu Befragung und Untersuchung
+      vor Beginn erhoben, helfen, Schäden früher zu erkennen (starker Konsens, geprüft 2025)'
+    recommendation_grade: Statement
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 351
+  - source: s3-supportive-2.1
+    section: 'Kap. 9.2.2.2, Tab. 67: Zur Untersuchung gehören Befragung, Kraft, Reflexe, Gefühl (Berührung,
+      Schmerz, Vibration, Temperatur), Stand, Gang und Feinmotorik'
+    accessed: '2026-12-26'
+    locator: S. 355
+  - source: s3-supportive-2.1
+    section: 'Kap. 9.2.2.2, Tab. 66: Mehrere Skalen und Fragebögen stehen zur Wahl, darunter einer mit
+      zwölf Fragen, den auch Pflegekräfte nutzen können'
+    accessed: '2026-12-26'
+    locator: S. 353–354
+  - source: s3-supportive-2.1
+    section: 'Kap. 9.2.3.3, Statement 9.17: Diabetes, Alkohol, eingeschränkte Nierenfunktion, erbliche
+      Neuropathien und weitere Faktoren können das Risiko erhöhen (starker Konsens, modifiziert 2025)'
+    recommendation_grade: Statement
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 365
+  - source: s3-supportive-2.1
+    section: 'Kap. 9.2.3.1, Tab. 68: Schwere Nervenschäden (Grad 3 oder 4) treten unter Cisplatin bei
+      7 bis 21 % auf, unter Paclitaxel je nach Dosis bei 5 bis 35 %'
+    accessed: '2026-12-26'
+    locator: S. 357–358
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.2.3.1.2 bis 6.2.3.1.7: Cisplatin kann eine schwere Polyneuropathie auslösen; unter
+      Kombinationen mit Cisplatin hatten 3 bis 9 % eine schwere Neuropathie'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 54 und 55
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 8.3.1.3 und 8.3.1.4: Cisplatin kann eine schwere Polyneuropathie auslösen; unter Carboplatin
+      sind Nervenschäden geringer ausgeprägt'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 35
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Neurotoxizität
+  - Polyneuropathie
+  - CIPN
+  - Nervenstatus
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat neurotoxicityAssessment), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Datentyp dateTime statt CodeableConcept, das Ergebnis ist Teilangabe; Elementcode 225398001
+        statt 84728005, weil auch die Befragung dazugehört; Codes für normal und auffällig gestrichen;
+        geprüfte Bereiche, Risikofaktoren und Fragebogen als Teilangaben ergänzt; Kategorie assessment
+        statt befund
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Reichen drei Ergebnisse (keine Zeichen, Zeichen vorhanden, schon vorher bestehende Polyneuropathie)?
+    Die Leitlinie gibt keine Stufen vor.
+- id: I2
+  type: modelling
+  status: open
+  text: Sollen Untersuchung und Befragung in einem Element bleiben? Die Leitlinie nennt beide in einer
+    Empfehlung, aber zu verschiedenen Zeitpunkten.
+- id: I3
+  type: scope
+  status: open
+  text: Gilt das Element auch für zielgerichtete Wirkstoffe? Lorlatinib kann laut Onkopedia NSCLC (Druckfassung
+    S. 61) Nervenschäden und kognitive Veränderungen auslösen.
+- id: I4
+  type: clinical
+  status: open
+  text: Welcher Fragebogen soll benutzt werden, und wie oft? Die Leitlinie nennt mehrere, ohne einen zu
+    empfehlen (S. 353 bis 355).
+- id: I5
+  type: clinical
+  status: open
+  text: Nach einer Therapie mit Platin können die Beschwerden noch bis zu drei Monate zunehmen (S. 359);
+    für Cisplatin nennt Tab. 69 in der Regel drei bis sechs Monate (S. 361). Soll der Nervenstatus nach
+    dem Ende der Therapie noch einmal untersucht werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

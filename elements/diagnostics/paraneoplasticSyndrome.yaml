@@ -1,0 +1,251 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.paraneoplasticSyndrome.v0.1
+uuid: 25b037c6-4166-4902-8c4a-26db25045374
+schema_version: '2.1'
+name: paraneoplasticSyndrome
+label_de: Paraneoplastisches Syndrom
+definition_de: Krankheitsbild, das der Lungenkrebs über Botenstoffe oder Antikörper auslöst, nicht durch
+  direktes Einwachsen in ein Organ. Beispiele sind eine Störung mit zu viel antidiuretischem Hormon (SIADH)
+  und das Lambert-Eaton-Syndrom mit Muskelschwäche. Je Syndrom ein Eintrag.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: diagnose
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Die Werte sind die sieben Syndrome aus Onkopedia SCLC, Tab. 1. Zuordnung der Codes (SNOMED CT,
+    dann ICD-10-GM): SIADH 1186878008 und E22.2; Cushing-Syndrom durch das adrenokortikotrope Hormon (ACTH)
+    371130005 und E24.3; Lambert-Eaton-Syndrom 608874000 und G73.1; andere Neuropathien 77659000 und G13.0;
+    Trommelschlegelfinger 30760008 und R68.3; hypertrophe Osteoarthropathie 1162298004; Hyperkalzämie
+    47709007. G73.1 und G13.0 sind Stern-Codes: Die ICD-10-GM 2026 lässt sie nur zusammen mit einem anderen
+    Code zu, hier dem Code der Krebsdiagnose (C34.-). Der Code E22.2 und die Codes für Trommelschlegelfinger
+    sagen nichts über die Ursache. In der ICD-10-GM fehlen zwei Werte: Für die hypertrophe Osteoarthropathie
+    passt nur M89.4 „Sonstige hypertrophische Osteoarthropathie“, das nach der Körperstelle weiter zu
+    unterteilen ist; für die Hyperkalzämie gibt es nur die allgemeine Gruppe E83.5 „Störungen des Kalziumstoffwechsels“.
+    Andere Syndrome aus Tab. 20 der S3-Leitlinie als Text angeben.'
+  codings:
+  - system: snomed-ct
+    code: '49783001'
+    display: Paraneoplastic syndrome
+    role: concept
+  - system: snomed-ct
+    code: '1186878008'
+    display: Ectopic syndrome of inappropriate secretion of antidiuretic hormone
+    role: value
+  - system: snomed-ct
+    code: '371130005'
+    display: Paraneoplastic ectopic secretion of ACTH
+    role: value
+  - system: snomed-ct
+    code: '608874000'
+    display: Eaton Lambert syndrome with underlying malignancy
+    role: value
+  - system: snomed-ct
+    code: '77659000'
+    display: Paraneoplastic neuropathy
+    role: value
+  - system: snomed-ct
+    code: '30760008'
+    display: Finger clubbing
+    role: value
+  - system: snomed-ct
+    code: '1162298004'
+    display: Paraneoplastic hypertrophic osteoarthropathy
+    role: value
+  - system: snomed-ct
+    code: '47709007'
+    display: Humoral hypercalcemia of malignancy
+    role: value
+  - system: icd-10-gm
+    code: E22.2
+    display: Syndrom der inadäquaten Sekretion von Adiuretin
+    role: value
+  - system: icd-10-gm
+    code: E24.3
+    display: Ektopisches ACTH-Syndrom
+    role: value
+  - system: icd-10-gm
+    code: G73.1
+    display: Lambert-Eaton-Syndrom
+    role: value
+  - system: icd-10-gm
+    code: G13.0
+    display: Paraneoplastische Neuromyopathie und Neuropathie
+    role: value
+  - system: icd-10-gm
+    code: R68.3
+    display: Trommelschlegelfinger
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-diagnose/StructureDefinition/Diagnose
+  resource: Condition
+  path: Condition.code.coding:sct; Condition.code.coding:icd10-gm; Condition.extension:Feststellungsdatum;
+    Condition.recordedDate; Condition.extension:ReferenzPrimaerdiagnose; Condition.extension:Ursache;
+    Condition.evidence.detail
+  notes: MII KDS Basismodule 2027.0.0, Profil Diagnose. Pflicht sind der Code und recordedDate, der Tag
+    der Dokumentation. Auf die Krebsdiagnose verweist bei den Stern-Codes G73.1 und G13.0 die Erweiterung
+    ReferenzPrimaerdiagnose (condition-related), bei den übrigen Syndromen die Erweiterung Ursache (condition-dueTo).
+    Der Stern steht in der Erweiterung Mehrfachcodierungs-Kennzeichen am ICD-10-GM-Code. evidence.detail
+    verweist auf den Befund der Antikörper. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld
+    für paraneoplastische Syndrome.
+instruction_de: 'Ist ein solches Syndrom festgestellt, die Art und den Tag der Feststellung eintragen.
+  Hinweise geben Beschwerden, Untersuchung und Laborwerte. Bei neurologischen Syndromen dazu angeben,
+  ob Antikörper den Verdacht bestätigen (ja, nein oder nicht untersucht). Zwei Entscheidungen hängen an
+  der Angabe. Erstens soll niemand allein wegen eines solchen Syndroms von einer Behandlung ausgeschlossen
+  werden, die heilen kann (S3-Leitlinie, Empf. 6.2). Zweitens sind Immun-Checkpoint-Inhibitoren beim Lambert-Eaton-Syndrom
+  und bei anderen Neuropathien nur zurückhaltend einzusetzen (Onkopedia SCLC). Verbindlichkeit: Leitlinie,
+  aber nur für diese zwei Entscheidungen (Heilversuch nicht allein deshalb ausschließen, Zurückhaltung
+  bei der Immuntherapie). Keine der gelesenen Quellen verlangt ausdrücklich, das Syndrom einzutragen.'
+constraints_de: Krankheiten, die nicht vom Tumor kommen, stehen in comorbidity. Beschwerden und Zeichen
+  bei der ersten Vorstellung stehen in presentingSymptom, auch Trommelschlegelfinger; hierher gehören
+  sie erst, wenn ein paraneoplastisches Syndrom festgestellt ist. Laborwerte stehen in baselineLaboratoryPanel.
+  Ob eine Behandlung mit Checkpoint-Inhibitoren möglich ist, steht in checkpointInhibitorEligibility.
+  Antikörper bestätigen ein Syndrom, sind aber kein eigener Eintrag.
+care_process:
+  trigger: Ein paraneoplastisches Syndrom ist festgestellt; Hinweise geben Beschwerden, Untersuchung und
+    Laborwerte.
+  frequency:
+    patterns:
+    - ad-hoc
+    notes: Je Syndrom ein Eintrag. Es kann vor der Diagnose, im Verlauf oder bei einem Rückfall auftreten.
+  responsible_roles:
+  - physician
+  role_notes: Die gelesenen Quellen nennen keine Berufsgruppe.
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0frr8ic
+    label: Anamnese & körperl. Untersuchung durchführen
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1joquyp
+    label: Basislabor veranlassen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.2, Empf. 6.2: Ein paraneoplastisches Syndrom allein soll niemanden von einer Behandlung
+      ausschließen, die heilen kann (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 112
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.2 (Hintergrundtext): Auslöser sind Stoffe aus dem Tumor oder Antikörper; rund 10
+      % sind betroffen, vor der Diagnose, im Verlauf oder bei einem Rückfall'
+    accessed: '2026-12-26'
+    locator: S. 115
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.2, Tab. 20 (Hintergrundtext): Liste der Syndrome in acht Gruppen, darunter hormonelle,
+      neurologische und hämatologische'
+    accessed: '2026-12-26'
+    locator: S. 116
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 4 mit Tab. 1: Sieben Syndrome mit ihrer Häufigkeit; Antikörper können den Verdacht
+      auf ein neurologisches Syndrom bestätigen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 9
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.1.4.1.2: Beim Lambert-Eaton-Syndrom und bei anderen Neuropathien sind Checkpoint-Inhibitoren
+      nur zurückhaltend einzusetzen, gegebenenfalls erst, wenn das Syndrom abgeklungen ist'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 22
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 8.3.1.2: Unter Atezolizumab können sich paraneoplastische Syndrome verschlimmern; darauf
+      ist gezielt zu achten'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 35
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 4, Tab. 1: Paraneoplastische Syndrome zählen zu den allgemeinen Symptomen; sie sind
+      beim SCLC häufiger als beim Adenokarzinom'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 11
+  - source: gba-asv-rl
+    section: 'Anlage 1.1, Tumorgruppe 5, Nr. 2 und 3.3: Die Diagnostik paraneoplastischer Syndrome gehört
+      zum Leistungsumfang; Befunde sind zu dokumentieren, das Syndrom wird dabei nicht eigens genannt'
+    accessed: '2026-12-26'
+    locator: S. 54, 59
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - paraneoplastisch
+  - SIADH
+  - Lambert-Eaton-Syndrom
+  - Hyperkalzämie
+  - Immuntherapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat paraneoplasticSyndrome), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Definition erklärt die Entstehung; Werte auf die sieben Syndrome aus Onkopedia SCLC, Tab.
+        1, begrenzt; Codes für Haut-, Muskel- und Gefäßsyndrome gestrichen; Tag der Feststellung und Bestätigung
+        durch Antikörper als Teilangaben; weitere Fundstellen ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: scope
+  status: decided
+  text: Keine der gelesenen Quellen verlangt ausdrücklich, ein paraneoplastisches Syndrom einzutragen.
+    Es gibt kein Registerfeld, keine Kennzahl und keinen Qualitätsindikator dafür. Soll das Element trotzdem
+    aufgenommen werden?
+  resolved: '2026-12-27'
+  resolution: 'Entschieden am 2026-12-27 (docs/audit-log.md §41.2, Frage 1): Das Element wird geführt.'
+- id: I2
+  type: clinical
+  status: open
+  text: Ab wann gilt ein Syndrom als festgestellt? Die gelesenen Quellen nennen keine Kriterien. Tab.
+    20 der S3-Leitlinie zählt auch Blutarmut dazu, die nach S. 112 häufig mit Metastasen einhergeht.
+- id: I3
+  type: terminology
+  status: open
+  text: Welche weiteren Syndrome aus Tab. 20 der S3-Leitlinie sollen feste Werte werden? Bisher sind es
+    die sieben aus Onkopedia SCLC, Tab. 1.
+- id: I4
+  type: clinical
+  status: open
+  text: Soll auch der Tag eingetragen werden, an dem das Syndrom abgeklungen ist? Nach Onkopedia SCLC
+    (Druckfassung S. 22) kann davon abhängen, wann eine Immuntherapie beginnt.
+- id: I5
+  type: modelling
+  status: open
+  text: Trommelschlegelfinger stehen auch in der Werteliste von presentingSymptom. Reicht die Abgrenzung
+    (dort das Zeichen bei der ersten Vorstellung, hier das festgestellte Syndrom)?
+- id: I6
+  type: modelling
+  status: open
+  text: In den Modellen für Diagnostik, Behandlungsplanung und Therapie nennt kein Schritt paraneoplastische
+    Syndrome. Anamnese, Basislabor und Tumorboard sind fachlich zugeordnet. Soll die Angabe im Modell
+    ergänzt werden?

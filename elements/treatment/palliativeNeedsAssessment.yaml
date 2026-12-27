@@ -1,0 +1,230 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.palliativeNeedsAssessment.v0.1
+uuid: 79e4e32e-5e45-42f2-ad76-2ddf3b4f9322
+schema_version: '2.1'
+name: palliativeNeedsAssessment
+label_de: Erfassung palliativer Bedürfnisse und Belastungen
+definition_de: Zeitpunkt, zu dem Symptome, Belastungen und Bedürfnisse einer nicht heilbar erkrankten
+  Patient:in erfasst wurden. Erfasst werden körperliche, psychische, soziale und spirituelle Bedürfnisse
+  und der Informationsbedarf, auch bei den Angehörigen. Dazu gehört das benutzte Instrument.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Code meint allgemein eine Erfassung von Bedürfnissen; dass es um Palliativversorgung geht,
+    sagt er nicht. Wird IPOS benutzt, gibt es genauere Codes, zum Beispiel 718899007 Assessment using
+    Integrated Palliative care Outcome Scale Patient Version (3 day recall period). Das Instrument steht
+    in symptomAssessmentInstrument. Teilangaben als Text: erfasste Bereiche (körperlich, psychisch, sozial,
+    spirituell), Informationsbedarf und Person, die Auskunft gibt.'
+  codings:
+  - system: snomed-ct
+    code: '225343006'
+    display: Assessment of needs
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct; Procedure.performed[x]
+  notes: MII KDS Basismodule 2027.0.0 (Prozedur). performed[x] ist Pflicht und trägt den Zeitpunkt. Der
+    onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-questionnaire-response
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.authored; QuestionnaireResponse.questionnaire; QuestionnaireResponse.source
+  notes: MII KDS PRO 2026.7.0, für die ausgefüllten Fragebögen. authored und questionnaire sind Pflicht,
+    source nennt die Person, die geantwortet hat. Von MIDOS und IPOS enthält das Paket nur einen Fragebogen
+    für MIDOS2, und der trägt den Status Entwurf (draft).
+instruction_de: 'Den Zeitpunkt eintragen, wenn die Erfassung stattgefunden hat: zuerst, sobald eine nicht
+  heilbare Krebserkrankung festgestellt ist, danach wiederholt und bei jeder Änderung der Lage. Dazu angeben,
+  welche Bereiche erfasst wurden, mit welchem Instrument (zum Beispiel MIDOS oder IPOS) und wer geantwortet
+  hat. Am besten antwortet die Patient:in selbst; andere schätzen nur ein, wenn sie es nicht mehr kann.
+  Einzelwerte stehen in den Elementen zu den Symptomen. Verbindlichkeit: Zertifizierung (Erhebungsbogen
+  der Deutschen Krebsgesellschaft, DKG, 9.1: Ein Screening mit MIDOS oder IPOS ist erforderlich); dazu
+  Qualitätsindikator 10, für die Angehörigen Qualitätsindikator 12, und Empf. 5.1 (soll, Expertenkonsens)
+  der S3-Leitlinie Palliativmedizin. Verlangt ist die Erfassung; ihr Datum einzutragen verlangt keine
+  Quelle ausdrücklich.'
+constraints_de: Das Instrument selbst steht in symptomAssessmentInstrument, Einzelwerte zum Beispiel in
+  painIntensityNrs und dyspneaIntensityNrs, die Einstufung der Lage in complexityLevel. In spiritualNeedsAssessment
+  steht nur, ob spirituelle Bedürfnisse erfasst wurden, nicht welche. Das Instrument zur Belastung der
+  Angehörigen steht in caregiverBurden, der Zahlenwert in caregiverBurdenScore. Das onkologische Basisscreening
+  für alle Patient:innen (DKG 1.2.13) steht in oncologicalBaselineScreening.
+care_process:
+  trigger: Eine nicht heilbare Krebserkrankung ist festgestellt, oder die Lage der Patient:in hat sich
+    geändert.
+  frequency:
+    patterns:
+    - ongoing
+    - per-event
+    notes: Empf. 5.1 verlangt Wiederholung, nennt aber keinen Abstand. Das Kapitel zur Angst empfiehlt
+      MIDOS stationär ein- bis zweimal am Tag. Für IPOS beschreibt es die Anwendung zu Beginn, bei Änderungen
+      und in festen Abständen, zum Beispiel jede Woche (S3-Leitlinie Palliativmedizin, S. 405).
+  responsible_roles:
+  - primary-treating
+  - palliative-team
+  - patient
+  role_notes: Bei niedriger Komplexität kümmern sich die primär Behandelnden um die Beschwerden und ziehen
+    bei Bedarf die Palliativversorgung hinzu (S3-Leitlinie Palliativmedizin, Empf. 5.5).
+  pathway_refs:
+  - model: lung-cancer-palliative-care-pathway.bpmn
+    element_id: Activity_063e0pm
+    label: Symptom- und Bedürfniserhebung
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_150mwao
+    label: Palliativversorgung frühzeitig einbinden
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_1vyn60u
+    label: Versorgung am Lebensende / Best Supportive Care durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_HA_AAPV
+    label: allgemeine ambulante Palliativversorgung durchführen
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 9.1: Das Zentrum muss Symptome und Belastungen mit MIDOS oder IPOS abfragen, um den
+      Behandlungsbedarf zu erkennen'
+    accessed: '2026-12-26'
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 5.2, Empf. 5.1: Bedürfnisse in vier Bereichen, Belastungen und Informationsbedarf von
+      Patient:innen und Angehörigen sollen wiederholt und bei geänderter Lage erfasst werden (starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 52
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 5.2, Empf. 5.2: Dafür sollten geprüfte Instrumente dienen, die mehrere Bereiche abdecken
+      (Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 52
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 5.2, Hintergrund: Die Selbstauskunft ist der Maßstab, andere schätzen nur ersatzweise
+      ein; kein Instrument deckt alle Bereiche ab'
+    accessed: '2026-12-26'
+    locator: S. 54
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 24, QI 10: Gezählt werden nicht heilbar Erkrankte in allgemeiner oder spezialisierter
+      Palliativversorgung, deren Symptome mit einem geprüften Instrument erfasst wurden, zum Beispiel
+      MIDOS oder IPOS'
+    accessed: '2026-12-26'
+    locator: S. 642
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 24, QI 12: Gezählt werden nicht heilbar Erkrankte in allgemeiner oder spezialisierter
+      Palliativversorgung, bei denen auch der Bedarf der Angehörigen erfasst und dokumentiert wurde'
+    accessed: '2026-12-26'
+    locator: S. 643 und 644
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.2, Statement 8.6: Symptome sollten regelmäßig nach einem festen Standard erfasst
+      werden, neben der frühen Palliativberatung (starker Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 203
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.2, Empf. 8.5: Körperliche, psychosoziale und spirituelle Belastungen sollten regelmäßig
+      eingeschätzt und Belastungen der Familie wahrgenommen werden (Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 203
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Assessment
+  - Symptome
+  - Bedürfnisse
+  - MIDOS
+  - IPOS
+  - QI 10
+  - Angehörige
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat palliativeNeedsAssessmentTreatment),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name palliativeNeedsAssessmentTreatment
+    - date: '2026-12-26'
+      change: Name ohne Phasenzusatz, DKG-Kennzahl 30 entfernt (im Datenblatt K1.1 nicht mehr vorhanden),
+        QI 10, QI 12 und Selbstauskunft ergänzt, Codes für einzelne Instrumente entfernt (sie stehen in
+        symptomAssessmentInstrument)
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Das benutzte Instrument steht schon in symptomAssessmentInstrument, und ob spirituelle Bedürfnisse
+    erfasst wurden, in spiritualNeedsAssessment. Genügt es, dort den Zeitpunkt zu ergänzen, oder braucht
+    es dieses eigene Element?
+- id: I2
+  type: clinical
+  status: open
+  text: Welche Instrumente zählen? Der Erhebungsbogen der DKG nennt nur MIDOS oder IPOS, QI 10 jedes geprüfte
+    Instrument mit diesen beiden als Beispielen.
+- id: I3
+  type: scope
+  status: open
+  text: QI 10 zählt nur Patient:innen in allgemeiner oder spezialisierter Palliativversorgung, Empf. 5.1
+    gilt für alle nicht heilbar Erkrankten. Für wen soll der Eintrag gelten?
+- id: I4
+  type: clinical
+  status: open
+  text: Empf. 5.1 nennt keinen Abstand für die Wiederholung. Soll der Katalog einen vorgeben, zum Beispiel
+    für die ambulante Behandlung?
+- id: I5
+  type: modelling
+  status: open
+  text: Für die Angehörigen gibt es einen eigenen Qualitätsindikator (QI 12, S. 643 und 644). Gehören
+    ihre Bedürfnisse in diesen Eintrag oder in einen eigenen neben caregiverBurden?
+- id: I6
+  type: scope
+  status: open
+  text: Das Element steht in der Therapie. Die Erfassung wird aber auch in der Palliativversorgung wiederholt.
+    Soll ein Element für alle Phasen gelten?
+- id: I7
+  type: mapping
+  status: open
+  text: Zählen ein Screening mit Minimalassessment (OPS 1-773) und ein palliativmedizinisches Basisassessment
+    (OPS 1-774) als Erfassung in diesem Sinn? Die Richtlinie zur ambulanten spezialfachärztlichen Versorgung
+    nennt das Basisassessment für den Beginn der Palliativbehandlung nach Ende der Tumortherapie (Tumorgruppe
+    5, S. 56). Die Mindestmerkmale der beiden OPS-Codes sind noch nicht mit Empf. 5.1 verglichen.
+- id: I8
+  type: privacy
+  status: open
+  text: Spirituelle Bedürfnisse sollen mit Einverständnis der Patient:in dokumentiert werden (S3-Leitlinie
+    Palliativmedizin, Empf. 19.8, S. 489). Vor der produktiven Nutzung braucht es ein Zugriffskonzept.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.incurableDiseaseStatus.v0.1

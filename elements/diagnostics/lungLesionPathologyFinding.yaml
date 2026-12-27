@@ -1,0 +1,223 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.lungLesionPathologyFinding.v0.1
+uuid: a4da749f-606b-44ce-8290-48729e9c0b58
+schema_version: '2.1'
+name: lungLesionPathologyFinding
+label_de: Pathologischer Befund des Lungenherds
+definition_de: Ergebnis der histologischen oder zytologischen Untersuchung von Material aus einem verdächtigen
+  Lungenherd. Es sagt, ob der Herd bösartig oder gutartig ist oder ob die Probe ihn nicht geklärt hat.
+  Je Lungenherd und Entnahme gibt es einen Eintrag.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Werte: bösartig = 21594007, gutartig = 30807003. Hat die Probe den Herd nicht geklärt (Empf.
+    6.23 und 6.27), gibt es zwei Werte: keine Tumorzellen nachgewiesen = 3391005, Befund unklar = 373117000.
+    SNOMED CT ordnet 3391005 und 373117000 den histologischen Befunden zu; für die Zytologie sind sie
+    Näherungen (309309002 „Not detected by cytology“ gehört zur Zytologie, nennt aber nicht, was nicht
+    nachgewiesen wurde). Teilangabe: Art der Untersuchung, histologisch (252416005 „Histopathology test“)
+    oder zytologisch (1348332002 „Cytopathology procedure“). Für das Element selbst wurde in SNOMED CT
+    und LOINC kein Code gefunden, der Histologie und Zytologie umfasst; LOINC 31199-3 (Microscopic observation
+    [Identifier] in Lung fine needle aspirate by Cyto stain) gilt nur für die Zytologie aus Feinnadelproben.'
+  codings:
+  - system: snomed-ct
+    code: '21594007'
+    display: Malignant
+    role: value
+  - system: snomed-ct
+    code: '30807003'
+    display: Benign
+    role: value
+  - system: snomed-ct
+    code: '3391005'
+    display: Negative for tumor cells
+    role: value
+  - system: snomed-ct
+    code: '373117000'
+    display: Pathology examination findings indeterminate
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.method; Observation.specimen; Observation.partOf
+  notes: MII KDS Pathologie 2026.0.2. Das Profil verlangt einen Code für die Beobachtung (bevorzugt LOINC),
+    die Kategorie laboratory und den Abschnitt des Befundberichts. Art der Untersuchung in method, Probe
+    in specimen, Bezug zur Entnahme in partOf. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein eigenes
+    Feld für das Ergebnis je Lungenherd.
+instruction_de: 'Je Lungenherd und Entnahme einen Eintrag anlegen, sobald der Befund der Pathologie vorliegt,
+  auch wenn er negativ ist. Den Eintrag mit der Entnahme verknüpfen (tissueSamplingProcedure) und die
+  Art der Untersuchung angeben. Ist die bronchoskopische Biopsie bei einem peripheren Tumor ohne Kontakt
+  zur Pleura negativ, soll eine Biopsie durch die Brustwand folgen, gesteuert mit Computertomographie
+  (Empf. 6.23). Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Lunge
+  1.2.1.a, nur zertifizierte Zentren: Für einen Primärfall muss ein pathologischer Befund vorliegen; der
+  Entnahmeort ist nicht festgelegt); Leitlinie (Empf. 6.23, 6.36 und 6.42 zur Klärung). Das Ergebnis je
+  Lungenherd einzutragen, verlangt keine der Quellen.'
+constraints_de: 'Das Verfahren der Entnahme steht in tissueSamplingProcedure, der Tumortyp in tumorHistology,
+  der ganze Bericht in structuredPathologyReport. Befunde an anderen Orten haben eigene Elemente: regionalLymphNodePathologyFinding,
+  metastasisPathologyFinding und pleuralFluidCytologyFinding. Auch ein zweiter verdächtiger Lungenherd
+  steht hier; ob er Metastase oder eigener Tumor ist, steht in tumorClonalityAnalysis. Bei einem Befund
+  der Früherkennung steht das abschließende Ergebnis in workupOutcome, hier nur der Befund der einzelnen
+  Probe. Worauf die Krebsdiagnose insgesamt beruht, steht in diagnosisConfirmationMethod. Ob das Material
+  für molekulare Untersuchungen reicht, steht in specimenAdequacyForBiomarkerTesting.'
+care_process:
+  trigger: Der Befund der Pathologie zu Material aus einem Lungenherd liegt vor.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Lungenherd und Entnahme ein Eintrag.
+  responsible_roles:
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Gateway_055e2yv
+    label: Lungenkarzinom gesichert?
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.4, Empf. 6.23: Ist die bronchoskopische Biopsie bei einem peripheren Tumor ohne
+      Kontakt zur Pleura negativ, soll eine Biopsie durch die Brustwand unter CT-Kontrolle folgen (starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 133
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.5, Empf. 6.27: Eine chirurgische Biopsie sollte bei Verdacht auf Lungenkarzinom
+      nur folgen, wenn weniger invasive Proben keine endgültige Klärung gebracht haben oder nicht möglich
+      waren (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 134
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.1: Die Pathologie sichert die Diagnose und bestimmt, ob ein Lungentumor gutartig
+      oder bösartig ist'
+    accessed: '2026-12-26'
+    locator: S. 162
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Empf. 6.42: Hat ein solider Rundherd über 8 mm, gegebenenfalls nach einer PET/CT,
+      eine Malignitätswahrscheinlichkeit von mindestens 10 %, sollte eine endgültige Klärung durch die
+      Pathologie angestrebt werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 140
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Empf. 6.36: Verdoppelt ein einzelner Rundherd sein Volumen in weniger als 400
+      Tagen, sollte eine endgültige Klärung durch die Pathologie angestrebt werden (starker Konsens, geprüft
+      2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 138
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.2, Empf. 6.20: Beim nicht-kleinzelligen Lungenkarzinom kann die zytologische
+      Diagnose für die Behandlung genügen, wenn die nötige molekulare Untersuchung vollständig möglich
+      ist (starker Konsens, geprüft 2026)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 130 und 131
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 5.2.1, Tab. 2, Stufe 2: Der Tumor wird histologisch oder zytologisch gesichert; ist
+      die Bronchoskopie negativ, kommen andere Verfahren zur Gewebegewinnung in Frage'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 11
+  - source: dkg-eb-lunge-k1
+    section: '1.2.1.a: Damit ein Fall als Primärfall zählt, muss ein pathologischer Befund vorliegen,
+      ohne ihn nur unter fünf Bedingungen; den Entnahmeort legt der Bogen nicht fest'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Lungenrundherd
+  - Biopsie
+  - Histologie
+  - Zytologie
+  - Pathologie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: 'Neues Element: Für das Ergebnis der Entnahme aus dem Lungenherd gab es keinen Entwurf'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Die Quellen geben keine Werteliste vor. Wo liegt die Grenze zwischen „gutartig“ und „keine Tumorzellen
+    nachgewiesen“?
+- id: I2
+  type: clinical
+  status: open
+  text: Für eine nicht verwertbare Probe, für einen Verdacht ohne sicheren Nachweis und für mögliche Vorstufen
+    von Krebs (S3-Leitlinie S. 145) nennen die Quellen keinen Wert, auch nicht die Vorlage für den Bericht
+    zur Biopsie (Tab. 46). Braucht es eigene Werte, zum Beispiel SNOMED CT 112631006 „Specimen unsatisfactory
+    for diagnosis“?
+- id: I3
+  type: terminology
+  status: open
+  text: Das Profil des Kerndatensatzes verlangt einen Code für die Beobachtung. Für Lungenherde wurde
+    keiner gefunden, der Histologie und Zytologie umfasst. Welcher Code soll gelten?
+- id: I4
+  type: modelling
+  status: open
+  text: Bei einem Befund der Früherkennung sagt schon workupOutcome, ob er bösartig ist. Soll der Befund
+    der einzelnen Probe dann zusätzlich hier stehen?
+- id: I5
+  type: scope
+  status: open
+  text: Für das Endergebnis „kein Lungenkarzinom“ außerhalb der Früherkennung gibt es kein Element; workupOutcome
+    gilt nur für Befunde der Früherkennung. Soll es erweitert werden?
+- id: I6
+  type: scope
+  status: open
+  text: Ein Rundherd kann auch zur Klärung chirurgisch entfernt werden (Empf. 6.37). Steht das Ergebnis
+    dann hier oder in resectionPathologyReport?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.tissueSamplingProcedure.v0.1
+- relation: isPartOf
+  target: mihub.lung.diagnostics.structuredPathologyReport.v0.1
