@@ -1,0 +1,205 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.sharedDecisionDocumentation.v0.1
+uuid: baf9a4a4-4765-481d-9a5c-8c4fc57e4257
+schema_version: '2.1'
+name: sharedDecisionDocumentation
+label_de: Entscheidung der Patient:in über die Behandlung
+definition_de: Entscheidung, die die Patient:in nach der Aufklärung gemeinsam mit den Behandelnden über
+  ihre Behandlung getroffen hat. Gemeint sind alle Behandlungen, nicht nur palliative.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  concept_binding_strength: example
+  standard_binding_status: mapped
+  notes: 'Der Code bezeichnet das Element, er ist eine Näherung: Er meint allgemein den Stand einer Entscheidung
+    der Patient:in. Für die Entscheidung selbst gibt keine der gelesenen Quellen eine Werteliste vor.
+    In SNOMED CT fanden sich nur Codes für Einzelfälle, zum Beispiel 737038009 Declined consent for treatment,
+    in LOINC keine (Suche an drei Servern, Dezember 2026). Die Entscheidung wird deshalb als Text eingetragen,
+    mit Verweis auf die empfohlene Behandlung. Teilangabe: Bedenkzeit, wenn sie eingeräumt wurde.'
+  codings:
+  - system: snomed-ct
+    code: '420107008'
+    display: Patient decision status
+    role: concept
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code (420107008); Observation.valueCodeableConcept; Observation.effectiveDateTime;
+    Observation.focus; Observation.component
+  notes: FHIR R4 (4.0.1), ohne Profil. value ist die Entscheidung als Text, effective ihr Tag, focus verweist
+    auf die empfohlene Behandlung, component nimmt die Bedenkzeit auf. Der onkologische Basisdatensatz
+    (oBDS 3.1.0) hat kein Feld für die Entscheidung. Er fragt nur, ob auf Wunsch der Patient:in von der
+    Empfehlung der Tumorkonferenz abgewichen wurde (Feld 19.2); das steht in tumorBoardRecommendationDeviation.
+instruction_de: 'Nach dem Gespräch eintragen, wofür oder wogegen sich die Patient:in entschieden hat und
+  an welchem Tag. Bei jeder neuen Entscheidung einen weiteren Eintrag anlegen, auch wenn es um eine weitere
+  Phase oder Linie der Therapie geht. Wurde Bedenkzeit eingeräumt, auch das eintragen. Verbindlichkeit:
+  Leitlinie, ausdrücklich aber nur für Entscheidungen zum Lebensende (S3-Leitlinie Palliativmedizin, Empf.
+  8.2, sollte; S3-Leitlinie Lungenkarzinom, Empf. 14.7, soll, für die Sterbephase); dafür gibt es treatmentDecisionDocumentation.
+  Dass die Entscheidung der Patient:in über eine andere Behandlung einzutragen ist, sagt keine der gelesenen
+  Quellen ausdrücklich. Das Modell der Behandlungsplanung hat dafür einen eigenen Schritt, und das übergreifende
+  Modell merkt an, dass die Entscheidung dokumentiert wird. Die S3-Leitlinie Lungenkarzinom empfiehlt
+  Gespräche, die eine gemeinsame Entscheidung möglich machen (Empf. 7.1, soll). Bei nicht heilbarer Krebserkrankung
+  empfiehlt die S3-Leitlinie Palliativmedizin, gemeinsam zu entscheiden (Empf. 8.1, soll). Der Erhebungsbogen
+  Lunge der Deutschen Krebsgesellschaft (DKG, 2.1.8) verlangt je Patient:in nur, das Gespräch zu dokumentieren.'
+constraints_de: Das Gespräch über die Empfehlung steht in tumorBoardRecommendationDisclosure, die Einwilligung
+  in eine einzelne Maßnahme in treatmentInformedConsent. Wünsche und Ziele der Patient:in stehen in patientGoalsAndPreferences,
+  das vereinbarte Ziel bei einer nicht heilbaren Erkrankung in goalOfCare. Weicht die Behandlung deshalb
+  von der Empfehlung der Tumorkonferenz ab, auch tumorBoardRecommendationDeviation eintragen. Das Dokument
+  zu einer Entscheidung in der Palliativversorgung steht in treatmentDecisionDocumentation.
+care_process:
+  trigger: Die Patient:in hat sich nach der Aufklärung entschieden.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Entscheidung ein Eintrag.
+  responsible_roles:
+  - physician
+  - patient
+  role_notes: Die Patient:in entscheidet, die Klinik oder das Zentrum dokumentiert (Modell der Behandlungsplanung).
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_18ch6ne
+    label: Patientenentscheidung dokumentieren
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Event_0i29fxn
+    label: Therapieentscheidung (Shared Decision Making)
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_0az48so
+    label: Behandlungsentscheidung treffen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Gateway_Pat_Weiter
+    label: weitere Therapiephase / -linie vereinbart?
+evidence:
+  guideline_references:
+  - source: mihub-bpmn-treatment-planning
+    section: 'Aufgabe „Patientenentscheidung dokumentieren“: Nach dem Gespräch hält die Klinik oder das
+      Zentrum die Entscheidung fest'
+    accessed: '2026-12-26'
+  - source: mihub-bpmn-overarching
+    section: 'Ereignis „Therapieentscheidung (Shared Decision Making)“, Anmerkung: Die Entscheidung der
+      Patient:in wird dokumentiert'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.2, Empf. 7.1: Die Aufklärung soll so geführt werden, dass Patient:in und Behandelnde
+      gemeinsam entscheiden können (Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 191
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 8.2, Empf. 8.1 und 8.2: Bei nicht heilbarer Krebserkrankung sollen Patient:innen über
+      Beginn, Fortsetzung und Ende der Behandlung mitentscheiden; Entscheidungen zum Lebensende sollten
+      früh getroffen und dokumentiert werden (beide starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 143 und 144
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 7.3.1, Hintergrundtext: Nach dem Gespräch über Diagnose und ersten Therapievorschlag
+      kann eine Bedenkzeit für die gemeinsame Entscheidung nötig sein'
+    accessed: '2026-12-26'
+    locator: S. 195
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.28: Ist im Stadium IIIA/IIIB unsicher, ob der Tumor entfernt werden
+      kann, sollte die Empfehlung den Wunsch der Patient:in besonders berücksichtigen (starker Konsens,
+      neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 233
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.3, Empf. 8.53: Im Stadium II (N1) ist der Wunsch der Patient:in ein Kriterium dafür,
+      ob vor der Operation eine Systemtherapie erfolgt (starker Konsens, neu 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 264
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.7.2, Empf. 9.37: Beim kleinzelligen Karzinom kann über die vorbeugende Schädelbestrahlung
+      bei über 70-Jährigen oder bei Begleiterkrankungen gemeinsam entschieden werden (starker Konsens,
+      modifiziert 2026)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 450
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 2.1.8: Gespräche und Informationen zu Diagnose und Therapieplanung werden für jede
+      Patient:in in Arztbriefen und Aufzeichnungen dokumentiert'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - gemeinsame Entscheidung
+  - Shared Decision Making
+  - Therapieentscheidung
+  - Bedenkzeit
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat sharedDecisionDocumentation), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Der Wert „gemeinsam getroffen“ und die Codes 405083000 und 1397166002 entfallen, weil keine
+        Quelle Werte vorgibt; eingetragen wird die Entscheidung selbst als Text, neu ist die Beziehung
+        zum Aufklärungsgespräch
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: Für Entscheidungen zum Lebensende empfehlen Leitlinien die Dokumentation (S3-Leitlinie Palliativmedizin,
+    Empf. 8.2; S3-Leitlinie Lungenkarzinom, Empf. 14.7). Für alle anderen Behandlungen verlangt keine
+    der gelesenen Quellen den Eintrag ausdrücklich, nur die Pfadmodelle haben einen Schritt dafür. Soll
+    das Element aufgenommen werden, oder genügt es, treatmentDecisionDocumentation auf alle Behandlungen
+    zu erweitern? Dort steht ein Verweis auf ein Dokument, kein auswertbarer Wert.
+- id: I2
+  type: terminology
+  status: open
+  text: Für die Entscheidung gibt keine Quelle eine Werteliste vor. Genügt Text, oder soll das Projekt
+    eine eigene Liste festlegen?
+- id: I3
+  type: modelling
+  status: open
+  text: Wer in eine Maßnahme einwilligt, hat sich auch für sie entschieden. Reicht dann der Eintrag in
+    treatmentInformedConsent?
+- id: I4
+  type: clinical
+  status: open
+  text: Nach der S3-Leitlinie Lungenkarzinom kann eine Bedenkzeit nötig sein, eine Dauer nennt sie nicht
+    (S. 195). Soll sie eingetragen oder aus den Tagen von Gespräch und Entscheidung berechnet werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.tumorBoardRecommendationDisclosure.v0.1

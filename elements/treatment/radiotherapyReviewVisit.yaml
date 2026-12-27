@@ -1,0 +1,156 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.radiotherapyReviewVisit.v0.1
+uuid: 57a7f254-9179-4024-9e37-089c2b0ec68e
+schema_version: '2.1'
+name: radiotherapyReviewVisit
+label_de: Ärztlicher Kontakt vor und während der Strahlentherapie
+definition_de: 'Datum eines ärztlichen Kontakts in der Radioonkologie: die Vorstellung vor dem Beginn
+  und jeder Kontakt während der Bestrahlungsserie.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: kontakt-visite
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist ein Datum, bei Bedarf mit Uhrzeit. Die Codes bezeichnen die Art des Kontakts: 1255360006
+    die Vorstellung vor dem Beginn, 1264387000 den Kontakt während der Bestrahlungsserie. Der zweite Code
+    ist eine Näherung: Er steht für eine Kontrolle zu einer Strahlentherapie und sagt nicht, ob sie während
+    oder nach der Bestrahlung stattfindet. Teilangaben sind die Art des Kontakts und der Verlauf der Beschwerden
+    als Text.'
+  codings:
+  - system: snomed-ct
+    code: '1255360006'
+    display: Consultation for radiotherapy
+    role: encounter-type
+  - system: snomed-ct
+    code: '1264387000'
+    display: Follow-up for radiation therapy
+    role: encounter-type
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-fall/StructureDefinition/KontaktGesundheitseinrichtung
+  resource: Encounter
+  path: Encounter.period.start; Encounter.type; Encounter.serviceType.coding:Fachabteilungsschluessel
+  notes: MII KDS Basismodule 2027.0.0, Modul Fall. Das Datum ist der Beginn des Kontakts; die Art des
+    Kontakts steht in type, die Fachabteilung ist 3300 (Strahlenheilkunde). Der onkologische Basisdatensatz
+    (oBDS 3.1.0) hat kein Feld dafür.
+instruction_de: 'Das Datum der Vorstellung vor dem Beginn und jedes ärztlichen Kontakts während der Serie
+  eintragen, dazu die Art des Kontakts. Während jeder Serie ist mindestens ein dokumentierter ärztlicher
+  Kontakt in der Einrichtung nötig, die bestrahlt. Soll die Bestrahlung Beschwerden lindern, den Verlauf
+  der Beschwerden festhalten. Wartezeiten werden aus den Daten berechnet: Von der ersten Vorstellung bis
+  zum Beginn sollen weniger als 4 Wochen vergehen, wenn nichts Medizinisches dagegen spricht. Verbindlichkeit:
+  Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Radioonkologie 7.13 und 7.14, nur zertifizierte
+  Zentren).'
+constraints_de: 'Die einzelnen Bestrahlungstermine gehören nicht hierher; ersten und letzten Bestrahlungstag
+  hält radiotherapyPeriod fest. Nebenwirkungen stehen in adverseEventCtcaeTreatment, die Entscheidung
+  zur Bestrahlung in justifyingIndicationTreatment, die Aufklärung vor der Einwilligung in treatmentInformedConsent.
+  Kontakte unter Systemtherapie im Stadium IV stehen in surveillanceVisit. Kontrollen nach dem Ende der
+  Bestrahlung gehören nicht hierher: Die erste Vorstellung danach steht in firstFollowUpVisitDate, der
+  nächste Termin in plannedFollowUpAppointment. Muss der langfristige Erfolg überprüft werden, ist die
+  Person nach der Bestrahlung über die Abstände der Kontrollen zu informieren (§ 124 Abs. 4 Strahlenschutzverordnung,
+  StrlSchV); auch diese Information ist kein Kontakt im Sinn dieses Elements.'
+care_process:
+  trigger: Eine Strahlentherapie ist geplant oder läuft.
+  frequency:
+    patterns:
+    - per-encounter
+    notes: Einmal vor dem Beginn und mindestens einmal während jeder Bestrahlungsserie.
+  responsible_roles:
+  - radiation-oncologist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_10yzvbq
+    label: an Behandlungstermin(en) teilnehmen
+evidence:
+  guideline_references:
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.14, Sprechstunden: Jede Person muss vor der ersten Bestrahlung ärztlich gesehen werden
+      und in jeder Serie noch mindestens einmal; dieser Kontakt ist festzuhalten'
+    accessed: '2026-12-26'
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.14, Wartezeiten: Weniger als 10 Tage bis zur ersten Vorstellung, danach weniger als
+      4 Wochen bis zum Beginn; Wartezeiten sind in Stichproben zu erfassen'
+    accessed: '2026-12-26'
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.13: Palliative Bestrahlung: Für jede Patient:in ist festzuhalten, wie sich Beschwerden
+      und Nebenwirkungen entwickeln, vor allem wenn es um Linderung geht'
+    accessed: '2026-12-26'
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.15: Gespräche gehören in die Unterlagen der einzelnen Patient:in'
+    accessed: '2026-12-26'
+  - source: strlschg
+    section: '§ 83 Abs. 3 Satz 4: Wer die rechtfertigende Indikation stellt, muss die Person vor Ort persönlich
+      untersuchen können'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Strahlentherapie
+  - Sprechstunde
+  - ärztlicher Kontakt
+  - Wartezeit
+  - Symptomverlauf
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Neues Element nach Kap. 7.13 und 7.14 des DKG-Erhebungsbogens Radioonkologie; einen alten
+        Entwurf gab es nicht
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 5 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: Diese Kontakte verlangt nur der DKG-Erhebungsbogen Radioonkologie, und er gilt für alle Tumorarten.
+    Soll der Katalog zum Lungenkarzinom sie führen?
+- id: I2
+  type: modelling
+  status: open
+  text: Für die Wartezeit bis zur ersten Vorstellung fehlt das Datum der Anmeldung. Soll es als Teilangabe
+    dazukommen?
+- id: I3
+  type: clinical
+  status: open
+  text: 'Wie wird der Verlauf der Beschwerden festgehalten: als Text oder mit einem Fragebogen wie in
+    symptomAssessmentInstrument?'
+- id: I4
+  type: modelling
+  status: open
+  text: Nach § 124 Abs. 4 StrlSchV ist die Person nach der Bestrahlung über die Abstände der Kontrollen
+    zu informieren, wenn der langfristige Erfolg zu überprüfen ist. Eine Pflicht, das festzuhalten, nennt
+    der Paragraf nicht. Soll es trotzdem erfasst werden, zum Beispiel als Thema in dischargeConversation?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1

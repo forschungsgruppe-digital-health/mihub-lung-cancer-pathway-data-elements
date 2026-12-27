@@ -1,0 +1,244 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.cancerRegistryNotification.v0.1
+uuid: 57efd5d6-17d6-4421-b421-ce9bdc2f0f47
+schema_version: '2.1'
+name: cancerRegistryNotification
+label_de: Meldung an das Krebsregister (Anlass, Datum)
+definition_de: Meldung der Krebserkrankung an das klinische Krebsregister mit dem Anlass, dem Tag des
+  Anlasses und dem Tag der Meldung. Jeder Anlass ist ein eigener Eintrag.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: administrativ
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  concept_binding_strength: preferred
+  standard_binding_status: no-standard-found
+  notes: 'Die Werte folgen den sieben Meldeanlässen im Sächsischen Krebsregistergesetz (SächsKRegG, §
+    2 Abs. 3 Satz 1). SNOMED CT und LOINC haben für die Anlässe keine passenden Codes (Suche an den drei
+    Terminologieservern MII TermServ, tx.fhir.de und tx.fhir.org, 2026-12-26). SNOMED CT 170516003 ist
+    eine Näherung: Der Begriff meint allgemein die Meldung einer Krankheit, unter seinen Unterbegriffen
+    ist kein Krebs. Das gemeldete Dokument bekommt LOINC 72134-0 „Cancer event report“ und den Code SD150102
+    der Klinischen Dokumentenklassen-Liste (KDL). Teilangaben: Tag des Anlasses, mit ihm beginnt die Frist;
+    Tag der Meldung; meldende Einrichtung mit Institutionskennzeichen oder Betriebsstättennummer, ohne
+    Namen von Personen; eigene Leistung der meldenden Einrichtung (ja oder nein, „unbekannt“ nur bei alten
+    Datensätzen). Bei einer Systemtherapie auch angeben, ob Beginn oder Abschluss gemeldet wird; das Meldeschema
+    trennt beides.'
+  codings:
+  - system: snomed-ct
+    code: '170516003'
+    display: Notification of disease
+    role: concept
+  - system: local-no-standard-binding
+    code: clinical-diagnosis
+    display: Diagnose nach ausreichender klinischer Sicherung
+    role: value
+  - system: local-no-standard-binding
+    code: diagnosis-confirmation
+    display: Sicherung der Diagnose durch Gewebe, Zellen oder Labor
+    role: value
+  - system: local-no-standard-binding
+    code: systemic-therapy-start-or-end
+    display: Beginn oder Abschluss einer Systemtherapie
+    role: value
+  - system: local-no-standard-binding
+    code: surgery-or-radiotherapy-end
+    display: Abschluss einer Operation oder Strahlentherapie
+    role: value
+  - system: local-no-standard-binding
+    code: course-change
+    display: Änderung des Verlaufs, die für die Therapie wichtig ist, zum Beispiel Tumorfreiheit, Rezidiv
+      oder Metastasen
+    role: value
+  - system: local-no-standard-binding
+    code: annual-follow-up
+    display: Ergebnis der jährlichen Nachsorge, wenn sie medizinisch geboten war
+    role: value
+  - system: local-no-standard-binding
+    code: death
+    display: Tod
+    role: value
+  - system: loinc
+    code: 72134-0
+    display: Cancer event report
+    role: document-class
+  - system: kdl
+    code: SD150102
+    role: document-class
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: oBDS
+  path: oBDS/Meldedatum; oBDS/Menge_Melder/Melder
+  notes: 'Meldedatum (Feld 1.2): Pflicht, genauer Tag; es steht einmal je Lieferung, nicht bei jeder einzelnen
+    Meldung. Melder (Felder 4.1 und 4.2): meldende Einrichtung, im Schema auch mit Institutionskennzeichen
+    (IKNR) und Betriebsstättennummer (BSNR).'
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Meldung
+  path: Meldung/Eigene_Leistung; Meldung/ST/Meldeanlass; Meldung/SYST/Meldeanlass; Meldung/Verlauf/Meldeanlass;
+    Meldung/Tumorkonferenz/Meldeanlass
+  notes: 'Eigene_Leistung ist in jeder Meldung Pflicht: J oder N, U nur bei alten Datensätzen. Der Anlass
+    ergibt sich zuerst aus der Art der Meldung: Diagnose, Pathologie, OP, ST, SYST, Verlauf, Tod oder
+    Tumorkonferenz. Nur vier davon haben ein Feld Meldeanlass, dort ist es Pflicht: ST und SYST (behandlungsbeginn,
+    behandlungsende), Verlauf (statusaenderung, statusmeldung), Tumorkonferenz (diagnose, behandlungsbeginn,
+    behandlungsende, statusaenderung). Die Feldbeschreibung von 2021 hat beide Felder nicht. Der Tag des
+    Anlasses ergibt sich aus den Datumsfeldern der jeweiligen Meldung, zum Beispiel dem Operationsdatum.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.reasonCode; Communication.sent; Communication.about; Communication.recipient; Communication.sender
+  notes: FHIR R4 (4.0.1), ohne Profil. reasonCode = Anlass, sent = Tag der Meldung, about = Eintrag, der
+    den Anlass gibt, mit seinem Datum, recipient = Krebsregister, sender = meldende Einrichtung. Für die
+    eigene Leistung gibt es kein Feld. Das Modul Onkologie der Medizininformatik-Initiative (MII KDS Onkologie
+    2026.0.3) hat für die Meldung kein Profil.
+instruction_de: 'Bei jedem Anlass innerhalb von vier Wochen an das Krebsregister melden. Dazu eintragen:
+  Anlass, Tag des Anlasses, Tag der Meldung, meldende Einrichtung und ob die gemeldete Leistung eine eigene
+  Leistung dieser Einrichtung ist. Die übrigen Inhalte der Meldung kommen aus den anderen Datenelementen.
+  Anlässe und Frist stehen im Krebsregistergesetz des Bundeslandes; ausgewertet ist hier nur das sächsische
+  Gesetz. Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach § 7 Abs. 1 Sächsisches Krebsregistergesetz,
+  SächsKRegG, innerhalb von vier Wochen; allgemeine Grundlage: § 65c Fünftes Buch Sozialgesetzbuch, SGB
+  V). Auch die Zertifizierung der Deutschen Krebsgesellschaft (DKG 10.1.5) und die Richtlinie zur ambulanten
+  spezialfachärztlichen Versorgung (ASV) verlangen, dass die Regeln zur Krebsregistrierung eingehalten
+  werden.'
+constraints_de: Ob die Patient:in informiert wurde oder widersprochen hat, steht in cancerRegistryPatientInformation.
+  Der gemeldete Inhalt steht in den jeweiligen Elementen, der Sterbetag zum Beispiel in dateOfDeath und
+  die Todesursache in tumorRelatedDeath. Ob der Fall für ein zertifiziertes Zentrum zählt, steht in centreCaseStatus.
+  Die Anzeige bei Verdacht auf eine Berufskrankheit steht in occupationalDiseaseSuspicionReport. Den Namen
+  der meldenden Ärzt:in verlangt das Gesetz für die Meldung (SächsKRegG § 2 Abs. 6 Nr. 1); hier wird er
+  nicht erfasst. Was das Krebsregister selbst weitergibt, zum Beispiel an das Zentrum für Krebsregisterdaten
+  (Bundeskrebsregisterdatengesetz, § 5), gehört nicht hierher.
+care_process:
+  trigger: Ein Meldeanlass liegt vor.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Meldeanlass ein Eintrag; die Meldung ist innerhalb von vier Wochen abzugeben (SächsKRegG
+      § 7 Abs. 1).
+  responsible_roles:
+  - physician
+  - hospital
+  - tumor-documentalist
+  role_notes: In einer medizinischen Einrichtung ist die ärztliche Leitung meldepflichtig. Sie kann die
+    Pflicht auf eine Ärzt:in der Einrichtung übertragen (SächsKRegG § 7 Abs. 2). Wer meldet, kann beim
+    Krebsregister medizinische Dokumentar:innen anfordern, die vor Ort beim Melden helfen (§ 7 Abs. 5).
+evidence:
+  guideline_references:
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 und Abs. 6: Sieben Meldeanlässe von der Diagnose bis zum Tod; zur Meldung
+      gehören ihr Datum, ihr Anlass und Angaben zur meldenden Einrichtung'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 7 Abs. 1: Sobald ein Anlass vorliegt, haben Leistungserbringer vier Wochen Zeit, alle
+      Daten dazu an das Krebsregister zu melden'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 7 Abs. 2 und 3: In einer Einrichtung ist die ärztliche Leitung meldepflichtig und kann
+      die Pflicht übertragen; gemeldet wird strukturiert und elektronisch'
+    accessed: '2026-12-26'
+  - source: sgb-5
+    section: '§ 65c Abs. 1 Satz 3 und 6: Grundlage der klinischen Krebsregistrierung ist der einheitliche
+      onkologische Basisdatensatz; nötige Bestimmungen bleiben dem Landesrecht vorbehalten'
+    accessed: '2026-12-26'
+  - source: obds-2021
+    section: 'Felder 1.2, 4.1 und 4.2: Tag der Meldung, taggenau; Kennung und Bezeichnung der meldenden
+      Einrichtung'
+    accessed: '2026-12-26'
+    locator: S. 5 und 8
+  - source: obds-xsd-3.1.0
+    section: 'Meldedatum, Eigene_Leistung und Meldeanlass: Das Datum steht einmal je Lieferung, die eigene
+      Leistung in jeder Meldung, ein Anlass nur bei Strahlentherapie, Systemtherapie, Verlauf und Tumorkonferenz'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: '10.1.5, 10.9.1 und 10.9.2: Das Zentrum erfüllt nachweislich die Pflichten zur Krebsregistrierung,
+      nutzt den onkologischen Basisdatensatz, sollte Nachsorgedaten melden und seine Patient:innen mit
+      dem Krebsregister abgleichen'
+    accessed: '2026-12-26'
+  - source: gba-asv-rl
+    section: 'Anlage 1.1, Tumorgruppe 5, Nr. 3.2 Buchst. p: Patient:innen sind nach den Regeln des Bundeslandes
+      in Krebsregistern zu registrieren'
+    accessed: '2026-12-26'
+    locator: S. 59
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Krebsregister
+  - Meldung
+  - Meldeanlass
+  - Meldedatum
+  - Meldepflicht
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat cancerRegistryNotification), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Werte auf die sieben Meldeanlässe des sächsischen Gesetzes zurückgeführt (vorher neun),
+        eigene Leistung und meldende Einrichtung als Teilangaben sowie Codes für Meldung und Dokument
+        ergänzt, Vereinbarung der Selbstverwaltung als Beleg entfernt, § 65c SGB V, DKG-Erhebungsbogen
+        und ASV-Richtlinie als Belege ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Ausgewertet ist nur das sächsische Gesetz. Welche Meldeanlässe und Fristen gelten in anderen Bundesländern?
+- id: I2
+  type: mapping
+  status: open
+  text: 'Gesetz und Meldeschema decken sich nicht: Das Schema kennt auch den Beginn einer Strahlentherapie
+    und die Tumorkonferenz, das sächsische Gesetz nennt beide nicht als Anlass. Werden sie in Sachsen
+    trotzdem gemeldet?'
+- id: I3
+  type: mapping
+  status: open
+  text: Für den Verlauf hat das Schema die Schlüssel statusaenderung und statusmeldung, erklärt sie aber
+    nicht. Steht statusmeldung für das Ergebnis der jährlichen Nachsorge?
+- id: I4
+  type: mapping
+  status: open
+  text: Das Schema verlangt je Meldung die Angabe „eigene Leistung“, erklärt aber nicht, was dazu zählt.
+    Was gilt zum Beispiel für eine Tumorkonferenz mit mehreren Einrichtungen oder für die Meldung eines
+    Todes?
+- id: I5
+  type: mapping
+  status: open
+  text: Das Meldedatum steht im Schema nur einmal je Lieferung. Wie wird der Tag der einzelnen Meldung
+    festgehalten, wenn eine Lieferung mehrere Meldungen enthält?
+- id: I6
+  type: scope
+  status: open
+  text: Kein Schritt der Pfadmodelle zeigt die Meldung. Anlässe gibt es in Diagnostik, Therapie und Nachsorge
+    und beim Tod. An welchen Schritten soll die Meldung stehen?
+related_elements:
+- relation: hasPart
+  target: mihub.lung.diagnostics.cancerRegistryPatientInformation.v0.1

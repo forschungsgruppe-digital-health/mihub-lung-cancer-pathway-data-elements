@@ -1,0 +1,188 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.specimenAdequacyForBiomarkerTesting.v0.1
+uuid: d24d3e8e-2201-4dcc-a1ec-a6ffde0abab3
+schema_version: '2.1'
+name: specimenAdequacyForBiomarkerTesting
+label_de: Eignung des Materials für die molekulare Untersuchung
+definition_de: 'Beurteilung, ob das entnommene Gewebe oder Zellmaterial für die molekulare Untersuchung
+  reicht. Reicht es nicht, gehören der Grund und die Folge dazu: eine neue Entnahme oder eine Liquid Biopsy,
+  also die Untersuchung von DNA aus Blutplasma.'
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Ausreichend: 125152006. Nicht ausreichend: 125154007. Beide Codes gelten für die Beurteilung
+    jeder Probe, nicht nur für die molekulare Untersuchung. Als Grund: 281268007 bei zu wenig Material,
+    281273001 bei ungeeigneter Beschaffenheit. Die Folge (neue Entnahme oder Liquid Biopsy) wird als Text
+    eingetragen.'
+  codings:
+  - system: snomed-ct
+    code: '371507005'
+    display: Adequacy of specimen
+    role: concept
+  - system: snomed-ct
+    code: '125152006'
+    display: Specimen satisfactory for evaluation
+    role: value
+  - system: snomed-ct
+    code: '125154007'
+    display: Specimen unsatisfactory for evaluation
+    role: value
+  - system: snomed-ct
+    code: '281268007'
+    display: Insufficient specimen
+    role: reason
+  - system: snomed-ct
+    code: '281273001'
+    display: Specimen unsuitable for this assay
+    role: reason
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.code; Observation.valueCodeableConcept; Observation.specimen
+  notes: MII KDS Pathologie 2026.0.2. Das Profil bevorzugt einen Code aus LOINC; für die Eignung einer
+    Gewebeprobe wurde dort keiner gefunden (Suche an drei Servern, 2026-12-27). LOINC 93047-9 „Specimen
+    condition [Type]“ nennt nur den Zustand der Probe. Als Code dient deshalb SNOMED CT 371507005 „Adequacy
+    of specimen“. Pflicht sind auch die Kategorie laboratory und der Abschnitt des Berichts. Der onkologische
+    Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Specimen
+  resource: Specimen
+  path: Specimen.status (unsatisfactory); Specimen.condition
+  notes: 'FHIR R4 (4.0.1), ohne Profil. Alternative direkt an der Probe: unsatisfactory heißt, dass sie
+    wegen eines Mangels nicht verwendbar ist, zum Beispiel weil sie verunreinigt oder zu alt ist. Zu wenig
+    Material nennt FHIR dabei nicht; dafür ist der Status nur eine Näherung. condition beschreibt den
+    Zustand.'
+instruction_de: 'Je Probe eintragen, sobald feststeht, ob das Material für die nötige molekulare Untersuchung
+  reicht. Reicht es nicht, den Grund (Menge oder Beschaffenheit) und die Folge nennen: eine neue Entnahme
+  oder, wenn deren Risiko nicht vertretbar ist, eine Liquid Biopsy. Diese setzt voraus, dass die Diagnose
+  schon histologisch oder zytologisch gesichert ist (Empf. 6.64). Verbindlichkeit: Leitlinie (Empf. 6.64);
+  eine Pflicht zur Dokumentation nennt sie nicht.'
+constraints_de: Es geht nur um die molekulare Untersuchung. Konnte eine Probe den Lungenherd nicht klären,
+  steht das in lungLesionPathologyFinding. Der Anteil der Tumorzellen als Zahl steht in tumorCellContent,
+  die neue Entnahme in tissueSamplingProcedure, die Untersuchung der Liquid Biopsy in molecularPathologyTesting.
+  Die erneute Testung unter zielgerichteter Therapie steht in molecularRetestingCtdna.
+care_process:
+  trigger: Eine molekulare Untersuchung ist nötig, und die Pathologie prüft das vorhandene Material.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Probe ein Eintrag.
+  responsible_roles:
+  - pathologist
+  - molecular-pathologist
+  role_notes: Wer über die Eignung entscheidet, sagen die gelesenen Quellen nicht ausdrücklich.
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Gateway_0ojv9ah
+    label: weitere Diagnostik notwendig?
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Empf. 6.64: Reicht das Gewebe nicht und ist eine neue Biopsie zu riskant, soll
+      bei gesicherter Diagnose eine Liquid Biopsy folgen (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 177
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Hintergrund: Fehlt genug Tumormaterial, sollte DNA aus Plasma auf alle Gene
+      untersucht werden, für die es eine zugelassene zielgerichtete Ersttherapie gibt'
+    accessed: '2026-12-26'
+    locator: S. 178
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.2, Empf. 6.20: Eine zytologische Diagnose kann genügen, wenn die nötige molekulare
+      Untersuchung damit vollständig möglich ist (starker Konsens, geprüft 2026)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 130 und 131
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Abb. 10: Ist Tumorgewebe bei der Suche nach Resistenzen nach Menge oder Beschaffenheit
+      ungeeignet, kommen eine Liquid Biopsy oder eine neue Entnahme in Betracht'
+    accessed: '2026-12-26'
+    locator: S. 179
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.3.3.2: Bei zu wenig Material oder zu hohem Risiko der Punktion wird eine Liquid Biopsy
+      empfohlen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 20
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Gewebeprobe
+  - Materialeignung
+  - Liquid Biopsy
+  - Rebiopsie
+  - Molekularpathologie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat specimenAdequacyForBiomarkerTesting),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Gilt nur für die molekulare Untersuchung, Kardinalität 0..* statt 0..1, allgemeiner Code
+        für „nicht ausreichend“ und Grund als eigene Angabe, internationale Fundstellen durch deutsche
+        ersetzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 5 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Soll die Eignung ein eigenes Element bleiben oder eine Teilangabe von pathologySpecimen werden?
+    Ein Registerfeld oder eine Kennzahl gibt es dafür nicht.
+- id: I2
+  type: clinical
+  status: open
+  text: Keine der gelesenen Quellen nennt eine Mindestmenge oder sagt, wer über die Eignung entscheidet.
+    Wonach soll sie beurteilt werden, und von wem?
+- id: I3
+  type: clinical
+  status: open
+  text: Was wird eingetragen, wenn das Material nur für einen Teil der Zielstrukturen reicht? Empf. 6.20
+    verlangt eine vollständige Untersuchung, nennt für diesen Fall aber keinen Wert.
+- id: I4
+  type: source
+  status: open
+  text: Den Grund (Menge oder Beschaffenheit) nennt nur Abb. 10 der Leitlinie, und zwar für die Suche
+    nach Resistenzen. Soll er auch bei der ersten Untersuchung eingetragen werden?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.pathologySpecimen.v0.1

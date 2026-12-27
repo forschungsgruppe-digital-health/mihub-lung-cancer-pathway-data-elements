@@ -1,0 +1,271 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.tumorBoardTherapyRecommendation.v0.1
+uuid: 12f84225-8ee1-4d9c-a2e7-be10ccc47ae5
+schema_version: '2.1'
+name: tumorBoardTherapyRecommendation
+label_de: Therapieempfehlung der Tumorkonferenz (kodiert)
+definition_de: Art der Behandlung, die die Tumorkonferenz empfiehlt, nach der festen Liste des onkologischen
+  Basisdatensatzes. Empfiehlt die Konferenz mehrere Behandlungen, ist jede ein eigener Eintrag.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-therapieempfehlung-typ
+  notes: 'Verbindlich sind die 16 Schlüssel des onkologischen Basisdatensatzes (oBDS 3.1.0); die uri nennt
+    dieselbe Liste der Medizininformatik-Initiative (MII). CH = Chemotherapie; HO = Hormontherapie; IM
+    = Immun- oder Antikörpertherapie; ZS = zielgerichtete Substanzen; SZ = Stammzelltransplantation (auch
+    Knochenmarktransplantation); CI = Chemotherapie und Immun- oder Antikörpertherapie; CZ = Chemotherapie
+    und zielgerichtete Substanzen; CIZ = Chemotherapie, Immun- oder Antikörpertherapie und zielgerichtete
+    Substanzen; IZ = Immun- oder Antikörpertherapie und zielgerichtete Substanzen; WW = Watchful Waiting;
+    AS = Active Surveillance; WS = Wait and see; OP = Operation; ST = Strahlentherapie; SO = Sonstiges;
+    KW = keine weitere tumorspezifische Therapie empfohlen. Übersetzung nach SNOMED CT: CH 367336001,
+    HO 169413002, IM 76334006, ZS 1255831008 (nächste Entsprechung), SZ 1269349006, CI 897713009, WW 373818007,
+    AS 424313000, WS 310341009, OP 387713003, ST 1287742003, SO 74964007. Für CZ, CIZ, IZ und KW fand
+    sich kein genauer Begriff. Die Übersetzungstabelle der MII (Onkologie 2026.0.3) setzt IM mit 897713009
+    gleich; dieser Begriff meint aber Chemotherapie und Immuntherapie zusammen und steht deshalb hier
+    nur bei CI. Der Abstimmungsentwurf 2027.0.0-ballot.1 nennt für IM schon 76334006. CZ setzt die Tabelle
+    in beiden Fassungen mit 1255831008 gleich, also mit demselben Begriff wie ZS; die zusätzliche Chemotherapie
+    ist daran nicht zu erkennen, deshalb bleibt CZ hier ohne Übersetzung. Komponente: Entscheidung ohne
+    Einigkeit (Vermerk).'
+  codings:
+  - system: snomed-ct
+    code: '367336001'
+    display: Chemotherapy
+    role: value
+  - system: snomed-ct
+    code: '169413002'
+    display: Hormone therapy
+    role: value
+  - system: snomed-ct
+    code: '76334006'
+    display: Immunological therapy
+    role: value
+  - system: snomed-ct
+    code: '1255831008'
+    display: Targeted chemotherapy for cancer
+    role: value
+  - system: snomed-ct
+    code: '1269349006'
+    display: Stem cell transplant
+    role: value
+  - system: snomed-ct
+    code: '897713009'
+    display: Antineoplastic chemoimmunotherapy
+    role: value
+  - system: snomed-ct
+    code: '373818007'
+    display: No anti-cancer treatment - watchful waiting
+    role: value
+  - system: snomed-ct
+    code: '424313000'
+    display: Active surveillance
+    role: value
+  - system: snomed-ct
+    code: '310341009'
+    display: Follow-up (wait and see)
+    role: value
+  - system: snomed-ct
+    code: '387713003'
+    display: Surgical procedure
+    role: value
+  - system: snomed-ct
+    code: '1287742003'
+    display: Radiotherapy
+    role: value
+  - system: snomed-ct
+    code: '74964007'
+    display: Other
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tumorkonferenz
+  path: Meldung/Tumorkonferenz/Therapieempfehlung/Menge_Typ_Therapieempfehlung/Typ_Therapieempfehlung
+  notes: Feld 19.1, ein oder mehrere Schlüssel. Der Block Therapieempfehlung ist freiwillig (0..1); wird
+    er gemeldet, ist auch die Angabe zur Abweichung Pflicht (Feld 19.2, siehe tumorBoardRecommendationDeviation).
+    Für fehlende Einigkeit und für die Reihenfolge der Behandlungen gibt es kein Feld.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.activity:obds.detail.code; Einzelheiten über CarePlan.activity:extended.reference
+  notes: MII KDS Onkologie 2026.0.3. Je empfohlener Behandlung eine activity mit fester Werteliste, dem
+    oBDS-Feld 19.1 zugeordnet. Für genauere Angaben gibt es eigene Profile zu Operation, Medikament und
+    Kombinationstherapie. Fehlende Einigkeit als Text in CarePlan.note.
+instruction_de: 'Nach jeder Vorstellung jede empfohlene Behandlung mit ihrem Schlüssel eintragen und mit
+  der Vorstellung verknüpfen. Für Kombinationen von Medikamenten gibt es eigene Schlüssel. Empfiehlt die
+  Konferenz keine weitere Tumortherapie, gilt KW. Waren sich die Beteiligten nicht einig, das vermerken.
+  Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches
+  Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Feld
+  19.1); Zertifizierung (Deutsche Krebsgesellschaft, DKG, nur zertifizierte Zentren): Die Empfehlung gehört
+  in den schriftlichen Behandlungsplan in der Akte, Entscheidungen ohne Einigkeit sind zu dokumentieren
+  (Erhebungsbogen Lunge 1.2.3.f); Leitlinie (S3-Leitlinie Lungenkarzinom, Empf. 8.79, sollte: im Stadium
+  IV die empfohlene Therapie dokumentieren). In der ambulanten spezialfachärztlichen Versorgung (ASV)
+  verlangt die Richtlinie des Gemeinsamen Bundesausschusses, die Ergebnisse der Tumorkonferenz zu dokumentieren.'
+constraints_de: Teilangabe zum Tumorboardbeschluss; dessen Wortlaut steht in tumorBoardDecision, das Behandlungsziel
+  in treatmentIntent. Das Gespräch mit der Patient:in über die Empfehlung steht in tumorBoardRecommendationDisclosure.
+  Was tatsächlich gemacht wurde, steht bei Operation, Bestrahlung und Systemtherapie, zum Beispiel in
+  lungResectionProcedure, radiotherapyCourse und systemicTherapyRegimenTreatment. Rät die Konferenz von
+  einer Resektion ab, steht das in tumorBoardRecommendationAgainstResection, denn dafür gibt es keinen
+  Schlüssel. Empfehlungen des molekularen Tumorboards stehen in molecularTumorBoardRecommendation.
+care_process:
+  trigger: Die Tumorkonferenz empfiehlt eine Behandlung.
+  frequency:
+    patterns:
+    - per-event
+    notes: Nach jeder Vorstellung; je empfohlener Behandlung ein Eintrag.
+  responsible_roles:
+  - tumor-board
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_07ykmjo
+    label: Behandlung planen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 19.1 Therapieempfehlung Typ: Art der Behandlung, die die Tumorkonferenz empfiehlt,
+      mit 16 festen Schlüsseln'
+    accessed: '2026-12-26'
+    locator: S. 29
+  - source: obds-xsd-3.1.0
+    section: 'Tumorkonferenz_Typ, Therapieempfehlung: freiwilliger Block; wird er gemeldet, sind mindestens
+      ein Schlüssel und die Angabe zur Abweichung auf Wunsch der Patient:in Pflicht'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: '1.2.3.f: Ergebnis der Konferenz ist ein schriftlicher gemeinsamer Behandlungsplan in der
+      Akte; Entscheidungen ohne Einigkeit werden dokumentiert'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.1, Empf. 8.79: Im Stadium IV sollte die Tumorkonferenz zeitnah entscheiden und
+      die empfohlene Therapie dokumentiert werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 288
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.1, Empf. 8.12: Soll ohne Gewebesicherung stereotaktisch bestrahlt werden, weil
+      eine Biopsie zu riskant ist, soll auch das Thorax-Onkologische Tumorboard das empfehlen (starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 210
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.28: Bei NSCLC im Stadium IIIA/IIIB mit unsicherer Resektabilität sollte
+      die multimodale Therapie erst nach erweiterter Diagnostik und Beratung im Tumorboard empfohlen werden
+      (starker Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 233
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Empf. 8.41: Nach der Resektion eines NSCLC im Stadium II/III soll das Tumorboard
+      R-Status und Rückfallrisiko prüfen und ein multimodales Konzept empfehlen (starker Konsens, modifiziert
+      2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 251
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1, Abb. 4: In den klinischen Stadien II und III soll ein interdisziplinäres Tumorboard
+      mit allen beteiligten Fächern die Therapie für die einzelne Patient:in festlegen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 22
+  - source: gba-asv-rl
+    section: 'Anlage 1.1, Tumorgruppe 5, Nr. 3.2 Buchst. d: Die Ergebnisse der interdisziplinären Tumorkonferenz
+      sind zu dokumentieren'
+    accessed: '2026-12-26'
+    locator: S. 58
+  - source: saechskrg
+    section: '§ 2 Abs. 5 und § 7 Abs. 1: Die Angaben des onkologischen Basisdatensatzes zu Diagnose, Therapie
+      und Verlauf sind innerhalb von vier Wochen an das Krebsregister zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Tumorkonferenz
+  - Therapieempfehlung
+  - Behandlungsplan
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat tumorBoardTherapyRecommendation),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Datentyp auf code mit den 16 Schlüsseln des oBDS umgestellt, Empfehlung gegen eine Resektion
+        in ein eigenes Element ausgelagert, Vermerk fehlender Einigkeit und Fundstellen aus oBDS und DKG-Erhebungsbogen
+        ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 10 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Das Register kennt nur eine Liste ohne Reihenfolge. Soll der Katalog festhalten, was zuerst kommt,
+    zum Beispiel Systemtherapie vor der Operation?
+- id: I2
+  type: mapping
+  status: open
+  text: Für die gleichzeitige Radiochemotherapie gibt es keinen eigenen Schlüssel, nur CH und ST. Soll
+    die Kombination gekennzeichnet werden?
+- id: I3
+  type: clinical
+  status: open
+  text: Das Register unterscheidet Watchful Waiting, Active Surveillance und Wait and see, erklärt den
+    Unterschied aber nicht. Welcher Schlüssel gilt beim Lungenkarzinom für die reine Beobachtung?
+- id: I4
+  type: source
+  status: open
+  text: Im XML-Schema 3.1.0 ist der Block Therapieempfehlung freiwillig. Verlangen die Krebsregister ihn
+    trotzdem zu jeder gemeldeten Tumorkonferenz?
+- id: I5
+  type: terminology
+  status: open
+  text: Die Übersetzungstabelle der MII (Onkologie 2026.0.3) ordnet IM einem SNOMED-Begriff zu, der Chemotherapie
+    und Immuntherapie zusammen meint (897713009). Im Abstimmungsentwurf 2027 ist das berichtigt, CZ hat
+    dort aber weiter denselben Begriff wie ZS (1255831008). Soll das an die MII gemeldet werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.tumorBoardPresentation.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.tumorBoardRecommendationAgainstResection.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1

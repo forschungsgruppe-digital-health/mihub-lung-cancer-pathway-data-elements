@@ -1,0 +1,207 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.pathologySpecimen.v0.1
+uuid: 4f963d35-7bae-44f2-8c78-0688a395bc01
+schema_version: '2.1'
+name: pathologySpecimen
+label_de: Untersuchungsmaterial der Pathologie (Biopsie, Zytologie)
+definition_de: Material, das die Pathologie zur Sicherung der Diagnose untersucht, zum Beispiel eine Biopsie
+  oder ein zytologisches Präparat. Zu Biopsien gehören Anzahl, Größe und Lokalisation der Gewebeproben.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Die beiden Werte nennt die S3-Leitlinie (Empf. 6.50); eine vollständige Liste gibt sie nicht
+    vor. Genauer für die Lunge: 122610009 „Specimen from lung obtained by biopsy“ und 110910004 „Lung
+    cytologic material“. Für einen Zellblock aus zytologischem Material wurde kein Materialcode gefunden
+    (Suche 2026-12-26 in SNOMED CT, LOINC und NCI Thesaurus); 44977009 „Cytopathology procedure, cell
+    block preparation“ nennt nur die Herstellung. Teilangaben: Zahl der Gewebeproben, Größe in mm (371475003
+    „Specimen size“) und Ort. Nur im Modellvorhaben Genomsequenzierung kommen dazu: Datum der Probe, Probentyp
+    (DNA aus dem Tumor oder aus der Keimbahn), Ursprungsmaterial (zum Beispiel Blut oder Gewebe) und Konservierung
+    (frisch, frisch gefroren oder in Paraffin).'
+  codings:
+  - system: snomed-ct
+    code: '371439000'
+    display: Specimen type
+    role: concept
+  - system: snomed-ct
+    code: '258415003'
+    display: Biopsy specimen
+    role: value
+  - system: snomed-ct
+    code: '48469005'
+    display: Cytologic material
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-specimen
+  resource: Specimen
+  path: Specimen.type.coding:sct; Specimen.collection.bodySite; Specimen.collection.collected[x]; Specimen.processing.procedure
+  notes: MII KDS Pathologie 2026.0.2. Pflicht sind unter anderem Kennung, Zeitpunkt und Methode der Entnahme
+    und ein SNOMED-CT-Code für die Art der Probe. Vorgesehen sind dafür die Unterbegriffe von 123038009
+    (Specimen); die beiden Werte gehören dazu. Ein Zellblock lässt sich als Verarbeitungsschritt angeben
+    (44977009); dazu verlangt das Profil die Temperatur. Der onkologische Basisdatensatz (oBDS 3.1.0)
+    hat kein Feld für Art, Anzahl und Größe des Materials.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.valueQuantity; Observation.component.valueQuantity; Observation.specimen
+  notes: MII KDS Pathologie 2026.0.2. Für Zahl und Größe der Gewebeproben, verknüpft mit der Probe. Pflicht
+    sind ein Code (bevorzugt LOINC), die Kategorie laboratory und der Abschnitt des Berichts, hier die
+    Makroskopie (LOINC 22634-0 „Pathology report gross observation Narrative“).
+instruction_de: 'Je Einsendung einen Eintrag anlegen und mit der Entnahme verknüpfen (tissueSamplingProcedure);
+  Proben von verschiedenen Orten getrennt eintragen. Bei Biopsien gehören die Zahl der Gewebeproben, ihre
+  Größe in Millimetern und der Ort dazu, den die einsendende Stelle nennt. Bei zytologischem Material
+  angeben, ob ein Zellblock hergestellt wurde. Die S3-Leitlinie fordert ihn in zwei Fällen: für PD-L1
+  im Stadium IV, wenn es nur zytologische Präparate gibt (Empf. 6.62), und für Lymphknoten, die zur Beurteilung
+  der Resektabilität im Stadium II oder III mit EBUS oder EUS (Nadelprobe mit Ultraschall über Bronchien
+  oder Speiseröhre) punktiert werden (Empf. 8.29). Nur bei Teilnahme am Modellvorhaben Genomsequenzierung
+  auch das Datum der Probe (aus tissueSamplingDate), Probentyp, Ursprungsmaterial und Konservierung angeben.
+  Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Pathologie 8.11, nur
+  zertifizierte Zentren: Angaben, die die Leitlinie fordert, siehe Tab. 46); Leitlinie (Empf. 6.62 und
+  8.29, soll, zum Zellblock); Gesetz nur im Modellvorhaben Genomsequenzierung (Genomdatenverordnung, §
+  2 Abs. 1 Nr. 2 Buchst. c).'
+constraints_de: Material aus einer Resektion steht in resectionSpecimen. Verfahren und Ort der Entnahme
+  führt tissueSamplingProcedure, den Tag tissueSamplingDate; hier steht der Ort nur so, wie ihn der Bericht
+  nennt. Ob das Material für die molekulare Untersuchung reicht, steht in specimenAdequacyForBiomarkerTesting,
+  der Anteil der Tumorzellen in tumorCellContent.
+care_process:
+  trigger: Das Material geht in der Pathologie ein.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Einsendung ein Eintrag, bei verschiedenen Entnahmeorten je Ort.
+  responsible_roles:
+  - pathologist
+  role_notes: Den Entnahmeort gibt die einsendende Stelle an (S3-Leitlinie, Tab. 46).
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_091fe3d
+    label: Gewebeentnahme durchführen, Lane Pneumologie
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_11lo34m
+    label: Gewebeentnahme durchführen, Lane Radiologie
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.1, Tab. 46 (Stand 03/2025), Makroskopie: Die Vorlage für den Bericht zur Biopsie
+      fragt nach Anzahl, Größe in mm und Lokalisation der Gewebeproben'
+    accessed: '2026-12-26'
+    locator: S. 514
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.11: Berichte der Pathologie müssen strukturiert sein und die Angaben enthalten, die
+      die Leitlinie für Makroskopie und Mikroskopie fordert; fehlende Angaben sind zu begründen'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.4, Empf. 6.50: Material für die Typisierung sind Resektate, kleine Biopsien und
+      zytologische Präparate; für alle soll die gültige WHO-Klassifikation gelten (starker Konsens, geprüft
+      2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 165
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.2, Empf. 6.20: Eine zytologische Diagnose des nicht-kleinzelligen Karzinoms kann
+      für die Behandlung genügen, wenn die nötige molekulare Untersuchung vollständig möglich ist (starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 130 und 131
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Empf. 6.62: Gibt es im Stadium IV nur zytologische Präparate, soll daraus für
+      die Untersuchung auf PD-L1 ein Zellblock hergestellt werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 176
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.29: Vor der Entscheidung über die Resektabilität im Stadium II/III sollen
+      Lymphknoten per EBUS oder EUS punktiert und am Zellblock zytologisch untersucht sein; alternativ
+      chirurgisches Staging (starker Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 234
+  - source: gendv
+    section: '§ 2 Abs. 1 Nr. 2 Buchst. c mit Anlage, Abschnitt II Nr. 2 Buchst. d und e: Im Modellvorhaben
+      Genomsequenzierung werden Datum, Typ, Ursprungsmaterial und Konservierung der Probe übermittelt'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Biopsie
+  - Zytologie
+  - Zellblock
+  - Gewebeprobe
+  - Makroskopie
+  - Pathologie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pathologySpecimen), 2026-12-26 an
+      den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Allgemeine Materialarten statt eigener Codes je Organ; Zellblock, Angaben des Modellvorhabens
+        Genomsequenzierung und Fundstellen aus DKG-Bogen, Leitlinie und Verordnung ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Keine der gelesenen Quellen gibt eine feste Liste der Materialarten vor, und die Vorlage der S3-Leitlinie
+    (Tab. 46) beschreibt nur Biopsien. Welche Arten soll der Katalog vorgeben, und welche Teilangaben
+    gelten für zytologisches Material?
+- id: I2
+  type: terminology
+  status: open
+  text: Für einen Zellblock gibt es keinen eigenen Materialcode. Reicht der Code für die Herstellung (44977009),
+    oder soll ein Code beantragt werden?
+- id: I3
+  type: scope
+  status: open
+  text: Probentyp, Ursprungsmaterial und Konservierung verlangt nur die Genomdatenverordnung für das Modellvorhaben.
+    Sollen sie auch in der Regelversorgung eingetragen werden?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.structuredPathologyReport.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.tumorCellContent.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.specimenAdequacyForBiomarkerTesting.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.tissueSamplingProcedure.v0.1

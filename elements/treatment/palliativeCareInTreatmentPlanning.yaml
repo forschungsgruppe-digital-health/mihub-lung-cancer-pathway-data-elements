@@ -1,0 +1,183 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.palliativeCareInTreatmentPlanning.v0.1
+uuid: 2d95c04c-404d-44aa-960d-155ac3dc98bd
+schema_version: '2.1'
+name: palliativeCareInTreatmentPlanning
+label_de: Palliativversorgung in der Behandlungsplanung berücksichtigt
+definition_de: Angabe, ob bei der Planung der Behandlung neben der Tumortherapie auch die Palliativversorgung
+  für diese Patient:in bedacht wurde. Dazu gehört, in welcher Form die Palliativmedizin beteiligt war.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: boolean
+cardinality: 0..*
+value_set:
+  standard_binding_status: no-standard-found
+  notes: 'Ja oder nein, ohne Code. SNOMED CT und LOINC haben keinen Begriff dafür, dass die Palliativversorgung
+    bei der Planung bedacht wurde (Suche am MII TermServ, an tx.fhir.de und an tx.fhir.org, Stand 2026-12-26).
+    103735009 Palliative care meint die Versorgung selbst, 773981004 Palliative care plan ein Dokument.
+    Teilangabe Form der Beteiligung, als Text: Tumorkonferenz, Konsil (dafür gibt es 713281006 Consultation
+    for palliative care) oder gemeinsame Visite oder Sprechstunde.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.supportingInfo; CarePlan.activity:extended.reference
+  notes: MII KDS Onkologie 2026.0.3. Ein Feld für diese Angabe gibt es nicht; supportingInfo kann auf
+    die Observation verweisen, activity:extended.reference auf ein empfohlenes Konsil (ServiceRequest).
+    Die Therapieempfehlung des onkologischen Basisdatensatzes (oBDS 3.1.0) hat keinen Schlüssel für Palliativversorgung.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueBoolean; Observation.effectiveDateTime; Observation.component
+  notes: effectiveDateTime ist der Tag der Planung, component nimmt die Form der Beteiligung auf. Observation.code
+    ist Pflicht, ein Standardcode fehlt.
+instruction_de: 'Bei jeder Behandlungsplanung einer nicht heilbar erkrankten Patient:in mit ja oder nein
+  eintragen. Ja heißt: Es wurde geprüft, ob und welche Palliativversorgung neben der Tumortherapie in
+  Frage kommt. War die Palliativmedizin beteiligt, auch die Form angeben: in der Tumorkonferenz, durch
+  ein Konsil oder in einer gemeinsamen Visite oder Sprechstunde. Verbindlichkeit: Leitlinie (S3-Leitlinie
+  Palliativmedizin, Empf. 5.32, soll, Expertenkonsens; S3-Leitlinie Lungenkarzinom, Empf. 8.7, sollte,
+  Expertenkonsens). Eine Dokumentation verlangt keine Quelle ausdrücklich.'
+constraints_de: Das Angebot an die Patient:in steht in palliativeCareOfferDate, die angeforderte oder
+  begonnene Mitbetreuung in earlyPalliativeReferral. Die Empfehlung der Tumorkonferenz steht in tumorBoardDecision
+  und kodiert in tumorBoardTherapyRecommendation, die beteiligten Fachgebiete stehen in tumorBoardPresentation.
+  Nein heißt nur, dass die Palliativversorgung nicht geprüft wurde, nicht dass sie unnötig ist oder abgelehnt
+  wurde.
+care_process:
+  trigger: Die Behandlung einer nicht heilbar erkrankten Patient:in wird geplant, zum Beispiel in der
+    Tumorkonferenz.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Behandlungsplanung ein Eintrag.
+  responsible_roles:
+  - tumor-board
+  - primary-treating
+  - palliative-team
+  role_notes: Das Zentrum muss zu Tumorkonferenzen und Konsilen eine Ärzt:in mit Zusatzweiterbildung Palliativmedizin
+    hinzuziehen können (Erhebungsbogen der Deutschen Krebsgesellschaft, DKG, 9.1).
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_07ykmjo
+    label: Behandlung planen
+evidence:
+  guideline_references:
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 5.5, Empf. 5.32: Tumortherapie und Palliativversorgung sollen bei der Behandlungsplanung
+      planmäßig und für jede Patient:in einzeln bedacht werden (starker Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 97
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 5.5, Hintergrund zu Empf. 5.32: Dazu dienen Palliativmediziner:innen im Tumorboard
+      oder gemeinsame Visiten und Sprechstunden'
+    accessed: '2026-12-26'
+    locator: S. 97
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.2, Empf. 8.7: Bei nicht heilbarer Erkrankung sollte Palliativversorgung in Entscheidungen
+      einfließen, zum Beispiel über Tumorkonferenz oder Konsildienst (Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 204
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.2, Hintergrund: Die regelmäßige Mitwirkung palliativmedizinischer Fachleute an Tumorkonferenzen
+      gehört zur frühen Einbindung und kann ein Konsil auslösen'
+    accessed: '2026-12-26'
+    locator: S. 205
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.2.3.b: Die Palliativmedizin sollte in der Regel in der Tumorkonferenz vertreten sein'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 9.1: Das Zentrum muss zu Tumorkonferenzen und Konsilen eine Ärzt:in mit Zusatzweiterbildung
+      Palliativmedizin hinzuziehen können'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Palliativversorgung
+  - Behandlungsplanung
+  - Tumorkonferenz
+  - Tumorboard
+  - Konsil
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat palliativeCareInTreatmentPlanning),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Auf nicht heilbar Erkrankte bezogen, Form der Beteiligung als Teilangabe ergänzt, Code 103735009
+        entfernt (er meint die Versorgung, nicht ihre Berücksichtigung), Empf. 8.7 und DKG-Anforderungen
+        ergänzt, als Teil von tumorBoardDecision verknüpft
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 6 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Die Quellen verlangen, die Palliativversorgung bei der Planung zu bedenken, aber keine verlangt
+    den Eintrag. Soll der Katalog das Element führen?
+- id: I2
+  type: scope
+  status: open
+  text: Für wen gilt die Angabe? Empf. 5.32 nennt im Wortlaut keine Einschränkung, steht aber in einer
+    Leitlinie für nicht heilbar Erkrankte. Empf. 8.7 der S3-Leitlinie Lungenkarzinom nennt nur nicht heilbar
+    Erkrankte. Die S3-Leitlinie Palliativmedizin sieht bei starken Beschwerden zeitweise Palliativversorgung
+    auch vor, wenn die Erkrankung heilbar ist (S. 98). Eine frühere Entscheidung im Projekt sah alle Stadien
+    vor.
+- id: I3
+  type: clinical
+  status: open
+  text: Ist ein Ja oder Nein bei jeder Planung leistbar und aussagekräftig, oder genügt die Form der Beteiligung?
+- id: I4
+  type: modelling
+  status: open
+  text: Soll die Angabe ein eigenes Element bleiben oder als Teilangabe zum Beschluss der Tumorkonferenz
+    gehören?
+- id: I5
+  type: modelling
+  status: open
+  text: Nimmt die Palliativmedizin an der Konferenz teil, steht das auch bei den Fachgebieten in tumorBoardPresentation.
+    Wie wird doppelte Erfassung vermieden?
+- id: I6
+  type: privacy
+  status: open
+  text: Die Angabe lässt erkennen, dass die Erkrankung als nicht heilbar gilt. Vor der produktiven Nutzung
+    braucht es ein Zugriffskonzept.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.incurableDiseaseStatus.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1

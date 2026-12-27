@@ -1,0 +1,277 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.pathologicalTnmClassification.v0.1
+uuid: 43503f23-266b-4be1-926b-7ff4e4a9c952
+schema_version: '2.1'
+name: pathologicalTnmClassification
+label_de: Pathologische TNM-Klassifikation (pTNM) mit Zusätzen und Auflage
+definition_de: Pathologische Einteilung der Tumorausbreitung nach Primärtumor (pT), regionären Lymphknoten
+  (pN) und Fernmetastasen (pM), in der Regel nach der Resektion. Dazu gehören die Zusätze y, r, a und
+  m, die Auflage der TNM-Klassifikation und das Datum. Die Stadiengruppe steht in tnmStage.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Die Codes bezeichnen die Kategorien pT, pN und pM, die Auflage und die Zusätze y, r, a und m.
+    Die Werte stehen nicht hier, sondern in den Wertelisten der Medizininformatik-Initiative (MII KDS
+    Onkologie 2026.0.3, System https://www.uicc.org/resources/tnm): mii-vs-onko-tnm-t-kategorie-werte,
+    mii-vs-onko-tnm-n-kategorie-werte, mii-vs-onko-tnm-m-kategorie-werte, mii-vs-onko-tnm-cp-praefix (Präfix)
+    und mii-vs-onko-tnm-m-symbol (m oder Anzahl). Die Auflage kommt aus mii-vs-onko-tnm-version. Feste
+    Werte der Zusätze: y = SNOMED CT 421755005, r = 421188008, a = 421426001. Kategorien beim Lungenkarzinom
+    (S3-Leitlinie, Tab. 21, 22 und 25): TX, T0, Tis, T1mi, T1a, T1b, T1c, T2a, T2b, T3, T4; NX, N0, N1,
+    N2a, N2b, N3; M1a, M1b, M1c1, M1c2; pM0 gibt es nur nach einer Autopsie. Das minimal invasive Adenokarzinom
+    heißt hier T1mi wie in der MII-Werteliste; Tab. 26 (S. 161) und Onkopedia schreiben T1a(mi). In den
+    MII-Wertelisten 2026.0.3 fehlen M1c1 und M1c2 (sie stehen erst im Abstimmungsentwurf 2027.0.0-ballot.1)
+    und N2 mit dem Zusatz (mi). SNOMED CT hat dafür 1395951000 „pM1c1 (UICC)“, 1395952007 „pM1c2 (UICC)“
+    und 1352611001 „pN2mi (UICC)“.'
+  codings:
+  - system: snomed-ct
+    code: '384625004'
+    display: pT category
+    role: concept
+  - system: snomed-ct
+    code: '371494008'
+    display: pN category
+    role: concept
+  - system: snomed-ct
+    code: '371497001'
+    display: pM category
+    role: concept
+  - system: loinc
+    code: 21899-0
+    display: Primary tumor.pathology Cancer
+    role: concept
+  - system: loinc
+    code: 21900-6
+    display: Regional lymph nodes.pathology [Class] Cancer
+    role: concept
+  - system: loinc
+    code: 21901-4
+    display: Distant metastases.pathology [Class] Cancer
+    role: concept
+  - system: loinc
+    code: 21917-0
+    display: Version used [Identifier] TNM classification
+    role: concept
+  - system: loinc
+    code: 101658-3
+    display: Cancer staging after multimodality therapy
+    role: concept
+  - system: loinc
+    code: 101659-1
+    display: Cancer staging after tumor recurrence
+    role: concept
+  - system: loinc
+    code: 101660-9
+    display: Cancer staging during autopsy
+    role: concept
+  - system: loinc
+    code: 42030-7
+    display: Multiple tumors reported as single primary Cancer
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP oder Pathologie
+  path: 'OP: TNM; Pathologie: pTNM; jeweils Datum, Version, y_Symbol, r_Symbol, a_Symbol, c_p_u_Praefix_T,
+    T, m_Symbol, c_p_u_Praefix_N, N, c_p_u_Praefix_M, M'
+  notes: 'oBDS 3.1.0; Felder 8.1 bis 8.12 der Feldbeschreibung von 2021. Das Schema nennt pTNM das postoperative
+    TNM; nicht jede Kategorie darin muss pathologisch sein. Auch die Meldung Diagnose hat das Feld pTNM,
+    die Meldung Verlauf ein Feld TNM. Version: 6 bis 9. Fehlt das Präfix, gilt c. UICC_Stadium (8.17)
+    gehört zu tnmStage; L, V, LV und Pn gehören zu lymphovascularPerineuralInvasion.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tnm-t-kategorie
+  resource: Observation
+  path: Observation.code, Observation.code.extension:cpPraefix, Observation.valueCodeableConcept, Observation.method,
+    Observation.effectiveDateTime
+  notes: MII KDS Onkologie 2026.0.3. Je Kategorie eine Observation; für N und M gelten mii-pr-onko-tnm-n-kategorie
+    und mii-pr-onko-tnm-m-kategorie. Wert und Auflage kommen verbindlich aus den MII-Wertelisten. Die
+    N-Kategorie verweist über Observation.hasMember auf die Zahl der untersuchten und der befallenen Lymphknoten
+    (examinedLymphNodeCount, involvedLymphNodeCount). N und M haben eine eigene Erweiterung für isolierte
+    Tumorzellen (itcSuffix).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tnm-klassifikation
+  resource: Observation
+  path: Observation.hasMember, Observation.method, Observation.effectiveDateTime, Observation.focus
+  notes: MII KDS Onkologie 2026.0.3. Klammer um Kategorien und Zusätze mit Auflage, Datum und Bezug zum
+    Primärtumor. Observation.code und Observation.valueCodeableConcept tragen die Stadiengruppe und gehören
+    zu tnmStage.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tnm-y-symbol
+  resource: Observation
+  path: Observation.code, Observation.valueCodeableConcept
+  notes: 'MII KDS Onkologie 2026.0.3. Code fest: LOINC 101658-3 „Cancer staging after multimodality therapy“;
+    Wert fest: SNOMED CT 421755005. Für r, a und m gelten mii-pr-onko-tnm-r-symbol, mii-pr-onko-tnm-a-symbol
+    und mii-pr-onko-tnm-m-symbol.'
+instruction_de: 'Nach der Untersuchung des Resektats eintragen, mit Auflage (zurzeit die 9.) und taggenauem
+  Datum. Zu jeder Kategorie gehört das Präfix p (pathologisch) oder c (klinisch); ohne Angabe gilt c.
+  Das Präfix p setzt genug Material voraus: für T die Resektion oder ausreichende Biopsien, für N genügend
+  entfernte Lymphknoten, für M einen Nachweis unter dem Mikroskop (S. 150). Sind alle entfernten Lymphknoten
+  frei, gilt pN0 auch dann, wenn es weniger waren als empfohlen (S. 154). pM1 ist auch nach einer Biopsie
+  der Metastase erlaubt. pM0 gibt es nur nach einer Autopsie, pMX gar nicht (S. 151). Weist klinisch nichts
+  auf Fernmetastasen hin, steht neben pT und pN deshalb cM0; klinische und pathologische Kategorien lassen
+  sich verbinden, wenn Angaben fehlen (S. 150). X heißt „nicht beurteilbar“ und soll nicht für „unbekannt“
+  stehen. Im Zweifel gilt die niedrigere Kategorie. Zusätze: y nach einer Vorbehandlung, r bei einem Rezidiv,
+  m bei mehreren Tumoren in einer Region, a nur bei Tumoren, die erst eine Autopsie entdeckt. Ist keine
+  Lymphknotenmetastase größer als 0,2 cm, kann (mi) dazukommen. Eine festgelegte Einteilung bleibt stehen;
+  ein Rezidiv bekommt einen neuen Eintrag. Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach
+  § 2 Abs. 5 Nr. 4 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen;
+  onkologischer Basisdatensatz, oBDS, Felder 8.1 bis 8.12); Zertifizierung (Deutsche Krebsgesellschaft,
+  DKG, Erhebungsbogen Pathologie 8.11, nur zertifizierte Zentren); Leitlinie (Empf. 6.45 und 6.52, soll).'
+constraints_de: Die Einteilung vor der Behandlung steht in clinicalTnmClassification, die Stadiengruppe
+  nur in tnmStage. Eine Lymphknotenprobe ohne Untersuchung des Primärtumors, zum Beispiel aus endobronchialem
+  Ultraschall (EBUS) oder Mediastinoskopie, gehört zur klinischen Einteilung (S. 150). Einwachsen in Lymphgefäße,
+  Venen und Nervenscheiden steht in lymphovascularPerineuralInvasion, der Tumorrest nach der Operation
+  in residualTumorClassification, die Zahl der Lymphknoten in examinedLymphNodeCount und involvedLymphNodeCount.
+  Hier stehen nur die Kategorien; Größe, Ausdehnung und weitere Herde stehen in pathologicalTumorSize,
+  tumorExtentAndPleuralInvasion und additionalTumorFoci. In den Basisdaten der Deutschen Krebsgesellschaft
+  (DKG) zählt nach einer Vorbehandlung das klinische Stadium, nach alleiniger Operation das pathologische.
+care_process:
+  trigger: Der Pathologiebefund zum Resektat liegt vor.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Resektion ein Eintrag; nach einer Vorbehandlung mit y, bei einem Rezidiv mit r.
+  responsible_roles:
+  - pathologist
+  role_notes: Die Einteilung stützt sich auf den Befund der Pathologie, auf Erkenntnisse aus der Operation
+    und auf den Befund vor der Behandlung (S3-Leitlinie S. 150).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1, Empf. 6.45: Zur Diagnose Lungenkarzinom soll immer eine genaue TNM-Klassifikation
+      gehören (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 148
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.6, Empf. 6.52: Das Staging der Pathologie soll der jeweils gültigen Auflage der
+      TNM-Klassifikation folgen, zurzeit der 9. (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 170
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1, Hintergrund zu Empf. 6.45: pTNM dient der Entscheidung über die adjuvante Therapie;
+      p braucht genug Material; pMX entfällt, pM0 nur nach Autopsie; festgelegte Einteilungen bleiben
+      unverändert'
+    accessed: '2026-12-26'
+    locator: S. 150–151
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1, Tab. 21, 22 und 25: Kategorien T, N und M beim Lungenkarzinom, darunter N2a
+      und N2b sowie M1c1 und M1c2'
+    accessed: '2026-12-26'
+    locator: S. 152–154, 159
+  - source: obds-2021
+    section: 'Felder 8.1 bis 8.12: Taggenaues Datum, Auflage, Zusätze y, r, a und m, Präfix je Kategorie;
+      p nur, wenn auch die höchste Kategorie feststellbar gewesen wäre'
+    accessed: '2026-12-26'
+    locator: S. 13–15
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 2 Buchst. f Doppelbuchst. aa: Die Krebsregister übermitteln das Stadium nach
+      dem aktuellen TNM-Schlüssel mit den vorgesehenen Kennzeichen'
+    accessed: '2026-12-26'
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.11: Der Befundbericht muss strukturiert sein und die Angaben enthalten, die die Leitlinie
+      fordert, darunter das TNM-Stadium; fehlende Angaben sind zu begründen'
+    accessed: '2026-12-26'
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu den Basisdaten im Kennzahlenbogen (Stand 12.09.2017): Nach neoadjuvanter Therapie zählt
+      das klinische, nach alleiniger Operation das pathologische Stadium'
+    accessed: '2026-12-26'
+    locator: S. 11
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 Nr. 4 und § 7 Abs. 1: Nach Abschluss einer operativen
+      Therapie sind die medizinischen Daten des Basisdatensatzes innerhalb von vier Wochen zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - TNM
+  - pTNM
+  - ypTNM
+  - Staging
+  - Tumorausbreitung
+  - Resektat
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pathologicalTnmClassification), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Aufbau wie clinicalTnmClassification; Zusatz m ergänzt, Wertecodes der Zusätze und der Auflage
+        aus der Codeliste genommen, Regeln zu Präfix, pM0, X und (mi) sowie Fundstellen aus Register,
+        Gesetz und DKG-Unterlagen ergänzt, als Teil von tnmStage verknüpft, Zuordnung zu mCODE entfernt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: terminology
+  status: open
+  text: 'In den MII-Wertelisten 2026.0.3 fehlen M1c1, M1c2 und N2 mit dem Zusatz (mi). Wie werden sie
+    übertragen: als M1c und N2, als Text oder mit den SNOMED-Codes?'
+- id: I2
+  type: source
+  status: open
+  text: 'Welche Auflage gilt für Diagnosen aus dem Jahr 2025, und welche, wenn Diagnose und Operation
+    in verschiedenen Jahren liegen? Die S3-Leitlinie (S. 147) und Onkopedia (NSCLC S. 13, SCLC S. 12)
+    nennen die 9. Auflage ab Januar 2025; nach Empf. 6.52 zählt die jeweils gültige. Das DKG-Datenblatt
+    (Matrix, Fußnote 1) richtet sich nach dem Jahr der Diagnose: bis 2025 die 8., ab 2026 die 9. Auflage.'
+- id: I3
+  type: clinical
+  status: open
+  text: 'Was wird eingetragen, wenn bei der Resektion kein Lymphknoten entfernt wurde: pNX oder die klinische
+    N-Kategorie? Die Leitlinie führt NX in Tab. 22 (S. 154), rät aber, „x“ für unbekannt zu vermeiden
+    (S. 150). Für wenige, aber freie Lymphknoten verlangt sie pN0 (S. 154).'
+related_elements:
+- relation: hasPart
+  target: mihub.lung.treatment.lymphovascularPerineuralInvasion.v0.1
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.tnmStage.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.pathologicalTumorSize.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.tumorExtentAndPleuralInvasion.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.additionalTumorFoci.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.examinedLymphNodeCount.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.involvedLymphNodeCount.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.distantMetastasisSite.v0.1

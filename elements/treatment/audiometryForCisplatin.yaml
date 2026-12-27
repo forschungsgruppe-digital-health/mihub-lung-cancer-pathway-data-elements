@@ -1,0 +1,235 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.audiometryForCisplatin.v0.1
+uuid: c0faedd3-810a-4e35-95ab-4f61bd759eeb
+schema_version: '2.1'
+name: audiometryForCisplatin
+label_de: Hörtest bei Cisplatin-Therapie
+definition_de: Tag des Hörtests mit einzelnen Tönen (Tonaudiometrie) vor einer Chemotherapie mit Cisplatin
+  oder bei Hörbeschwerden. Dazu gehören Anlass und Befund.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: '252577008 Pure tone audiometry meint genau den Test mit einzelnen Tönen. 1-242 aus dem Operationen-
+    und Prozedurenschlüssel (OPS) umfasst jede Audiometrie; einen engeren Schlüssel gibt es dort nicht.
+    Für den Befund steht hier keine Werteliste, weil die Leitlinie keine Skala vorgibt (S. 332). Einzelne
+    Hörschwellen haben eigene LOINC-Codes je Ohr und Frequenz, zum Beispiel 89024-4 „Hearing threshold
+    Ear - left --500 Hz“. Die ganze Messung hat je nach Verfahren zwei: 89015-2 (Pure tone air conduction
+    threshold audiometry panel) (Luftleitung) und 100652-7 (Pure tone bone conduction threshold audiometry
+    panel) (Knochenleitung). Keiner davon steht in der Liste, weil die Leitlinie das Verfahren nicht nennt.'
+  codings:
+  - system: snomed-ct
+    code: '252577008'
+    display: Pure tone audiometry
+    role: concept
+  - system: ops
+    code: 1-242
+    display: Audiometrie
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct; Procedure.code.coding:ops; Procedure.category.coding:sct; Procedure.performed[x];
+    Procedure.reasonCode; Procedure.report
+  notes: MII KDS Basismodule 2027.0.0. performed[x] ist Pflicht und trägt den Tag des Tests, reasonCode
+    den Anlass (keine feste Werteliste). Wird der OPS-Code genutzt, verlangt das Profil zusätzlich eine
+    Kategorie aus SNOMED CT, hier 165197003 Diagnostic assessment. Der onkologische Basisdatensatz (oBDS
+    3.1.0) hat kein Feld für den Hörtest.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.effectiveDateTime; Observation.component; Observation.method; Observation.partOf
+  notes: 'FHIR R4 (4.0.1), ohne Profil. Für den Befund: je Ohr und Frequenz ein component mit der Hörschwelle,
+    in method die benutzte Skala. partOf verweist auf den Hörtest.'
+instruction_de: 'Den Tag des Tests vor der ersten Gabe von Cisplatin eintragen, mit dem Anlass „vor Beginn
+  der Therapie“. Kommen Hörbeschwerden dazu, einen neuen Eintrag mit dem Anlass „Beschwerden“ anlegen.
+  Der Test umfasst Töne von 500 bis 8.000 Hz. Zum Befund die Skala nennen, nach der er bewertet ist, denn
+  die Skalen unterscheiden sich deutlich. Verbindlichkeit: Qualitätsindikator 4 der S3-Leitlinie Supportive
+  Therapie, der nur den Test vor Beginn zählt; Leitlinie (Empf. 9.1 dort, soll, Grad A). Diese Leitlinie
+  gilt auch beim Lungenkarzinom (S3-Leitlinie Lungenkarzinom, S. 471). Krebsregister und Deutsche Krebsgesellschaft
+  (DKG) nennen den Hörtest nicht.'
+constraints_de: Nur bei Therapien mit Cisplatin; für andere Wirkstoffe gibt die Leitlinie keinen Hörtest
+  vor. Eine eingetretene Hörstörung steht mit Schweregrad in adverseEventCtcaeTreatment, eine schon vorher
+  bekannte in comorbidity. Ob Cisplatin überhaupt gegeben werden kann, steht in platinumEligibility, der
+  Nervenstatus vor der Therapie in neurotoxicityAssessment.
+care_process:
+  trigger: Eine Chemotherapie mit Cisplatin ist geplant, oder es treten Hörbeschwerden auf.
+  frequency:
+    patterns:
+    - once-per-line
+    - per-event
+    notes: Einmal vor der ersten Gabe von Cisplatin, dazu bei Hörbeschwerden.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - radiation-oncologist
+  role_notes: Die Therapie führen Fachärzt:innen für Hämatologie und Onkologie, Pneumologie oder Strahlentherapie
+    durch (DKG-Erhebungsbogen, Kap. 6.2.1.a). Wer den Hörtest macht, sagt die Leitlinie nicht.
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+evidence:
+  guideline_references:
+  - source: s3-supportive-2.1
+    section: 'Kap. 9.1.1.2, Empf. 9.1: Vor Beginn einer Chemotherapie mit Cisplatin und bei Hörbeschwerden
+      soll eine Tonaudiometrie von 500 bis 8.000 Hz stattfinden (starker Konsens, neu 2025)'
+    recommendation_grade: A
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 331
+  - source: s3-supportive-2.1
+    section: 'Kap. 15, Tab. 161, Qualitätsindikator 4: Anteil der Patient:innen mit cisplatinhaltiger
+      Chemotherapie, bei denen vor Beginn eine Tonaudiometrie stattfand'
+    accessed: '2026-12-26'
+    locator: S. 816
+  - source: s3-supportive-2.1
+    section: 'Kap. 9.1.1.2, Hintergrund: Fast alle Studien betreffen Patienten mit Hodenkarzinom; auch
+      nach der Therapie sind Hörtests sinnvoll, bis zu fünf Jahre lang'
+    accessed: '2026-12-26'
+    locator: S. 331
+  - source: s3-supportive-2.1
+    section: 'Kap. 9.1.1.2, Hintergrund: Mehrere Skalen bewerten den Hörschaden und weichen teils deutlich
+      voneinander ab; keine wird klar bevorzugt'
+    accessed: '2026-12-26'
+    locator: S. 332
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Empf. 8.43: Beim NSCLC im Stadium II oder III sollte die Chemotherapie nach
+      der Operation Cisplatin enthalten (starker Konsens, modifiziert 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 252
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.1, Empf. 9.12: Beim SCLC im Stadium III ist Cisplatin mit Etoposid die erste Wahl
+      zur gleichzeitigen Bestrahlung (starker Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 421
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.2.3.1.2: Cisplatin gehört beim NSCLC zur Standardtherapie; eine Schädigung des Gehörs
+      zählt zu seinen schweren Nebenwirkungen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 54
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 12: Die S3-Leitlinie Supportive Therapie gilt auch für Patient:innen mit Lungenkarzinom;
+      ein Hörtest ist hier nicht eigens genannt'
+    accessed: '2026-12-26'
+    locator: S. 471
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Hörtest
+  - Tonaudiometrie
+  - Cisplatin
+  - Hörschaden
+  - Ototoxizität
+  - Qualitätsindikator
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat audiometryBeforeCisplatin), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name audiometryBeforeCisplatin
+    - date: '2026-12-26'
+      change: Bezeichnung in Alltagssprache und auch für den Test bei Beschwerden, Fundstellen zu Cisplatin
+        beim Lungenkarzinom ergänzt, Herkunft der Belege aus Studien zum Hodenkarzinom benannt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Nach welcher Skala wird der Befund bewertet? Die Leitlinie nennt mehrere und bevorzugt keine (S.
+    332). Bei Erwachsenen sind das TUNE-System und die Common Terminology Criteria for Adverse Events
+    (CTCAE) üblich.
+- id: I2
+  type: clinical
+  status: open
+  text: Reichen die Belege für das Lungenkarzinom? Fast alle Studien zum Hörtest betreffen Patienten mit
+    Hodenkarzinom (S. 331). Die S3-Leitlinie Lungenkarzinom erklärt die S3-Leitlinie Supportive Therapie
+    zwar für gültig (S. 471), nennt aber wie Onkopedia und DKG keinen Hörtest.
+- id: I3
+  type: clinical
+  status: open
+  text: Soll der Hörtest auch vor Carboplatin stattfinden? Empf. 9.1 gilt nur für Cisplatin. Nach der
+    Leitlinie haben aber auch 5 bis 13 % der Menschen, die nur Carboplatin bekommen, Beschwerden am Gehör
+    (S. 330).
+- id: I4
+  type: source
+  status: open
+  text: Zählt der Hörtest zu den supportiven Maßnahmen, die nach dem DKG-Erhebungsbogen je Patient:in
+    zu dokumentieren sind (Kap. 6.2.5)? Unter den Beispielen steht er nicht. Das Zentrum muss die Chemotherapie
+    aber einschließlich der Supportivtherapie nach der S3-Leitlinie anbieten (Kap. 6.2.3).
+- id: I5
+  type: terminology
+  status: open
+  text: Soll über Luftleitung, Knochenleitung oder beide gemessen werden? Die Leitlinie nennt nur den
+    Frequenzbereich. Davon hängt ab, welcher LOINC-Code passt.
+- id: I6
+  type: scope
+  status: open
+  text: Wie sind Hörtests ohne Beschwerden im Verlauf und nach dem Ende der Therapie einzutragen? Empf.
+    9.1 nennt nur den Test vor Beginn und bei Beschwerden. Der Hintergrundtext hält auch spätere Tests
+    für sinnvoll, nach der Therapie bis zu fünf Jahre lang; für den Verlauf nennt er keinen Abstand (S.
+    331). In der Phase Nachsorge gibt es dafür kein Element.
+- id: I7
+  type: scope
+  status: open
+  text: Vor Cisplatin ist auch zu klären, ob der Beruf ein gutes Gehör verlangt (S. 331, Hintergrundtext).
+    Gehört das als Teilangabe hierher? occupationalHistory dient bisher nur dazu, eine berufliche Ursache
+    der Krankheit zu erkennen.
+- id: I8
+  type: mapping
+  status: open
+  text: Qualitätsindikator 4 lässt sich mit dem onkologischen Basisdatensatz nicht berechnen (S. 813).
+    Aus welchem System soll die Angabe kommen?
+- id: I9
+  type: modelling
+  status: open
+  text: Das Rollenregister kennt weder Hals-Nasen-Ohren-Heilkunde (HNO) noch Audiologie. Die Richtlinie
+    des Gemeinsamen Bundesausschusses zur ambulanten spezialfachärztlichen Versorgung nennt Audiometrie
+    und HNO bei Kopf- und Halstumoren (S. 62 und 65), bei Lungentumoren aber nicht (S. 54–57). Soll das
+    Register ergänzt werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

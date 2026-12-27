@@ -1,0 +1,201 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.systemicTherapyCycleCount.v0.1
+uuid: 69feb74c-fa1d-43f5-a3b3-841014fb5f7e
+schema_version: '2.1'
+name: systemicTherapyCycleCount
+label_de: 'Systemtherapie: Zahl der gegebenen Zyklen'
+definition_de: Zahl der Zyklen, die von einer Systemtherapie tatsächlich gegeben wurden.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: medikation
+datatype: integer
+cardinality: 0..*
+units:
+- '1'
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: Der Wert ist eine ganze Zahl; der Code bezeichnet das Element. SNOMED CT 1389345008 nennt nur
+    die Chemotherapie. Für eine Kombination mit Immuntherapie passt er, für eine reine Immuntherapie ist
+    er eine Näherung. 1395946006 „Sequence number in chemotherapy cycle“ meint eine laufende Nummer und
+    nicht die Gesamtzahl. LOINC und der NCI Thesaurus (NCIt) haben keinen Code für die Zahl der Zyklen
+    (Suche 2026-12-27); NCIt C166208 „Chemotherapeutic Cycle Number“ meint die Nummer eines einzelnen
+    Zyklus.
+  codings:
+  - system: snomed-ct
+    code: '1389345008'
+    display: Number of chemotherapy cycles
+    role: concept
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueInteger; Observation.partOf
+  notes: FHIR R4 (4.0.1) ohne Profil. Im oBDS 3.1.0 und im MII KDS Onkologie 2026.0.3 gibt es kein Feld
+    für die Zahl der Zyklen. partOf verweist auf die Prozedur der Systemtherapie.
+instruction_de: 'Am Ende der Systemtherapie die Zahl der gegebenen Zyklen eintragen. Eine Erhaltung ist
+  eine eigene Systemtherapie; ihre Zyklen nicht bei der Kombinationstherapie mitzählen. Der Stand wird
+  schon vorher gebraucht: Beim nicht-kleinzelligen Lungenkarzinom (NSCLC) im Stadium IV sollte die erste
+  Verlaufskontrolle mit Bildgebung nach 2, spätestens nach 3 Zyklen folgen (Empf. 8.84). Beim kleinzelligen
+  Lungenkarzinom (SCLC) im Stadium IV hängt von 4 Zyklen ohne Progress ab, ob eine Erhaltung mit Atezolizumab
+  und Lurbinectedin angeboten werden sollte (Empf. 9.20). Verbindlichkeit: Leitlinie. Die Empfehlungen
+  geben die Zahl der Zyklen vor (Empf. 8.82, 8.88, 8.98 und 8.104: soll; Empf. 8.43, 8.64 und 9.12: sollte;
+  Empf. 9.6 nennt 4 Zyklen als erste Wahl). Dass sie dokumentiert wird, verlangt keine der gelesenen Quellen;
+  das Krebsregister hat kein Feld dafür.'
+constraints_de: Einzelne Gaben mit Tag, Uhrzeit und Dosis führt der Katalog nicht; ob die Dosis von Beginn
+  an verringert war, steht in systemicTherapyRegimenTreatment. Die geplante Dauer steht in plannedSystemicTherapyDuration,
+  Beginn und Ende stehen in systemicTherapyPeriod. Ob die Therapie regulär endete oder abgebrochen wurde,
+  steht in systemicTherapyEndReason. In welchem Zyklus eine Bestrahlung beginnt, steht in chemoradiotherapySequence.
+care_process:
+  trigger: Eine Systemtherapie ist beendet, oder eine Verlaufskontrolle steht an.
+  frequency:
+    patterns:
+    - per-line
+    - once-per-treatment-completion
+    notes: Je Systemtherapie ein Wert.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - radiation-oncologist
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Immun
+    label: Immuntherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Radiol
+    label: radiologische Verlaufskontrolle durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Empf. 8.43: Adjuvante Chemotherapie beim NSCLC im Stadium II/III als Kombination
+      mit Cisplatin über 4 Zyklen (starker Konsens, modifiziert 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 252
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.64: Radiochemotherapie beim NSCLC im Stadium III mit mindestens zwei
+      voll dosierten Zyklen einer Kombination mit Cisplatin (starker Konsens, modifiziert 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 272
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.2.1, Empf. 8.84: Beim NSCLC im Stadium IV sollte nach 2, spätestens nach 3 Zyklen
+      eine Verlaufskontrolle mit Bildgebung folgen (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 293
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.2.1 und 8.6.3.1, Empf. 8.82 und 8.98: NSCLC im Stadium IV: Chemo-Immuntherapie
+      je nach Kombination über 2, 4 oder 4 bis 6 Zyklen, danach Erhaltung (starker Konsens, modifiziert
+      2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: ⊕⊕⊕⊕ bis ⊕⊕⊕⊝
+      scale: grade
+    accessed: '2026-12-26'
+    locator: S. 292 und 312
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.1, Empf. 9.12: SCLC im Stadium III: Cisplatin und Etoposid über mindestens 4 Zyklen
+      (starker Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 421
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.6.1, Empf. 9.20: SCLC im Stadium IV ohne Progress nach 4 Zyklen Carboplatin, Etoposid
+      und Atezolizumab: Erhaltung mit Atezolizumab und Lurbinectedin (starker Konsens, neu 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: ⊕⊕⊕⊕
+      scale: grade
+    accessed: '2026-12-26'
+    locator: S. 434
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.6.2.2.1.2.1: Die platinhaltige Erstlinie sollte bei stabiler Erkrankung nach 4
+      Zyklen enden, bei Ansprechen nach 4 bis 6 Zyklen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 48
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.1.4.1.7: Spricht der Tumor an, sollte die Kombination über 4 Zyklen gegeben werden;
+      bei guter Verträglichkeit sind bis zu 6 möglich'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 25
+iso13972_metadata:
+  type: medication
+  keywords:
+  - Lungenkarzinom
+  - Systemtherapie
+  - Chemotherapie
+  - Zyklen
+  - Zykluszahl
+  - Verlaufskontrolle
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat systemicTherapyCycleCount), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Festgelegt, dass die Zyklen vor einer Erhaltung gezählt werden; Empf. 8.43, 8.82, 8.84,
+        8.98 und 9.20 als Fundstellen ergänzt; fehlendes Registerfeld und fehlende Dokumentationspflicht
+        benannt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Soll die Zahl der Zyklen auch bei einer Erhaltung eingetragen werden? Für Pembrolizumab nennt
+    Onkopedia aus der Zulassungsstudie bis zu 35 Zyklen (NSCLC, S. 48).
+- id: I2
+  type: clinical
+  status: open
+  text: Zählt ein Zyklus mit, wenn die Dosis vermindert war oder ein Wirkstoff fehlte? Empf. 8.64 verlangt
+    voll dosierte Zyklen; eine Zählregel nennt keine der gelesenen Quellen.
+- id: I3
+  type: modelling
+  status: open
+  text: Für zielgerichtete Therapien nennen die Empfehlungen eine Dauer in Jahren und keine Zyklen (zum
+    Beispiel Empf. 8.46). Bleibt das Element dort leer?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.systemicTherapyRegimen.v0.2

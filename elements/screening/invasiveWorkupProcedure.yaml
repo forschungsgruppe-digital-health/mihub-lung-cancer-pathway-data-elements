@@ -106,7 +106,9 @@ instruction_de: 'Je Eingriff ein Eintrag; Bildgebung wie CT oder PET/CT gehört 
   biopsierten oder operierten Personen als wünschenswerte Angabe (Empf. 5.13). Komplikationen invasiver
   Abklärung führt der G-BA nur als mögliche Kennzahl des künftigen Monitorings.'
 constraints_de: Ob der Befund gut- oder bösartig ist, steht in workupOutcome. Komplikationen einer Tumortherapie
-  stehen in postTherapyComplication bzw. treatmentSideEffectOrComplication.
+  stehen in postTherapyComplication bzw. treatmentSideEffectOrComplication. Hier steht nur, mit welchem
+  Eingriff ein Befund der Früherkennung abgeklärt wurde. Die Entnahme selbst steht mit Ort und Zweck in
+  tissueSamplingProcedure, ihr Tag in tissueSamplingDate, auch nach der Früherkennung.
 care_process:
   trigger: Invasiver Eingriff zur Abklärung eines abklärungsbedürftigen Befunds
   frequency:
@@ -208,7 +210,9 @@ provenance:
         als „grob“ eingeschätzt.
     - date: '2026-12-25'
       change: Offener Punkt I1 an den neuen Verweis auf den Diagnostikpfad angepasst.
-    reference: docs/audit-log.md §37; docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: Abgrenzung und Beziehung zu tissueSamplingProcedure ergänzt; offenen Punkt I1 entschieden.
+    reference: docs/audit-log.md §37; docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-14-screening-kandidaten
     scope: Kandidat, Quellen
@@ -234,11 +238,17 @@ provenance:
 issues:
 - id: I1
   type: scope
-  status: open
+  status: decided
   text: Der Eingriff gehört zur Krankenbehandlung und liegt an der Grenze zur Phase Diagnostik. Bleibt
     das Element im Screening-Katalog, wenn diese Phase erhoben wird? Das Pfadmodell der Früherkennung
     führt die Abklärung in der spezialisierten Einrichtung nicht als eigenen Schritt; deshalb verweist
     das Element auf die Gewebeentnahme im Diagnostikpfad.
+  resolved: '2026-12-27'
+  resolution: Das Element bleibt in der Früherkennung, weil es deren Kennzahlen dient (Anteil der Personen
+    mit bösartigem Befund, getrennt unter allen biopsierten und allen operierten Personen, S3-Leitlinie
+    Lungenkarzinom, Empf. 5.13, S. 80). Jede Entnahme von Gewebe steht mit ihren Einzelheiten in tissueSamplingProcedure,
+    auch nach der Früherkennung; die Befunde stehen je Entnahmeort in eigenen Elementen, der Tag der Entnahme
+    (Registerfeld 6.1) in tissueSamplingDate.
 - id: I2
   type: clinical
   status: open
@@ -270,3 +280,5 @@ issues:
 related_elements:
 - relation: dependsOn
   target: mihub.lung.screening.screeningCaseConference.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.tissueSamplingProcedure.v0.1

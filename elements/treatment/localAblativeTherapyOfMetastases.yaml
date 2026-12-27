@@ -1,0 +1,255 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.localAblativeTherapyOfMetastases.v0.1
+uuid: 6963f43a-6c84-4257-b88e-aba7352b6ffe
+schema_version: '2.1'
+name: localAblativeTherapyOfMetastases
+label_de: Lokal ablative Therapie von Metastasen
+definition_de: Durchgeführte örtliche Behandlung einer Metastase, die den Tumor an dieser Stelle beseitigen
+  soll. Erfasst werden Verfahren, behandelte Stelle, Datum und Anlass.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Drei Werte: Resektion = 703467000, Bestrahlung = 1287742003, anderes örtliches Verfahren = 413200004.
+    Die beiden letzten sind weiter gefasst, denn sie sagen nicht, dass eine Metastase behandelt wird.
+    Einen Code für die örtliche Behandlung von Metastasen insgesamt gibt es nicht (Suche 2026-12-27);
+    716009005 „Percutaneous ablation of neoplasm“ gilt nur für Verfahren durch die Haut. Teilangaben für
+    jeden Eintrag: die behandelte Stelle mit dem Schlüssel aus distantMetastasisSite, zum Beispiel BRA
+    (Hirn) oder ADR (Nebennieren); das Datum; der Anlass. Anlässe sind synchrone oder metachrone Oligometastasierung
+    (SNOMED CT 1255358009 „Oligometastatic malignant neoplasm“), wenige verbliebene Metastasen nach Systemtherapie,
+    Oligoprogression und eine einzelne Metastase als Rezidiv; für die drei letzten gibt es keinen eigenen
+    Code. Nur bei einer Resektion kommen dazu: der Code aus dem Operationen- und Prozedurenschlüssel (OPS)
+    mit Version, das Ziel der Operation mit den Schlüsseln aus surgeryIntent und der lokale Residualstatus
+    mit den Werten aus residualTumorClassification.'
+  codings:
+  - system: snomed-ct
+    code: '703467000'
+    display: Excision of secondary malignant neoplasm
+    role: value
+  - system: snomed-ct
+    code: '1287742003'
+    display: Radiotherapy
+    role: value
+  - system: snomed-ct
+    code: '413200004'
+    display: Tumor destruction
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP
+  path: OP/Menge_OPS/OPS/Code; OP/Datum; OP/Intention; OP/Residualstatus/Lokale_Beurteilung_Residualstatus
+  notes: Nur bei Resektion. OPS-Code mit Version (Felder 13.3 und 13.4), Datum (13.2) und Ziel (13.1)
+    sind Pflicht, der lokale Residualstatus (10.1) ist im Schema 3.1.0 freiwillig. Eine Bestrahlung wird
+    als ST gemeldet, siehe radiotherapyCourse. Ein Feld für den Anlass gibt es nicht.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.code; Procedure.category.coding:sct; Procedure.performedDateTime; Procedure.bodySite;
+    Procedure.reasonReference; Procedure.extension:Intention; Procedure.outcome
+  notes: MII KDS Onkologie 2026.0.3, für die Resektion. Code, Zeitpunkt und Ziel sind Pflicht; mit einem
+    OPS-Code (höchstens einer je Prozedur) auch category, hier 387713003 „Surgical procedure“. outcome
+    ist der lokale Residualstatus mit fester Werteliste. Der Anlass steht in der Diagnose, auf die reasonReference
+    verweist.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie
+  resource: Procedure
+  path: Procedure.reasonReference
+  notes: MII KDS Onkologie 2026.0.3, für die Bestrahlung. Hier nur der Anlass; alles Weitere bei radiotherapyCourse.
+    Das Ziel, beim Register O (lokal kurativ bei Oligometastasierung), steht in radiotherapyIntent.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct; Procedure.code.coding:ops; Procedure.category.coding:sct; Procedure.performed[x];
+    Procedure.bodySite; Procedure.reasonCode
+  notes: MII KDS Basismodule 2027.0.0, Modul Prozedur, für andere örtliche Verfahren. Pflicht sind der
+    Zeitpunkt und ein Code aus SNOMED CT oder OPS; mit einem OPS-Code auch category, hier 277132007 „Therapeutic
+    procedure“.
+instruction_de: 'Für jede örtlich behandelte Metastase einen Eintrag machen: Verfahren, behandelte Stelle,
+  Datum und Anlass. Ob sie vor, während oder nach der Systemtherapie lag, ergibt sich aus diesem Datum
+  und systemicTherapyPeriod. Beim oligometastasierten nicht-kleinzelligen Lungenkarzinom (NSCLC) sollte
+  nach der S3-Leitlinie zuerst 3 bis 4 Monate die Systemtherapie laufen; die örtliche Behandlung folgt,
+  wenn der Tumor nicht fortgeschritten ist (Empf. 8.158). Je nach Tumorlast, bei Hirnmetastasen oder örtlichen
+  Komplikationen kann die örtliche Behandlung auch vorher kommen (Empf. 8.159). Bei einer Resektion den
+  Code des Operationen- und Prozedurenschlüssels (OPS) mit Version, das Ziel der Operation und den lokalen
+  Residualstatus ergänzen. Bei einer Bestrahlung genügen Verfahren, Stelle und Anlass; alles Weitere steht
+  in radiotherapyCourse. Andere Verfahren als Operation und Bestrahlung sollten nach der Leitlinie nur
+  in Studien angewendet werden (S. 396). Verbindlichkeit: Bei einer Resektion Krebsregister (Meldepflicht,
+  in Sachsen nach § 2 Abs. 5 Nr. 6 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb
+  von vier Wochen; onkologischer Basisdatensatz, oBDS, Felder 13.1 bis 13.4 Pflicht, 10.1 im Schema 3.1.0
+  freiwillig); Leitlinie (beim NSCLC Empf. 8.156 sollte, 8.157 soll und 8.160 sollte; beim kleinzelligen
+  Lungenkarzinom, SCLC, Statement 9.30 kann).'
+constraints_de: Jeder Ort mit Fernmetastasen und ihre Zahl je Ort stehen in distantMetastasisSite. Die
+  Gesamtzahl und der größte Durchmesser bei oligometastasiertem NSCLC stehen in oligometastaticBurden,
+  die Prüfung auf Oligometastasierung in oligometastaticDiseaseStatus. Dosis, Technik und Zeitraum einer
+  Bestrahlung stehen in radiotherapyCourse und seinen Teilen, Komplikationen einer Operation in postoperativeComplication.
+  Die Stabilisierung eines Knochens, die Entlastung des Rückenmarks und andere Eingriffe wegen einer Komplikation
+  stehen in localInterventionalProcedure. Die Behandlung des Primärtumors steht in lungResectionProcedure
+  oder radiotherapyCourse. Ziel und Residualstatus der Resektion einer Metastase stehen hier als Teilangaben,
+  weil surgeryIntent und residualTumorClassification nur für die Resektion des Lungentumors gelten. Eine
+  Lungenresektion wegen einer Metastase gehört hierher; Kennzahl 11b der Deutschen Krebsgesellschaft (DKG)
+  zählt anatomische Resektionen dieser Art (C78.0) mit.
+care_process:
+  trigger: Eine Metastase wurde örtlich behandelt.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je behandelte Metastase ein Eintrag.
+  responsible_roles:
+  - radiation-oncologist
+  - thoracic-surgeon
+  - treatment-team
+  role_notes: Das Behandlungsteam steht für andere operative Fachrichtungen, zum Beispiel bei Metastasen
+    im Gehirn oder in der Nebenniere. Welche Fächer mitentscheiden, hängt vom Ort der Metastasen ab (DKG-Erhebungsbogen
+    Lunge, Kap. 1.2.5).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_1mvnvbc
+    label: Sonstige Therapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Empf. 8.156: NSCLC: Bei synchroner Oligometastasierung sollten neben der Systemtherapie
+      alle Herde örtlich behandelt werden, auch der Primärtumor (starker Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 390
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Empf. 8.157: NSCLC: Die örtliche Behandlung soll Teil eines Gesamtkonzepts
+      mit Systemtherapie sein, das die Tumorkonferenz festlegt (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 390
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Empf. 8.160: NSCLC: Zwischen Bestrahlung und Operation sollte die Tumorkonferenz
+      wählen, unter anderem nach Lage der Metastasen und Allgemeinzustand (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 391
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Hintergrundtext: Auch nach Systemtherapie verbliebene oder einzeln fortschreitende
+      Metastasen kommen in Frage; andere Verfahren als Bestrahlung und Operation nur in Studien'
+    accessed: '2026-12-26'
+    locator: S. 396
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Empf. 8.158: NSCLC: Vor der örtlichen Behandlung sollte 3 bis 4 Monate systemisch
+      behandelt werden, solange der Tumor nicht fortschreitet; die beste Reihenfolge ist nicht gesichert
+      (starker Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 391
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.6.3.2, Statement 9.30: Beim SCLC kann eine stereotaktische Bestrahlung von bis zu
+      3 Hirnmetastasen angeboten werden; Rezidive sind häufig (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 444
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.6.2: Ist beim SCLC eine einzelne Metastase in Nebenniere oder Gehirn das Rezidiv,
+      sollte eine örtliche Behandlung geprüft werden'
+    accessed: '2026-12-26'
+    locator: S. 436
+  - source: obds-2021
+    section: 'Felder 10.1 und 13.1 bis 13.4: Zur Operation gehören Ziel, Datum und OPS-Code; der lokale
+      Residualstatus gilt auch für entfernte Metastasen'
+    accessed: '2026-12-26'
+    locator: S. 17 und 18
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 Nr. 6 und § 7 Abs. 1: Der Abschluss einer Operation
+      oder Strahlentherapie ist Meldeanlass; Art und Ergebnis sind innerhalb von vier Wochen zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Metastase
+  - Oligometastasierung
+  - Oligoprogression
+  - Metastasenresektion
+  - Stereotaxie
+  - lokal ablativ
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat localAblativeTherapyOfMetastases),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Drei statt vier Werte, weil die Technik der Bestrahlung in radiotherapyTechnique steht;
+        Eingriffe wegen Beschwerden oder Komplikationen stehen jetzt in localInterventionalProcedure;
+        OPS-Code, Ziel und lokaler Residualstatus bei der Resektion, weitere Anlässe und Fundstellen zum
+        SCLC ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: oligometastaticDiseaseStatus gilt nur für das NSCLC. Welcher Anlass ist beim SCLC einzutragen?
+    Die gelesenen Kapitel der S3-Leitlinie definieren die Oligometastasierung dafür nicht.
+- id: I2
+  type: scope
+  status: open
+  text: Eine Oligoprogression zeigt sich erst unter laufender Systemtherapie. Soll das Element auch in
+    der Phase Surveillance gelten?
+- id: I3
+  type: mapping
+  status: open
+  text: Bei der Bestrahlung kennt das Register den Schlüssel O (lokal kurativ bei Oligometastasierung),
+    bei der Operation nicht. Gilt für die Resektion einer Metastase dann K oder P?
+- id: I4
+  type: terminology
+  status: open
+  text: Für Oligoprogression, wenige verbliebene Metastasen und die einzelne Metastase als Rezidiv fehlen
+    Codes. Reicht ein Text, oder soll ein lokaler Wert gelten?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.oligometastaticDiseaseStatus.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.treatmentInformedConsent.v0.1

@@ -13,5 +13,5 @@ Allgemeinzustand, Basislabor, erste Thorax-Bildgebung und Ergebnis der ambulante
 - **Von dort mitgenutzt:** `pulmonaryNoduleFinding`, `noduleSizeMeasurement`, `noduleVolumeDoublingTime`,
   `noduleMalignancyProbability`, `packYearsCalculated`, `recommendedControlInterval` und `recommendedManagement` aus
   `screening`; `referralOrder`, `comorbidity` und `diagnosticReportDocument` aus `primary-care`.
-- **Abgrenzung:** Staging und Diagnosesicherung gehören in die spätere Phase `diagnostics`.
+- **Abgrenzung:** Staging und Diagnosesicherung stehen in der Phase [`diagnostics`](../diagnostics/).
 - **Herkunft:** Entscheidungen je Element im [Audit-Log §35](../../docs/audit-log.md).

@@ -1,0 +1,215 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.stagingBrainImaging.v0.1
+uuid: 10f638a6-a7ec-4557-8ed8-112277720fa4
+schema_version: '2.1'
+name: stagingBrainImaging
+label_de: Schädelbildgebung im Staging
+definition_de: Datum der Magnetresonanztomographie (MRT) des Hirnschädels, mit der beim Staging nach Hirnmetastasen
+  gesucht wird. Spricht etwas gegen die MRT, gilt ersatzweise die Computertomographie (CT) des Hirnschädels
+  mit Kontrastmittel.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: bildgebung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: Der Wert ist ein Datum; die Codes bezeichnen die Untersuchung. Für die MRT gelten in SNOMED CT
+    816077007 und mit Kontrastmittel 16327691000119101, im OPS 2026 3-800 (ohne) und 3-820 (mit Kontrastmittel).
+    Für die ersatzweise CT gelten 396207002 und OPS 3-220. brainMriHighRisk und brainMriUnderTherapy nutzen
+    den weiteren Code 241601008 „MRI of head“ (siehe offene Punkte).
+  codings:
+  - system: snomed-ct
+    code: '816077007'
+    display: MRI of brain
+    role: concept
+  - system: snomed-ct
+    code: '16327691000119101'
+    display: MRI of brain with contrast
+    role: concept
+  - system: snomed-ct
+    code: '396207002'
+    display: CT of brain with contrast
+    role: concept
+  - system: loinc
+    code: 24590-2
+    display: MR Brain
+    role: concept
+  - system: loinc
+    code: 24587-8
+    display: MR Brain WO and W contrast IV
+    role: concept
+  - system: loinc
+    code: 24727-0
+    display: CT Head W contrast IV
+    role: concept
+  - system: ops
+    code: 3-800
+    display: Native Magnetresonanztomographie des Schädels
+    role: concept
+  - system: ops
+    code: 3-820
+    display: Magnetresonanztomographie des Schädels mit Kontrastmittel
+    role: concept
+  - system: ops
+    code: 3-220
+    display: Computertomographie des Schädels mit Kontrastmittel
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (coding:ops 3-800, 3-820 oder 3-220; coding:sct); Procedure.performed[x]
+  notes: 'MII KDS Basismodule 2027.0.0. Bei OPS-Kodierung verlangt das Profil zusätzlich eine SNOMED-CT-kodierte
+    Procedure.category. Alternative: MII KDS Bildgebung 2027.0.0, Profil mii-pr-bildgebung-bildgebungsprozedur
+    (davon abgeleitet, zusätzlich mit LOINC); es verlangt außerdem einen Verweis auf die Anforderung (basedOn).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.performedDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil. Im oBDS 3.1.0 gibt es kein Feld dafür.
+instruction_de: 'Nach jeder Schädelbildgebung zum Staging das Datum eintragen. Dazu gehören das Verfahren
+  (MRT oder CT) und die Angabe, ob Kontrastmittel gegeben wurde. Nach der S3-Leitlinie braucht die MRT
+  Aufnahmen ohne und mit Kontrastmittel, sofern nichts dagegen spricht (S. 119). Nachgewiesene Hirnmetastasen
+  in distantMetastasisSite eintragen (Schlüssel BRA). Verbindlichkeit: Leitlinie (Empf. 6.5, soll, Grad
+  A; bei Verdacht auf wenige Fernmetastasen Empf. 8.154, sollte, Expertenkonsens). Für die CT verlangt
+  das Strahlenschutzgesetz, Zeitpunkt und Art der Anwendung aufzuzeichnen (§ 85 Abs. 1 StrlSchG).'
+constraints_de: Nur die Untersuchung beim Staging vor Beginn der Behandlung. Die Schädel-MRT in der Nachsorge
+  steht in brainMriHighRisk, unter oder nach Systemtherapie im Stadium IV in brainMriUnderTherapy. brainMriFinding
+  trägt bisher nur Befunde aus diesen beiden Situationen. Die PET/CT (Positronen-Emissions-Tomographie
+  mit CT) steht in stagingPetCt; die Leitlinie nennt die Schädelbildgebung zusätzlich (Empf. 6.5 und 8.154).
+  Der Bericht steht in diagnosticReportDocument.
+care_process:
+  trigger: Vermutetes oder nachgewiesenes Lungenkarzinom, bei dem eine Behandlung in Frage kommt.
+  frequency:
+    patterns:
+    - per-imaging-event
+    notes: Je Untersuchung ein Eintrag.
+  responsible_roles:
+  - radiologist
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0nm0rm6
+    label: Bildgebende Staging-Untersuchungen, Lane Radiologie
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.2.1, Empf. 6.5: Zum Staging soll eine MRT des Hirnschädels erfolgen; spricht etwas
+      gegen die MRT, ersatzweise eine Kontrastmittel-CT (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 121
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.2.1, Hintergrundtext zu Empf. 6.5: Auch ohne Beschwerden ist die MRT vor einer
+      Behandlung mit Heilungsabsicht oder einer Systemtherapie sinnvoll; die Datenlage ist dünn'
+    accessed: '2026-12-26'
+    locator: S. 122
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.2.4, Hintergrundtext: Die MRT ist das bevorzugte Verfahren für Hirnmetastasen;
+      sie soll bei Beschwerden, bei höhergradigen Tumoren mit Heilungsabsicht und beim SCLC vor vorbeugender
+      Hirnbestrahlung erfolgen'
+    accessed: '2026-12-26'
+    locator: S. 127
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Empf. 8.154: Zur Bestätigung einer Oligometastasierung sollten eine Ganzkörper-FDG-PET/CT
+      und eine MRT des Schädels erfolgen (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 389
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.1, Hintergrundtext zur MRT: Für den Hirnschädel braucht das Staging Aufnahmen ohne
+      und mit Kontrastmittel, sofern nichts gegen das Kontrastmittel spricht'
+    accessed: '2026-12-26'
+    locator: S. 119
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.2.1, Tab. 3: Die MRT des Schädels ist die erste Wahl bei Hirnmetastasen; die CT kommt
+      in Frage, wenn die MRT nicht durchführbar ist'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 13
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 5.2.1, Tab. 2, Stufe 3: Vorgesehen ist die MRT des Schädels; die CT genügt, wenn sie
+      Hirnmetastasen zweifelsfrei zeigt'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 11
+  - source: strlschg
+    section: '§ 85 Abs. 1 Satz 2 Nr. 2: Zeitpunkt und Art jeder Anwendung ionisierender Strahlung oder
+      radioaktiver Stoffe am Menschen sind aufzuzeichnen'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Staging
+  - Schädel-MRT
+  - Hirnmetastasen
+  - Magnetresonanztomographie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat stagingBrainImaging), 2026-12-26 an
+      den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kardinalität 0..* statt 0..1, Empf. 8.154, die Texte auf S. 119, 122 und 127 und § 85 StrlSchG
+        ergänzt, Code für die MRT des Gehirns statt des Kopfes
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Empf. 6.5 sieht die Schädelbildgebung für alle mit Therapieoption vor, beim NSCLC auch Abb. 7
+    (S. 135). Der Text auf S. 127 nennt nur drei Gruppen: Beschwerden, höhergradige Tumoren mit Heilungsabsicht
+    und SCLC vor vorbeugender Hirnbestrahlung. Meint „höhergradig“ das Stadium, und was gilt im frühen
+    Stadium ohne Beschwerden?'
+- id: I2
+  type: clinical
+  status: open
+  text: Wann genügt die CT des Schädels? Empf. 6.5 verlangt Gründe gegen die MRT, Onkopedia zum NSCLC
+    eine nicht durchführbare MRT, Onkopedia zum SCLC zweifelsfrei sichtbare Hirnmetastasen in der CT.
+- id: I3
+  type: modelling
+  status: open
+  text: brainMriFinding trägt bisher Befunde aus Nachsorge und Systemtherapie. Soll das Element auch den
+    ersten Befund beim Staging tragen?
+- id: I4
+  type: terminology
+  status: open
+  text: Die MRT ist hier mit 816077007 „MRI of brain“ kodiert, in brainMriHighRisk und brainMriUnderTherapy
+    mit 241601008 „MRI of head“. Die Frage ist in brainMriUnderTherapy schon offen (I1). Welcher Code
+    soll für alle drei Elemente gelten?
+- id: I5
+  type: modelling
+  status: open
+  text: Beim SCLC soll die Schädel-MRT auch vor einer vorbeugenden Hirnbestrahlung erfolgen (S. 127).
+    Diese folgt in allen Stadien erst nach der ersten Behandlung (Empf. 9.7, 9.17 und 9.26). Welches Element
+    trägt das Datum dieser MRT?

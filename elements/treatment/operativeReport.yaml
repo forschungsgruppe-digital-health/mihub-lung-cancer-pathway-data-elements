@@ -1,0 +1,155 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.operativeReport.v0.1
+uuid: cb920441-e3ac-4c9b-a647-6b35927a2d2d
+schema_version: '2.1'
+name: operativeReport
+label_de: Operationsbericht zur Lungenresektion
+definition_de: Bericht der operierenden Ärzt:in über die Lungenresektion. Er beschreibt das Vorgehen und
+  enthält Angaben, die die Pathologie allein nicht liefern kann, zum Beispiel ob sichtbarer Tumor zurückgeblieben
+  ist.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: dokument
+datatype: Reference
+cardinality: 0..*
+reference_targets:
+- DocumentReference
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Die Codes bezeichnen die Art des Dokuments: LOINC 11504-8 „Surgical Operation Note“, SNOMED
+    CT 371526002 und OP150103 aus der Klinischen Dokumentenklassen-Liste (KDL). Nach den deutschen Wertelisten
+    von IHE (Integrating the Healthcare Enterprise) ist es der Dokumenttyp OPDK in der Klasse DUR.'
+  codings:
+  - system: loinc
+    code: 11504-8
+    display: Surgical Operation Note
+    role: document-class
+  - system: snomed-ct
+    code: '371526002'
+    display: Operative report
+    role: document-class
+  - system: kdl
+    code: OP150103
+    role: document-class
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
+  resource: DocumentReference
+  path: DocumentReference.type.coding:KDL; DocumentReference.type.coding:LNC; DocumentReference.type.coding:SCT;
+    DocumentReference.type.coding:XDS; DocumentReference.category.coding:XDS; DocumentReference.content.attachment
+  notes: 'MII KDS Dokument 2027.0.1. Pflicht ist der Inhalt mit der Datei (content.attachment); Art und
+    Kategorie des Dokuments sind freiwillig. XDS: OPDK als Typ, DUR als Klasse. Die Operation verweist
+    über Procedure.report auf den Bericht (MII KDS Onkologie 2026.0.3). Der onkologische Basisdatensatz
+    (oBDS 3.1.0) hat kein Feld für den Bericht.'
+instruction_de: 'Nach jeder Lungenresektion den Bericht als Dokument verknüpfen. Bei einer anatomischen
+  Resektion hält er fest, dass Arterie, Vene und Bronchus getrennt versorgt wurden. Auch festhalten, ob
+  sichtbarer Tumor zurückgeblieben ist: Für R2 braucht die Pathologie diese Angabe der operierenden Person
+  (S3-Leitlinie, S. 171). Der Bericht gehört mit dem Pathologiebefund und dem Ergebnis der Tumorkonferenz
+  zum Arztbrief. Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Lunge
+  1.3.3, 1.6.5 und 5.2.2, nur zertifizierte Zentren). Dazu kommt die allgemeine Pflicht, Eingriffe und
+  ihre Wirkungen zeitnah in der Akte aufzuzeichnen (Bürgerliches Gesetzbuch, BGB, § 630f Abs. 1 und 2);
+  einen Operationsbericht nennt das Gesetz nicht.'
+constraints_de: Kodierte Einzelangaben stehen in lungResectionProcedure, surgicalApproach und lymphNodeDissectionExtent,
+  der R-Status in residualTumorClassification. Der Arztbrief ist dischargeOrVisitReport, der Bericht der
+  Pathologie resectionPathologyReport. diagnosticReportDocument ist für Befunde der Diagnostik.
+care_process:
+  trigger: Eine Lungenresektion wurde durchgeführt.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Operation ein Bericht.
+  responsible_roles:
+  - thoracic-surgeon
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_1tnk1np
+    label: Resektion durchführen
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_1bivdpi
+    label: Entlassungsgespräch durchführen (nach Ende der Therapie)
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 5.2.2: Bei der anatomischen Resektion werden Arterie, Vene und Bronchus getrennt versorgt;
+      der Operationsbericht hält das fest'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.3.3: Arztbriefe enthalten den Operationsbericht; Einweisende sollen in weniger als
+      zwei Tagen nach der Erstellung direkt darauf zugreifen können'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.6.5: Patient:innen können den letzten Arztbrief als Kopie bekommen; auch darin steht
+      der Operationsbericht'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.7, Hintergrund zu Empf. 6.54: Einen R2-Status kann die Pathologie nur mit Angaben
+      der operierenden Person vergeben'
+    accessed: '2026-12-26'
+    locator: S. 171
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1: Nach Entfernung einer begrenzten Pleurakarzinose oder von Lymphknotenmetastasen
+      mit Kapseldurchbruch hält die operierende Person R1 fest'
+    accessed: '2026-12-26'
+    locator: S. 152
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.2, Tab. 47 (Stand 03/2025): R2 und die Bezeichnung der mediastinalen Stationen im
+      Pathologiebericht beruhen auf klinischen Angaben'
+    accessed: '2026-12-26'
+    locator: S. 516
+  - source: bgb
+    section: '§ 630f Abs. 1 S. 1 und Abs. 2 S. 1: Die Behandlungsakte ist zeitnah zu führen; Eingriffe
+      und ihre Wirkungen gehören hinein'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Operationsbericht
+  - OP-Bericht
+  - Lungenresektion
+  - Arztbrief
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: 'Neues Element: Der DKG-Erhebungsbogen verlangt den Operationsbericht im Arztbrief und den
+        Nachweis der getrennten Versorgung von Gefäßen und Bronchus'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Welche Angaben soll der Operationsbericht mindestens enthalten? Die gelesenen Quellen nennen
+    für den Bericht selbst nur eine: die getrennte Versorgung von Gefäßen und Bronchus (DKG 5.2.2). Für
+    R2 und für bestimmte R1-Fälle verlangt die S3-Leitlinie Angaben der operierenden Person (S. 171 und
+    152), sagt aber nicht, dass sie im Operationsbericht stehen. Sollen sie dort Pflicht sein?'
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1

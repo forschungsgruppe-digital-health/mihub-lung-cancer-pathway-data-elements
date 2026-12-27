@@ -1,0 +1,250 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.histologicGrade.v0.1
+uuid: 8d0d0ca0-42f5-4938-b0c6-729caa1ce034
+schema_version: '2.1'
+name: histologicGrade
+label_de: Differenzierungsgrad am Resektat (Grading)
+definition_de: Histologischer Differenzierungsgrad des Tumors, bestimmt am Resektat, von gut differenziert
+  (G1) bis undifferenziert (G4). Beim Adenokarzinom der Lunge gilt das dreistufige Schema der Weltgesundheitsorganisation
+  (WHO, 5. Auflage, 2021).
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-grading
+  notes: 'Verbindlich sind die Schlüssel des onkologischen Basisdatensatzes (oBDS 3.1.0); die uri nennt
+    die passende Werteliste der Medizininformatik-Initiative (MII KDS Onkologie 2026.0.3). Hier gelten:
+    1 = gut, 2 = mäßig, 3 = schlecht differenziert, 4 = undifferenziert, X = nicht bestimmbar, L = niedrig
+    (G1 oder G2), M = mittel (G2 oder G3), H = hoch (G3 oder G4), B = Borderline, U = unbekannt, T = trifft
+    nicht zu. Die Liste enthält auch 0 und 5; sie gelten nur für andere Tumoren und werden hier nicht
+    verwendet. Übersetzung nach SNOMED CT: 1 = 1155701009, 2 = 1155703007, 3 = 1155704001, 4 = 1155702002,
+    X = 1155705000, L = 1155708003, M = 1286893008, H = 1155707008, B = 1268929003, U = 261665006, T =
+    385432009. Die Übersetzungstabelle der MII nutzt für 1 bis 4 andere Codes (Befunde statt Stufen):
+    373375007, 373377004, 373373000 und 373374006.'
+  codings:
+  - system: snomed-ct
+    code: '371469007'
+    display: Histologic grade of neoplasm
+    role: concept
+  - system: snomed-ct
+    code: '1149042002'
+    display: Histologic grade of primary malignant neoplasm of lung
+    role: concept
+  - system: loinc
+    code: 33732-9
+    display: Histology grade [Identifier] in Cancer specimen
+    role: concept
+  - system: snomed-ct
+    code: '1155701009'
+    display: 'G1: Well differentiated'
+    role: value
+  - system: snomed-ct
+    code: '1155703007'
+    display: 'G2: Moderately differentiated'
+    role: value
+  - system: snomed-ct
+    code: '1155704001'
+    display: 'G3: Poorly differentiated'
+    role: value
+  - system: snomed-ct
+    code: '1155702002'
+    display: 'G4: Undifferentiated'
+    role: value
+  - system: snomed-ct
+    code: '1155705000'
+    display: 'GX: Histologic grade cannot be assessed'
+    role: value
+  - system: snomed-ct
+    code: '1155708003'
+    display: Low histologic grade
+    role: value
+  - system: snomed-ct
+    code: '1286893008'
+    display: Intermediate histologic grade
+    role: value
+  - system: snomed-ct
+    code: '1155707008'
+    display: High histologic grade
+    role: value
+  - system: snomed-ct
+    code: '1268929003'
+    display: 'GB: Borderline tumor'
+    role: value
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+    role: value
+  - system: snomed-ct
+    code: '385432009'
+    display: Not applicable
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP oder Pathologie
+  path: Histologie/Grading
+  notes: 'oBDS 3.1.0; Feld 6.6 der Feldbeschreibung von 2021. Pflicht, sobald ein Block Histologie gemeldet
+    wird (1..1). Schlüssel: 0, 1, 2, 3, 4, X, L, M, H, B, U und T; 0 gilt nur für das Melanom der Bindehaut.
+    Auch die Meldungen Diagnose und Verlauf haben den Block.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-grading
+  resource: Observation
+  path: Observation.code, Observation.valueCodeableConcept, Observation.effectiveDateTime, Observation.focus
+  notes: MII KDS Onkologie 2026.0.3. Pflicht sind LOINC 33732-9 (Histology grade [Identifier] in Cancer
+    specimen), die Kategorie laboratory, ein Zeitpunkt und der Wert aus mii-vs-onko-grading. SNOMED CT
+    371469007 ist erlaubt.
+instruction_de: 'Nach der Untersuchung des Resektats den Grad aus dem Pathologiebericht übernehmen. Beim
+  Adenokarzinom zählen das vorherrschende Wachstumsmuster und der Anteil der High-grade-Muster (solide,
+  mikropapillär, kribriform oder komplex glandulär): G1 vorwiegend lepidisch, G2 vorwiegend azinär oder
+  papillär, beide mit weniger als 20 % High-grade-Muster; G3 ab 20 % (S. 172). Bei neuroendokrinen Tumoren,
+  auch beim kleinzelligen Karzinom, und bei sarkomatoiden Karzinomen soll die Pathologie keinen eigenen
+  Grad angeben, weil der Tumortyp ihn schon festlegt (Empf. 6.56). Welcher Schlüssel dann gilt, ist ein
+  offener Punkt. Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs.
+  1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz,
+  oBDS, Feld 6.6, im Schema 3.1.0 Pflicht, sobald eine Histologie gemeldet wird); Zertifizierung (Deutsche
+  Krebsgesellschaft, DKG, Erhebungsbogen Pathologie 8.11, nur zertifizierte Zentren); Leitlinie (Empf.
+  6.55, soll, nur Adenokarzinom).'
+constraints_de: Nur Befunde am Resektat; das Grading an Biopsie oder Zytologie steht in histologicGradeDiagnostics.
+  Der Tumortyp steht in tumorHistology, die Rückbildung durch eine Vorbehandlung in tumorRegressionGrade.
+  Das Schema der WHO für das Adenokarzinom kennt nur G1 bis G3; G4 kommt aus der allgemeinen Liste der
+  TNM-Klassifikation (S. 149).
+care_process:
+  trigger: Der Pathologiebefund zum Resektat liegt vor.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Resektat ein Wert.
+  responsible_roles:
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.8, Empf. 6.55: Am Resektat eines Adenokarzinoms der Lunge soll das Grading nach
+      der WHO-Klassifikation (5. Auflage, 2021) angegeben werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 172
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.8, Empf. 6.56: Legt der Tumortyp den Grad schon fest, etwa bei sarkomatoiden und
+      neuroendokrinen Tumoren, soll kein eigenes Grading stehen (Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 172
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.8, Hintergrund zu Empf. 6.55: Stufen G1 bis G3 nach vorherrschendem Wachstumsmuster
+      und Anteil der High-grade-Muster mit der Grenze 20 %'
+    accessed: '2026-12-26'
+    locator: S. 172
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1, Hintergrund zu Empf. 6.45: Allgemeine Stufen des Gradings von GX und G1 (gut
+      differenziert) bis G4 (undifferenziert)'
+    accessed: '2026-12-26'
+    locator: S. 149
+  - source: obds-2021
+    section: 'Feld 6.6 Grading: Differenzierungsgrad des Tumors mit den Schlüsseln 0 bis 5, X, L, M, H,
+      B, U und T'
+    accessed: '2026-12-26'
+    locator: S. 12
+  - source: obds-xsd-3.1.0
+    section: 'Histologie_Typ, Grading: Pflichtfeld in jedem Block Histologie; es dient als Anhaltspunkt
+      für die Aggressivität und sollte sich nach der WHO richten; auch die TNM-Regeln sind zu beachten'
+    accessed: '2026-12-26'
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 2 Buchst. c Doppelbuchst. bb: Die Krebsregister übermitteln den Differenzierungsgrad
+      an das Zentrum für Krebsregisterdaten'
+    accessed: '2026-12-26'
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.11: Der Befundbericht muss die Angaben enthalten, die die Leitlinie fordert, darunter
+      den Grad; fehlende Angaben sind zu begründen'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 und § 7 Abs. 1: Nach Abschluss einer operativen Therapie
+      sind die medizinischen Daten des Basisdatensatzes innerhalb von vier Wochen zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Grading
+  - Differenzierungsgrad
+  - Adenokarzinom
+  - WHO-Klassifikation
+  - Resektat
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat histologicGrade), 2026-12-26 an den
+      Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Schlüssel L, M, H, B und U des Krebsregisters ergänzt und an die MII-Werteliste gebunden,
+        gleiche Werte wie histologicGradeDiagnostics; Kardinalität auf 0..* gesetzt, auf das kleinzellige
+        Karzinom ausgeweitet, Fundstellen aus Register, Gesetz und DKG-Bogen ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: 'Das Krebsregister verlangt in jeder gemeldeten Histologie einen Schlüssel. Bei neuroendokrinen
+    und sarkomatoiden Tumoren soll die Pathologie aber keinen eigenen Grad angeben (Empf. 6.56). Welcher
+    Schlüssel gilt dann: T (trifft nicht zu), U (unbekannt) oder der Grad, den der Tumortyp vorgibt? Sarkomatoide
+    Karzinome gelten laut Leitlinie als schlecht differenziert (S. 172–173), typische Karzinoide haben
+    Grad 1, atypische Grad 2 (Tab. 27, S. 168). Für klein- und großzellige neuroendokrine Karzinome nennt
+    sie keinen Grad; Onkopedia SCLC (Druckfassung S. 8) rechnet sie zu den Tumoren mit hohem Grad (high-grade).'
+- id: I2
+  type: source
+  status: open
+  text: Die Feldbeschreibung von 2021 bindet das Grading an die TNM-Auflage. Das Schema 3.1.0 verweist
+    auf die WHO, will aber auch die TNM-Regeln beachtet haben. Beim Adenokarzinom reicht das Schema der
+    WHO nur bis G3, die allgemeine Liste (S. 149) bis G4. Ist G4 beim Adenokarzinom ausgeschlossen?
+- id: I3
+  type: source
+  status: open
+  text: Onkopedia NSCLC (Tab. 9, Druckfassung S. 19) ordnet G1 bis G3 beim Adenokarzinom nur nach dem
+    Wachstumsmuster zu und nennt weder die Grenze 20 % noch die kribriformen und komplex glandulären Muster.
+    Gilt das Schema der S3-Leitlinie (S. 172)?
+- id: I4
+  type: clinical
+  status: open
+  text: Plattenepithelkarzinome und adenosquamöse Karzinome lassen sich in G1 bis G3 einteilen, aber die
+    Kriterien sind nicht gut belegt (S. 172). Soll ihr Grad trotzdem immer eingetragen werden?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1
+- relation: dependsOn
+  target: mihub.lung.primarycare.tumorHistology.v0.1

@@ -1,0 +1,206 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.plannedSystemicTherapyDuration.v0.1
+uuid: 677814f7-3ac0-4f1d-a61d-6aa509bfa9dc
+schema_version: '2.1'
+name: plannedSystemicTherapyDuration
+label_de: Geplante Dauer der Systemtherapie
+definition_de: Dauer einer zeitlich begrenzten Systemtherapie in Monaten, wie sie zu Beginn der Therapie
+  geplant ist. Sie betrifft vor allem adjuvante Therapien, die Konsolidierung oder Erhaltung nach Radiochemotherapie
+  und einzelne Therapien mit fester Dauer im Stadium IV.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: Quantity
+cardinality: 0..*
+units:
+- mo
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  codings:
+  - system: ncit
+    code: C139276
+    display: Planned Treatment Duration
+    role: concept
+  notes: 'Der Wert ist eine Zahl mit der Einheit Monat (UCUM mo). Der Code aus dem NCI Thesaurus (NCIt)
+    bezeichnet das Element; er gilt für jede Behandlung, nicht nur für Systemtherapien. Ihn kennt nur
+    der MII TermServ (NCIt 26.0.5). In SNOMED CT und LOINC fand sich kein ebenso genauer Code (Suche 2026-12-27):
+    LOINC 67453-1 „Treatment duration“ und SNOMED CT 261773006 „Duration of therapy“ sagen nicht, dass
+    die Dauer geplant ist; LOINC 92705-3 (Planned intervention AndOr services duration - time frame) nennt
+    Maßnahmen und Leistungen allgemein. Dauern aus den Empfehlungen, umgerechnet in Monate: adjuvant Osimertinib
+    36, Alectinib 24, Atezolizumab oder Pembrolizumab 12; Durvalumab nach Radiochemotherapie 12 beim nicht-kleinzelligen
+    (NSCLC) und 24 beim kleinzelligen Lungenkarzinom (SCLC); im Stadium IV des NSCLC Nivolumab und Ipilimumab
+    als Erhaltung 24.'
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationRequest
+  resource: MedicationRequest
+  path: MedicationRequest.dosageInstruction.timing.repeat.boundsDuration
+  notes: MII KDS Medikation 2027.0.0, freiwillig (0..1). Die Dauer braucht Zahl, UCUM-System und Code
+    (mo). Ist die Dosierung strukturiert angegeben, verlangt das Profil auch die Dosis. Im oBDS 3.1.0
+    und im MII KDS Onkologie 2026.0.3 gibt es kein eigenes Feld für die geplante Dauer.
+instruction_de: 'Beim Beginn einer Therapie mit fester Dauer eintragen; Angaben in Jahren in Monate umrechnen.
+  Verbindlichkeit: Leitlinie. Die Dauer nennen Empf. 8.46, 8.47, 8.49, 8.68, 8.82, 8.98, 9.11 und 9.18
+  (soll) sowie 8.21, 8.48, 8.50 und 8.158 (sollte). Dass die geplante Dauer dokumentiert wird, verlangt
+  keine der gelesenen Quellen.'
+constraints_de: Beginn und tatsächliches Ende stehen in systemicTherapyPeriod, die Zahl der gegebenen
+  Zyklen in systemicTherapyCycleCount, der Grund für ein früheres Ende in systemicTherapyEndReason. Therapien
+  ohne feste Dauer gehören nicht hierher, zum Beispiel Osimertinib nach Radiochemotherapie, das bis zum
+  Progress gegeben wird (Empf. 8.69).
+care_process:
+  trigger: Eine Systemtherapie mit fester Dauer beginnt.
+  frequency:
+    patterns:
+    - per-line
+    notes: Je Systemtherapie mit fester Dauer ein Wert.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Target
+    label: zielgerichtete Therapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Immun
+    label: Immuntherapie durchführen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Empf. 8.46: EGFR-Mutation im Stadium II/III: nach Operation und adjuvanter Chemotherapie
+      Osimertinib über 3 Jahre (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: ⊕⊕⊕⊕ bis ⊕⊕⊕⊝
+      scale: grade
+    accessed: '2026-12-26'
+    locator: S. 253
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Empf. 8.48: ALK-Translokation im Stadium II/III: nach Operation Alectinib über
+      2 Jahre (starker Konsens, modifiziert 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: ⊕⊕⊕⊝ bis ⊕⊕⊝⊝
+      scale: grade
+    accessed: '2026-12-26'
+    locator: S. 254
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Empf. 8.49: Stadium II/III, PD-L1 ab 50 %, keine EGFR- oder ALK-Veränderung:
+      nach Operation und adjuvanter Chemotherapie Atezolizumab über 1 Jahr (starker Konsens, modifiziert
+      2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: ⊕⊕⊕⊕ bis ⊕⊕⊕⊝
+      scale: grade
+    accessed: '2026-12-26'
+    locator: S. 254
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Empf. 8.50: Stadium II/III, keine EGFR- oder ALK-Veränderung: nach Operation
+      und adjuvanter Chemotherapie Pembrolizumab über 1 Jahr, unabhängig von PD-L1 (starker Konsens, modifiziert
+      2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 254
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.68: NSCLC im Stadium III ohne typische aktivierende EGFR-Mutation: nach
+      definitiver Radiochemotherapie ohne Progress Durvalumab über 1 Jahr, wenn PD-L1 mindestens 1 % beträgt
+      (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 274
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.3, Empf. 9.18: SCLC im Stadium III ohne Progress nach Radiochemotherapie: Durvalumab
+      über 24 Monate (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 428
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.2.1 und 8.6.3.1, Empf. 8.82 und 8.98: NSCLC im Stadium IV: nach zwei Zyklen Chemo-Immuntherapie
+      Erhaltung mit Nivolumab und Ipilimumab über 2 Jahre als eine Möglichkeit (starker Konsens, modifiziert
+      2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: ⊕⊕⊕⊕ bis ⊕⊕⊕⊝
+      scale: grade
+    accessed: '2026-12-26'
+    locator: S. 292 und 312
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.3.2: In den Studien dauerte die adjuvante Therapie mit Osimertinib 3 Jahre, mit
+      Alectinib 2 Jahre und mit Atezolizumab 16 Zyklen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 25
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Systemtherapie
+  - Therapiedauer
+  - adjuvant
+  - Konsolidierung
+  - Erhaltungstherapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat plannedSystemicTherapyDuration), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: SCLC und weitere Empfehlungen ergänzt (8.49, 8.50, 8.68, 8.82, 8.98, 9.18); auf Therapien
+        mit fester Dauer begrenzt; lokaler Platzhalter durch einen Code aus dem NCI Thesaurus ersetzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Onkopedia NSCLC gibt die Dauer teils in Zyklen an, zum Beispiel Atezolizumab über 16 Zyklen (S.
+    25). Sollen Zyklen in Monate umgerechnet oder als Zyklen eingetragen werden?
+- id: I2
+  type: scope
+  status: open
+  text: Für die Erhaltung im Stadium IV nennt die S3-Leitlinie nur bei Nivolumab mit Ipilimumab eine feste
+    Dauer (Empf. 8.82 und 8.98). Für andere Immuntherapien ist die Dauer nicht ausreichend geklärt; die
+    zwei Jahre bei Pembrolizumab und Cemiplimab stammen aus den Zulassungsstudien (Empf. 8.86 und 8.102).
+    Onkopedia nennt beim SCLC mindestens zwei Jahre oder bis zum Progress (S. 25). Soll dort trotzdem
+    eine Dauer eingetragen werden?
+- id: I3
+  type: modelling
+  status: open
+  text: Wo wird festgehalten, dass eine Therapie ohne feste Dauer geplant ist, zum Beispiel bis zum Progress
+    (Empf. 8.69)? Ein leeres Feld lässt offen, ob die Angabe nur fehlt.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

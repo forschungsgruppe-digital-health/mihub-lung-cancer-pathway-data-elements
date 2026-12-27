@@ -1,0 +1,281 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.cardiovascularBaselineRisk.v0.1
+uuid: d368bcea-a325-4bde-bc63-04b76fb8214f
+schema_version: '2.1'
+name: cardiovascularBaselineRisk
+label_de: Herz- und Gefäßrisiko vor einer Tumortherapie, die das Herz schädigen kann
+definition_de: Einstufung, wie hoch das Risiko für Herz und Gefäße ist, bevor eine Tumortherapie beginnt,
+  die das Herz schädigen kann. Die Stufen sind gering, mäßig, hoch und sehr hoch. Grundlage sind Anamnese,
+  körperliche Untersuchung, Elektrokardiogramm (EKG) und Laborwerte, in der Regel auch eine Echokardiografie.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Stufen der S3-Leitlinie Supportive Therapie: gering = LA19542-2 „Low risk“, mäßig = LA29616-2
+    „Moderate risk“, hoch = LA19541-4 „High risk“, sehr hoch = LA29598-2 „Very high risk“. Das sind allgemeine
+    Antwortcodes von LOINC, die auch andere Skalen nutzen; deshalb gehört das Punktsystem immer zum Eintrag.
+    Eine Antwortliste mit genau diesen vier Codes hat LOINC nicht; die einzige mit LA29598-2 „Very high
+    risk“ nennt die mittlere Stufe LA22380-2 „Intermediate risk“. SNOMED CT hat keinen Code für ein sehr
+    hohes Risiko. Für den Score der Heart Failure Association und der International Cardio-Oncology Society
+    (HFA-ICOS) gibt es weder in SNOMED CT noch in LOINC einen Code (Suche an drei Servern, 2026-12-26).
+    827181004 Risk of cardiovascular disease meint das Risiko für Herz- und Gefäßkrankheiten allgemein,
+    nicht eigens den Schaden durch eine Tumortherapie.'
+  codings:
+  - system: snomed-ct
+    code: '827181004'
+    display: Risk of cardiovascular disease
+    role: concept
+  - system: loinc
+    code: LA19542-2
+    display: Low risk
+    role: value
+  - system: loinc
+    code: LA29616-2
+    display: Moderate risk
+    role: value
+  - system: loinc
+    code: LA19541-4
+    display: High risk
+    role: value
+  - system: loinc
+    code: LA29598-2
+    display: Very high risk
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.valueCodeableConcept; Observation.effectiveDateTime; Observation.method;
+    Observation.derivedFrom
+  notes: FHIR R4 (4.0.1), ohne Profil. method nennt das Punktsystem, derivedFrom verweist auf EKG, Laborwerte
+    und Echokardiografie. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür, und die Module
+    der Medizininformatik-Initiative (MII) haben kein Profil für die Risikostufe. Ein Profil für die Pumpfunktion
+    der linken Herzkammer enthält das MII-Modul Kardiologie, bisher nur als Abstimmungsentwurf (2027.0.0-ballot).
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/RiskAssessment
+  resource: RiskAssessment
+  path: RiskAssessment.prediction.qualitativeRisk; RiskAssessment.method; RiskAssessment.basis; RiskAssessment.occurrence[x]
+  notes: 'FHIR R4 (4.0.1), ohne Profil. Andere Möglichkeit: qualitativeRisk trägt die Stufe, basis verweist
+    auf die Befunde, aus denen sie sich ergibt.'
+instruction_de: 'Vor Beginn der Therapie die Stufe eintragen, mit Datum, geplanter Therapie und Punktsystem,
+  zum Beispiel dem Score der Heart Failure Association und der International Cardio-Oncology Society (HFA-ICOS).
+  Bisher Herzgesunde haben ein geringes Risiko (Statement 14.7, S. 772). Vor einer weiteren Therapie,
+  die das Herz schädigen kann, neu einstufen, denn die Art der Therapie geht in die Stufe ein. Teilangaben
+  sind: EKG mit zwölf Ableitungen; Nierenfunktion, Blutfette und der Langzeitwert des Blutzuckers (HbA1c;
+  unter 40 Jahren ohne Risiko nicht nötig); Troponin und natriuretische Peptide (BNP oder NT-proBNP) als
+  Ausgangswerte; Echokardiografie mit der Pumpfunktion der linken Herzkammer (LVEF) in Prozent, ersatzweise
+  eine Magnetresonanztomographie (MRT) des Herzens; Mitbetreuung durch die Kardiologie mit Datum. Verbindlichkeit:
+  Leitlinie (S3-Leitlinie Supportive Therapie, Empf. 14.2, soll, Grad A). Die S3-Leitlinie Lungenkarzinom
+  verweist bei Herzschäden auf diese Leitlinie (S. 471). Qualitätsindikator 5 zählt die Einstufung nur
+  mit dem HFA-ICOS-Score und nur bei Anthrazyklinen; beim nicht-kleinzelligen Lungenkarzinom (NSCLC) nennen
+  die gelesenen Quellen sie nicht als Behandlung. Onkopedia NSCLC verlangt die LVEF vor Entrectinib, wenn
+  Zeichen oder Risiken einer Herzschwäche bestehen. Krebsregister und Deutsche Krebsgesellschaft (DKG)
+  nennen die Einstufung nicht.'
+constraints_de: Das Risiko einer Lungenoperation steht in surgicalRiskAssessment, zusammen mit EKG und
+  Troponin vor der Operation; dort gibt es drei Stufen und einen anderen Zweck. Tag und Umfang der Untersuchungen
+  vor und während einer Therapie mit Immuncheckpoint-Inhibitoren, auch EKG und Troponin, stehen in immunotherapySafetyAssessment;
+  hier steht dann nur die Risikostufe. Die Messwerte zu Niere, HbA1c und Troponin stehen in laboratoryPanelTreatment,
+  Blutfette und natriuretische Peptide hier. Die Erkrankungen selbst, zum Beispiel Herzschwäche oder Bluthochdruck,
+  stehen in comorbidity, ein eingetretener Herzschaden in adverseEventCtcaeTreatment, verkalkte Herzkranzgefäße
+  aus der Früherkennung in coronaryArteryCalcification. Kontrollen des Herzens während und nach der Therapie
+  gehören nicht hierher.
+care_process:
+  trigger: Eine Tumortherapie ist geplant, die das Herz schädigen kann.
+  frequency:
+    patterns:
+    - once-per-line
+    notes: Vor jeder Therapie dieser Art, bevor sie beginnt.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - radiation-oncologist
+  role_notes: Die Therapie führen Fachärzt:innen für Hämatologie und Onkologie, Pneumologie oder Strahlentherapie
+    durch (DKG-Erhebungsbogen, Kap. 6.2.1.a). Wer einstuft, sagt die Leitlinie nicht. Bei hohem oder sehr
+    hohem Risiko sollte die Kardiologie vor Beginn mitbetreuen (Empf. 14.9).
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Target
+    label: zielgerichtete Therapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Immun
+    label: Immuntherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+evidence:
+  guideline_references:
+  - source: s3-supportive-2.1
+    section: 'Kap. 14.3, Empf. 14.2: Vor einer möglicherweise herzschädigenden Tumortherapie soll das
+      Risiko als gering, mäßig oder hoch bis sehr hoch eingestuft werden (starker Konsens, neu 2025)'
+    recommendation_grade: A
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 767
+  - source: s3-supportive-2.1
+    section: 'Kap. 14.3.1, Empf. 14.3: Zur Grunduntersuchung sollen Anamnese, körperliche Untersuchung,
+      EKG mit zwölf Ableitungen, Nierenfunktion, HbA1c und Blutfette gehören (Konsens, neu 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 767
+  - source: s3-supportive-2.1
+    section: 'Kap. 14.3.1, Empf. 14.4: Bei bekanntem Risiko oder geplanter herzschädigender Therapie sollten
+      Troponin, natriuretische Peptide und Echokardiografie dazukommen (starker Konsens, neu 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 768
+  - source: s3-supportive-2.1
+    section: 'Kap. 14.3.1, Empf. 14.6: Für die Einstufung kann der HFA-ICOS-Score benutzt werden (starker
+      Konsens, neu 2025)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 768
+  - source: s3-supportive-2.1
+    section: 'Kap. 14.3.3.3, Empf. 14.9: Bei hohem und sehr hohem Risiko sollte die Kardiologie vor Beginn
+      der Therapie mitbetreuen (starker Konsens, neu 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 772
+  - source: s3-supportive-2.1
+    section: 'Kap. 14.3.2, Tab. 148: Welche Herzuntersuchung bei hohem oder sehr hohem Risiko wichtig
+      ist, richtet sich nach der Therapie, zum Beispiel Immuncheckpoint-Inhibitoren, Osimertinib oder
+      Bestrahlung'
+    accessed: '2026-12-26'
+    locator: S. 771
+  - source: s3-supportive-2.1
+    section: 'Kap. 15, Tab. 161, Qualitätsindikator 5: Anteil der Patient:innen mit Anthrazyklinen, deren
+      Risiko mit dem HFA-ICOS-Score eingestuft wurde'
+    accessed: '2026-12-26'
+    locator: S. 816–817
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.2.3.3.11 und 6.2.3.3.16: Vor Entrectinib muss bei Zeichen oder Risiken einer Herzschwäche
+      die Pumpfunktion geprüft werden; unter Osimertinib kann sie nachlassen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 60, 62
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Herzrisiko
+  - Kardiotoxizität
+  - HFA-ICOS-Score
+  - EKG
+  - Echokardiografie
+  - Anthrazykline
+  - Qualitätsindikator
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat cardiovascularBaselineRisk), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Vier statt drei Risikostufen mit fester Codeliste, Teilangaben zu EKG, Labor, Echokardiografie
+        und Punktsystem, Abgrenzung zum Operationsrisiko und Reichweite von Qualitätsindikator 5 ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Für welche Therapien beim Lungenkarzinom ist die Einstufung nötig? Die Leitlinie nennt zum Beispiel
+    Immuncheckpoint-Inhibitoren und Hemmer von VEGF, HER2, BRAF, EGFR und ALK (S. 741). Bei EGFR-Hemmern
+    hält sie das Risiko für eher gering (S. 751). Als mögliches Vorgehen beschreibt sie vor EGFR- und
+    ALK-Hemmern trotzdem eine grundlegende Einschätzung des Risikos, vor Osimertinib dazu eine Echokardiografie
+    (Abb. 24, S. 798). Unter VEGF-Hemmern sowie RAF- und MEK-Hemmern hängen die Kontrollen von der Stufe
+    ab (Tab. 154, S. 785–786; Abb. 21, S. 793).
+- id: I2
+  type: clinical
+  status: open
+  text: Ist die Einstufung auch vor Cisplatin nötig? Onkopedia nennt Herzschäden unter seinen schweren
+    Nebenwirkungen (NSCLC S. 54, SCLC S. 36). Die S3-Leitlinie Supportive Therapie zählt es zu den Wirkstoffen
+    mit eher geringem Risiko für Herz und Gefäße (S. 760 und 763).
+- id: I3
+  type: source
+  status: open
+  text: 'Passt Qualitätsindikator 5 für Lungenkrebszentren? Er zählt nur Anthrazykline. Beim NSCLC nennen
+    die gelesenen Quellen sie nicht als Behandlung. Beim SCLC nennt die S3-Leitlinie Lungenkarzinom sie
+    als eine Möglichkeit der Zweitlinie (Empf. 9.24, S. 438), rät bei gleichzeitiger Bestrahlung aber
+    davon ab (Empf. 9.12, S. 421). Onkopedia SCLC ist nicht eindeutig: In der Primärtherapie werden sie
+    wegen der Herzschäden nicht mehr eingesetzt (S. 21), gelten aber als Ersatz in der Erstlinie, wenn
+    Platin nicht möglich ist (S. 36).'
+- id: I4
+  type: source
+  status: open
+  text: Ist der HFA-ICOS-Score Pflicht? Qualitätsindikator 5 zählt nur ihn (S. 816), Empf. 14.6 stellt
+    ihn frei (kann, S. 768).
+- id: I5
+  type: clinical
+  status: open
+  text: Drei oder vier Stufen? Empf. 14.2 fasst hohes und sehr hohes Risiko zusammen (S. 767), Empf. 14.9
+    (S. 772) und der HFA-ICOS-Score (S. 769) nennen beide getrennt. Das Element führt vier.
+- id: I6
+  type: terminology
+  status: open
+  text: 'Für den HFA-ICOS-Score gibt es keinen Standardcode. Wie wird das Punktsystem eingetragen: als
+    Text oder mit einem lokalen Code?'
+- id: I7
+  type: mapping
+  status: open
+  text: Qualitätsindikator 5 lässt sich mit dem onkologischen Basisdatensatz nicht berechnen (S. 813).
+    Aus welchem System soll die Angabe kommen?
+- id: I8
+  type: modelling
+  status: open
+  text: 'EKG und Troponin stehen je nach Anlass in drei Elementen: hier, vor einer Operation in surgicalRiskAssessment
+    und wegen einer Immuntherapie in immunotherapySafetyAssessment. Troponin, HbA1c und Nierenwerte stehen
+    auch in laboratoryPanelTreatment, Nierenwerte außerdem in baselineLaboratoryPanel. Sollen diese Untersuchungen
+    eigene Elemente werden, damit nichts doppelt erfasst wird?'
+- id: I9
+  type: scope
+  status: open
+  text: Die Kontrollen des Herzens während der Therapie sollten sich nach dem Ausgangsrisiko richten (Empf.
+    14.14, S. 776), und nach dem Ende der Therapie wird das Risiko erneut eingestuft (S. 805–806). Nur
+    die Untersuchungen unter Immuncheckpoint-Inhibitoren haben ein Element (immunotherapySafetyAssessment).
+    Braucht es für die übrigen eines, auch in der Phase Nachsorge?
+- id: I10
+  type: modelling
+  status: open
+  text: Das Rollenregister kennt keine Rolle für die Kardiologie. Die Leitlinie sieht ihre Mitbetreuung
+    vor (Empf. 14.8 bis 14.10), und die Richtlinie des Gemeinsamen Bundesausschusses zur ambulanten spezialfachärztlichen
+    Versorgung zieht sie bei Lungentumoren hinzu (S. 57). Soll das Register ergänzt werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

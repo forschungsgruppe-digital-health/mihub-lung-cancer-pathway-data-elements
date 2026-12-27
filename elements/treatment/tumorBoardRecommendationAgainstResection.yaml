@@ -1,0 +1,170 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.tumorBoardRecommendationAgainstResection.v0.1
+uuid: ef1ee60c-003f-4d5f-b057-b4ff64fcef44
+schema_version: '2.1'
+name: tumorBoardRecommendationAgainstResection
+label_de: Empfehlung der Tumorkonferenz gegen eine Resektion
+definition_de: Angabe, ob die Tumorkonferenz bei einem frühen nicht-kleinzelligen Lungenkarzinom (NSCLC)
+  von einer Resektion abrät, weil die Patient:in allgemein oder funktionell nicht operabel ist.
+phase: treatment
+tumor_entity:
+- NSCLC
+category: versorgungsplanung
+datatype: boolean
+cardinality: 0..*
+value_set:
+  standard_binding_status: no-standard-found
+  notes: 'Werte: ja oder nein. In SNOMED CT und LOINC fand sich kein Code für ein Abraten durch die Tumorkonferenz
+    (Suche 2026-12-26). Näherungen sind SNOMED CT 183965009 „Surgery not indicated“ und 275935009 „Surgery
+    contraindicated“; beide nennen weder die Konferenz noch die Resektion der Lunge.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/CarePlan
+  resource: CarePlan
+  path: CarePlan.activity.detail.code (Operation); CarePlan.activity.detail.doNotPerform = true; CarePlan.activity.detail.reasonCode
+  notes: 'FHIR R4 (4.0.1), ohne Profil: doNotPerform sagt, dass eine Maßnahme nicht durchgeführt werden
+    soll; der Grund steht in reasonCode. Das MII-Profil Tumorkonferenz (Onkologie 2026.0.3) lässt beide
+    Felder zu, beschreibt aber keine Empfehlung gegen eine Behandlung. Der onkologische Basisdatensatz
+    (oBDS 3.1.0) hat kein Feld dafür; sein Schlüssel OP meint eine empfohlene Operation.'
+instruction_de: 'Beim NSCLC im Stadium I oder IIA eintragen, sobald die Tumorkonferenz über eine Resektion
+  beraten hat. „Ja“ heißt: Die Konferenz rät ab, weil die Patient:in allgemein oder funktionell nicht
+  operabel ist. „Nein“ heißt: Sie rät nicht aus diesem Grund ab. Die Deutsche Krebsgesellschaft (DKG)
+  zählt in Kennzahl 19 nur Fälle mit histologischer Sicherung. Im klinischen Stadium II und III soll die
+  Tumorkonferenz außerdem die Operabilität gemeinsam festlegen und dokumentieren (Leitlinie, Empf. 8.26);
+  das steht in operabilityAssessment. Verbindlichkeit: Zertifizierung (DKG, nur zertifizierte Zentren:
+  Nenner von Kennzahl 19) und Qualitätsindikator 11 der S3-Leitlinie (Nenner); eine eigene Pflicht, das
+  Abraten zu dokumentieren, nennen beide nicht.'
+constraints_de: Hier steht nur die Empfehlung der Tumorkonferenz (Teilangabe zu tumorBoardTherapyRecommendation).
+  Die Beurteilung der Operabilität steht in operabilityAssessment, die Einstufung der Resektabilität im
+  Stadium II und III in resectabilityClassification. Lehnt die Patient:in eine empfohlene Operation ab,
+  ist das keine Empfehlung gegen die Resektion, sondern eine Abweichung (tumorBoardRecommendationDeviation).
+  Die Bestrahlung selbst steht in radiotherapyTechnique.
+care_process:
+  trigger: Die Tumorkonferenz berät bei einem frühen NSCLC über eine Resektion.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Beratung in der Tumorkonferenz ein Eintrag.
+  responsible_roles:
+  - tumor-board
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+evidence:
+  guideline_references:
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 19: Der Nenner sind Primärfälle mit NSCLC im Stadium IA, IB und IIA (N0), denen
+      die Tumorkonferenz von der Resektion abrät; derzeit ohne Sollvorgabe'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 19
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Qualitätsindikator 11: Der Nenner sind Neuerkrankte mit NSCLC im Stadium I/IIA,
+      denen die Tumorkonferenz von der Resektion abrät (neu 2022)'
+    accessed: '2026-12-26'
+    locator: S. 508
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu Kennzahl 19: Der Nenner nennt Stadium I/IIA; Fälle ohne histologische Sicherung zählen
+      nicht (06.07.2023)'
+    accessed: '2026-12-26'
+    locator: S. 13
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.1, Empf. 8.10: Allgemein oder funktionell Inoperablen mit NSCLC im Stadium I soll
+      eine stereotaktische Bestrahlung angeboten werden (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 209
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.72: Auch im Stadium IIA (N0) soll allgemein oder funktionell Inoperablen
+      mit NSCLC eine stereotaktische Bestrahlung angeboten werden (starker Konsens, neu 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 275
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.6, Abb. 12: Im Stadium I legt das Thorax-Onkologische Tumorboard Operabilität und
+      Resektabilität vor der Operation gemeinsam fest; die Ablehnung der Operation ist ein eigener Weg'
+    accessed: '2026-12-26'
+    locator: S. 227
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.26: Bei NSCLC im klinischen Stadium II/III soll das Thorax-Onkologische
+      Tumorboard die Operabilität gemeinsam festlegen und dokumentieren (starker Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 233
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Tumorkonferenz
+  - Resektion
+  - Inoperabilität
+  - Stereotaxie
+  - Kennzahl 19
+  - Qualitätsindikator 11
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Aus dem alten Entwurf tumorBoardTherapyRecommendation herausgelöst, weil DKG-Kennzahl 19
+        und Qualitätsindikator 11 genau diese Angabe brauchen und das Register keinen Schlüssel dafür
+        hat
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: 'Die Stadien weichen voneinander ab: Qualitätsindikator 11 und die DKG-FAQ nennen I und IIA, Kennzahl
+    19 nennt IA, IB und IIA nur bei N0, Empf. 8.10 nennt nur I, Empf. 8.72 nennt IIA bei N0. Für welche
+    Stadien soll die Angabe gelten?'
+- id: I2
+  type: clinical
+  status: open
+  text: Die Nenner von Kennzahl 19 und Qualitätsindikator 11 nennen keinen Grund für die Empfehlung; die
+    Überschriften sprechen von Inoperabilität. Zählt auch ein Abraten aus einem anderen Grund, und soll
+    der Grund mit eingetragen werden?
+- id: I3
+  type: modelling
+  status: open
+  text: operabilityAssessment enthält die funktionelle Operabilität schon. Genügt es, diese Angabe daraus
+    abzuleiten, oder ist das Abraten der Konferenz eigens einzutragen?
+- id: I4
+  type: scope
+  status: open
+  text: Kennzahl 22 der DKG fragt im Stadium III nach klarer Inoperabilität. Auch Empf. 8.75 (S. 276)
+    setzt im Stadium III voraus, dass die Patient:in nach Entscheidung des Tumorboards nicht für eine
+    Operation oder Radiochemotherapie geeignet ist. Soll dieses Element auch dort gelten, oder reicht
+    operabilityAssessment?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.tumorBoardTherapyRecommendation.v0.1

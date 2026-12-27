@@ -1,12 +1,12 @@
 # Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
-id: mihub.lung.surveillance.systemicTherapyRegimen.v0.1
+id: mihub.lung.surveillance.systemicTherapyRegimen.v0.2
 uuid: 948cb11a-1e41-550d-bc52-0b2fd3c348b0
 schema_version: '2.0'
 name: systemicTherapyRegimen
-label_de: Aktuelles Systemtherapie-Regime
-definition_de: Codiertes aktuelles tumorspezifisches Systemtherapie-Regime (Chemotherapie, zielgerichtete
-  Therapie, Immuntherapie inkl. Checkpoint-Inhibitoren und bispezifischer T-Zell-Engager wie Tarlatamab,
-  Kombinationen) einschließlich Erhaltungs- und Konsolidierungstherapie.
+label_de: Systemtherapie-Regime ab der zweiten Linie
+definition_de: Systemische Tumortherapie ab der zweiten Therapielinie mit ihren Wirkstoffen. Eine Erhaltung
+  in dieser Linie ist ein eigener Eintrag. Möglich sind Chemotherapie, zielgerichtete Therapie, Immuntherapie
+  (auch bispezifische T-Zell-Engager wie Tarlatamab) und Kombinationen.
 phase: surveillance
 tumor_entity:
 - NSCLC
@@ -57,12 +57,23 @@ value_set:
     code: L01FX33
     display: tarlatamab
     role: value
+  - system: atc
+    code: L01CD02
+    display: docetaxel
+    role: value
+  - system: atc
+    code: L01CE01
+    display: topotecan
+    role: value
   standard_binding_status: mapped
   notes: Die gelisteten ATC-Codes (BfArM ATC) sind Beispiele; vorgesehen sind Wirkstoffe der ATC-Gruppe
     L01 „Antineoplastische Mittel“. Ein Kombinationsregime wird als mehrere Werte dieses Elements abgebildet
     (Kardinalität 0..*; je Wirkstoff ein CodeableConcept mit einem ATC-Coding bzw. eine MedicationStatement),
     nicht als mehrere Codings innerhalb eines CodeableConcept (diese gelten in FHIR als alternative Codierungen
-    desselben Konzepts). Der Protokollname kann ergänzend als Text erfasst werden.
+    desselben Konzepts). Der Protokollname kann ergänzend als Text erfasst werden. Teilangabe Therapieart
+    mit den Schlüsseln des onkologischen Basisdatensatzes (oBDS 16.3), zum Beispiel CH = Chemotherapie,
+    IM = Immun- oder Antikörpertherapie, ZS = zielgerichtete Substanzen, CI = CH und IM, SO = Sonstiges;
+    die ganze Liste steht in systemicTherapyRegimenTreatment.
 standard_mappings:
 - standard: obds
   profile_or_url: https://www.basisdatensatz.de/basisdatensatz
@@ -74,9 +85,10 @@ standard_mappings:
     Je Substanz ein Eintrag, entweder als Bezeichnung (Freitext) oder als ATC-Code der 5. Ebene mit ATC-Version
     (Jahr); die ATC-Codes des Elements passen ohne Umsetzung. Protokoll ist optionaler Freitext (übliche
     Abkürzung des Protokollnamens). Therapieart (Pflicht): CH, HO, IM, ZS, CI, CZ, CIZ, IZ, SZ, AS, WS,
-    WW, SO; das Element führt sie nicht (siehe offener Punkt ''Repräsentation Regime''). Weitere Pflichtangaben
-    der Meldung, die das Element nicht trägt: Intention (16.1), Stellung zur operativen Therapie (16.2),
-    Beginn (16.5), Nebenwirkungen. Feldseiten: https://www.basisdatensatz.de/feld/213/systemische-therapie-substanz,
+    WW, SO; Teilangabe des Elements. Weitere Angaben der Meldung stehen in eigenen Elementen: Intention
+    (16.1) in systemicTherapyIntent, Stellung zur operativen Therapie (16.2) in systemicTherapySetting,
+    Beginn und Ende (16.5, 16.8) in systemicTherapyPeriod, Grund des Endes (16.7) in systemicTherapyEndReason,
+    Nebenwirkungen (15) in adverseEventCtcae mit adverseEventCtcaeGrade. Feldseiten: https://www.basisdatensatz.de/feld/213/systemische-therapie-substanz,
     https://www.basisdatensatz.de/feld/211/systemische-therapie-protokoll.'
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie-medikation
@@ -94,9 +106,9 @@ standard_mappings:
   notes: 'MII KDS Onkologie 2026.0.3 (MII_PR_Onko_Systemische_Therapie, abgeleitet von MII Prozedur).
     Das Regime als Ganzes ist eine Procedure. Procedure.usedCode (0..*, MS) ist extensible an mii-vs-onko-systemische-therapie-protokolle
     gebunden (z. B. PE, CarboTax, Gem-Cis) und entspricht dem Regime-/Protokollnamen, den das Element
-    bisher nur als Freitext vorsieht. Pflichtangaben des Profils, die das Element nicht trägt (siehe Issue):
-    Procedure.extension:Intention (1..1, REQUIRED mii-vs-onko-systemische-therapie-intention: K/P/S/X)
-    und performedPeriod.start (1..1). Die Therapieart steht in Procedure.code.coding:systemische_therapie_art
+    bisher nur als Freitext vorsieht. Pflichtangaben des Profils, die in systemicTherapyIntent und systemicTherapyPeriod
+    stehen: Procedure.extension:Intention (1..1, REQUIRED mii-vs-onko-systemische-therapie-intention:
+    K/P/S/X) und performedPeriod.start (1..1). Die Therapieart steht in Procedure.code.coding:systemische_therapie_art
     (0..1, MS, REQUIRED mii-vs-onko-systemische-therapie-art, u. a. CH Chemotherapie, IM Immun-/Antikörpertherapie,
     ZS zielgerichtete Substanzen, CI Chemo- + Immun-/Antikörpertherapie, CZ, CIZ, IZ). Die Substanzen
     (ATC) hängen als MedicationStatement (mii-pr-onko-systemische-therapie-medikation) über partOf an
@@ -111,9 +123,13 @@ standard_mappings:
     Therapieintention über die Extension http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-procedure-intent
     (Slice treatmentIntent). Für Verordnungen analog http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-related-medication-request.
     Ein Profil für das Regime als Ganzes hat mCODE STU4 nicht.
+constraints_de: Jedes Regime wird nur einmal erfasst. In systemicTherapyRegimenTreatment stehen die erste
+  Therapielinie im Stadium IV und ihre Erhaltung, alle Systemtherapien vor oder nach einer Operation,
+  zusammen mit einer Strahlentherapie oder nach ihr und eine alleinige Systemtherapie im Stadium III.
+  Die Nummer der Linie steht in therapyLineNumber, die gesamte laufende Medikation in currentMedicationPlan.
 care_process:
-  trigger: Therapieinitiierung, Linienwechsel sowie jede Änderung der Substanzen innerhalb der Linie (z.
-    B. Wechsel auf Erhaltungs- oder Konsolidierungstherapie)
+  trigger: Beginn einer Therapielinie ab der zweiten Linie sowie jede Änderung der Substanzen innerhalb
+    dieser Linie (zum Beispiel Wechsel auf eine Erhaltung)
   frequency:
     patterns:
     - per-line
@@ -142,25 +158,6 @@ evidence:
     recommendation_grade: EK
     accessed: '2026-12-20'
     locator: Kap. 16.4, Empf. 16.9 (EK, Starker Konsens, geprüft 2026), S. 499
-  - source: onkopedia-nsclc-2025-04
-    section: Kap. 6 Therapie
-    accessed: '2026-10-15'
-    locator: Kap. 6.1.6.2 Stadium IVB mit multiplen Metastasen (innerhalb Kap. 6 Therapie)
-  - source: onkopedia-sclc-2026-08
-    section: Kap. 6.1.1.4.1.6 (Immun-Erhaltung ≥ 2 Jahre oder bis Progress); Kap. 6.1.1.2.1 (Durvalumab-Konsolidierung
-      LD, 2 Jahre)
-    accessed: '2026-10-15'
-    locator: Kap. 6.1.1.4.1.6 Erhaltungstherapie
-  - source: s3-lungenkarzinom-5.1
-    section: 'Kap. 9.6.1 Empf. 9.19 (SCLC Stadium IV: Chemo-Immuntherapie Platin/Etoposid + PD-L1-/PD-1-Antikörper;
-      modifiziert 2026)'
-    recommendation_grade: A
-    evidence_level:
-      value: ⊕⊕⊕⊕
-      scale: grade
-    accessed: '2026-10-15'
-    locator: Kap. 9.6.1 Empf. 9.19 (Empfehlungsgrad A, Evidenzlevel ⊕⊕⊕⊕, Starker Konsens, modifiziert
-      2026), S. 431
   - source: s3-lungenkarzinom-5.1
     section: Kap. 9.6.2 Empf. 9.23 (Tarlatamab als systemische Zweitlinientherapie des SCLC; neu 2026)
     recommendation_grade: B
@@ -170,6 +167,16 @@ evidence:
     accessed: '2026-10-15'
     locator: Kap. 9.6.2 Rezidivtherapie, Empf. 9.23 (Empfehlungsgrad B, Evidenzlevel ⊕⊕⊕⊕, Konsens, neu
       2026), S. 437
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.6.2.2.2: Zweitlinientherapie ohne Nachweis einer Zielstruktur, mit den Optionen
+      Checkpoint-Inhibitor und Docetaxel'
+    accessed: '2026-12-27'
+    locator: Druckfassung S. 50
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.2: Auswahl der Zweitlinientherapie nach Stadium, Allgemeinzustand, Vortherapie
+      und therapiefreier Zeit; Wirkstoffe wie Topotecan in Kap. 6.1.2.2.1'
+    accessed: '2026-12-27'
+    locator: Druckfassung S. 26 und 29
 iso13972_metadata:
   type: medication
   keywords:
@@ -178,7 +185,7 @@ iso13972_metadata:
   authors:
   - MiHUB Konsortium AP8 — Datenelement-Erhebung
   endorsing_authority: MiHUB Konsortium AP8
-  version_number: 0.1.2
+  version_number: 0.2.0
   creation_date: '2026-05-04'
   publication_status: AuthorDraft
   publisher: MiHUB Konsortium AP8
@@ -228,15 +235,24 @@ provenance:
         Rollen, Quellen und offene Punkte strukturiert; Version unverändert'
     reference: docs/audit-log.md §13, §14; docs/reviews/2026-10-14-zweitpruefung.md; docs/audit-log.md
       §17; docs/audit-log.md §21; docs/audit-log.md §25; docs/audit-log.md §26; docs/audit-log.md §32
-  - version: 0.1.2
-    date: '2026-12-25'
+  - version: 0.2.0
+    date: '2026-12-27'
+    id: mihub.lung.surveillance.systemicTherapyRegimen.v0.1
     changes:
     - date: '2026-12-25'
       change: Seitenangabe der Empf. 9.19 der S3-Leitlinie Lungenkarzinom berichtigt (S. 431).
     - date: '2026-12-25'
       change: 3 Schritte der Pfadmodelle (mihub-lung-cancer-pathway v0.7.0-rc.3) zugeordnet; Zuordnung
         als „wahrscheinlich“ eingeschätzt.
-    reference: docs/audit-log.md §37; docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: Fünf Teilangaben zur Systemtherapie verknüpft; in den Zuordnungen zum Krebsregister und
+        zum FHIR-Profil genannt, wo sie stehen; offenen Punkt I1 um die Frage zur Intention gekürzt, sie
+        ist beantwortet.
+    - date: '2026-12-27'
+      change: Auf Systemtherapien ab der zweiten Therapielinie eingegrenzt (Bedeutungsänderung). Fundstellen
+        zu Erstlinie und Konsolidierung stehen jetzt in systemicTherapyRegimenTreatment; Fundstellen zur
+        Zweitlinie und zwei Wirkstoffe der Zweitlinie ergänzt.
+    reference: docs/audit-log.md §37; docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -273,11 +289,23 @@ issues:
     z. B. CH, IM, ZS, CI, CZ, CIZ, IZ), Pflicht-Intention (extension:Intention 1..1, K/P/S/X), Beginn
     (performedPeriod.start 1..1) und optional kodiertem Protokoll (usedCode, extensible mii-vs-onko-systemische-therapie-protokolle).
     Die Substanzen sind einzelne MedicationStatements (mii-pr-onko-systemische-therapie-medikation), die
-    über partOf (1..*) auf diese Procedure verweisen. Das Element enthält nur ATC-Substanzcodes; den Protokollnamen
-    sieht es nur als Freitext vor (value_set.notes). oBDS trennt ebenso Therapieart (16.3), Protokoll
-    (16.4, Freitext) und Substanz (16.6, ATC oder Bezeichnung). Zu entscheiden: ob Therapieart und Protokoll
-    als eigene Kodierung im Element (oder in eigenen Elementen) geführt bzw. aus den ATC-Codes abgeleitet
-    werden, und ob die Intention über das Element treatmentIntent (Phase primarycare) verknüpft wird.'
+    über partOf (1..*) auf diese Procedure verweisen. Codiert sind im Element nur die Wirkstoffe (ATC);
+    die Therapieart ist eine Teilangabe mit den Schlüsseln des oBDS, der Protokollname Freitext (value_set.notes).
+    oBDS trennt ebenso Therapieart (16.3), Protokoll (16.4, Freitext) und Substanz (16.6, ATC oder Bezeichnung).
+    Zu entscheiden: ob das Protokoll als eigene Kodierung geführt wird. Die Intention steht jetzt in systemicTherapyIntent
+    und ist als Teil verknüpft. Das neue Element systemicTherapyRegimenTreatment führt je Kombination
+    einen Eintrag, dieses hier je Wirkstoff einen Wert. Beide Elemente sollten gleich aufgebaut sein;
+    welcher Aufbau gilt, ist noch zu entscheiden.'
 related_elements:
 - relation: specializes
   target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapyIntent.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapySetting.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapyPeriod.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapyCycleCount.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.systemicTherapyEndReason.v0.1

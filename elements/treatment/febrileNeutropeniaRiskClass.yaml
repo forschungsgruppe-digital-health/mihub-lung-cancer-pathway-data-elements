@@ -1,0 +1,227 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.febrileNeutropeniaRiskClass.v0.1
+uuid: 302ce62c-af4d-4222-b845-78d638b8e133
+schema_version: '2.1'
+name: febrileNeutropeniaRiskClass
+label_de: Risikoklasse für eine febrile Neutropenie
+definition_de: Einstufung in eine von vier Klassen, wie wahrscheinlich die geplante Tumortherapie zu Fieber
+  bei zu wenigen neutrophilen Granulozyten führt. Grundlage sind das Risiko des Therapieprotokolls und
+  persönliche Risikofaktoren.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Gesucht in SNOMED CT und LOINC am MII TermServ, an tx.fhir.de und tx.fhir.org, zum Beispiel
+    mit „febrile neutropenia“ und „neutropenia risk“ (Stand 2026-12-27): kein Code für die vier Klassen.
+    Dass Klasse 3 „ohne persönliche Risikofaktoren“ bedeutet, steht in Empf. 4.8 (S. 100) und Tab. 11
+    (S. 106), nicht im Statement 4.5 selbst. Teilangaben: Risiko des Protokolls in Prozent mit Quelle;
+    vorhandene Risikofaktoren.'
+  codings:
+  - system: local-no-standard-binding
+    code: fn-risk-class-1
+    display: 'Klasse 1: Risiko mindestens 20 %'
+    role: value
+  - system: local-no-standard-binding
+    code: fn-risk-class-2
+    display: 'Klasse 2: Risiko 10 bis unter 20 % und persönliche Risikofaktoren'
+    role: value
+  - system: local-no-standard-binding
+    code: fn-risk-class-3
+    display: 'Klasse 3: Risiko 10 bis unter 20 % ohne persönliche Risikofaktoren'
+    role: value
+  - system: local-no-standard-binding
+    code: fn-risk-class-4
+    display: 'Klasse 4: Risiko unter 10 %'
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/RiskAssessment
+  resource: RiskAssessment
+  path: RiskAssessment.prediction.qualitativeRisk; RiskAssessment.prediction.probability[x]; RiskAssessment.prediction.outcome;
+    RiskAssessment.basis; RiskAssessment.occurrence[x]
+  notes: FHIR R4 (4.0.1), ohne Profil. qualitativeRisk trägt die Klasse, probability[x] das Risiko des
+    Protokolls, outcome das Ereignis (SNOMED CT 409089005 „Febrile neutropenia“), basis verweist auf die
+    Risikofaktoren. Weder der onkologische Basisdatensatz (oBDS 3.1.0) noch das MII KDS Onkologie 2026.0.3
+    hat ein Feld dafür.
+instruction_de: 'Vor jedem Zyklus die persönlichen Risikofaktoren prüfen und die Klasse eintragen. Die
+  Leitlinie nennt Alter über 65 Jahre, schlechten Allgemeinzustand, schwere Begleiterkrankungen (zum Beispiel
+  fortgeschrittene chronisch obstruktive Lungenerkrankung, Herzschwäche, deutlich eingeschränkte Nierenfunktion),
+  einen weit fortgeschrittenen Tumor mit Beschwerden, eine frühere Systemtherapie und auffällige Laborwerte
+  wie eine Anämie. Eine Liste mit dem Risiko der einzelnen Protokolle enthält sie nicht; sie verweist
+  auf andere Leitlinien (S. 97). Von der Klasse hängt ab, ob vorbeugend ein Wachstumsfaktor für Granulozyten
+  (G-CSF) gegeben wird: Klasse 1 soll, Klasse 2 je nach Risikofaktoren, Klasse 3 und 4 sollte nicht. Verbindlichkeit:
+  Leitlinie (S3-Leitlinie Supportive Therapie, Empf. 4.3, soll, Expertenkonsens). Krebsregister und Deutsche
+  Krebsgesellschaft (DKG) verlangen die Klasse nicht.'
+constraints_de: Nur die Einschätzung vor dem Zyklus. Die Gabe von G-CSF steht in supportiveMeasure, eingetretenes
+  Fieber bei Neutropenie in adverseEventCtcaeTreatment. Allgemeinzustand, Begleiterkrankungen, frühere
+  Therapien und Laborwerte werden hier nur gewertet; sie stehen in ecogPerformanceStatusDiagnostics und
+  ecogPerformanceStatusSurveillance, comorbidity, cancerTreatmentHistory, baselineLaboratoryPanel, laboratoryPanelTreatment
+  und laboratoryPanelSurveillance. Bei einer Radiochemotherapie folgt aus der Klasse allein keine Gabe
+  von G-CSF (Empf. 4.20).
+care_process:
+  trigger: Ein Zyklus einer Systemtherapie wird geplant.
+  frequency:
+    patterns:
+    - per-cycle
+    notes: Die Risikofaktoren sollen vor jedem Zyklus geprüft werden (S3-Leitlinie Supportive Therapie,
+      Empf. 4.3).
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+evidence:
+  guideline_references:
+  - source: s3-supportive-2.1
+    section: 'Kap. 4.4, Statement 4.5: Vier Klassen nach dem Risiko des Protokolls, mit den Grenzen 10
+      und 20 %; Klasse 2 setzt persönliche Risikofaktoren voraus (starker Konsens, modifiziert 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 97
+  - source: s3-supportive-2.1
+    section: 'Kap. 4.3, Empf. 4.3: Vor jedem Zyklus sollen die persönlichen Risikofaktoren geprüft werden,
+      um das Gesamtrisiko einzuschätzen (starker Konsens, geprüft 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 94
+  - source: s3-supportive-2.1
+    section: 'Kap. 4.3, Statement 4.4: Alter, Allgemeinzustand, Begleiterkrankungen, Tumorlast, frühere
+      Therapien und Laborwerte erhöhen das Risiko wahrscheinlich, vor allem zusammen (starker Konsens,
+      modifiziert 2025)'
+    recommendation_grade: Statement
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 94
+  - source: s3-supportive-2.1
+    section: 'Kap. 4.6.1, Empf. 4.6: Bei soliden Tumoren und Klasse 1 soll vorbeugend G-CSF gegeben werden
+      (starker Konsens, modifiziert 2025)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 99
+  - source: s3-supportive-2.1
+    section: 'Kap. 4.6.1, Empf. 4.7: Bei Klasse 2 soll die Gabe von G-CSF von den persönlichen Risikofaktoren
+      abhängen (starker Konsens, modifiziert 2025)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 99
+  - source: s3-supportive-2.1
+    section: 'Kap. 4.6.1, Empf. 4.8: Bei Klasse 3, also ohne persönliche Risikofaktoren, sollte kein vorbeugendes
+      G-CSF gegeben werden (starker Konsens, modifiziert 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 100
+  - source: s3-supportive-2.1
+    section: 'Kap. 4.15, Empf. 4.20: Bei einer Radiochemotherapie sollte G-CSF nur im Rahmen etablierter
+      Protokolle vorbeugend gegeben werden (starker Konsens, neu 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 113
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.2.3.1.3 bis 6.2.3.1.7: Febrile Neutropenie unter Cisplatin in Kombination mit Paclitaxel
+      16 %, Docetaxel 11 %, Vinorelbin 9 %, Gemcitabin 4 %'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 54 und 55
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - febrile Neutropenie
+  - G-CSF
+  - Risikoklasse
+  - Chemotherapie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat febrileNeutropeniaRiskClass), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Klasse 3 ausdrücklich ohne persönliche Risikofaktoren (Empf. 4.8, Tab. 11); SNOMED CT 409089005
+        aus der Werteliste in die Zuordnung verschoben; Risikofaktoren, Folgen für G-CSF, Radiochemotherapie
+        und Häufigkeiten aus Onkopedia ergänzt; Verweis auf Kap. 12 der S3-Leitlinie Lungenkarzinom gestrichen
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Welche Liste gilt für das Risiko der Protokolle? Die S3-Leitlinie führt keine eigene, sondern
+    verweist auf die Leitlinien von ASCO, DGHO, EORTC und NCCN (S. 97). Sie warnt davor, sich allein auf
+    die Zulassungsstudie zu stützen (S. 98).
+- id: I2
+  type: source
+  status: open
+  text: In welche Klasse gehören Kombinationen mit einem Anthrazyklin beim kleinzelligen Lungenkarzinom
+    (SCLC)? Die Studien in der S3-Leitlinie liegen ohne G-CSF bei mindestens 20 %, zum Beispiel 32 % (S.
+    100 und 101). Onkopedia SCLC nennt 5 bis 10 % (Druckfassung S. 36).
+- id: I3
+  type: clinical
+  status: open
+  text: Ab wann gilt Klasse 2? Ein einzelner Risikofaktor reicht laut Leitlinie nicht unbedingt für G-CSF,
+    mehrere oder ein stark ausgeprägter schon eher (S. 96). Eine Mindestzahl nennt sie nicht.
+- id: I4
+  type: clinical
+  status: open
+  text: Wie wird eine febrile Neutropenie aus einem früheren Zyklus abgebildet? Andere Leitlinien empfehlen
+    nach ihr G-CSF für die folgenden Zyklen (S. 105). Unter den Risikofaktoren der S3-Leitlinie (Statement
+    4.4) fehlt sie; Tab. 10 (S. 96) nennt sie nur bei der EORTC.
+- id: I5
+  type: clinical
+  status: open
+  text: Unter gleichzeitiger Radiochemotherapie lag die Rate beim SCLC in einer Studie bei 22 %, wenn
+    kein G-CSF vorbeugend gegeben wurde (S. 114); das wäre Klasse 1. Nach Empf. 4.20 (S. 113) sollte G-CSF
+    dort nur in etablierten Protokollen gegeben werden. Wird die Klasse trotzdem eingetragen?
+- id: I6
+  type: source
+  status: open
+  text: Welche Klasse gilt für die Erhaltungstherapie mit Atezolizumab und Lurbinectedin beim SCLC im
+    Stadium IV? Die S3-Leitlinie Lungenkarzinom empfiehlt sie (Empf. 9.20, S. 434, sollte). In der Studie
+    dazu gehörte vorbeugendes G-CSF zum Protokoll (S. 435). Eine Klasse nennt die Leitlinie nicht.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

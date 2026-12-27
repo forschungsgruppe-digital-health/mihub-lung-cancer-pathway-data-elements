@@ -1,0 +1,191 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.tumorRegressionGrade.v0.1
+uuid: fc49b23e-3ce3-4fe3-ab03-a649221e0c6e
+schema_version: '2.1'
+name: tumorRegressionGrade
+label_de: Regressionsgrad am Resektat nach Vorbehandlung
+definition_de: Ausmaß der Tumorrückbildung durch die Vorbehandlung, mikroskopisch am Resektat bestimmt.
+  Eingetragen wird der Regressionsgrad (RG) I, IIa, IIb oder III nach dem Schema, das die S3-Leitlinie
+  empfiehlt (Regressionsgrading nach Junker).
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Code für das Element ist LOINC 81189-3 (Tumor regression [Type] in Tumor --post preoperative
+    therapy). In SNOMED CT passt kein Code genau: 396432002 „Status of regression of tumor“ ist zu allgemein,
+    und die Medizininformatik-Initiative (MII) nutzt ihn fest für die Gesamtbeurteilung im Verlauf. 1255600004
+    (Presence of regression of primary malignant neoplasm of lung after neoadjuvant antineoplastic therapy)
+    nennt keinen Grad und lässt die Lymphknoten weg. Werte nach der S3-Leitlinie (S. 174): RG I, RG IIa,
+    RG IIb und RG III. RG III = SNOMED CT 1285139003. RG I = 1285417007 ist eine Näherung, weil RG I auch
+    eine spontane Rückbildung einschließt. Für RG IIa und RG IIb gibt es keinen passenden Code: Die mittleren
+    Stufen in SNOMED CT (1285140001, 1285141002, 1285142009) nennen keine Prozentgrenzen. Das Schema selbst
+    fehlt in SNOMED CT, LOINC und den Wertelisten der MII (gesucht am MII TermServ, an tx.fhir.de und
+    an tx.fhir.org); die Stufe deshalb immer auch als Text angeben. Für den Anteil des lebenden Tumors
+    in Prozent gibt es 1285327002 (Percent viable malignant neoplasm after neoadjuvant antineoplastic
+    therapy).'
+  codings:
+  - system: loinc
+    code: 81189-3
+    display: Tumor regression [Type] in Tumor --post preoperative therapy
+    role: concept
+  - system: snomed-ct
+    code: '1285417007'
+    display: No response of neoplasm to antineoplastic neoadjuvant therapy
+    role: value
+  - system: snomed-ct
+    code: '1285139003'
+    display: Complete response of neoplasm to antineoplastic neoadjuvant therapy
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP oder Pathologie
+  path: 'Menge_Weitere_Klassifikation/Weitere_Klassifikation: Datum, Name, Stadium'
+  notes: oBDS 3.1.0; Felder 9.1 bis 9.3 der Feldbeschreibung von 2021. Der onkologische Basisdatensatz
+    hat kein eigenes Feld für den Regressionsgrad. In diesem Feld sind Name und Stufe Freitext; einen
+    festen Namen für das Schema gibt es nicht (siehe offene Punkte).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-weitere-klassifikationen
+  resource: Observation
+  path: Observation.code.text, Observation.valueCodeableConcept, Observation.effectiveDateTime
+  notes: MII KDS Onkologie 2026.0.3. Der Name der Einteilung steht als Text in code.text (Pflicht), denn
+    die Werteliste mii-vs-onko-weitere-klassifikationen enthält sie nicht.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.code, Observation.valueCodeableConcept, Observation.specimen
+  notes: MII KDS Pathologie 2026.0.2. Für den Grad als Einzelbeobachtung im strukturierten Bericht. Pflicht
+    sind ein Code, die Kategorie laboratory und der Abschnitt des Berichts.
+instruction_de: 'Nur eintragen, wenn vor der Operation eine Radio- und/oder Chemotherapie stattfand. Primärtumor
+  und regionäre Lymphknoten werden zusammen bewertet (S. 174). RG I: keine oder nur spontane Rückbildung.
+  RG IIa: Rückbildung durch die Therapie mit mindestens 10 % lebendem Tumor im Primärtumor und/oder mehr
+  als kleinen Herden in den Lymphknoten. RG IIb: weniger als 10 % im Primärtumor und/oder nur kleine Herde
+  in den Lymphknoten. RG III: kein lebender Tumor mehr, weder im Primärtumor noch in den Lymphknoten.
+  Laut Leitlinie ergibt sich aus RG IIb die ausgeprägte Rückbildung (major pathologic response, MPR) und
+  aus RG III die komplette (complete pathologic response, pCR) (S. 173). Verbindlichkeit: Leitlinie (Empf.
+  6.57, sollte; Vorlage für den Befundbericht, Tab. 47).'
+constraints_de: Nicht für Resektionen ohne Vorbehandlung. Ob der Tumor in der Bildgebung vor der Operation
+  fortgeschritten ist, steht in postNeoadjuvantRestaging. Die TNM-Kategorien nach der Vorbehandlung (Zusatz
+  y) stehen in pathologicalTnmClassification, der Tumorrest nach der Operation in residualTumorClassification.
+  MPR, pCR und der Prozentwert des lebenden Tumors haben kein eigenes Element.
+care_process:
+  trigger: Der Pathologiebefund zum Resektat nach einer Vorbehandlung liegt vor.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Resektion nach einer Vorbehandlung ein Wert.
+  responsible_roles:
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.9, Empf. 6.57: Nach Radio- und/oder Chemotherapie sollte die Rückbildung im Resektat
+      mikroskopisch bestimmt und nach Junker eingestuft werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 173
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.9, Hintergrund zu Empf. 6.57: Das Ausmaß der Rückbildung sagt unabhängig etwas
+      über die Prognose aus; MPR und pCR ergeben sich aus RG IIb und RG III'
+    accessed: '2026-12-26'
+    locator: S. 173
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.9, Hintergrund zu Empf. 6.57: Stufen RG I, IIa, IIb und III mit der Grenze 10 %
+      lebender Tumor im Primärtumor und dem Befund in den Lymphknoten'
+    accessed: '2026-12-26'
+    locator: S. 174
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.2, Tab. 47 (Stand 03/2025): Die Vorlage für den Befundbericht fragt nach dem Regressionsgrad
+      RG I bis III nach Radio- und/oder Chemotherapie'
+    accessed: '2026-12-26'
+    locator: S. 516
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.4, Hintergrund: Beim Pancoast-Tumor leben Patient:innen mit komplettem Ansprechen
+      oder weniger als 10 % lebendem Tumor im Resektat länger'
+    accessed: '2026-12-26'
+    locator: S. 230
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.3.1: Ohne komplettes Ansprechen im Resektat könnte eine adjuvante Immuntherapie
+      mehr nützen; Belege aus randomisierten Studien oder Metaanalysen fehlen dazu'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 24
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Regressionsgrading
+  - neoadjuvante Therapie
+  - pCR
+  - MPR
+  - Resektat
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat tumorRegressionGrade), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: RG I mit angenähertem Code, der Befund in den Lymphknoten bei RG IIa und RG IIb, das MII-Profil
+        für weitere Klassifikationen und die Fundstelle S. 230 ergänzt; SNOMED-Code 396432002 entfernt,
+        weil ihn die MII fest für die Gesamtbeurteilung im Verlauf nutzt; Kardinalität auf 0..* gesetzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 6 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Empf. 6.57 nennt nur Radio- und Chemotherapie. Gilt der Regressionsgrad auch, wenn vor der Operation
+    eine Immuntherapie oder eine zielgerichtete Therapie gegeben wurde, allein oder zusammen mit Chemotherapie?
+- id: I2
+  type: clinical
+  status: open
+  text: RG IIa und RG IIb verbinden Primärtumor und Lymphknoten mit „und/oder“. Welcher Grad gilt, wenn
+    der Primärtumor weniger als 10 % lebenden Tumor enthält, die Lymphknoten aber mehr als kleine Herde?
+- id: I3
+  type: mapping
+  status: open
+  text: Das Krebsregister hat kein eigenes Feld. Soll der Regressionsgrad im Feld für weitere Klassifikationen
+    gemeldet werden, und unter welchem Namen?
+- id: I4
+  type: source
+  status: open
+  text: Der Erhebungsbogen Pathologie der Deutschen Krebsgesellschaft (DKG) nennt den Regressionsgrad
+    nicht mehr; die Stelle ist gestrichen. Er verlangt aber die Angaben, die die Leitlinie fordert (Kap.
+    8.11). Gehört eine Angabe dazu, die nur empfohlen ist (Empf. 6.57, sollte)?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1

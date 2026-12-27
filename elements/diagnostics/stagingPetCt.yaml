@@ -1,0 +1,240 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.stagingPetCt.v0.1
+uuid: 1725743b-d283-464a-a3ac-21cca2251d85
+schema_version: '2.1'
+name: stagingPetCt
+label_de: Staging mit FDG-PET/CT
+definition_de: Datum der FDG-PET/CT (Positronen-Emissions-Tomographie mit Computertomographie), die vor
+  der Behandlung die Ausbreitung des Tumors klärt. Auch die FDG-PET/CT zur Abklärung eines Rundherds gehört
+  dazu (Vorschlag, siehe offene Punkte). FDG ist ein radioaktiv markierter, zuckerähnlicher Stoff (Fluor-18-Fluordesoxyglukose).
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: bildgebung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: Der Wert ist ein Datum; die Codes bezeichnen die Untersuchung. 443271005 steht für den ganzen
+    Körper, 725928006 für den Bereich von der Schädelbasis bis zur Mitte der Oberschenkel. Der Oberbegriff
+    ohne Körperregion ist 1373815000 „PET-CT using fluorodeoxyglucose (18-F)“ (im Bestand bei petCtFollowUp).
+    Mit Kontrastmittel-CT gibt es LOINC 82806-1 (PET+CT Guidance for localization of tumor of Whole body--
+    W 18F-FDG IV and W contrast IV). OPS 2026 nennt den Wirkstoff FDG nicht. Die Endstelle .0 steht für
+    eine Niedrigdosis-CT zur Bildkorrektur, .1 für eine diagnostische CT; bei .1 gilt das Datum auch für
+    stagingCtThoraxAbdomen.
+  codings:
+  - system: snomed-ct
+    code: '443271005'
+    display: PET CT of whole body using fluorodeoxyglucose (18-F)
+    role: concept
+  - system: snomed-ct
+    code: '725928006'
+    display: PET CT FDG (fluorodeoxyglucose) imaging of base of brain to mid-thigh
+    role: concept
+  - system: loinc
+    code: 81555-5
+    display: PET+CT Guidance for localization of tumor of Whole body-- W 18F-FDG IV
+    role: concept
+  - system: loinc
+    code: 81554-8
+    display: PET+CT Guidance for localization of tumor of Skull base to mid-thigh-- W 18F-FDG IV
+    role: concept
+  - system: ops
+    code: 3-752
+    display: Positronenemissionstomographie mit Computertomographie [PET/CT] des gesamten Körperstammes
+    role: concept
+  - system: ops
+    code: 3-753
+    display: Positronenemissionstomographie mit Computertomographie [PET/CT] des ganzen Körpers
+    role: concept
+  - system: ops
+    code: 3-754
+    display: Positronenemissionstomographie mit Computertomographie [PET/CT] des gesamten Körperstammes
+      und des Kopfes
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (coding:ops 3-752, 3-753 oder 3-754; coding:sct); Procedure.performed[x]; Procedure.reasonCode
+    (Anlass)
+  notes: 'MII KDS Basismodule 2027.0.0. Bei OPS-Kodierung verlangt das Profil zusätzlich eine SNOMED-CT-kodierte
+    Procedure.category. Alternative: MII KDS Bildgebung 2027.0.0, Profil mii-pr-bildgebung-bildgebungsprozedur
+    (davon abgeleitet, zusätzlich mit LOINC); es verlangt außerdem einen Verweis auf die Anforderung (basedOn).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.performedDateTime; Procedure.reasonCode (Anlass)
+  notes: FHIR R4 (4.0.1), ohne Profil. Im oBDS 3.1.0 gibt es kein Feld dafür.
+instruction_de: 'Nach jeder FDG-PET/CT zum Staging das Datum eintragen. Beim nicht-kleinzelligen Lungenkarzinom
+  (NSCLC) soll sie als Ganzkörper-Untersuchung im klinischen Stadium IB bis IIIB und bei wenigen Fernmetastasen
+  (Oligometastasierung) erfolgen (Empf. 6.6); im Stadium IA kann sie erfolgen (Empf. 6.7). Beim kleinzelligen
+  Lungenkarzinom (SCLC) sollte sie erfolgen, wenn Fernmetastasen nicht schon gesichert sind (Empf. 6.8);
+  sind sie gesichert, kann sie erfolgen (Empf. 6.9). Vor einer Operation des SCLC im Stadium I oder II
+  soll sie helfen, einen Befall der mediastinalen Lymphknoten (im Mittelfell) auszuschließen (Empf. 9.5).
+  Für die Frage, ob ein NSCLC im Stadium II oder III onkologisch resektabel ist, soll sie nicht älter
+  als 4 Wochen sein (Empf. 8.29). Eine PET/CT zur Abklärung eines Rundherds (Empf. 6.41) hat kein eigenes
+  Element. Vorschlag: auch sie hier eintragen und den Anlass angeben, Staging oder Abklärung eines Rundherds
+  (siehe offene Punkte). Ist keine FDG-PET möglich, stehen die Ersatzuntersuchungen in supplementaryStagingImaging.
+  Verbindlichkeit: Gesetz (Zeitpunkt und Art jeder Anwendung ionisierender Strahlung sind aufzuzeichnen,
+  § 85 Abs. 1 Strahlenschutzgesetz, StrlSchG); Zertifizierung (Deutsche Krebsgesellschaft, DKG, Kennzahl
+  10, nur zertifizierte Zentren, mindestens 80 %); Qualitätsindikator 9 der S3-Leitlinie; Leitlinie (Empf.
+  6.6, soll, Grad A).'
+constraints_de: Nur Untersuchungen vor Beginn der Behandlung. Die PET/CT in der Nachsorge steht in petCtFollowUp,
+  das Ergebnis der Kontrolle nach neoadjuvanter Therapie in postNeoadjuvantRestaging. Die PET/CT, auf
+  der eine Bestrahlungsplanung beruht (Empf. 8.65), wird in radiotherapyPlanAndRecord genannt. Enthält
+  die Untersuchung eine CT in voller diagnostischer Qualität, steht ihr Datum auch in stagingCtThoraxAbdomen.
+  Nicht gemeint ist die nuklearmedizinische Darstellung der Somatostatin-Rezeptoren (Empf. 6.11). Auffällige
+  Lymphknoten stehen in regionalLymphNodeImagingFinding, die Malignitätswahrscheinlichkeit eines Rundherds
+  in noduleMalignancyProbability, der Bericht in diagnosticReportDocument.
+care_process:
+  trigger: Staging vor Beginn der Behandlung; bei einem Rundherd die Abklärung des Malignitätsrisikos.
+  frequency:
+    patterns:
+    - per-imaging-event
+    notes: Je Untersuchung ein Eintrag.
+  responsible_roles:
+  - nuclear-medicine-physician
+  - radiologist
+  role_notes: Das Pfadmodell führt den Schritt bei der Nuklearmedizin. Bei einer PET mit diagnostischer
+    CT muss eine Fachärzt:in für Radiologie oder für Nuklearmedizin mit Zusatzbezeichnung Röntgendiagnostik
+    anwesend sein (DKG-Erhebungsbogen, Kap. 4.4).
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0d1rr00
+    label: Bildgebende Staging-Untersuchungen, Lane Nuklearmedizin
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.2.1, Empf. 6.6: Bei NSCLC mit Therapieoption soll im klinischen Stadium IB bis
+      IIIB und im oligometastasierten Stadium IV eine Ganzkörper-FDG-PET/CT erfolgen (starker Konsens,
+      geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 122
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 10: Anteil der Primärfälle mit NSCLC im klinischen Stadium IB bis IIIB, die eine
+      Ganzkörper-FDG-PET/CT zum Staging bekommen haben; Soll mindestens 80 %'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 10
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, Qualitätsindikator 9: Gezählt werden Patient:innen mit NSCLC im klinischen
+      Stadium IB bis IIIB und Ganzkörper-FDG-PET/CT zum Staging (neu 2022)'
+    accessed: '2026-12-26'
+    locator: S. 507
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 4.3: Eine geplante PET/CT erfolgt vor einer Behandlung mit Heilungsabsicht, nicht nach
+      der Operation, und bei Verdacht auf Oligometastasierung vor der Therapie'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.29: Für die Frage der onkologischen Resektabilität im Stadium II und
+      III soll eine FDG-PET/CT vorliegen, die höchstens 4 Wochen alt ist (starker Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 234
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.2.1, Empf. 6.8: Bei nachgewiesenem SCLC sollte eine FDG-PET/CT Stadium und Fernmetastasen
+      klären, wenn M1 nicht schon gesichert ist (starker Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 124
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.4, Empf. 6.41: Bei soliden Rundherden mit über 10 % Malignitätsrisiko (Brock-Modell)
+      sollte eine PET-CT angeboten werden, wenn der Herd für die PET groß genug ist (Konsens, geprüft
+      2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 140
+  - source: strlschg
+    section: '§ 85 Abs. 1 Satz 2 Nr. 2: Zeitpunkt und Art jeder Anwendung ionisierender Strahlung oder
+      radioaktiver Stoffe am Menschen sind aufzuzeichnen'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Staging
+  - PET/CT
+  - FDG
+  - Nuklearmedizin
+  - Ausbreitungsdiagnostik
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat stagingPetCt), 2026-12-26 an den Primärquellen
+      neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Element trägt nur noch das Datum (Grund bei fehlender PET/CT als offener Punkt), Kardinalität
+        0..* statt 0..1, Kennzahl 10 nach Datenblatt K1.1, Definition ohne „Ganzkörper“, PET/CT zur Abklärung
+        eines Rundherds aufgenommen (Vorschlag), PET/CT zur Bestrahlungsplanung abgegrenzt, Empf. 6.41,
+        8.29, 9.5 und § 85 StrlSchG ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Für die PET/CT zur Abklärung eines Rundherds (Empf. 6.41) gibt es kein eigenes Element. Soll sie
+    hier mit dem Anlass stehen oder ein eigenes Element bekommen, und zählt sie für Kennzahl 10, wenn
+    sich danach ein Karzinom bestätigt?
+- id: I2
+  type: scope
+  status: open
+  text: Kennzahl 10 und Qualitätsindikator 9 nennen keinen Ausschluss für Patient:innen, bei denen keine
+    PET/CT möglich ist. Soll der Grund festgehalten werden, wenn sie fehlt? Empf. 6.6 nennt nur medizinische
+    Gründe.
+- id: I3
+  type: clinical
+  status: open
+  text: „Ganzkörper“ ist in Leitlinie und Datenblatt nicht festgelegt. Zählt auch eine Untersuchung von
+    der Schädelbasis bis zur Mitte der Oberschenkel für Kennzahl 10?
+- id: I4
+  type: clinical
+  status: open
+  text: Empf. 6.6, Qualitätsindikator 9 und Kennzahl 10 nennen das Stadium IB bis IIIB, Empf. 8.29 das
+    ganze Stadium II und III. Auch Empf. 8.32 (S. 235) setzt im klinischen Stadium III bei Heilungsabsicht
+    eine PET/CT voraus. Was gilt im Stadium IIIC?
+- id: I5
+  type: source
+  status: open
+  text: Bei Oligometastasierung soll die Ganzkörper-FDG-PET/CT nach Empf. 6.6 (S. 122) erfolgen, nach
+    Empf. 8.154 (S. 389) sollte sie es; der Text auf S. 396 nennt sie Voraussetzung. Welche Verbindlichkeit
+    gilt?
+related_elements:
+- relation: hasPart
+  target: mihub.lung.diagnostics.regionalLymphNodeImagingFinding.v0.1

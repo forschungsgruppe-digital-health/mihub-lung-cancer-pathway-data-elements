@@ -1,0 +1,200 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.radiotherapyFractionationScheme.v0.1
+uuid: a25c500a-fe5b-4f8d-b235-7ee16d6d19da
+schema_version: '2.1'
+name: radiotherapyFractionationScheme
+label_de: Fraktionierungsschema der Strahlentherapie
+definition_de: Schema, nach dem die Gesamtdosis auf einzelne Bestrahlungen verteilt wurde, zum Beispiel
+  konventionell fraktioniert oder hyperfraktioniert akzeleriert.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Vier Werte sind vorgesehen. Konventionell fraktioniert = NCIt C182267, dort beschrieben als
+    Aufteilung der Gesamtdosis nach der üblichen Praxis. Hyperfraktioniert akzeleriert = NCIt C15745:
+    kleinere Einzeldosen, mehr als einmal am Tag; der Begriff ist dort der akzelerierten Bestrahlung untergeordnet.
+    Die NCIt-Codes kennt nur der MII TermServ (NCIt 26.0.5). Verkürztes Schema = SNOMED CT 870385001;
+    das ist eine Näherung, denn der Begriff umfasst jede hypofraktionierte Bestrahlung. „Einzeitbestrahlung“
+    (zum Beispiel 1 × 8 Gy) hat keinen Code; gesucht in SNOMED CT, NCIt, LOINC und OPS (2026-12-27). OPS
+    8-523.0 gilt nur für die einzeitige stereotaktische Bestrahlung. Diesen Wert als Text eintragen. Die
+    S3-Leitlinie zählt auch 1 × 10 Gy zu den verkürzten Schemata (S. 282); eine einzige Bestrahlung hier
+    trotzdem als Einzeitbestrahlung eintragen, weil das genauer ist.'
+  codings:
+  - system: ncit
+    code: C182267
+    display: Normofractionated Radiotherapy
+    role: value
+  - system: ncit
+    code: C15745
+    display: Hyperfractioned Radiation Therapy
+    role: value
+  - system: snomed-ct
+    code: '870385001'
+    display: Hypofractionated radiation therapy
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.extension (http://hl7.org/fhir/StructureDefinition/procedure-method)
+  notes: Der onkologische Basisdatensatz (oBDS 3.1.0) und der MII KDS Onkologie 2026.0.3 haben kein Feld
+    für das Schema. Sie kennen nur Gesamtdosis, Einzeldosis und Boost. Die FHIR-Erweiterung für die Methode
+    einer Prozedur nutzt auch die MII, dort für die Applikationsart.
+instruction_de: 'Zu jeder Bestrahlungsserie das Schema eintragen, nach dem bestrahlt wurde. Konventionell
+  fraktioniert bedeutet einmal täglich 1,8 bis 2 Gray (Gy). Ein Beispiel für hyperfraktioniert akzeleriert
+  ist zweimal täglich 1,5 Gy bis 45 Gy. Verkürzte Schemata sind zum Beispiel 10 × 3 Gy oder 5 × 4 Gy,
+  eine Einzeitbestrahlung 1 × 8 Gy. Bei einer definitiven Bestrahlung des kleinzelligen Lungenkarzinoms
+  das Schema immer angeben. Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft, DKG, Kennzahl
+  29, nur zertifizierte Zentren; Angabe freiwillig, derzeit ohne Vorgabe); Leitlinie (Empf. 9.16, sollte).'
+constraints_de: Die Zahlen zu Gesamtdosis, Einzeldosis und Fraktionen stehen in radiotherapyDoseFractionation.
+  Ob stereotaktisch bestrahlt wurde, steht in radiotherapyTechnique. Ob gleichzeitig eine Chemotherapie
+  lief, steht in chemoradiotherapySequence.
+care_process:
+  trigger: Eine Bestrahlungsserie beginnt.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Bestrahlungsserie ein Eintrag.
+  responsible_roles:
+  - radiation-oncologist
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+evidence:
+  guideline_references:
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 29: Anteil der Primärfälle mit SCLC und definitiver Strahlentherapie, die hyperfraktioniert
+      akzeleriert bestrahlt wurden; Angabe freiwillig, derzeit keine Vorgabe'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 29
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.2.3, Empf. 9.16: Beim SCLC im Stadium III sollte hyperfraktioniert akzeleriert
+      oder früh konventionell fraktioniert bestrahlt werden (Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 425
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.4: Beim hyperfraktionierten akzelerierten Schema gibt man zweimal täglich 1,5 Gy
+      über 15 Tage bis 45 Gy'
+    accessed: '2026-12-26'
+    locator: S. 428
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.1.2: Bevorzugt werden hyperfraktioniert akzeleriert zweimal täglich 1,5 Gy bis
+      45 Gy oder konventionell einmal täglich 1,8 bis 2 Gy bis höchstens 66 Gy'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 18
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.66: Konventionelle Fraktionierung bedeutet 1,8 bis 2 Gy am Tag (starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 273
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.74: Bei palliativer Bestrahlung im Brustraum sollten verkürzte Schemata
+      nach Zustand und Wunsch gewählt werden (starker Konsens, modifiziert 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 275
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Hintergrundtext: Beispiele für verkürzte Schemata sind 1 × 10 Gy, 5 × 4 Gy und
+      10 × 3 Gy'
+    accessed: '2026-12-26'
+    locator: S. 282
+  - source: s3-supportive-2.1
+    section: 'Kap. 10.4.3, Statement 10.25: Bei unkomplizierten Knochenmetastasen lindert eine einmalige
+      Bestrahlung mit 8 Gy den Schmerz so gut wie mehrere Fraktionen (starker Konsens, modifiziert 2025)'
+    recommendation_grade: Statement
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 420
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Strahlentherapie
+  - Fraktionierung
+  - hyperfraktioniert
+  - akzeleriert
+  - Einzeitbestrahlung
+  - SCLC
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: 'Neues Element: Die DKG-Kennzahl 29 und Empf. 9.16 unterscheiden nach dem Schema; im alten
+        Entwurf stand es nur als Beispiel in radiotherapyDoseFractionation'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Kennzahl 29 sagt nicht, welche Dosis als hyperfraktioniert akzeleriert zählt. Zählen auch 60 Gy
+    in 40 Fraktionen, die die S3-Leitlinie für Patient:innen in gutem Allgemeinzustand nennt (S. 426)?
+- id: I2
+  type: clinical
+  status: open
+  text: Eine stereotaktische Serie besteht aus wenigen hohen Einzeldosen. Zählt sie als verkürztes Schema,
+    oder braucht sie einen eigenen Wert? Onkopedia nennt sie beim nicht-kleinzelligen Lungenkarzinom neben
+    hyperfraktioniert und konventionell als eigene Möglichkeit (Kap. 6.2.2.1, Druckfassung S. 52). NCIt
+    kennt dafür C192420 „Ultrahypofractionated Radiation Therapy“ (Einzeldosen ab 5 Gy).
+- id: I3
+  type: clinical
+  status: open
+  text: Für die prophylaktische Schädelbestrahlung bevorzugt Empf. 9.17 der S3-Leitlinie (S. 427) Einzeldosen
+    von 2,5 oder 2 Gy. Zählen 2,5 Gy als verkürztes Schema? NCIt rechnet Einzeldosen von 2,4 bis 3,4 Gy
+    zur mäßigen Hypofraktionierung (C192419 „Moderately Hypofractionated Radiation Therapy“).
+- id: I4
+  type: modelling
+  status: open
+  text: Das Schema lässt sich zum Teil aus Einzeldosis, Fraktionen je Tag und Gesamtdosis ableiten. Soll
+    es eingetragen oder berechnet werden?
+- id: I5
+  type: terminology
+  status: open
+  text: Für die Einzeitbestrahlung fehlt ein Standardcode. Genügt der Eintrag als Text?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1

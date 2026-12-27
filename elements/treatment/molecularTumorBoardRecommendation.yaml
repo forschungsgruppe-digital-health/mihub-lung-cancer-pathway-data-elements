@@ -1,0 +1,247 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.molecularTumorBoardRecommendation.v0.1
+uuid: 17a24a09-8919-4e40-b9bc-af93cef3e437
+schema_version: '2.1'
+name: molecularTumorBoardRecommendation
+label_de: Empfehlung des molekularen Tumorboards
+definition_de: Empfehlung, die ein molekulares Tumorboard oder die Fallkonferenz des Modellvorhabens Genomsequenzierung
+  für die Patient:in ausspricht. Dazu gehören Therapieart, Wirkstoff, Evidenzgrad und die Genveränderung,
+  auf die sich die Empfehlung stützt.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Werte nach der Genomdatenverordnung: Teilnahme an einer klinischen Studie = 702475000; Systemtherapie
+    außerhalb der Zulassung = 439821009 (Näherung, der Begriff meint die Verordnung); humangenetische
+    Beratung = 788339009; erneute Diagnostik = 405825005 für eine erneute molekulare Untersuchung, 183825009
+    für eine neue Histologie und 86273004 für eine neue Biopsie; Operation = 387713003. Für die Systemtherapie
+    im Rahmen der Zulassung und für das Arzneimittel-Härtefallprogramm fand sich in SNOMED CT kein Code
+    (Suche 2026-12-26); sie werden als Text eingetragen. Die Codes für Studie, Beratung, Histologie und
+    Biopsie sind im Modul Molekulares Tumorboard der Medizininformatik-Initiative (MII) fest vorgegeben.
+    Welche erneute Diagnostik gemeint ist, sagt die Verordnung nicht; das Datenmodell der MII zum Modellvorhaben
+    meint nur die molekulare. Komponenten: Therapieart (auch vorbeugende Maßnahmen bei erblichen Tumoren)
+    und Wirkstoff (Wirkstoff nach der Anatomisch-Therapeutisch-Chemischen Klassifikation, ATC); Evidenzgrad,
+    zum Beispiel m1A bis m4 aus der Liste der MII, denn die Verordnung nennt keine Skala; stützende Genveränderung
+    mit Verweis auf driverAlterationFinding; Umsetzung der Empfehlung.'
+  codings:
+  - system: snomed-ct
+    code: '702475000'
+    display: Referral to clinical trial
+    role: value
+  - system: snomed-ct
+    code: '439821009'
+    display: Prescription of medication for unlicensed indication
+    role: value
+  - system: snomed-ct
+    code: '788339009'
+    display: Genetic consultation
+    role: value
+  - system: snomed-ct
+    code: '405825005'
+    display: Molecular genetic test
+    role: value
+  - system: snomed-ct
+    code: '183825009'
+    display: Refer for histology
+    role: value
+  - system: snomed-ct
+    code: '86273004'
+    display: Biopsy
+    role: value
+  - system: snomed-ct
+    code: '387713003'
+    display: Surgical procedure
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-therapieplan
+  resource: CarePlan
+  path: CarePlan.activity:extended/Studieneinschlussempfehlung.reference; CarePlan.activity:extended/Therapieempfehlung.reference;
+    CarePlan.activity:extended/HumangenetischeBeratung.reference; CarePlan.activity:extended/HistologieEvaluation.reference;
+    CarePlan.activity:extended/Biopsie.reference
+  notes: MII KDS Molekulares Tumorboard 2026.0.1. Je Empfehlung ein Verweis auf ein eigenes Profil. Eine
+    empfohlene Operation hat hier keinen eigenen Teil; möglich ist der Schlüssel OP in activity:obds.detail.code,
+    den das Profil von der Tumorkonferenz erbt. Der Stand der Umsetzung steht in status der einzelnen
+    Empfehlung. Das Profil mii-pr-mtb-follow-up-clinicalimpression nennt die umgesetzten Therapien und,
+    wenn der ganze Plan nicht umgesetzt wurde, den Grund. Der onkologische Basisdatensatz (oBDS 3.1.0)
+    hat kein Feld für das molekulare Tumorboard.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-therapieempfehlung
+  resource: MedicationRequest
+  path: MedicationRequest.medication[x]; MedicationRequest.extension:Evidenzgraduierung; MedicationRequest.reasonReference:StuetzendeMolekulareAlteration;
+    MedicationRequest.status
+  notes: 'MII KDS Molekulares Tumorboard 2026.0.1: Wirkstoff, Evidenzgrad (m1A bis m4), stützende Genveränderung
+    und Stand der Umsetzung (status) einer medikamentösen Empfehlung.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/LogicalModel/mii-lm-mvgenomseq-onkologie
+  resource: OnkologiePlan
+  path: OnkologiePlan.MolekularesTumorboard.EmpfehlungStudie, EmpfehlungBeratung, EmpfehlungReevaluation
+    und EmpfehlungOperation; OnkologiePlan.EmpfohleneStudie.Studienname, Substanzen, Evidenzgrad und Variante;
+    OnkologiePlan.Therapieempfehlung.EmpfehlungTyp, TherapeutischeStrategie, Substanz, Evidenzgrad und
+    Variante; OnkologieFollowup.Therapien
+  notes: MII KDS Onkologie 2026.0.3, logisches Modell für das Modellvorhaben Genomsequenzierung. EmpfehlungTyp
+    nennt als Beispiele den Einsatz innerhalb und außerhalb der Zulassung, das Härtefallprogramm und die
+    vorbeugende Behandlung, TherapeutischeStrategie die Therapieart. EmpfehlungReevaluation meint nur
+    die molekulare Diagnostik.
+instruction_de: 'Jede Empfehlung einzeln eintragen und mit der Vorstellung und der Genveränderung verknüpfen.
+  Ob sie umgesetzt wurde, später ergänzen. Verbindlichkeit: Gesetz nur im Modellvorhaben Genomsequenzierung
+  (§ 64e Fünftes Buch Sozialgesetzbuch, SGB V): Dort sind die Angaben spätestens drei Monate nach Abschluss
+  der Erhebung zu übermitteln (Genomdatenverordnung, § 4 Abs. 3 und Anlage Abschnitte V und VII). Außerhalb
+  des Modellvorhabens sieht die Deutsche Krebsgesellschaft (DKG, Erhebungsbogen 1.2.12) vor, dass das
+  zuweisende Zentrum die Empfehlung mit den genetischen Befunden bekommt.'
+constraints_de: Die Vorstellung selbst steht in molecularTumorBoardPresentation. Empfehlungen des Thorax-Onkologischen
+  Tumorboards stehen in tumorBoardTherapyRecommendation. Der tatsächliche Einsatz außerhalb der Zulassung
+  steht in offLabelUse, die Teilnahme an einer Studie in clinicalTrialParticipation, das Ergebnis der
+  Genanalyse in driverAlterationFinding. Der Beschluss über die Aufnahme in das Modellvorhaben gehört
+  zu genomeSequencingProjectParticipation.
+care_process:
+  trigger: Das molekulare Tumorboard gibt eine Empfehlung ab.
+  frequency:
+    patterns:
+    - per-event
+    - per-update
+    notes: Je Empfehlung ein Eintrag; die Umsetzung wird später ergänzt.
+  responsible_roles:
+  - tumor-board
+  role_notes: Gemeint ist das molekulare Tumorboard. Im Modellvorhaben übermittelt das teilnehmende Zentrum
+    die Daten (§ 2 Abs. 1 Genomdatenverordnung).
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_114o8ft
+    label: molekulares Tumorboard
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_07ykmjo
+    label: Behandlung planen
+evidence:
+  guideline_references:
+  - source: gendv
+    section: 'Anlage Abschnitt V Nr. 1 Buchst. d Doppelbuchst. bb und cc: Empfehlung zu einer Studie oder
+      zu einer Systemtherapie innerhalb oder außerhalb der Zulassung oder über ein Härtefallprogramm'
+    accessed: '2026-12-26'
+  - source: gendv
+    section: 'Anlage Abschnitt V Nr. 1 Buchst. d Doppelbuchst. dd, ee und jj: Empfehlung zu humangenetischer
+      Beratung, erneuter Diagnostik oder Operation'
+    accessed: '2026-12-26'
+  - source: gendv
+    section: 'Anlage Abschnitt V Nr. 1 Buchst. d Doppelbuchst. ff bis ii: Therapieart (auch Vorbeugung
+      bei erblichen Tumoren), Wirkstoff, Evidenzgrad und stützende Genveränderung; eine Skala für den
+      Evidenzgrad fehlt'
+    accessed: '2026-12-26'
+  - source: gendv
+    section: 'Anlage Abschnitt VII Nr. 1 Buchst. a: Für die Nachverfolgung ist anzugeben, ob eine Therapieempfehlung
+      der Fallkonferenz umgesetzt wurde'
+    accessed: '2026-12-26'
+  - source: gendv
+    section: '§ 2 Abs. 1 Nr. 3 und § 4 Abs. 3: Die Daten gehen an einen klinischen Datenknoten, spätestens
+      drei Monate nach Abschluss der Erhebung'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: '1.2.12: Die Empfehlung des molekularen Tumorboards geht mit den genetischen Befunden an
+      das zuweisende Zentrum'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.6.2, Empf. 8.137 und 8.138: Bei Resistenz unter ROS1-gerichteter Therapie sollte
+      das molekulare Tumorboard über weitere Substanzen beraten, auch außerhalb der Zulassung (beide starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 374
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.13, Empf. 8.151: Das Therapieangebot sollte auf der Genanalyse beruhen und molekulares
+      Tumorboard und Studien einschließen (starker Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 387
+  - source: sgb-5
+    section: '§ 64e Abs. 10: Für jede Person im Modellvorhaben gehen klinische Daten an einen klinischen
+      Datenknoten'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - molekulares Tumorboard
+  - Therapieempfehlung
+  - Evidenzgrad
+  - Off-Label-Use
+  - Genomsequenzierung
+  - Modellvorhaben
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Aus dem alten Entwurf molecularTumorBoardPresentation herausgelöst, weil die Genomdatenverordnung
+        die Empfehlung in festen Feldern verlangt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Ursprünglich war die Empfehlung nur als Teilangabe der Vorstellung geplant. Hier ist sie ein eigenes
+    Element, weil die Genomdatenverordnung feste Felder für sie verlangt. Soll das so bleiben?
+- id: I2
+  type: source
+  status: open
+  text: Die Verordnung verlangt einen Evidenzgrad, nennt aber keine Skala. Soll die Liste der MII (m1A
+    bis m4) gelten?
+- id: I3
+  type: terminology
+  status: open
+  text: Für das Arzneimittel-Härtefallprogramm gibt es weder in SNOMED CT einen Code noch in der Liste
+    zum Zulassungsstatus des MII-Moduls einen Wert. Wie soll dieser Wert kodiert werden?
+- id: I4
+  type: scope
+  status: open
+  text: Außerhalb des Modellvorhabens gibt keine Quelle eine Werteliste vor. Soll die Liste der Verordnung
+    für jedes molekulare Tumorboard gelten?
+- id: I5
+  type: modelling
+  status: open
+  text: 'Was wird eingetragen, wenn das molekulare Tumorboard keine Therapie empfiehlt? Das Datenmodell
+    der MII (mii-lm-mtb) verlangt dann eine Begründung, kennt aber nur einen Wert: keine therapeutische
+    Konsequenz.'
+- id: I6
+  type: modelling
+  status: open
+  text: Soll die Umsetzung hier eingetragen werden, oder ergibt sie sich aus der tatsächlichen Behandlung
+    und der Teilnahme an einer Studie?
+- id: I7
+  type: privacy
+  status: open
+  text: Die Empfehlung nennt genetische Befunde und kann eine erbliche Belastung andeuten (humangenetische
+    Beratung). Vor der produktiven Nutzung ist ein Zugriffskonzept nötig.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.molecularTumorBoardPresentation.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.driverAlterationFinding.v0.1

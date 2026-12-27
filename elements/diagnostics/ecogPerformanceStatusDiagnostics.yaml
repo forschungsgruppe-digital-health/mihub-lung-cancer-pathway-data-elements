@@ -1,0 +1,263 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.ecogPerformanceStatusDiagnostics.v0.1
+uuid: f5d37f4d-494c-4af5-95bc-0c3264b6e129
+schema_version: '2.1'
+name: ecogPerformanceStatusDiagnostics
+label_de: ECOG-Status bei der Diagnose und vor der ersten Behandlung
+definition_de: Allgemeinzustand nach ECOG (Skala der Eastern Cooperative Oncology Group, Grad 0 bis 4)
+  bei der Krebsdiagnose, spätestens vor Beginn der ersten Behandlung. Liegt nur ein Karnofsky-Wert vor,
+  steht er als Teilangabe in Prozent. Bei Grad 2 gehört dazu, ob vor allem der Tumor oder vor allem Begleiterkrankungen
+  die Ursache sind.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: integer
+cardinality: 0..*
+value_set:
+  concept_binding_strength: required
+  standard_binding_status: mapped
+  notes: 'Beide Codes bezeichnen das Merkmal, nicht den Wert. Der Wert ist eine ganze Zahl von 0 bis 4.
+    Ist der Grad nicht bekannt, bleibt die Zahl leer, und der Grund „unbekannt“ wird angegeben; im Krebsregister
+    steht dafür U. LOINC-Antwortcodes (Antwortliste LL529-9 „ECOG_Performance status“) sind nicht aufgenommen;
+    die Frage wird bei ecogPerformanceStatus entschieden. Die Ursache bei Grad 2 wird als Text angegeben.
+    Codes für die Teilangabe Karnofsky-Wert: SNOMED CT 761869008 und LOINC 89243-0 „Karnofsky Performance
+    Status score“. Der Karnofsky-Wert ist eine Prozentzahl von 10 bis 100 in Zehnerschritten.'
+  codings:
+  - system: loinc
+    code: 89262-0
+    display: ECOG Performance Status [Interpretation]
+    role: concept
+  - system: snomed-ct
+    code: '423740007'
+    display: ECOG performance status
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose
+  path: Meldung/Diagnose/Allgemeiner_Leistungszustand
+  notes: 'Feld 12.1, Pflicht (1..1) in der Diagnosemeldung. Schlüssel: 0, 1, 2, 3, 4, U = unbekannt oder
+    ein Karnofsky-Wert von 10% bis 100%. Fehlt der Grad mit dem Grund „unbekannt“, wird U gemeldet. Liegt
+    nur ein Karnofsky-Wert vor, wird er unverändert gemeldet. Für den Tag der Erhebung und für die Ursache
+    gibt es dort kein Feld.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-allgemeiner-leistungszustand-ecog
+  resource: Observation
+  path: Observation.code; Observation.valueCodeableConcept.coding:obds; Observation.effective[x]
+  notes: MII KDS Onkologie 2026.0.3. Das Profil verlangt den Wert als Code (0 bis 4 oder U, Bindung required).
+    Die Zahl wird beim Export zum gleichlautenden Code, ein fehlender Wert mit dem Grund „unbekannt“ zu
+    U.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-allgemeiner-leistungszustand-karnofsky
+  resource: Observation
+  path: Observation.code; Observation.valueCodeableConcept.coding:obds; Observation.effective[x]
+  notes: 'MII KDS Onkologie 2026.0.3, nur für die Teilangabe Karnofsky-Wert. Feste Codes: SNOMED CT 761869008
+    und LOINC 89243-0 „Karnofsky Performance Status score“. Der Wert ist ein Code von 0% bis 100% in Zehnerschritten
+    (Bindung required); das Krebsregister nimmt nur 10% bis 100% an.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.valueInteger; Observation.dataAbsentReason; Observation.effectiveDateTime;
+    Observation.note
+  notes: FHIR R4 (4.0.1), ohne Profil. Ist der Grad nicht bekannt, steht statt der Zahl der Code unknown
+    in Observation.dataAbsentReason. Die Ursache bei Grad 2 steht als Text in Observation.note. Ein Karnofsky-Wert
+    ist eine eigene Observation.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-ecog-performance-status
+  resource: Observation (ECOGPerformanceStatus)
+  path: Observation.valueInteger; Observation.code = LOINC 89247-1 „ECOG Performance Status score“
+  notes: mCODE STU4 (4.0.0). Der Datentyp passt; der Code des Merkmals weicht ab und ist beim Export umzusetzen.
+instruction_de: 'Den Grad mit Datum eintragen, sobald die Diagnose feststeht, spätestens vor Beginn der
+  ersten Behandlung. 0 = aktiv ohne Einschränkung; 1 = bei Anstrengung eingeschränkt, kann aber gehen
+  und leichte Arbeit machen; 2 = versorgt sich selbst, ist aber nicht arbeitsfähig und mehr als die Hälfte
+  der Wachzeit auf; 3 = versorgt sich nur noch begrenzt selbst und muss mindestens die Hälfte der Wachzeit
+  im Bett oder auf einem Stuhl verbringen; 4 = völlig pflegebedürftig, immer im Bett oder auf einem Stuhl.
+  Ist der Grad nicht bekannt, keine Zahl eintragen, sondern den Grund „unbekannt“ angeben; an das Krebsregister
+  geht dann U. Liegt nur ein Karnofsky-Wert vor, ihn in Prozent als Teilangabe eintragen und den Grad
+  nicht daraus berechnen; das Krebsregister nimmt auch diesen Wert an. Bei Grad 2 dazu eintragen, ob vor
+  allem der Tumor oder vor allem Begleiterkrankungen die Ursache sind. Verbindlichkeit: Krebsregister
+  (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG,
+  innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Pflichtfeld 12.1 der Diagnosemeldung).
+  Auch die Kennzahlen 22 (Angabe optional) und 26 der Deutschen Krebsgesellschaft (DKG) und die Qualitätsindikatoren
+  2, 6, 7, 12 und 14 der S3-Leitlinie brauchen den Wert. Leitlinie: Empf. 8.80, Empf. 8.34, Statement
+  9.2; die Ursache bei Grad 2 brauchen Empf. 8.96 und 8.109.'
+constraints_de: Wertebereich 0 bis 4; einen Grad 5 (Tod) gibt es im Krebsregister nicht, er wird auch
+  hier nicht erfasst. Der Wert beim ersten Verdacht steht in ecogPerformanceStatusInitialEntry, Werte
+  unter Systemtherapie in ecogPerformanceStatusSurveillance, Werte in der Nachsorge in ecogPerformanceStatus,
+  der Funktionsstatus in der Palliativversorgung in functionalStatus. Karnofsky-Werte nicht umrechnen,
+  denn Leitlinie und Krebsregister ordnen sie verschieden zu. Die Begleiterkrankungen selbst stehen in
+  comorbidity, Tests bei älteren Menschen in geriatricAssessment.
+care_process:
+  trigger: Die Krebsdiagnose steht fest; spätestens vor Beginn der ersten Behandlung.
+  frequency:
+    patterns:
+    - once
+    notes: Je Krebserkrankung einmal vor der ersten Behandlung.
+  responsible_roles:
+  - physician
+  role_notes: Die gelesenen Quellen nennen keine Berufsgruppe.
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0frr8ic
+    label: Anamnese & körperl. Untersuchung durchführen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_0oitch6
+    label: Komorbiditäten klinisch bewerten
+evidence:
+  guideline_references:
+  - source: obds-xsd-3.1.0
+    section: 'Diagnose_Typ, Allgemeiner_Leistungszustand (Feld 12.1 der Beschreibung von 2021): Pflichtangabe
+      in der Diagnosemeldung; Grad 0 bis 4 mit Beschreibung, Karnofsky-Wert von 10 % bis 100 % oder unbekannt'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.1, Empf. 8.80: Beim NSCLC im Stadium IV soll der ECOG-Wert feststehen, bevor die
+      Behandlung beginnt (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 288
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.34: Vor allem beim NSCLC im Stadium III sollen ECOG-Wert, Gewichtsverlust
+      und LDH (Laktatdehydrogenase) erhoben werden und in die Wahl der Behandlung eingehen (starker Konsens,
+      modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 235
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.2, Statement 9.2: Beim SCLC sollen ECOG-Wert, Geschlecht und LDH erhoben werden,
+      weil sie für die Prognose besonders wichtig sind (Konsens, geprüft 2026)'
+    recommendation_grade: Statement
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 410
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.2.3 und 8.6.3.3, Empf. 8.96 und 8.109 mit Hintergrundtext: NSCLC im Stadium IV,
+      Grad 2: Schließen Begleiterkrankungen Platin aus, ist eine Monochemotherapie möglich; überwiegt
+      der Tumor, bei PD-L1 unter 50 % eine Immunchemotherapie (starker Konsens; 8.96 geprüft 2026, 8.109
+      neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 307–309, 336–339
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.1.4.1.4: Kommt Grad 2 von der Tumorlast, ist eine zusätzliche Immuntherapie vertretbar;
+      bei erheblichen Begleiterkrankungen kommt höchstens ein einzelnes Chemotherapeutikum in Frage'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 24
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, Qualitätsindikatoren 2, 6, 7, 12 und 14: Der ECOG-Wert bestimmt, wer im
+      Nenner zählt; 0 bis 2 bei Nummer 2, sonst 0 oder 1'
+    accessed: '2026-12-26'
+    locator: S. 505–509
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahlen 22 und 26 (Radiochemotherapie): Im Nenner zählt nur ECOG 0 oder 1, beim NSCLC
+      im Stadium III ohne Operationsmöglichkeit und beim SCLC im Stadium IIB (T3) bis IIIC'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahlen 22 und 26
+  - source: saechskrg
+    section: '§ 2 Abs. 5 und § 7 Abs. 1: Die Angaben des onkologischen Basisdatensatzes zu Diagnose, Therapie
+      und Verlauf sind innerhalb von vier Wochen an das Krebsregister zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - ECOG
+  - Allgemeinzustand
+  - Karnofsky
+  - Krebsregister
+  - Therapieplanung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat ecogPerformanceStatusDiagnostics),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kardinalität auf 0..* gesetzt; Gradtexte nach dem Krebsregister statt nach Tab. 19; Ursache
+        bei Grad 2 und Karnofsky-Wert als Teilangaben; unbekannter Grad als fehlender Wert mit Grund;
+        Empfehlungen 8.96 und 8.109, Kennzahl 22 und Qualitätsindikatoren 6, 12 und 14 ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Zwischen erstem Verdacht, Diagnose und Beginn der Behandlung können mehrere Werte entstehen. Welcher
+    geht an das Krebsregister und in die Kennzahlen, und darf der Wert vom ersten Verdacht dafür genügen?
+    Das fragt auch der offene Punkt I1 von ecogPerformanceStatusInitialEntry.
+- id: I2
+  type: mapping
+  status: open
+  text: 'Hier gilt: Ist der Grad nicht bekannt, bleibt die Zahl leer, der Grund „unbekannt“ wird angegeben,
+    und das Krebsregister bekommt U. Bei ecogPerformanceStatus, ecogPerformanceStatusInitialEntry und
+    ecogPerformanceStatusSurveillance ist das noch offen (Punkt I1 von ecogPerformanceStatus). Soll diese
+    Regel für alle vier gelten, oder sollen alle vier Codes statt Zahlen nutzen?'
+- id: I3
+  type: source
+  status: open
+  text: 'Karnofsky-Werte sind verschieden zugeordnet: 90 % ist nach Tab. 19 der S3-Leitlinie (S. 114)
+    Grad 1, im Krebsregister Grad 0. Ebenso weichen 70 % (Grad 2 oder 1), 50 % (Grad 3 oder 2) und 30
+    % (Grad 4 oder 3) ab. Das Register nimmt einen Karnofsky-Wert unverändert an; Kennzahlen und Qualitätsindikatoren
+    brauchen aber einen ECOG-Grad. Welche Zuordnung soll dafür gelten?'
+- id: I4
+  type: source
+  status: open
+  text: 'Die Gradtexte folgen hier dem Krebsregister. Bei ecogPerformanceStatus, ecogPerformanceStatusInitialEntry
+    und ecogPerformanceStatusSurveillance folgen sie Tab. 19 der S3-Leitlinie. Grad 3 heißt dort: mehr
+    als die Hälfte der Zeit im Bett; im Register: mindestens die Hälfte der Wachzeit im Bett oder auf
+    einem Stuhl. Welche Fassung soll für alle vier Elemente gelten?'
+- id: I5
+  type: clinical
+  status: open
+  text: Für die Zeit vor der ersten Behandlung nennen die gelesenen Quellen die Ursache nur bei Grad 2.
+    Bei Grad 3 steht sie nur zur zweiten Behandlungslinie beim SCLC (S3-Leitlinie S. 436, Onkopedia SCLC
+    S. 29), bei Grad 4 nirgends. Soll die Ursache auch bei Grad 3 und 4 eingetragen werden?
+- id: I6
+  type: clinical
+  status: open
+  text: Wer legt den Grad fest? Nach der S3-Leitlinie (S. 309, 339) ordnen sich beim NSCLC 48 % der Betroffenen
+    selbst Grad 2 zu, die Behandelnden nur 34 %.
+- id: I7
+  type: scope
+  status: open
+  text: Für Teilnehmende am Modellvorhaben Genomsequenzierung (genomeSequencingProjectParticipation) ist
+    der ECOG-Status auch nach der Genomdatenverordnung zu übermitteln (§ 2 Abs. 1 Nr. 3 Buchst. e, Anlage
+    Abschnitt V Nr. 1 Buchst. a Doppelbuchst. cc). Einen Zeitpunkt nennt die Verordnung nicht. Soll dafür
+    dieser Wert dienen?
+- id: I8
+  type: modelling
+  status: open
+  text: Im Diagnostikmodell steht die Anamnese mit ECOG nur im Weg über die Notaufnahme. Für überwiesene
+    Personen fehlt ein solcher Schritt. Soll er im Modell ergänzt werden?
+related_elements:
+- relation: specializes
+  target: mihub.lung.followup.ecogPerformanceStatus.v0.1

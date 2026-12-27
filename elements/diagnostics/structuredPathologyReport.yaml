@@ -1,0 +1,272 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.structuredPathologyReport.v0.1
+uuid: 9a7f9dca-8f6b-4cb4-aed8-4210f4fc82f3
+schema_version: '2.1'
+name: structuredPathologyReport
+label_de: Pathologiebericht zu Biopsie und Zytologie
+definition_de: Befundbericht der Pathologie zu einer Biopsie oder einem zytologischen Präparat, entnommen
+  wegen eines Lungenkarzinoms oder des Verdachts darauf. Zum Bericht über eine Biopsie gehören klinische
+  Angaben, Makroskopie, Mikroskopie und Beurteilung. Ergebnisse zu molekularen Zielstrukturen und zu PD-L1
+  stehen darin oder in einem ergänzenden Bericht.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: dokument
+datatype: Reference
+cardinality: 0..*
+reference_targets:
+- DiagnosticReport
+- DocumentReference
+value_set:
+  concept_binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Im Kerndatensatz der Medizininformatik-Initiative (MII) ist LOINC 60568-3 „Pathology synoptic
+    report“ der feste Code für den Pathologiebericht und LOINC 22034-3 „Pathology report Cancer Narrative“
+    der feste Code für den Befundtext im Modul Onkologie. LOINC 66107-4 „Lung Pathology biopsy report“
+    ist für die Lungenbiopsie am genauesten. Die Art des Dokuments bezeichnen SNOMED CT und die Klinische
+    Dokumentenklassen-Liste (KDL): 726566009 und PT080102 beim Bericht zur Biopsie, 726738003 und PT260102
+    beim Bericht zur Zytologie.'
+  codings:
+  - system: loinc
+    code: 60568-3
+    display: Pathology synoptic report
+    role: concept
+  - system: loinc
+    code: 66107-4
+    display: Lung Pathology biopsy report
+    role: concept
+  - system: loinc
+    code: 22034-3
+    display: Pathology report Cancer Narrative
+    role: concept
+  - system: snomed-ct
+    code: '726566009'
+    display: Pathology biopsy report
+    role: document-class
+  - system: snomed-ct
+    code: '726738003'
+    display: Cytology report
+    role: document-class
+  - system: kdl
+    code: PT080102
+    role: document-class
+  - system: kdl
+    code: PT260102
+    role: document-class
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Pathologie
+  path: Befundtext; Histologie/Histologie_EinsendeNr
+  notes: Felder 6.11 (ganzer Bericht als Freitext) und 6.2 (Einsendenummer), beide freiwillig (0..1).
+    Der Block Histologie mit der Einsendenummer steht auch in den Meldungen Diagnose, OP und Verlauf.
+    Den Eingang des Materials und den Ausgang des Befunds führt das Register nicht.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-report
+  resource: DiagnosticReport
+  path: DiagnosticReport.code; DiagnosticReport.identifier:Set-ID; DiagnosticReport.basedOn; DiagnosticReport.specimen;
+    DiagnosticReport.effective[x]; DiagnosticReport.issued; DiagnosticReport.result; DiagnosticReport.presentedForm;
+    DiagnosticReport.extension:related-report
+  notes: MII KDS Pathologie 2026.0.2. Pflicht sind unter anderem der feste Code LOINC 60568-3 „Pathology
+    synoptic report“, die Befund- oder Eingangsnummer (identifier:Set-ID), der Untersuchungsauftrag (basedOn),
+    der Ersteller des Befunds (performer), die Probe und die Beurteilung (result:diagnostic-conclusion).
+    effective[x] ist der Zeitpunkt der Befunderstellung, issued der Zeitpunkt, ab dem der Bericht vorliegt.
+    related-report verweist auf frühere Berichte. Der Grund für eine fehlende Angabe steht in Observation.dataAbsentReason
+    der Einzelbeobachtung (mii-pr-patho-finding).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-befund
+  resource: DiagnosticReport
+  path: DiagnosticReport.conclusion; DiagnosticReport.specimen; DiagnosticReport.issued
+  notes: MII KDS Onkologie 2026.0.3. Fester Code LOINC 22034-3 „Pathology report Cancer Narrative“; der
+    Befundtext ist Pflicht (conclusion, oBDS 6.11).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-specimen
+  resource: Specimen
+  path: Specimen.accessionIdentifier; Specimen.receivedTime
+  notes: MII KDS Onkologie 2026.0.3. Einsendenummer (oBDS 6.2) und Eingang des Materials. Der Tag der
+    Entnahme steht in tissueSamplingDate.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-dokument/StructureDefinition/mii-pr-dokument-dokument
+  resource: DocumentReference
+  path: DocumentReference.type.coding:KDL; DocumentReference.type.coding:SCT; DocumentReference.content.attachment
+  notes: 'MII KDS Dokument 2027.0.1. Für den Bericht als Datei. Bei SNOMED CT lässt das Profil nur Unterbegriffe
+    von 229059009 „Report“ zu: 726566009 gehört dazu, 726738003 nicht. Für den Bericht zur Zytologie bleibt
+    deshalb der KDL-Code.'
+instruction_de: 'Je Bericht einen Eintrag mit Verweis auf das Dokument anlegen, auch wenn der Befund negativ
+  ist. Ein ergänzender Bericht, zum Beispiel zur molekularen Untersuchung, ist ein eigener Eintrag. Dazu
+  gehören: klinische Angaben und Fragestellung der einsendenden Stelle, mikroskopische Beschreibung als
+  Freitext, Einsendenummer der Pathologie, Tag des Eingangs und Tag des Befundausgangs. Die Bearbeitungszeit
+  wird aus Eingang und Ausgang berechnet; die Deutsche Krebsgesellschaft (DKG) sieht bei Biopsien drei
+  Arbeitstage vor, mit Immunhistochemie fünf. Der Tag der Entnahme steht in tissueSamplingDate. Fehlt
+  eine Angabe, die die Leitlinie fordert, den Grund nennen. Eine Vorlage für den Bericht zur Biopsie steht
+  in der S3-Leitlinie (Tab. 46). Verbindlichkeit: Krebsregister (Meldepflicht für den histologischen oder
+  zytologischen Befund, in Sachsen nach § 2 Abs. 5 Nr. 1 und § 7 Abs. 1 Sächsisches Krebsregistergesetz,
+  SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Feld 6.11 mit dem ganzen
+  Text, im Schema 3.1.0 freiwillig); Zertifizierung (DKG, Erhebungsbogen Pathologie 8.11, nur zertifizierte
+  Zentren: strukturierter Bericht, fehlende Angaben begründen).'
+constraints_de: 'Nur Berichte zu Material aus Biopsie und Zytologie. Der Bericht zum Resektat steht in
+  resectionPathologyReport. Die Ergebnisse je Entnahmeort haben eigene Elemente: lungLesionPathologyFinding,
+  regionalLymphNodePathologyFinding, pleuralFluidCytologyFinding und metastasisPathologyFinding. Der Tumortyp
+  steht in tumorHistology, die Diagnosesicherung in diagnosisConfirmationMethod. Verfahren und Ort der
+  Entnahme stehen in tissueSamplingProcedure. diagnosticReportDocument bleibt das allgemeine Befunddokument
+  der hausärztlichen Versorgung. Die Zahl der begutachteten Lungenfälle (DKG-Kennzahl 20) ist eine Fallzahl
+  der Pathologie und gehört nicht hierher.'
+care_process:
+  trigger: Die Pathologie schließt die Untersuchung einer Biopsie oder eines zytologischen Präparats ab.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Bericht ein Eintrag; ergänzende Berichte sind eigene Einträge.
+  responsible_roles:
+  - pathologist
+  role_notes: Klinische Angaben und Fragestellung kommen von der einsendenden Stelle (S3-Leitlinie, Tab.
+    46).
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_114o8ft
+    label: molekulares Tumorboard
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.1, Tab. 46 (Stand 03/2025): Vorlage für den Bericht zur Biopsie mit klinischen Angaben,
+      Makroskopie, Mikroskopie und Beurteilung; molekulare Ergebnisse stehen in der Regel in einem ergänzenden
+      Bericht'
+    accessed: '2026-12-26'
+    locator: S. 514
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.11: Berichte der Pathologie müssen strukturiert sein und die Angaben enthalten, die
+      die Leitlinie für Makroskopie und Mikroskopie fordert; fehlende Angaben sind zu begründen'
+    accessed: '2026-12-26'
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.9: Bei Biopsien sind vom Eingang des Materials bis zum Ausgang des Befunds drei Arbeitstage
+      vorgesehen, mit Immunhistochemie fünf'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 2.1.5: Bei der Primärdiagnostik soll der erste Befund der Pathologie nach höchstens
+      drei Arbeitstagen vorliegen'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 2, Abs. 5 Nr. 1 und § 7 Abs. 1: Die histologische oder zytologische
+      Sicherung der Diagnose ist Meldeanlass; der Befund ist innerhalb von vier Wochen an das Krebsregister
+      zu melden'
+    accessed: '2026-12-26'
+  - source: obds-2021
+    section: 'Feld 6.11 Befund: Das Register nimmt den vollständigen Bericht der Pathologie als Freitext
+      auf'
+    accessed: '2026-12-26'
+    locator: S. 12
+  - source: obds-2021
+    section: 'Feld 6.2 Histologie-Einsendenummer: Die Pathologie vergibt die Nummer beim Eingang des Präparats;
+      damit lässt sich das Präparat eindeutig zuordnen'
+    accessed: '2026-12-26'
+    locator: S. 11
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.4, Empf. 6.50: Den Tumortyp soll die Pathologie nach der gültigen WHO-Klassifikation
+      bestimmen, am Resektat ebenso wie an kleinen Biopsien und Zytologien (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 165
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Pathologie
+  - Befundbericht
+  - Biopsie
+  - Zytologie
+  - Histologie
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat structuredPathologyReport), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Berichte bei Verdacht ohne Tumornachweis eingeschlossen; Einsendenummer, Eingang und Ausgang
+        des Befunds und der Grund für fehlende Angaben als Teilangaben ergänzt; Fundstellen auf den Stand
+        der DKG-Bögen von 2026 gebracht; als Teil des allgemeinen Befunddokuments diagnosticReportDocument
+        verknüpft
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Die Vorlage der S3-Leitlinie (Tab. 46) gilt nur für Biopsien. Sie nennt weder Eingang und Ausgang
+    noch Tumorzellanteil, Marker zur Typisierung, Ki67 oder Grading. Welche Angaben muss ein Bericht mindestens
+    enthalten, und was gilt für die Zytologie?
+- id: I2
+  type: source
+  status: open
+  text: Der Erhebungsbogen Pathologie der DKG (Kap. 8.11) verweist auf eine eigene Vorlage, auch für Berichte
+    zu Biopsien. Sie lag nicht vor. Stimmt sie mit Tab. 46 der S3-Leitlinie überein?
+- id: I3
+  type: modelling
+  status: open
+  text: Die Einsendenummer ist im Register ein eigenes Feld (oBDS 6.2) und steht auch in den Meldungen
+    zu Diagnose, Operation und Verlauf. Reicht sie als Teilangabe dieses Berichts, oder braucht sie ein
+    eigenes Element?
+- id: I4
+  type: privacy
+  status: open
+  text: Die Einsendenummer kann über die Akten der Pathologie zu einer Person führen, und der Freitext
+    kann Angaben zur Person enthalten. Wer darf beides sehen und weitergeben? Vor der produktiven Nutzung
+    ist ein Zugriffskonzept nötig.
+related_elements:
+- relation: hasPart
+  target: mihub.lung.diagnostics.pathologySpecimen.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.immunohistochemicalMarkerExpression.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.proliferationIndexKi67.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.histologicGradeDiagnostics.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.pdl1TumorProportionScore.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.pdl1ImmuneCellScore.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.driverAlterationFinding.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.lungLesionPathologyFinding.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.regionalLymphNodePathologyFinding.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.metastasisPathologyFinding.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.pleuralFluidCytologyFinding.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.diagnosticReportDocument.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.tissueSamplingProcedure.v0.1

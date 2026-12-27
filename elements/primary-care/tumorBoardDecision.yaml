@@ -37,7 +37,9 @@ standard_mappings:
     (19.1); Tumorkonferenz/Therapieempfehlung/Abweichung_Patientenwunsch (19.2: J, N, U)'
   notes: 'Feldnummern nach der oBDS-Feldliste (BAnz 12.07.2021), XML-Namen nach https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
     (Tumorkonferenz_Typ). Abgeglichen mit oBDS 3.1.0 (XSD vom 14.10.2026; Annahme durch die Landeskrebsregister
-    geplant ab 01.04.2027): diese Felder unverändert gegenüber 3.0.5.'
+    geplant ab 01.04.2027): diese Felder unverändert gegenüber 3.0.5. Für die Meldung führen Tag und Art
+    (18.1, 18.2) in tumorBoardPresentation, die Empfehlung (19.1) in tumorBoardTherapyRecommendation und
+    die Abweichung auf Wunsch (19.2) in tumorBoardRecommendationDeviation.'
 - standard: fhir-mii-kds
   profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
   resource: CarePlan
@@ -57,6 +59,12 @@ standard_mappings:
 - standard: fhir-r4-base
   resource: DocumentReference
   path: DocumentReference.type; DocumentReference.content.attachment
+constraints_de: 'Hier steht der Beschluss im Wortlaut. Einzelne Angaben haben eigene Elemente: Tag und
+  Art der Vorstellung stehen in tumorBoardPresentation, die kodierte Empfehlung in tumorBoardTherapyRecommendation,
+  eine andere Behandlung als empfohlen in tumorBoardRecommendationDeviation und eine Empfehlung, die von
+  der Leitlinie abweicht, in tumorBoardGuidelineDeviation. Ob eine Operation möglich ist, steht in operabilityAssessment
+  und beim nicht-kleinzelligen Lungenkarzinom im Stadium II und III auch in resectabilityClassification.
+  Das molekulare Tumorboard steht in molecularTumorBoardPresentation und molecularTumorBoardRecommendation.'
 care_process:
   trigger: nach jeder Tumorkonferenz
   frequency:
@@ -186,7 +194,10 @@ provenance:
     - date: '2026-12-25'
       change: 4 Schritte der Pfadmodelle (mihub-lung-cancer-pathway v0.7.0-rc.3) zugeordnet; Zuordnung
         als „sicher“ eingeschätzt.
-    reference: docs/audit-log.md §37; docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: Abgrenzung zu den Elementen der Tumorkonferenz und zur Operabilität ergänzt; offenen Punkt
+        I1 entschieden; acht Teilangaben als Teile verknüpft; führende Elemente der Registerfelder genannt.
+    reference: docs/audit-log.md §37; docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -216,11 +227,15 @@ provenance:
 issues:
 - id: I1
   type: mapping
-  status: open
+  status: decided
   text: 'Das Element ist als Freitext (datatype text) definiert; das nationale Profil mii-pr-onko-tumorkonferenz
     und oBDS 18/19 verlangen kodierte Angaben (Konferenztyp, Therapieempfehlung nach oBDS-Codes, Abweichung
     auf Patientenwunsch). Zu entscheiden: kodierte Teil-Elemente (Konferenztyp, Empfehlungstyp, Abweichung)
     ergänzen oder das Element als Freitext bzw. Dokument (CarePlan.description, MII Dokument) belassen.'
+  resolved: '2026-12-27'
+  resolution: 'Das Element bleibt Freitext. Die kodierten Angaben stehen in eigenen Elementen: tumorBoardPresentation
+    (Art der Konferenz), tumorBoardTherapyRecommendation (Empfehlung) und tumorBoardRecommendationDeviation
+    (Abweichung auf Wunsch der Patient:in).'
 related_elements:
 - relation: hasPart
   target: mihub.lung.primarycare.treatmentIntent.v0.1
@@ -228,3 +243,19 @@ related_elements:
   target: mihub.lung.followup.curativeRecurrencePotential.v0.1
 - relation: generalizes
   target: mihub.lung.screening.screeningCaseConference.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.tumorBoardPresentation.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.tumorBoardTherapyRecommendation.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.operabilityAssessment.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.resectabilityClassification.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.tumorBoardGuidelineDeviation.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.tumorBoardRecommendationDeviation.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.tumorBoardRecommendationDisclosure.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.palliativeCareInTreatmentPlanning.v0.1

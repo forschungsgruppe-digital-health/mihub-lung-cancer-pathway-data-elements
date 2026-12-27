@@ -1,0 +1,264 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.pulmonaryFunctionTestTreatment.v0.1
+uuid: 387f04bb-9cee-4240-9411-46e8cc625b5a
+schema_version: '2.1'
+name: pulmonaryFunctionTestTreatment
+label_de: Lungenfunktion vor der Behandlung
+definition_de: Datum und Messwerte der Lungenfunktionsprüfung vor einer geplanten Lungenresektion oder
+  Bestrahlung. Dazu gehören die Einsekundenkapazität (FEV1) und der CO-Transferfaktor (TLCO, früher DLCO),
+  je nach Untersuchung auch weitere Werte.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Codes der Teilangaben: FEV1 in Prozent vom Sollwert LOINC 20152-5 „FEV1 measured/predicted“;
+    TLCO in Prozent vom Sollwert LOINC 98130-8 „Diffusion capacity.carbon monoxide/Predicted“; arterieller
+    Sauerstoffdruck LOINC 2703-7 (Oxygen [Partial pressure] in Arterial blood); arterielle Sauerstoffsättigung
+    (SaO2) LOINC 2708-6 „Oxygen saturation in Arterial blood“; maximale Sauerstoffaufnahme (VO2max) SNOMED
+    CT 251898000 „Maximum oxygen uptake“; quantitative Perfusionsszintigraphie LOINC 43656-8 „NM Lung
+    Perfusion quantitative“ und OPS 3-703.0 (beide meinen die Untersuchung, nicht den Anteil in Prozent).
+    Für die berechneten Werte nach der Operation (ppoFEV1, ppoTLCO, ppoVO2max) fand sich in SNOMED CT
+    und LOINC kein Code. Für die Spirometrie fand sich kein OPS-Code, deshalb SNOMED CT 127783003 „Spirometry“.'
+  codings:
+  - system: snomed-ct
+    code: '23426006'
+    display: Measurement of respiratory function
+    role: concept
+  - system: snomed-ct
+    code: '127783003'
+    display: Spirometry
+    role: concept
+  - system: loinc
+    code: 81458-2
+    display: Pulmonary function test panel
+    role: concept
+  - system: ops
+    code: 1-710
+    display: Ganzkörperplethysmographie
+    role: concept
+  - system: ops
+    code: 1-711
+    display: Bestimmung der CO-Diffusionskapazität
+    role: concept
+  - system: ops
+    code: 1-712
+    display: Spiroergometrie
+    role: concept
+  - system: kdl
+    code: DG060108
+    role: document-class
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-lungenfunktion/StructureDefinition/mii-pr-lungenfunktion-spirometrie-messung
+  resource: Procedure
+  path: Procedure.performed[x]
+  notes: MII KDS Lungenfunktion 2027.0.0. Tag der Spirometrie (Pflichtfeld). Für die Messung des Transferfaktors
+    und die Ganzkörperplethysmographie gibt es eigene Profile (mii-pr-lungenfunktion-diffusion-messung,
+    mii-pr-lungenfunktion-bodyplethysmographie-messung). Der onkologische Basisdatensatz (oBDS 3.1.0)
+    hat kein Feld für die Lungenfunktion.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-lungenfunktion/StructureDefinition/mii-pr-lungenfunktion-fev
+  resource: Observation
+  path: Observation.component:percentPredicted.value[x]
+  notes: MII KDS Lungenfunktion 2027.0.0. FEV1 in Prozent vom Sollwert; die Komponente braucht einen Code
+    aus der MII-Liste, hier SNOMED CT 313223002 „Percent predicted FEV1“. Der gemessene Wert in Litern
+    steht in Observation.value[x].
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/modul-lungenfunktion/StructureDefinition/mii-pr-lungenfunktion-dlco
+  resource: Observation
+  path: Observation.component:percentPredicted.value[x]
+  notes: 'MII KDS Lungenfunktion 2027.0.0. TLCO in Prozent vom Sollwert; der Code der Komponente ist fest:
+    LOINC 98130-8 „Diffusion capacity.carbon monoxide/Predicted“. Der gemessene Wert steht in Observation.value[x].'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-labor/StructureDefinition/ObservationLab
+  resource: Observation
+  path: Observation.code.coding:loinc; Observation.value[x]:valueQuantity; Observation.effective[x]
+  notes: MII KDS Laborbefund 2027.0.1. Blutgase, zum Beispiel der arterielle Sauerstoffdruck.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:ops; Procedure.performed[x]
+  notes: MII KDS Basismodule 2027.0.0, Modul Prozedur. Spiroergometrie (OPS 1-712) und Perfusionsszintigraphie
+    (OPS 3-703.0). Für die Szintigraphie gibt es auch das Profil mii-pr-bildgebung-bildgebungsprozedur
+    (MII KDS Bildgebung 2027.0.0). Messergebnisse gehören in eine Observation.
+instruction_de: 'Vor der Entscheidung über eine Lungenresektion oder Bestrahlung Datum und gemessene Werte
+  eintragen. Erste Wahl sind nach Onkopedia FEV1 und TLCO; beide in Prozent vom Sollwert angeben. Weitere
+  Angaben nur, wenn die Untersuchung gemacht wurde: arterielle Blutgase in Ruhe, Ganzkörperplethysmographie,
+  Spiroergometrie und der Anteil des betroffenen Lungenabschnitts an der gesamten Durchblutung der Lunge
+  (Perfusionsszintigraphie). Die Spiroergometrie sieht Onkopedia bei eingeschränkter FEV1 oder TLCO und
+  bei einschränkenden Herz- oder Begleiterkrankungen vor. Aus dem Anteil an der Durchblutung lässt sich
+  die Lungenfunktion nach der Operation berechnen. ppoFEV1, ppoTLCO und ppoVO2max (berechnete Werte nach
+  der Operation), VO2max (maximale Sauerstoffaufnahme) und SaO2 (arterielle Sauerstoffsättigung) nennen
+  vor einer Operation nur das Pfadmodell und das 2026 ausgesetzte Kap. 6.7. Das Element enthält keine
+  Grenzwerte. Nach neoadjuvanter Therapie neu eintragen, wenn neu gemessen wurde. Verbindlichkeit: Leitlinie,
+  aber nur mittelbar. Empf. 8.8, 8.13, 8.14 (S. 215) und 8.37 (S. 248) setzen eine Aussage zur Lungenfunktion
+  voraus; eine eigene Empfehlung zur Messung steht nur im 2026 ausgesetzten Kap. 6.7. Zertifizierte Zentren
+  müssen die genannten Untersuchungen anbieten (Erhebungsbogen der Deutschen Krebsgesellschaft, 2.2.1).'
+constraints_de: Die Lungenfunktion in der Nachsorge steht in pulmonaryFunctionTest mit fev1PercentPredicted
+  und dlcoPercentPredicted, Untersuchungen vor einer Immuntherapie stehen in immunotherapySafetyAssessment.
+  Ob eine Operation möglich ist, steht in operabilityAssessment, das Operationsrisiko in surgicalRiskAssessment.
+  Lungenkrankheiten, zum Beispiel eine chronisch obstruktive Lungenerkrankung (COPD), stehen in comorbidity.
+care_process:
+  trigger: Eine Lungenresektion oder Bestrahlung ist geplant.
+  frequency:
+    patterns:
+    - per-event
+    notes: Vor der Entscheidung über die Behandlung; erneut, wenn nach neoadjuvanter Therapie die funktionelle
+      Operabilität neu geprüft wird (Empf. 8.31).
+  responsible_roles:
+  - pulmonologist
+  role_notes: Das Pfadmodell der Therapie nennt die Pneumologie, das der Behandlungsplanung nur Klinik
+    oder Zentrum. Die geltenden Fundstellen legen nicht fest, wer misst.
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_1m0w71y
+    label: Lungenfunktionsdiagnostik durchführen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Funkt
+    label: funktionelle Operabilität überprüfen
+evidence:
+  guideline_references:
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.6.1 mit Tab. 10: Vor einer Operation zählt die danach zu erwartende Lungenfunktion;
+      erste Wahl sind FEV1 und TLCO, dazu Ganzkörperplethysmographie, Blutgase in Ruhe und Spiroergometrie'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 20-21
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 5.6: Für die Beurteilung der Operabilität verweist der Text auf die Leitlinie zum nicht-kleinzelligen
+      Lungenkarzinom'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 15
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2, Empf. 8.13: Beim NSCLC im Stadium I soll eine Operation angeboten werden, die
+      den Tumor vollständig entfernt (R0), wenn die Lungenfunktion ausreicht und nichts dagegen spricht
+      (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 215
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.1, Empf. 8.8 (Grad A/0): Lässt die Lungenfunktion oder eine Begleiterkrankung im
+      Stadium I keine Lobektomie zu, soll eine Segmentresektion oder stereotaktische Bestrahlung angeboten
+      werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 209
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.31: Nach neoadjuvanter Therapie soll die funktionelle Operabilität erneut
+      geprüft werden (starker Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 234
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.1, Abschnitt Lungenperfusionsszintigraphie: Sie misst den Anteil des zu entfernenden
+      oder zu bestrahlenden Lungenabschnitts an der Durchblutung; daraus wird die Lungenfunktion nach
+      der Operation berechnet'
+    accessed: '2026-12-26'
+    locator: S. 120
+  - source: s3-supportive-2.1
+    section: 'Kap. 11.11, Risikofaktoren: Eine FEV1 bis 60 % vom Sollwert und ein niedriger Sauerstoffdruck
+      vor der Behandlung zählen zu den Risikofaktoren einer Strahlenpneumonitis'
+    accessed: '2026-12-26'
+    locator: S. 556
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 2.2.1: Zertifizierte Zentren müssen Ganzkörperplethysmographie, Messung des CO-Transferfaktors,
+      Spiroergometrie, quantitative Perfusionsszintigraphie und Blutgase (Ruhe und Belastung) anbieten'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Lungenfunktion
+  - FEV1
+  - TLCO
+  - DLCO
+  - Spirometrie
+  - Spiroergometrie
+  - Blutgase
+  - Perfusionsszintigraphie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Neu; fasst die am 4.12.2026 zurückgestellten Kandidaten zur Lungenfunktion vor der Behandlung
+        in einem Element mit Teilangaben zusammen, belegt nur aus geltenden Quellen
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: Kap. 6.7 der S3-Leitlinie (klinische und funktionelle Operabilität) ist seit 2026 ausgesetzt.
+    Das Element stützt sich deshalb nur auf geltende Quellen. Genügt das, bis das Kapitel überarbeitet
+    ist?
+- id: I2
+  type: source
+  status: open
+  text: Das Pfadmodell der Behandlungsplanung stützt den Schritt zur Lungenfunktion nur auf Empf. 6.68
+    bis 6.71 und Abb. 11 des 2026 ausgesetzten Kap. 6.7, ohne das zu sagen. Auch S. 214 der Leitlinie
+    verweist noch auf dieses Kapitel. Was gilt bis zur Überarbeitung?
+- id: I3
+  type: scope
+  status: open
+  text: ppoFEV1, ppoTLCO, ppoVO2max, VO2max und SaO2 nennen vor einer Operation nur das Pfadmodell und
+    das 2026 ausgesetzte Kap. 6.7. Sollen sie als Teilangaben bleiben?
+- id: I4
+  type: clinical
+  status: open
+  text: Geltende Grenzwerte für die Operabilität fehlen in den gelesenen Quellen; S. 214 nennt nur die
+    Schwelle einer Studie (FEV1 oder DLCO bis 50 %). Onkopedia verweist auf einen Algorithmus europäischer
+    Fachgesellschaften (ERS und ESTS), der hier nicht gelesen wurde. Soll der Katalog Grenzwerte daraus
+    führen?
+- id: I5
+  type: modelling
+  status: open
+  text: Onkopedia nennt für FEV1 und TLCO keine Einheit. Prozentwerte stehen auf S. 214 und in der S3-Leitlinie
+    Supportive Therapie (S. 556, nur FEV1), Liter nur im ausgesetzten Kap. 6.7. Reichen Prozentwerte?
+- id: I6
+  type: modelling
+  status: open
+  text: In der Nachsorge haben FEV1 und TLCO eigene Elemente. Sollen sie auch vor der Behandlung eigene
+    Elemente werden?
+- id: I7
+  type: scope
+  status: open
+  text: Zertifizierte Zentren müssen auch den 6-Minuten-Gehtest, Blutgase unter Belastung und eine Prüfung
+    der Einatemmuskeln anbieten (Erhebungsbogen der Deutschen Krebsgesellschaft, 2.2.1). Sollen diese
+    Ergebnisse dazukommen?

@@ -1,0 +1,157 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.tumorCellContent.v0.1
+uuid: 2f647c97-5572-466f-8260-91589e7b6118
+schema_version: '2.1'
+name: tumorCellContent
+label_de: Tumorzellanteil der untersuchten Probe
+definition_de: Anteil der Tumorzellen in Prozent in der Probe, die molekular untersucht wird.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: messwert
+datatype: Quantity
+cardinality: 0..*
+units:
+- '%'
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: Der Wert ist eine Prozentzahl. Der Code aus dem Thesaurus des National Cancer Institute (NCI)
+    meint den Anteil der Tumorzellen an allen Zellen der Probe. Bestätigt ist er nur am Terminologieserver
+    der Medizininformatik-Initiative (MII). SNOMED CT und LOINC haben keinen passenden Code (Suche an
+    drei Servern, 2026-12-26); SNOMED CT 371510003 (Proportion of specimen involved by tumor) meint, wie
+    viel von der Probe der Tumor einnimmt.
+  codings:
+  - system: ncit
+    code: C159484
+    display: Percent of Tumor Cells
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-tumorzellgehalt
+  resource: Observation
+  path: Observation.valueQuantity; Observation.method; Observation.specimen
+  notes: MII KDS Molekulares Tumorboard 2026.0.1. Pflicht sind der Wert in % und die Methode; die Liste
+    nennt histologisch und bioinformatisch. Das Profil legt den Code LOINC 93356-4 (Cells with cytogenetic
+    abnormality [#] in Blood or Tissue by Molecular genetics method) fest, der etwas anderes bezeichnet.
+    Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür.
+instruction_de: 'Je molekular untersuchter Probe den Prozentwert eintragen, wenn möglich mit der Methode
+  der Bestimmung. Die Leitlinie verlangt ein Untersuchungsverfahren, das Mutationen auch bei nur 10 %
+  Tumoranteil findet (Empf. 6.63). Das ist eine Vorgabe für das Verfahren und kein Grenzwert für die Probe.
+  Verbindlichkeit: Gesetz, aber nur bei Teilnahme am Modellvorhaben Genomsequenzierung (Genomdatenverordnung,
+  § 2 Abs. 1 Nr. 2 Buchst. c). In der Regelversorgung verlangt keine der gelesenen Quellen die Angabe.'
+constraints_de: 'Der Anteil bezieht sich auf die untersuchte Probe, nicht auf den ganzen Tumor. Ob das
+  Material für die molekulare Untersuchung reicht, steht in specimenAdequacyForBiomarkerTesting, Art und
+  Zahl der Proben in pathologySpecimen, bei einem Operationspräparat in resectionSpecimen. Wie stark sich
+  ein Tumor durch eine Vorbehandlung zurückgebildet hat, steht als Grad in tumorRegressionGrade; der Prozentwert
+  des lebenden Tumors hat kein eigenes Element. Andere Prozentwerte an Tumorzellen haben eigene Elemente:
+  pdl1TumorProportionScore und proliferationIndexKi67.'
+care_process:
+  trigger: Eine Tumorprobe wird molekular untersucht, zum Beispiel im Modellvorhaben Genomsequenzierung.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je untersuchte Probe ein Wert.
+  responsible_roles:
+  - pathologist
+  - molecular-pathologist
+  role_notes: Wer den Anteil bestimmt, legen die gelesenen Quellen nicht fest.
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+evidence:
+  guideline_references:
+  - source: gendv
+    section: '§ 2 Abs. 1 Nr. 2 Buchst. c mit Anlage, Abschnitt II Nr. 2 Buchst. f: Wird im Modellvorhaben
+      der Tumor sequenziert, ist auch der Gehalt an Tumorzellen in der Probe zu übermitteln'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Empf. 6.63: Die Methode soll Mutationen auch in Gewebe mit nur 10 % Tumoranteil
+      nachweisen können (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 176
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Hintergrund: Für die Sanger-Sequenzierung müssen mindestens 10 bis 20 % der
+      Zellen im Gewebe Tumorzellen sein; Parallelsequenzierung findet auch kleine Anteile veränderter
+      Genkopien'
+    accessed: '2026-12-26'
+    locator: S. 178
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Tumorzellgehalt
+  - Tumorzellanteil
+  - Probe
+  - Molekularpathologie
+  - Genomsequenzierung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat tumorCellContent), 2026-12-26 an den
+      Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kardinalität 0..* statt 0..1, gilt auch für das kleinzellige Karzinom, Code aus dem NCI
+        Thesaurus statt eines lokalen Platzhalters, Genomdatenverordnung als Rechtsgrundlage und Pfadschritt
+        ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 3 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Einen Grenzwert für die Probe legt keine der gelesenen Quellen allgemein fest; die 10 bis 20 %
+    der Leitlinie gelten nur für die Sanger-Sequenzierung. Soll der Katalog einen Hinweiswert führen?
+- id: I2
+  type: clinical
+  status: open
+  text: Die gelesenen Quellen sagen nicht, wer den Anteil wann und wie bestimmt. Soll die Methode Pflicht
+    sein, wie im MII-Profil?
+- id: I3
+  type: terminology
+  status: open
+  text: Das MII-Profil legt mit LOINC 93356-4 (Cells with cytogenetic abnormality [#] in Blood or Tissue
+    by Molecular genetics method) einen Code fest, der Zellen mit veränderten Chromosomen zählt. Soll
+    das der Medizininformatik-Initiative gemeldet werden?
+- id: I4
+  type: terminology
+  status: open
+  text: Der Code des NCI Thesaurus war an tx.fhir.de und tx.fhir.org nicht abrufbar. Reicht die Bestätigung
+    an einem Server?
+- id: I5
+  type: scope
+  status: open
+  text: Pflicht ist die Angabe nur im Modellvorhaben. Soll sie auch in der Regelversorgung bei jeder molekularen
+    Untersuchung eingetragen werden?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.pathologySpecimen.v0.1
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionSpecimen.v0.1

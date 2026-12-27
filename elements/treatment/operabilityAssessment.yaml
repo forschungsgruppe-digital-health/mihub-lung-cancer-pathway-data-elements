@@ -1,0 +1,247 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.operabilityAssessment.v0.1
+uuid: 3104e497-543c-4eb4-ab6d-effe29f5f6b6
+schema_version: '2.1'
+name: operabilityAssessment
+label_de: Operabilität (technisch, funktionell, onkologisch)
+definition_de: 'Urteil des Tumorboards, ob eine Operation möglich und sinnvoll ist. Es hat drei Teile:
+  Lässt sich der Tumor technisch entfernen? Verträgt die Patient:in den Eingriff (funktionell)? Lässt
+  die Operation in diesem Stadium einen Vorteil für die Prognose erwarten (onkologisch)?'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Jeder der drei Teile bekommt einen eigenen Wert: operabel = 76234009, nicht operabel = 74778001,
+    unsicher = 64957009. „Potentiell erreichbar“ (Empf. 8.24, S. 228: nach einer Induktionstherapie wird
+    die Operabilität neu geprüft) hat keinen passenden Code und wird als Text eingetragen. NCI Thesaurus
+    C157399 „Borderline Operable“ meint etwas anderes: einen Tumor, der weder klar resektabel noch klar
+    nicht resektabel ist. Für die Operabilität als Frage und für ihre drei Teile fand sich in SNOMED CT,
+    LOINC und NCI Thesaurus kein Code. Genauere Codes für den technischen Teil stehen in resectabilityClassification.
+    Für den funktionellen Teil gibt es nur für „operabel“ einen genaueren Code: SNOMED CT 713671003 „Medically
+    fit for surgery“; für „nicht operabel“ gibt es nur das allgemeinere 1303248003 „Not suitable for procedure“.
+    Weitere Teilangabe: Zeitpunkt der Beurteilung (vor der ersten Behandlung oder nach neoadjuvanter Therapie),
+    mit Datum.'
+  codings:
+  - system: snomed-ct
+    code: '76234009'
+    display: Operable
+    role: value
+  - system: snomed-ct
+    code: '74778001'
+    display: Inoperable
+    role: value
+  - system: snomed-ct
+    code: '64957009'
+    display: Uncertain
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.supportingInfo
+  notes: MII KDS Onkologie 2026.0.3. Kein eigenes Feld für die Operabilität; supportingInfo kann auf die
+    Beurteilung als Observation verweisen. Auch der onkologische Basisdatensatz (oBDS 3.1.0) hat kein
+    Feld dafür.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.component.code; Observation.component.valueCodeableConcept; Observation.effectiveDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil. Je Teil der Operabilität eine Komponente.
+instruction_de: 'Im Tumorboard gemeinsam festlegen. Für jeden der drei Teile einen Wert eintragen, dazu
+  Datum und Zeitpunkt: vor der ersten Behandlung oder nach neoadjuvanter Therapie (Behandlung vor der
+  Operation). Für den funktionellen Teil zählen vor allem die Lungenfunktion, die nach der Operation zu
+  erwarten ist, und das Risiko für Herz und Kreislauf (Onkopedia). Was die S3-Leitlinie zum technischen
+  und onkologischen Teil ausführt, gilt nur für Patient:innen, die funktionell operabel sind (S. 237).
+  Nach neoadjuvanter Therapie, vor der geplanten Operation, den funktionellen Teil neu prüfen und einen
+  neuen Eintrag anlegen. Kennzahl 22 der Deutschen Krebsgesellschaft (DKG) zählt Fälle mit klarer Inoperabilität;
+  diese Kennzahl ist freiwillig. Verbindlichkeit: Leitlinie. Empf. 8.26 (soll) verlangt Festlegung und
+  Dokumentation beim nicht-kleinzelligen Lungenkarzinom (NSCLC) im klinischen Stadium II und III, Empf.
+  8.31 (soll) die neue Prüfung nach neoadjuvanter Therapie.'
+constraints_de: 'Das Ergebnis des ersten Tumorboards beim NSCLC im Stadium II und III steht in resectabilityClassification.
+  Der technische Teil muss dazu passen (Regel des Projekts): Zu „primär resektabel“ und „Pneumonektomie
+  notwendig“ gehört operabel, zu „keine R0-Resektion erreichbar“ nicht operabel, zu „unsicher“ unsicher.
+  Hier steht nur das Urteil. Rät das Tumorboard bei einem frühen NSCLC von der Resektion ab, steht das
+  in tumorBoardRecommendationAgainstResection, die empfohlene Behandlung in tumorBoardTherapyRecommendation
+  und der Beschluss im Wortlaut in tumorBoardDecision. Eigene Elemente haben auch die Messwerte der Lunge
+  (pulmonaryFunctionTestTreatment), das Operationsrisiko (surgicalRiskAssessment), Begleiterkrankungen
+  (comorbidity), der Allgemeinzustand (ecogPerformanceStatusDiagnostics) und die Bildgebung nach neoadjuvanter
+  Therapie (postNeoadjuvantRestaging).'
+care_process:
+  trigger: Das Tumorboard berät über eine Operation, oder nach neoadjuvanter Therapie steht die geplante
+    Resektion an.
+  frequency:
+    patterns:
+    - per-event
+    notes: Vor der ersten Behandlung und erneut nach neoadjuvanter Therapie (Empf. 8.31).
+  responsible_roles:
+  - tumor-board
+  - thoracic-surgeon
+  - pulmonologist
+  role_notes: Das Tumorboard legt die Operabilität gemeinsam fest (Empf. 8.26). Wächst der Tumor in die
+    Umgebung ein, sollte nach Onkopedia in der Regel eine erfahrene Thoraxchirurgie im Tumorboard beurteilen,
+    ob er sich entfernen lässt (Kap. 6.1.4.1). Die neue Prüfung des funktionellen Teils ordnet das Pfadmodell
+    der Pneumologie zu.
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Funkt
+    label: funktionelle Operabilität überprüfen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.26: Beim NSCLC im klinischen Stadium II/III soll das Tumorboard die
+      Operabilität gemeinsam festlegen und dokumentieren: technisch, funktionell und onkologisch (starker
+      Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 233
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.31: Nach neoadjuvanter Therapie soll die funktionelle Operabilität erneut
+      geprüft werden (starker Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 234
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrundtext: Die Beurteilung gehört vor den Beginn der Behandlung; onkologisch
+      operabel sind Stadien, in denen die Operation einen Vorteil für die Prognose erwarten lässt'
+    accessed: '2026-12-26'
+    locator: S. 237
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.3, Empf. 8.56: Ein NSCLC im Stadium IIIA/IIIB soll multimodal behandelt werden,
+      wenn es technisch, funktionell und onkologisch operabel ist (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 265
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.28: Ist die Resektabilität im Stadium IIIA/IIIB unsicher, sollte die
+      Behandlung erst nach weiterer Diagnostik und Beratung im Tumorboard empfohlen werden (starker Konsens,
+      neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 233
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.6.1: Vor einer Operation zählen vor allem die danach zu erwartende Lungenfunktion
+      und das Risiko für Herz und Kreislauf'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 20
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.4, Text: Beim kleinzelligen Lungenkarzinom im Stadium I und II hängt die Wahl zwischen
+      Operation und Radiochemotherapie von Begleiterkrankungen und funktioneller Operabilität ab'
+    accessed: '2026-12-26'
+    locator: S. 413
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 22 (Angabe freiwillig): Der Nenner sind Primärfälle mit NSCLC im Stadium III, klarer
+      Inoperabilität und ECOG 0/1'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 22
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Operabilität
+  - Resektabilität
+  - Inoperabilität
+  - Tumorboard
+  - neoadjuvante Therapie
+  - Kennzahl 22
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat operabilityAssessment), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kleinzelliges Lungenkarzinom aufgenommen, Fundstellen aus dem ausgesetzten Kap. 6.7 und
+        Qualitätsindikator 11 gestrichen, S. 237, Empf. 8.28, 8.31 und 8.56 sowie Kap. 9.4 ergänzt, Werte
+        auf operabel, nicht operabel und unsicher verringert, Zeitpunkt als Teilangabe ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: Empf. 8.26 gilt nur für das NSCLC im Stadium II und III. Für das Stadium I nennt nur Abb. 12 (S.
+    227) eine Festlegung im Tumorboard; für das kleinzellige Lungenkarzinom (SCLC) nennt der Text nur
+    die funktionelle Operabilität (S. 412 und 413). Sollen auch dort alle drei Teile eingetragen werden?
+- id: I2
+  type: source
+  status: open
+  text: Wie die funktionelle Operabilität geprüft wird, beschreibt die S3-Leitlinie nur im 2026 ausgesetzten
+    Kap. 6.7. S. 237 verweist auf andere Leitlinien, die hier nicht gelesen wurden. Das Pfadmodell der
+    Behandlungsplanung stützt sich weiter auf das ausgesetzte Kapitel. Was gilt bis zur Überarbeitung?
+- id: I3
+  type: clinical
+  status: open
+  text: 'Mehrere Begriffe erklären die Quellen nicht: „klare Inoperabilität“ (Kennzahl 22 und Kap. 8.5.4,
+    S. 272), „allgemein inoperabel“ (Empf. 8.10, S. 209, und 8.72, S. 275, sowie Kennzahl 19) und „medizinische
+    Operabilität“ (Abb. 12, S. 227). Welchem der drei Teile entsprechen sie?'
+- id: I4
+  type: modelling
+  status: open
+  text: Soll der Katalog neben den drei Teilen ein Gesamturteil führen? Die Leitlinie nennt einen Tumor
+    resektabel, wenn sich alle Voraussetzungen sehr wahrscheinlich erfüllen lassen, auch die funktionelle
+    und die onkologische Operabilität (S. 237).
+- id: I5
+  type: modelling
+  status: open
+  text: Bleiben der technische und der onkologische Teil leer, wenn jemand funktionell nicht operabel
+    ist? Die Ausführungen der Leitlinie dazu gelten nur bei funktioneller Operabilität (S. 237).
+- id: I6
+  type: clinical
+  status: open
+  text: Abb. 14 bis 16 (S. 284 bis 286) fragen zusätzlich, ob jemand „multimodal therapierbar“ ist, nennen
+    aber keine Kriterien. Soll der Katalog diese Angabe führen?
+- id: I7
+  type: terminology
+  status: open
+  text: In SNOMED CT und LOINC fehlen Codes für die Operabilität als Frage, für ihre drei Teile und für
+    „potentiell erreichbar“. Sollen sie beantragt werden?
+- id: I8
+  type: source
+  status: open
+  text: Das Pfadmodell der Therapie führt Empf. 8.23 und 8.24 als Expertenkonsens; in der Leitlinie haben
+    beide Grad B (S. 228). Soll das dort gemeldet werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.pulmonaryFunctionTestTreatment.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.surgicalRiskAssessment.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.tumorBoardDecision.v0.1

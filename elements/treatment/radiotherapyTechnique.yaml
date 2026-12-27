@@ -1,0 +1,239 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.radiotherapyTechnique.v0.1
+uuid: 4bfce1dc-dc39-4fdc-a24a-e231d4a0ad4e
+schema_version: '2.1'
+name: radiotherapyTechnique
+label_de: Bestrahlungstechnik
+definition_de: Technik, mit der eine Strahlentherapie durchgeführt wurde, zum Beispiel stereotaktisch,
+  intensitätsmoduliert oder atemgetriggert. Für eine Bestrahlungsserie können mehrere Angaben zutreffen.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Jede Technik ist ein eigener Wert. In SNOMED CT sind die stereotaktische und die 3D-konformale
+    Bestrahlung Unterbegriffe der bildgeführten (IGRT); die intensitätsmodulierte (IMRT) ist ein Unterbegriff
+    der 3D-konformalen. Trotzdem jede zutreffende Technik eintragen, denn ob wirklich bildgeführt bestrahlt
+    wurde, zeigt nur der eigene Eintrag dafür. Für die Rotationstechnik (VMAT) gibt es den genaueren Code
+    1156530009 „Volumetric modulated arc therapy“. Die Schonung des Hippocampus hat nur in NCIt einen
+    Code (C185066); ihn kennt nur der MII TermServ (NCIt 26.0.5). Strahlenart und Dosisleistung der Kontakttherapie
+    sind Zusatzangaben und deshalb keine Codings des Elements. Strahlenart mit den Schlüsseln des Registers:
+    UH (Photonen), EL (Elektronen), NE (Neutronen), PN (Protonen), SI (Schwerionen), RO (Weichstrahl),
+    Co-60, SO (sonstige); bei einer Kontakttherapie nur UH, EL oder SO. Dosisleistung: HDR (hoch) 394902000
+    „High dose rate brachytherapy“, LDR (niedrig) 1156707000 „Low dose rate brachytherapy“, PDR (gepulst)
+    1156384006 „Pulsed dose rate brachytherapy“. LOINC 21964-2 „Modality Radiation treatment“ mischt in
+    der Antwortliste Art der Anwendung, Strahlenart und Technik und ist deshalb kein Code dieses Elements.'
+  codings:
+  - system: snomed-ct
+    code: '395096001'
+    display: Stereotactic radiotherapy
+    role: value
+  - system: snomed-ct
+    code: '721061000124106'
+    display: External beam radiotherapy with respiratory gating
+    role: value
+  - system: snomed-ct
+    code: '441799006'
+    display: Intensity modulated radiation therapy
+    role: value
+  - system: snomed-ct
+    code: '1389435007'
+    display: Image-guided radiotherapy
+    role: value
+  - system: snomed-ct
+    code: '441783000'
+    display: Conformal radiotherapy
+    role: value
+  - system: ncit
+    code: C185066
+    display: Hippocampal-Avoidance Whole-Brain Radiotherapy
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: ST
+  path: ST/Menge_Bestrahlung/Bestrahlung/Applikationsart/Perkutan/Stereotaktisch; …/Perkutan/Atemgetriggert;
+    …/Perkutan/Strahlenart; …/Kontakt/Strahlenart
+  notes: Teile von Feld 14.7 und Feld 14.8, freiwillig (je 0..1). Schlüssel ST (stereotaktisch) und 4D
+    (atemgetriggert). Bei Kontakt sind als Strahlenart nur UH, EL und SO erlaubt. Bei Metabolisch nennt
+    das Feld das Nuklid und gehört nicht hierher. Für IMRT, IGRT, 3D-konformal und die Schonung des Hippocampus
+    gibt es kein Feld.
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: ST
+  path: ST/Menge_Bestrahlung/Bestrahlung/Applikationsart/Kontakt/Rate_Type
+  notes: 'Teil von Feld 14.7: Dosisleistung, bei einer Kontakttherapie Pflicht (1..1). Schlüssel HDR,
+    LDR und PDR.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie
+  resource: Procedure
+  path: Procedure.extension:Applikationsart; Procedure.usedCode:Strahlenart
+  notes: MII KDS Onkologie 2026.0.3, freiwillig (je 0..1). Die Applikationsart fasst Technik, Chemotherapie
+    und Dosisleistung in einem Schlüssel zusammen, zum Beispiel P-ST, P-4D und P-ST4D. IMRT, IGRT, 3D-konformal
+    und die Schonung des Hippocampus fehlen.
+- standard: mcode
+  profile_or_url: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-radiotherapy-course-summary
+  resource: Procedure
+  path: Procedure.extension:modalityAndTechnique (technique)
+  notes: 'mCODE 4.0.0 (USA), nur als Ergänzung: Die Liste enthält die intensitätsmodulierte Technik, die
+    Rotationstechnik und die 3D-Technik, aber weder stereotaktisch noch atemgetriggert.'
+instruction_de: 'Zu jeder Bestrahlungsserie alle Techniken eintragen, die zutreffen, dazu die Strahlenart.
+  Als stereotaktisch zählt nach den Fragen und Antworten der Deutschen Krebsgesellschaft (DKG) beim nicht-kleinzelligen
+  Lungenkarzinom (NSCLC) eine Bestrahlung von außen mit hoher Dosis und Genauigkeit, geplant mit einer
+  atemgetriggerten 4D-CT und mit höchstens 12 Fraktionen von mindestens 5 Gray (Gy). Bei einer Bestrahlung
+  des ganzen Gehirns angeben, ob der Hippocampus geschont wurde. Bei einer Kontakttherapie die Dosisleistung
+  angeben. Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 Nr. 6 und § 7 Abs.
+  1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz,
+  oBDS, Felder 14.7 und 14.8; von den Angaben zur Technik ist im Schema 3.1.0 nur die Dosisleistung der
+  Kontakttherapie Pflicht); Zertifizierung (DKG, Kennzahl 19, nur zertifizierte Zentren); Qualitätsindikator
+  11 der S3-Leitlinie Lungenkarzinom; Leitlinie (S3-Leitlinie Lungenkarzinom: Empf. 8.10 und 8.72, beide
+  soll; S3-Leitlinie Supportive Therapie: Empf. 11.141, sollte).'
+constraints_de: Art der Anwendung und Zielgebiet stehen in radiotherapyCourse, die Zahlen zur Dosis in
+  radiotherapyDoseFractionation, das Schema in radiotherapyFractionationScheme. Ob gleichzeitig eine Chemotherapie
+  lief, steht in chemoradiotherapySequence. Der Bestrahlungsplan mit den Bildern, auf denen er beruht,
+  gehört zu radiotherapyPlanAndRecord. Ob die Tumorkonferenz von einer Resektion abgeraten hat, was für
+  Kennzahl 19 zählt, steht in tumorBoardRecommendationAgainstResection. Ob eine prophylaktische Schädelbestrahlung
+  stattfand, steht in prophylacticCranialIrradiationStatus.
+care_process:
+  trigger: Eine Bestrahlungsserie beginnt.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Bestrahlungsserie alle zutreffenden Techniken.
+  responsible_roles:
+  - radiation-oncologist
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Felder 14.7 und 14.8: Schlüssel für stereotaktisch, atemgetriggert und die Dosisleistung
+      der Kontakttherapie; verwendete Strahlenart, zum Beispiel Photonen, Elektronen oder Protonen'
+    accessed: '2026-12-26'
+    locator: S. 23 und 24
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 19: Anteil stereotaktisch bestrahlter Primärfälle mit NSCLC im Stadium IA, IB oder
+      IIA (N0), bei denen die Tumorkonferenz von einer Resektion abrät; derzeit keine Vorgabe'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 19
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu Kennzahl 19 (Stand 21.07.2022): Definition der Stereotaxie über Genauigkeit, 4D-CT zur
+      Festlegung des Zielgebiets, höchstens 12 Fraktionen und Einzeldosen ab 5 Gy'
+    accessed: '2026-12-26'
+    locator: S. 13
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.1, Empf. 8.10: Bei inoperablen Patient:innen mit NSCLC im Stadium I soll eine stereotaktische
+      Bestrahlung angeboten werden (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 209
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.72: Auch beim NSCLC im Stadium IIA (N0) soll bei Inoperabilität eine
+      stereotaktische Bestrahlung angeboten werden (starker Konsens, neu 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 275
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, Qualitätsindikator 11 (neu 2022): Anteil stereotaktischer Bestrahlungen
+      bei NSCLC im Stadium I/IIA, wenn die Tumorkonferenz von einer Resektion abrät'
+    accessed: '2026-12-26'
+    locator: S. 508
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.10: Bildgeführte, intensitätsmodulierte und 3D-konformale Bestrahlung sind vorzuhalten,
+      in Lungenkrebszentren auch die Stereotaxie; Atemtriggerung ist freiwillig'
+    accessed: '2026-12-26'
+  - source: s3-supportive-2.1
+    section: 'Kap. 11.13.1.4, Empf. 11.141: Bei prophylaktischer Bestrahlung des ganzen Gehirns sollte
+      der Hippocampus mit IMRT beidseits geschont werden (starker Konsens, neu 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 577
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 Nr. 6 und § 7 Abs. 1: Der Abschluss einer Strahlentherapie
+      ist Meldeanlass; ihre Art ist innerhalb von vier Wochen zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Strahlentherapie
+  - Stereotaxie
+  - SBRT
+  - IMRT
+  - IGRT
+  - Atemtriggerung
+  - Hippocampus
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat radiotherapyTechnique), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Bildgeführte Bestrahlung, Schonung des Hippocampus mit Code, Strahlenart und Dosisleistung
+        der Kontakttherapie ergänzt; 4D-CT nicht mehr als Wert, weil sie zur Planung gehört; Definition
+        der Stereotaxie nach der DKG-FAQ aufgenommen
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: Für IMRT, IGRT, 3D-konformale Bestrahlung und die Schonung des Hippocampus haben Register und
+    MII KDS Onkologie 2026.0.3 kein Feld. Sollen sie trotzdem für jede Serie erfasst werden, und wo werden
+    sie gespeichert?
+- id: I2
+  type: clinical
+  status: open
+  text: Die DKG-FAQ definiert die Stereotaxie nur für das NSCLC an der Lunge. Welche Merkmale gelten für
+    andere Zielgebiete, zum Beispiel Hirnmetastasen? Das Schema 3.1.0 gibt keine Definition.
+- id: I3
+  type: source
+  status: open
+  text: Die DKG-FAQ und die S3-Leitlinie (S. 212) setzen für die Stereotaxie der Lunge eine 4D-CT voraus.
+    Der DKG-Erhebungsbogen Radioonkologie nennt sie freiwillig (Kap. 7.9). Zählt eine Serie ohne 4D-CT
+    als stereotaktisch?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1

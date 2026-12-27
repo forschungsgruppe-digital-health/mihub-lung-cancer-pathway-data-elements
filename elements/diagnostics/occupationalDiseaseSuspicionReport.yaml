@@ -1,0 +1,211 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.occupationalDiseaseSuspicionReport.v0.1
+uuid: 9163c472-be1f-4eb1-a549-5e0004b48223
+schema_version: '2.1'
+name: occupationalDiseaseSuspicionReport
+label_de: Verdachtsanzeige einer Berufskrankheit
+definition_de: Tag, an dem eine Ärztin oder ein Arzt den begründeten Verdacht angezeigt hat, dass der
+  Lungenkrebs eine Berufskrankheit ist. Dazu gehören die Nummern der in Frage kommenden Berufskrankheiten,
+  der Empfänger und die Bestätigung, dass die Person über Inhalt und Empfänger der Anzeige aufgeklärt
+  wurde.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: administrativ
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist ein Datum; die Codes bezeichnen das Element und das Dokument. SNOMED CT 170516003
+    ist eine Näherung: Er steht für jede Anzeige einer Krankheit, seine Unterbegriffe betreffen Infektionen
+    und Lebensmittelvergiftung. Ein genauerer Code wurde in SNOMED CT und LOINC gesucht und nicht gefunden;
+    SNOMED CT 22305001 passt nicht, denn dort geht es um einen Antrag auf Entschädigung. Für das Dokument
+    gibt es den Code AM190114 der Klinischen Dokumentenklassen-Liste (KDL); er gilt für die gesamte Post
+    zwischen Klinik und Unfallversicherung, nicht nur für die Anzeige. Für die Nummern der Berufskrankheiten
+    wurde kein Codesystem gefunden; sie werden als Text angegeben.'
+  codings:
+  - system: snomed-ct
+    code: '170516003'
+    display: Notification of disease
+    role: concept
+  - system: kdl
+    code: AM190114
+    role: document-class
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.sent; Communication.recipient; Communication.reasonCode.text; Communication.note;
+    Communication.status
+  notes: 'FHIR R4 (4.0.1), ohne Profil: sent = Tag der Anzeige, recipient = Empfänger, reasonCode.text
+    = Nummern der Berufskrankheiten, note = Bestätigung der Aufklärung; status ist Pflicht. Der onkologische
+    Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür. Auch in den geprüften MII-Paketen (Onkologie 2026.0.3,
+    Basismodule 2027.0.0, Dokument 2027.0.1) gibt es kein eigenes Profil für die Anzeige. Eine Kopie der
+    Anzeige passt in das allgemeine Dokumentprofil der MII; der KDL-Code steht dort in DocumentReference.type.'
+instruction_de: 'Besteht ein begründeter Verdacht, die Anzeige ohne Verzug abschicken und den Tag eintragen.
+  Dazu angeben: die Nummern der in Frage kommenden Berufskrankheiten, den Empfänger (Träger der gesetzlichen
+  Unfallversicherung oder Stelle für den medizinischen Arbeitsschutz) und ob die Person über Inhalt und
+  Empfänger aufgeklärt wurde (ja oder nein). Beispiele für Nummern: 4104 (Asbest), 4113 (polyzyklische
+  aromatische Kohlenwasserstoffe), 4116 (Passivrauch am Arbeitsplatz). Hinweise geben die Arbeitsanamnese
+  und Tab. 10 der S3-Leitlinie Lungenkarzinom. Die Anzeige wird elektronisch übermittelt; Vordrucke sind
+  noch bis zum 31.12.2027 erlaubt. Die Anzeige braucht auch den letzten Betrieb und den Betrieb, in dem
+  die Person zuletzt gefährdet war; diese Angaben gehören zu occupationalHistory. Stammdaten der Person
+  wie die Staatsangehörigkeit kommen aus dem Krankenhaussystem und werden hier nicht eingetragen. Keine
+  Namen, Anschriften oder Bankdaten eintragen. Verbindlichkeit: Gesetz (§ 202 Siebtes Buch Sozialgesetzbuch,
+  SGB VII; Inhalt nach den §§ 3 und 5 der Unfallversicherungs-Anzeigeverordnung, UVAV).'
+constraints_de: Nur die ärztliche Anzeige des Verdachts. Die Anzeige durch den Arbeitgeber und die Entscheidung,
+  ob die Berufskrankheit anerkannt wird, gehören nicht hierher. Berufe, Tätigkeiten und Betriebe gehören
+  zu occupationalHistory. Einzelne Arbeitsstoffe stehen in occupationalCarcinogenExposure, dort mit der
+  Nummer je Stoff; hier stehen nur die Nummern aus der Anzeige. Die Meldung an das Krebsregister steht
+  in cancerRegistryNotification.
+care_process:
+  trigger: Es besteht ein begründeter Verdacht, dass der Lungenkrebs eine Berufskrankheit ist.
+  frequency:
+    patterns:
+    - ad-hoc
+    notes: Je Anzeige ein Eintrag.
+  responsible_roles:
+  - physician
+  role_notes: Das Gesetz verpflichtet Ärztinnen und Ärzte; ein Fachgebiet nennt es nicht.
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0frr8ic
+    label: Anamnese & körperl. Untersuchung durchführen
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Gateway_055e2yv
+    label: Lungenkarzinom gesichert?
+evidence:
+  guideline_references:
+  - source: sgb-7
+    section: '§ 202 Satz 1: Bei begründetem Verdacht müssen Ärztinnen und Ärzte die Berufskrankheit ohne
+      Verzug anzeigen, der Unfallversicherung oder der Stelle für medizinischen Arbeitsschutz'
+    accessed: '2026-12-26'
+  - source: uvav
+    section: '§ 5 Abs. 1 Nr. 1 Buchst. d, k, l und o: Die ärztliche Anzeige nennt mögliche Berufskrankheiten,
+      den letzten Betrieb und den Betrieb mit der letzten Gefährdung; sie bestätigt die Aufklärung über
+      Inhalt und Empfänger'
+    accessed: '2026-12-26'
+  - source: uvav
+    section: '§ 3 Abs. 1 Nr. 1, 2 und 4: Jede Anzeige nennt ihr Datum, als Empfänger die gesetzliche Unfallversicherung
+      und Stammdaten der Person, auch die Staatsangehörigkeit'
+    accessed: '2026-12-26'
+  - source: uvav
+    section: '§ 2 Abs. 1 und 2 und § 7: Anzeigen werden elektronisch übermittelt und gehen so auch an
+      die Arbeitsschutzbehörde; bis zum 31.12.2027 sind auch Vordrucke erlaubt'
+    accessed: '2026-12-26'
+  - source: sgb-7
+    section: '§ 193 Abs. 7 Satz 3 und 4 und Abs. 8: Unfallversicherung und Landesbehörde leiten sich die
+      Anzeige gegenseitig weiter; Inhalt, Form und Übermittlung regelt eine Rechtsverordnung'
+    accessed: '2026-12-26'
+  - source: bkv
+    section: 'Anlage 1, Nr. 4104, 4109, 4110, 4112, 4113, 4114 und 4116: Diese Nummern nennen Krebs der
+      Lunge oder der Atemwege ausdrücklich, je nach Ursache'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 4.3 (Hintergrundtext): Ärztinnen und Ärzte müssen einen begründeten Verdacht der Unfallversicherung
+      oder dem staatlichen Gewerbearzt anzeigen'
+    accessed: '2026-12-26'
+    locator: S. 69
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 3.7.16, Tab. 10 (Hintergrundtext): Liste krebserzeugender Arbeitsstoffe, meist mit
+      der Nummer der Berufskrankheit; die Liste ist nicht abschließend'
+    accessed: '2026-12-26'
+    locator: S. 52–59
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Berufskrankheit
+  - Verdachtsanzeige
+  - Unfallversicherung
+  - Asbest
+  - Arbeitsmedizin
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat occupationalDiseaseSuspicionReport),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Statuswerte und der allgemeine Code für Berufskrankheit gestrichen; mehrere Nummern je Anzeige
+        möglich; Aufklärung der Person als Teilangabe ergänzt; KDL-Code für das Dokument ergänzt; Betriebe
+        und Stammdaten abgegrenzt; Unfallversicherungs-Anzeigeverordnung, Berufskrankheiten-Verordnung
+        und Tab. 10 der S3-Leitlinie als Fundstellen ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: privacy
+  status: open
+  text: Die Angabe verbindet Beruf und Krankheit und ist schutzbedürftig. Wer darf sie sehen? Vor der
+    produktiven Nutzung ist ein Zugriffskonzept nötig.
+- id: I2
+  type: source
+  status: open
+  text: '§ 202 SGB VII lässt zwei Empfänger zu: die Unfallversicherung und die Stelle für medizinischen
+    Arbeitsschutz. § 3 UVAV nennt als Empfänger nur die Unfallversicherung; auf dem elektronischen Weg
+    geht die Anzeige auch an die Arbeitsschutzbehörde (§ 2 Abs. 2 UVAV). Reicht es, die Unfallversicherung
+    einzutragen, oder sollen beide Empfänger stehen?'
+- id: I3
+  type: modelling
+  status: open
+  text: § 5 UVAV verlangt weitere Angaben, zum Beispiel das erste Auftreten der Beschwerden, die mögliche
+    Ursache und Art und Dauer der Tätigkeiten. Sollen sie aus presentingSymptom, occupationalCarcinogenExposure
+    und occupationalHistory in die Anzeige übernommen werden?
+- id: I4
+  type: modelling
+  status: open
+  text: Die Anzeige verlangt den letzten Betrieb und den Betrieb mit der letzten Gefährdung (§ 5 Abs.
+    1 Nr. 1 Buchst. k und l UVAV). occupationalHistory fragt nach Zeitraum und Art der Tätigkeit, aber
+    nicht nach dem Betrieb; das ist dort als offener Punkt I3 vermerkt. Stehen beide Betriebe bis dahin
+    hier?
+- id: I5
+  type: scope
+  status: open
+  text: Soll auch festgehalten werden, dass ein Verdacht geprüft und verneint wurde? Das Gesetz verlangt
+    nur die Anzeige.
+- id: I6
+  type: clinical
+  status: open
+  text: Wer zeigt in der Klinik an, und wie erfahren die anderen Behandelnden davon? Einen gesicherten
+    Meldeweg verlangt die Deutsche Krebsgesellschaft nur für das Mesotheliom (Erhebungsbogen K1, 2.1.2).
+- id: I7
+  type: modelling
+  status: open
+  text: Auch eine Krankheit, die nicht in der Berufskrankheiten-Verordnung steht, kann anerkannt werden
+    (§ 9 Abs. 2 SGB VII). Was wird dann statt der Nummer eingetragen?
+- id: I8
+  type: modelling
+  status: open
+  text: In den Modellen für Gesamtpfad, Diagnostik und Behandlungsplanung nennt kein Schritt die Anzeige.
+    Soll dort ein Schritt dafür ergänzt werden, zum Beispiel nach der gesicherten Diagnose?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.initialentry.occupationalHistory.v0.1
+- relation: dependsOn
+  target: mihub.lung.initialentry.occupationalCarcinogenExposure.v0.1

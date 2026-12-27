@@ -1,0 +1,225 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.stagingCtThoraxAbdomen.v0.1
+uuid: 7d1bd247-ea70-4096-9313-3d1e94f6b263
+schema_version: '2.1'
+name: stagingCtThoraxAbdomen
+label_de: Staging-CT von Thorax und Abdomen
+definition_de: Datum der Computertomographie (CT) von Thorax und Abdomen mit Kontrastmittel, die bei vermutetem
+  oder nachgewiesenem Lungenkarzinom die Ausbreitung klärt. Sie kann Teil einer PET/CT sein (Positronen-Emissions-Tomographie
+  mit CT).
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: bildgebung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: Der Wert ist ein Datum; die Codes bezeichnen die Untersuchung. 433761009 und LOINC 72254-6 (CT
+    Chest and Abdomen and Pelvis W contrast IV) entsprechen dem Umfang von Empf. 6.5 (mit Becken), 868213000
+    dem Umfang Thorax und Oberbauch (S3-Leitlinie S. 118, Onkopedia NSCLC). 429864007 ist der Oberbegriff.
+    OPS 2026 kennt je Körperregion einen eigenen Code, deshalb sind mehrere nötig; ohne Kontrastmittel
+    gelten 3-202, 3-207 und 3-206. Als Teil einer PET/CT mit diagnostischer CT gilt der OPS-Code der PET/CT
+    (3-752.1, 3-753.1, 3-754.1).
+  codings:
+  - system: snomed-ct
+    code: '429864007'
+    display: CT of thorax and abdomen with contrast
+    role: concept
+  - system: snomed-ct
+    code: '433761009'
+    display: CT of thorax, abdomen and pelvis with contrast
+    role: concept
+  - system: snomed-ct
+    code: '868213000'
+    display: CT of chest and upper abdomen with contrast
+    role: concept
+  - system: loinc
+    code: 72254-6
+    display: CT Chest and Abdomen and Pelvis W contrast IV
+    role: concept
+  - system: loinc
+    code: 42275-8
+    display: CT Chest and Abdomen W contrast IV
+    role: concept
+  - system: ops
+    code: 3-222
+    display: Computertomographie des Thorax mit Kontrastmittel
+    role: concept
+  - system: ops
+    code: 3-225
+    display: Computertomographie des Abdomens mit Kontrastmittel
+    role: concept
+  - system: ops
+    code: 3-226
+    display: Computertomographie des Beckens mit Kontrastmittel
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (coding:sct; coding:ops je Körperregion 3-222, 3-225 oder 3-226); Procedure.performed[x]
+  notes: 'MII KDS Basismodule 2027.0.0. Bei OPS-Kodierung verlangt das Profil zusätzlich eine SNOMED-CT-kodierte
+    Procedure.category. Alternative: MII KDS Bildgebung 2027.0.0, Profil mii-pr-bildgebung-bildgebungsprozedur
+    (davon abgeleitet, zusätzlich mit LOINC); es verlangt außerdem einen Verweis auf die Anforderung (basedOn).
+    Je Prozedur ist nur ein OPS-Code erlaubt. Für Thorax, Abdomen und Becken sind deshalb mehrere Einträge
+    nötig oder einer mit SNOMED-CT-Code.'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code; Procedure.performedDateTime
+  notes: FHIR R4 (4.0.1), ohne Profil. Im oBDS 3.1.0 gibt es kein Feld dafür.
+instruction_de: 'Nach jeder CT zum Staging das Datum eintragen. Dazu gehören die untersuchten Körperregionen
+  (Thorax, Oberbauch, Becken), die Angabe, ob Kontrastmittel gegeben wurde, und ob die CT Teil einer PET/CT
+  war. Hatte schon die erste CT bei Verdacht den vollen Umfang und wird sie nicht wiederholt, ihr Datum
+  auch hier eintragen (Vorschlag, siehe offene Punkte). Für die Frage, ob ein nicht-kleinzelliges Lungenkarzinom
+  im Stadium II oder III onkologisch resektabel ist, soll die CT nicht älter als 4 Wochen sein (Empf.
+  8.29). Vor einer Bronchoskopie soll eine aktuelle CT des Thorax vorliegen (Empf. 6.14). Verbindlichkeit:
+  Gesetz (Zeitpunkt und Art jeder Anwendung ionisierender Strahlung sind aufzuzeichnen, § 85 Abs. 1 Strahlenschutzgesetz,
+  StrlSchG); Leitlinie (Empf. 6.5, soll, Grad A).'
+constraints_de: Nur die CT zum Staging vor Beginn der Behandlung. Die erste CT bei Verdacht steht in ctThoraxInitialEntry,
+  das Ergebnis der CT nach neoadjuvanter Therapie (Behandlung vor der Operation) in postNeoadjuvantRestaging,
+  die Verlaufskontrolle unter Systemtherapie in restagingImagingDate, die CT der Nachsorge in ctThoraxScan
+  und ctAbdomenFollowUp. Eine einzelne CT des Abdomens gehört in supplementaryStagingImaging. Die Niedrigdosis-CT
+  einer PET/CT, die nur der Bildkorrektur dient, zählt nicht, weil die Leitlinie eine CT in voller diagnostischer
+  Qualität verlangt. Auffällige Lymphknoten stehen in regionalLymphNodeImagingFinding, der Bericht in
+  diagnosticReportDocument.
+care_process:
+  trigger: Vermutetes oder nachgewiesenes Lungenkarzinom, bei dem eine Behandlung in Frage kommt.
+  frequency:
+    patterns:
+    - per-imaging-event
+    notes: Je Untersuchung ein Eintrag. Eine Wiederholung kann nötig sein, wenn beim nicht-kleinzelligen
+      Lungenkarzinom im Stadium II oder III die Resektabilität beurteilt wird und die CT älter als 4 Wochen
+      ist (Empf. 8.29).
+  responsible_roles:
+  - radiologist
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0nm0rm6
+    label: Bildgebende Staging-Untersuchungen, Lane Radiologie
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.2.1, Empf. 6.5: Bei vermutetem oder nachgewiesenem Lungenkarzinom mit Therapieoption
+      soll eine volldiagnostische Kontrastmittel-CT von Thorax, Oberbauch und Becken erfolgen, auch als
+      Teil einer PET/CT (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 121
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.1, Hintergrundtext zur CT: Zum Staging gehört grundsätzlich eine Kontrastmittel-CT
+      von Thorax und vollständigem Oberbauch, sofern nichts gegen das Kontrastmittel spricht; die Schichten
+      dürfen höchstens 2 mm dick sein'
+    accessed: '2026-12-26'
+    locator: S. 118
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.1, Empf. 6.14: Vor einer Bronchoskopie soll eine aktuelle CT des Thorax vorliegen
+      (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 128
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.7, Abb. 7: Zuerst kommt eine CT des Thorax, möglichst mit Oberbauch und Kontrastmittel;
+      Alternative zur PET/CT sind CT von Thorax, Oberbauch und Becken mit Knochenszintigraphie'
+    accessed: '2026-12-26'
+    locator: S. 135
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.29: Für die Frage der onkologischen Resektabilität im Stadium II und
+      III soll eine Kontrastmittel-CT vorliegen, die höchstens 4 Wochen alt ist (starker Konsens, neu
+      2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 234
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.2.1, Tab. 2: Bei neuen Beschwerden ist die Kontrastmittel-CT von Thorax und Oberbauch
+      oder die FDG-PET/CT die erste Wahl'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 12
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 5.2.1, Tab. 2: Erste Wahl ist die Kontrastmittel-CT von Thorax und Abdomen oder die
+      FDG-PET/CT; ein fehlendes Abdomen wird mit CT oder MRT nachgeholt'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 11
+  - source: strlschg
+    section: '§ 85 Abs. 1 Satz 2 Nr. 2: Zeitpunkt und Art jeder Anwendung ionisierender Strahlung oder
+      radioaktiver Stoffe am Menschen sind aufzuzeichnen'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Staging
+  - Computertomographie
+  - Kontrastmittel
+  - Ausbreitungsdiagnostik
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat stagingCtThoraxAbdomen), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kardinalität 0..* statt 0..1, Grenze zur ersten CT bei Verdacht gezogen, Empf. 6.4 gestrichen,
+        Empf. 6.14, Abb. 7, Empf. 8.29 und § 85 StrlSchG ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Hat schon die erste CT bei Verdacht den vollen Umfang des Stagings, dient sie beiden Zwecken.
+    Soll ihr Datum dann in ctThoraxInitialEntry und hier stehen oder nur in einem der beiden Elemente?
+    Die Frage ist dort schon offen (I3).
+- id: I2
+  type: clinical
+  status: open
+  text: Der Umfang ist uneinheitlich. Empf. 6.5 nennt Thorax, Oberbauch und Becken, der Text auf S. 118
+    nur Thorax und Oberbauch, Onkopedia zum SCLC Thorax und Abdomen. Abb. 7 (S. 135) und Onkopedia zum
+    NSCLC (Tab. 2 und 3) sehen zuerst Thorax und Oberbauch vor und das Becken nur bei der CT, die eine
+    PET/CT ersetzt. Zählt eine CT ohne Becken als vollständig?
+- id: I3
+  type: scope
+  status: open
+  text: § 85 StrlSchG verlangt auch Angaben zur rechtfertigenden Indikation. justifyingIndication gilt
+    bisher nur für die Früherkennung. Soll das Element für CT und PET/CT beim Staging geöffnet werden?
+    Die Frage ist dort schon offen (I2) und betrifft auch stagingPetCt.
+- id: I4
+  type: scope
+  status: open
+  text: § 85 StrlSchG verlangt auch Angaben zur Strahlenexposition (Abs. 1 Satz 2 Nr. 3) und, wenn diagnostische
+    Referenzwerte überschritten sind, die Gründe dafür (Abs. 1a; S3-Leitlinie S. 121). ctdiVol gilt bisher
+    nur für die Früherkennung. Soll die Exposition auch bei CT und PET/CT im Staging erfasst werden?
+related_elements:
+- relation: hasPart
+  target: mihub.lung.diagnostics.regionalLymphNodeImagingFinding.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.primaryTumorImagingFinding.v0.1

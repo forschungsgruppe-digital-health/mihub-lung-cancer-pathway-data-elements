@@ -1,0 +1,214 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.postNeoadjuvantRestaging.v0.1
+uuid: bfe79671-f265-4aa4-b176-57ba27f06bb0
+schema_version: '2.1'
+name: postNeoadjuvantRestaging
+label_de: Re-Staging nach neoadjuvanter Therapie vor der Resektion
+definition_de: 'Ergebnis der Bildgebung nach neoadjuvanter Therapie und vor der geplanten Resektion: Ist
+  der Tumor fortgeschritten oder nicht? Dazu gehören das Datum der Untersuchung und das Verfahren: Computertomographie
+  (CT) mit Kontrastmittel oder PET/CT (Positronen-Emissions-Tomographie mit CT).'
+phase: treatment
+tumor_entity:
+- NSCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Werte: Progress = 1371415000; „kein Progress“ nur als Text. An den drei Terminologieservern
+    (MII TermServ, tx.fhir.de, tx.fhir.org) wurde dafür kein genauer Code gefunden: 702322003 „Non-progressive“
+    bezeichnet allgemein eine Verlaufsform von Krankheiten, 260388006 „No status change“ schließt ein
+    Ansprechen aus. LOINC 84891-1 „Tumor response to neoadjuvant therapy“ gilt für Präparate von Darmkrebs
+    und passt nicht. Teilangaben: Datum und Verfahren der Untersuchung. Codes für das Verfahren stehen
+    in stagingCtThoraxAbdomen und stagingPetCt, zum Beispiel 429864007 „CT of thorax and abdomen with
+    contrast“ und 443271005 (PET CT of whole body using fluorodeoxyglucose (18-F)).'
+  codings:
+  - system: loinc
+    code: 97509-4
+    display: Cancer disease progression
+    role: concept
+  - system: snomed-ct
+    code: '1371415000'
+    display: Malignant neoplastic disease progression
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologischer-befund
+  resource: DiagnosticReport
+  path: DiagnosticReport.conclusionCode.coding:sct; DiagnosticReport.conclusion; DiagnosticReport.effective[x];
+    DiagnosticReport.code.coding:loinc; DiagnosticReport.imagingStudy
+  notes: MII KDS Bildgebung 2027.0.0. Progress als SNOMED-Code, „kein Progress“ nur als Text (conclusion).
+    Das Datum der Untersuchung steht in effective[x] (freiwillig), das Verfahren als LOINC-Code in code,
+    zum Beispiel 42275-8 „CT Chest and Abdomen W contrast IV“ oder 81555-5 (PET+CT Guidance for localization
+    of tumor of Whole body-- W 18F-FDG IV). Pflicht sind Code, Kategorie und der Verweis auf die Bildgebungsstudie
+    (imagingStudy).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-verlauf
+  resource: Observation
+  path: Observation.value[x]:valueCodeableConcept; Observation.effective[x]:effectiveDateTime; Observation.focus
+  notes: 'MII KDS Onkologie 2026.0.3, nur als Näherung: Das Profil bildet die Gesamtbeurteilung im Verlauf
+    ab (P = Progression, dort mit dem weiteren Code 419835002 übersetzt). Der onkologische Basisdatensatz
+    (oBDS 3.1.0) hat kein eigenes Feld für das Re-Staging vor der Operation, nur Datum und Gesamtbeurteilung
+    im Verlauf (17.1 und 17.2).'
+instruction_de: 'Nach dem Abschluss der neoadjuvanten Therapie (Behandlung vor der Operation) und vor
+  der Entscheidung über die Resektion eintragen: Progress oder kein Progress, dazu Datum und Verfahren
+  der Untersuchung. Empf. 8.31 nennt dafür die CT mit Kontrastmittel. Die PET/CT steht nur im Hintergrundtext,
+  zum Beispiel für die Lymphknoten im Mediastinum (N2, S. 243). Verbindlichkeit: Gesetz (Zeitpunkt, Art
+  und Befund einer Untersuchung mit ionisierender Strahlung sind aufzuzeichnen, § 85 Abs. 1 Strahlenschutzgesetz,
+  StrlSchG); Leitlinie (Empf. 8.31, Expertenkonsens: Die CT soll durchgeführt werden, um einen Progress
+  auszuschließen; eine Dokumentation verlangt die Empfehlung nicht ausdrücklich).'
+constraints_de: Nur für das nicht-kleinzellige Lungenkarzinom (NSCLC). Die erneute Prüfung der Operabilität
+  steht in operabilityAssessment, die neue TNM-Einstufung nach Vorbehandlung (Zusatz y) in clinicalTnmClassification,
+  die Rückbildung am Resektat in tumorRegressionGrade. CT und PET/CT vor der Behandlung stehen in stagingCtThoraxAbdomen
+  und stagingPetCt, der Bericht der Untersuchung in diagnosticReportDocument. Nicht gemeint sind Kontrollen
+  unter Systemtherapie im Stadium IV (postInductionEvaluationDate, restagingImagingDate, recistResponse)
+  und das Ansprechen nach definitiver Radiochemotherapie (responseAfterChemoradiotherapy).
+care_process:
+  trigger: Die neoadjuvante Therapie ist abgeschlossen, und über die Resektion wird entschieden.
+  frequency:
+    patterns:
+    - per-imaging-event
+    notes: Nach der neoadjuvanten Therapie je Untersuchung (CT oder PET/CT) ein Eintrag.
+  responsible_roles:
+  - radiologist
+  - nuclear-medicine-physician
+  - thoracic-surgeon
+  - pulmonologist
+  - tumor-board
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Radiol
+    label: radiologische Verlaufskontrolle durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Funkt
+    label: funktionelle Operabilität überprüfen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.31: Nach neoadjuvanter Therapie soll eine CT mit Kontrastmittel einen
+      Progress ausschließen; die funktionelle Operabilität soll erneut geprüft werden (starker Konsens,
+      neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 234
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.4, Empf. 8.24: Beim Pancoast-Tumor (T4 N0-1) sollte sofort nach der Induktions-Radiochemotherapie
+      die Operabilität erneut beurteilt werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 228
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Hintergrund: Nach Induktionschemotherapie eignet sich die PET-CT besser als
+      eine erneute Mediastinoskopie, um die N2-Lymphknoten zu beurteilen'
+    accessed: '2026-12-26'
+    locator: S. 243
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.3, Hintergrund: In einer Studie zur neoadjuvanten Radiochemotherapie erfolgte das
+      Re-Staging mit CT oder PET-CT in der letzten Therapiewoche'
+    accessed: '2026-12-26'
+    locator: S. 270
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.5: Beim Pancoast-Tumor ist nach der Induktions-Radiochemotherapie eng abzustimmen,
+      ob operiert werden kann'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 30
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.4.4: Im Stadium IIIA4 und IIIB ist nach gutem Ansprechen auf die Induktionstherapie
+      bei jüngeren, belastbaren Patient:innen auch eine Operation denkbar, sofern R0 erreichbar ist'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 30
+  - source: strlschg
+    section: '§ 85 Abs. 1 Satz 2 Nr. 2 und 4: Zeitpunkt und Art jeder Anwendung ionisierender Strahlung
+      und der Befund einer Untersuchung sind aufzuzeichnen'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Re-Staging
+  - neoadjuvante Therapie
+  - Progress
+  - CT
+  - PET/CT
+  - Resektabilität
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat postInductionRestaging), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name postInductionRestaging
+    - date: '2026-12-26'
+      change: Auf das Ergebnis der Bildgebung vor der Resektion begrenzt, mit Datum und Verfahren als
+        Teilangaben; Operabilität und Ansprechen nach definitiver Radiochemotherapie stehen in eigenen
+        Elementen; Fundstellen S. 243, S. 270, Onkopedia und § 85 StrlSchG ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Empf. 8.31 nennt weder die Körperregionen der CT noch einen Zeitabstand zur neoadjuvanten Therapie
+    noch Kriterien für einen Progress. Was soll gelten, zum Beispiel die Response Evaluation Criteria
+    in Solid Tumors (RECIST)?
+- id: I2
+  type: clinical
+  status: open
+  text: Genügt nach neoadjuvanter Therapie eine PET/CT, oder ist die CT mit Kontrastmittel aus Empf. 8.31
+    immer nötig? Der Hintergrundtext (S. 243) bewertet die PET/CT nach Induktionschemotherapie nur für
+    die N2-Lymphknoten.
+- id: I3
+  type: clinical
+  status: open
+  text: Soll neben dem Progress auch das Ansprechen des Tumors erfasst werden? Empf. 8.31 verlangt nur,
+    einen Progress auszuschließen. Onkopedia macht die Operation im Stadium IIIA4 und IIIB aber von einem
+    guten Ansprechen abhängig (Druckfassung S. 30). SNOMED CT hat dafür Stufen unter 1285138006 (Level
+    of neoplasm response to antineoplastic neoadjuvant therapy).
+- id: I4
+  type: mapping
+  status: open
+  text: In Sachsen sind therapierelevante Änderungen des Krankheitsverlaufs zu melden (§ 2 Abs. 3 Satz
+    1 Nr. 5 Sächsisches Krebsregistergesetz, SächsKRegG). Soll ein Progress vor der geplanten Resektion
+    als Verlauf gemeldet werden (oBDS 17.1 und 17.2)?
+- id: I5
+  type: scope
+  status: open
+  text: Soll das Element auch für das kleinzellige Lungenkarzinom (SCLC) gelten? Nach Onkopedia (Druckfassung
+    S. 33) kommt dort im sehr frühen Stadium eine Operation nach einer Radiochemotherapie infrage, wenn
+    noch ein Resttumor da ist und sich in den mediastinalen Lymphknoten kein Tumor nachweisen lässt.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.operabilityAssessment.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

@@ -1,0 +1,164 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.additionalTumorFoci.v0.1
+uuid: 836d793a-37b5-4b8a-8659-f217aaa14e23
+schema_version: '2.1'
+name: additionalTumorFoci
+label_de: Weitere Tumorherde im Resektat
+definition_de: Angabe, ob im Resektat neben dem Haupttumor weitere Tumorherde vorhanden sind.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: boolean
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Code 1157111009 fragt nach der Verteilung des Tumors im Lungenresektat; ein Code nur für
+    weitere Herde wurde nicht gefunden (Näherung). Als Antwort entspricht ja 399506006 (Multifocal tumor)
+    und nein 399389000 (Unifocal tumor). Teilangabe Anzahl: 443748007 (Number of malignant neoplasm foci);
+    der Code zählt alle Herde, also auch den Haupttumor. Teilangabe Lage: 1285324009 (Relative intrapulmonary
+    location of metastatic neoplasms of lung) setzt Metastasen voraus und passt nicht, wenn es eigene
+    Primärtumoren sind. In LOINC wurde kein passender Code gefunden.'
+  codings:
+  - system: snomed-ct
+    code: '1157111009'
+    display: Qualitative distribution of primary malignant neoplasm of lung in resected lung specimen
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.component; Observation.specimen
+  notes: MII KDS Pathologie 2026.0.2. Das Profil lässt keinen Wahrheitswert (boolean) zu; ja und nein
+    stehen deshalb als Code. Anzahl, Beschreibung und Lage stehen in component; eine Ganzzahl (integer)
+    lässt das Profil nicht zu, deshalb steht die Anzahl als Quantity. Pflicht sind ein Code (bevorzugt
+    LOINC), die Kategorie laboratory und der Abschnitt des Berichts. Der onkologische Basisdatensatz (oBDS
+    3.1.0) hat kein eigenes Feld; das m-Symbol (Feld 8.10) gehört zu pathologicalTnmClassification.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueBoolean
+  notes: Ohne Profil, wenn ja oder nein als Wahrheitswert gespeichert wird.
+instruction_de: 'Für jedes Resektat ja oder nein eintragen. Bei ja Anzahl, makroskopische Beschreibung
+  und Lage der weiteren Herde angeben. Die Lage zählt für die T-Kategorie: Ein getrennter Herd im selben
+  Lappen wie der Haupttumor zählt als T3, in einem anderen Lappen auf derselben Seite als T4 (S. 153).
+  Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Pathologie 8.11, nur
+  zertifizierte Zentren: Angaben, die die Leitlinie fordert); Leitlinie (Empf. 6.46, soll).'
+constraints_de: Nur Herde im Resektat; Herde, die nur die Bildgebung zeigt, gehören zur T- oder M-Kategorie
+  in clinicalTnmClassification. Getrennte Herde in der Pleura sind Fernmetastasen (M1a, S. 159) und stehen
+  in distantMetastasisSite. Ob es mehrere Primärtumoren oder Absiedlungen eines Tumors sind, steht in
+  tumorClonalityAnalysis. Befallene Lymphknoten zählt involvedLymphNodeCount, der Zusatz m steht in pathologicalTnmClassification.
+care_process:
+  trigger: Die Pathologie untersucht das Resektat.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Resektat ein Eintrag.
+  responsible_roles:
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.2, Empf. 6.46: Gibt es weitere Tumorherde, sollen sie erfasst werden (starker Konsens,
+      geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 162
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.2, Tab. 47 (Stand 03/2025), Makroskopie: Die Vorlage fragt mit ja oder nein nach
+      weiteren Tumorherden, bei ja nach Anzahl und Aussehen'
+    accessed: '2026-12-26'
+    locator: S. 515
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.2, Hintergrund zu Empf. 6.46 und 6.47: Weitere Tumorherde beeinflussen die TNM-Klassifikation'
+    accessed: '2026-12-26'
+    locator: S. 163
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1.1, Tab. 21: Ein getrennter Knoten im selben Lappen führt zu T3, in einem anderen
+      Lappen auf derselben Seite zu T4'
+    accessed: '2026-12-26'
+    locator: S. 153
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1.4, Erläuterungen zu Tab. 25: Herde in der Pleura derselben Seite ohne Verbindung
+      zum direkten Einwachsen zählen als M1a'
+    accessed: '2026-12-26'
+    locator: S. 159
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.6, Empf. 6.53: Bei mehreren Lungentumoren sollte die Klonalität untersucht werden,
+      wenn eine kurative lokale Therapie zur Frage steht (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 170
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.11: Die Berichte müssen für Makroskopie und Mikroskopie die Angaben enthalten, die
+      die Leitlinie fordert; fehlende Angaben sind zu begründen'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Tumorherde
+  - Mehrfachtumoren
+  - Resektat
+  - Pathologie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat additionalTumorFoci), 2026-12-26 an
+      den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kardinalität 0..* statt 0..1 (mehrere Resektate); Lage der Herde als Teilangabe ergänzt;
+        Abgrenzung zu Herden in der Pleura (M1a) ergänzt; Fundstellen S. 153, S. 159, S. 163 und Empf.
+        6.53 und DKG-Erhebungsbogen Pathologie 8.11 ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Die Vorlage (Tab. 47) fragt nur bei der Makroskopie nach weiteren Herden. Zählen auch Herde, die
+    erst unter dem Mikroskop auffallen?
+- id: I2
+  type: clinical
+  status: open
+  text: Die Vorlage fragt nicht nach der Lage der Herde, für T3 oder T4 wird sie aber gebraucht (Tab.
+    21, S. 153). Soll die Lage bei ja Pflicht sein?
+- id: I3
+  type: modelling
+  status: open
+  text: Wie hängt die Angabe mit dem Zusatz m in pathologicalTnmClassification zusammen? Die Leitlinie
+    setzt m bei mehreren Tumoren in einer anatomischen Region (S. 148), zählt getrennte Knoten aber als
+    T3 oder T4 (S. 153).
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1

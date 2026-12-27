@@ -1,0 +1,186 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.systemicTherapyIntent.v0.1
+uuid: dbf6475e-cec2-412c-9ba5-667f5e581b0d
+schema_version: '2.1'
+name: systemicTherapyIntent
+label_de: Ziel der Systemtherapie
+definition_de: Ziel, mit dem eine Systemtherapie geplant wurde. Das Register unterscheidet kurativ, palliativ,
+  sonstiges Ziel und fehlende Angabe.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungsplanung
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-systemische-therapie-intention
+  notes: 'Verbindlich sind die Schlüssel des onkologischen Basisdatensatzes (oBDS 3.1.0): K = kurativ,
+    P = palliativ, S = sonstiges Ziel, X = keine Angabe. Die uri nennt die passende Werteliste der Medizininformatik-Initiative
+    (MII). Übersetzung nach SNOMED CT: K = 373808002, P = 363676003, S = 74964007, X = 1287211007. Den
+    Schlüssel O (lokal kurativ bei Oligometastasierung) gibt es nur bei der Strahlentherapie.'
+  codings:
+  - system: snomed-ct
+    code: '373808002'
+    display: Curative - procedure intent
+    role: value
+  - system: snomed-ct
+    code: '363676003'
+    display: Palliative intent
+    role: value
+  - system: snomed-ct
+    code: '74964007'
+    display: Other
+    role: value
+  - system: snomed-ct
+    code: '1287211007'
+    display: No information available
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: SYST
+  path: SYST/Intention
+  notes: Feld 16.1, Pflicht (1..1), gilt für die ganze Meldung. Schlüssel K, P, S und X.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-systemische-therapie
+  resource: Procedure
+  path: Procedure.extension:Intention
+  notes: MII KDS Onkologie 2026.0.3. Pflicht (1..1), feste Werteliste mit denselben vier Schlüsseln.
+instruction_de: 'Zu jeder Systemtherapie das Ziel eintragen, das bei der Planung galt. Der Verlauf ändert
+  den Eintrag nicht. X nur wählen, wenn die Angabe fehlt. Beim nicht-kleinzelligen Lungenkarzinom (NSCLC)
+  im Stadium IV steht „palliativ“ nicht von vornherein fest: Vor der Therapie soll geprüft werden, ob
+  nur wenige Metastasen vorliegen und eine Behandlung mit kurativem Ansatz möglich ist (Empf. 8.81). Verbindlichkeit:
+  Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches Krebsregistergesetz,
+  SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Pflichtfeld 16.1).'
+constraints_de: treatmentIntent beschreibt das Ziel der gesamten Therapie und kennt nur kurativ und palliativ.
+  Das Ziel einer Operation steht in surgeryIntent, das einer Strahlentherapie in radiotherapyIntent. Ob
+  die Systemtherapie vor oder nach einer Operation oder zu einer Radiochemotherapie gegeben wird, steht
+  in systemicTherapySetting. Ob eine Oligometastasierung vorliegt, steht in oligometastaticDiseaseStatus.
+care_process:
+  trigger: Eine Systemtherapie wird geplant.
+  frequency:
+    patterns:
+    - per-line
+    notes: Je Systemtherapie ein Eintrag.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - tumor-board
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Feld 16.1: Ziel, mit dem die Systemtherapie geplant wurde, mit vier festen Schlüsseln'
+    accessed: '2026-12-26'
+    locator: S. 26
+  - source: obds-xsd-3.1.0
+    section: 'SYST_Typ, Intention: Pflichtfeld mit den Schlüsseln K, P, S und X'
+    accessed: '2026-12-26'
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 3 Buchst. c Doppelbuchst. dd: Die Krebsregister übermitteln Intention und
+      Stellung zur Operation an das Zentrum für Krebsregisterdaten'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.63: Die definitive Radiochemotherapie, bei Bedarf mit anschließender
+      Konsolidierung, hat beim NSCLC im Stadium III ein kuratives Ziel (starker Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 272
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.1, Empf. 8.81: NSCLC im Stadium IV: Vor der Therapie soll geprüft werden, ob eine
+      Oligometastasierung mit möglichem kurativem Ansatz vorliegt (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 288
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Statement 8.152: Bei Oligometastasierung hat die örtliche Behandlung aller
+      Herde zusammen mit der Systemtherapie ein kuratives Ziel (Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 389
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.6, Einleitung: Das SCLC im Stadium IV ist in aller Regel nicht heilbar; Ziele sind
+      Linderung und längeres Überleben'
+    accessed: '2026-12-26'
+    locator: S. 431
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.1 mit Abb. 5: Beim SCLC ist das Ziel bei Very Limited und Limited Disease kurativ,
+      bei Extensive Disease palliativ'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 16
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 3, § 2 Abs. 5 und § 7 Abs. 1: Beginn und Abschluss einer Systemtherapie
+      sind Meldeanlässe; die Daten dazu sind innerhalb von vier Wochen zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Systemtherapie
+  - Intention
+  - kurativ
+  - palliativ
+  - Oligometastasierung
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: 'Neues Element: Das Register führt die Intention der Systemtherapie als eigenes Pflichtfeld
+        (16.1); im alten Entwurf stand sie nur mittelbar in systemicTherapySetting'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: Für ein kuratives Konzept bei Oligometastasierung hat das Register bei der Strahlentherapie den
+    Schlüssel O, bei der Systemtherapie nicht. Welcher Schlüssel gilt für die Systemtherapie im selben
+    Konzept, K oder P?
+- id: I2
+  type: source
+  status: open
+  text: Weder die Feldbeschreibung von 2021 noch das Schema 3.1.0 erklärt, wann S (sonstiges Ziel) gilt.
+    Gibt es dafür beim Lungenkarzinom einen Fall?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.systemicTherapyRegimen.v0.2

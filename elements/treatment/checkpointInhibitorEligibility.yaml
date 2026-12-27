@@ -1,0 +1,236 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.checkpointInhibitorEligibility.v0.1
+uuid: 0299c62e-64ae-4923-83d4-7bb38b4d8d18
+schema_version: '2.1'
+name: checkpointInhibitorEligibility
+label_de: Eignung für einen Immuncheckpoint-Inhibitor
+definition_de: Ärztliche Einschätzung vor einer Systemtherapie, ob ein Immuncheckpoint-Inhibitor möglich
+  ist oder ob eine Kontraindikation besteht. Besteht eine Kontraindikation, gehört der Grund dazu.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Gesucht am MII TermServ, an tx.fhir.de und an tx.fhir.org in SNOMED CT, LOINC und im NCI Thesaurus;
+    kein Code beschreibt die Eignung für eine Immuntherapie. Nahe Codes passen nicht: SNOMED CT 438833006
+    „Administration of medication contraindicated“ nennt nur die Kontraindikation und nicht die Wirkstoffgruppe,
+    1303248003 „Not suitable for procedure“ ist zu allgemein, 870387009 „Immune checkpoint inhibitor therapy“
+    bezeichnet die Behandlung. Teilangaben: Grund der Kontraindikation und Risiko, das eine engmaschige
+    Überwachung nötig macht.'
+  codings:
+  - system: local-no-standard-binding
+    code: ici-eligible
+    display: möglich
+    role: value
+  - system: local-no-standard-binding
+    code: ici-eligible-close-monitoring
+    display: möglich, aber nur mit engmaschiger Überwachung
+    role: value
+  - system: local-no-standard-binding
+    code: ici-contraindicated
+    display: nicht möglich wegen einer Kontraindikation
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.component; Observation.effectiveDateTime
+  notes: FHIR R4 ohne Profil; Grund und Risiko als component. Weder der onkologische Basisdatensatz (oBDS
+    3.1.0) noch der MII KDS Onkologie 2026.0.3 oder MTB 2026.0.1 hat ein Feld dafür.
+instruction_de: 'Vor jeder Systemtherapie, für die ein Immuncheckpoint-Inhibitor in Frage kommt, die Einschätzung
+  eintragen, bei einer Kontraindikation mit Grund. „Möglich, aber nur mit engmaschiger Überwachung“ gilt
+  beim nicht-kleinzelligen Lungenkarzinom (NSCLC) im Stadium IV, wenn eine Autoimmunerkrankung ruht und
+  das Leben nicht bedroht oder wenn eine Hepatitis B oder C oder eine HIV-Infektion kontrolliert ist (S3-Leitlinie
+  Lungenkarzinom, Empf. 8.87 und 8.103). Voraussetzung ist ein guter Allgemeinzustand (ECOG 0 bis 1).
+  Der Wert gilt auch nach einer Organtransplantation oder einer allogenen Stammzelltransplantation; dort
+  wägen mehrere Fachrichtungen im Einzelfall ab (S3-Leitlinie Supportive Therapie, Empf. 13.7 und 13.8).
+  Unter den Autoimmunerkrankungen sollten nur schwere, die Organe oder das Leben gefährden, als absolute
+  Kontraindikation gelten (Empf. 13.4). Eine Organstörung allein ist keine Kontraindikation (Statement
+  13.9). Beim Lambert-Eaton-Syndrom und bei anderen paraneoplastischen Neuropathien ist Zurückhaltung
+  geboten (Onkopedia-Leitlinie zum kleinzelligen Lungenkarzinom, SCLC). Verbindlichkeit: Leitlinie (Maßnahme;
+  S3-Leitlinie Lungenkarzinom, Empf. 8.82, 8.87, 8.88, 8.90, 8.98, 8.103, 8.104 und 9.19). Dass die Einschätzung
+  dokumentiert wird, verlangt keine der gelesenen Quellen.'
+constraints_de: Nur das Gesamturteil und sein Grund. Einzelne Risiken stehen in riskFactorAndAlert, Krankheiten
+  in comorbidity, ein paraneoplastisches Syndrom in paraneoplasticSyndrome. Untersuchungen vor und unter
+  der Therapie stehen in immunotherapySafetyAssessment, die PD-L1-Werte in pdl1TumorProportionScore und
+  pdl1ImmuneCellScore, Treiberveränderungen in driverAlterationFinding. Die Eignung für eine platinhaltige
+  Chemotherapie steht in platinumEligibility, der Stand der Zulassung in offLabelUse, die Empfehlung der
+  Konferenz in tumorBoardTherapyRecommendation.
+care_process:
+  trigger: Eine Systemtherapie wird geplant, für die ein Immuncheckpoint-Inhibitor in Frage kommt.
+  frequency:
+    patterns:
+    - per-line
+    notes: Für jede Therapielinie neu, in der ein Immuncheckpoint-Inhibitor in Frage kommt. Auch in der
+      zweiten Linie gilt die Bedingung (S3-Leitlinie Lungenkarzinom, Empf. 8.90).
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - tumor-board
+  role_notes: Bei einer Autoimmunerkrankung sollten schon vor Beginn mehrere Fachrichtungen beteiligt
+    sein (S3-Leitlinie Supportive Therapie, Empf. 13.4).
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Immun
+    label: Immuntherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.2.1 und 8.6.3.1, Empf. 8.82 und 8.98: Beim NSCLC im Stadium IV ist die Chemo-Immuntherapie
+      in der ersten Linie nur ohne Kontraindikation gegen Checkpoint-Inhibitoren vorgesehen (beide starker
+      Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: ⊕⊕⊕⊕ bis ⊕⊕⊕⊝
+      scale: grade
+    accessed: '2026-12-26'
+    locator: S. 292 und 312
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.2.2, Empf. 8.90: Auch in der zweiten Linie beim Plattenepithelkarzinom setzt der
+      Checkpoint-Inhibitor nach einer Chemotherapie voraus, dass keine Kontraindikation besteht (starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 303
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.2.1 und 8.6.3.1, Empf. 8.87 und 8.103: Bei ruhender Autoimmunerkrankung, kontrollierter
+      Hepatitis B oder C oder HIV-Infektion kann bei ECOG 0 bis 1 eine Immuntherapie angeboten werden,
+      engmaschig überwacht (8.87 starker Konsens, modifiziert 2026; 8.103 Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 294 und 314
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.2.1 und 8.6.3.1, Empf. 8.88 und 8.104: Wer beim NSCLC im Stadium IV mit ECOG 0
+      bis 1 nicht für Checkpoint-Inhibitoren geeignet ist, soll eine platinhaltige Kombination angeboten
+      bekommen (beide starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+      notes: 'Empf. 8.88; Empf. 8.104: 2'
+    accessed: '2026-12-26'
+    locator: S. 294 und 315
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.6.1, Empf. 9.19: Auch beim SCLC mit Fernmetastasen setzt die Chemo-Immuntherapie
+      voraus, dass keine Kontraindikation besteht (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: ⊕⊕⊕⊕
+      scale: grade
+    accessed: '2026-12-26'
+    locator: S. 431
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.1.3.1, Empf. 13.4: Bei einer bestehenden Autoimmunerkrankung sollten nur schwere
+      Formen, die Organe oder das Leben gefährden, als absolute Kontraindikation gelten (starker Konsens,
+      neu 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 631
+  - source: s3-supportive-2.1
+    section: 'Kap. 13.1.1.3.3, Statement 13.9: Eine Organstörung allein ist keine Kontraindikation, kann
+      aber Nebenwirkungen verstärken (starker Konsens, neu 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 634
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.1.4.1.2: Beim Lambert-Eaton-Syndrom und bei anderen paraneoplastischen Neuropathien
+      ist Zurückhaltung geboten, gegebenenfalls Beginn erst nach dem Abklingen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 22
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Immuntherapie
+  - Immuncheckpoint-Inhibitor
+  - Kontraindikation
+  - Autoimmunerkrankung
+  - Therapieplanung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: Die einzelnen Risiken (Autoimmunerkrankung, Hepatitis, HIV-Infektion) stehen in riskFactorAndAlert.
+    Hier steht nur das ärztliche Gesamturteil mit seinem Grund. Ist beides nebeneinander gewollt, und
+    genügt als Grund ein Verweis auf das Risiko dort?
+- id: I2
+  type: privacy
+  status: open
+  text: Der Grund kann eine HIV-Infektion oder eine Hepatitis nennen. Wer darf ihn sehen? Zugriffskonzept
+    vor der produktiven Nutzung nötig.
+- id: I3
+  type: clinical
+  status: open
+  text: Was gilt bei einer aktiven, aber nicht bedrohlichen Autoimmunerkrankung? Die S3-Leitlinie Lungenkarzinom
+    bietet die Therapie nur an, wenn die Krankheit nicht aktiv ist (Empf. 8.87); nach der S3-Leitlinie
+    Supportive Therapie sollten nur schwere, gefährdende Krankheiten als absolute Kontraindikation gelten
+    (Empf. 13.4). Nach dem Hintergrundtext der S3-Leitlinie Lungenkarzinom lebten Personen mit einer aktiven
+    Autoimmunerkrankung insgesamt kürzer (S. 325).
+- id: I4
+  type: clinical
+  status: open
+  text: Als absolute Kontraindikation nennen die gelesenen Quellen nur schwere Autoimmunerkrankungen.
+    Welche weiteren Gründe sollen wählbar sein?
+- id: I5
+  type: scope
+  status: open
+  text: Empf. 8.87 und 8.103 gelten für das NSCLC im Stadium IV. Gelten dieselben Bedingungen auch beim
+    SCLC und in früheren Stadien?
+- id: I6
+  type: source
+  status: open
+  text: Keine der gelesenen Quellen verlangt, die Einschätzung zu dokumentieren. Kennzahl 27 der Deutschen
+    Krebsgesellschaft und die Qualitätsindikatoren 14 und 16 der S3-Leitlinie (S. 509 und 513) schließen
+    Personen mit einer Kontraindikation aber nicht aus dem Nenner aus. Die Angabe könnte Abweichungen
+    erklären. Soll das Element deshalb aufgenommen werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.paraneoplasticSyndrome.v0.1

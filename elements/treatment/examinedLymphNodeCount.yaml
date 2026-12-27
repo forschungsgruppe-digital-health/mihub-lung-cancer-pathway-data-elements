@@ -1,0 +1,230 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.examinedLymphNodeCount.v0.1
+uuid: 9e96d2b5-3f51-4507-83f1-8c760005db67
+schema_version: '2.1'
+name: examinedLymphNodeCount
+label_de: Anzahl der untersuchten Lymphknoten
+definition_de: 'Zahl der bei einer Lungenresektion entfernten Lymphknoten, die die Pathologie untersucht
+  hat. Sie wird insgesamt und getrennt nach Bereich angegeben: in der Lunge (intrapulmonal), am Lungenhilus
+  (hilär) und im Mediastinum (mediastinal).'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: integer
+cardinality: 0..*
+units:
+- '1'
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist eine ganze Zahl; beide Codes bezeichnen das Element und stehen auch im Profil der
+    Medizininformatik-Initiative (MII). Teilangabe Bereich als Körperstelle: intrapulmonal = SNOMED CT
+    196662004 „Structure of intrapulmonary lymph node“ (dort die Stationen 11 bis 14), hilär = 53074004
+    „Structure of hilar lymph node“ (Station 10), mediastinal = 62683002 „Mediastinal lymph node structure“.
+    Ein Eintrag ohne Bereich ist die Gesamtzahl. Teilangabe Station mit Nummer und Seite nach der Karte
+    der IASLC (International Association for the Study of Lung Cancer; S3-Leitlinie Tab. 24, S. 155–157);
+    die SNOMED-Codes der Stationen stehen in regionalLymphNodeImagingFinding. Für den Ort der untersuchten
+    Lymphknoten gibt es auch einen eigenen Code, SNOMED CT 1279931003 (Anatomic location of lymph node
+    microscopically examined).'
+  codings:
+  - system: snomed-ct
+    code: '444025001'
+    display: Number of lymph nodes examined by microscopy in excised specimen
+    role: concept
+  - system: loinc
+    code: 21894-1
+    display: Regional lymph nodes examined [#] Specimen
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP oder Pathologie
+  path: Histologie/LK_untersucht
+  notes: oBDS 3.1.0; Feld 6.7 der Feldbeschreibung von 2021, freiwillig (0..1), ganze Zahl ab 0, Wächterlymphknoten
+    (Sentinel) eingeschlossen. Das Feld nimmt nur die Gesamtzahl auf; Bereich und Station haben kein Feld.
+    Auch die Meldungen Diagnose und Verlauf haben den Block Histologie.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-anzahl-untersuchte-lymphknoten
+  resource: Observation
+  path: Observation.code, Observation.valueQuantity, Observation.effectiveDateTime, Observation.focus,
+    Observation.bodySite
+  notes: MII KDS Onkologie 2026.0.3. Pflicht sind LOINC 21894-1 (Regional lymph nodes examined [#] Specimen),
+    die Kategorie laboratory, ein Zeitpunkt und die Einheit 1 (UCUM). Gemeint ist die Gesamtzahl (oBDS
+    6.7). Für eine Zahl je Bereich passt bodySite; das Profil macht dazu keine Vorgabe. Die N-Kategorie
+    (mii-pr-onko-tnm-n-kategorie) kann über hasMember auf die Zahl verweisen.
+instruction_de: 'Nach jeder Lungenresektion mit Lymphknotenentfernung aus dem Pathologiebericht übernehmen:
+  einen Eintrag für die Gesamtzahl und je einen für intrapulmonal, hilär und mediastinal. Bei mediastinalen
+  Lymphknoten die Station dazuschreiben, so wie sie die einsendende Stelle nennt. Untersucht werden sollen
+  alle entnommenen und alle im Präparat sichtbaren Lymphknoten (Empf. 6.47 und 6.48). An Zahl, Bereich
+  und Station lässt sich prüfen, ob genug Lymphknoten entfernt wurden: Beim nicht-kleinzelligen Lungenkarzinom
+  (NSCLC) im Stadium II/III gehören zur systematischen Lymphknotendissektion mindestens drei hiläre und
+  interlobäre Lymphknoten (N1) sowie drei mediastinale aus drei verschiedenen Stationen, darunter immer
+  Station 7 (Kriterien der European Society of Thoracic Surgeons, ESTS; S. 249). Verbindlichkeit: Krebsregister
+  (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG,
+  innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Feld 6.7, im Schema 3.1.0 freiwillig);
+  Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Pathologie 8.12, nur zertifizierte Zentren:
+  alle Lymphknoten im Präparat untersuchen, ihre Lage angeben, Abweichungen von Mindestzahlen besprechen);
+  Leitlinie (S. 165: soll, soweit möglich; Vorlage für den Befundbericht, Tab. 47).'
+constraints_de: Ganze Zahl ab 0, nie kleiner als die Zahl der befallenen Lymphknoten im selben Bereich
+  (involvedLymphNodeCount). Zahlen zu Lymphknoten am Resektat stehen nur in diesen beiden Elementen; lymphNodeDissectionExtent
+  nennt Art und Umfang der Entfernung, pathologicalTnmClassification die N-Kategorie. Proben aus Lymphknoten
+  vor der Behandlung stehen in regionalLymphNodePathologyFinding. Beide Zahlen gelten für regionäre Lymphknoten;
+  ein befallener Lymphknoten außerhalb der Region gilt als Fernmetastase (S. 151) und steht in distantMetastasisSite.
+care_process:
+  trigger: Der Pathologiebefund zu einer Lungenresektion mit Lymphknotenentfernung liegt vor.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Resektion eine Gesamtzahl und je Bereich eine Zahl.
+  responsible_roles:
+  - pathologist
+  role_notes: Die Bezeichnung der mediastinalen Stationen kommt von der einsendenden Stelle.
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.3, Hintergrund zu Empf. 6.48: Die Zahl der untersuchten und der befallenen Lymphknoten
+      soll, soweit möglich, angegeben werden; sie sollte bei der TNM-Klassifikation stehen'
+    accessed: '2026-12-26'
+    locator: S. 165
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.2, Tab. 47 (Stand 03/2025): Die Vorlage für den Befundbericht fragt nach der Zahl
+      der entnommenen Lymphknoten, getrennt nach intrapulmonal, hilär und mediastinal'
+    accessed: '2026-12-26'
+    locator: S. 516
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.2 und 6.6.3, Empf. 6.47 und 6.48: Alle im Präparat sichtbaren und alle entnommenen
+      Lymphknoten sollen histologisch untersucht werden, die entnommenen vollständig eingebettet in mindestens
+      zwei Schnittstufen (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 163–164
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2 und 8.5.2, Empf. 8.16 und 8.38: Bei kurativer Resektion soll eine systematische
+      Lymphknotendissektion erfolgen, nach 8.38 mit ESTS-Kriterien; laut Hintergrund mindestens drei N1-
+      und drei mediastinale Lymphknoten aus drei Stationen (beide starker Konsens, geprüft bzw. neu 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 216, 249
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1.2, Erläuterungen zu Tab. 22: Eine durch Studien belegte Mindestzahl gibt es
+      nicht; die Union for International Cancer Control (UICC) empfiehlt für pN0 wenigstens sechs tumorfreie
+      Lymphknoten oder Stationen, drei davon mediastinal'
+    accessed: '2026-12-26'
+    locator: S. 154
+  - source: obds-2021
+    section: 'Feld 6.7 Anzahl der untersuchten Lymphknoten: Zahl aller untersuchten Lymphknoten, Wächterlymphknoten
+      (Sentinel) eingeschlossen'
+    accessed: '2026-12-26'
+    locator: S. 12
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 2 Buchst. c Doppelbuchst. cc: Die Krebsregister übermitteln die Zahl der
+      untersuchten und der befallenen Lymphknoten an das Zentrum für Krebsregisterdaten'
+    accessed: '2026-12-26'
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.12: Alle Lymphknoten im Operationspräparat sind zu untersuchen, ihre Lage ist mindestens
+      als regionär oder tumorfern anzugeben; Abweichungen von Mindestzahlen der Leitlinien werden interdisziplinär
+      besprochen'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 und § 7 Abs. 1: Nach Abschluss einer operativen Therapie
+      sind die medizinischen Daten des Basisdatensatzes innerhalb von vier Wochen zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Lymphknoten
+  - Lymphknotenstation
+  - Resektat
+  - Pathologie
+  - pN
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat examinedAndInvolvedLymphNodes), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name examinedAndInvolvedLymphNodes
+    - date: '2026-12-26'
+      change: Auf die untersuchten Lymphknoten begrenzt, die befallenen sind jetzt ein eigenes Element
+        (involvedLymphNodeCount); Gesamtzahl für das Krebsregister, Einheit, Körperstellen für die Bereiche
+        und Fundstellen zu Untersuchung und Mindestzahlen (Empf. 6.47, 8.16 und 8.38, S. 154), Register,
+        Gesetz und DKG-Bogen ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Ursprünglich war ein gemeinsames Element für untersuchte und befallene Lymphknoten geplant. Jetzt
+    sind es zwei, weil das Krebsregister zwei Felder führt (LK_untersucht und LK_befallen). Ist das so
+    richtig?
+- id: I2
+  type: mapping
+  status: open
+  text: Die Vorlage der Leitlinie (Tab. 47) nennt nur Zahlen je Bereich, das Register nur die Gesamtzahl.
+    Ist die Gesamtzahl immer die Summe der drei Bereiche? Die Frage gilt auch für die befallenen Lymphknoten.
+- id: I3
+  type: clinical
+  status: open
+  text: Die Vorlage fragt nach den entnommenen, das Register nach den untersuchten Lymphknoten. Welche
+    Zahl gilt, wenn beide voneinander abweichen?
+- id: I4
+  type: clinical
+  status: open
+  text: Zählen für das Krebsregister auch Lymphknoten mit, die schon vor der Resektion entnommen oder
+    punktiert wurden, zum Beispiel bei einer Mediastinoskopie? Die Leitlinie behandelt beides im selben
+    Abschnitt (S. 164–165), sagt aber nicht, ob zusammengezählt wird. Auch die Feldbeschreibung des Registers
+    (oBDS 6.7) sagt dazu nichts.
+- id: I5
+  type: clinical
+  status: open
+  text: Welche Stationen zählen zu intrapulmonal und welche zu hilär? Die Vorlage (Tab. 47) sagt es nicht.
+    SNOMED CT ordnet Station 11 (interlobär) der Lunge zu, die ESTS-Kriterien (S. 249) nennen hiläre und
+    interlobäre Lymphknoten zusammen. Die Frage gilt auch für die befallenen Lymphknoten.
+- id: I6
+  type: source
+  status: open
+  text: 'Der Erhebungsbogen Pathologie der Deutschen Krebsgesellschaft (DKG, Kap. 8.12) verweist auf Mindestzahlen
+    der Leitlinien, nennt sie aber nicht. Die S3-Leitlinie nennt je nach Frage verschiedene Zahlen: je
+    drei N1- und mediastinale Lymphknoten bei der systematischen Dissektion (ESTS, S. 249), sechs Lymphknoten
+    oder Stationen für pN0 (UICC, S. 154) und weniger als drei untersuchte N1- oder N2-Lymphknoten als
+    Grund für einen unsicheren Residualstatus (S. 263). Der Erhebungsbogen Lunge der DKG (Kap. 5.2.2)
+    verlangt je drei N1- und N2-Stationen. Welche Zahl gilt?'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.lymphNodeDissectionExtent.v0.1

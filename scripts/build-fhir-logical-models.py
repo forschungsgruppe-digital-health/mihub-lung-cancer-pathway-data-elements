@@ -110,7 +110,7 @@ Characteristics: #can-be-target
 // --- Versorgungs-Kontext --------------------------------------------
 * phase 1..1 code "Versorgungsphase"
 * phase from PhasesVS (required)
-* tumorEntity 1..* code "Tumorentität"
+* tumorEntity 0..* code "Tumorentität"
 * tumorEntity from TumorEntityVS (extensible)
 * category 0..1 code "Klinische Kategorie (optional; Sortier-/Review-Hilfe)"
 * category from CategoryVS (extensible)

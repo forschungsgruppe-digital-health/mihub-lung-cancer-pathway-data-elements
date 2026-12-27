@@ -1,0 +1,210 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.extravasationEvent.v0.1
+uuid: a2e5570d-580e-4866-8009-271c2513235a
+schema_version: '2.1'
+name: extravasationEvent
+label_de: Paravasat
+definition_de: Tag und Uhrzeit, zu der ein Tumormedikament aus einem Blutgefäß ins umliegende Gewebe ausgetreten
+  ist oder versehentlich direkt ins Gewebe gegeben wurde. Dazu gehören die Angaben des Dokumentationsbogens,
+  zum Beispiel Substanz, Menge, Befund und Maßnahmen.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Code umfasst jeden Austritt an der Injektionsstelle, auch den von Kontrastmittel. Ein eigener
+    Begriff für Tumormedikamente wurde nicht gefunden (Stand 2026-12-27); 264522001 „Extravasation of
+    drug“ beschreibt nur die Veränderung im Gewebe, nicht das Ereignis. Teilangaben nach dem Dokumentationsbogen:
+    Zugang (Lage der Kanüle oder zentraler Zugang, Zahl und Ort der Punktionen); Substanz mit gegebenem
+    Volumen; vermutete Menge im Gewebe; Befund der Stelle (Rötung, Schwellung, Blässe, Kälte, Blasen,
+    Größe, Nekrose) und mögliche andere Ursachen; Maßnahmen (allgemein, Kälte oder Wärme, Gegenmittel
+    wie Dexrazoxan, ATC V03AF02); Vorstellung in der Chirurgie (erfolgt oder nicht erfolgt); Stelle markiert
+    und Foto vorhanden (jeweils ja oder nein); Verlauf; beteiligte Personen nur mit ihrer Funktion.'
+  codings:
+  - system: snomed-ct
+    code: '95384003'
+    display: Injection site extravasation
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: SYST
+  path: SYST/Nebenwirkungen/Menge_Nebenwirkung/Nebenwirkung (Art, Grad, Version)
+  notes: Nur ab Grad 3 einzeln, darunter wird der höchste Grad der Therapie gemeldet. Für Uhrzeit, Substanz,
+    Menge und Maßnahmen gibt es keine Felder.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-nebenwirkung-adverse-event
+  resource: AdverseEvent
+  path: AdverseEvent.event.text; AdverseEvent.seriousness; AdverseEvent.suspectEntity.instance; AdverseEvent.date
+  notes: MII KDS Onkologie 2026.0.3. event.coding ist fest an eine MedDRA-Liste gebunden, deshalb steht
+    die Art als Text. Grad (seriousness) und auslösende Therapie (suspectEntity) sind Pflicht.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/AdverseEvent
+  resource: AdverseEvent
+  path: AdverseEvent.event; AdverseEvent.date; AdverseEvent.suspectEntity.instance; AdverseEvent.contributor;
+    AdverseEvent.referenceDocument
+  notes: 'FHIR R4 (4.0.1), ohne Profil: event nimmt den Code aus SNOMED CT auf, contributor die Funktion
+    der Beteiligten (PractitionerRole), referenceDocument den Bogen. Menge, Befund und Maßnahmen haben
+    kein eigenes Feld.'
+instruction_de: 'Sofort nach der Erstversorgung auf einem einheitlichen Bogen eintragen. Die Uhrzeit ist
+  wichtig, weil Dexrazoxan nach einem Anthrazyklin (außer liposomalen) möglichst früh, innerhalb von sechs
+  Stunden, gegeben werden sollte (Empf. 12.7). Den Verlauf ergänzen; nach gewebezerstörenden Mitteln eng
+  kontrollieren, und zwar mindestens, bis die akute örtliche Reaktion abgeklungen ist (Empf. 12.21). Wer
+  das Medikament gegeben und wer den Austritt bemerkt hat, nur mit Funktion angeben, nicht mit Namen.
+  Verbindlichkeit: Leitlinie (S3-Leitlinie Supportive Therapie, Empf. 12.20, soll, Expertenkonsens). Die
+  Deutsche Krebsgesellschaft (DKG) verlangt einen Behandlungsstandard (Erhebungsbogen Lunge, Kap. 6.2.6),
+  aber keine Felder; das Krebsregister nimmt nur schwere Nebenwirkungen einzeln mit Art und Grad auf.'
+constraints_de: Art und Schweregrad als Nebenwirkung stehen in adverseEventCtcaeTreatment; hier stehen
+  die zusätzlichen Angaben des Bogens. Auch die Maßnahmen gegen das Paravasat stehen hier, nicht in supportiveMeasure.
+  Der Name der Patient:in ergibt sich aus der Akte und ist keine Teilangabe. Nicht gemeint sind der Austritt
+  von Kontrastmittel sowie Venenentzündungen und Überempfindlichkeitsreaktionen ohne Austritt. Das Regime
+  steht in systemicTherapyRegimenTreatment.
+care_process:
+  trigger: Während oder nach der Gabe eines Tumormedikaments wird ein Austritt ins Gewebe bemerkt oder
+    vermutet.
+  frequency:
+    patterns:
+    - per-event
+    notes: Je Ereignis ein Eintrag, der mit den Kontrollen fortgeschrieben wird.
+  responsible_roles:
+  - nurse
+  - oncologist
+  - pulmonologist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+evidence:
+  guideline_references:
+  - source: s3-supportive-2.1
+    section: 'Kap. 12.16, Empf. 12.20: Nach der Erstversorgung soll sofort auf einem einheitlichen Bogen
+      mit 15 Punkten dokumentiert werden (starker Konsens, geprüft 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 624
+  - source: s3-supportive-2.1
+    section: 'Kap. 12.2, Definition: Das Mittel tritt aus einem Gefäß ins Gewebe aus oder wird versehentlich
+      direkt dorthin gespritzt'
+    accessed: '2026-12-26'
+    locator: S. 599
+  - source: s3-supportive-2.1
+    section: 'Kap. 12.8, Statement 12.4: Sofort die Infusion beenden, Mittel absaugen, wenn nötig ein
+      Gegenmittel geben; Stelle markieren, möglichst fotografieren, Bogen ausfüllen (starker Konsens,
+      modifiziert 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 610
+  - source: s3-supportive-2.1
+    section: 'Kap. 12.11.1, Empf. 12.7: Nach Austritt eines Anthrazyklins, außer liposomalen, sollte möglichst
+      früh, innerhalb von sechs Stunden, Dexrazoxan gegeben werden (starker Konsens, modifiziert 2025)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 613
+  - source: s3-supportive-2.1
+    section: 'Kap. 12.13, Empf. 12.17: Die Chirurgie soll hinzugezogen werden, wenn der Austritt eines
+      gewebezerstörenden Mittels klinisch relevant ist oder eine größere Menge schwere Schäden befürchten
+      lässt (starker Konsens, modifiziert 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 621
+  - source: s3-supportive-2.1
+    section: 'Kap. 12.17, Empf. 12.21: Nach Austritt gewebezerstörender Mittel soll eng kontrolliert werden,
+      mindestens bis die akute örtliche Reaktion abgeklungen ist (starker Konsens, modifiziert 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 625
+  - source: s3-supportive-2.1
+    section: 'Kap. 12.5, Empf. 12.2: Andere Ursachen sollen bedacht werden, zum Beispiel Venenentzündung
+      oder Überempfindlichkeit (starker Konsens, modifiziert 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 605
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 6.2.6: Für die Behandlung von Begleit- und Folgeerkrankungen, ausdrücklich auch von
+      Paravasaten, sind Standards zu erstellen'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Paravasat
+  - Chemotherapie
+  - Dokumentationsbogen
+  - Dexrazoxan
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat extravasationEvent), 2026-12-26 an
+      den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Datentyp dateTime statt CodeableConcept und Kategorie befund statt diagnose; Definition
+        nach der Leitlinie (Gefäß, auch direkte Gabe ins Gewebe); Namen von Personen gestrichen; SNOMED
+        CT 371100002 gestrichen; Bedeutung der Uhrzeit (Empf. 12.7) ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: 'Ein Paravasat steht in zwei Elementen: mit Art und Grad in adverseEventCtcaeTreatment, mit den
+    Angaben des Bogens hier. Ist das so gewollt?'
+- id: I2
+  type: clinical
+  status: open
+  text: Soll der Befund zusätzlich in Stadien angegeben werden? Die Leitlinie beschreibt vier Stadien
+    (Tab. 95, S. 604), nimmt sie aber nicht in den Bogen auf. Als andere Möglichkeit nennt sie dort den
+    Grad nach CTCAE, der schon in adverseEventCtcaeTreatment steht.
+- id: I3
+  type: clinical
+  status: open
+  text: Soll dazu, ob die Substanz das Gewebe zerstört, reizt oder nicht schädigt? Davon hängen Behandlung
+    und Kontrollen ab (S. 611 und 625), der Bogen nennt es aber nicht. Die Einteilung steht in Tab. 94
+    (ab S. 600).
+- id: I4
+  type: privacy
+  status: open
+  text: Der Bogen verlangt die beteiligten Personen selbst (Punkte 9 und 10, S. 624), hier steht nur ihre
+    Funktion. Reicht das? Fotos und die Funktion der Beteiligten sind schutzbedürftig. Vor der produktiven
+    Nutzung braucht es ein Zugriffskonzept.
+- id: I5
+  type: mapping
+  status: open
+  text: Das Profil der Medizininformatik-Initiative lässt als Code nur MedDRA zu, die der Katalog wegen
+    der Lizenz nicht führt. Reicht die Art als Text?
+related_elements:
+- relation: specializes
+  target: mihub.lung.treatment.adverseEventCtcaeTreatment.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

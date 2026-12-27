@@ -1,0 +1,171 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.pretherapeuticWeightLoss.v0.1
+uuid: 71e0a9f8-24f2-4a7b-9b64-08f2e6583ebd
+schema_version: '2.1'
+name: pretherapeuticWeightLoss
+label_de: Gewichtsverlust vor der ersten Behandlung
+definition_de: Gewichtsverlust vor Beginn der ersten Behandlung, angegeben in Prozent des früheren Gewichts.
+  Dazu gehört der Zeitraum, in dem die Person abgenommen hat.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: messwert
+datatype: Quantity
+cardinality: 0..*
+units:
+- '%'
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist eine Prozentzahl ohne Minuszeichen. Derselbe SNOMED-CT-Code steht auch bei weightChangePercent,
+    dort mit dem Gewicht bei Therapiebeginn als Ausgangswert. LOINC 107109-1 „Weight loss 3 months“ passt
+    nicht: Er erfasst Stufen (Skala Ord), keine Prozentzahl.'
+  codings:
+  - system: snomed-ct
+    code: '248349002'
+    display: Percentage weight loss
+    role: concept
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.code; Observation.valueQuantity; Observation.effectivePeriod; Observation.derivedFrom
+  notes: FHIR R4 (4.0.1), ohne Profil. Einheit % (UCUM). effectivePeriod ist der Zeitraum des Gewichtsverlusts,
+    derivedFrom verweist auf das frühere und das heutige Gewicht (LOINC 29463-7 „Body weight“). Der onkologische
+    Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür. Auch in den geprüften MII-Paketen (Onkologie 2026.0.3,
+    Basismodule 2027.0.0, Symptom 2027.0.0) gibt es kein Profil.
+instruction_de: 'Vor der Entscheidung über die Behandlung nach dem früheren Gewicht fragen, das heutige
+  Gewicht messen und den Verlust in Prozent eintragen. Den Zeitraum immer dazu angeben. Ist das Gewicht
+  gleich geblieben oder gestiegen, 0 % eintragen. Grenzen aus den Quellen: Mehr als 5 % in 3 Monaten zählen
+  als Zeichen einer Mangelernährung oder eines erhöhten Risikos dafür (S3-Leitlinie Supportive Therapie,
+  Kap. 6.4.1). Mehr als 10 % in 6 bis 8 Wochen gelten oft als bedeutsam (S3-Leitlinie Lungenkarzinom,
+  Kap. 6.7.6.1, ausgesetzt 2026). Verbindlichkeit: Leitlinie (Empf. 8.34 der S3-Leitlinie Lungenkarzinom,
+  Expertenkonsens, besonders beim nicht-kleinzelligen Lungenkarzinom im Stadium III); sie nennt weder
+  Grenze noch Zeitraum.'
+constraints_de: Ob die Person bei der ersten Vorstellung über Gewichtsverlust berichtet, steht in presentingSymptom.
+  Den Verlust seit Beginn der Behandlung misst weightChangePercent. Die beiden Prozentwerte haben verschiedene
+  Ausgangsgewichte und dürfen nicht vermischt werden. Der Body-Mass-Index steht in bodyMassIndex, das
+  Ergebnis eines Tests auf Mangelernährung in malnutritionScreening. Wie viel eine Person zugenommen hat,
+  wird hier nicht eingetragen.
+care_process:
+  trigger: Lungenkrebs ist nachgewiesen oder wird vermutet, und die Behandlung wird geplant.
+  frequency:
+    patterns:
+    - once
+    notes: Je Krebserkrankung einmal vor der ersten Behandlung.
+  responsible_roles:
+  - physician
+  role_notes: Die gelesenen Quellen nennen keine Berufsgruppe.
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0frr8ic
+    label: Anamnese & körperl. Untersuchung durchführen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.34: Vor allem beim NSCLC im Stadium III sollen Gewichtsverlust, ECOG-Wert
+      und LDH (Laktatdehydrogenase) erhoben werden und in die Wahl der Behandlung eingehen (starker Konsens,
+      modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 235
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1 (Hintergrundtext): Gewichtsverlust vor der Behandlung weist auf eine aktive Krankheit
+      hin und hat auch im Stadium III Bedeutung für das Überleben'
+    accessed: '2026-12-26'
+    locator: S. 246
+  - source: s3-supportive-2.1
+    section: 'Kap. 6.4 und 6.4.1 (Hintergrundtext): Vor einer Behandlung, die Durchfall auslösen kann,
+      sind Risikofaktoren zu erheben; dazu zählen mehr als 5 % Gewichtsverlust in 3 Monaten'
+    accessed: '2026-12-26'
+    locator: S. 172–173
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.1.4 (Hintergrundtext): Gewichtsverlust, Blutarmut, Appetitlosigkeit und Schwäche
+      gehen häufig mit Metastasen einher'
+    accessed: '2026-12-26'
+    locator: S. 112
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.7.6.1 (Hintergrundtext, ausgesetzt 2026): Mehr als 10 % in 6 bis 8 Wochen gelten
+      oft als bedeutsam; als eigenes Operationsrisiko ist das nicht untersucht'
+    accessed: '2026-12-26'
+    locator: S. 188
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Gewichtsverlust
+  - Prognose
+  - Ernährung
+  - Therapieplanung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pretherapeuticWeightLoss), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Nicht mehr auf das Stadium III und auf ungewollten Verlust begrenzt; Kardinalität auf 0..*
+        gesetzt; Zeitraum in die Definition aufgenommen; Grenzen aus zwei Leitlinien genannt; Codes für
+        ungewollten Verlust und für den Verlust in Kilogramm gestrichen; weitere Fundstellen ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 5 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Welcher Zeitraum soll gelten? Die Quellen nennen 3 Monate und, in einem ausgesetzten Kapitel,
+    6 bis 8 Wochen; Empf. 8.34 nennt keinen. Vorschlag: nach den letzten 3 Monaten fragen und den Zeitraum
+    immer eintragen.'
+- id: I2
+  type: clinical
+  status: open
+  text: Zählt auch ein gewollter Gewichtsverlust, zum Beispiel durch eine Diät? Die gelesenen Quellen
+    unterscheiden das nicht.
+- id: I3
+  type: scope
+  status: open
+  text: Empf. 8.34 steht im Kapitel zum NSCLC im Stadium II und III. Für das SCLC nennt Statement 9.2
+    den Gewichtsverlust nicht. Soll der Wert bei allen erhoben werden, wie hier vorgeschlagen?
+- id: I4
+  type: modelling
+  status: open
+  text: Das frühere und das heutige Gewicht haben im Katalog kein eigenes Element. Sollen Gewicht und
+    Größe eigene Elemente werden? Das fragt auch der offene Punkt I1 von bodyMassIndex.
+- id: I5
+  type: terminology
+  status: open
+  text: weightChangePercent nutzt denselben SNOMED-CT-Code mit einem anderen Ausgangsgewicht. Wie lassen
+    sich die beiden Werte beim Austausch unterscheiden? Nach dem Ausgangsgewicht fragt auch der offene
+    Punkt I1 von weightChangePercent.
+- id: I6
+  type: modelling
+  status: open
+  text: In den Modellen für Diagnostik, Behandlungsplanung und Therapie nennt kein Schritt den Gewichtsverlust.
+    Anamnese und Tumorboard sind fachlich zugeordnet. Soll die Angabe im Modell ergänzt werden?

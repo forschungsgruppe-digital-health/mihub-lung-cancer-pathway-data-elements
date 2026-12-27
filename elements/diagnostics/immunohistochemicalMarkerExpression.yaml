@@ -1,0 +1,219 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.immunohistochemicalMarkerExpression.v0.1
+uuid: 5447b793-719a-4a58-8822-48b40b7b0523
+schema_version: '2.1'
+name: immunohistochemicalMarkerExpression
+label_de: Immunhistochemische Marker zur Bestimmung des Tumortyps
+definition_de: Ergebnis der immunhistochemischen Färbung je Marker, mit der die Pathologie den Tumortyp
+  bestimmt oder bestätigt. Beispiele für Marker sind p40, TTF-1, CD56, Synaptophysin und Chromogranin.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der LOINC-Code nennt den Marker, der Wert das Ergebnis. Für Chromogranin gibt es einen allgemeinen
+    Code (10472-9: Chromogranin Ag [Presence] in Tissue by Immune stain) und einen für Chromogranin A
+    (10471-1: Chromogranin A Ag [Presence] in Tissue by Immune stain). Für Zytokeratin, das Abb. 10 der
+    S3-Leitlinie ohne nähere Angabe nennt, passt LOINC 10498-4 (Keratin Ag [Presence] in Tissue by Immune
+    stain); für einzelne Zytokeratine gibt es eigene Codes. SNOMED CT 1234806008 ist der allgemeine Code
+    für eine Beobachtung mit Immunhistochemie; für Marker ohne eigenen Code diesen Code nutzen und den
+    Namen des Markers dazu angeben. 260408008 steht für eine schwache Färbung weniger Zellen (Abb. 10);
+    der Code ist eine Näherung, weil er die Zahl der Zellen nicht nennt.'
+  codings:
+  - system: snomed-ct
+    code: '1234806008'
+    display: Observation using immunohistochemistry
+    role: concept
+  - system: loinc
+    code: 99086-1
+    display: p40 Ag [Presence] in Tissue by Immune stain
+    role: concept
+  - system: loinc
+    code: 40564-7
+    display: Thyroid transcription factor 1 Ag [Presence] in Tissue by Immune stain
+    role: concept
+  - system: loinc
+    code: 10442-2
+    display: CD56 Ag [Presence] in Tissue by Immune stain
+    role: concept
+  - system: loinc
+    code: 10514-8
+    display: Synaptophysin Ag [Presence] in Tissue by Immune stain
+    role: concept
+  - system: loinc
+    code: 10472-9
+    display: Chromogranin Ag [Presence] in Tissue by Immune stain
+    role: concept
+  - system: loinc
+    code: 10471-1
+    display: Chromogranin A Ag [Presence] in Tissue by Immune stain
+    role: concept
+  - system: snomed-ct
+    code: '10828004'
+    display: Positive
+    role: value
+  - system: snomed-ct
+    code: '260408008'
+    display: Weakly positive
+    role: value
+  - system: snomed-ct
+    code: '260385009'
+    display: Negative
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.code; Observation.valueCodeableConcept; Observation.specimen
+  notes: MII KDS Pathologie 2026.0.2. Das Profil verlangt einen Code für die Beobachtung (bevorzugt LOINC),
+    die Kategorie laboratory und den Abschnitt des Befundberichts. Der onkologische Basisdatensatz (oBDS
+    3.1.0) hat kein eigenes Feld für immunhistochemische Marker.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-immunohistochemistry
+  resource: Observation
+  path: Observation.code.coding; Observation.component:gene-studied; Observation.valueCodeableConcept
+  notes: MII KDS Molekulares Tumorboard 2026.0.1. Pflicht sind der feste Code SNOMED CT 1234806008 und
+    die Kategorien laboratory und biomarker-category. Der Marker kommt als zusätzlicher Code dazu oder
+    als Gen in component:gene-studied.
+instruction_de: 'Je Marker einen Eintrag mit Ergebnis anlegen. Beim kleinzelligen Lungenkarzinom müssen
+  laut Onkopedia an Proben aus Biopsie, EBUS (Nadelprobe mit Ultraschall über die Bronchien) oder Zytologie
+  mindestens zwei neuroendokrine Marker nachgewiesen sein; Onkopedia zählt dazu TTF-1, CD56, Synaptophysin
+  und Chromogranin. Beim nicht-kleinzelligen Lungenkarzinom ist TTF-1 auch für die Wahl der Chemotherapie
+  wichtig: Ist der Marker negativ, spricht das laut Onkopedia gegen eine gute Wirkung von Pemetrexed.
+  Verbindlichkeit: Leitlinie (Empf. 6.51, soll, zur Untersuchung); eine Pflicht, jeden Marker festzuhalten,
+  nennt sie nicht.'
+constraints_de: Der Anteil teilungsaktiver Zellen steht in proliferationIndexKi67, PD-L1 in pdl1TumorProportionScore
+  und pdl1ImmuneCellScore. Ein Nachweis von ALK oder ROS1 mit Immunhistochemie gehört zu driverAlterationFinding,
+  der Tumortyp zu tumorHistology. Ob mindestens zwei neuroendokrine Marker nachgewiesen sind, ergibt sich
+  aus den Einträgen und wird nicht eigens eingetragen. Molekulare Subtypen des kleinzelligen Karzinoms
+  gehören nicht hierher; laut S3-Leitlinie haben sie im Alltag noch keine Bedeutung (S. 435).
+care_process:
+  trigger: Die Pathologie bestimmt oder bestätigt einen Tumortyp mit Immunhistochemie.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Probe und Marker ein Eintrag.
+  responsible_roles:
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.5, Empf. 6.51: Nicht-kleinzellige Karzinome sollen nach der Strategie der WHO typisiert,
+      neuroendokrine Lungentumoren immunhistochemisch bestätigt werden (Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 169
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.5, Hintergrund zu Empf. 6.51: Auch an kleinen Biopsien und Zytologien sind nicht-kleinzellige
+      Karzinome möglichst genau zu typisieren, mit Histochemie und Immunhistochemie; welche Marker sich
+      eignen, steht in der WHO-Klassifikation'
+    accessed: '2026-12-26'
+    locator: S. 169
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Abb. 10: Ablauf der Typisierung an Biopsie und Zytologie mit Gruppen von Markern:
+      neuroendokrine Marker, Zytokeratin, Marker für Adenokarzinom und für Plattenepithelkarzinom'
+    accessed: '2026-12-26'
+    locator: S. 179
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.2, Empf. 6.21: Passt der klinische Eindruck nicht zur zytologischen Diagnose
+      eines kleinzelligen Karzinoms, sollte eine Biopsie sie histologisch und immunhistochemisch sichern
+      (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 131
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 2.5: Für die Diagnose eines kleinzelligen Karzinoms müssen sich zwei oder mehr neuroendokrine
+      Marker nachweisen lassen; genannt sind TTF-1, CD56, Synaptophysin und Chromogranin'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 8
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 2.1: Kleinzellige Karzinome sind meist positiv für CD56, Synaptophysin, Chromogranin
+      A und TTF-1'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 5
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.3.2, Tab. 9: Nicht verhornende und basaloide Plattenepithelkarzinome sind positiv
+      für p40 und negativ für TTF-1'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 19
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.6.2, Abb. 7, Fußnote 4: Ein negatives TTF-1 sagt eine schlechtere Wirkung von Pemetrexed
+      voraus'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 35
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Immunhistochemie
+  - TTF-1
+  - p40
+  - neuroendokrine Marker
+  - Typisierung
+  - Pathologie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat immunohistochemicalMarkerExpression),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: S3-Leitlinie als Hauptquelle ergänzt; p40, Chromogranin A und das Ergebnis „schwach positiv“
+        aufgenommen; allgemeiner Code für Beobachtungen mit Immunhistochemie statt des Verfahrenscodes
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Die S3-Leitlinie verweist für die Marker auf die WHO-Klassifikation (S. 169). Das Buch lag nicht
+    vor. Welche Marker soll der Katalog fest vorgeben?
+- id: I2
+  type: clinical
+  status: open
+  text: Onkopedia zählt TTF-1 zu den neuroendokrinen Markern (SCLC, S. 8); die S3-Leitlinie nennt keine
+    einzelnen neuroendokrinen Marker. Genügt TTF-1 mit nur einem weiteren Marker, um ein kleinzelliges
+    Karzinom zu sichern?
+- id: I3
+  type: scope
+  status: open
+  text: Die S3-Leitlinie nennt auch histochemische Untersuchungen (S. 169), in Abb. 10 (S. 179) die PAS-Färbung.
+    Das ist keine Immunhistochemie. Soll das Ergebnis trotzdem hier eingetragen werden?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.structuredPathologyReport.v0.1
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1

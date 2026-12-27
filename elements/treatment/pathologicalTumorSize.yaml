@@ -1,0 +1,180 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.pathologicalTumorSize.v0.1
+uuid: 1532ee96-a96f-494a-82cd-0b8cf6012990
+schema_version: '2.1'
+name: pathologicalTumorSize
+label_de: Tumorgröße am Resektat
+definition_de: Größter Durchmesser des Tumors am Resektat in Millimetern. Ist der invasive Anteil kleiner,
+  wird auch dessen größter Durchmesser angegeben.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: messwert
+datatype: Quantity
+cardinality: 0..*
+units:
+- mm
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Den größten Durchmesser bezeichnen LOINC 33728-7 „Size.maximum dimension in Tumor“ und SNOMED
+    CT 371479009. LOINC 21889-1 „Size Tumor“ ist allgemeiner; das Profil im Kerndatensatz der Medizininformatik-Initiative
+    (MII) schreibt ihn vor. Teilangabe größter invasiver Durchmesser: SNOMED CT 384631001 (Tumor size,
+    invasive component, greatest dimension).'
+  codings:
+  - system: loinc
+    code: 21889-1
+    display: Size Tumor
+    role: concept
+  - system: loinc
+    code: 33728-7
+    display: Size.maximum dimension in Tumor
+    role: concept
+  - system: snomed-ct
+    code: '371479009'
+    display: Tumor size, largest dimension
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorgroesse
+  resource: Observation
+  path: Observation.valueQuantity; Observation.effectiveDateTime; Observation.method; Observation.specimen;
+    Observation.component
+  notes: MII KDS Onkologie 2026.0.3. Fester Code LOINC 21889-1 „Size Tumor“, SNOMED CT 371479009 ist zusätzlich
+    möglich. Die Einheit ist fest mm, der Tag der Messung ist Pflicht. Platz für den invasiven Durchmesser
+    ist in component. Der onkologische Basisdatensatz (oBDS 3.1.0) hat für die Lunge kein Feld; Tumorgrößen
+    führt er nur im Modul für Brustkrebs.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.valueQuantity; Observation.component; Observation.category:section-type; Observation.specimen
+  notes: MII KDS Pathologie 2026.0.2. Für den Wert als Einzelbeobachtung im strukturierten Bericht. Pflicht
+    sind ein Code (bevorzugt LOINC), die Kategorie laboratory und der Abschnitt des Berichts (Makroskopie
+    oder Beurteilung).
+instruction_de: 'Für jedes Resektat den größten Durchmesser des Tumors in mm eintragen. Weicht der größte
+  Durchmesser des invasiven Anteils ab, ihn zusätzlich angeben: Hängt die T-Kategorie von der Größe ab,
+  soll auch dieses Maß berücksichtigt werden (S. 150). Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft,
+  DKG, nur zertifizierte Zentren: Erhebungsbogen Pathologie 8.11, Angaben, die die Leitlinie fordert;
+  Kennzahl 25, ALK-Untersuchung bei Tumoren ab 4 cm); Leitlinie (Empf. 6.46, soll).'
+constraints_de: Nur Messwerte am Resektat. Die Größe eines Rundherds in der Computertomographie (CT) der
+  Früherkennung steht in noduleSizeMeasurement, die Größe des Präparats in resectionSpecimen. Weitere
+  Herde beschreibt additionalTumorFoci. Die T-Kategorie steht in pathologicalTnmClassification.
+care_process:
+  trigger: Die Pathologie untersucht das Resektat.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Resektat ein Wert, bei Bedarf mit dem invasiven Durchmesser.
+  responsible_roles:
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.2, Empf. 6.46: Größe und Ausdehnung des Tumors sollen bei der makroskopischen Beschreibung
+      erfasst werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 162
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.2, Tab. 47 (Stand 03/2025): Die Vorlage fragt nach dem größten Durchmesser in mm,
+      in der Beurteilung auch nach dem größten invasiven Durchmesser, wenn er abweicht'
+    accessed: '2026-12-26'
+    locator: S. 515
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1, Hintergrund zu Empf. 6.45, T-Klassifikation: Hängt die T-Kategorie von der Größe
+      ab, ist auch die Messung des invasiven Anteils zu beachten'
+    accessed: '2026-12-26'
+    locator: S. 150
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1.1, Tab. 21: Die T-Kategorien T1a bis T4 haben Größengrenzen bei 1, 2, 3, 4,
+      5 und 7 cm; T1mi hat höchstens 5 mm invasiven Anteil'
+    accessed: '2026-12-26'
+    locator: S. 152–153
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 25: Nach kurativer Resektion eines NSCLC im Stadium IB bis IIIB zählt die Untersuchung
+      auf EGFR-Mutationen, ab 4 cm Tumorgröße auch auf ALK-Fusionen; derzeit ohne Vorgabe'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 25
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Empf. 6.58: Bei NSCLC im Stadium IB bis IIIA soll auf EGFR-Mutationen untersucht
+      werden, ab 4 cm Tumorgröße auch auf ALK-Fusionen (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 174
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.11: Die Berichte müssen für Makroskopie und Mikroskopie die Angaben enthalten, die
+      die Leitlinie fordert; fehlende Angaben sind zu begründen'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Tumorgröße
+  - Durchmesser
+  - invasiver Anteil
+  - Resektat
+  - Pathologie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pathologicalTumorSize), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kategorie Messwert statt Befund; Regel zum invasiven Anteil (S. 150), Größengrenzen der
+        T-Klassifikation (Tab. 21), ALK-Untersuchung ab 4 cm (Empf. 6.58, DKG-Kennzahl 25) und DKG-Erhebungsbogen
+        Pathologie 8.11 als Fundstellen ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Die Vorlage der Leitlinie (Tab. 47) fragt den größten Durchmesser zweimal ab, bei der Makroskopie
+    und in der Beurteilung. Welcher Wert gilt, wenn beide abweichen?
+- id: I2
+  type: clinical
+  status: open
+  text: Wie wird nach einer Vorbehandlung gemessen, wenn sich der Tumor ganz oder teilweise zurückgebildet
+    hat? Die gelesenen Quellen sagen dazu nichts.
+- id: I3
+  type: clinical
+  status: open
+  text: Wird bei mehreren Tumoren im Resektat die Größe jedes Herds eingetragen oder nur die des größten?
+    Die Vorlage der Leitlinie (Tab. 47) fragt bei weiteren Herden nur nach Anzahl und Aussehen.
+- id: I4
+  type: source
+  status: open
+  text: Ab 4 cm Tumorgröße soll auch auf ALK-Fusionen untersucht werden (Empf. 6.58, DKG-Kennzahl 25).
+    Beide Quellen sagen nicht, ob dafür der ganze Tumor oder nur der invasive Anteil zählt. Was gilt?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1

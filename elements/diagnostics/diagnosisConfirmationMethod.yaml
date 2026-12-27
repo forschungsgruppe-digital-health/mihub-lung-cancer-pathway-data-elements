@@ -1,0 +1,226 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.diagnosisConfirmationMethod.v0.1
+uuid: 7a451506-744e-45b7-b850-1f856079eb52
+schema_version: '2.1'
+name: diagnosisConfirmationMethod
+label_de: Art der Diagnosesicherung
+definition_de: Höchste Stufe, auf der die Krebsdiagnose zum Diagnosedatum gesichert ist, zum Beispiel
+  durch Histologie des Primärtumors, durch Zytologie oder nur durch klinische Untersuchungen. Je Primärtumor
+  gibt es einen Eintrag.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: diagnose
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: required
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-primaertumor-diagnosesicherung
+  notes: 'Verbindlich sind die Schlüssel des onkologischen Basisdatensatzes (oBDS 3.1.0); die uri nennt
+    die passende Werteliste der Medizininformatik-Initiative (MII). Sie enthält auch 0 (nur Totenschein)
+    und die veralteten Schlüssel 6 und 7; diese hier nicht verwenden. Übersetzung nach SNOMED CT: 1 (nur
+    körperliche Untersuchung) = 373795004; 2 (klinische Diagnostik ohne Gewebe) = 373796003; 4 (spezifische
+    Tumormarker) = 373797007; 5 (Zytologie) = 373798002; 7.1 (Histologie des Primärtumors) = 373800009;
+    7.2 (Histologie einer Metastase) = 373799005; 7.3 (Histologie bei der Autopsie) = 1406818003; 9 (unbekannt)
+    = 261665006. Für 8 (zytogenetischer oder molekularer Test) gibt es keinen passenden SNOMED-Code (Suche
+    2026-12-26). LOINC 21861-0 „Dx confirmed by Cancer“ bezeichnet das Element; seine nordamerikanische
+    Antwortliste weicht vom oBDS ab.'
+  codings:
+  - system: snomed-ct
+    code: '373793006'
+    display: Basis of cancer diagnosis
+    role: concept
+  - system: loinc
+    code: 21861-0
+    display: Dx confirmed by Cancer
+    role: concept
+  - system: snomed-ct
+    code: '373795004'
+    display: Cancer diagnosis based on clinical evidence
+    role: value
+  - system: snomed-ct
+    code: '373796003'
+    display: Cancer diagnosis based on investigations, without a tissue diagnosis
+    role: value
+  - system: snomed-ct
+    code: '373797007'
+    display: Cancer diagnosis based on specific tumor markers
+    role: value
+  - system: snomed-ct
+    code: '373798002'
+    display: Cancer diagnosis based on cytological evidence
+    role: value
+  - system: snomed-ct
+    code: '373800009'
+    display: Cancer diagnosis based on primary site histological evidence
+    role: value
+  - system: snomed-ct
+    code: '373799005'
+    display: Cancer diagnosis based on metastatic histological evidence
+    role: value
+  - system: snomed-ct
+    code: '1406818003'
+    display: Cancer diagnosis based on autopsy histological evidence
+    role: value
+  - system: snomed-ct
+    code: '261665006'
+    display: Unknown
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose
+  path: Diagnose/Diagnosesicherung
+  notes: Feld 5.7, Pflicht (1..1). Schlüssel 1, 2, 4, 5, 7.1, 7.2, 7.3, 8 und 9; 6 und 7 sind im Schema
+    als veraltet gekennzeichnet.
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Pathologie
+  path: Pathologie/Diagnosesicherung
+  notes: Meldung der Pathologie, Pflicht (1..1), gleiche Liste ohne die Schlüssel 1 und 2.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-diagnose-primaertumor
+  resource: Condition
+  path: Condition.verificationStatus.coding:primaertumorDiagnosesicherung
+  notes: 'MII KDS Onkologie 2026.0.3. Freiwillig (0..1), feste Werteliste. Die Übersetzung im Paket weicht
+    zweimal ab: Der Schlüssel 7.3 hat dort keinen SNOMED-Code, der Schlüssel 8 den Code 394804000 „Clinical
+    cytogenetics and molecular genetics“. Dieser bezeichnet ein Fachgebiet und ist hier deshalb nicht
+    übernommen.'
+instruction_de: 'Je Primärtumor den höchsten Wert eintragen, der zum Diagnosedatum erreicht ist. Die alten
+  Schlüssel 6 und 7 nicht mehr verwenden. Beim nicht-kleinzelligen Lungenkarzinom kann die Zytologie genügen,
+  wenn alle nötigen molekularen Untersuchungen möglich sind (Empf. 6.20). Fehlt eine pathologische Sicherung,
+  den Grund in reasonForNoPathologicalConfirmation eintragen. Verbindlichkeit: Krebsregister (Meldepflicht,
+  in Sachsen nach § 2 Abs. 5 Nr. 5 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb
+  von vier Wochen; onkologischer Basisdatensatz, oBDS, Pflichtfeld 5.7).'
+constraints_de: Der Tumortyp steht in tumorHistology, das Datum in cancerDiagnosisDate. Befunde je Entnahmeort
+  haben eigene Elemente, zum Beispiel lungLesionPathologyFinding; ob eine Fernmetastase gesichert ist,
+  steht in metastasisPathologyFinding. Das Zusatzkennzeichen für die Diagnosesicherheit beim ICD-10-GM-Code
+  ist eine andere Angabe und gehört zu cancerDiagnosis.
+care_process:
+  trigger: Die Krebsdiagnose wird gestellt.
+  frequency:
+    patterns:
+    - once
+    notes: Je Primärtumor einmal, bezogen auf das Diagnosedatum.
+  responsible_roles:
+  - physician
+  - pathologist
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Gateway_055e2yv
+    label: Lungenkarzinom gesichert?
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+evidence:
+  guideline_references:
+  - source: obds-xsd-3.1.0
+    section: 'Diagnose_Typ, Diagnosesicherung: Pflichtfeld; höchste Sicherheit zum Diagnosedatum; gültige
+      Schlüssel 1, 2, 4, 5, 7.1, 7.2, 7.3, 8 und 9'
+    accessed: '2026-12-26'
+  - source: obds-2021
+    section: 'Feld 5.7 Primärtumor Diagnosesicherung: Höchste erreichte Sicherheit der Diagnose, Schlüssel
+      1, 2, 4, 5, 6 und 7'
+    accessed: '2026-12-26'
+    locator: S. 10
+  - source: saechskrg
+    section: '§ 2 Abs. 5 Nr. 5 und § 7 Abs. 1: Die Art der Diagnosesicherung gehört zu den Angaben, die
+      innerhalb von vier Wochen an das Krebsregister zu melden sind'
+    accessed: '2026-12-26'
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 2 Buchst. e: Die Art der Diagnosesicherung gehört zu den Angaben auf Bundesebene,
+      in sechs Gruppen wie klinisch, zytologisch und histologisch'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.2, Empf. 6.20: Beim nicht-kleinzelligen Lungenkarzinom (NSCLC) kann die Zytologie
+      genügen, wenn die nötige molekulare Diagnostik vollständig möglich ist (starker Konsens, geprüft
+      2026)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 130 und 131
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1, Hintergrundtext zu Empf. 6.45: Nach den Grundregeln der TNM-Klassifikation soll
+      jeder Fall mikroskopisch bestätigt sein'
+    accessed: '2026-12-26'
+    locator: S. 149
+iso13972_metadata:
+  type: condition
+  keywords:
+  - Lungenkarzinom
+  - Diagnosesicherung
+  - Histologie
+  - Zytologie
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat diagnosisConfirmationMethod), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Datentyp code mit der festen Schlüsselliste des oBDS, Bezug auf das Diagnosedatum nach Schema
+        3.1.0, ein Eintrag je Primärtumor; die Begründung bei fehlender Sicherung ist jetzt ein eigenes
+        Element (reasonForNoPathologicalConfirmation)
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 6 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: 'Schlüssel 5 (Zytologie): Die Feldbeschreibung von 2021 meint Zellen aus Primärtumor oder Metastase,
+    das Schema 3.1.0 nur Zellen aus dem Primärtumor. Welcher Schlüssel gilt für Zellen aus Lymphknoten,
+    Pleuraerguss oder Metastase?'
+- id: I2
+  type: source
+  status: open
+  text: Das Schema 3.1.0 fragt nach dem Stand zum Diagnosedatum, die Feldbeschreibung von 2021 nennt keinen
+    Zeitpunkt. Wird der Wert geändert, wenn die Histologie erst später vorliegt? In Sachsen ist die Sicherung
+    ein eigener Meldeanlass (SächsKRegG § 2 Abs. 3 S. 1 Nr. 2).
+- id: I3
+  type: source
+  status: open
+  text: Das Schema verweist für die Bedeutung der Schlüssel auf ergänzende Informationen des Bundesinstituts
+    für Arzneimittel und Medizinprodukte (BfArM) zur ICD-O-3.2, Abschnitt 4.5. Dieser Text lag nicht vor.
+    Bestätigt er die Zuordnung?
+- id: I4
+  type: terminology
+  status: open
+  text: Für den Schlüssel 8 (zytogenetischer oder molekularer Test) fehlt ein passender SNOMED-Code. Reicht
+    der Schlüssel des oBDS allein?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.cancerDiagnosisDate.v0.1

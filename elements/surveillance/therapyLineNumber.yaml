@@ -11,7 +11,7 @@ tumor_entity:
 - SCLC
 category: medikation
 datatype: integer
-cardinality: 0..1
+cardinality: 0..*
 units:
 - '1'
 value_set:
@@ -49,7 +49,8 @@ constraints_de: 'Wertebereich 1..n (1 = Erstlinie). NSCLC: Zählung ab der erste
   Zweitlinie. Der Zähler erhöht sich beim Wechsel auf eine neue Systemtherapie wegen Progression oder
   Unverträglichkeit. Keine neue Linie: Erhaltungs- bzw. Konsolidierungstherapie im Anschluss an Induktion
   oder Radiochemotherapie (Teil derselben Linie) sowie Fortführung der laufenden Systemtherapie bei Oligoprogression
-  bzw. lokaler Progression mit lokaler Therapie.'
+  bzw. lokaler Progression mit lokaler Therapie. Je Linie ein Eintrag: Das Regime der ersten Linie steht
+  in systemicTherapyRegimenTreatment, das jeder späteren Linie in systemicTherapyRegimen.'
 care_process:
   trigger: bei Therapiestart
   frequency:
@@ -152,7 +153,10 @@ provenance:
     - date: '2026-12-25'
       change: 4 Schritte der Pfadmodelle (mihub-lung-cancer-pathway v0.7.0-rc.3) zugeordnet; Zuordnung
         als „wahrscheinlich“ eingeschätzt.
-    reference: docs/audit-log.md §39
+    - date: '2026-12-27'
+      change: Kardinalität von 0..1 auf 0..* gelockert (je Linie ein Eintrag); Beziehung zu systemicTherapyRegimenTreatment
+        ergänzt.
+    reference: docs/audit-log.md §39; docs/audit-log.md §41
   verification:
   - run: 2026-10-13-terminologie-verifikation
     scope: value_set.codings
@@ -177,4 +181,6 @@ provenance:
     result: 2 Fundstellen berichtigt, 1 Fundstelle mit wörtlichem Zitat; Rollenname vereinheitlicht
 related_elements:
 - relation: dependsOn
-  target: mihub.lung.surveillance.systemicTherapyRegimen.v0.1
+  target: mihub.lung.surveillance.systemicTherapyRegimen.v0.2
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyRegimenTreatment.v0.1

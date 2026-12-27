@@ -1,0 +1,235 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.driverAlterationFinding.v0.1
+uuid: 51b4ffab-76b7-4ff2-a9c4-829b0c28b818
+schema_version: '2.1'
+name: driverAlterationFinding
+label_de: Ergebnis der Testung auf therapierelevante Genveränderungen
+definition_de: 'Ergebnis der molekularen Untersuchung je Gen: ob eine Veränderung vorliegt und welche
+  es genau ist. Beispiele sind eine EGFR-Mutation in Exon 19, eine ALK-Fusion oder die Mutation KRAS G12C.'
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: laborbefund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  uri: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/ValueSet/mii-vs-onko-genetische-variante-auspraegung
+  notes: 'Schlüssel des onkologischen Basisdatensatzes (oBDS, Feld 23.2), als Werteliste der Medizininformatik-Initiative
+    (MII) verfügbar: M = Mutation oder positiv, W = Wildtyp (nicht verändert) oder negativ, P = Polymorphismus,
+    S = Sonstiges, N = nicht bestimmbar, U = unbekannt. Das Schema 3.1.0 kennt S nicht mehr, sondern hat
+    dafür einen Freitext. Das MII-Profil sieht daneben vier Antworten aus LOINC vor: LA9633-4 „Present“,
+    LA9634-2 „Absent“, LA18198-4 „No call“ und LA11884-6 „Indeterminate“. Teilangaben: Gen, genaue Veränderung
+    und Datum.'
+  codings:
+  - system: loinc
+    code: 69548-6
+    display: Genetic variant assessment
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose, OP, Verlauf oder Pathologie
+  path: 'Menge_Genetik/Genetische_Variante: Bezeichnung, Auspraegung oder Sonstige_Auspraegung, Datum'
+  notes: oBDS 3.1.0; Felder 23.1 und 23.2 der Feldbeschreibung von 2021, freiwillig (0..1). Bezeichnung
+    ist Freitext mit höchstens 255 Zeichen, Auspraegung hat die Schlüssel M, W, P, N und U. Das Datum
+    ist freiwillig. Hier werden nur Untersuchungen gemeldet, die nicht in einem der Module stehen; für
+    die Lunge gibt es kein Modul.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-genetische-variante
+  resource: Observation
+  path: Observation.interpretation:oBDS; Observation.valueCodeableConcept; Observation.component:gene-studied;
+    Observation.component:dna-region; Observation.component:representative-protein-hgvs; Observation.component:representative-coding-hgvs;
+    Observation.component:gene-fusion; Observation.effective[x]
+  notes: MII KDS Onkologie 2026.0.3. Fester Code LOINC 69548-6 „Genetic variant assessment“. Das Exon
+    kommt nach component:dna-region. Gene werden nach dem HUGO Gene Nomenclature Committee (HGNC) benannt,
+    Mutationen nach der Human Genome Variation Society (HGVS).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/molekulargenetischer-befundbericht
+  resource: DiagnosticReport
+  path: DiagnosticReport.result:variant
+  notes: MII KDS Molekulargenetischer Befundbericht 2026.0.4. Für den Bericht, der die Ergebnisse bündelt;
+    fester Code LOINC 51969-4 „Genetic analysis report“.
+instruction_de: 'Je untersuchtem Gen einen Eintrag anlegen, auch wenn keine Veränderung gefunden wurde.
+  Dazu gehören Gen, Ausprägung und Datum, bei einem Nachweis auch die genaue Veränderung mit Exon, Mutation
+  oder Fusion. Davon hängen Therapie und Kennzahlen ab: Kennzahl 23 der Deutschen Krebsgesellschaft (DKG)
+  und Qualitätsindikator 2 der Leitlinie fragen nach einer typischen aktivierenden EGFR-Mutation (laut
+  Leitlinie del19 oder L858R), und Empf. 8.141 trennt BRAF V600 von anderen BRAF-Mutationen. Auch Fusionen,
+  die nach Empf. 6.63 mit Fluoreszenz-in-situ-Hybridisierung (FISH) oder Immunhistochemie nachgewiesen
+  wurden, gehören hierher, zum Beispiel bei ALK oder ROS1. Verbindlichkeit: Krebsregister (Meldepflicht,
+  in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von
+  vier Wochen; onkologischer Basisdatensatz, oBDS, Felder 23.1 und 23.2, im Schema 3.1.0 freiwillig);
+  Zertifizierung (DKG, Kennzahl 23, nur zertifizierte Zentren: EGFR-Ergebnis für den Nenner); Qualitätsindikatoren
+  2 und 3 der S3-Leitlinie (EGFR und ALK für die Nenner); Leitlinie (Tab. 46 und 47: Ergebnisse im Pathologiebericht
+  oder in einem ergänzenden Bericht).'
+constraints_de: Dass und wie untersucht wurde, steht in molecularPathologyTesting. Veränderungen, die
+  einen Tumor unter zielgerichteter Therapie unempfindlich machen, stehen in molecularResistanceFinding.
+  PD-L1 steht in pdl1TumorProportionScore und pdl1ImmuneCellScore, Marker zur Bestimmung des Tumortyps
+  in immunohistochemicalMarkerExpression, der Vergleich mehrerer Lungentumoren in tumorClonalityAnalysis.
+  Das Element gilt für Biopsie und Resektat. Die Mutationslast (Tumor Mutational Burden, TMB) ist kein
+  Ergebnis je Gen und nicht enthalten.
+care_process:
+  trigger: Das Ergebnis der molekularen Untersuchung liegt vor.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Untersuchung und Gen ein Eintrag.
+  responsible_roles:
+  - molecular-pathologist
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_114o8ft
+    label: molekulares Tumorboard
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: obds-2021
+    section: 'Felder 23.1 und 23.2: Name der genetischen Variante, zum Beispiel K-ras, und ihre Ausprägung
+      mit sechs Schlüsseln'
+    accessed: '2026-12-26'
+    locator: S. 30 und 31
+  - source: obds-xsd-3.1.0
+    section: 'Menge_Genetik_Typ: Je Variante eine Bezeichnung als Freitext, eine Ausprägung als Schlüssel
+      oder Freitext und freiwillig ein Datum'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.1 und 19.2, Tab. 46 und 47 (Stand 03/2025): Die Ergebnisse zu molekularen Zielstrukturen
+      gehören zum Pathologiebericht, meist als ergänzender Bericht'
+    accessed: '2026-12-26'
+    locator: S. 514 und 517
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Empf. 6.61: Nennt die Zielstrukturen im Stadium IV, zum Teil mit Exon oder
+      genauer Mutation wie KRAS G12C (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 175
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, Qualitätsindikatoren 2 und 3: Die Nenner setzen im Stadium IV eine typische
+      aktivierende EGFR-Mutation (del19, L858R) oder einen ALK-Nachweis voraus (modifiziert 2022)'
+    accessed: '2026-12-26'
+    locator: S. 505
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.7, Empf. 8.141: Im Stadium IV sollte bei BRAF V600 eine Kombination zweier gezielter
+      Wirkstoffe angeboten werden; andere BRAF-Mutationen sollten ins molekulare Tumorboard (Konsens,
+      geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 377
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 23: Der Nenner zählt nur Primärfälle im Stadium III ohne typische aktivierende
+      EGFR-Mutation; eine Sollvorgabe gibt es derzeit nicht'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 23
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.3.3.2: Zählt die Veränderungen auf, die im Stadium IV vor der ersten medikamentösen
+      Therapie bestimmt werden sollen, darunter BRAF V600E und KRAS G12C'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 20
+  - source: saechskrg
+    section: '§ 2 Abs. 5 und § 7 Abs. 1: Die Angaben des onkologischen Basisdatensatzes zu Diagnose, Therapie
+      und Verlauf sind innerhalb von vier Wochen an das Krebsregister zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Treibermutation
+  - Genveränderung
+  - EGFR
+  - ALK
+  - KRAS
+  - BRAF
+  - Molekularpathologie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat driverAlterationFinding), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Werte folgen dem Schlüssel des onkologischen Basisdatensatzes statt den Antworten aus LOINC;
+        Registerfelder, Empf. 8.141 und Pfadschritte ergänzt; die Einschränkung auf erworbene Veränderungen
+        ist jetzt eine offene Frage
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: terminology
+  status: open
+  text: Die Feldbeschreibung von 2021 kennt den Schlüssel S (Sonstiges). Das Schema 3.1.0 hat dafür das
+    Freitextfeld Sonstige_Auspraegung. Soll S im Katalog bleiben?
+- id: I2
+  type: source
+  status: open
+  text: Die S3-Leitlinie und die Kennzahlen 24a und 24b nennen BRAF V600. Onkopedia nennt in Kap. 5.3.3.2
+    V600E, in Tab. 3 (S. 13) aber V600. Soll die genaue BRAF-Mutation deshalb Pflicht sein?
+- id: I3
+  type: terminology
+  status: open
+  text: Für die Regelversorgung schreibt keine der gelesenen Quellen eine Schreibweise für Gene und Varianten
+    vor; die Genomdatenverordnung nennt nur Beispiele (OMIM, HGNC). Soll der Katalog HGNC und HGVS verlangen,
+    wie das MII-Profil?
+- id: I4
+  type: mapping
+  status: open
+  text: Das Schema 3.1.0 erklärt nicht, welches Datum zur Variante gehört. Ist die Entnahme, die Untersuchung
+    oder der Befund gemeint?
+- id: I5
+  type: scope
+  status: open
+  text: Die S3-Leitlinie Lungenkarzinom und Onkopedia nennen keine Untersuchung auf ererbte Genveränderungen.
+    Die Genomdatenverordnung führt aber die Keimbahn als Probentyp und eine Empfehlung zur humangenetischen
+    Beratung, und das MII-Profil kann ererbt und erworben trennen (component:genomic-source-class). Gehören
+    solche Befunde hierher, oder brauchen sie ein eigenes Element?
+- id: I6
+  type: scope
+  status: open
+  text: Beim kleinzelligen Lungenkarzinom sind die bekannten Genveränderungen laut Onkopedia (SCLC, S.
+    8) bisher nicht gezielt behandelbar. Soll das Element beim NSCLC bleiben, obwohl das Registerfeld
+    für alle Tumoren gilt?
+- id: I7
+  type: privacy
+  status: open
+  text: Genetische Befunde sind besonders zu schützen. Vor der produktiven Nutzung ist ein Zugriffskonzept
+    nötig.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.molecularPathologyTesting.v0.1
+- relation: isPartOf
+  target: mihub.lung.diagnostics.structuredPathologyReport.v0.1
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1

@@ -1,0 +1,276 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.molecularPathologyTesting.v0.1
+uuid: 25fa1247-2e76-4b22-8dc9-2e26a5fb1416
+schema_version: '2.1'
+name: molecularPathologyTesting
+label_de: Molekularpathologische Untersuchung des Tumors
+definition_de: Untersuchung von Tumormaterial, ersatzweise von DNA aus Blutplasma (Liquid Biopsy), auf
+  Genveränderungen, die für die Behandlung wichtig sind. Festgehalten werden Art und Datum der Untersuchung,
+  das Material, die Methode und die untersuchten Zielstrukturen.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Die Werte geben die Art der Untersuchung an; die Genomdatenverordnung (Anlage, Abschnitt VI)
+    unterscheidet fünf Arten. Ganzgenomsequenzierung: LOINC 86206-0 (Whole genome sequence analysis in
+    Blood or Tissue by Molecular genetics method). Exomsequenzierung: LOINC 86205-2 (Whole exome sequence
+    analysis in Blood or Tissue by Molecular genetics method). Sequenzierung großer oder kleiner Gengruppen:
+    LOINC 73977-1 (Cancer related multigene analysis in Blood or Tissue by Molecular genetics method),
+    bei DNA aus Plasma 100029-8 (Cancer related multigene analysis in Plasma cell-free DNA by Molecular
+    genetics method). Beide Codes sagen nicht, wie groß die Gruppe ist; das wird als Text ergänzt. Für
+    die Einzelgentestung hat LOINC nur Codes zu einzelnen Genen; dieser Wert wird als Text eingetragen
+    (Suche an drei Servern, 2026-12-27). Die OPS-Codes 1-995 und 1-996 sind Obergruppen; der vollständige
+    Schlüssel hat weitere Stellen, bei 1-995 für die Art der Veränderung und die Zahl der Zielstrukturen,
+    bei 1-996 für das Material (Gewebeprobe oder Flüssigbiopsat) und den Umfang. Teilangaben: Datum, Material,
+    Methode und Zielstrukturen.'
+  codings:
+  - system: snomed-ct
+    code: '405825005'
+    display: Molecular genetic test
+    role: concept
+  - system: ops
+    code: 1-995
+    display: (Gezielte) Analyse genetischer Veränderungen in soliden bösartigen Neubildungen
+    role: concept
+  - system: ops
+    code: 1-996
+    display: Hochdurchsatz-Sequenzierungsverfahren [NGS] zur Analyse genetischer Veränderungen bei/in
+      soliden bösartigen Neubildungen
+    role: concept
+  - system: loinc
+    code: 86206-0
+    display: Whole genome sequence analysis in Blood or Tissue by Molecular genetics method
+    role: value
+  - system: loinc
+    code: 86205-2
+    display: Whole exome sequence analysis in Blood or Tissue by Molecular genetics method
+    role: value
+  - system: loinc
+    code: 73977-1
+    display: Cancer related multigene analysis in Blood or Tissue by Molecular genetics method
+    role: value
+  - system: loinc
+    code: 100029-8
+    display: Cancer related multigene analysis in Plasma cell-free DNA by Molecular genetics method
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/mii-pr-molgen-genomic-study
+  resource: Procedure
+  path: Procedure.code; Procedure.performed[x]; Procedure.basedOn; Procedure.extension:genomic-study-analysis
+  notes: MII KDS Molekulargenetischer Befundbericht 2026.0.4. Für die ganze Untersuchung mit Datum; basedOn
+    verweist auf die Anforderung. Für die Art (code) nennt das Profil nur eine Beispielliste. Der onkologische
+    Basisdatensatz (oBDS 3.1.0) hat kein Feld für die Untersuchung, nur für ihr Ergebnis (siehe driverAlterationFinding).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-genomic-study-analysis
+  resource: Procedure
+  path: Procedure.extension:method-type; Procedure.extension:specimen; Procedure.extension:regions; Procedure.performed[x]
+  notes: MII KDS Molekulares Tumorboard 2026.0.1. Für Methode, Material und Zielstrukturen eines einzelnen
+    Verfahrens. Die Liste der Methoden ist fest; sie nennt zum Beispiel Ganzgenom, Exom, Genpanel, Fluoreszenz-in-situ-Hybridisierung
+    (FISH) und Immunhistochemie, trennt aber große und kleine Gengruppen nicht.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-molgen/StructureDefinition/anforderung-genetischer-test
+  resource: ServiceRequest
+  path: ServiceRequest.code; ServiceRequest.authoredOn; ServiceRequest.specimen
+  notes: MII KDS Molekulargenetischer Befundbericht 2026.0.4. Für die Anforderung mit Datum; bei Kennzahl
+    24 der Deutschen Krebsgesellschaft (DKG) genügt sie als Nachweis, wenn das übliche Panel alle Zielstrukturen
+    abdeckt.
+instruction_de: 'Je Untersuchung einen Eintrag anlegen, auch wenn keine Veränderung gefunden wurde. Dazu
+  gehören Art, Datum, Material (Gewebe, Zellen oder DNA aus Plasma), Methode und die untersuchten Zielstrukturen.
+  Was mindestens untersucht werden soll, hängt laut S3-Leitlinie vom Stadium ab. Stadium IB bis IIIA:
+  EGFR (Exon 19 und 21), bei Tumoren ab 4 cm auch ALK. Nicht resezierbares Stadium III: EGFR (Exon 19
+  und 21), ALK und ROS1. Stadium IV, vor der ersten Therapie: EGFR (Exon 18 bis 21), BRAF V600, ALK, ROS1,
+  RET, NTRK1 bis 3, KRAS, MET (Exon 14), NRG1 und HER2 (Exon 8 und 18 bis 21); dafür rät die Leitlinie
+  zu einer umfassenden Sequenzierung (Empf. 8.151). Die Dauer bis zum Ergebnis wird aus den Daten berechnet.
+  Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft, DKG, nur zertifizierte Zentren: Kennzahlen
+  24a und 25; 24b ist freiwillig und ab Auditjahr 2028 Pflicht); Leitlinie (Empf. 6.58, 6.59 und 6.61,
+  soll; Qualitätsindikatoren 1 und 10); Gesetz nur im Modellvorhaben Genomsequenzierung (Genomdatenverordnung,
+  § 2 Abs. 1 Nr. 3 Buchst. f: Art, Datum und Ergebnis früherer genetischer Untersuchungen).'
+constraints_de: Die Ergebnisse je Gen stehen in driverAlterationFinding. Die erneute Untersuchung, wenn
+  der Tumor unter zielgerichteter Therapie fortschreitet, steht in molecularRetestingCtdna. PD-L1 steht
+  in pdl1TumorProportionScore und pdl1ImmuneCellScore, Marker zur Bestimmung des Tumortyps in immunohistochemicalMarkerExpression,
+  der Vergleich mehrerer Lungentumoren in tumorClonalityAnalysis. Ob das Material reicht, steht in specimenAdequacyForBiomarkerTesting.
+  Das Element gilt auch für Material aus einem Resektat; in der Phase Therapie gibt es kein zweites. Wird
+  auch nach ererbten Eigenschaften gesucht, ist vorher eine Einwilligung nach dem Gendiagnostikgesetz
+  nötig (geneticTestingConsent).
+care_process:
+  trigger: Ein nicht-kleinzelliges Lungenkarzinom ist gesichert und typisiert; im Stadium IV vor der ersten
+    Therapie.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Untersuchung ein Eintrag; eine weitere Untersuchung, zum Beispiel an Plasma, ist ein eigener
+      Eintrag.
+  responsible_roles:
+  - molecular-pathologist
+  - pathologist
+  role_notes: Die Untersuchung einzuleiten gehört zu den Aufgaben der Pathologie (S3-Leitlinie, Kap. 6.6.1).
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_114o8ft
+    label: molekulares Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahlen 24a, 24b und 25: Im Stadium IV zählt die Testung auf sechs (24a) oder zehn Zielstrukturen
+      (24b), nach kurativer Operation (IB–IIIB) auf EGFR und, ab 4 cm, ALK'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahlen 24a, 24b und 25
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu Kennzahl 24 (26.08.2026): Alle Zielstrukturen müssen untersucht sein; als Nachweis genügt,
+      dass ein Panel angefordert wurde, das sie alle umfasst'
+    accessed: '2026-12-26'
+    locator: S. 14
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, Qualitätsindikatoren 1 und 10: Gezählt wird die Untersuchung auf sechs
+      Zielstrukturen im Stadium IV und auf EGFR (Exon 19 und 21) nach kurativer Resektion im Stadium IB
+      bis IIIA (Nr. 1 modifiziert, Nr. 10 neu 2022)'
+    accessed: '2026-12-26'
+    locator: S. 504 und 508
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Empf. 6.58 und 6.59: Im Stadium IB bis IIIA sollen EGFR und, ab 4 cm Tumorgröße,
+      ALK untersucht werden, im nicht resezierbaren Stadium III EGFR, ALK und ROS1 (starker Konsens, geprüft
+      2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 174
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Empf. 6.61: Im Stadium IV soll vor der ersten Therapie eine Untersuchung auf
+      mindestens zehn Zielstrukturen eingeleitet werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 175
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.10, Empf. 6.63 und 6.64: Methoden sollen in zehn Arbeitstagen zur Diagnose führen;
+      fehlt genug Gewebe und ist eine Biopsie zu riskant, soll bei gesicherter Diagnose eine Liquid Biopsy
+      folgen (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 176 und 177
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.13, Empf. 8.151: Im Stadium IV sollte vor der Wahl der ersten Therapie eine umfassende
+      Sequenzierung angestrebt werden (starker Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 387
+  - source: gendv
+    section: '§ 2 Abs. 1 Nr. 3 Buchst. f mit Anlage, Abschnitt VI Nr. 1 Buchst. a: Im Modellvorhaben Genomsequenzierung
+      werden Art, Datum und Ergebnis früherer genetischer Untersuchungen übermittelt; fünf Arten sind
+      genannt'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Molekularpathologie
+  - Next Generation Sequencing
+  - Genpanel
+  - Liquid Biopsy
+  - EGFR
+  - ALK
+  - Treibermutation
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat molecularPathologyTesting), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Werte sind jetzt Arten der Untersuchung nach der Genomdatenverordnung statt Methoden und
+        Materialien; Kennzahlen 24a, 24b und 25 nach Datenblatt K1.1, Auskunft der DKG zum Panel, OPS-Codes
+        und Pfadschritte ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: 'Die Leitlinie (Empf. 6.63) und Onkopedia (Kap. 5.3.3.2) nennen zehn Arbeitstage, aber nicht,
+    ab wann gezählt wird: ab der Entnahme, dem Eingang der Probe oder dem Auftrag? Der Erhebungsbogen
+    Pathologie der DKG zählt ab dem Eingang des Materials, nennt aber nur den histologischen Befund (Kap.
+    8.9). Ohne Festlegung lässt sich die Frist nicht berechnen.'
+- id: I2
+  type: modelling
+  status: open
+  text: Bei Kennzahl 24 zählt laut DKG schon das angeforderte Panel, nicht erst die durchgeführte Untersuchung
+    (FAQ, S. 14). Sollen Anforderung und Untersuchung getrennt eingetragen werden?
+- id: I3
+  type: clinical
+  status: open
+  text: Im Stadium IV nennen Empf. 6.61 und Kennzahl 24b zehn Zielstrukturen. Kennzahl 24a, Qualitätsindikator
+    1 der Leitlinie und der Erhebungsbogen Pathologie der DKG (Kap. 8.6) nennen nur sechs. Onkopedia führt
+    NRG1 nicht auf. Welche Liste gilt als Mindestangabe?
+- id: I4
+  type: clinical
+  status: open
+  text: Abb. 10 der Leitlinie (S. 179) sieht KRAS, HER2, MET und NRG1 erst vor, wenn EGFR, BRAF V600,
+    ALK, ROS1 und RET unauffällig sind. Empf. 6.61 verlangt alle zehn Zielstrukturen vor der ersten Therapie.
+    Was gilt?
+- id: I5
+  type: source
+  status: open
+  text: Kennzahl 25 zählt Operierte im Stadium IB bis IIIB und verlangt EGFR und, bei Tumoren ab 4 cm,
+    ALK. Die Leitlinie nennt nur IB bis IIIA (Empf. 6.58), ihr Qualitätsindikator 10 nur EGFR. Welche
+    Angaben soll der Katalog für diese Fälle verlangen?
+- id: I6
+  type: modelling
+  status: open
+  text: Im Modell der Diagnostik nennt kein Schritt die molekulare Untersuchung; das Modell der Behandlungsplanung
+    nennt nur das molekulare Tumorboard, und das erst bei Metastasen. Soll das Diagnostikmodell einen
+    eigenen Schritt bekommen?
+- id: I7
+  type: scope
+  status: open
+  text: Beim kleinzelligen Lungenkarzinom verlangt keine der gelesenen Quellen eine molekulare Untersuchung.
+    Das Modellvorhaben Genomsequenzierung gilt aber für onkologische Erkrankungen allgemein. Soll das
+    Element auch für SCLC gelten?
+- id: I8
+  type: terminology
+  status: open
+  text: Die Genomdatenverordnung trennt große und kleine Gengruppen, nennt aber keine Grenze; LOINC unterscheidet
+    beide nicht. Wo liegt die Grenze, und zählt ein Nachweis mit FISH oder Immunhistochemie als Einzelgentestung?
+- id: I9
+  type: privacy
+  status: open
+  text: Genetische Daten sind besonders zu schützen. Vor der produktiven Nutzung ist ein Zugriffskonzept
+    nötig.
+related_elements:
+- relation: hasPart
+  target: mihub.lung.diagnostics.driverAlterationFinding.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.pathologySpecimen.v0.1

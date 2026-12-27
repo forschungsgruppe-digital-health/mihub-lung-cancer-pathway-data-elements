@@ -1,0 +1,297 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.supportiveMeasure.v0.1
+uuid: 303b90ba-8fe5-4739-9411-abe63f954885
+schema_version: '2.1'
+name: supportiveMeasure
+label_de: Supportive Maßnahme
+definition_de: Maßnahme, die Nebenwirkungen der Tumortherapie oder Komplikationen der Krebserkrankung
+  verhindern oder behandeln soll, zum Beispiel ein Wachstumsfaktor für weiße Blutzellen, eine Bluttransfusion
+  oder eine Hautpflege. Zu jeder Maßnahme gehören Art, Zweck und Zeitpunkt.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Ein Eintrag steht für eine Maßnahme. SNOMED CT nennt die Art der Maßnahme, ATC den Wirkstoff:
+    Wachstumsfaktoren für Granulozyten (G-CSF), Mittel zur Anregung der Blutbildung (ESA) und Doxycyclin
+    oder Minocyclin gegen Hautausschlag unter Hemmern des epidermalen Wachstumsfaktor-Rezeptors (EGFR;
+    außerhalb der Zulassung, S3-Leitlinie Supportive Therapie, Empf. 8.3). Die Liste folgt den Beispielen
+    der Deutschen Krebsgesellschaft (DKG) und der Leitlinie und ist nicht vollständig. Näherungen: 1409301007
+    meint nur die vorbeugende Gabe von G-CSF, 386493006 jeden venösen Zugang, nicht nur den Port. 438911000124105
+    zählt Eisen zu den Nahrungsergänzungen; für Eisen als Infusion steht 718520009. Für supportive Maßnahmen
+    insgesamt fehlt in SNOMED CT ein gültiger Begriff (Stand 2026-12-27); 169414008 „Supportive pharmacotherapy“
+    deckt nur Medikamente ab. Teilangaben: Zweck (Vorbeugung oder Behandlung, mit der Nebenwirkung oder
+    Komplikation, um die es geht), Substanz oder Verfahren, Zeitpunkt (Tag oder Beginn und Ende; bei G-CSF
+    auch der Abstand zum Ende der Chemotherapie).'
+  codings:
+  - system: snomed-ct
+    code: '1409301007'
+    display: Administration of prophylactic granulocyte colony stimulating factor
+    role: value
+  - system: snomed-ct
+    code: '1156741008'
+    display: Therapy using erythropoietin receptor agonist
+    role: value
+  - system: snomed-ct
+    code: '438911000124105'
+    display: Iron supplement therapy
+    role: value
+  - system: snomed-ct
+    code: '718520009'
+    display: Intravenous infusion of iron
+    role: value
+  - system: snomed-ct
+    code: '116863004'
+    display: Transfusion of red blood cells
+    role: value
+  - system: snomed-ct
+    code: '225360001'
+    display: Skin care
+    role: value
+  - system: snomed-ct
+    code: '717778001'
+    display: Mouth care
+    role: value
+  - system: snomed-ct
+    code: '278906000'
+    display: Nutritional support
+    role: value
+  - system: snomed-ct
+    code: '243127001'
+    display: Glucocorticoid hormone therapy
+    role: value
+  - system: snomed-ct
+    code: '386493006'
+    display: Venous access device maintenance
+    role: value
+  - system: atc
+    code: L03AA02
+    display: filgrastim
+    role: value
+  - system: atc
+    code: L03AA10
+    display: lenograstim
+    role: value
+  - system: atc
+    code: L03AA13
+    display: pegfilgrastim
+    role: value
+  - system: atc
+    code: L03AA14
+    display: lipegfilgrastim
+    role: value
+  - system: atc
+    code: L03AA18
+    display: efbemalenograstim alfa
+    role: value
+  - system: atc
+    code: B03XA01
+    display: erythropoietin
+    role: value
+  - system: atc
+    code: B03XA02
+    display: darbepoetin alfa
+    role: value
+  - system: atc
+    code: J01AA02
+    display: doxycycline
+    role: value
+  - system: atc
+    code: J01AA08
+    display: minocycline
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:sct; Procedure.performed[x]; Procedure.reasonCode
+  notes: MII KDS Basismodule 2027.0.0, Modul Prozedur. performed[x] ist Pflicht; reasonCode nennt die
+    Nebenwirkung oder Komplikation, um die es geht. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein
+    Feld für supportive Maßnahmen.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-medikation/StructureDefinition/MedicationAdministration
+  resource: MedicationAdministration
+  path: MedicationAdministration.medication[x]:medicationCodeableConcept.coding:atcClassDe; MedicationAdministration.effective[x];
+    MedicationAdministration.reasonCode
+  notes: MII KDS Medikation 2027.0.0, für Medikamente. effective[x] ist Pflicht.
+instruction_de: 'Je Maßnahme einen Eintrag mit Art, Zweck und Zeitpunkt anlegen, bei Medikamenten mit
+  Wirkstoff. Nur Maßnahmen eintragen, die kein eigenes Element haben. Bei einem Wachstumsfaktor für Granulozyten
+  (G-CSF) gehört der Abstand zum Ende der Chemotherapie dazu: Er soll frühestens nach 24 Stunden gegeben
+  werden, sofern das Protokoll nichts anderes vorgibt (S3-Leitlinie Supportive Therapie, Empf. 4.16 und
+  4.17). Ein kurz wirksames Mittel soll spätestens nach drei Tagen gegeben werden (Empf. 4.16); für lang
+  wirksame steht dieselbe Grenze im Hintergrundtext (S. 108). Verbindlichkeit: Zertifizierung. Die Deutsche
+  Krebsgesellschaft (DKG) verlangt, supportive Maßnahmen je Patient:in zu dokumentieren (Erhebungsbögen
+  Lunge 6.2.5, Radioonkologie 7.8, ambulante Onkologie C14). Im Bogen Lunge nennt sie Beispiele, aber
+  in keinem Bogen feste Felder. Das Krebsregister verlangt die Angabe nicht.'
+constraints_de: Eigene Elemente haben antiemeticProphylaxis (Vorbeugung von Übelkeit und Erbrechen), boneProtectiveTherapy
+  und thromboembolismProphylaxis. Medikamente, die erst nach dem Auftreten von Übelkeit oder Erbrechen
+  gegeben werden, gehören dagegen hierher. Die Nebenwirkung selbst steht in adverseEventCtcaeTreatment.
+  Maßnahmen gegen ein Paravasat stehen in extravasationEvent, die Einstufung vor einer Gabe von G-CSF
+  steht in febrileNeutropeniaRiskClass, die Ernährungsberatung in nutritionalCounselling. Dauermedikamente
+  stehen in currentMedicationPlan, laufende Angebote wie Pflegedienst oder Physiotherapie in ongoingSupportiveServices,
+  Eingriffe wegen Komplikationen des Tumors in localInterventionalProcedure.
+care_process:
+  trigger: Eine Nebenwirkung der Tumortherapie oder eine Komplikation der Krebserkrankung ist zu erwarten
+    oder eingetreten, und es wird vorgebeugt oder behandelt.
+  frequency:
+    patterns:
+    - per-event
+    - per-cycle
+    notes: Je Maßnahme ein Eintrag; wird sie in jedem Zyklus wiederholt, je Zyklus.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - radiation-oncologist
+  - nurse
+  role_notes: Die DKG legt keine Rolle fest. Die tägliche Mundpflege machen die Patient:innen selbst (S3-Leitlinie
+    Supportive Therapie, Empf. 7.2).
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_04dz2ib
+    label: Supportive und psychosoziale Versorgung einbinden
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Target
+    label: zielgerichtete Therapie durchführen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 6.2.5: Supportive Maßnahmen sind je Therapiekonzept zu beschreiben und je Patient:in
+      zu dokumentieren; Beispiele sind Wachstumsfaktoren, Anämie, Haut, Ernährung und Portsysteme'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 12: Zur supportiven Behandlung verweist die Leitlinie auf die S3-Leitlinie Supportive
+      Therapie, die auch beim Lungenkarzinom gilt'
+    accessed: '2026-12-26'
+    locator: S. 471
+  - source: s3-supportive-2.1
+    section: 'Kap. 2.1.1: Supportive Therapie beugt Komplikationen vor und behandelt sie, gleich ob sie
+      von der Krebstherapie oder von der Erkrankung selbst kommen'
+    accessed: '2026-12-26'
+    locator: S. 57
+  - source: s3-supportive-2.1
+    section: 'Kap. 4.10.1, Empf. 4.16: Kurz wirksames G-CSF soll frühestens 24 Stunden und spätestens
+      drei Tage nach der Chemotherapie gegeben werden, sofern das Protokoll nichts anderes vorgibt (starker
+      Konsens, geprüft 2025)'
+    recommendation_grade: A
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 107
+  - source: s3-supportive-2.1
+    section: 'Kap. 3.1.1 und 3.5: Bei Blutarmut durch Tumor oder Tumortherapie kommen Eisen, Transfusionen
+      und Mittel zur Anregung der Blutbildung in Frage, letztere nur bei Blutarmut durch Chemotherapie'
+    accessed: '2026-12-26'
+    locator: S. 65 und 70
+  - source: s3-supportive-2.1
+    section: 'Kap. 7.3.1.1, Empf. 7.2: Bei Risiko für eine Entzündung der Mundschleimhaut soll standardisierte
+      Mundpflege vorbeugen (starker Konsens, geprüft 2025)'
+    recommendation_grade: A
+    evidence_level:
+      value: '5'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 201
+  - source: s3-supportive-2.1
+    section: 'Kap. 8.1.4, Empf. 8.2: Unter EGFR-Hemmern sollen Hautpflege, Sonnenschutz und Schonung der
+      Haut empfohlen werden, um einem akneähnlichen Ausschlag vorzubeugen (starker Konsens, geprüft 2025)'
+    recommendation_grade: A
+    evidence_level:
+      value: '5'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 245
+  - source: s3-supportive-2.1
+    section: 'Kap. 11.11.2.1, Empf. 11.117: Eine Lungenentzündung durch Bestrahlung sollte je nach Schweregrad
+      über Wochen bis Monate mit Glukokortikoiden behandelt werden (starker Konsens, modifiziert 2025)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 560
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Supportive Therapie
+  - Nebenwirkungen
+  - G-CSF
+  - Anämie
+  - Transfusion
+  - Hautpflege
+  - Mundpflege
+  - Port
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Sammelelement für supportive Maßnahmen ohne eigenes Element; einen alten Entwurf gab es
+        nicht
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Soll die Gabe von G-CSF ein eigenes Element werden? Bisher steht sie hier, weil weder das Krebsregister
+    noch eine DKG-Kennzahl sie einzeln abfragt.
+- id: I2
+  type: source
+  status: open
+  text: Die DKG sagt nicht, welche Angaben sie je Maßnahme erwartet. Zweck, Substanz und Zeitpunkt sind
+    aus der S3-Leitlinie Supportive Therapie abgeleitet. Reichen sie für die Zertifizierung?
+- id: I3
+  type: clinical
+  status: open
+  text: Welche Maßnahmen sollen mindestens eingetragen werden? Die Leitlinie behandelt weitere, zum Beispiel
+    gegen Durchfall (Kap. 6, ab S. 166).
+- id: I4
+  type: source
+  status: open
+  text: 'Den Umgang mit Portsystemen nennt die DKG als Beispiel; die S3-Leitlinie Supportive Therapie
+    behandelt Ports nur beim Paravasat (ab S. 607). Welche Angabe ist gemeint: Pflege, Spülung oder Komplikation?'
+- id: I5
+  type: scope
+  status: open
+  text: Gehören auch Mittel gegen Beschwerden durch den Tumor hierher, zum Beispiel gegen Schmerz oder
+    Atemnot? Als Dauermedikamente stehen sie schon in currentMedicationPlan. Die S3-Leitlinie Supportive
+    Therapie sieht keine Überschneidung mit der palliativmedizinischen Leitlinie (S. 57).
+related_elements:
+- relation: generalizes
+  target: mihub.lung.treatment.antiemeticProphylaxis.v0.1
+- relation: generalizes
+  target: mihub.lung.treatment.boneProtectiveTherapy.v0.1
+- relation: generalizes
+  target: mihub.lung.treatment.thromboembolismProphylaxis.v0.1

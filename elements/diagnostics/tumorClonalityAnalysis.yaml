@@ -1,0 +1,212 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.tumorClonalityAnalysis.v0.1
+uuid: f777faed-5575-499c-9a60-70f8f81faf4b
+schema_version: '2.1'
+name: tumorClonalityAnalysis
+label_de: Klonalitätsanalyse bei mehreren Lungentumoren
+definition_de: 'Ergebnis des Vergleichs mehrerer Lungentumoren derselben Person: mehrere eigenständige
+  Primärtumoren oder ein Tumor mit Absiedlungen in der Lunge. Verglichen werden Feinbau, Immunhistochemie
+  und molekulare Merkmale. Die Tumoren können gleichzeitig oder nacheinander entdeckt worden sein.'
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Die drei Codes für das Ergebnis sind Näherungen; genauere wurden nicht gefunden (Suche an drei
+    Servern, 2026-12-27). Mehrere Primärtumoren: 444327002, wenn die Karzinome gleichzeitig bestehen,
+    sonst 109359008, das keinen Zeitpunkt nennt, aber mehrere Orte meint. recurrenceOrSecondPrimary verwendet
+    für einen später entdeckten zweiten Primärtumor SNOMED CT 878806005; der Code fehlt hier, weil seine
+    englische Bezeichnung an den Servern derzeit verschieden ist. Absiedlungen eines Tumors in der Lunge:
+    94391008 sagt nicht, woher die Metastase stammt. OPS 1-995.3 meint nur den molekularen Teil des Vergleichs;
+    der vollständige Schlüssel hat eine weitere Stelle für die Zahl der Zielstrukturen. In LOINC wurde
+    kein Code für den Vergleich mehrerer Tumoren gefunden. Teilangaben: verglichene Tumoren, verglichene
+    Merkmale und Gene.'
+  codings:
+  - system: ops
+    code: 1-995.3
+    display: '(Gezielte) Analyse genetischer Veränderungen in soliden bösartigen Neubildungen: Klonalitätsanalyse'
+    role: concept
+  - system: snomed-ct
+    code: '444327002'
+    display: Synchronous primary carcinomas
+    role: value
+  - system: snomed-ct
+    code: '109359008'
+    display: Primary malignant neoplasm of independent multiple sites
+    role: value
+  - system: snomed-ct
+    code: '94391008'
+    display: Metastatic malignant neoplasm to lung
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.method; Observation.derivedFrom
+  notes: MII KDS Pathologie 2026.0.2. derivedFrom verweist auf die Befunde der einzelnen Tumoren, denn
+    das Feld für die Probe (specimen) nimmt nur eine auf. Pflicht sind ein Code, die Kategorie laboratory
+    und der Abschnitt des Berichts. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code.coding:ops; Procedure.performed[x]; Procedure.category.coding:sct
+  notes: MII KDS Basismodule 2027.0.0. Nur für die molekulare Untersuchung selbst (OPS 1-995.3). Mit einem
+    OPS-Code verlangt das Profil auch eine Kategorie aus SNOMED CT.
+instruction_de: 'Je Vergleich einen Eintrag anlegen, auch wenn er erst am Resektat möglich ist. Empfohlen
+  ist der Vergleich, wenn mehrere Lungentumoren bekannt sind und eine kurative lokale Therapie zur Frage
+  steht (Empf. 6.53), auch wenn der zweite Tumor erst nach kurativer Behandlung des ersten entdeckt wurde
+  (S3-Leitlinie S. 402). Zum Eintrag gehören das Ergebnis, die verglichenen Tumoren, die verglichenen
+  Merkmale (Feinbau, Immunhistochemie, molekulare Merkmale) und die verglichenen Gene; die Leitlinie nennt
+  als Beispiele KRAS, PTEN und TP53. Verbindlichkeit: Leitlinie (Empf. 6.53, sollte); eine Pflicht zur
+  Dokumentation nennt sie nicht.'
+constraints_de: Das Element gilt für Biopsien und Resektate und steht nur einmal, in der Phase Diagnostik.
+  Weitere Tumorherde im Resektat stehen in additionalTumorFoci, der Befund zum einzelnen Lungenherd in
+  lungLesionPathologyFinding. Dass nach der Behandlung ein Rezidiv oder ein zweiter Tumor aufgetreten
+  ist, steht in recurrenceOrSecondPrimary, hier nur der Vergleich mit dem ersten Tumor. Frühere Krebserkrankungen
+  stehen in previousMalignancy, die jetzigen Krebsdiagnosen in cancerDiagnosis, Ergebnisse zu Genen, die
+  für die Therapie zählen, in driverAlterationFinding.
+care_process:
+  trigger: Mehrere Lungentumoren sind bekannt, gleichzeitig oder nacheinander entdeckt, und eine kurative
+    lokale Therapie wird erwogen.
+  frequency:
+    patterns:
+    - ad-hoc
+    notes: Nur bei Bedarf; je Vergleich ein Eintrag.
+  responsible_roles:
+  - pathologist
+  - molecular-pathologist
+  role_notes: Die Klonalität bei mehreren Lungentumoren zu bestimmen gehört zu den Aufgaben der Pathologie
+    (S3-Leitlinie, Kap. 6.6.1).
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.6, Empf. 6.53: Bei mehreren Lungentumoren sollte die Klonalität untersucht werden,
+      wenn eine kurative lokale Therapie zur Frage steht (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 170
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.6, Hintergrund: Zu klären ist, ob ein Tumor in die Lunge gestreut hat oder ob es
+      mehrere resezierbare Primärtumoren sind'
+    accessed: '2026-12-26'
+    locator: S. 170
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.6, Hintergrund: Verglichen werden Differenzierung, Immunhistochemie und molekulare
+      Merkmale; besonders geeignet sind häufig und vielfältig veränderte Gene wie KRAS, PTEN und TP53'
+    accessed: '2026-12-26'
+    locator: S. 170 und 171
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Hintergrund: Gleichzeitig entstandene Lungentumoren sollten histologisch und,
+      falls nötig, molekulargenetisch als Metastasen oder Zweitkarzinome eingeordnet werden'
+    accessed: '2026-12-26'
+    locator: S. 393
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Hintergrund: Ein weiterer Lungentumor, gleichzeitig oder nach kurativer Therapie
+      entdeckt, sollte biopsiert und mit dem Primärtumor verglichen werden, um Zweitkarzinom und Metastase
+      zu unterscheiden'
+    accessed: '2026-12-26'
+    locator: S. 402
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.6.1: Betrifft die Metastasierung nur die andere Lunge, sollte die Histologie ein
+      Zweitkarzinom ausschließen, bei Bedarf ergänzt durch molekulargenetische Untersuchungen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 31
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.1: Zählt die Bestimmung der Klonalität bei mehreren Lungentumoren zu den Aufgaben
+      der pathologischen Beurteilung'
+    accessed: '2026-12-26'
+    locator: S. 162
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Klonalität
+  - multiple Lungentumoren
+  - Zweittumor
+  - Lungenmetastase
+  - Molekularpathologie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat tumorClonalityAnalysis), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Wert „nicht entscheidbar“ entfernt, weil die Leitlinie ihn nicht nennt, Kardinalität 0..*
+        statt 0..1, internationale Fundstelle durch deutsche ersetzt (S3-Leitlinie S. 162, 171, 393 und
+        402, Onkopedia), OPS-Code und Pfadschritte ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Die Leitlinie nennt nur zwei mögliche Ergebnisse. Was wird eingetragen, wenn der Vergleich keine
+    Entscheidung erlaubt?
+- id: I2
+  type: clinical
+  status: open
+  text: Wie ein zweiter verdächtiger Lungenherd einzuordnen ist, sollte laut S3-Leitlinie (S. 159) die
+    Tumorkonferenz entscheiden. Steht hier der Befund der Pathologie oder die Entscheidung der Konferenz?
+- id: I3
+  type: modelling
+  status: open
+  text: Die Vorlagen der Leitlinie für den Pathologiebericht (Tab. 46 und 47) nennen die Klonalität nicht.
+    In welchem Bericht steht das Ergebnis?
+- id: I4
+  type: modelling
+  status: open
+  text: Kein Pfadmodell nennt den Vergleich mehrerer Lungentumoren; die Schritte sind fachlich zugeordnet.
+    Soll das Modell einen Schritt dafür bekommen?
+- id: I5
+  type: terminology
+  status: open
+  text: Für beide Ergebnisse gibt es nur ungefähre Codes in SNOMED CT. Reichen sie, oder sollen genauere
+    beantragt werden?
+- id: I6
+  type: privacy
+  status: open
+  text: Das Ergebnis stützt sich auch auf genetische Merkmale des Tumors. Vor der produktiven Nutzung
+    ist ein Zugriffskonzept nötig.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.lungLesionPathologyFinding.v0.1

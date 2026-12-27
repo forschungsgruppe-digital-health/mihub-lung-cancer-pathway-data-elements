@@ -1,0 +1,234 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.supplementaryStagingImaging.v0.1
+uuid: 04e8d67a-8086-4441-950e-ae97967c7cb6
+schema_version: '2.1'
+name: supplementaryStagingImaging
+label_de: Ergänzende Staging-Bildgebung
+definition_de: Weitere bildgebende Untersuchung beim Staging, die CT (Computertomographie) oder PET/CT
+  (Positronen-Emissions-Tomographie mit CT) ergänzt oder ersetzt. Angegeben werden Verfahren und Datum.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: bildgebung
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: 'Die Werte sind Verfahren nach S3-Leitlinie und Onkopedia. 241619004 steht für die MRT der oberen
+    Thoraxregion beim Sulcus-superior-Tumor, 6007000 für die MRT bei der Frage, ob der Tumor in Brustwand
+    oder Mediastinum einwächst (S3-Leitlinie S. 119 und 120). 6007000 und 1356793007 zusammen stehen für
+    die MRT von Thorax und Oberbauch als Ersatz für die CT: zwei Einträge, weil SNOMED CT keinen gemeinsamen
+    Code ohne Becken hat (LOINC kennt 36942-1 „MR Chest and Abdomen W contrast IV“). Für die MRT der Weichteile
+    allein fehlt ein Code; 58713006 ist eine Näherung. OPS 2026 hat keinen eigenen Code für die Ganzkörper-MRT
+    und die einfache Sonografie; für die Knochenszintigraphie gilt 3-705 „Szintigraphie des Muskel-Skelett-Systems“,
+    für die Sonografie mit Kontrastmittel 3-030 „Komplexe differenzialdiagnostische Sonographie mit Kontrastmittel“.'
+  codings:
+  - system: snomed-ct
+    code: '426252008'
+    display: MRI of whole body
+    role: value
+  - system: snomed-ct
+    code: '41747008'
+    display: Radioisotope scan of bone
+    role: value
+  - system: snomed-ct
+    code: '169070004'
+    display: CT of abdomen
+    role: value
+  - system: snomed-ct
+    code: '45036003'
+    display: Ultrasonography of abdomen
+    role: value
+  - system: snomed-ct
+    code: '241619004'
+    display: MRI of thoracic inlet
+    role: value
+  - system: snomed-ct
+    code: '6007000'
+    display: MRI of chest
+    role: value
+  - system: snomed-ct
+    code: '1356793007'
+    display: MRI of upper abdomen
+    role: value
+  - system: snomed-ct
+    code: '241621009'
+    display: MRI of abdomen
+    role: value
+  - system: snomed-ct
+    code: '241622002'
+    display: MRI of liver
+    role: value
+  - system: snomed-ct
+    code: '241623007'
+    display: MRI of adrenals
+    role: value
+  - system: snomed-ct
+    code: '425559005'
+    display: MRI of bone
+    role: value
+  - system: snomed-ct
+    code: '58713006'
+    display: MRI - musculoskeletal structures
+    role: value
+  - system: snomed-ct
+    code: '443630007'
+    display: Ultrasonography of liver with contrast
+    role: value
+  - system: snomed-ct
+    code: '25850001'
+    display: Ultrasonography of thorax
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/core/modul-prozedur/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (coding:sct, Verfahren); Procedure.performed[x] (Datum); Procedure.reasonCode (Anlass)
+  notes: 'MII KDS Basismodule 2027.0.0. Bei OPS-Kodierung verlangt das Profil zusätzlich eine SNOMED-CT-kodierte
+    Procedure.category. Alternative: MII KDS Bildgebung 2027.0.0, Profil mii-pr-bildgebung-bildgebungsprozedur
+    (davon abgeleitet, zusätzlich mit LOINC); es verlangt außerdem einen Verweis auf die Anforderung (basedOn).'
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.code (Verfahren); Procedure.performedDateTime (Datum); Procedure.reasonCode (Anlass)
+  notes: FHIR R4 (4.0.1), ohne Profil. Im oBDS 3.1.0 gibt es kein Feld dafür.
+instruction_de: 'Nur eintragen, wenn eine solche Untersuchung gemacht wurde, je Untersuchung ein Eintrag.
+  Dazu gehören das Datum und der Anlass, zum Beispiel ein auffälliger Befund oder ein Grund gegen die
+  FDG-PET (PET mit dem Zuckerstoff Fluor-18-Fluordesoxyglukose). Geht eine FDG-PET aus medizinischen Gründen
+  nicht, sieht die S3-Leitlinie beim nicht-kleinzelligen Lungenkarzinom eine Ganzkörper-MRT (Magnetresonanztomographie)
+  vor oder eine Knochenszintigraphie zusammen mit CT oder Sonografie des Abdomens (Empf. 6.6). Verbindlichkeit:
+  Leitlinie (Empf. 6.6, Grad A; als Expertenkonsens Empf. 6.12, soll, sowie Empf. 6.10 und 8.154, sollte).
+  Für CT und Szintigraphie verlangt das Strahlenschutzgesetz, Zeitpunkt und Art der Anwendung aufzuzeichnen
+  (§ 85 Abs. 1 StrlSchG).'
+constraints_de: Nicht hierher gehören die CT von Thorax und Abdomen (stagingCtThoraxAbdomen), die FDG-PET/CT
+  (stagingPetCt) und die Schädelbildgebung (stagingBrainImaging). Eine CT des Abdomens steht hier nur,
+  wenn sie einzeln gemacht wurde. Sonografie und CT des Abdomens in der Nachsorge stehen in abdominalUltrasoundFollowUp
+  und ctAbdomenFollowUp. Die Perfusionsszintigraphie der Lunge dient der Berechnung der Lungenfunktion
+  nach der Operation (S3-Leitlinie S. 120), nicht dem Staging. Die Darstellung der Somatostatin-Rezeptoren
+  betrifft gut differenzierte neuroendokrine Tumoren (Empf. 6.11) und gehört nicht dazu. Der Bericht steht
+  in diagnosticReportDocument.
+care_process:
+  trigger: CT oder PET/CT sind nicht möglich oder reichen nicht aus, zum Beispiel bei einem auffälligen
+    klinischen Befund ohne Entsprechung in der Bildgebung (Empf. 6.12) oder einem Sulcus-superior-Tumor
+    (Pancoast-Tumor, Empf. 6.10).
+  frequency:
+    patterns:
+    - per-imaging-event
+    notes: Je Untersuchung ein Eintrag.
+  responsible_roles:
+  - radiologist
+  - nuclear-medicine-physician
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0d1rr00
+    label: Bildgebende Staging-Untersuchungen, Lane Nuklearmedizin
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0nm0rm6
+    label: Bildgebende Staging-Untersuchungen, Lane Radiologie
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.2.1, Empf. 6.6: Geht eine FDG-PET aus medizinischen Gründen nicht, tritt an ihre
+      Stelle eine Ganzkörper-MRT oder eine Knochenszintigraphie mit CT oder Sonografie des Abdomens (starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 122
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.2.1, Empf. 6.10: Bei Sulcus-superior-Tumor und Heilungsabsicht sollte eine MRT
+      die örtliche Ausbreitung beurteilen (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 125
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.2.4, Empf. 6.12 und Hintergrundtext: Auffällige klinische Befunde ohne Entsprechung
+      in der Bildgebung sollen abgeklärt werden; für Leber, Nebennieren, Knochen und Weichteile nennt
+      der Text die MRT (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 127
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Empf. 8.154: Bei Verdacht auf eine einzelne Lebermetastase sollten eine MRT
+      und gegebenenfalls eine Kontrastmittel-Sonografie der Leber folgen (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 389
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.1, Hintergrundtext zur Thoraxsonografie: Ob der Tumor in die Brustwand einwächst,
+      kann zusätzlich zur Staging-CT eine Thoraxsonografie klären, alternativ eine MRT'
+    accessed: '2026-12-26'
+    locator: S. 120
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.2.1, Tab. 2 und 3: Ohne mögliche CT ist die MRT von Thorax und Oberbauch die Alternative,
+      ohne mögliche FDG-PET/CT sind es Ganzkörper-MRT, Knochenszintigraphie oder CT des Abdomens'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 12–13
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 5.2.1, Tab. 2: Stufe 3 nennt CT oder MRT des Abdomens, Sonografie des Oberbauchs und
+      Knochenszintigraphie; Stufe 4 ersetzt eine nicht verfügbare PET/CT durch CT und Szintigraphie'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 11
+  - source: strlschg
+    section: '§ 85 Abs. 1 Satz 2 Nr. 2: Zeitpunkt und Art jeder Anwendung ionisierender Strahlung oder
+      radioaktiver Stoffe am Menschen sind aufzuzeichnen'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Staging
+  - Ganzkörper-MRT
+  - Knochenszintigraphie
+  - Sonografie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat supplementaryStagingImaging), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Verfahren aus Empf. 6.12 und 8.154, S. 120 und Onkopedia ergänzt, Anlass als Teilangabe,
+        gilt auch für das SCLC, Schädel-MRT aus der Definition gestrichen, § 85 StrlSchG ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Dies ist ein Sammelelement, weil weder Register noch Kennzahl die Verfahren einzeln braucht. Im
+    übrigen Katalog hat jede Bildgebung ein eigenes Element. Soll der Zuschnitt so bleiben?
+- id: I2
+  type: clinical
+  status: open
+  text: Wann darf ein anderes Verfahren die PET/CT ersetzen? Empf. 6.6 verlangt medizinische Gründe, Abb.
+    7 (S. 135) nennt CT und Knochenszintigraphie ohne Bedingung als Alternative. Onkopedia verlangt beim
+    NSCLC, dass die PET/CT nicht durchführbar ist, beim SCLC, dass sie nicht verfügbar ist. Braucht der
+    Anlass deshalb eine feste Liste?

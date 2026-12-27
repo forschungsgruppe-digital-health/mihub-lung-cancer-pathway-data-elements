@@ -1,0 +1,221 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.stageIIIAN2Subgroup.v0.1
+uuid: 32e3f6e2-1494-465e-ac53-ccc0cd6484a0
+schema_version: '2.1'
+name: stageIIIAN2Subgroup
+label_de: N2-Untergruppe im Stadium IIIA (IIIA1 bis IIIA4)
+definition_de: 'Einteilung des N2-Befalls beim nicht-kleinzelligen Lungenkarzinom (NSCLC) im Stadium IIIA
+  in vier Untergruppen. N2 heißt: Metastasen in Lymphknoten des Mediastinums auf der Tumorseite oder unter
+  der Carina. Die Untergruppe richtet sich danach, wann der Befall erkannt wird (am Resektat, während
+  oder vor der Operation) und wie ausgedehnt er ist.'
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: befund
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Gesucht am MII TermServ, an tx.fhir.de und an tx.fhir.org in SNOMED CT, LOINC und im NCI Thesaurus
+    (NCIt). Es gibt keinen Code für die Einteilung (nach Robinson) und keinen für IIIA3 oder IIIA4. Nicht
+    geeignet sind SNOMED CT 1352935008 „IIIA1 (UICC)“ und 1352882002 „IIIA2 (UICC)“: Sie bezeichnen Stadiengruppen.
+    NCIt C139980 „Stage IIIA1“ und C139981 „Stage IIIA2“ gelten für Tumoren von Eierstock und Eileiter.
+    Zusatz bei IIIA3 (Onkopedia): U für eine Station, M für mehrere Stationen.'
+  codings:
+  - system: local-no-standard-binding
+    code: IIIA1
+    display: 'IIIA1: N2-Befall erst am Resektat entdeckt, eine Station'
+    role: value
+  - system: local-no-standard-binding
+    code: IIIA2
+    display: 'IIIA2: N2-Befall während der Operation entdeckt, eine Station'
+    role: value
+  - system: local-no-standard-binding
+    code: IIIA3
+    display: 'IIIA3: N2-Befall vor der Operation nachgewiesen, eine oder mehrere Stationen'
+    role: value
+  - system: local-no-standard-binding
+    code: IIIA4
+    display: 'IIIA4: N2-Befall ausgedehnt (großknotig), fixiert oder in mehreren Stationen'
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Diagnose
+  path: 'Menge_Weitere_Klassifikation/Weitere_Klassifikation: Datum, Name, Stadium'
+  notes: 'oBDS 3.1.0; Felder 9.1 bis 9.3 der Feldbeschreibung von 2021. Name der Einteilung und Untergruppe
+    sind Freitext. OP, Pathologie und Verlauf haben dieselben Felder. Nicht in UICC_Stadium (8.17) eintragen:
+    IIIA1 und IIIA2 bezeichnen dort eine Stadiengruppe, IIIA3 und IIIA4 fehlen.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-weitere-klassifikationen
+  resource: Observation
+  path: Observation.code.text, Observation.valueCodeableConcept, Observation.effectiveDateTime
+  notes: MII KDS Onkologie 2026.0.3. Der Name der Einteilung steht als Text in code.text (Pflicht), denn
+    die Werteliste mii-vs-onko-weitere-klassifikationen enthält sie nicht.
+instruction_de: 'Je Primärtumor ein Eintrag, sobald die Untergruppe feststeht: IIIA3 und IIIA4 vor der
+  Behandlung, IIIA1 und IIIA2 erst während oder nach der Operation. Bei IIIA3 ergänzen, ob eine Station
+  (U) oder mehrere Stationen (M) befallen sind. Verbindlichkeit: Qualitätsindikatoren 6, 7 und 12 der
+  S3-Leitlinie. In den Empfehlungen der Leitlinie, in ihrem Statement 8.27 und in der Kennzahl 22 der
+  Deutschen Krebsgesellschaft kommen die Untergruppen nicht vor.'
+constraints_de: N2a und N2b stehen in clinicalTnmClassification und pathologicalTnmClassification. Sie
+  zählen nur die befallenen Stationen und ersetzen die Untergruppe nicht, weil Zeitpunkt und Ausdehnung
+  fehlen. Die Stadiengruppe steht in tnmStage, der Befund je Lymphknotenstation in regionalLymphNodePathologyFinding.
+  Ob der Befall großknotig ist oder in die Umgebung einwächst, beschreibt regionalLymphNodeInvolvementPattern.
+care_process:
+  trigger: Beim NSCLC wurde ein N2-Befall nachgewiesen.
+  frequency:
+    patterns:
+    - per-event
+    notes: Vor der Behandlung oder, bei IIIA1 und IIIA2, mit der Operation.
+  responsible_roles:
+  - tumor-board
+  - pathologist
+  role_notes: IIIA1 ergibt sich erst aus der Untersuchung des Resektats in der Pathologie.
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1.2, Tab. 23: Vier Untergruppen nach Zeitpunkt des Nachweises, Zahl der Stationen
+      und Ausdehnung'
+    accessed: '2026-12-26'
+    locator: S. 155
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, QI 6: Zum Nenner gehören Stadium II und IIIA1/A2 nach vollständiger Resektion
+      (geprüft 2022)'
+    accessed: '2026-12-26'
+    locator: S. 506
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, QI 7: Zum Nenner gehören die Stadien IIIA4, IIIB und IIIC (modifiziert
+      2022)'
+    accessed: '2026-12-26'
+    locator: S. 506–507
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, QI 12: Zum Nenner gehört Stadium IIIA3 (neu 2022)'
+    accessed: '2026-12-26'
+    locator: S. 508
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Statement 8.27: Grundlage der Untergruppen im Stadium III soll die aktuelle
+      TNM-Klassifikation (9. Auflage) sein; der Verweis auf Robinson aus Version 4.0 ist entfallen (starker
+      Konsens, modifiziert 2026)'
+    recommendation_grade: Statement
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 233, 521
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.3, Tab. 48 (Änderungen in Version 5): Wo Version 4.0 IIIA1 bis IIIA4 nannte, stehen
+      in den Empfehlungen 8.42 bis 8.74 jetzt Stadien oder N2a und N2b'
+    accessed: '2026-12-26'
+    locator: S. 524–530
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.3.1.3, Tab. 8, und Kap. 6.1.4.2: Einteilung für Stadium IIIA und IIIB; bei IIIA3
+      eine oder mehrere Stationen unterscheiden; IIIA1 und IIIA2 zeigen sich erst bei der Operation oder
+      am Resektat'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 18, 27
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 22: Der Nenner nennt Stadium III mit klarer Inoperabilität, aber keine Untergruppe'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 22
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - N2
+  - Stadium IIIA
+  - Robinson-Klassifikation
+  - mediastinale Lymphknoten
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat stageIIIAN2Subgroup), 2026-12-26 an
+      den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kardinalität auf 0..* gesetzt (je Primärtumor), Zahl der Stationen und Zusatz U oder M ergänzt,
+        Statement 8.27, die geänderten Empfehlungen der Version 5 und der heutige Stand der DKG-Kennzahl
+        22 aufgenommen, Beziehungen angepasst
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: scope
+  status: open
+  text: Soll das Element bestehen bleiben? In Version 5 der S3-Leitlinie verweist Statement 8.27 nicht
+    mehr auf die Einteilung nach Robinson (S. 521), und die Empfehlungen zur Behandlung nennen statt IIIA1
+    bis IIIA4 Stadien oder N2a und N2b (S. 524–530). Nur Tab. 23 und die Qualitätsindikatoren 6, 7 und
+    12 (Stand 2022) verwenden die Untergruppen dort noch. Die DKG-Kennzahl 22 nennt keine. Onkopedia richtet
+    die Behandlung weiter nach ihnen aus (S. 27–30), merkt aber an, dass die Einteilung älter ist als
+    die breite Nutzung der Positronen-Emissions-Tomographie (PET) (S. 26).
+- id: I2
+  type: clinical
+  status: open
+  text: 'IIIA3 und IIIA4 überschneiden sich: Mehrere befallene Stationen stehen in Tab. 23 (S. 155) bei
+    beiden. Wo liegt die Grenze? Auch die Größe für großknotigen Befall ist uneinheitlich (S. 155: über
+    2 bis 3 cm; S. 237 und 240: über 2,5 cm).'
+- id: I3
+  type: clinical
+  status: open
+  text: 'IIIA1: Die S3-Leitlinie (S. 155) nennt eine Station, Onkopedia (S. 18) eine oder mehrere. Was
+    gilt?'
+- id: I4
+  type: scope
+  status: open
+  text: Für welche Stadien gilt die Einteilung? Tab. 23 nennt Stadium IIIA, Onkopedia (S. 18) IIIA und
+    IIIB. Nach Tab. 26 (S. 161) liegt T1 N2a im Stadium IIB. Soll die Untergruppe auch dort eingetragen
+    werden?
+- id: I5
+  type: modelling
+  status: open
+  text: IIIA1 und IIIA2 stehen erst mit der Operation fest. Ist die Phase Diagnostik dafür richtig?
+- id: I6
+  type: mapping
+  status: open
+  text: Das Registerfeld UICC-Stadium (8.17) und die MII-Liste der Stadien enthalten ebenfalls IIIA1 und
+    IIIA2. Beim Lungenkarzinom gibt es diese Stadien nicht (Tab. 26, S. 161). Wie wird eine Verwechslung
+    verhindert?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.clinicalTnmClassification.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.pathologicalTnmClassification.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.regionalLymphNodePathologyFinding.v0.1
+- relation: dependsOn
+  target: mihub.lung.diagnostics.regionalLymphNodeInvolvementPattern.v0.1
+- relation: dependsOn
+  target: mihub.lung.primarycare.tnmStage.v0.1

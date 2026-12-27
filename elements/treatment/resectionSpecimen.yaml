@@ -1,0 +1,188 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.resectionSpecimen.v0.1
+uuid: 50316822-beff-4401-9f2a-6d330057b5da
+schema_version: '2.1'
+name: resectionSpecimen
+label_de: Art und Größe des Resektats
+definition_de: Art des Operationspräparats (Resektat), das die Pathologie untersucht, zum Beispiel Lobektomie-
+  oder Segmentpräparat, mit der Größe in drei Dimensionen.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Pneumonektomie-, Lobektomie- und Segmentpräparat sind die Beispiele aus Empf. 6.46; eine vollständige
+    Liste gibt die Leitlinie nicht vor. Das Keilpräparat (122604009) ist ergänzt, weil die Leitlinie auch
+    Keilresektionen vorsieht (Empf. 8.8). Für Präparate nach Bilobektomie oder Manschettenresektion wurde
+    in SNOMED CT kein eigener Code gefunden; für sie und andere Resektate steht der Oberbegriff 309175003
+    (Resected lung specimen) mit der genauen Art als Text. SNOMED CT ordnet das Segmentpräparat dem Lobektomiepräparat
+    unter; wer mit Unterbegriffen auswertet, zählt es dort mit. Teilangabe Größe, drei Maße in mm: 371476002
+    (Specimen size, dimension 1), 371477006 (Specimen size, dimension 2) und 371478001 (Specimen size,
+    dimension 3).'
+  codings:
+  - system: snomed-ct
+    code: '371439000'
+    display: Specimen type
+    role: concept
+  - system: snomed-ct
+    code: '122607002'
+    display: Specimen from lung obtained by pneumonectomy
+    role: value
+  - system: snomed-ct
+    code: '122606006'
+    display: Specimen from lung obtained by lobectomy
+    role: value
+  - system: snomed-ct
+    code: '122605005'
+    display: Specimen from lung obtained by segmentectomy
+    role: value
+  - system: snomed-ct
+    code: '122604009'
+    display: Specimen from lung obtained by wedge resection
+    role: value
+  - system: snomed-ct
+    code: '309175003'
+    display: Resected lung specimen
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-specimen
+  resource: Specimen
+  path: Specimen.type.coding:sct
+  notes: 'MII KDS Pathologie 2026.0.2. Für die Art der Probe gibt das Profil eine erweiterbare Liste vor:
+    alle Unterbegriffe von SNOMED CT 123038009 (Specimen), geführt in den MII-Basismodulen 2027.0.0. Alle
+    fünf Werte gehören dazu. Pflicht sind auch eine Nummer der Probe sowie Zeitpunkt und Verfahren der
+    Entnahme. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld für Art und Größe des Präparats.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.component.valueQuantity; Observation.specimen
+  notes: MII KDS Pathologie 2026.0.2. Für die drei Maße, verknüpft mit der Probe. Pflicht sind ein Code
+    (bevorzugt LOINC), die Kategorie laboratory und der Abschnitt des Berichts, hier die Makroskopie (LOINC
+    22634-0 „Pathology report gross observation Narrative“).
+instruction_de: 'Für jedes Resektat einen Eintrag anlegen. Die Pathologie trägt die Art des Präparats
+  und seine Größe (drei Maße in mm) bei der makroskopischen Untersuchung ein. Passt keine Art genau, zum
+  Beispiel nach einer Bilobektomie oder Manschettenresektion, den allgemeinen Wert wählen und die Art
+  als Text dazuschreiben. Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen
+  Pathologie 8.11, nur zertifizierte Zentren: Angaben, die die Leitlinie fordert); Leitlinie (Empf. 6.46,
+  soll).'
+constraints_de: Das Operationsverfahren steht in lungResectionProcedure, die Größe des Tumors in pathologicalTumorSize.
+  Material aus Biopsie oder Zytologie steht in pathologySpecimen. Mitentfernte Lymphknoten zählt examinedLymphNodeCount.
+care_process:
+  trigger: Die Pathologie untersucht das Resektat makroskopisch.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Resektat ein Eintrag.
+  responsible_roles:
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.2, Empf. 6.46: Art und Größe des Präparats sollen erfasst werden; Beispiele sind
+      Pneumonektomie, Lobektomie und Segmentresektion (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 162
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.2, Tab. 47 (Stand 03/2025), Makroskopie: Die Vorlage fragt nach der Art des Präparats
+      und nach drei Maßen in mm'
+    accessed: '2026-12-26'
+    locator: S. 515
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.11: Die Berichte müssen für Makroskopie und Mikroskopie die Angaben enthalten, die
+      die Leitlinie fordert; fehlende Angaben sind zu begründen'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.1, Empf. 8.8 (Grad A/0): Ist im Stadium I keine Lobektomie möglich, kann bei Tumoren
+      bis 2 cm im äußeren Lungendrittel und gesichertem N0 auch eine Keilresektion angeboten werden (starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 209
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.1 und 8.5.2, Empf. 8.9 und 8.35: Bei zentralen Tumoren sollte eine Manschettenresektion,
+      wenn sie technisch möglich ist, die Pneumonektomie ersetzen (8.9: starker Konsens, geprüft 2026;
+      8.35: Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 209, 246
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Hintergrund zum Resektionsstatus: Bleibt Tumor zurück, kann in Einzelfällen
+      eine zweite Operation sinnvoll sein, zum Beispiel eine Bilobektomie oder Pneumonektomie'
+    accessed: '2026-12-26'
+    locator: S. 255
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Resektat
+  - Präparat
+  - Makroskopie
+  - Pathologie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat resectionSpecimen), 2026-12-26 an
+      den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Lymphknotendissektat ist kein Wert mehr, weil die Fundstellen es nicht nennen; Keilpräparat
+        und Oberbegriff für andere Resektate bleiben; Fundstellen zu Keilresektion, Manschettenresektion
+        und Bilobektomie (S3-Leitlinie S. 209, 246 und 255) und DKG-Erhebungsbogen Pathologie 8.11 ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 6 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: terminology
+  status: open
+  text: Für Präparate nach Bilobektomie oder Manschettenresektion hat SNOMED CT keinen eigenen Code. Reicht
+    der Oberbegriff mit Text, oder sollen Codes beantragt werden?
+- id: I2
+  type: modelling
+  status: open
+  text: Die Art des Präparats wiederholt meist das Verfahren aus lungResectionProcedure. Soll die Pathologie
+    sie getrennt eintragen, oder reicht hier die Größe?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1
+- relation: hasPart
+  target: mihub.lung.diagnostics.tumorCellContent.v0.1

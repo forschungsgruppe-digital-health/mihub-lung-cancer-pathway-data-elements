@@ -1,0 +1,239 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.regionalLymphNodePathologyFinding.v0.1
+uuid: 3f438d3b-b5a0-489e-80f9-6ecd71ce543e
+schema_version: '2.1'
+name: regionalLymphNodePathologyFinding
+label_de: Pathologischer Befund je regionärer Lymphknotenstation vor der Behandlung
+definition_de: Ergebnis der zytologischen oder histologischen Untersuchung eines regionären Lymphknotens
+  vor der Behandlung. Es sagt, ob Tumorzellen nachgewiesen sind. Je Lymphknotenstation und Entnahme gibt
+  es einen Eintrag.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Werte: Tumorzellen nachgewiesen = 399374009, keine Tumorzellen nachgewiesen = 3391005, Befund
+    unklar = 373117000 (Empf. 8.32). 399647000 „No regional lymph node metastasis“ wird nicht verwendet,
+    weil der Code alle regionären Lymphknoten meint, nicht eine Station. SNOMED CT ordnet 3391005 und
+    373117000 den histologischen Befunden zu; für die Zytologie sind sie Näherungen (309309002 „Not detected
+    by cytology“ gehört zur Zytologie, nennt aber nicht, was nicht nachgewiesen wurde). Teilangaben: Art
+    der Untersuchung, histologisch (252416005 „Histopathology test“) oder zytologisch (1348332002 „Cytopathology
+    procedure“); Station mit Nummer und Seite nach der Karte der IASLC (International Association for
+    the Study of Lung Cancer; S3-Leitlinie Tab. 24, S. 155 bis 157). Die SNOMED-Codes der Stationen stehen
+    in regionalLymphNodeImagingFinding, zum Beispiel 127935009 „Right lower paratracheal lymph node“ für
+    4 rechts. Wo ihre englischen Synonyme eine Karte nennen, ist es die der American Thoracic Society
+    oder des American Joint Committee on Cancer, nicht die der IASLC. Für die Zytologie aus Feinnadelproben
+    gibt es zusätzlich LOINC 31187-8 (Microscopic observation [Identifier] in Lymph node fine needle aspirate
+    by Cyto stain).'
+  codings:
+  - system: snomed-ct
+    code: '399656008'
+    display: Presence of metastatic neoplasm in regional lymph node
+    role: concept
+  - system: snomed-ct
+    code: '399374009'
+    display: Regional lymph node metastasis present
+    role: value
+  - system: snomed-ct
+    code: '3391005'
+    display: Negative for tumor cells
+    role: value
+  - system: snomed-ct
+    code: '373117000'
+    display: Pathology examination findings indeterminate
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.method; Observation.bodySite; Observation.specimen;
+    Observation.partOf
+  notes: MII KDS Pathologie 2026.0.2. Das Profil verlangt einen Code für die Beobachtung (bevorzugt LOINC),
+    die Kategorie laboratory und den Abschnitt des Befundberichts. Art der Untersuchung in method, Station
+    in bodySite (SNOMED CT), Probe in specimen, Bezug zur Entnahme in partOf. Der onkologische Basisdatensatz
+    (oBDS 3.1.0) hat kein Feld für das Ergebnis je Station, nur die Zahl der untersuchten und der befallenen
+    Lymphknoten (Felder 6.7 und 6.8).
+instruction_de: 'Je Station und Entnahme einen Eintrag anlegen, sobald der Befund der Pathologie vorliegt,
+  auch wenn er negativ ist. Den Eintrag mit der Entnahme verknüpfen (tissueSamplingProcedure) und die
+  Art der Untersuchung angeben. Nummer und Seite der Station nach der Karte der IASLC (International Association
+  for the Study of Lung Cancer) eintragen; die Stationen 5, 6 und 7 haben dort keine Seite (S3-Leitlinie
+  Tab. 24). Beim nicht-kleinzelligen Lungenkarzinom (NSCLC) im Stadium II/III sollen für die Frage, ob
+  der Tumor entfernt werden kann, Befunde aus den Stationen 2 und 4 beidseits, 7 sowie 10 und 11 auf der
+  Tumorseite vorliegen, höchstens vier Wochen alt; ein chirurgisches Staging des Mediastinums kann an
+  ihre Stelle treten oder sie ergänzen (Empf. 8.29). Ist ein mediastinaler Lymphknoten in der Bildgebung
+  verdächtig und die Nadelprobe negativ, soll ein chirurgisches Verfahren folgen (Empf. 6.19). Verbindlichkeit:
+  Leitlinie (Empf. 6.17, 8.29 und 8.32, beim kleinzelligen Karzinom Empf. 9.5, jeweils zur Untersuchung);
+  eine eigene Pflicht zur Dokumentation je Station nennt sie nicht.'
+constraints_de: Das Verfahren der Entnahme steht in tissueSamplingProcedure, der ganze Bericht in structuredPathologyReport.
+  Auffällige Lymphknoten in der Computertomographie oder der Positronen-Emissions-Tomographie stehen in
+  regionalLymphNodeImagingFinding, die zusammenfassende Beschreibung beim nicht-kleinzelligen Lungenkarzinom
+  im Stadium II oder III in regionalLymphNodeInvolvementPattern. Lymphknoten aus einer Resektion zählen
+  examinedLymphNodeCount und involvedLymphNodeCount. Der Befund gehört zur klinischen Einteilung, solange
+  der Primärtumor nicht pathologisch untersucht ist (S3-Leitlinie S. 150); die N-Kategorie steht in clinicalTnmClassification.
+  Ein befallener Lymphknoten außerhalb der Region gilt als Fernmetastase (S. 151) und gehört in metastasisPathologyFinding.
+care_process:
+  trigger: Der Befund der Pathologie zu einer Probe aus einem regionären Lymphknoten liegt vor.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Lymphknotenstation und Entnahme ein Eintrag.
+  responsible_roles:
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.29: Zur Resektabilität im Stadium II/III soll Zytologie der Stationen
+      2/4 beidseits, 7, tumorseitig 10/11 oder chirurgisches Staging vorliegen, höchstens vier Wochen
+      alt (starker Konsens, neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 234
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1, Empf. 8.32: Beim NSCLC im klinischen Stadium III soll vor kurativer Therapie
+      die Ausbreitung im Mediastinum systematisch geklärt und feingeweblich gesichert werden, bei unklarem
+      Befund auch chirurgisch (starker Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 235
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.1, Empf. 6.19: Sind mediastinale Lymphknoten in der Bildgebung verdächtig und
+      ist die Nadelprobe negativ, soll ein chirurgisches Verfahren folgen, zum Beispiel eine Mediastinoskopie
+      (Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 129
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.1, Empf. 6.17: Sind mediastinale Lymphknoten in der CT vergrößert oder in der
+      PET verdächtig, soll bei Heilungsabsicht die Pathologie sie untersuchen (starker Konsens, geprüft
+      2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 129
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.4.1, Empf. 9.5: Vor einer Operation des kleinzelligen Lungenkarzinoms im Stadium
+      I/II soll mediastinaler Lymphknotenbefall ausgeschlossen werden, gegebenenfalls mit endobronchialem
+      Ultraschall und Mediastinoskopie (starker Konsens, geprüft 2026, gedruckter Grad A/0)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 414
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.3.1.3: Bei Heilungsabsicht soll das Staging der Lymphknoten (N1 bis N3) histologisch
+      oder zytologisch gesichert werden; bei eindeutig ausgedehntem Befall im Mediastinum kann die Tumorkonferenz
+      darauf verzichten'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 18
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.3, Statement 6.49: Regionäre Lymphknoten lassen sich vor der Operation auch an
+      Feinnadelproben beurteilen (Konsens, geprüft 2026); laut Hintergrund sollten die Stationen nach
+      der Karte der IASLC benannt werden'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 164
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1.2, Tab. 22: N2a heißt Befall einer Station, N2b Befall mehrerer; regionär sind
+      die Lymphknoten im Brustkorb, die Skalenuslymphknoten und die supraklavikulären'
+    accessed: '2026-12-26'
+    locator: S. 154
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Lymphknoten
+  - Lymphknotenstation
+  - Mediastinum
+  - Staging
+  - EBUS-TBNA
+  - Mediastinoskopie
+  - Zytologie
+  - Histologie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat mediastinalNodalStagingProcedure),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name mediastinalNodalStagingProcedure
+    - date: '2026-12-26'
+      change: Umbenannt; Stationen 10 und 11 (Empf. 8.29) und der Wert „Befund unklar“ (Empf. 8.32) ergänzt,
+        der Wert „nicht repräsentativ“ ohne Fundstelle gestrichen, Werte „positiv“ und „negativ“ durch
+        genauere Codes ersetzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Für eine nicht verwertbare Probe und für eine geforderte Station, die nicht untersucht wurde,
+    nennen die Quellen keinen Wert. Wie sollen beide eingetragen werden? Für die Probe käme SNOMED CT
+    112631006 „Specimen unsatisfactory for diagnosis“ in Frage.
+- id: I2
+  type: scope
+  status: open
+  text: Bei eindeutig ausgedehntem Befall im Mediastinum kann die Tumorkonferenz auf eine Biopsie verzichten
+    (Onkopedia NSCLC, Druckfassung S. 18). Steht dieser Verzicht hier oder in tumorBoardDecision? reasonForNoPathologicalConfirmation
+    gilt nur für den Lungentumor.
+- id: I3
+  type: terminology
+  status: open
+  text: Die Synonyme der SNOMED-Codes nennen andere Karten der Lymphknoten als die der IASLC, die die
+    Leitlinie nutzt. Passen die Codes trotzdem? Die gleiche Frage steht in regionalLymphNodeImagingFinding.
+- id: I4
+  type: source
+  status: open
+  text: Onkopedia SCLC sieht für die Mediastinoskopie auf S. 11 der Druckfassung keinen Stellenwert mehr,
+    nennt sie auf S. 33 vor einer Operation aber weiter, ebenso Empf. 9.5 der S3-Leitlinie. Genügt beim
+    kleinzelligen Karzinom eine negative Nadelprobe?
+- id: I5
+  type: mapping
+  status: open
+  text: Die Felder oBDS 6.7 und 6.8 zählen untersuchte und befallene Lymphknoten, ohne sich auf Resektate
+    zu beschränken. Gehören Lymphknoten aus Nadelproben dazu?
+- id: I6
+  type: scope
+  status: open
+  text: Ein Lymphknotenbefund nach einer Vorbehandlung, zum Beispiel aus einer erneuten Mediastinoskopie
+    (S3-Leitlinie S. 243), hat kein Element. Soll dieses Element auch dafür gelten?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.tissueSamplingProcedure.v0.1
+- relation: isPartOf
+  target: mihub.lung.diagnostics.structuredPathologyReport.v0.1

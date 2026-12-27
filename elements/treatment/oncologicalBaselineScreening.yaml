@@ -1,0 +1,173 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.oncologicalBaselineScreening.v0.1
+uuid: dc262f47-6471-40ef-9e10-ff7a2013cf10
+schema_version: '2.1'
+name: oncologicalBaselineScreening
+label_de: Onkologisches Basisscreening
+definition_de: 'Tag, an dem das onkologische Basisscreening gemacht wurde. Es fragt Beschwerden, Belastungen
+  und den Bedarf an Beratung und Behandlung in mindestens vier Bereichen ab: psychosoziale Belastung,
+  körperliche Symptome, Risiko für Mangelernährung und sozialrechtliche Fragen. Dazu gehören je Bereich
+  das Ergebnis (auffällig oder unauffällig) und was danach veranlasst wurde.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist ein Zeitpunkt; der Code bezeichnet das Element. Er ist allgemeiner: Er meint jede
+    Erfassung des Bedarfs an gesundheitlicher und sozialer Versorgung und nennt Krebs nicht. Einen eigenen
+    Begriff für das onkologische Basisscreening gibt es in SNOMED CT und LOINC nicht (Suche 2026-12-27).'
+  codings:
+  - system: snomed-ct
+    code: '710824005'
+    display: Assessment of health and social care needs
+    role: concept
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-pro/StructureDefinition/mii-pr-pro-questionnaire-response
+  resource: QuestionnaireResponse
+  path: QuestionnaireResponse.authored; QuestionnaireResponse.questionnaire; QuestionnaireResponse.item
+  notes: MII KDS PRO 2026.7.0, für den ausgefüllten Fragebogen. authored ist Pflicht und trägt den Tag.
+    Das Paket enthält einen Fragebogen zum onkologischen Basisscreening, aber nur als Entwurf (mii-qst-pro-pro-ctcae-onkologisches-basisscreening).
+    Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld für das Basisscreening.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.effectiveDateTime; Observation.code; Observation.component; Observation.hasMember
+  notes: FHIR R4 (4.0.1), ohne Profil, als Klammer um das ganze Screening. component nennt je Bereich
+    auffällig oder unauffällig, hasMember verweist auf die Ergebnisse zu Belastung und Mangelernährung.
+instruction_de: 'Das Screening beim ersten Kontakt machen und danach so oft wiederholen, wie es für die
+  Patient:in nötig ist. Für jedes Screening den Tag eintragen. Dazu gehören je Bereich: auffällig oder
+  unauffällig; was danach veranlasst wurde. In der Regel antwortet die Patient:in selbst. Verbindlichkeit:
+  Zertifizierung (Erhebungsbogen der Deutschen Krebsgesellschaft, DKG, 1.2.13: Das Screening in den vier
+  Bereichen ist verlangt). Kennzahl 5 misst nur den psychosozialen Teil und steht stellvertretend für
+  alle vier. Die auffälligen Ergebnisse je Bereich und die weitere Versorgung zu erfassen, empfiehlt die
+  DKG nur.'
+constraints_de: 'Zwei Bereiche haben eigene Elemente mit dem Ergebnis: psychosocialDistressScreening und
+  malnutritionScreening. Für körperliche Symptome und sozialrechtliche Fragen steht hier nur, ob der Bereich
+  auffällig war. Symptome beim ersten Verdacht stehen in presentingSymptom, Nebenwirkungen der Therapie
+  in adverseEventCtcaeTreatment. Die Beratung durch den Sozialdienst steht in socialServiceCounselling,
+  die Ernährungsberatung in nutritionalCounselling. Für nicht heilbar Erkrankte gibt es zusätzlich palliativeNeedsAssessment.'
+care_process:
+  trigger: Erster Kontakt der Patient:in mit dem Zentrum; später nach Bedarf.
+  frequency:
+    patterns:
+    - per-encounter-if-indicated
+    notes: Beim ersten Kontakt, danach angepasst an die Patient:in (DKG 1.2.13). Einen festen Abstand
+      nennt der Erhebungsbogen nicht.
+  responsible_roles:
+  - primary-treating
+  - nurse
+  - patient
+  role_notes: Zuständig ist die Einheit, die die Patient:in hauptsächlich versorgt, zum Beispiel Ambulanz,
+    Station, Tagesklinik oder Praxis. Sie benennt eine verantwortliche Person, zum Beispiel aus der onkologischen
+    Fachpflege (DKG 1.2.13).
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_04dz2ib
+    label: Supportive und psychosoziale Versorgung einbinden
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.2.13: Das Basisscreening erfasst Symptome, Belastungen und Bedarf, mindestens zu
+      psychosozialer Belastung, körperlichen Symptomen, Mangelernährungsrisiko und sozialrechtlichen Fragen'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.2.13: Gescreent wird beim ersten Kontakt und danach angepasst an die Patient:in;
+      in der Regel gibt sie selbst Auskunft'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.2.13: Den Anteil auffälliger Patient:innen je Bereich und ihre weitere Versorgung
+      zu erfassen, wird empfohlen'
+    accessed: '2026-12-26'
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.2.13: Die Kennzahl zum Distress-Screening steht stellvertretend für die Screeningquoten
+      aller vier Bereiche'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 5: Anteil psychoonkologisch Gescreenter an den Primärfällen und den Patient:innen
+      mit neu aufgetretenem Rezidiv oder Fernmetastasen; mindestens 65 %'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 5
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Basisscreening
+  - Screening
+  - Symptome
+  - Belastung
+  - Beratungsbedarf
+  - Zertifizierung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat oncologicalBaselineScreening), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Der Wert ist jetzt der Tag des Screenings statt eines Gesamtergebnisses, das keine Quelle
+        kennt; Fundstellen auf den Erhebungsbogen K1 umgestellt, Belastung und Mangelernährung als Teile
+        verknüpft
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 5 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Die DKG nennt für das Basisscreening weder einen Fragebogen noch Grenzwerte (1.2.13). Sie verweist
+    auf eine eigene Handreichung, die hier noch nicht ausgewertet ist. Welcher Fragebogen und welche Grenzwerte
+    sollen gelten?
+- id: I2
+  type: modelling
+  status: open
+  text: Für körperliche Symptome und sozialrechtliche Fragen gibt es kein Element mit dem Ergebnis des
+    Screenings. Reicht hier die Angabe, ob der Bereich auffällig war, oder braucht es eigene Elemente?
+- id: I3
+  type: mapping
+  status: open
+  text: Der Fragebogen zum onkologischen Basisscreening im Paket MII KDS PRO 2026.7.0 ist ein Entwurf.
+    Er fragt Beschwerden (auch Appetitmangel), Stimmung und Angst ab, aber weder das Risiko für Mangelernährung
+    noch sozialrechtliche Fragen. Soll er ergänzt oder ein anderer gewählt werden?
+- id: I4
+  type: scope
+  status: open
+  text: Das Pfadmodell zeigt die supportive und psychosoziale Versorgung erst nach der Therapieentscheidung.
+    Für das Screening beim ersten Kontakt gibt es dort keinen Schritt. Soll das Modell ergänzt werden?
+- id: I5
+  type: privacy
+  status: open
+  text: Die auffälligen Bereiche lassen seelische und soziale Probleme erkennen. Vor der produktiven Nutzung
+    ist ein Zugriffskonzept nötig.
+related_elements:
+- relation: hasPart
+  target: mihub.lung.treatment.psychosocialDistressScreening.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.malnutritionScreening.v0.1

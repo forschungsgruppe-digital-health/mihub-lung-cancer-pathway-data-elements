@@ -1,0 +1,186 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.nonNeoplasticLungFinding.v0.1
+uuid: ebcfd9e8-76fc-4b68-afcd-8d9268d350cb
+schema_version: '2.1'
+name: nonNeoplasticLungFinding
+label_de: Befund am tumorfreien Lungengewebe des Resektats
+definition_de: Veränderung am tumorfreien Lungengewebe des Resektats, die die Pathologie makroskopisch
+  oder histologisch findet, zum Beispiel Lungenfibrose oder Retentionspneumonie. Unterschieden wird, ob
+  der Tumor sie verursacht hat oder nicht.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Lungenfibrose (51615001) und obstruktive Pneumonie (371072008) sind Beispiele aus der Leitlinie.
+    Andere Befunde sind zulässig. Für die Retentionspneumonie wurde kein eigener Code gefunden. 395555008
+    steht für „untersucht, keine Veränderung gefunden“; keine Quelle nennt diesen Wert. Er ist ergänzt,
+    weil ein fehlender Eintrag sonst mehrdeutig bleibt und die Deutsche Krebsgesellschaft (DKG, Erhebungsbogen
+    Pathologie, Kap. 8.11) für fehlende Angaben eine Begründung verlangt. Die Codes für das Element sind
+    Näherungen: 371498006 und 395555008 meinen zusätzliche Befunde am Tumorpräparat, LOINC 81317-0 (Additional
+    pathological findings [Identifier] in Specimen) zusätzliche Befunde an jeder Probe, nicht nur am tumorfreien
+    Gewebe. Teilangabe Bezug zum Tumor: tumorbedingt oder unabhängig vom Tumor; ein passender Code wurde
+    nicht gefunden.'
+  codings:
+  - system: snomed-ct
+    code: '371498006'
+    display: Additional pathologic finding in tumor specimen
+    role: concept
+  - system: loinc
+    code: 81317-0
+    display: Additional pathological findings [Identifier] in Specimen
+    role: concept
+  - system: snomed-ct
+    code: '51615001'
+    display: Fibrosis of lung
+    role: value
+  - system: snomed-ct
+    code: '371072008'
+    display: Postobstructive pneumonia
+    role: value
+  - system: snomed-ct
+    code: '395555008'
+    display: No additional pathologic finding in tumor specimen
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.component; Observation.specimen
+  notes: MII KDS Pathologie 2026.0.2. Je Befund eine Beobachtung; der Bezug zum Tumor steht in component.
+    Pflicht sind ein Code (bevorzugt LOINC), die Kategorie laboratory und der Abschnitt des Berichts.
+    Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein Feld dafür.
+instruction_de: 'Für jedes Resektat das tumorfreie Lungengewebe untersuchen und jeden Befund einzeln eintragen;
+  auch ein unauffälliges Ergebnis eintragen. Angeben, ob der Tumor die Veränderung verursacht hat oder
+  ob sie unabhängig von ihm besteht. Die untersuchten Stellen sollen nicht nur am Rand des Tumors liegen.
+  Wird tumorfreies Gewebe aufbewahrt, zum Beispiel für eine Staubanalyse, das hier vermerken. Verbindlichkeit:
+  Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen Pathologie, nur zertifizierte Zentren):
+  Angaben, die die Leitlinie fordert (8.11), und Aufbewahren von tumorfreiem Gewebe bei entsprechenden
+  klinischen Angaben (8.17); Leitlinie (Empf. 6.46 und 6.47, soll).'
+constraints_de: Nur Befunde am Resektat. Befunde der Bildgebung gehören nicht hierher; bekannte Vorerkrankungen
+  stehen in comorbidity, eine Pneumonie nach der Operation in postoperativeComplication. Der Verdacht
+  auf eine Berufskrankheit wird in occupationalDiseaseSuspicionReport festgehalten.
+care_process:
+  trigger: Die Pathologie untersucht das Resektat.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Resektat und Befund ein Eintrag; ohne Veränderung ein Eintrag mit diesem Ergebnis.
+  responsible_roles:
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.2, Empf. 6.47: Das tumorfreie Lungengewebe soll histologisch untersucht werden,
+      getrennt nach Veränderungen durch den Tumor und unabhängig von ihm (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 163
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.2, Empf. 6.46: Auch Veränderungen am tumorfreien Lungengewebe sollen bei der makroskopischen
+      Beschreibung erfasst werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 162
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.2, Hintergrund zu Empf. 6.46 und 6.47: Beispiele sind Retentionspneumonie und Lungenfibrose;
+      das aufbewahrte Gewebe eignet sich auch für Staubanalysen'
+    accessed: '2026-12-26'
+    locator: S. 163–164
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.2, Tab. 47 (Stand 03/2025): Die Vorlage fragt nach Veränderungen mit und ohne Bezug
+      zum Tumor; Beispiele sind Lungenfibrose und obstruktive Pneumonie'
+    accessed: '2026-12-26'
+    locator: S. 515–516
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.11: Die Berichte müssen für Makroskopie und Mikroskopie die Angaben enthalten, die
+      die Leitlinie fordert; fehlende Angaben sind zu begründen'
+    accessed: '2026-12-26'
+  - source: dkg-eb-pathologie-p1
+    section: 'Kap. 8.17, Anforderung für Lungenkrebszentren: Tumorfreies Lungengewebe wird bei entsprechenden
+      klinischen Angaben aufbewahrt, zum Beispiel für eine Staubanalyse'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - tumorfreies Lungengewebe
+  - Lungenfibrose
+  - Retentionspneumonie
+  - Staubanalyse
+  - Resektat
+  - Pathologie
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat nonNeoplasticLungFinding), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Bindung der Werte erweiterbar statt Beispiel; Wert für ein unauffälliges Ergebnis, Bezug
+        zum Tumor und aufbewahrtes Gewebe ergänzt; passenderer LOINC-Code für das Element; Fundstellen
+        S. 163–164 und Tab. 47 und DKG-Erhebungsbogen Pathologie 8.11 und 8.17 ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 6 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: terminology
+  status: open
+  text: Die Leitlinie nennt im Text die Retentionspneumonie (S. 163), in der Vorlage die obstruktive Pneumonie
+    (S. 516). Ist dasselbe gemeint? Dann reicht ein Code für beide.
+- id: I2
+  type: clinical
+  status: open
+  text: Die Quellen nennen nur Beispiele. Welche weiteren Befunde gehören in die Werteliste?
+- id: I3
+  type: clinical
+  status: open
+  text: Eine Atelektase oder obstruktive Entzündung zählt als T2a, wenn sie den Hilus erreicht (Tab. 21,
+    S. 153). Soll die Ausdehnung hier angegeben werden? SNOMED CT hätte 1363298005 (Presence of atelectasis
+    and/or obstructive pneumonitis extending to hilar structure of resected lung specimen).
+- id: I4
+  type: modelling
+  status: open
+  text: Reicht für aufbewahrtes tumorfreies Gewebe ein Vermerk, oder braucht es eigene Angaben zu Zweck
+    und Ort der Aufbewahrung?
+- id: I5
+  type: privacy
+  status: open
+  text: Eine Staubanalyse kann auf den Beruf und auf eine Berufskrankheit hinweisen. Wer darf die Angabe
+    sehen? Vor der produktiven Nutzung ist ein Zugriffskonzept nötig.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1

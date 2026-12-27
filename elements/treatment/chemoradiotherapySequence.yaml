@@ -1,0 +1,221 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.chemoradiotherapySequence.v0.1
+uuid: 4f539d2b-08a9-4fd0-9122-c4882616c02b
+schema_version: '2.1'
+name: chemoradiotherapySequence
+label_de: Abfolge von Strahlentherapie und Chemotherapie
+definition_de: 'Zeitliche Beziehung zwischen der Bestrahlung im Brustraum und der Chemotherapie: gleichzeitig
+  (simultan), nacheinander (sequenziell) oder Bestrahlung ohne Chemotherapie.'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  standard_binding_status: mapped
+  notes: Gleichzeitig = NCIt C141342; SNOMED CT hat dafür keinen Begriff (Suche 2026-12-27). Nacheinander
+    = NCIt C141341 oder SNOMED CT 1148692008; beide meinen die Bestrahlung nach der Chemotherapie. Folgt
+    die Chemotherapie erst auf die Bestrahlung, gibt es keinen Code (Suche 2026-12-27); dann als Text
+    eintragen. Die NCIt-Codes kennt nur der MII TermServ (NCIt 26.0.5). Für die Bestrahlung ohne Chemotherapie
+    gibt es keinen Code; diesen Wert als Text eintragen. SNOMED CT 703423002 „Combined chemotherapy and
+    radiation therapy“ umfasst jede Kombination, unterscheidet nicht nach der Abfolge und ist deshalb
+    kein Wert dieses Elements. Der Zyklus beim Beginn der Bestrahlung und der Grund gegen die gleichzeitige
+    Gabe sind Zusatzangaben und werden als Zahl und als Text eingetragen.
+  codings:
+  - system: ncit
+    code: C141342
+    display: Concurrent Chemoradiation
+    role: value
+  - system: ncit
+    code: C141341
+    display: Sequential Chemoradiation
+    role: value
+  - system: snomed-ct
+    code: '1148692008'
+    display: Radiation therapy following chemotherapy
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: ST
+  path: ST/Menge_Bestrahlung/Bestrahlung/Applikationsart/Perkutan/Radiochemo
+  notes: Teil von Feld 14.7, freiwillig (0..1). RCJ = mit, RCN = ohne Chemotherapie oder Sensitizer. Ob
+    die Chemotherapie gleichzeitig oder vorher gegeben wurde, sagt das Feld nicht.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie
+  resource: Procedure
+  path: Procedure.extension:Applikationsart
+  notes: MII KDS Onkologie 2026.0.3, freiwillig (0..1). Schlüssel, die mit PRCJ beginnen, stehen für eine
+    Bestrahlung mit Chemotherapie, Schlüssel mit PRCN für eine ohne. Auch hier fehlt die Unterscheidung
+    zwischen gleichzeitig und nacheinander.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Procedure
+  resource: Procedure
+  path: Procedure.extension (http://hl7.org/fhir/StructureDefinition/procedure-method); Procedure.note
+  notes: Ausweichziel für die Werte gleichzeitig und nacheinander, weil Register und MII sie nicht unterscheiden.
+    Zyklus und Grund gegen die gleichzeitige Gabe als Text in Procedure.note.
+instruction_de: 'Zu jeder Bestrahlung im Brustraum eintragen. Bei einer Radiochemotherapie den Zyklus
+  angeben, in dem die Bestrahlung beginnt. Wird bei einer definitiven Radiochemotherapie nicht gleichzeitig
+  behandelt, den medizinischen Grund nennen: Beim nicht-kleinzelligen Lungenkarzinom (NSCLC) im Stadium
+  III ist das nur bei einer medizinischen Kontraindikation vorgesehen (Empf. 8.63). Beim kleinzelligen
+  (SCLC) nennt die Leitlinie höheres Alter, einen eingeschränkten Allgemeinzustand und Begleiterkrankungen
+  (Kap. 9.5.4). Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs.
+  1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz,
+  oBDS, Feld 14.7, nur mit oder ohne Chemotherapie, im Schema 3.1.0 freiwillig); Zertifizierung (Deutsche
+  Krebsgesellschaft, DKG, nur zertifizierte Zentren: Kennzahlen 23, 26 und 28 sowie 22 mit freiwilliger
+  Angabe, dazu die Mindestzahl gleichzeitiger Radiochemotherapien, Erhebungsbogen Lunge 6.2.4.b); Qualitätsindikatoren
+  7 und 8 der S3-Leitlinie; Leitlinie (Empf. 8.63 und 9.15, beide soll).'
+constraints_de: Wirkstoffe, Zyklen und Zeitraum der Chemotherapie stehen in systemicTherapyRegimenTreatment,
+  systemicTherapyCycleCount und systemicTherapyPeriod, die Stellung der Systemtherapie im Behandlungskonzept
+  in systemicTherapySetting. Beginn und Ende der Bestrahlung stehen in radiotherapyPeriod. „Gleichzeitig“
+  wird nur hier eingetragen. Dass eine Strahlen- oder Radiochemotherapie Teil der kurativen Behandlung
+  war, steht für die Nachsorge in curativeTreatmentModality; die Abfolge steht dort nicht. Das Element
+  gilt nicht für die prophylaktische Schädelbestrahlung und nicht für eine Immuntherapie nach der Radiochemotherapie.
+care_process:
+  trigger: Eine Bestrahlung im Brustraum beginnt.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Bestrahlung im Brustraum ein Eintrag.
+  responsible_roles:
+  - radiation-oncologist
+  - oncologist
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.63 und 8.73: NSCLC Stadium III: Bei definitiver Radiochemotherapie Chemotherapie
+      gleichzeitig, nacheinander nur bei medizinischer Kontraindikation; sind Radiochemotherapie und multimodale
+      Therapie unmöglich, kann allein bestrahlt werden (starker Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 272 und 275
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.2.1, Empf. 9.15: Beim SCLC im Stadium Limited Disease soll die Bestrahlung gleichzeitig
+      mit Cisplatin und Etoposid erfolgen (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 424
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.4: Konventionell fraktioniert sollte die Bestrahlung spätestens mit dem 2. Zyklus
+      beginnen; nacheinander bei höherem Alter, eingeschränktem Allgemeinzustand oder Begleiterkrankungen'
+    accessed: '2026-12-26'
+    locator: S. 428 und 429
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.1.2: Die gleichzeitige Behandlung ist Standard; die Bestrahlung sollte spätestens
+      mit dem Beginn des 3. Zyklus starten'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 17
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 18, Tab. 45, Qualitätsindikatoren 7 und 8 (modifiziert 2022): Beim NSCLC zählt jede
+      Radiochemotherapie, beim SCLC nur die gleichzeitige mit Cisplatin und Etoposid'
+    accessed: '2026-12-26'
+    locator: S. 506 und 507
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahlen 22, 23, 26 und 28: Radiochemotherapie bei inoperablem NSCLC Stadium III (22)
+      und SCLC Stadium IIB bis IIIC (26), jeweils ECOG 0/1; 23 und 28 setzen sie beim NSCLC voraus'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahlen 22, 23, 26 und 28
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 6.2.3 und 6.2.4.b: Zentren bieten Radiochemotherapie nacheinander und gleichzeitig
+      an; führt die Radioonkologie die gleichzeitige durch, sind mindestens 30 Lungenkrebs-Patient:innen
+      je Jahr nötig'
+    accessed: '2026-12-26'
+  - source: obds-2021
+    section: 'Feld 14.7: Die Schlüssel unterscheiden perkutane Bestrahlung mit und ohne Chemotherapie
+      oder Sensitizer'
+    accessed: '2026-12-26'
+    locator: S. 23
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 und § 7 Abs. 1: Nach Abschluss einer Strahlentherapie
+      sind die medizinischen Daten des Basisdatensatzes innerhalb von vier Wochen zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Radiochemotherapie
+  - simultan
+  - sequenziell
+  - Strahlentherapie
+  - Chemotherapie
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat chemoradiotherapySequence), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Eigene Codes für gleichzeitig und nacheinander statt der Näherung über jede Kombination;
+        Zyklus beim Beginn und Grund gegen die gleichzeitige Gabe ergänzt; Onkopedia, Kennzahlen und DKG-Erhebungsbogen
+        neu belegt; als Teil von curativeTreatmentModality verknüpft
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Wann soll die Bestrahlung beim SCLC spätestens beginnen? Die S3-Leitlinie nennt für die konventionelle
+    Fraktionierung den 2. Zyklus (Kap. 9.5.4, S. 428), Onkopedia den Beginn des 3. Zyklus (Kap. 6.1.1.2,
+    S. 17).
+- id: I2
+  type: clinical
+  status: open
+  text: Keine der gelesenen Quellen legt fest, ab welcher Überschneidung eine Behandlung als gleichzeitig
+    gilt. Zählt sie auch dann, wenn die Bestrahlung erst im letzten Zyklus beginnt?
+- id: I3
+  type: clinical
+  status: open
+  text: Manche Patient:innen bekommen zuerst einige Zyklen Chemotherapie allein und danach die gleichzeitige
+    Radiochemotherapie (S3-Leitlinie, S. 277; Onkopedia zum nicht-kleinzelligen Lungenkarzinom, Druckfassung
+    S. 31). Genügt dann der Wert „gleichzeitig“ mit der Angabe des Zyklus, oder braucht es einen eigenen
+    Wert?
+- id: I4
+  type: source
+  status: open
+  text: Die DKG-Kennzahl 26 spricht nur von Radiochemotherapie, der Qualitätsindikator 8 verlangt die
+    gleichzeitige. Zählt für Kennzahl 26 auch die Bestrahlung nach der Chemotherapie?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.radiotherapyCourse.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.systemicTherapyPeriod.v0.1
+- relation: isPartOf
+  target: mihub.lung.followup.curativeTreatmentModality.v0.1

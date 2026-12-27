@@ -1,0 +1,182 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.involvedLymphNodeCount.v0.1
+uuid: f72ca52c-08dd-44e4-812c-e96bbfacaaca
+schema_version: '2.1'
+name: involvedLymphNodeCount
+label_de: Anzahl der befallenen Lymphknoten
+definition_de: 'Zahl der untersuchten Lymphknoten mit Tumorbefall nach einer Lungenresektion. Sie wird
+  insgesamt und getrennt nach Bereich angegeben: in der Lunge (intrapulmonal), am Lungenhilus (hilär)
+  und im Mediastinum (mediastinal).'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: integer
+cardinality: 0..*
+units:
+- '1'
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Der Wert ist eine ganze Zahl; beide Codes bezeichnen das Element und stehen auch im Profil der
+    Medizininformatik-Initiative (MII). Teilangabe Bereich als Körperstelle: intrapulmonal = SNOMED CT
+    196662004 „Structure of intrapulmonary lymph node“ (dort die Stationen 11 bis 14), hilär = 53074004
+    „Structure of hilar lymph node“ (Station 10), mediastinal = 62683002 „Mediastinal lymph node structure“.
+    Ein Eintrag ohne Bereich ist die Gesamtzahl. Teilangabe Station mit Nummer und Seite nach der Karte
+    der IASLC (International Association for the Study of Lung Cancer; S3-Leitlinie Tab. 24, S. 155–157);
+    die SNOMED-Codes der Stationen stehen in regionalLymphNodeImagingFinding. Für die Station gibt es
+    auch einen eigenen Code, SNOMED CT 443097008 (Lymph node station of involved lymph nodes). Für Lymphknoten,
+    die nur isolierte Tumorzellen enthalten, gibt es den engeren Code 444510006 (Number of lymph nodes
+    containing isolated metastatic neoplastic cells in excised specimen) (siehe offene Punkte).'
+  codings:
+  - system: snomed-ct
+    code: '443527007'
+    display: Number of lymph nodes containing metastatic neoplasm in excised specimen
+    role: concept
+  - system: loinc
+    code: 21893-3
+    display: Regional lymph nodes positive [#] Specimen
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP oder Pathologie
+  path: Histologie/LK_befallen
+  notes: oBDS 3.1.0; Feld 6.8 der Feldbeschreibung von 2021, freiwillig (0..1), ganze Zahl ab 0, Wächterlymphknoten
+    (Sentinel) eingeschlossen. Das Feld nimmt nur die Gesamtzahl auf; Bereich und Station haben kein Feld.
+    Auch die Meldungen Diagnose und Verlauf haben den Block Histologie.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-anzahl-befallene-lymphknoten
+  resource: Observation
+  path: Observation.code, Observation.valueQuantity, Observation.effectiveDateTime, Observation.focus,
+    Observation.bodySite
+  notes: MII KDS Onkologie 2026.0.3. Pflicht sind LOINC 21893-3 (Regional lymph nodes positive [#] Specimen),
+    die Kategorie laboratory, ein Zeitpunkt und die Einheit 1 (UCUM). Gemeint ist die Gesamtzahl (oBDS
+    6.8). Für eine Zahl je Bereich passt bodySite; das Profil macht dazu keine Vorgabe. Die N-Kategorie
+    (mii-pr-onko-tnm-n-kategorie) kann über hasMember auf die Zahl verweisen.
+instruction_de: 'Zusammen mit der Zahl der untersuchten Lymphknoten eintragen, auch wenn kein Lymphknoten
+  befallen ist (0): einen Eintrag für die Gesamtzahl und je einen für intrapulmonal, hilär und mediastinal.
+  Bei mediastinalen Lymphknoten die Station dazuschreiben, so wie sie die einsendende Stelle nennt. Ein
+  Lymphknoten, in den der Tumor direkt eingewachsen ist, gilt als befallen (S. 151). Im Bericht sollten
+  beide Zahlen hinter der N-Kategorie stehen; pN1 (3/26) heißt: drei von 26 untersuchten Lymphknoten sind
+  befallen (S. 165). Verbindlichkeit: Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7
+  Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz,
+  oBDS, Feld 6.8, im Schema 3.1.0 freiwillig); Leitlinie (S. 165: soll, soweit möglich; Vorlage für den
+  Befundbericht, Tab. 47).'
+constraints_de: Ganze Zahl ab 0, nie größer als die Zahl der untersuchten Lymphknoten im selben Bereich
+  (examinedLymphNodeCount). Die N-Kategorie steht in pathologicalTnmClassification; sie richtet sich nach
+  Lage und Zahl der befallenen Stationen, nicht nach dieser Zahl. Gezählt werden regionäre Lymphknoten;
+  ein befallener Lymphknoten außerhalb der Region gilt als Fernmetastase (S. 151) und steht in distantMetastasisSite.
+  Befall, der nur in einer Probe vor der Behandlung nachgewiesen wurde, steht in regionalLymphNodePathologyFinding.
+  Wachstum über die Kapsel eines Lymphknotens steht als Grund der Einstufung in residualTumorClassification.
+care_process:
+  trigger: Der Pathologiebefund zu einer Lungenresektion mit Lymphknotenentfernung liegt vor.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Resektion eine Gesamtzahl und je Bereich eine Zahl.
+  responsible_roles:
+  - pathologist
+  role_notes: Die Bezeichnung der mediastinalen Stationen kommt von der einsendenden Stelle.
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.6.3, Hintergrund zu Empf. 6.48: Die Zahl der befallenen und der untersuchten Lymphknoten
+      soll, soweit möglich, angegeben werden; sie sollte bei der TNM-Klassifikation stehen'
+    accessed: '2026-12-26'
+    locator: S. 165
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 19.2, Tab. 47 (Stand 03/2025): Die Vorlage für den Befundbericht fragt nach der Zahl
+      der befallenen Lymphknoten, getrennt nach intrapulmonal, hilär und mediastinal'
+    accessed: '2026-12-26'
+    locator: S. 516
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Hintergrund zur adjuvanten Strahlentherapie: Die Zahl der befallenen Lymphknoten
+      und ihr Verhältnis zu den entfernten sind wichtig für die Prognose'
+    accessed: '2026-12-26'
+    locator: S. 263
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1, Hintergrund zu Empf. 6.45: Direktes Einwachsen in einen Lymphknoten gilt als
+      Lymphknotenmetastase, Befall außerhalb der Region als Fernmetastase; Herde bis 0,2 mm gelten als
+      isolierte Tumorzellen'
+    accessed: '2026-12-26'
+    locator: S. 151
+  - source: obds-2021
+    section: 'Feld 6.8 Anzahl der befallenen Lymphknoten: Zahl aller befallenen Lymphknoten, Wächterlymphknoten
+      (Sentinel) eingeschlossen'
+    accessed: '2026-12-26'
+    locator: S. 12
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 2 Buchst. c Doppelbuchst. cc: Die Krebsregister übermitteln die Zahl der
+      untersuchten und der befallenen Lymphknoten an das Zentrum für Krebsregisterdaten'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 und § 7 Abs. 1: Nach Abschluss einer operativen Therapie
+      sind die medizinischen Daten des Basisdatensatzes innerhalb von vier Wochen zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Lymphknoten
+  - Lymphknotenmetastase
+  - Lymphknotenstation
+  - Resektat
+  - pN
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Aus dem alten Entwurf examinedAndInvolvedLymphNodes herausgelöst, weil das Krebsregister
+        die befallenen Lymphknoten einzeln führt; Gesamtzahl, Einheit, Körperstellen für die Bereiche
+        und Fundstellen aus Register und Gesetz ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: modelling
+  status: open
+  text: Ursprünglich war ein gemeinsames Element für untersuchte und befallene Lymphknoten geplant. Jetzt
+    sind es zwei, weil das Krebsregister zwei Felder führt (LK_untersucht und LK_befallen). Ist das so
+    richtig?
+- id: I2
+  type: clinical
+  status: open
+  text: Zählt ein Lymphknoten als befallen, wenn er nur isolierte Tumorzellen enthält (Herde bis 0,2 mm,
+    S. 151)? Die Leitlinie legt das nicht fest.
+- id: I3
+  type: clinical
+  status: open
+  text: Zählt ein Lymphknoten nach einer Vorbehandlung als befallen, wenn er kein lebendes Tumorgewebe
+    mehr enthält? Die gelesenen Quellen sagen dazu nichts.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.resectionPathologyReport.v0.1

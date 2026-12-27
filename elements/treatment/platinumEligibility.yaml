@@ -1,0 +1,204 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.platinumEligibility.v0.1
+uuid: e8e3f3ac-b7e7-4a59-9844-d67c2798d8e9
+schema_version: '2.1'
+name: platinumEligibility
+label_de: Eignung für eine platinhaltige Chemotherapie
+definition_de: Ärztliche Einschätzung vor einer Systemtherapie, ob Cisplatin gegeben werden kann, ob nur
+  Carboplatin in Frage kommt oder ob keine platinhaltige Chemotherapie möglich ist. Der Grund der Einschränkung
+  gehört dazu.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: assessment
+datatype: code
+cardinality: 0..*
+value_set:
+  binding_strength: example
+  standard_binding_status: no-standard-found
+  notes: 'Die drei Werte sind eine lokale Liste nach den Empfehlungen 8.44, 8.96, 8.109 und 9.12 der S3-Leitlinie.
+    Für die drei Werte und für die Eignung für Platin insgesamt fand sich kein Code (Suche in SNOMED CT
+    und LOINC am MII TermServ, an tx.fhir.de und an tx.fhir.org, dazu im NCI Thesaurus, NCIt, am MII TermServ,
+    Stand 2026-12-27). NCIt C172053 „Eligibility for Cisplatin Chemotherapy Question“ fragt nach der ärztlichen
+    Einschätzung, aber nur zu Cisplatin. SNOMED CT 183932001 „Procedure contraindicated“ und 1303248003
+    „Not suitable for procedure“ sind zu allgemein. Komponente Grund: Gegenanzeige oder erwartete schwere
+    Nebenwirkung als Text, zum Beispiel Herz- oder Niereninsuffizienz.'
+  codings:
+  - system: local-no-standard-binding
+    code: cisplatin-possible
+    display: Cisplatin möglich
+    role: value
+  - system: local-no-standard-binding
+    code: carboplatin-only
+    display: nur Carboplatin möglich
+    role: value
+  - system: local-no-standard-binding
+    code: no-platinum-possible
+    display: keine platinhaltige Chemotherapie möglich
+    role: value
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.component; Observation.derivedFrom
+  notes: FHIR R4 (4.0.1) ohne Profil. Im oBDS 3.1.0 und im MII KDS Onkologie 2026.0.3 gibt es kein Feld
+    für die Eignung. Der Grund steht in component; derivedFrom kann auf Laborwerte und den Allgemeinzustand
+    (ECOG) verweisen.
+instruction_de: 'Vor jeder Systemtherapie eintragen, für die ein platinhaltiges Protokoll in Frage kommt.
+  Ist die Eignung eingeschränkt, den Grund angeben, zum Beispiel Herz- oder Niereninsuffizienz (S3-Leitlinie,
+  S. 330). Das Alter für sich genommen, auch über 70 Jahre, sollte nicht zum Ausschluss führen (S. 337).
+  Beim nicht-kleinzelligen Lungenkarzinom (NSCLC) ist Atezolizumab allein als Erstlinie auch dann zugelassen,
+  wenn eine platinhaltige Therapie nicht geeignet ist (S. 338). Verbindlichkeit: Leitlinie. Adjuvant soll
+  beim NSCLC Carboplatin nur bei klarer Gegenanzeige gegen Cisplatin oder erwarteter schwerer Toxizität
+  erwogen werden (Empf. 8.44); beim kleinzelligen Lungenkarzinom (SCLC) im Stadium III sollte es nur bei
+  eindeutiger Gegenanzeige gegeben werden (Empf. 9.12). Eine Dokumentationspflicht nennen die Empfehlungen
+  nicht.'
+constraints_de: Die Erkrankungen selbst stehen in comorbidity, der Allgemeinzustand vor der ersten Behandlung
+  in ecogPerformanceStatusDiagnostics und unter Systemtherapie in ecogPerformanceStatusSurveillance, die
+  Nierenwerte bei der ersten Abklärung in baselineLaboratoryPanel, vor und während einer Behandlung in
+  laboratoryPanelTreatment und unter einer Systemtherapie im Stadium IV in laboratoryPanelSurveillance,
+  der Hörtest vor Cisplatin in audiometryForCisplatin. Die Eignung für eine Immuntherapie steht in checkpointInhibitorEligibility,
+  die gewählten Wirkstoffe stehen in systemicTherapyRegimenTreatment. Ob Bestrahlung und Chemotherapie
+  gleichzeitig gegeben werden, steht in chemoradiotherapySequence. Der Wert „keine platinhaltige Chemotherapie
+  möglich“ schließt eine andere Systemtherapie nicht aus (Empf. 8.96 und 8.109).
+care_process:
+  trigger: Eine Systemtherapie wird geplant, für die ein platinhaltiges Protokoll in Frage kommt.
+  frequency:
+    patterns:
+    - per-line
+    notes: Vor jeder solchen Systemtherapie eine Einschätzung.
+  responsible_roles:
+  - oncologist
+  - pulmonologist
+  - tumor-board
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_0oitch6
+    label: Komorbiditäten klinisch bewerten
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Chemo
+    label: Chemotherapie durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Empf. 8.44: Adjuvant soll Carboplatin nur bei klarer Gegenanzeige gegen Cisplatin
+      oder erwarteter schwerer Toxizität erwogen werden (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 252
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.3.1, Hintergrund zu Cisplatin und Carboplatin: Cisplatin wird bevorzugt; Carboplatin
+      eher bei Herz- oder Niereninsuffizienz, erwarteten Komplikationen oder auf Wunsch der Patient:in'
+    accessed: '2026-12-26'
+    locator: S. 330 und 331
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.3.3, Hintergrund zu älteren Patient:innen: Ein Alter über 70 Jahre allein sollte
+      Platin nicht ausschließen; ist Platin nicht geeignet, ist Atezolizumab allein als Erstlinie zugelassen'
+    accessed: '2026-12-26'
+    locator: S. 337 und 338
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, 8.6.2.3 und 8.6.3.3, Empf. 8.45, 8.96 und 8.109: Begleiterkrankungen: adjuvante
+      Kombination einzeln prüfen; im Stadium IV mit ECOG 2 ein einzelnes Chemotherapeutikum, wenn Platin
+      nicht möglich ist (starker Konsens, modifiziert, geprüft bzw. neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 252, 308 und 337
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.4.2, Empf. 9.6: Nach Operation eines SCLC sollen bei Gegenanzeigen gegen Cisplatin
+      andere Protokolle angeboten werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 416
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 9.5.1, Empf. 9.12: Beim SCLC im Stadium III sollte Carboplatin nur bei eindeutiger
+      Gegenanzeige gegen Cisplatin gegeben werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '1'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 421
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.1.6.2.2.1.2.3: Nicht für Platin geeignet hieß in einer Studie: ECOG 2 oder 3, Alter
+      ab 70 Jahren oder ECOG 0 bis 1 mit erheblichen Begleiterkrankungen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 50
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 6.1.1.2, 6.1.1.2.2 und 8.3.1.6: Adjuvant und bei gleichzeitiger Bestrahlung Carboplatin
+      nur bei eindeutiger Gegenanzeige gegen Cisplatin; bei Extensive Disease und Gegenanzeigen gegen
+      Platin Protokolle mit Anthrazyklinen'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 17, 19 und 36
+iso13972_metadata:
+  type: evaluation
+  keywords:
+  - Lungenkarzinom
+  - Cisplatin
+  - Carboplatin
+  - Platin
+  - Gegenanzeige
+  - Chemotherapie
+  - Niereninsuffizienz
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat platinumEligibility), 2026-12-26 an
+      den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Drei statt vier Werte, für NSCLC und SCLC gleich; Grund der Einschränkung als Komponente;
+        Empfehlungen der S3-Leitlinie und Onkopedia SCLC als Fundstellen ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Keine der gelesenen Quellen nennt feste Kriterien für die Eignung, zum Beispiel einen Grenzwert
+    der Nierenfunktion. Bleibt die Einschätzung frei, oder soll der Katalog Kriterien vorgeben?
+- id: I2
+  type: source
+  status: open
+  text: 'Die Quellen geben dieselbe Studie verschieden wieder: Nach Onkopedia NSCLC (S. 50) reichte ein
+    Alter ab 70 Jahren für die Einstufung als nicht geeignet. Nach der S3-Leitlinie (S. 338) kamen bei
+    ECOG 0 bis 1 wichtige Begleiterkrankungen hinzu. Das Alter allein sollte nach S. 337 nicht ausschließen.
+    Was gilt für den Eintrag?'
+- id: I3
+  type: clinical
+  status: open
+  text: Nach der S3-Leitlinie kann auch der Wunsch der Patient:in für Carboplatin sprechen (S. 331). Gehört
+    er als Grund hierher, obwohl Cisplatin möglich wäre?
+- id: I4
+  type: terminology
+  status: open
+  text: Die drei Werte sind für den Katalog gebildet. Reichen sie in der Praxis der Tumorkonferenzen aus?

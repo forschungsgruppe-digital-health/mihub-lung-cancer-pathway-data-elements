@@ -1,0 +1,178 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.surgicalApproach.v0.1
+uuid: fcac5c0d-2d7e-4cfe-977a-5853df281294
+schema_version: '2.1'
+name: surgicalApproach
+label_de: Operativer Zugang der Lungenresektion
+definition_de: 'Zugangsweg, über den die Lungenresektion durchgeführt wurde: offen, videothorakoskopisch
+  (VATS) oder Roboter-assistiert (RATS).'
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'offen = 129236007, VATS = 262256007, RATS = 1366218003. Der Code für RATS bezeichnet ein Verfahren,
+    weil SNOMED CT keinen Merkmalswert für den Zugang mit Roboter hat. Es gibt auch Verfahren, die den
+    Zugang schon enthalten, zum Beispiel 1366211009 (Thoracoscopic excision of lung using video assistance)
+    und 1366228007 (Thoracoscopic excision of lung using robotic assistance). Operationen- und Prozedurenschlüssel
+    (OPS), Version 2026: In 5-322, 5-323 und 5-324 sagt die fünfte Stelle, ob offen oder thorakoskopisch
+    operiert wurde; 5-325, 5-327 und 5-328 nennen den Zugang nicht. Der Einsatz eines Roboters wird mit
+    dem Zusatzcode 5-987 angegeben.'
+  codings:
+  - system: loinc
+    code: 21938-6
+    display: Surgical approach
+    role: concept
+  - system: snomed-ct
+    code: '129236007'
+    display: Open approach
+    role: value
+  - system: snomed-ct
+    code: '262256007'
+    display: Video-assisted thoracoscopic surgery
+    role: value
+  - system: snomed-ct
+    code: '1366218003'
+    display: Thoracoscopic surgery using robotic assistance
+    role: value
+  - system: ops
+    code: 5-987
+    display: Anwendung eines OP-Roboters
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-operation
+  resource: Procedure
+  path: Procedure.code.coding:ops; Procedure.code.coding:sct
+  notes: MII KDS Onkologie 2026.0.3. Weder das Profil noch der onkologische Basisdatensatz (oBDS 3.1.0)
+    hat ein eigenes Feld für den Zugang; er ergibt sich nur teilweise aus den OPS-Codes.
+instruction_de: 'Nach jeder Lungenresektion den Zugang eintragen. Eine anatomische Resektion zählt bei
+  der Deutschen Krebsgesellschaft (DKG) nur dann als VATS oder RATS, wenn drei Merkmale zutreffen: Die
+  Operation ist videoassistiert, der Hilfsschnitt ist höchstens 7 cm lang, und die Rippen werden nicht
+  gespreizt. Verbindlichkeit: Zertifizierung (DKG, Kennzahl 13, nur zertifizierte Zentren: Anteil VATS
+  und RATS im Stadium I und II, ohne Sollvorgabe); Leitlinie (beim nicht-kleinzelligen Lungenkarzinom
+  Empf. 8.15 und 8.36, sollte: minimal-invasive Lobektomie statt offener; eine Dokumentation verlangen
+  sie nicht).'
+constraints_de: Das Verfahren selbst steht in lungResectionProcedure. Eine Thorakoskopie nur zur Diagnostik
+  oder zum Staging der Lymphknoten gehört zu tissueSamplingProcedure.
+care_process:
+  trigger: Eine Lungenresektion wurde durchgeführt.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Operation ein Eintrag.
+  responsible_roles:
+  - thoracic-surgeon
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_1tnk1np
+    label: Resektion durchführen
+evidence:
+  guideline_references:
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 13: Anteil der Operationen im Stadium I und II, die videothorakoskopisch oder Roboter-assistiert
+      durchgeführt wurden, derzeit ohne Vorgabe'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 13
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 5.2.2: VATS- und RATS-Resektionen sind videoassistiert, haben einen Hilfsschnitt von
+      höchstens 7 cm und kommen ohne Spreizung der Rippen aus'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2, Empf. 8.15: Beim NSCLC im Stadium I sollte die minimal-invasive Lobektomie (VATS
+      oder RATS) der offenen vorgezogen werden (starker Konsens, modifiziert 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 215
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.2, Empf. 8.36: Auch beim NSCLC im Stadium II/III sollte die minimal-invasive Lobektomie
+      der offenen vorgezogen werden (starker Konsens, neu 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 247
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2, Hintergrund VATS/RATS: Die VATS-Techniken sind nicht klar definiert; ausgewertet
+      wurden auch videoassistierte Resektionen über eine Minithorakotomie'
+    accessed: '2026-12-26'
+    locator: S. 218
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 6.2.1.1: Kommt ein minimal-invasiver Eingriff infrage (cT1-3, cN0-1), sollte für die
+      Lobektomie die Videotechnik (VATS) gewählt werden'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 51
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Operationszugang
+  - VATS
+  - RATS
+  - Roboter
+  - Thorakotomie
+  - minimal-invasiv
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: 'Neues Element: Der Zugang war im alten Entwurf ein Teil von lungResectionProcedure; die
+        DKG-Kennzahl 13 braucht ihn einzeln'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 6 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Wie wird eine Operation eingetragen, die minimal-invasiv beginnt und offen beendet wird? In den
+    gelesenen Quellen steht dazu nichts. Der OPS hat für andere Organe eigene Codes für das Umsteigen,
+    für die Lunge (5-322 bis 5-328) nicht. SNOMED CT hat 711454001 (Failed procedure using minimal access
+    approach converted to open procedure), das ist aber kein Wert für den Zugang.
+- id: I2
+  type: clinical
+  status: open
+  text: Gilt eine videoassistierte Resektion über eine Minithorakotomie als VATS? Die S3-Leitlinie schließt
+    solche Studien ein (S. 218), die DKG verlangt höchstens 7 cm Schnittlänge und keine Spreizung der
+    Rippen (5.2.2).
+- id: I3
+  type: mapping
+  status: open
+  text: Das Register hat kein Feld für den Zugang. Soll er getrennt eingetragen werden, wenn der OPS-Code
+    ihn schon nennt?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.lungResectionProcedure.v0.1

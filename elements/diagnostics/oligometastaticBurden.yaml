@@ -1,0 +1,172 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.oligometastaticBurden.v0.1
+uuid: 3de7f6be-23fd-4ae0-ad29-7460367ff9e6
+schema_version: '2.1'
+name: oligometastaticBurden
+label_de: Metastasenlast bei Oligometastasierung
+definition_de: Zahl aller Metastasenherde und größter Durchmesser der Organmetastasen bei oligometastasiertem
+  nicht-kleinzelligem Lungenkarzinom (NSCLC).
+phase: diagnostics
+tumor_entity:
+- NSCLC
+category: befund
+datatype: integer
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: Hauptwert ist die Zahl der Metastasenherde als ganze Zahl (SNOMED CT 252105006). Der größte Durchmesser
+    ist eine Komponente mit Einheit (SNOMED CT 396790006). LOINC hat für beide Angaben keinen passenden
+    Code.
+  codings:
+  - system: snomed-ct
+    code: '252105006'
+    display: Number of metastases
+    role: concept
+  - system: snomed-ct
+    code: '396790006'
+    display: Tumor size, largest metastasis, greatest dimension
+    role: concept
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueInteger, Observation.component.valueQuantity, Observation.effectiveDateTime
+  notes: Zahl der Herde in valueInteger, größter Durchmesser in der Komponente. Der onkologische Basisdatensatz
+    (oBDS 3.1.0) und der MII KDS Onkologie 2026.0.3 haben dafür kein Feld; das MII-Profil zur Tumorgröße
+    gilt für den Primärtumor.
+instruction_de: 'Vor der prätherapeutischen Tumorkonferenz eintragen: die Zahl aller Metastasenherde als
+  ganze Zahl und den größten Durchmesser der Organmetastasen mit Einheit. Nach einer neuen Ausbreitungsdiagnostik
+  kommt ein neuer Eintrag dazu. Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft, DKG, Erhebungsbogen
+  Lunge 1.2.5, muss, nur zertifizierte Zentren).'
+constraints_de: Hier steht die Gesamtzahl der Herde. Den Ort, den der Erhebungsbogen an derselben Stelle
+  verlangt, und die Zahl je Ort trägt distantMetastasisSite. Ob eine Oligometastasierung vorliegt, steht
+  in oligometastaticDiseaseStatus. Befallene Lymphknoten im Mediastinum gehören zur Kategorie N in clinicalTnmClassification
+  und zählen nach einem europäischen Konsens zur synchronen Form nicht mit (S3-Leitlinie S. 393); einzelne
+  Studien zählen anders (Tab. 37).
+care_process:
+  trigger: Ein oligometastasiertes NSCLC wird in der prätherapeutischen Tumorkonferenz vorgestellt.
+  frequency:
+    patterns:
+    - per-event
+    notes: Ein Eintrag je Ausbreitungsdiagnostik.
+  responsible_roles:
+  - radiologist
+  - nuclear-medicine-physician
+  - tumor-board
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 1.2.5: Zahl der Herde, Ort und größter Durchmesser der Organmetastasen müssen zur prätherapeutischen
+      Tumorkonferenz vorliegen'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Statement 8.152: Eine begrenzte Zahl von Metastasen in der Bildgebung ist das
+      Merkmal; Studien erlauben höchstens 3 bis 5 (Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 389
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Hintergrund: Höchstens 5 Metastasen in 3 Organen; Lungenmetastasen auf der
+      Tumorseite gelten als ein Ort, Lymphknoten im Mediastinum zählen zu N'
+    accessed: '2026-12-26'
+    locator: S. 393
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Tab. 37: Die Studien zählen verschieden, zum Beispiel jede Lymphknotenstation
+      einzeln oder alle thorakalen Lymphknoten zusammen'
+    accessed: '2026-12-26'
+    locator: S. 394–395
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Empf. 8.159: Auch die Tumorlast entscheidet, ob die örtliche Behandlung vor
+      der Systemtherapie erfolgen kann (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 391
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Abb. 17: Nach 3 bis 4 Monaten Systemtherapie wird mit neuer Bildgebung erneut
+      geprüft, ob höchstens 5 Fernmetastasen vorliegen'
+    accessed: '2026-12-26'
+    locator: S. 405
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Oligometastasierung
+  - Zahl der Metastasen
+  - Tumorkonferenz
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat oligometastaticBurden), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Kardinalität auf 0..* gesetzt, Fundstelle auf den DKG-Erhebungsbogen K1 umgestellt, Einheit
+        offen gelassen (der Bogen nennt keine), Code der Oligometastasierung aus der Codeliste genommen,
+        Zählregeln der S3-Leitlinie ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 6 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Der Erhebungsbogen nennt keine Einheit für den Durchmesser. Soll mm gelten, wie im MII-Profil
+    zur Größe des Primärtumors?
+- id: I2
+  type: clinical
+  status: open
+  text: Wie wird gezählt? Die Studien in Tab. 37 (S. 394–395) zählen befallene Lymphknoten verschieden
+    und setzen verschiedene Obergrenzen je Organ. Der Erhebungsbogen gibt keine Zählregel vor.
+- id: I3
+  type: clinical
+  status: open
+  text: Was ist eine Organmetastase? Der Erhebungsbogen sagt nicht, ob auch Knochen und entfernte Lymphknoten
+    für den Durchmesser zählen.
+- id: I4
+  type: source
+  status: open
+  text: Der Erhebungsbogen stützt sich auf Version 2.0 der S3-Leitlinie (Empf. 8.135). In Version 5.1
+    steht die Definition in Statement 8.152 (S. 389). Wird der Verweis in der nächsten Fassung angepasst?
+- id: I5
+  type: modelling
+  status: open
+  text: distantMetastasisSite trägt die Zahl der Metastasen je Ort. Daraus lässt sich die Gesamtzahl berechnen.
+    Soll sie hier trotzdem eingetragen werden?
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.diagnostics.distantMetastasisSite.v0.1
+- relation: isPartOf
+  target: mihub.lung.diagnostics.oligometastaticDiseaseStatus.v0.1

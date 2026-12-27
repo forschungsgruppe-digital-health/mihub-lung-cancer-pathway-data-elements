@@ -1,0 +1,283 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.radiotherapyCourse.v0.1
+uuid: d82d4c36-9cf5-41ae-84d1-d31ab2e65dbb
+schema_version: '2.1'
+name: radiotherapyCourse
+label_de: Strahlentherapie (Art und Zielgebiet)
+definition_de: Begonnene oder abgeschlossene Strahlentherapie mit Art der Anwendung, Zielgebiet und Seite.
+  Jede Bestrahlungsserie mit eigenem Bestrahlungsplan ist ein eigener Eintrag; umfasst sie mehrere Zielgebiete,
+  gibt es je Zielgebiet einen Eintrag. Das Element gilt für jede Bestrahlung, zum Beispiel an der Lunge,
+  an Lymphknoten, am Gehirn oder an Knochen.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: prozedur
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Die fünf Werte folgen dem Feld 14.7 im onkologischen Basisdatensatz (oBDS 3.1.0): perkutan,
+    Kontakttherapie interstitiell (I), Kontakttherapie endokavitär (K), metabolische Therapie mit Radionukliden
+    und Sonstiges. Für die endoluminale Brachytherapie in den Bronchien gibt es den genaueren Code SNOMED
+    CT 449255003 „Intraluminal brachytherapy of tracheobronchial tree“; er ist dort ein Unterbegriff der
+    endokavitären. Typ der metabolischen Therapie, Zielgebiet, Seite, Stellung zur Operation und Unterbrechung
+    sind Zusatzangaben und deshalb keine Codings des Elements. Für die ersten vier gelten die Schlüssel
+    des Registers. Typ: SIRT (selektive interne Radiotherapie), PRRT (Peptid-Radio-Rezeptor-Therapie),
+    PSMA (PSMA-Therapie), RJT (Radiojodtherapie), RIT (Radioimmuntherapie), M (sonstige). Zielgebiet:
+    zum Beispiel 3.4 (Lunge), 9.5 (mediastinale Lymphknoten) oder 1.1 (Ganzhirn). Seite: L, R, B (beidseits),
+    M (mittig), U (unbekannt), T (trifft nicht zu). Stellung zur Operation (LOINC 21945-1 „Surgery-radiation
+    sequence Cancer“): O (ohne Bezug), A (adjuvant), N (neoadjuvant), I (intraoperativ), Z (additiv),
+    S (Sonstiges). Eine Unterbrechung mit Beginn und Ende als Datum eintragen, dazu den Grund: Nebenwirkung
+    = NCIt C192590 „Treatment Break Due to Toxicity“, anderer Grund = NCIt C192589 (Treatment Break Due
+    to Patient Non-Toxicity); die NCIt-Codes kennt nur der MII TermServ (NCIt 26.0.5).'
+  codings:
+  - system: snomed-ct
+    code: '1217123003'
+    display: Radiotherapy course of treatment
+    role: concept
+  - system: snomed-ct
+    code: '33195004'
+    display: External beam radiation therapy procedure
+    role: value
+  - system: snomed-ct
+    code: '113120007'
+    display: Interstitial brachytherapy
+    role: value
+  - system: snomed-ct
+    code: '384692006'
+    display: Intracavitary brachytherapy
+    role: value
+  - system: snomed-ct
+    code: '399315003'
+    display: Radionuclide therapy
+    role: value
+  - system: snomed-ct
+    code: '74964007'
+    display: Other
+    role: value
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: ST
+  path: ST/Menge_Bestrahlung/Bestrahlung/Applikationsart/Perkutan; …/Kontakt/Interstitiell_endokavitaer;
+    …/Metabolisch/Metabolisch_Typ; …/Sonstige
+  notes: Teil von Feld 14.7, je Bestrahlung Pflicht (1..1), genau eine der vier Gruppen. Bei Kontakt ist
+    I (interstitiell) oder K (endokavitär) Pflicht, bei Metabolisch der Typ (SIRT, PRRT, PSMA, RJT, RIT
+    oder M). In jeder Gruppe stehen Zielgebiet (Feld 14.3) und Seite_Zielgebiet (Feld 14.4); bei Perkutan
+    und Kontakt sind sie Pflicht. Für eine Unterbrechung gibt es kein eigenes Feld; sie ist nur am Endegrund
+    F zu erkennen (Feld 14.13).
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: ST
+  path: ST/Stellung_OP
+  notes: Feld 14.2, Pflicht (1..1), gilt für die ganze Meldung. Schlüssel O, A, N, I, Z und S; A gilt
+    nach R0, Z nach R1, R2 oder RX.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie-bestrahlung-strahlentherapie
+  resource: Procedure
+  path: Procedure.extension:Applikationsart; Procedure.bodySite; Procedure.bodySite.extension:Seitenlokalisation;
+    Procedure.code
+  notes: 'MII KDS Onkologie 2026.0.3. Ein Eintrag je Bestrahlung, höchstens ein Zielgebiet (bodySite 0..1).
+    Applikationsart freiwillig (0..1); die Schlüssel der Kontakttherapie beginnen mit I (interstitiell)
+    oder K (endokavitär). Procedure.category ist fest: SNOMED CT 1287742003 „Radiotherapy“. Procedure.code
+    sieht OPS-Codes aus 8-52 vor.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie-bestrahlung-nuklearmedizin
+  resource: Procedure
+  path: Procedure.extension:Applikationsart; Procedure.bodySite; Procedure.code
+  notes: 'MII KDS Onkologie 2026.0.3, für die metabolische Therapie. Die Schlüssel der Applikationsart
+    nennen den Typ, zum Beispiel MSIRT oder MPRRT. Procedure.category ist fest: SNOMED CT 399315003 „Radionuclide
+    therapy“. Procedure.code sieht OPS-Codes aus 8-53 vor.'
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-strahlentherapie
+  resource: Procedure
+  path: Procedure.extension:StellungZurOp
+  notes: MII KDS Onkologie 2026.0.3. Rahmen für alle Bestrahlungen einer Strahlentherapie; Stellung zur
+    Operation freiwillig (0..*), feste Werteliste.
+instruction_de: 'Beim Beginn der Bestrahlung anlegen und nach dem letzten Bestrahlungstag ergänzen. Umfasst
+  eine Serie mehrere Zielgebiete, je Zielgebiet einen Eintrag machen, denn das Register kennt je Bestrahlung
+  nur ein Zielgebiet. Werden beide Seiten eines paarigen Organs bestrahlt, sind das zwei Einträge. Das
+  Zielgebiet mit dem Schlüssel des Registers angeben, dazu die Seite, die Stellung zur Operation und jede
+  Unterbrechung mit Beginn, Ende und Grund. Bei einer metabolischen Therapie auch den Typ angeben. Ob
+  es die erste Bestrahlung im Brustraum ist (Kennzahl 18 der Deutschen Krebsgesellschaft, DKG), ergibt
+  sich aus diesen Einträgen und aus priorRadiotherapy. Verbindlichkeit: Gesetz (Zeitpunkt und Art der
+  Anwendung sind aufzuzeichnen, § 85 Abs. 1 Strahlenschutzgesetz, StrlSchG); Krebsregister (Meldepflicht,
+  in Sachsen nach § 2 Abs. 5 Nr. 6 und § 7 Abs. 1 Sächsisches Krebsregistergesetz, SächsKRegG, innerhalb
+  von vier Wochen; onkologischer Basisdatensatz, oBDS, Felder 14.2 bis 14.4 und 14.7); Zertifizierung
+  (DKG, Kennzahl 18, nur zertifizierte Zentren).'
+constraints_de: Beginn und Ende stehen in radiotherapyPeriod, das Ziel in radiotherapyIntent, die Dosis
+  in radiotherapyDoseFractionation, das Schema in radiotherapyFractionationScheme, die Technik in radiotherapyTechnique,
+  die Abfolge mit der Chemotherapie in chemoradiotherapySequence und der Grund für das Ende in radiotherapyEndReason.
+  Die ärztliche Entscheidung vor der Bestrahlung und ihr Anlass stehen in justifyingIndicationTreatment,
+  Plan und Protokoll in radiotherapyPlanAndRecord. Führt eine Nebenwirkung zu einer Unterbrechung, steht
+  die Nebenwirkung selbst in adverseEventCtcaeTreatment. Bestrahlungen aus der Zeit vor der jetzigen Behandlung
+  stehen in priorRadiotherapy. Eine endoluminale Brachytherapie gehört hierher und nicht zu localInterventionalProcedure.
+  Soll die Bestrahlung eine Metastase beseitigen, nennt localAblativeTherapyOfMetastases nur das Verfahren,
+  die behandelte Stelle und den Anlass; das Zielgebiet mit dem Schlüssel des Registers, Zeitraum, Dosis
+  und Technik stehen hier und in den Teilen dieses Elements. Ob eine prophylaktische Schädelbestrahlung
+  stattfand oder darauf verzichtet wurde, steht in prophylacticCranialIrradiationStatus; die Bestrahlung
+  selbst wird hier erfasst.
+care_process:
+  trigger: Eine Strahlentherapie beginnt oder ist abgeschlossen.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Bestrahlungsserie und Zielgebiet ein Eintrag.
+  responsible_roles:
+  - radiation-oncologist
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_0vb4x4m
+    label: Radiotherapie durchführen [LC SoS 6.1]
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_1mvnvbc
+    label: Sonstige Therapie durchführen
+evidence:
+  guideline_references:
+  - source: strlschg
+    section: '§ 85 Abs. 1 Satz 1 und Satz 2 Nr. 2: Zeitpunkt und Art jeder Anwendung ionisierender Strahlung
+      oder radioaktiver Stoffe am Menschen sind unverzüglich aufzuzeichnen'
+    accessed: '2026-12-26'
+  - source: obds-2021
+    section: 'Felder 14.2 bis 14.4 und 14.7: Bezug zur Operation, bestrahlte Körperregion, Seite und Art
+      der Anwendung, jeweils mit festem Schlüssel'
+    accessed: '2026-12-26'
+    locator: S. 20 bis 23
+  - source: obds-xsd-3.1.0
+    section: 'ST_Typ: Je Bestrahlung eine von vier Anwendungsarten mit höchstens einem Zielgebiet; Kontakttherapie
+      entweder interstitiell oder endokavitär, metabolische Therapie mit Typ; Bezug zur Operation Pflicht'
+    accessed: '2026-12-26'
+  - source: bkrg
+    section: '§ 5 Abs. 1 Nr. 3 Buchst. b Doppelbuchst. dd bis ff: Die Krebsregister übermitteln Stellung
+      zur Operation, Zielgebiet und Art der Anwendung an das Zentrum für Krebsregisterdaten'
+    accessed: '2026-12-26'
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 18: Zahl der Patient:innen mit Lungenkarzinom und erster Bestrahlung im Brustraum,
+      nicht nur Primärfälle; Vorgabe mindestens 50'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 18
+  - source: dkg-eb-radioonkologie-o1
+    section: 'Kap. 7.3 und 7.14: Serien mit eigenem Bestrahlungsplan dürfen einzeln gezählt werden; über
+      10 % länger als verordnet sollte die Behandlung nur bei begründeten Pausen dauern'
+    accessed: '2026-12-26'
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.4, Empf. 8.67: NSCLC Stadium II/III ohne Operation: Unterbrechungen, die eine Strahlentherapie
+      verlängern, sollen vermieden werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '4'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 273
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 10.4.7, Empf. 10.20: Bei Tumorstenose der zentralen Atemwege kann im Einzelfall eine
+      endoluminale Brachytherapie angeboten werden (starker Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 467
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 Nr. 6 und § 7 Abs. 1: Der Abschluss einer Strahlentherapie
+      ist Meldeanlass; ihre Art ist innerhalb von vier Wochen zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Strahlentherapie
+  - Radiotherapie
+  - Bestrahlungsserie
+  - Zielgebiet
+  - Brachytherapie
+  - Krebsregister
+  - oBDS
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat radiotherapyCourse), 2026-12-26 an
+      den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Beginn und Ende, Ziel und Endegrund in eigene Elemente ausgelagert; Werte nach den Anwendungsarten
+        des Registers ergänzt, Kontakttherapie getrennt nach interstitiell und endokavitär; Typ der metabolischen
+        Therapie und Stellung zur Operation aufgenommen; Belege aus Strahlenschutzgesetz, Bundeskrebsregisterdatengesetz,
+        Basisdatensatz und DKG-Kennzahl 18 ergänzt; Verweise auf nicht aufgenommene Elemente entfernt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: mapping
+  status: open
+  text: 'Das Schema 3.1.0 erlaubt je Bestrahlung nur ein Zielgebiet. Wie wird eine Serie gemeldet, die
+    mit einem Plan Primärtumor und Lymphknoten im Mediastinum umfasst: mit zwei Einträgen oder mit einem
+    Schlüssel wie 9.14 (Involved Field)?'
+- id: I2
+  type: mapping
+  status: open
+  text: Stellung zur Operation, Ziel und Endegrund gelten im Schema für die ganze Meldung, Zielgebiet
+    und Art der Anwendung dagegen je Bestrahlung. Wie wird gemeldet, wenn sich mehrere Serien einer Meldung
+    darin unterscheiden?
+- id: I3
+  type: mapping
+  status: open
+  text: Das Register unterscheidet bei der Kontakttherapie nur interstitiell (I) und endokavitär (K).
+    In SNOMED CT zählt die endoluminale Brachytherapie in einem Bronchus zur endokavitären. Gilt im Register
+    dafür ebenfalls K?
+- id: I4
+  type: clinical
+  status: open
+  text: Ab welcher Dauer zählt eine Pause als Unterbrechung? Das Register nennt mehr als 3 Kalendertage,
+    aber nur beim Endegrund F. Empf. 8.67 nennt keine Dauer.
+- id: I5
+  type: modelling
+  status: open
+  text: Das Pfadmodell der Therapie hat für die Strahlentherapie nur den Schritt „Radiotherapie durchführen“.
+    Schritte für die Bestrahlungsplanung, die rechtfertigende Indikation und die prophylaktische Schädelbestrahlung
+    fehlen. Sollen sie ergänzt werden?
+related_elements:
+- relation: hasPart
+  target: mihub.lung.treatment.radiotherapyPeriod.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.radiotherapyIntent.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.radiotherapyDoseFractionation.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.radiotherapyFractionationScheme.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.radiotherapyTechnique.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.chemoradiotherapySequence.v0.1
+- relation: hasPart
+  target: mihub.lung.treatment.radiotherapyEndReason.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.justifyingIndicationTreatment.v0.1
+- relation: isPartOf
+  target: mihub.lung.primarycare.cancerTreatmentHistory.v0.1
+- relation: dependsOn
+  target: mihub.lung.treatment.treatmentInformedConsent.v0.1

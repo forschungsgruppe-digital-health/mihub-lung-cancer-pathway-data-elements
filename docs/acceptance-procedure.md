@@ -124,8 +124,8 @@ Ergebnisdatei ein.
 **Was die Mappe je Element zeigt:** deutsche Bezeichnung, Definition aus dem Katalog, einzutragende Werte, Zeitpunkt und Rolle, Schritt im Pfadmodell und
 offene Frage. Auswahlwerte aus fremden Terminologien stehen aus Lizenzgründen teils auf Englisch.
 
-**Schritt im Pfadmodell:** Die Angabe kommt aus `care_process.pathway_refs`. Hinterlegt ist sie bei 165 von 175 Elementen. Bei den übrigen zehn wurde kein
-passender Schritt gefunden ([Audit-Log](audit-log.md) §39); dort steht „kein Schritt hinterlegt“. Kommt ein Schritt nicht aus dem Modell der eigenen Phase,
+**Schritt im Pfadmodell:** Die Angabe kommt aus `care_process.pathway_refs`. Hinterlegt ist sie bei 306 von 320 Elementen. Bei den übrigen 14 wurde kein
+passender Schritt gefunden ([Audit-Log](audit-log.md) §39 und §41); dort steht „kein Schritt hinterlegt“. Kommt ein Schritt nicht aus dem Modell der eigenen Phase,
 steht der Name des Modells in Klammern dahinter. Die Zuordnung ist KI-gestützt und noch nicht klinisch geprüft.
 
 **Pflege:** Stellen, Themen, Namen der Pfadmodelle und Texte stehen in [`config.yaml`](../templates/acceptance/config.yaml), die Fragen je Element in

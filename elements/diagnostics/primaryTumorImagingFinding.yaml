@@ -1,0 +1,276 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.primaryTumorImagingFinding.v0.1
+uuid: a0c81cac-e3d9-4ce8-bcde-799df92ba1c4
+schema_version: '2.1'
+name: primaryTumorImagingFinding
+label_de: 'Primärtumor in der Bildgebung: Lage, Größe und Einschmelzung'
+definition_de: Angabe aus der Staging-Bildgebung, ob der Primärtumor zentral oder weiter außen in der
+  Lunge (peripher) liegt. Dazu gehören seine größte Ausdehnung und ob er eingeschmolzen ist (Hohlraum
+  im Tumor).
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Vier Werte: „sehr zentral“ (im proximalen Bronchialbaum oder dicht an der Speiseröhre), „zentral“,
+    „peripher“ und „peripher im äußeren Drittel der Lunge“. Zentral = C159213 und peripher = C159212 aus
+    dem NCI Thesaurus (NCIt); allgemeiner sind SNOMED CT 26216008 und 14414005. Für „sehr zentral“ und
+    „äußeres Drittel“ gibt es in SNOMED CT, LOINC und NCIt keinen Code (Suche 2026-12-27); diese Werte
+    als Text eintragen. Der Elementcode NCIt C159210 ist die Überschrift einer Frage zur Lage des Tumors
+    im Lungengewebe. Die NCIt-Codes kennt nur der MII TermServ (NCIt 26.0.5). Teilangaben: größte Ausdehnung
+    in mm = SNOMED CT 371479009 „Tumor size, largest dimension“ oder LOINC 33728-7 „Size.maximum dimension
+    in Tumor“; Einschmelzung ja oder nein, Näherung SNOMED CT 301863008 „Cavitation of lung“ (meint jeden
+    Hohlraum in der Lunge, nicht nur im Tumor).'
+  codings:
+  - system: ncit
+    code: C159210
+    display: Lung Parenchyma Tumor Location
+    role: concept
+  - system: ncit
+    code: C159213
+    display: Central Lung Parenchyma Tumor
+    role: value
+  - system: snomed-ct
+    code: '26216008'
+    display: Central
+    role: value
+  - system: ncit
+    code: C159212
+    display: Peripheral Lung Parenchyma Tumor
+    role: value
+  - system: snomed-ct
+    code: '14414005'
+    display: Peripheral
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-bildgebung/StructureDefinition/mii-pr-bildgebung-radiologische-beobachtung
+  resource: Observation
+  path: Observation.value[x]:valueCodeableConcept (Lage); Observation.component (Einschmelzung)
+  notes: MII KDS Bildgebung 2027.0.0. Code und Wert sind Pflicht. Ein SNOMED-Code in Observation.code
+    ist freiwillig und muss aus der Werteliste für Befunde und Bildgebungsmerkmale stammen; für die Lage
+    eines Tumors fand sich dort keiner. NCIt C159210 ist als Coding erlaubt. Im oBDS 3.1.0 gibt es für
+    die Lunge kein Feld dafür, ob der Tumor zentral oder peripher liegt, wie groß er ist oder ob er eingeschmolzen
+    ist.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorgroesse
+  resource: Observation
+  path: Observation.value[x] (valueQuantity)
+  notes: MII KDS Onkologie 2026.0.3, nur für die größte Ausdehnung. Laut Beschreibung stammt das Profil
+    aus dem oBDS-Modul für Brustkrebs; auf dieses Organ ist es nicht beschränkt. Pflicht sind der Code
+    LOINC 21889-1 „Size Tumor“ und der Zeitpunkt, bei Bildgebung der Tag der Untersuchung. Die Einheit
+    mm ist fest; SNOMED CT 371479009 ist zusätzlich möglich.
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueCodeableConcept (Lage); Observation.component (größte Ausdehnung, Einschmelzung)
+  notes: FHIR R4 (4.0.1), ohne Profil; fasst alle drei Angaben in einem Eintrag zusammen.
+instruction_de: 'Nach der Staging-CT je Primärtumor eine Lage eintragen, dazu die größte Ausdehnung in
+  Millimetern und ob der Tumor eingeschmolzen ist (ja oder nein). Passen zwei Werte, den genaueren nehmen.
+  „Sehr zentral“ meint Tumoren im proximalen Bronchialbaum oder dicht an der Speiseröhre (Empf. 8.11).
+  Für „zentral“ nennt die Leitlinie nur bei der stereotaktischen Bestrahlung eine Grenze: bis 2 cm um
+  den proximalen Bronchialbaum (S. 213). Das äußere Drittel ist bei Tumoren bis 2 cm wichtig, weil dann
+  eine kleinere Operation genügen kann (Empf. 8.8 und 8.14). Verbindlichkeit: Leitlinie. Nach der Lage
+  richten sich die Gewebeentnahme (Empf. 6.15, soll; Empf. 6.16, sollte; Empf. 6.22, kann) und die Dosis
+  der stereotaktischen Bestrahlung (Empf. 8.11, soll). Bei zentralen Tumoren sollte, wenn es technisch
+  geht, eine Manschettenresektion verhindern, dass ein ganzer Lungenflügel entfernt werden muss (Empf.
+  8.9 und 8.35). Im Stadium II und III soll das erste Tumorboard auch nach der Lage festlegen, ob der
+  Tumor vollständig entfernt werden kann, und das dokumentieren (Empf. 8.30). Die größte Ausdehnung geht
+  in die T-Kategorie ein (Tab. 21); dabei ist auf den invasiven Anteil zu achten (S. 150). Ist der Tumor
+  schon vor der Behandlung eingeschmolzen, sollten die Risiken der Behandlungen gegeneinander abgewogen
+  werden (Empf. 8.60). Das Strahlenschutzgesetz (StrlSchG) verlangt, den Befund der Untersuchung aufzuzeichnen
+  (§ 85 Abs. 1 Satz 2 Nr. 4). Dass Lage, Größe oder Einschmelzung dabei eigens festzuhalten sind, verlangt
+  keine der gelesenen Quellen.'
+constraints_de: Lappen und Hauptbronchus stehen in tumorLocalisation, die Seite in primaryTumorLaterality,
+  das Einwachsen in Nachbarstrukturen in der T-Kategorie (clinicalTnmClassification). Das Ergebnis der
+  ersten Bildgebung bei Verdacht steht in initialChestImagingFinding, der Befund eines Lungenrundherds
+  in Früherkennung und Rundherdabklärung in pulmonaryNoduleFinding, seine Größe in noduleSizeMeasurement;
+  dort zählt das Volumen oder der mittlere Durchmesser, hier die größte Ausdehnung. Angaben zum Operationspräparat
+  stehen in pathologicalTumorSize (Größe) und resectionPathologyReport (Lage). Auffällige Lymphknoten
+  stehen in regionalLymphNodeImagingFinding, der Bericht zur Untersuchung in diagnosticReportDocument.
+care_process:
+  trigger: Die CT zum Staging ist befundet.
+  frequency:
+    patterns:
+    - per-imaging-event
+    notes: Je Untersuchung und Primärtumor ein Eintrag.
+  responsible_roles:
+  - radiologist
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_0nm0rm6
+    label: Bildgebende Staging-Untersuchungen, Lane Radiologie
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_091fe3d
+    label: Gewebeentnahme durchführen, Lane Pneumologie
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_11lo34m
+    label: Gewebeentnahme durchführen, Lane Radiologie
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.1, Empf. 6.15: Liegt der Tumor zentral, soll die Diagnose zuerst mit der Bronchoskopie
+      und mehreren Arten der Probenentnahme gesichert werden (starker Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 128
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.1, Empf. 6.16: Bei peripheren Tumoren ab 2 cm sollte durch die Brustwand oder
+      bronchoskopisch unter radiologischer Kontrolle Gewebe entnommen werden (starker Konsens, geprüft
+      2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '2'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 128
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.1, Empf. 8.11 mit Hintergrundtext: Die Dosis der stereotaktischen Bestrahlung soll
+      sich nach der Lage richten; als zentral galt in einer Studie ein Abstand bis 2 cm zum proximalen
+      Bronchialbaum (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 210, 213
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.1, Empf. 8.8 (Grad A/0): Ist im Stadium I keine Lobektomie möglich, kann bis 2
+      cm im äußeren Lungendrittel bei gesichertem N0 auch eine Keilresektion angeboten werden (starker
+      Konsens, geprüft 2026)'
+    recommendation_grade: '0'
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 209
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.2, Empf. 8.14: Bis 2 cm im äußeren Lungendrittel ist die Segmentresektion der Lobektomie
+      bei gesichertem N0 und ausreichendem Abstand gleichwertig (starker Konsens, modifiziert 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 215
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.1 und 8.5.2, Empf. 8.9 und 8.35: Bei zentralen Tumoren sollte möglichst eine Manschettenresektion
+      verhindern, dass ein ganzer Lungenflügel entfernt wird (starker Konsens, geprüft 2026; Konsens,
+      neu 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 209, 246
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.5.1 und 8.5.3, Empf. 8.30 und 8.60: Das erste Tumorboard soll auch nach der Lage
+      festlegen, ob der Tumor vollständig entfernt werden kann, und das dokumentieren; bei schon eingeschmolzenen
+      Tumoren sollten die Risiken der Behandlungen verglichen werden (starker Konsens, modifiziert 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 234, 266
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1 und 6.5.1.1.1, Tab. 21: Die T-Kategorie richtet sich auch nach der größten Ausdehnung
+      des Tumors, mit Grenzen von 1 bis 7 cm; dabei ist auf den invasiven Anteil zu achten'
+    accessed: '2026-12-26'
+    locator: S. 150, 152–153
+  - source: strlschg
+    section: '§ 85 Abs. 1 Satz 2 Nr. 4: Der Befund einer Untersuchung mit ionisierender Strahlung ist
+      aufzuzeichnen'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Primärtumor
+  - Tumorlage
+  - zentral
+  - peripher
+  - Tumorgröße
+  - Einschmelzung
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Neues Element; aufgenommen, weil sich Gewebeentnahme, Operation und Dosis der stereotaktischen
+        Bestrahlung nach der Lage richten; Einschmelzung und größte Ausdehnung sind Teilangaben
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 9 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Ab welchem Abstand zum Bronchialbaum gilt ein Tumor als zentral, wenn es um Gewebeentnahme oder
+    Operation geht? Die Leitlinie nennt nur für die stereotaktische Bestrahlung eine Grenze (S. 213).
+- id: I2
+  type: clinical
+  status: open
+  text: Empf. 8.11 beschreibt „sehr zentral“ nach dem Sitz des Tumors, der Hintergrundtext (S. 213) nach
+    dem Zielvolumen der Bestrahlung. Dieses steht beim Staging noch nicht fest. Welche Beschreibung soll
+    gelten?
+- id: I3
+  type: clinical
+  status: open
+  text: Wie misst man das äußere Drittel der Lunge? Die gelesenen Quellen sagen es nicht.
+- id: I4
+  type: clinical
+  status: open
+  text: Ab welcher Größe oder Form des Hohlraums gilt ein Tumor als eingeschmolzen? Die gelesenen Quellen
+    nennen keine Schwelle.
+- id: I5
+  type: modelling
+  status: open
+  text: Ob ein peripherer Tumor an der Pleura liegt, bestimmt mit, wie die Biopsie durch die Brustwand
+    gesteuert wird (Empf. 6.23 und 6.24). Soll „pleuraständig“ als Wert oder Teilangabe dazukommen?
+- id: I6
+  type: scope
+  status: open
+  text: Für den Pancoast-Tumor an der Lungenspitze sieht die Leitlinie eine eigene Behandlung vor (Empf.
+    8.22 bis 8.24) und eine MRT zur Ausbreitung (Empf. 6.10); sie beschreibt auch, wann der Begriff passt
+    (S. 153). Kein Element des Katalogs hält diese Lage fest. Soll sie hier als Wert oder Teilangabe dazukommen?
+- id: I7
+  type: modelling
+  status: open
+  text: Für die T-Kategorie zählt auch, wie groß der invasive Anteil ist (S. 150). Ob eine kleinere Operation
+    genügt, sollte auch davon abhängen, wie viel vom Tumor in der CT solide ist und wie viel Milchglas
+    (S. 217). Wie der invasive Anteil in der CT gemessen wird, sagen die gelesenen Quellen nicht. Soll
+    die Größe des soliden Anteils als Teilangabe dazukommen?
+- id: I8
+  type: modelling
+  status: open
+  text: Die Lage wird schon für die Gewebeentnahme gebraucht (Empf. 6.15 und 6.16). Im Pfadmodell läuft
+    diese gleichzeitig mit der Bildgebung zum Staging. Soll die Lage schon aus der ersten CT (ctThoraxInitialEntry)
+    eingetragen werden?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.stagingCtThoraxAbdomen.v0.1

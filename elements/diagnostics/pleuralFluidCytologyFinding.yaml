@@ -1,0 +1,218 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.diagnostics.pleuralFluidCytologyFinding.v0.1
+uuid: e71931a8-3fb1-476b-8706-bf68b788b6f5
+schema_version: '2.1'
+name: pleuralFluidCytologyFinding
+label_de: Zytologischer Befund des Pleuraergusses
+definition_de: Ergebnis der zytologischen Untersuchung der Flüssigkeit aus einer Pleurapunktion in der
+  Diagnostik. Es sagt, ob Tumorzellen nachgewiesen sind. Je Punktion gibt es einen Eintrag.
+phase: diagnostics
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  binding_strength: extensible
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Werte: Tumorzellen nachgewiesen = 167973009, keine Tumorzellen nachgewiesen = 309309002. Der
+    zweite Code heißt nur, dass die Zytologie nichts nachgewiesen hat; dass Tumorzellen gemeint sind,
+    ergibt sich aus dem Element. 3391005 „Negative for tumor cells“ nennt sie ausdrücklich, ist in SNOMED
+    CT aber ein histologischer Befund. Teilangaben: blutig (167954005 „Pleural fluid bloodstained“), Exsudat
+    (167977005 „Exudate pleural fluid“, Gegenstück 167976001 „Transudate pleural fluid“) und Beurteilung
+    der Ursache (Text: ob der Erguss trotz negativer Zytologie dem Tumor zugerechnet wird, S3-Leitlinie
+    S. 159). LOINC 47523-6 (Cytology report of Body fluid Cyto stain) bezeichnet den Bericht, nicht den
+    einzelnen Befund.'
+  codings:
+  - system: loinc
+    code: 55602-7
+    display: Microscopic observation [Identifier] in Pleural fluid by Cyto stain
+    role: concept
+  - system: snomed-ct
+    code: '167973009'
+    display: 'Pleural fluid: malignant cells present'
+    role: value
+  - system: snomed-ct
+    code: '309309002'
+    display: Not detected by cytology
+    role: value
+standard_mappings:
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-patho/StructureDefinition/mii-pr-patho-finding
+  resource: Observation
+  path: Observation.valueCodeableConcept; Observation.component; Observation.specimen; Observation.partOf
+  notes: MII KDS Pathologie 2026.0.2. Das Profil verlangt einen Code für die Beobachtung (bevorzugt LOINC),
+    die Kategorie laboratory und den Abschnitt des Befundberichts. Blutig, Exsudat und Ursache in component,
+    als Code oder Text (boolean lässt das Profil dort nicht zu), Probe in specimen, Bezug zur Entnahme
+    in partOf. Der onkologische Basisdatensatz (oBDS 3.1.0) hat kein eigenes Feld für die Zytologie des
+    Pleuraergusses.
+instruction_de: 'Nach jeder Pleurapunktion zur Klärung der Ursache einen Eintrag anlegen, sobald der Befund
+  der Pathologie vorliegt, auch wenn er negativ ist. Den Eintrag mit der Entnahme verknüpfen (tissueSamplingProcedure)
+  und angeben, ob der Erguss blutig und ob er ein Exsudat ist. Sind Tumorzellen nachgewiesen, gilt der
+  Erguss als maligne (S3-Leitlinie S. 453). Sind keine nachgewiesen, angeben, ob der Erguss nach der klinischen
+  Beurteilung trotzdem dem Tumor zugerechnet wird (S. 159). Nach höchstens zwei negativen Befunden sollte
+  eine Thorakoskopie folgen, wenn die Ursache für die Therapie entscheidend ist oder ein palliativer Eingriff
+  angezeigt ist (Empf. 6.26). Verbindlichkeit: Leitlinie (Empf. 6.25 und 6.26 zur Untersuchung); eine
+  eigene Pflicht zur Dokumentation nennt sie nicht.'
+constraints_de: Die Punktion zur Klärung der Ursache steht in tissueSamplingProcedure, eine Punktion zur
+  Entlastung in localInterventionalProcedure, der ganze Bericht in structuredPathologyReport. Gewebe aus
+  der Pleura gehört in metastasisPathologyFinding. Die Kategorie M1a bei malignem Erguss steht in clinicalTnmClassification,
+  der Tumortyp in tumorHistology. Beim kleinzelligen Lungenkarzinom steht die Einteilung in Limited oder
+  Extensive Disease in sclcDiseaseExtent; wie ein maligner Erguss dort zählt, ist uneinheitlich (S3-Leitlinie
+  S. 411).
+care_process:
+  trigger: Der zytologische Befund zu einem Pleurapunktat liegt vor.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Punktion ein Eintrag.
+  responsible_roles:
+  - pathologist
+  role_notes: Den zytologischen Befund erstellt die Pathologie. Ob der Erguss trotz negativer Zytologie
+    dem Tumor zugerechnet wird, hängt auch von der klinischen Beurteilung ab (S3-Leitlinie S. 159); wer
+    sie einträgt, nennt die Leitlinie nicht.
+  pathway_refs:
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1sdfc6d
+    label: Material untersuchen
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_091fe3d
+    label: Gewebeentnahme durchführen, Lane Pneumologie
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.4, Empf. 6.25: Bei einem Pleuraerguss soll eine Pleurapunktion die Ursache klären
+      (Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 133
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.4, Empf. 6.26: Nach höchstens zwei negativen Zytologien sollte eine Thorakoskopie
+      folgen, wenn die Ursache für die Therapie entscheidend oder ein palliativer Eingriff angezeigt ist
+      (starker Konsens, geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 133
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 10.1, Fußnote zu Empf. 10.1 und 10.2: Ein Pleuraerguss heißt maligne, wenn darin bösartige
+      Zellen oder bösartiges Gewebe nachgewiesen sind'
+    accessed: '2026-12-26'
+    locator: S. 453
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1.1.4, Erläuterung zu Tab. 25: Sind mehrere Zytologien negativ, ist der Erguss
+      weder blutig noch Exsudat und spricht die Klinik gegen den Tumor, sollte er im Staging nicht zählen'
+    accessed: '2026-12-26'
+    locator: S. 159
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.3.3.5, Hintergrund: Vor Operation oder Bestrahlung mit Heilungsabsicht sollte bei
+      ungeklärtem Erguss und unauffälliger Zytologie eine Thorakoskopie folgen'
+    accessed: '2026-12-26'
+    locator: S. 134
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Hintergrund: Nach einem europäischen Konsens zum NSCLC schließt ein maligner
+      Pleuraerguss das Behandlungskonzept mit Heilungsabsicht bei wenigen Metastasen aus'
+    accessed: '2026-12-26'
+    locator: S. 393
+  - source: onkopedia-nsclc-2025-04
+    section: 'Kap. 5.2.1, Tab. 3: Bei Pleuraerguss Pleurapunktion, gegebenenfalls Biopsie der Pleura und
+      Thorakoskopie'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 13
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 5.2.1, Tab. 2, Stufe 4: Pleurapunktion bei Erguss ohne Organmetastasen; ist sie negativ,
+      Thorakoskopie zum Nachweis eines Tumorbefalls der Pleura'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 11
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Pleuraerguss
+  - Pleurapunktion
+  - Zytologie
+  - Staging
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat pleuralEffusionWorkup), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet;
+        früherer Name pleuralEffusionWorkup
+    - date: '2026-12-26'
+      change: 'Umbenannt; Elementcode für den Befund (LOINC 55602-7: Microscopic observation [Identifier]
+        in Pleural fluid by Cyto stain) statt des Codes für den Bericht und Werte wie in Frage D9 empfohlen,
+        Angaben blutig, Exsudat und Ursache ergänzt'
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Empf. 6.26 sieht die Thorakoskopie nach höchstens zwei negativen Zytologien vor. Der Text auf
+    S. 134 (vor kurativer Therapie) und Onkopedia SCLC (Druckfassung S. 11) nennen keine Zahl. Genügt
+    eine einzige negative Zytologie?
+- id: I2
+  type: clinical
+  status: open
+  text: Für eine unklare Zytologie und für eine nicht verwertbare Probe nennen die Quellen beim Pleuraerguss
+    keinen Wert. Soll es sie geben, zum Beispiel „Befund unklar“ wie in regionalLymphNodePathologyFinding
+    oder SNOMED CT 112631006 „Specimen unsatisfactory for diagnosis“?
+- id: I3
+  type: scope
+  status: open
+  text: Auch ein maligner Perikarderguss zählt als M1a (S3-Leitlinie S. 159). Dafür gibt es kein Element.
+    Soll dieses Element beide Ergüsse umfassen?
+- id: I4
+  type: modelling
+  status: open
+  text: Eine Punktion kann zugleich die Ursache klären und entlasten. Soll sie dann in tissueSamplingProcedure
+    und in localInterventionalProcedure stehen?
+- id: I5
+  type: modelling
+  status: open
+  text: Ob ein Erguss trotz negativer Zytologie dem Tumor zugerechnet wird, ergibt sich aus mehreren Befunden
+    und der klinischen Beurteilung (S3-Leitlinie S. 159). Gehört diese Angabe zu jeder Punktion oder einmal
+    zum Erguss, und wer trägt sie ein?
+- id: I6
+  type: clinical
+  status: open
+  text: Woran wird ein Exsudat erkannt? Die S3-Leitlinie nennt es als Merkmal (S. 159), aber kein Kriterium.
+- id: I7
+  type: terminology
+  status: open
+  text: Für „keine Tumorzellen nachgewiesen“ steht hier ein Code der Zytologie (309309002). An den anderen
+    Entnahmeorten, wo auch Gewebe untersucht wird, steht ein histologischer Code. Soll der Code überall
+    gleich sein?
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.diagnostics.tissueSamplingProcedure.v0.1
+- relation: isPartOf
+  target: mihub.lung.diagnostics.structuredPathologyReport.v0.1

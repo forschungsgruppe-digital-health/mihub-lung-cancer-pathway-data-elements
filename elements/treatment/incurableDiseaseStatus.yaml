@@ -1,0 +1,205 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.incurableDiseaseStatus.v0.1
+uuid: c91824d2-9215-4689-9951-e94fbc69244b
+schema_version: '2.1'
+name: incurableDiseaseStatus
+label_de: Erkrankung als nicht heilbar eingestuft
+definition_de: Angabe, ob die Krebserkrankung dieser Patient:in als nicht heilbar eingestuft ist. Nicht
+  heilbar heißt, dass keine nennenswerte Aussicht besteht, sie mit einer tumorspezifischen Therapie auszuheilen.
+  Dazu gehören das Datum der Einstufung und der Grund.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: versorgungskontext
+datatype: boolean
+cardinality: 0..*
+value_set:
+  standard_binding_status: no-standard-found
+  notes: 'Ja oder nein, ohne Code. SNOMED CT und LOINC haben keinen Begriff für eine nicht heilbare Krebserkrankung
+    (Suche am MII TermServ, an tx.fhir.de und an tx.fhir.org, Stand 2026-12-26). Zwei Begriffe liegen
+    nahe, werden aber nicht benutzt. 300936002 Terminal illness hat keine Definition: Der englische Name
+    ist enger, denn eine nicht heilbare Erkrankung kann viele Jahre dauern; die deutsche Fassung führt
+    daneben ein weiter gefasstes Synonym. 363676003 Palliative intent bezeichnet die Absicht einer Behandlung,
+    nicht die Erkrankung. Teilangaben: Datum der Einstufung und Grund als kurzer Text.'
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Observation
+  resource: Observation
+  path: Observation.valueBoolean; Observation.effectiveDateTime; Observation.focus; Observation.note
+  notes: effectiveDateTime ist das Datum der Einstufung, focus verweist auf die Krebsdiagnose, note nimmt
+    den Grund auf. Observation.code ist Pflicht, ein Standardcode fehlt. Der onkologische Basisdatensatz
+    (oBDS 3.1.0) und der MII KDS Onkologie 2026.0.3 haben kein Feld dafür; sie kennen nur das Ziel der
+    einzelnen Behandlung.
+instruction_de: 'Für jede Patient:in einzeln beurteilen und mit Datum eintragen. Dazu den Grund kurz angeben.
+  Die S3-Leitlinie Palliativmedizin nennt vier Gesichtspunkte: wie die Krankheit ohne Behandlung verläuft,
+  wie stark und wie sicher eine Behandlung den Verlauf beeinflussen kann, welche Behandlungen verfügbar
+  sind und ob die Patient:in sie annehmen will. Ändert sich die Einschätzung, einen neuen Eintrag anlegen.
+  Verbindlichkeit: Zertifizierung (Erhebungsbogen der Deutschen Krebsgesellschaft, DKG, 9.1: Das Zentrum
+  muss festhalten, wie viele Primärfälle nicht heilbar erkrankt sind). Auch zehn der elf Qualitätsindikatoren
+  der S3-Leitlinie Palliativmedizin zählen nur Patient:innen mit dieser Diagnose. Den Eintrag je Patient:in,
+  das Datum und den Grund verlangt keine Quelle ausdrücklich.'
+constraints_de: 'Das Stadium (tnmStage, sclcDiseaseExtent) entscheidet nicht allein: Die S3-Leitlinie
+  Lungenkarzinom zählt Stadium IV beim nicht-kleinzelligen und Extensive Disease beim kleinzelligen Lungenkarzinom
+  als nicht heilbar. Beim nicht-kleinzelligen Lungenkarzinom mit wenigen Fernmetastasen kann Heilung trotzdem
+  das Ziel sein; diese Prüfung steht in oligometastaticDiseaseStatus. Ob eine Therapie heilen oder lindern
+  soll, steht in treatmentIntent, das vereinbarte Ziel in goalOfCare. Ob ein Rückfall noch heilbar ist,
+  steht in curativeRecurrencePotential, die Krankheitsphase in der Palliativversorgung in illnessPhase.
+  Nicht heilbar heißt nicht, dass das Lebensende nah ist.'
+care_process:
+  trigger: Ergebnis der Behandlungsplanung nach der Diagnose; erneut bei Rückfall, neuen Metastasen oder
+    geänderter Einschätzung.
+  frequency:
+    patterns:
+    - per-update
+    notes: Einen festen Abstand nennt keine Quelle.
+  responsible_roles:
+  - primary-treating
+  - tumor-board
+  role_notes: Wer die Einstufung trifft, legt keine Quelle fest. Über die Nichtheilbarkeit klären die
+    primär behandelnden Ärzt:innen auf (S3-Leitlinie Palliativmedizin, S. 52).
+  pathway_refs:
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Gateway_15zpefu
+    label: Nicht heilbare Erkrankung?
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_Tumorboard
+    label: Thorax-Onkologisches Tumorboard durchführen
+  - model: lung-cancer-palliative-care-pathway.bpmn
+    element_id: Event_1p7m63o
+    label: Patient:in mit gesicherter Lungenkrebsdiagnose, palliativ/nicht-heilbar
+evidence:
+  guideline_references:
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 9.1: Das Zentrum muss festhalten, wie viele Primärfälle nicht heilbar erkrankt sind;
+      mit dieser Diagnose beginnen die zwei Monate für das Angebot der Palliativversorgung'
+    accessed: '2026-12-26'
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 24, Tabelle 75: Zehn der elf Qualitätsindikatoren zählen nur Patient:innen mit der
+      Diagnose einer nicht heilbaren Krebserkrankung in allgemeiner oder spezialisierter Palliativversorgung'
+    accessed: '2026-12-26'
+    locator: S. 636–644
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 3, Glossar Nicht-Heilbarkeit: Der Begriff ist nicht einheitlich definiert; gemeint
+      ist eine Lage ohne nennenswerte Aussicht auf Ausheilung. Vier Kriterien werden genannt'
+    accessed: '2026-12-26'
+    locator: S. 39
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 3, Glossar Nicht-Heilbarkeit: Ist Heilung wenig wahrscheinlich, aber möglich, etwa
+      bei wenigen Metastasen, sind beide Einstufungen vertretbar'
+    accessed: '2026-12-26'
+    locator: S. 40
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 5.2, Prognoseeinschätzung: Die Einstufung beruht auf Wahrscheinlichkeiten; deshalb
+      muss jeder Einzelfall für sich beurteilt werden'
+    accessed: '2026-12-26'
+    locator: S. 53
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 14.2, Hintergrund: Als Gruppe der nicht heilbar Erkrankten gelten NSCLC im Stadium
+      IV und SCLC mit Extensive Disease'
+    accessed: '2026-12-26'
+    locator: S. 476
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.14, Statement 8.152: Beim nicht-kleinzelligen Lungenkarzinom mit wenigen Fernmetastasen
+      hat die örtliche Behandlung aller Herde, zusätzlich zur Systemtherapie, Heilung zum Ziel (Konsens,
+      geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 389
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.2, Empf. 8.2: Nicht heilbar Erkrankte sollen früh nach der Diagnose Palliativberatung
+      und -versorgung angeboten bekommen (Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 202
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - nicht heilbar
+  - unheilbar
+  - inkurabel
+  - Stadium IV
+  - Extensive Disease
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat incurableDiseaseStatus), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Phase Therapie statt Palliativ, Kardinalität auf 0..* gesetzt, lokaler Code entfernt, Bedeutung
+        und Gesichtspunkte aus beiden S3-Leitlinien ergänzt; die Vorgabe, dass das Zentrum die Gruppe
+        selbst definiert, ist im Erhebungsbogen K1 gestrichen und entfällt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 8 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Wann gilt eine Erkrankung im Katalog als nicht heilbar? Die S3-Leitlinie Lungenkarzinom nennt
+    Stadium IV und Extensive Disease (S. 476), die S3-Leitlinie Palliativmedizin verlangt ein Urteil im
+    Einzelfall (S. 53). Der Erhebungsbogen der DKG sagt nicht, wie die Gruppe abzugrenzen ist. Offen sind
+    vor allem wenige Fernmetastasen und örtlich weit fortgeschrittene Tumoren.
+- id: I2
+  type: clinical
+  status: open
+  text: Zu den vier Gesichtspunkten der S3-Leitlinie Palliativmedizin gehört, ob die Patient:in eine Behandlung
+    annehmen will (S. 39). Gilt die Erkrankung als nicht heilbar, wenn sie eine Therapie mit Aussicht
+    auf Heilung ablehnt?
+- id: I3
+  type: clinical
+  status: open
+  text: 'Wer trifft die Einstufung und welcher Tag zählt: Befund, Tumorkonferenz oder Gespräch? Nach dem
+    Erhebungsbogen der DKG laufen ab der Diagnose der nicht heilbaren Erkrankung die zwei Monate für das
+    Angebot der Palliativversorgung.'
+- id: I4
+  type: terminology
+  status: open
+  text: '300936002 Terminal illness ist nicht eindeutig: Der englische Name ist enger als dieses Element,
+    ein Synonym in der deutschen Fassung ist so weit wie dieses Element, eine Definition fehlt. Soll der
+    Code genommen oder bei SNOMED CT ein eigener Begriff beantragt werden?'
+- id: I5
+  type: modelling
+  status: open
+  text: Lässt sich die Angabe aus treatmentIntent ableiten? Dagegen spricht, dass treatmentIntent ohne
+    tumorgerichtete Therapie leer bleibt.
+- id: I6
+  type: scope
+  status: open
+  text: Das Element steht in der Therapie. Die Einstufung kann sich aber auch in Nachsorge, Surveillance
+    und Palliativversorgung ändern. Soll ein Element für alle Phasen gelten?
+- id: I7
+  type: privacy
+  status: open
+  text: Die Angabe ist belastend und schutzbedürftig. Vor der produktiven Nutzung braucht es ein Zugriffskonzept.
+    Es muss auch regeln, ob die Patient:in den Eintrag vor dem Aufklärungsgespräch sehen kann.

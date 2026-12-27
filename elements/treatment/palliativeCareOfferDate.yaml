@@ -1,0 +1,196 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.palliativeCareOfferDate.v0.1
+uuid: b0be7dd9-0eda-4d83-af87-dd904b91b7a4
+schema_version: '2.1'
+name: palliativeCareOfferDate
+label_de: Datum des Angebots der Palliativversorgung
+definition_de: Zeitpunkt, zu dem einer Patient:in mit nicht heilbarem Lungenkarzinom Palliativberatung
+  und -versorgung angeboten wurde. Das Angebot hängt nicht davon ab, ob eine Tumortherapie läuft.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: mitbetreuung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  standard_binding_status: no-standard-found
+  notes: Nur ein Zeitpunkt, ohne Code. SNOMED CT und LOINC haben keinen Begriff für das Angebot der Palliativversorgung
+    (Suche am MII TermServ, an tx.fhir.de und an tx.fhir.org, Stand 2026-12-26). 103735009 Palliative
+    care meint die Versorgung selbst; das Datum sähe damit aus wie ein Tag der Versorgung, auch wenn die
+    Patient:in ablehnt. 306237005 Referral to palliative care service bezeichnet eine Überweisung.
+standard_mappings:
+- standard: fhir-r4-base
+  profile_or_url: http://hl7.org/fhir/StructureDefinition/Communication
+  resource: Communication
+  path: Communication.sent; Communication.topic; Communication.recipient; Communication.sender
+  notes: sent ist der Tag des Angebots, status ist Pflicht. topic nennt, worum es ging; dafür passt 103735009
+    Palliative care. Der onkologische Basisdatensatz (oBDS 3.1.0) und der MII KDS Onkologie 2026.0.3 haben
+    kein Feld für das Angebot. Eine angeforderte Mitbetreuung ist ein ServiceRequest und gehört zu earlyPalliativeReferral.
+instruction_de: 'Den Tag eintragen, an dem das Angebot gemacht wurde, auch wenn die Patient:in ablehnt
+  oder noch überlegt. Wird das Angebot später wiederholt, einen neuen Eintrag anlegen. Zusammen mit dem
+  Datum der Diagnose (cancerDiagnosisDate) oder der Einstufung als nicht heilbar (incurableDiseaseStatus)
+  zeigt der Tag, ob die zwei Monate eingehalten sind. Verbindlichkeit: Zertifizierung (Deutsche Krebsgesellschaft,
+  DKG, Erhebungsbogen Lunge 9.1, nur zertifizierte Zentren: früh informieren muss; neben der Tumortherapie
+  anbieten soll; in den ersten zwei Monaten sollte); Leitlinie (S3-Leitlinie Lungenkarzinom, Empf. 8.2,
+  soll, Grad A, und Empf. 8.3, sollte, Grad B, in den ersten zwei Monaten). Eine Dokumentation des Angebots
+  verlangt keine Quelle ausdrücklich.'
+constraints_de: Hier zählt nur das Angebot. Ob die Mitbetreuung angefordert oder begonnen wurde, steht
+  in earlyPalliativeReferral; ein Angebot allein ergibt dort nein. Die Stufe der Versorgung steht in palliativeCareTier,
+  die vorausschauende Versorgungsplanung in advanceCarePlanning, andere Unterstützungsangebote in supportServicesInformation.
+  Ob die Palliativversorgung bei der Planung der Behandlung bedacht wurde, steht in palliativeCareInTreatmentPlanning.
+care_process:
+  trigger: Die Diagnose eines nicht heilbaren Lungenkarzinoms steht fest.
+  frequency:
+    patterns:
+    - per-event
+    notes: Das erste Angebot sollte in den ersten zwei Monaten nach der Diagnose kommen (Empf. 8.3).
+  responsible_roles:
+  - primary-treating
+  - palliative-team
+  role_notes: Wer das Angebot macht, legt keine Quelle fest. Über die Palliativversorgung klären die primär
+    behandelnden Ärzt:innen auf, ein Palliativteam kann ergänzen (S3-Leitlinie Palliativmedizin, S. 52).
+  pathway_refs:
+  - model: lung-cancer-palliative-care-pathway.bpmn
+    element_id: Activity_16dcpgg
+    label: Angebot von Palliativberatung und -versorgung
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Activity_150mwao
+    label: Palliativversorgung frühzeitig einbinden
+  - model: lung-cancer-overarching-pathway.bpmn
+    element_id: Gateway_15zpefu
+    label: Nicht heilbare Erkrankung?
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_PatGespr
+    label: Patientengespräch führen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.2, Empf. 8.2: Nicht heilbar Erkrankte sollen früh nach der Diagnose Palliativberatung
+      und -versorgung angeboten bekommen (Konsens, geprüft 2026)'
+    recommendation_grade: A
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 202
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.2, Empf. 8.3: Das Angebot sollte in den ersten zwei Monaten nach der Diagnose kommen
+      (Konsens, geprüft 2026)'
+    recommendation_grade: B
+    evidence_level:
+      value: '3'
+      scale: oxford-2011
+    accessed: '2026-12-26'
+    locator: S. 202
+  - source: dkg-eb-lunge-k1
+    section: 'Kap. 9.1: Nicht heilbar Erkrankte müssen früh informiert werden; das Angebot soll neben
+      der Tumortherapie bestehen und sollte in den ersten zwei Monaten nach dieser Diagnose kommen'
+    accessed: '2026-12-26'
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 5.4.3.4, Hintergrund: Palliativmedizinische Fachleute sollten in den ersten acht Wochen
+      nach der Diagnose einer nicht heilbaren Krebserkrankung einbezogen werden'
+    accessed: '2026-12-26'
+    locator: S. 86
+  - source: s3-palliativmedizin-3.1
+    section: 'Kap. 5.2, Hintergrund: Über Palliativversorgung klären die primär behandelnden Ärzt:innen
+      auf; ein erfahrenes Palliativteam kann ergänzen'
+    accessed: '2026-12-26'
+    locator: S. 52
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.2, Hintergrund: Die Beratung soll ein eigener Termin sein; eine Arbeitsgruppe nennt
+      als Auslöser jede neue metastasierte Erkrankung und jedes inoperable Rezidiv'
+    accessed: '2026-12-26'
+    locator: S. 204
+  - source: onkopedia-sclc-2026-08
+    section: 'Kap. 8.4: Mit allen Betroffenen soll früh besprochen werden, wann eine Palliativtherapie
+      nötig ist und was sie leisten kann'
+    accessed: '2026-12-26'
+    locator: Druckfassung S. 39
+iso13972_metadata:
+  type: procedure
+  keywords:
+  - Lungenkarzinom
+  - Palliativversorgung
+  - Palliativberatung
+  - Frühintegration
+  - Angebot
+  - zwei Monate
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat palliativeCareOfferDate), 2026-12-26
+      an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Phase Therapie statt Surveillance, als Teil von earlyPalliativeReferral verknüpft, beide
+        Codes entfernt (sie meinen die Versorgung und die Überweisung, nicht das Angebot), wiederholtes
+        und abgelehntes Angebot geregelt, abweichende Fristen der Quellen benannt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 7 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: source
+  status: open
+  text: Die Quellen empfehlen das Angebot, keine verlangt sein Datum. Soll der Katalog es trotzdem führen,
+    um die zwei Monate prüfen zu können?
+- id: I2
+  type: modelling
+  status: open
+  text: Soll die Antwort der Patient:in (angenommen, abgelehnt, noch offen) als Teilangabe dazugehören?
+    Ohne sie bleibt unklar, warum nach einem Angebot keine Mitbetreuung beginnt.
+- id: I3
+  type: modelling
+  status: open
+  text: Die Definition von earlyPalliativeReferral beschreibt auch das Angebot, der Eintrag dort zählt
+    ein Angebot allein aber als nein. Soll das Datum hier bleiben oder dort ergänzt werden?
+- id: I4
+  type: clinical
+  status: open
+  text: Ab wann zählen die zwei Monate? Die S3-Leitlinie Lungenkarzinom rechnet ab der Diagnose, die DKG
+    ab der Diagnose der nicht heilbaren Erkrankung. Bei einem Rückfall können beide Tage weit auseinanderliegen.
+    Die S3-Leitlinie Palliativmedizin nennt acht Wochen (S. 86).
+- id: I5
+  type: clinical
+  status: open
+  text: 'Was gilt als Angebot: ein Hinweis im Arztgespräch oder erst ein Termin zur Beratung? Die S3-Leitlinie
+    Lungenkarzinom sieht für die Beratung einen eigenen Termin vor (S. 204).'
+- id: I6
+  type: scope
+  status: open
+  text: Gilt die Angabe auch bei örtlich fortgeschrittenem Lungenkarzinom, wenn Heilung das Ziel ist,
+    die Aussicht darauf aber gering? Die S3-Leitlinie Palliativmedizin nennt das als mögliche Ausnahme,
+    über die für jede Patient:in einzeln zu entscheiden ist (S. 53 und 54).
+- id: I7
+  type: privacy
+  status: open
+  text: Das Datum lässt erkennen, dass die Erkrankung als nicht heilbar gilt. Vor der produktiven Nutzung
+    braucht es ein Zugriffskonzept.
+related_elements:
+- relation: dependsOn
+  target: mihub.lung.treatment.incurableDiseaseStatus.v0.1
+- relation: isPartOf
+  target: mihub.lung.surveillance.earlyPalliativeReferral.v0.1

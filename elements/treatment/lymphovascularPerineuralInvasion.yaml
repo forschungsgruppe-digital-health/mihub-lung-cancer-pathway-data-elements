@@ -1,0 +1,185 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.lymphovascularPerineuralInvasion.v0.1
+uuid: d63d2d9a-5bfc-47cd-a64f-c11427b28547
+schema_version: '2.1'
+name: lymphovascularPerineuralInvasion
+label_de: Einwachsen in Lymphgefäße, Venen und Nerven (L, V, Pn)
+definition_de: Befund am Resektat, ob der Tumor in Lymphgefäße (L), in Venen (V) oder entlang von Nerven
+  (Pn, perineurale Invasion) eingewachsen ist. Für L, V und Pn gibt es je einen eigenen Eintrag. Teilangabe
+  ist auch LV (lymphvaskuläre Invasion), die das Krebsregister seit dem Schema 3.1.0 kennt.
+phase: treatment
+tumor_entity:
+- NSCLC
+- SCLC
+category: befund
+datatype: CodeableConcept
+cardinality: 0..*
+value_set:
+  concept_binding_strength: preferred
+  standard_binding_status: mapped
+  notes: 'Die drei Codes bezeichnen L, V und Pn. Die Werte stehen nicht hier, sondern in den Wertelisten
+    der Medizininformatik-Initiative (MII KDS Onkologie 2026.0.3, System https://www.uicc.org/resources/tnm):
+    mii-vs-onko-tnm-l-kategorie-werte (LX, L0, L1), mii-vs-onko-tnm-v-kategorie-werte (VX, V0, V1, V2)
+    und mii-vs-onko-tnm-pn-kategorie-werte (PnX, Pn0, Pn1). Bedeutung nach der S3-Leitlinie (S. 149):
+    X = nicht beurteilbar, 0 = kein Einwachsen, 1 = Einwachsen; bei Venen 1 = nur unter dem Mikroskop
+    sichtbar, 2 = mit bloßem Auge sichtbar. Teilangabe LV (lymphvaskuläre Invasion, neu im Registerschema
+    3.1.0): LVX = nicht beurteilbar, LV0 = keine, LV1 = vorhanden. Die MII hat dafür weder Profil noch
+    Werteliste, auch nicht im Abstimmungsentwurf 2027.0.0-ballot.1. SNOMED CT hat 1380132006 „LVX (UICC)“,
+    1380130003 „LV0 (UICC)“ und 1380131004 „LV1 (UICC)“. Ein Code für LV selbst ist nicht eingetragen
+    (siehe offene Punkte).'
+  codings:
+  - system: snomed-ct
+    code: '395715009'
+    display: Status of lymphatic (small vessel) invasion by tumor
+    role: concept
+  - system: snomed-ct
+    code: '371493002'
+    display: Status of venous (large vessel) invasion by tumor
+    role: concept
+  - system: snomed-ct
+    code: '371513001'
+    display: Presence of direct invasion by primary malignant neoplasm to nerve
+    role: concept
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: OP oder Pathologie
+  path: 'OP: TNM; Pathologie: pTNM; jeweils L, V, LV, Pn'
+  notes: oBDS 3.1.0; L, V und Pn sind die Felder 8.13 bis 8.15 der Feldbeschreibung von 2021, mit den
+    gleichen Schlüsseln wie in den MII-Wertelisten. LV (LVX, LV0, LV1) gibt es erst im Schema 3.1.0, neu
+    zur 9. Auflage der TNM-Klassifikation; mit älteren Versionen lässt es sich nicht melden. Die Landeskrebsregister
+    wollen das Schema 3.1.0 ab dem 01.04.2027 annehmen (basisdatensatz.de). Alle vier Felder sind freiwillig
+    (0..1).
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tnm-l-kategorie
+  resource: Observation
+  path: Observation.code, Observation.valueCodeableConcept, Observation.method, Observation.effectiveDateTime
+  notes: 'MII KDS Onkologie 2026.0.3. Code fest: SNOMED CT 395715009. Für V und Pn gelten mii-pr-onko-tnm-v-kategorie
+    (371493002) und mii-pr-onko-tnm-pn-kategorie (371513001). Wert und Auflage (method) kommen verbindlich
+    aus den MII-Wertelisten. Die Klammer mii-pr-onko-tnm-klassifikation fasst sie über hasMember mit pTNM
+    zusammen. Für LV gibt es kein Profil.'
+instruction_de: 'Zusammen mit pTNM nach der Untersuchung des Resektats eintragen, je ein Eintrag für L,
+  V und Pn. Nennt der Bericht LV, auch LV eintragen; melden lässt es sich erst mit dem Registerschema
+  3.1.0. V1 ist nur unter dem Mikroskop sichtbar, V2 mit bloßem Auge; Befall der Venenwand ohne Tumor
+  im Inneren der Vene gilt auch als V2 (S. 149). X heißt „nicht beurteilbar“ und soll nicht für „unbekannt“
+  stehen (S. 150): Nennt der Bericht eine Angabe nicht, dafür keinen Eintrag anlegen. Verbindlichkeit:
+  Krebsregister (Meldepflicht, in Sachsen nach § 2 Abs. 5 und § 7 Abs. 1 Sächsisches Krebsregistergesetz,
+  SächsKRegG, innerhalb von vier Wochen; onkologischer Basisdatensatz, oBDS, Felder 8.13 bis 8.15; LV
+  ab Schema 3.1.0). Die Leitlinie erklärt L, V und Pn (S. 149); ihre Vorlage für den Befundbericht (Tab.
+  47) nennt sie nicht.'
+constraints_de: Zu jeder TNM-Klassifikation gehört höchstens je ein Wert für L, V, Pn und LV. Einwachsen
+  in große Gefäße oder in Nerven wie den Nervus phrenicus, das die T-Kategorie bestimmt, steht in tumorExtentAndPleuralInvasion
+  und in pathologicalTnmClassification. Tumor in Nervenscheiden nahe am Primärtumor zählt zur T-Kategorie
+  und kann hier zusätzlich als Pn1 stehen (S. 150). Befall von Lymphgefäßen in einem fernen Organ gilt
+  als Fernmetastase (S. 151) und gehört zur M-Kategorie. Ausbreitung über die Lungenbläschen steht in
+  spreadThroughAirSpaces.
+care_process:
+  trigger: Der Pathologiebefund zum Resektat liegt vor.
+  frequency:
+    patterns:
+    - per-procedure
+    notes: Je Resektion bis zu drei Einträge (L, V und Pn); LV kommt dazu, wenn der Bericht es nennt.
+  responsible_roles:
+  - pathologist
+  pathway_refs:
+  - model: lung-cancer-treatment-pathway.bpmn
+    element_id: Activity_pTNM
+    label: pTNM-Staging durchführen
+evidence:
+  guideline_references:
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1, Hintergrund zu Empf. 6.45: Stufen für das Einwachsen in Lymphgefäße (L), Venen
+      (V) und Nervenscheiden (Pn); V2 auch bei befallener Venenwand'
+    accessed: '2026-12-26'
+    locator: S. 149
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 6.5.1, Hintergrund zu Empf. 6.45: Tumor in Nervenscheiden nahe am Primärtumor gehört
+      zu T; Pn1 kann zusätzlich stehen, weil es die Prognose beeinflussen kann'
+    accessed: '2026-12-26'
+    locator: S. 150
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.3.4, Hintergrund: In einer noch nicht voll veröffentlichten Studie im Stadium I nützte
+      die adjuvante Chemotherapie nur bei Risikofaktoren, darunter Einwachsen in Lymphgefäße oder andere
+      Gefäße'
+    accessed: '2026-12-26'
+    locator: S. 224
+  - source: obds-2021
+    section: 'Felder 8.13 bis 8.15: Lymphgefäßinvasion, Veneninvasion und Perineuralinvasion mit den Stufen
+      X, 0 und 1, bei Venen auch 2'
+    accessed: '2026-12-26'
+    locator: S. 15–16
+  - source: obds-xsd-3.1.0
+    section: 'TNM_Typ, L, V, LV und Pn: Freiwillige Felder in jeder TNM-Angabe; LV (lymphvaskuläre Invasion)
+      ist mit Version 3.1.0 neu'
+    accessed: '2026-12-26'
+  - source: saechskrg
+    section: '§ 2 Abs. 3 Satz 1 Nr. 4, § 2 Abs. 5 und § 7 Abs. 1: Nach Abschluss einer operativen Therapie
+      sind die medizinischen Daten des Basisdatensatzes innerhalb von vier Wochen zu melden'
+    accessed: '2026-12-26'
+iso13972_metadata:
+  type: observation
+  keywords:
+  - Lungenkarzinom
+  - Lymphgefäßinvasion
+  - Veneninvasion
+  - lymphvaskuläre Invasion
+  - Perineuralinvasion
+  - TNM
+  - Resektat
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-04'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus der Quellen-Extraktion 2026-12-03/04 (Kandidat lymphovascularPerineuralInvasion),
+      2026-12-26 an den Primärquellen neu geprüft
+    date: '2026-12-04'
+    reference: docs/reviews/2026-12-03-quellen-extraktion/00-uebersicht.md; docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-04'
+      change: Erstfassung aus der Quellen-Extraktion 2026-12-03/04
+    - date: '2026-12-26'
+      change: Entwurf entlang der Pfadmodelle v0.7.0-rc.3 an den Primärquellen neu geprüft und überarbeitet
+    - date: '2026-12-26'
+      change: Datentyp CodeableConcept statt code; Werte wie früher entschieden über die MII-Wertelisten
+        statt über SNOMED-Codes; LV (lymphvaskuläre Invasion) aus dem Registerschema 3.1.0 als Teilangabe,
+        Abgrenzung zu T- und M-Kategorie sowie Fundstellen S. 224 und Register ergänzt
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 6 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Soll der Pathologiebericht L, V und Pn immer nennen? Das Krebsregister führt die Felder, die Vorlage
+    der Leitlinie (Tab. 47) nennt sie nicht.
+- id: I2
+  type: mapping
+  status: open
+  text: Das Schema 3.1.0 hat neu das Feld LV (lymphvaskuläre Invasion), sagt aber nicht, wie es zu L und
+    V steht. Die Leitlinie und die MII-Wertelisten kennen LV nicht. Steht LV an Stelle von L und V, wenn
+    der Bericht beide nicht trennt, oder zusätzlich?
+- id: I3
+  type: terminology
+  status: open
+  text: 'Welcher SNOMED-Code bezeichnet LV: 371512006 (Presence of direct invasion by primary malignant
+    neoplasm to lymphatic vessel and/or small blood vessel) oder 351551000210107 (Presence of direct invasion
+    by primary malignant neoplasm to lymphatic vessel and/or blood vessel)? Das Registerschema sagt nicht,
+    welche Blutgefäße gemeint sind.'
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.pathologicalTnmClassification.v0.1

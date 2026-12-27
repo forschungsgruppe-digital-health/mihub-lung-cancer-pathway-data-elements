@@ -1,0 +1,152 @@
+# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md
+id: mihub.lung.treatment.finalPretherapeuticTumorBoardDecisionDate.v0.1
+uuid: 09cdf06c-17ec-4e8e-bf14-8e2bab413869
+schema_version: '2.1'
+name: finalPretherapeuticTumorBoardDecisionDate
+label_de: Datum des abschließenden Beschlusses der Tumorkonferenz vor der Therapie
+definition_de: Tag, an dem die Tumorkonferenz vor Beginn der Behandlung abschließend eine Therapie empfohlen
+  hat. An diesem Tag beginnt die Zeitspanne bis zum Therapiebeginn, die die Deutsche Krebsgesellschaft
+  (DKG) mit Kennzahl 4 misst.
+phase: treatment
+tumor_entity:
+- NSCLC
+category: versorgungsplanung
+datatype: dateTime
+cardinality: 0..*
+value_set:
+  standard_binding_status: n/a
+  notes: Der Wert ist ein Datum ohne eigenen Code. LOINC 21875-0 „Cancer conference [Date and time]“ bezeichnet
+    den Zeitpunkt jeder Tumorkonferenz und sagt nicht, dass der Beschluss abschließend ist. Ein genauerer
+    Code fand sich in SNOMED CT und LOINC nicht (Suche 2026-12-26).
+standard_mappings:
+- standard: obds
+  profile_or_url: https://basisdatensatz.de/xml/oBDS_v3.1.0.xsd
+  resource: Tumorkonferenz
+  path: Meldung/Tumorkonferenz/Datum, wenn Meldung/Tumorkonferenz/Typ = praeth
+  notes: Felder 18.1 und 18.2 (praeth = prätherapeutisch). Das Register hat kein Kennzeichen für den abschließenden
+    Beschluss; bei mehreren Konferenzen vor der Therapie ist er in der Meldung nicht zu erkennen.
+- standard: fhir-mii-kds
+  profile_or_url: https://www.medizininformatik-initiative.de/fhir/ext/modul-onko/StructureDefinition/mii-pr-onko-tumorkonferenz
+  resource: CarePlan
+  path: CarePlan.created, wenn CarePlan.category.coding = praeth
+  notes: MII KDS Onkologie 2026.0.3. Auch dieses Profil hat kein Kennzeichen für den abschließenden Beschluss.
+instruction_de: 'Eintragen, sobald die Tumorkonferenz vor der Behandlung abschließend eine Therapie empfohlen
+  hat. Vorstellungen ohne abschließende Empfehlung zählen hier nicht, zum Beispiel wenn noch Untersuchungen
+  nötig sind. Zeitspannen werden berechnet und nicht eingetragen. Verbindlichkeit: Zertifizierung (Deutsche
+  Krebsgesellschaft, DKG, Kennzahl 4, nur zertifizierte Zentren): Zeit bis zum Therapiebeginn bei Primärfällen
+  mit nicht-kleinzelligem Lungenkarzinom (NSCLC) im Stadium I bis III, derzeit ohne Sollvorgabe. Für das
+  Stadium IV nennt die Leitlinie eine andere Zeitspanne: Die Entscheidung sollte möglichst innerhalb von
+  10 Arbeitstagen nach der Diagnose fallen (Empf. 8.79).'
+constraints_de: Teilangabe zu tumorBoardPresentation; dort steht jede einzelne Vorstellung. Die empfohlene
+  Behandlung steht in tumorBoardTherapyRecommendation, das Datum der Diagnose in cancerDiagnosisDate.
+  Der Beginn der Behandlung steht je nach Therapie in lungResectionDate, radiotherapyPeriod oder systemicTherapyPeriod.
+care_process:
+  trigger: Die Tumorkonferenz empfiehlt vor Beginn der Behandlung abschließend eine Therapie.
+  frequency:
+    patterns:
+    - per-event
+    notes: Kennzahl 4 rechnet je Primärfall mit einer Zeitspanne.
+  responsible_roles:
+  - tumor-board
+  - tumor-documentalist
+  pathway_refs:
+  - model: lung-cancer-treatment-planning-pathway.bpmn
+    element_id: Activity_00xhxml
+    label: Tumorboard
+  - model: lung-cancer-diagnostic-pathway.bpmn
+    element_id: Activity_1s3kk4u
+    label: Patient:in im Lungentumorboard besprechen (nach den Untersuchungen)
+evidence:
+  guideline_references:
+  - source: dkg-datenblatt-lunge-k1-1
+    section: 'Kennzahl 4: Zeit vom abschließenden Beschluss bis zum Therapiebeginn bei Primärfällen mit
+      NSCLC im Stadium I bis III; angestrebt sind höchstens 14 Tage, eine Sollvorgabe fehlt'
+    accessed: '2026-12-26'
+    locator: Datenblatt, Kennzahl 4
+  - source: dkg-faq-lunge-2026-12
+    section: 'Zu Kennzahl 4 (14.05.2024): Alle Primärfälle im Stadium I bis III zählen, unabhängig von
+      Ziel und Art der Therapie; der Zähler nennt weniger als 14 Tage'
+    accessed: '2026-12-26'
+    locator: S. 11 und 12
+  - source: s3-lungenkarzinom-5.1
+    section: 'Kap. 8.6.1, Empf. 8.79: Im Stadium IV sollte die Entscheidung möglichst innerhalb von 10
+      Arbeitstagen nach der Diagnose fallen; die empfohlene Therapie ist zu dokumentieren (starker Konsens,
+      geprüft 2026)'
+    recommendation_grade: EK
+    accessed: '2026-12-26'
+    locator: S. 288
+  - source: obds-2021
+    section: 'Felder 18.1 und 18.2 Tumorkonferenz: genauer Tag und Art der Konferenz, darunter „prätherapeutisch“;
+      ein Schlüssel für „abschließend“ fehlt'
+    accessed: '2026-12-26'
+    locator: S. 28 und 29
+iso13972_metadata:
+  type: plan
+  keywords:
+  - Lungenkarzinom
+  - Tumorkonferenz
+  - Beschluss
+  - prätherapeutisch
+  - Therapiebeginn
+  - Kennzahl 4
+  authors:
+  - MiHUB Konsortium AP8 — Quellen-Extraktion 2026-12
+  endorsing_authority: MiHUB Konsortium AP8
+  version_number: 0.1.0
+  creation_date: '2026-12-26'
+  publication_status: AuthorDraft
+  publisher: MiHUB Konsortium AP8
+  language:
+  - de
+  license: CC-BY-4.0
+provenance:
+  reviewers: []
+  origin:
+    type: quellenrecherche
+    description: Aus den Primärquellen entlang der Pfadmodelle gezogen (2026-12-26)
+    date: '2026-12-26'
+    reference: docs/audit-log.md §41
+  history:
+  - version: 0.1.0
+    date: '2026-12-26'
+    changes:
+    - date: '2026-12-26'
+      change: 'Erstfassung: entlang der Pfadmodelle v0.7.0-rc.3 aus den Primärquellen gezogen'
+    - date: '2026-12-26'
+      change: Aus dem alten Entwurf tumorBoardPresentation herausgelöst, weil DKG-Kennzahl 4 genau dieses
+        Datum braucht
+    reference: docs/audit-log.md §41
+  verification:
+  - run: 2026-12-26-audit-log-41
+    scope: evidence.guideline_references
+    result: 4 Fundstellen am Wortlaut geprüft
+issues:
+- id: I1
+  type: clinical
+  status: open
+  text: Wann gilt ein Beschluss als abschließend? Datenblatt, Erhebungsbogen und FAQ der DKG erklären
+    das nicht. Ist er es auch, wenn die Patient:in noch nicht zugestimmt hat?
+- id: I2
+  type: source
+  status: open
+  text: Das Datenblatt K1.1 zählt bei Kennzahl 4 höchstens 14 Tage, die FAQ weniger als 14 Tage. Zählt
+    ein Fall mit genau 14 Tagen?
+- id: I3
+  type: modelling
+  status: open
+  text: 'Andere Lösung: kein eigenes Element, sondern ein Kennzeichen „abschließend“ als Teilangabe von
+    tumorBoardPresentation. Welche Lösung ist im Alltag leichter zu erfassen?'
+- id: I4
+  type: clinical
+  status: open
+  text: Kann es je Primärfall mehrere abschließende Beschlüsse geben, zum Beispiel wenn die Empfehlung
+    vor Therapiebeginn geändert wird? Welcher Tag zählt dann für Kennzahl 4? Die Quellen sagen dazu nichts.
+- id: I5
+  type: clinical
+  status: open
+  text: Zählt ein Fall auch, wenn die Konferenz nur eine Beobachtung oder keine weitere Tumortherapie
+    empfiehlt? Kennzahl 4 verlangt eine Empfehlung zur Therapie; Datenblatt und FAQ sagen nicht, ob eine
+    Beobachtung dazugehört und wann sie beginnt.
+related_elements:
+- relation: isPartOf
+  target: mihub.lung.treatment.tumorBoardPresentation.v0.1
