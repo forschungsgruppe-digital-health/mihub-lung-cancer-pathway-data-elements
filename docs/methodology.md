@@ -1,7 +1,7 @@
 # MiHUB Patientenpfad — Methodik & Gap-Analyse
 
 > Begleitdokument zur strukturierten Erhebung von Datenelementen entlang des onkologischen Patientenpfads (Lungenkarzinom).
-> Stand 2026-12-25 · alle Elemente `AuthorDraft` (Katalog 0.3.0-rc.1) · Sprache Deutsch (Inhalte) / Englisch (Feldnamen).
+> Stand 2026-12-27 · alle Elemente `AuthorDraft` (nach Katalog 0.3.0-rc.1) · Sprache Deutsch (Inhalte) / Englisch (Feldnamen).
 
 ## 1 Zweck
 
@@ -69,7 +69,7 @@ Die Norm liefert die Anforderungen an Archetypen — insbesondere Versionsmanage
 
 ### 3.3 ISO 13940 — ContSys (Continuity of Care)
 
-ISO 13940 definiert klinische Geschäftsprozesse. ISO 13972 §7.2 Tab. 2 bezieht sich explizit darauf: *„If ISO 13940 (ContSys) is used, then the type of Clinical Information Model will be identified from the business process as defined in that standard."* Das Repository nimmt das im Feld `care_process.trigger` (welches Ereignis im Geschäftsprozess löst die Erhebung aus) und `responsible_role` (welche Rolle erfasst es) auf. Die **vollständige Datennutzung** über mehrere Systeme/Rollen/Nutzungsarten je Datenelement wird in `care_process.data_flows[]` erfasst (WO/System · WER/Rolle · WIE/Nutzung) — z. B. Erfassung im PVS durch die Hausärzt:in, Lesen im KIS durch die Onkolog:in, Sekundärnutzung im Forschungs-DWH.
+ISO 13940 definiert klinische Geschäftsprozesse. ISO 13972 §7.2 Tab. 2 bezieht sich explizit darauf: *„If ISO 13940 (ContSys) is used, then the type of Clinical Information Model will be identified from the business process as defined in that standard."* Das Repository nimmt das im Feld `care_process.trigger` (welches Ereignis im Geschäftsprozess löst die Erhebung aus) und `responsible_roles[]` (welche Rolle erfasst es) auf. Die **vollständige Datennutzung** über mehrere Systeme/Rollen/Nutzungsarten je Datenelement wird in `care_process.data_flows[]` erfasst (WO/System · WER/Rolle · WIE/Nutzung) — z. B. Erfassung im PVS durch die Hausärzt:in, Lesen im KIS durch die Onkolog:in, Sekundärnutzung im Forschungs-DWH.
 
 ### 3.4 ISO 23903 — Interoperability and Integration Reference Architecture
 
@@ -77,7 +77,7 @@ ISO 23903 trennt Domänen-Modell von Plattform/Implementierung (Generic Componen
 
 ### 3.5 HL7 HSRA Edition 1 (2023)
 
-HSRA katalogisiert die Service-Capabilities (Identification, Record Management, Healthcare Community Services & Provider Directory, **Common Terminology Service**, Decision Support, Consent Management, **Care Coordination**, Ordering, Event Pub/Sub, Data Mapping/Transformation, ...). Das Repository referenziert HSRA implizit über die `value_set`-Bindings (Common Terminology Service) und über `care_process.responsible_role` (Care Coordination). Die Datenelemente sind die *Inhalte*, die in den HSRA-Capabilities transportiert werden — die Capabilities selbst sind Aufgabe der MiHUB-Architektur (Zielbild).
+HSRA katalogisiert die Service-Capabilities (Identification, Record Management, Healthcare Community Services & Provider Directory, **Common Terminology Service**, Decision Support, Consent Management, **Care Coordination**, Ordering, Event Pub/Sub, Data Mapping/Transformation, ...). Das Repository referenziert HSRA implizit über die `value_set`-Bindings (Common Terminology Service) und über `care_process.responsible_roles[]` (Care Coordination). Die Datenelemente sind die *Inhalte*, die in den HSRA-Capabilities transportiert werden — die Capabilities selbst sind Aufgabe der MiHUB-Architektur (Zielbild).
 
 ### 3.6 Standard-Mappings — nationale & internationale Implementation Guides
 
@@ -164,10 +164,8 @@ Diese Erhebung ist **bewusst kein vollständiger Datensatz**, sondern der **bele
 
 **Ausstehende Phasen** (Reihenfolge-Vorschlag):
 
-1. Diagnostik & Staging (TNM 9th edition, Histologie, Molekularpathologie)
-2. Therapie (kurativ + palliativ; OP, RTx, CTx, zielgerichtet, Immuntherapie)
-3. Rehabilitation (S3-LL Lungenkarzinom Kap. 15; ESPEN-Ernährungsleitlinien)
-4. Sektorenübergänge (Aufnahme/Entlassung/Verlegung; eArztbrief, ePA-Übergabe)
+1. Rehabilitation (S3-LL Lungenkarzinom Kap. 15; ESPEN-Ernährungsleitlinien)
+2. Sektorenübergänge (Aufnahme/Entlassung/Verlegung; eArztbrief, ePA-Übergabe)
 
 Erweiterungen erfolgen iterativ; das Schema bleibt stabil (Phasen-Enum wird ggf. erweitert — Minor-Schema-Bump).
 
@@ -180,7 +178,7 @@ Erweiterungen erfolgen iterativ; das Schema bleibt stabil (Phasen-Enum wird ggf.
 | Wie strukturiere ich ein Datenelement formal? | ISO 13972, ISO 13606-2 | vollständig |
 | Wie versioniere und governe ich? | ISO 13606-2, ISO 13972 §7 | vollständig |
 | Wie binde ich Terminologien? | HL7 HSRA Common Terminology, MII-KDS, SNOMED CT, LOINC | vollständig |
-| Wie verbinde ich mit dem Versorgungsprozess? | ISO 13940 (ContSys), HSRA Care Coordination | adressiert über `care_process.trigger`/`responsible_role` **und** `care_process.data_flows[]` (System·Rolle·Nutzung je Element; Stand 2026-12-25 in 67 von 175 Elementen angegeben, davon screening 12 von 51, initialentry 0 von 12, surveillance 2 von 20, palliative 1 von 20); onkologie-spezifische Tiefe wächst iterativ |
+| Wie verbinde ich mit dem Versorgungsprozess? | ISO 13940 (ContSys), HSRA Care Coordination | adressiert über `care_process.trigger`/`responsible_roles[]` **und** `care_process.data_flows[]` (System·Rolle·Nutzung je Element; Stand 2026-12-27 in 67 von 320 Elementen angegeben, davon screening 12 von 51, initialentry 0 von 12, diagnostics 0 von 45, treatment 0 von 97, surveillance 2 von 20, palliative 1 von 23); onkologie-spezifische Tiefe wächst iterativ |
 | Wie technisch implementieren? | ISO 23903, FHIR R4, MII-KDS | klar (nachgelagerte Iteration) |
 
 ### 6.2 Was die Standards **nicht** abdecken — onkologie-spezifische Lücken

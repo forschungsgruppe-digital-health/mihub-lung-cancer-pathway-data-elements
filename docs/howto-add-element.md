@@ -262,7 +262,7 @@ stehen in `provenance.verification[]` (`run` = id aus [`registry/verification-ru
 
 ## D · Neue Versorgungsphase aufnehmen
 
-Wenn z. B. eine Phase „Rehabilitation" oder „Diagnostik" ergänzt werden soll, sind **zehn Stellen** zu ändern (Beispiel: PR „Phase `primarycare`", 2026-10):
+Wenn z. B. eine Phase „Rehabilitation" oder „Sektorenübergang" ergänzt werden soll, sind **zehn Stellen** zu ändern (Beispiel: PR „Phase `primarycare`", 2026-10):
 
 1. `schemas/data-element.schema.json` — Enum `phase` ergänzen, ID-Pattern erweitern (ggf. `tumor_entity`).
 2. `elements/<neue-phase>/` Ordner anlegen (bei zusammengesetzten Namen Ordner mit Bindestrich, Enum-Wert ohne: `primary-care` ↔ `primarycare`).

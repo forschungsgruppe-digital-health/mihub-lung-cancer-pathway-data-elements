@@ -70,7 +70,7 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
   Release Center beim BfArM beantragt und gilt nur für die Nutzung in Deutschland.
 - **Abgleich (2026-12-26/27):** Alle 650 verschiedenen SNOMED-CT-Codes in den Codelisten der 320 Elemente sind am MII
   TermServ (International Edition 2026-12-01) und an tx.fhir.de (Germany Edition 2026-11-15) mit derselben Bezeichnung
-  bestätigt. Mit dem RF2-Paket des GPS sind die 368 neuen Codes nicht verglichen.
+  bestätigt. Mit dem RF2-Paket des GPS sind die 372 neuen Codes nicht verglichen.
 - **Abgleich (2026-12-25, Stand 175 Elemente):** Alle 278 SNOMED-CT-Codes der 175 Elemente sind aktiv, gehören zur
   International Edition 2026-07-01 und tragen deren englische Vorzugsbezeichnung (tx.fhir.org, in
   der International Edition abgefragt; die neuen Elemente zusätzlich am MII TermServ und an
@@ -317,7 +317,8 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
 - **Rechteinhaber:** WHO Collaborating Centre for Drug Statistics Methodology, Oslo
   (ATC/DDD-System).
 - **Quellenangabe:** © WHO Collaborating Centre for Drug Statistics Methodology, Oslo, Norway.
-  ATC/DDD Index, https://atcddd.fhi.no/atc_ddd_index/ (Namen abgerufen 2026-12-21).
+  ATC/DDD Index, https://atcddd.fhi.no/atc_ddd_index/ (Namen abgerufen 2026-12-21, alle 44
+  erneut verglichen 2026-12-27).
 - **Im Katalog:** 44 Codes mit Bezeichnung (42 Wirkstoffe, zwei Gruppen), in den
   Entwürfen 39 verschiedene. Seit 2026-12-21 stehen dort die **englischen Namen des
   WHO-Zentrums**, unverändert in dessen Schreibweise (Wirkstoffe klein, Gruppen wie im Index).
@@ -392,8 +393,9 @@ Mapping- und Prüftexten (`elements/`, `docs/reviews/`, `docs/screening/`, `docs
 
 ### RadLex, NCI Thesaurus, DICOM, openEHR, RadElement und EBM
 
-Diese Systeme kommen in Elementen der Phase `screening` (seit 2026-12-25) und der Phasen `diagnostics` und `treatment`
-(seit 2026-12-27) vor und damit in `catalog/`, außerdem in `docs/screening/`. Die Codelisten aller Elemente enthalten
+Diese Systeme kommen in Elementen der Phase `screening` (seit 2026-12-25) und seit 2026-12-27 auch in
+weiteren Phasen vor: NCI Thesaurus in `diagnostics` und `treatment` (ein Code auch im Mapping von `tnmStage`, Phase `primarycare`),
+DICOM in `treatment`. Sie stehen damit auch in `catalog/`, außerdem in `docs/screening/`. Die Codelisten aller Elemente enthalten
 5 RadLex-, 17 NCIt- und 6 DICOM-Codes, alle am MII TermServ bestätigt. Mit Hinweisen und Mappings nennen die Elemente
 58 NCIt-Codes; alle sind bei den NCI Enterprise Vocabulary Services vorhanden (2026-12-27).
 
@@ -451,7 +453,7 @@ oben (tx.fhir.de: https://tx.fhir.de/de/terms ; MII TermServ: https://mii-termse
 - **Rechteinhaber:** Health Level Seven International (HL7).
 - **Vermerk:** HL7® und FHIR® sind eingetragene Marken von Health Level Seven International.
 - **Im Katalog:** Adressen und Pfade von FHIR-Ressourcen, Profilen und ValueSets. In den
-  Elementen der Phase `screening`, den Entwürfen und der Screening-Mappe außerdem einzelne Codes mit Anzeigetext aus HL7
+  Elementen der Phasen `screening` und `diagnostics`, den Entwürfen und der Screening-Mappe außerdem einzelne Codes mit Anzeigetext aus HL7
   Terminology (THO), z. B. `v3-ParticipationMode`, `v3-ActReason`, `consentscope`. Vermerk der
   Codesysteme: „This material derives from the HL7 Terminology THO. THO is copyright ©1989+ Health
   Level Seven International and is made available under the CC0 designation.“
@@ -554,7 +556,8 @@ genannten Hinweisen Dritter. Die Rechte an den Instrumenten liegen bei ihren Inh
 (QLQ-C30, QLQ-C15-PAL), NCCN (Distress Thermometer), Pfizer Inc. (PHQ-9), NCS Pearson, Inc.
 (BDI-II), MedChi (Barthel Index). Für den Einsatz eines Instruments gelten die Bedingungen des
 jeweiligen Inhabers; viele verlangen eine Erlaubnis. Nicht geprüft sind die Bedingungen für
-HADS, ESAS-r, IPOS/POS, MIDOS 2, Zarit Burden Interview, CAREPAL und die Häusliche Pflegeskala.
+HADS, ESAS-r, IPOS/POS, MIDOS 2, Zarit Burden Interview, CAREPAL und die Häusliche Pflegeskala, seit 2026-12-27
+auch GAD-7, FBK, VES-13, HFA-ICOS-Score, Nutritional Risk Screening und FACT/GOG-Ntx (Rechte: FACIT.org).
 
 ECOG Performance Status: Laut ECOG-ACRIN ist die Skala gemeinfrei und ohne Erlaubnis nutzbar.
 Für gedruckte Materialien erbittet ECOG-ACRIN den formalen Namen der Skala über der Skala, die

@@ -2460,12 +2460,12 @@ Modell der Hauptsitzung und der KI-Agenten: Claude Opus 5.6.
 | S3-LL Lungenkarzinom | 5.1, Juli 2026 | keine |
 | S3-LL Supportive Therapie | 2.1, Juni 2026 | keine |
 | S3-LL Psychoonkologie | 2.1, August 2023 | keine |
-| S3-LL Palliativmedizin | 3.1, Dezember 2026 | keine; mehrere Qualitätsindikatoren sind neu oder geändert (41.6) |
+| S3-LL Palliativmedizin | 3.1, Dezember 2026 | keine; mehrere Qualitätsindikatoren sind neu oder geändert, darunter QI 13 zur nicht medikamentösen Hilfe bei Atemnot (41.6) |
 | Onkopedia NSCLC, SCLC | April 2025, August 2026 | keine |
 | Deutsche Krebsgesellschaft: Erhebungsbogen Lunge K1, Datenblatt K1.1, FAQ, Erhebungsbögen Pathologie P1, Radioonkologie O1, ambulante Onkologie E1 | 11.12.2026; 15.12.2026; 11.12.2026; 11.12.2026; 30.10.2026; 28.07.2026 | Fassungen für das Auditjahr 2027. Durchgestrichene Stellen der Word-Dateien gelten nicht und wurden vor der Auswertung entfernt |
 | Einheitlicher onkologischer Basisdatensatz | Feldbeschreibung 2021 (BAnz AT 12.07.2021 B4), XML-Schema 3.1.0 vom 14.10.2026 | Schema 3.1.0 ist die neueste Fassung; die Register wollen es ab 01.04.2027 annehmen |
 | G-BA Mindestmengenregelungen, ASV-Richtlinie | in Kraft 06.08.2026 bzw. 22.09.2026 | keine |
-| SGB V §§ 27b, 64e, 65c; SGB VII §§ 9, 193, 202; UVAV §§ 2, 3, 5; StrlSchG §§ 83, 85; StrlSchV §§ 115, 119, 124; GenDG §§ 3, 8, 9, 14; GenDV; BKRG; Sächsisches Krebsregistergesetz; BGB §§ 630c–630f; BKV | Online-Fassungen vom 2026-12-26 | gelesen |
+| SGB V §§ 27b, 64e, 65c; SGB VII §§ 9, 193, 202; UVAV §§ 2, 3, 5, 7; StrlSchG §§ 83, 85; StrlSchV §§ 115, 119, 124; GenDG §§ 3, 8, 9, 14; GenDV; BKRG; Sächsisches Krebsregistergesetz; BGB §§ 630c–630f; BKV | Online-Fassungen vom 2026-12-26 | gelesen |
 
 Nur das Landesrecht von Sachsen wurde gelesen. Das Modell zum Studieneinschluss blieb außen vor, weil es das
 Programm MASTER beschreibt. Internationale Leitlinien dienen nicht als Grundlage.
@@ -2629,7 +2629,7 @@ In der Phase `palliative` stehen davon `goalOfCare`, `dateOfDeath` und `tumorRel
 | `GLOSSARY.md` | neuer §24 mit 75 Begriffen; Lesart von `0..*` in §21 | Glossar-Pflicht, Frage 8 |
 | `NOTICE.md`, `README.md` | Zahlen, Quellentabelle, zwei Vermerke zu LOINC-Codes (101807-6 „Malnutrition risk screen results indicator“, 70633-3 „Functional Assessment of Cancer Therapy for patients with neurotoxicity questionnaire - 12 items - version 4 (FACT-GOG-NTX 12) [FACIT]“) | Lizenzbedingungen |
 | `templates/acceptance/`, `templates/datenelement-abnahme.xlsx` | Blätter Diagnostik (4 Themen) und Therapie (10 Themen); sieben erledigte Fragen entfernt, zwei angepasst | neue Elemente; Stellen sind Vorschläge |
-| `elements/diagnostics/README.md`, `elements/treatment/README.md` | neu | Einstieg je Phase |
+| `elements/diagnostics/README.md`, `elements/treatment/README.md` | neu gefasst | Einstieg je Phase |
 | `AGENTS.md`, `AI_USAGE.md`, `docs/methodology.md`, `docs/acceptance-procedure.md`, `docs/howto-add-element.md`, `docs/schema-2.0-migration.md`, `elements/initial-entry/README.md`, `docs/reviews/2026-12-03-quellen-extraktion/README.md` | Zahlen, Phasen, Verweise | Doku-Konsistenz |
 | `catalog/`, `docs/phases-overview.md` | neu erzeugt | Skript |
 
@@ -2645,14 +2645,21 @@ In der Phase `palliative` stehen davon `goalOfCare`, `dateOfDeath` und `tumorRel
 | tx.fhir.de | 1292 bestätigt; 43 dort nicht prüfbar (NCIt, ICD-O-3, DICOM, RadLex, HL7, ICF) |
 | Hinweise Dritter zu LOINC-Codes (tx.fhir.org) | zwei neue Vermerke in `NOTICE.md` |
 | FHIR-Export mit SUSHI | SUSHI 3.20.0: 0 Fehler, 0 Warnungen bei 320 Elementen (vorher 52 Fehler) |
-| Dubletten (`scripts/check-duplicates.py`) | keine Dublette; 170 ähnliche Paare mit einem neuen Element, davon 85 mit Verweis aufeinander und 85 ohne; diese 85 teilen nur einzelne Codes aus ihren Wertelisten (zum Beispiel „Unknown“) |
+| Dubletten (`scripts/check-duplicates.py`) | keine Dublette; 170 ähnliche Paare mit einem neuen Element, davon 85 mit Verweis aufeinander und 85 ohne; 78 dieser 85 teilen nur Codes aus ihren Wertelisten (zum Beispiel „Unknown“), bei sieben ist der gemeinsame Code auf mindestens einer Seite der Elementcode (41.6) |
 | Lizenz und Datenschutz (`scripts/check-license-privacy.py`) | keine neuen Meldungen (318 bekannte) |
 | Generierte Sichten, Abnahme-Mappe | neu erzeugt, 320 Elemente |
 
 ### 41.6 Offen
 
-- **Klinische Prüfung** aller 145 neuen und der geänderten Elemente. In den neuen Elementen stehen 739 offene Punkte, im ganzen
-  Katalog 1194.
+- **Klinische Prüfung** aller 145 neuen und der geänderten Elemente. In den neuen Elementen stehen 725 offene Punkte, im ganzen
+  Katalog 1180.
+- **Mit den Antworten aus 41.2 erledigt** sind 14 Punkte in 12 neuen Elementen (`status: decided`). Alle anderen Fachfragen bleiben
+  offen, auch einzelne zur Aufnahme eines Elements; sie gehören in die klinische Prüfung.
+- **Ähnliche Paare mit demselben Elementcode, ohne Verweis aufeinander** (41.5): `postNeoadjuvantRestaging` mit `ctThoraxFinding` und mit
+  `currentTumorStatus`, `molecularTumorBoardPresentation` mit `screeningCaseConference`, `sharedDecisionDocumentation` mit
+  `participationDecision`. Zu klären ist, ob dort eine Abgrenzung im Text fehlt.
+- **Beziehungen nur in einer Richtung** (schon vorher so): `tumorBoardDecision` hasPart `curativeRecurrencePotential` und
+  `currentTumorStatus` generalizes `recurrenceOrSecondPrimary`; die Gegenrichtungen fehlen.
 - **Prüfende Stellen** für Thoraxchirurgie, Strahlentherapie und Pathologie fehlen in der Abnahme-Mappe.
 - **Schwächere Grundlage:** bei den sieben Elementen aus Frage 1; bei fünf Teilangaben der Lungenfunktion (ppoFEV1, ppoTLCO,
   ppoVO2max, VO2max, SaO2) nur das Pfadmodell und das ausgesetzte Kap. 6.7.

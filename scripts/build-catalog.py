@@ -63,14 +63,14 @@ PHASES = [
      "Pathologie an der Biopsie und Biomarker."),
     ("treatment", "treatment", "Therapieplanung und Therapie",
      "Datenelemente zu Tumorkonferenz und Therapieentscheidung, Operation mit Resektat-Pathologie, Strahlen-, "
-     "System- und Supportivtherapie (kurativ und palliativ intendiert). Die Verlaufskontrolle unter "
+     "System- und Supportivtherapie (kurativ und palliativ intendiert, bei nicht heilbarer Erkrankung nur die erste Therapielinie). Die Verlaufskontrolle unter "
      "Systemtherapie liegt in surveillance."),
     ("follow-up", "followup", "Onkologische Nachsorge (kurativ behandelt)",
      "Datenelemente nach Abschluss einer multimodalen Therapie mit lokal ablativem Verfahren (OP, RT, RCT; "
      "Stadium I–IIIC und oligometastasierte Erkrankung (OMD); S3-LL Lungenkarzinom Empf. 16.1). "
      "Mit Ergebnis-Artefakten zu Bildgebung und Lungenfunktion."),
     ("surveillance", "surveillance", "Verlaufsbeobachtung / Surveillance (unter Systemtherapie)",
-     "Datenelemente unter laufender palliativer Systemtherapie. "
+     "Datenelemente unter laufender palliativer Systemtherapie, mit Regime und Nebenwirkungen ab der zweiten Therapielinie. "
      "Mit Ergebnis-Artefakten zu Mutationstest und CTCAE-Grad."),
     ("palliative", "palliative", "Palliativversorgung",
      "Datenelemente in der spezialisierten und allgemeinen Palliativversorgung."),
@@ -599,8 +599,8 @@ def render_statistics(docs: list[dict], note: str) -> str:
     lines.append("")
     lines.append("„Nur generisch“ heißt: Alle Mapping-Einträge des Elements haben den Standard `fhir-r4-base`. Ob es ein "
                  "spezifisches Profil oder Feld gibt, wurde am 2026-11-28 für Nachsorge, Surveillance und Palliativ geprüft "
-                 "(in den geprüften Standards keines gefunden; Berichte: `docs/audit-log.md` §17.6), für die Hausarzt-Phase, "
-                 "die Früherkennung und den konventionellen Einstieg nicht.")
+                 "(in den geprüften Standards keines gefunden; Berichte: `docs/audit-log.md` §17.6), "
+                 "für die übrigen Phasen nicht in gleicher Weise.")
     lines.append("")
 
     lines.extend(count_table("Codings je Codesystem", "Codesystem",

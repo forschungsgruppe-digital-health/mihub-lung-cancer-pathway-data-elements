@@ -149,7 +149,7 @@ Datenelemente von der Überweisung bei Verdacht bis zur Therapieentscheidung: Di
 
 ## Therapieplanung und Therapie
 
-Datenelemente zu Tumorkonferenz und Therapieentscheidung, Operation mit Resektat-Pathologie, Strahlen-, System- und Supportivtherapie (kurativ und palliativ intendiert). Die Verlaufskontrolle unter Systemtherapie liegt in surveillance.
+Datenelemente zu Tumorkonferenz und Therapieentscheidung, Operation mit Resektat-Pathologie, Strahlen-, System- und Supportivtherapie (kurativ und palliativ intendiert, bei nicht heilbarer Erkrankung nur die erste Therapielinie). Die Verlaufskontrolle unter Systemtherapie liegt in surveillance.
 
 97 Datenelemente, davon 97 mit mindestens einem Standard-Mapping (15 davon nur mit generischem FHIR-R4-Ziel) und 0 ohne.
 
@@ -298,7 +298,7 @@ Datenelemente nach Abschluss einer multimodalen Therapie mit lokal ablativem Ver
 
 ## Verlaufsbeobachtung / Surveillance (unter Systemtherapie)
 
-Datenelemente unter laufender palliativer Systemtherapie. Mit Ergebnis-Artefakten zu Mutationstest und CTCAE-Grad.
+Datenelemente unter laufender palliativer Systemtherapie, mit Regime und Nebenwirkungen ab der zweiten Therapielinie. Mit Ergebnis-Artefakten zu Mutationstest und CTCAE-Grad.
 
 20 Datenelemente, davon 20 mit mindestens einem Standard-Mapping (3 davon nur mit generischem FHIR-R4-Ziel) und 0 ohne.
 
