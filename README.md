@@ -7,6 +7,7 @@
 [![Lizenz Skripte: Apache 2.0](https://img.shields.io/badge/Lizenz%20Skripte-Apache%202.0-lightgrey.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Projekt: MiHUB](https://img.shields.io/badge/Projekt-MiHUB-blue)](https://mihubx.de/mihub/)
 [![Projekt: MII](https://img.shields.io/badge/Projekt-MII-blue)](https://www.medizininformatik-initiative.de/)
+[![Status: Entwurf, nicht klinisch geprüft](https://img.shields.io/badge/Status-Entwurf%2C%20nicht%20klinisch%20gepr%C3%BCft-orange)](DISCLAIMER.md)
 [![Erstellung: KI-gestützt](https://img.shields.io/badge/Erstellung-KI--gest%C3%BCtzt-yellow)](AI_USAGE.md)
 [![Ergänzt: BPMN-Pfad](https://img.shields.io/badge/Erg%C3%A4nzt-BPMN--Pfad%20(mihub--lung--cancer--pathway)-1A5DAB)](https://github.com/forschungsgruppe-digital-health/mihub-lung-cancer-pathway)
 
@@ -25,7 +26,7 @@
 > - **Ein neues Element vorschlagen:** Issue-Formular oder Excel-Vorlage, siehe [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 > - **Technisch mitarbeiten (YAML, Skripte, FHIR):** [`docs/howto-add-element.md`](./docs/howto-add-element.md).
 
-> 📊 **Reifegrad (Stand 2026-12-25):** 175 Datenelemente in sechs Versorgungsphasen, **alle im Status `AuthorDraft` — noch nicht klinisch reviewt.** Maschinell geprüft sind Schema und Codes (MII TermServ, tx.fhir.de); Fundstellen sind durch KI-Agenten gegengeprüft. Quellen und Standard-Mappings wurden am 2026-12-25 erneut am Original geprüft; was nicht prüfbar war, steht im Audit-Log (§37). 165 Elemente verweisen auf ihren Schritt im BPMN-Pfad (`care_process.pathway_refs`); die Zuordnung ist KI-gestützt und klinisch nicht geprüft (§39). Die klinische Bewertung steht aus. Offene Fachfragen stehen je Element unter `issues` (460 im Katalog). Diese Fassung: `v0.3.0-rc.1` ([Release-Notes](./docs/releases/v0.3.0-rc.1.md)). **Noch nicht abgedeckt:** eigene Phasen für Diagnostik/Staging und Primärtherapie; FHIR-Profile bzw. ein Implementation Guide (es gibt nur ein generiertes Logical Model).
+> 📊 **Reifegrad (Stand 2026-12-25):** 175 Datenelemente in sechs Versorgungsphasen, **alle im Status `AuthorDraft` — noch nicht klinisch reviewt.** Maschinell geprüft sind Schema und Codes (MII TermServ, tx.fhir.de); Fundstellen sind durch KI-Agenten gegengeprüft. Quellen und Standard-Mappings wurden am 2026-12-25 erneut am Original geprüft; was nicht prüfbar war, steht im Audit-Log (§37). 165 Elemente verweisen auf ihren Schritt im BPMN-Pfad (`care_process.pathway_refs`); die Zuordnung ist KI-gestützt und klinisch nicht geprüft (§39). Die klinische Bewertung steht aus. Jede Elementdatei, jede erzeugte Übersicht und jede Zeile der CSV-Dateien nennt den Status und die KI-Nutzung. Offene Fachfragen stehen je Element unter `issues` (460 im Katalog). Diese Fassung: `v0.3.0-rc.1` ([Release-Notes](./docs/releases/v0.3.0-rc.1.md)). **Noch nicht abgedeckt:** eigene Phasen für Diagnostik/Staging und Primärtherapie; FHIR-Profile bzw. ein Implementation Guide (es gibt nur ein generiertes Logical Model).
 
 ---
 
@@ -133,10 +134,10 @@ Jedes Datenelement ist eine eigene, versionierte `.yaml`-Datei (Versionsregeln: 
 
 | Datei                                                                              | Beschreibung                                              |
 | ---------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| [`catalog/data-dictionary.csv`](./catalog/data-dictionary.csv)                     | Flache Sicht, eine Zeile je Datenelement (34 Spalten, mit `uuid`, Definition, Status, Frequenz und Rollen im Klartext); Listenfelder (Codings, Mappings, Quellen) vollständig, mit ` \| ` getrennt. Semikolon-CSV in UTF-8; in Excel über „Daten → Aus Text/CSV“ öffnen |
-| [`catalog/codings.csv`](./catalog/codings.csv)                                     | Langformat: eine Zeile je Coding (System, Code, Anzeigetext, Rolle) |
-| [`catalog/mappings.csv`](./catalog/mappings.csv)                                   | Langformat: eine Zeile je Standard-Mapping (Standard, Profil/URL, Ressource, Pfad, Hinweise) |
-| [`catalog/references.csv`](./catalog/references.csv)                               | Langformat: eine Zeile je Quellenangabe (Quelle, Version, Abschnitt, Fundstelle, Empfehlungsgrad, Evidenzlevel) |
+| [`catalog/data-dictionary.csv`](./catalog/data-dictionary.csv)                     | Flache Sicht, eine Zeile je Datenelement (35 Spalten, mit `uuid`, Definition, Status, KI-Nutzung, Frequenz und Rollen im Klartext); Listenfelder (Codings, Mappings, Quellen) vollständig, mit ` \| ` getrennt. Semikolon-CSV in UTF-8; in Excel über „Daten → Aus Text/CSV“ öffnen |
+| [`catalog/codings.csv`](./catalog/codings.csv)                                     | Langformat: eine Zeile je Coding (System, Code, Anzeigetext, Rolle; Status und KI-Nutzung des Elements) |
+| [`catalog/mappings.csv`](./catalog/mappings.csv)                                   | Langformat: eine Zeile je Standard-Mapping (Standard, Profil/URL, Ressource, Pfad, Hinweise; Status und KI-Nutzung des Elements) |
+| [`catalog/references.csv`](./catalog/references.csv)                               | Langformat: eine Zeile je Quellenangabe (Quelle, Version, Abschnitt, Fundstelle, Empfehlungsgrad, Evidenzlevel; Status und KI-Nutzung des Elements) |
 | [`catalog/statistics.md`](./catalog/statistics.md)                                 | Kennzahlen: Elemente je Phase, Codings je Codesystem, Mappings je Standard, Quellen, Empfehlungsgrade, Herkunft, offene Punkte |
 | [`catalog/data-dictionary.md`](./catalog/data-dictionary.md)                       | 1:1-Markdown-Spiegel der CSV (für PR-Diffs, Web-Browsing) |
 | [`catalog/README.md`](./catalog/README.md) | Begleittext zu den Sichten: Lizenz, Drittinhalte und Pflichtvermerke (LOINC, SNOMED CT), gilt auch für die CSV-Dateien |
@@ -154,6 +155,7 @@ Jedes Datenelement ist eine eigene, versionierte `.yaml`-Datei (Versionsregeln: 
 | Datei                                                                                              | Funktion                                                        |
 | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | [`scripts/validate.py`](./scripts/validate.py)                                                     | YAML gegen JSON-Schema validieren; katalogweite Konsistenz (IDs, Version ↔ ID-Suffix, Ordner, Eindeutigkeit, Verweisziele) |
+| [`scripts/_marking.py`](./scripts/_marking.py)                                                     | Setzt in jeder Elementdatei die erste Zeile mit Status und KI-Nutzung (`--check` prüft nur; `validate.py` prüft mit) |
 | [`scripts/verify-quotes.py`](./scripts/verify-quotes.py)                                           | Wortlaut der eigenen Erhebung (`quote`) gegen die Erhebungsmappen prüfen; Zitate aus fremden Quellen führt der Katalog seit 2026-12-21 nicht mehr (Herkunftsnachweis) |
 | [`scripts/build-catalog.py`](./scripts/build-catalog.py)                                           | YAML → flache CSV + Markdown-Spiegel, Langformat-Tabellen, Kennzahlen und Phasen-Übersicht; `--check` prüft nur, ob die Sichten aktuell sind |
 | [`scripts/build-fhir-logical-models.py`](./scripts/build-fhir-logical-models.py)                   | YAML → FHIR Logical Model (FSH, on-demand, projekt-agnostisch). Meta-Modell der Katalogeinträge (je Element eine Instanz), kein klinisches Datenmodell; nicht abgebildet: `data_flows`, Zitat (`quote`), Prüfdatum und Fundort der Quellen (`accessed`, `locator`) sowie `provenance.origin`, `.history`, `.verification`. Kompiliert mit SUSHI |

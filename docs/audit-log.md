@@ -2392,3 +2392,56 @@ bei elf Elementen und der Zusatz „(nach den Untersuchungen)“ beim Lungentumo
   - Ein Schritt für die Aufnahme von Patient:innen mit Stammdaten fehlt in allen Modellen.
 - **Bei neuen Fassungen der Pfadmodelle** die IDs erneut abgleichen; eine automatische Prüfung gibt es nicht.
 - ~~**Abnahmemappe** (§38): Nach dem Zusammenführen beider Pull Requests neu erzeugen, damit die Spalte „Schritt im Pfadmodell“ stimmt.~~ erledigt 2026-12-25, siehe §38
+
+---
+
+## 40 Kennzeichnung als Entwurf und als KI-gestützt erstellt (2026-12-26)
+
+**Anlass:** Weisung der Maintainer:in vom 2026-12-26: Der Katalog soll überall als Entwurf erkennbar sein, die KI-Nutzung ebenso.
+**Umsetzung:** KI-gestützt (Claude Opus 5.6). **Inhalt der Datenelemente:** unverändert, ebenso Versionen und Status.
+
+### 40.1 Ausgangslage
+
+| Ort | Entwurf erkennbar | KI-Nutzung erkennbar |
+| --- | --- | --- |
+| `README.md`, `AI_USAGE.md`, `NOTICE.md`, Abnahmemappe | ja | ja |
+| Elementdateien (175) | nur im Feld `publication_status` am Ende der Datei | nur bei den 51 Elementen der Früherkennung (`authors`) |
+| `docs/phases-overview.md`, `catalog/README.md`, `catalog/statistics.md`, `catalog/data-dictionary.md` | kein Hinweis am Anfang | nein |
+| `catalog/data-dictionary.csv` | Spalte `publication_status` | nein |
+| `catalog/codings.csv`, `mappings.csv`, `references.csv` | nein | nein |
+| `DISCLAIMER.md`, `CITATION.cff`, `.zenodo.json` | ja | nein |
+| FHIR Logical Model (auf Abruf erzeugt) | nur Feld je Element | nein |
+
+### 40.2 Änderungen
+
+| Gegenstand | Änderung | Grund |
+| --- | --- | --- |
+| alle 175 Elementdateien | erste Zeile als Kommentar: Status, „klinisch nicht geprüft“, „KI-gestützt erstellt“, Verweis auf `AI_USAGE.md` und `DISCLAIMER.md` | auch eine einzeln geöffnete oder weitergegebene Datei soll erkennbar sein |
+| `scripts/_marking.py` (neu) | setzt die Zeile aus `publication_status`, `--check` prüft; Texte für die Sichten an einer Stelle | eine Quelle für alle Hinweise |
+| `scripts/validate.py` | fehlende oder veraltete Zeile ist ein Fehler (läuft in der CI) | die Zeile geht beim Neuschreiben einer YAML-Datei sonst verloren |
+| `scripts/build-catalog.py` | Hinweis am Anfang der vier Markdown-Sichten, Zahl und Status aus dem Bestand berechnet; Spalten `publication_status` und `ai_usage` in allen vier CSV-Dateien (flache CSV 34 → 35 Spalten) | Sichten werden getrennt vom Repository weitergegeben |
+| `scripts/build-fhir-logical-models.py` | Hinweis in README, Logical Model und SUSHI-Konfiguration, Kopfzeile je Instanz | wie oben |
+| `scripts/import-elicitation-workbook.py`, `schemas/TEMPLATE.element.yaml` | neue Entwürfe tragen die Zeile von Anfang an | Vollständigkeit |
+| `elements/README.md` (neu), `elements/screening/README.md`, `elements/initial-entry/README.md` | Hinweis am Anfang | Einstieg über die Ordneransicht |
+| `README.md` | Badge „Status: Entwurf, nicht klinisch geprüft“; Spaltenzahl und Beschreibung der Sichten | Erkennbarkeit auf den ersten Blick |
+| `DISCLAIMER.md` (deutsch und englisch), `CITATION.cff`, `.zenodo.json` | KI-Nutzung ergänzt; auf Zenodo wirkt das erst mit dem nächsten Release | Metadaten stehen ohne das Repository |
+| `AI_USAGE.md` | §5.2 neu gefasst, §3 (Einsatz am 2026-12-25 vervollständigt, 2026-12-26 ergänzt), §9, §11 Nr. 4 | Disklosure auf aktuellem Stand |
+| `AGENTS.md`, `docs/howto-add-element.md`, `docs/methodology.md`, `GLOSSARY.md` §21 | Regel und Begriff `ai_usage` erklärt | Doku-Konsistenz |
+
+### 40.3 Prüfergebnisse
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `scripts/_marking.py --check` | 175 von 175 Dateien mit aktueller Zeile |
+| Vergleich mit `dev`, maschinell | in jeder Elementdatei genau eine Zeile mehr, sonst nichts geändert; die CSV-Dateien enthalten außer den neuen Spalten dieselben Werte |
+| `scripts/validate.py`, `scripts/build-catalog.py --check`, `scripts/check-license-privacy.py`, `scripts/check-zenodo-metadata.py`, Skill-Prüfung | ohne neuen Befund |
+| FHIR-Export mit SUSHI 3.20.0 übersetzt | 52 Fehler, vor und nach der Kennzeichnung dieselben (siehe 40.4) |
+
+### 40.4 Offen
+
+- **GitHub-Seite des Repositorys:** Die Kurzbeschreibung nennt weder Entwurf noch KI-Nutzung, das Thema `ai-assisted` fehlt
+  (`AI_USAGE.md` §11 Nr. 3). Beides ist eine Einstellung auf GitHub und braucht eine eigene Freigabe.
+- **Zenodo:** Der veröffentlichte Eintrag zu `v0.3.0-rc.1` nennt den Entwurfsstatus, die KI-Nutzung noch nicht.
+- **FHIR-Export:** Er lässt sich seit der Aufnahme der Früherkennung nicht fehlerfrei übersetzen. 51 Fehler kommen daher, dass das
+  Modell die Tumorentität als Pflichtfeld führt, 51 Elemente der Früherkennung aber keine haben. Ein Fehler steckt in
+  `pulmonaryNoduleFinding` (Text statt Adresse in `profile_or_url`). Eine Korrektur ist vorbereitet und braucht eine eigene Freigabe.

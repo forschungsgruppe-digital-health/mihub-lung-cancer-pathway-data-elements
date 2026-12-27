@@ -120,6 +120,9 @@ cp schemas/TEMPLATE.element.yaml elements/<phase>/<elementName>.yaml
 `<phase>` ist der Ordner `screening`, `initial-entry`, `follow-up`, `surveillance`, `palliative`, `primary-care` (oder eine neue Phase, siehe §D).
 `<elementName>` ist der camelCase-Name aus dem Schema-Pattern, z. B. `dysphagiaIntensity`.
 
+Die **erste Zeile** der Vorlage nennt Status und KI-Nutzung; sie bleibt stehen. Fehlt sie oder ändert sich der Status, setzt
+`python scripts/_marking.py` sie neu. `validate.py` meldet eine fehlende oder veraltete Zeile als Fehler.
+
 ### Schritt B4 — Felder befüllen
 
 Pflichtfelder (Schema `required`, im CSV mit `*` markiert):

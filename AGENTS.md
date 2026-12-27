@@ -29,6 +29,8 @@ Diagnostik (`diagnostics`) und Therapie (`treatment`).
   Querprüfung an zwei Servern:** `python scripts/verify-terminology.py --cert <crt> --key <key>` (MII TermServ, mTLS)
   und `python scripts/verify-terminology.py --base-url https://tx.fhir.de/fhir` (HL7 Deutschland, ohne Zertifikat).
   **Code-Suche:** an beiden Servern und zusätzlich an tx.fhir.org (`https://tx.fhir.org/r4`, HL7 International, öffentlich).
+- **Kennzeichnung:** Die erste Zeile jeder Elementdatei nennt Status und KI-Nutzung (Kommentar). Wer ein YAML neu schreibt,
+  setzt sie mit `python scripts/_marking.py` wieder; `validate.py` prüft sie. Texte für die Sichten: `scripts/_marking.py`.
 - **Branching:** Beiträge per Pull Request gegen **`dev`** (Integrations-/Review-Branch);
   **`main`** ist die Release-Branch. Nicht direkt auf `main` pushen, nicht selbst mergen.
 - **Drei Beitrags-Spuren** (siehe [`CONTRIBUTING.md`](CONTRIBUTING.md)): GitHub-Issue-Formular ·

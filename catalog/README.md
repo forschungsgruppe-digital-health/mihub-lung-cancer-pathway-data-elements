@@ -2,6 +2,8 @@
 
 > **Auto-generiert** durch `scripts/build-catalog.py` aus `elements/<phase>/*.yaml` (175 Datenelemente). Nicht von Hand ändern.
 
+> ⚠️ **Entwurf – mit KI-Unterstützung erstellt.** Alle 175 Datenelemente haben den Status `AuthorDraft`: Sie sind klinisch noch nicht geprüft und können Fehler enthalten. Definitionen, Codes, Zuordnungen und Quellenangaben sind mit Unterstützung von KI-Sprachmodellen (Anthropic Claude) entstanden; Umfang, Modelle und Prüfung stehen in `AI_USAGE.md`. Nicht für die Versorgung von Patient:innen und nicht für klinische Entscheidungen verwenden (`DISCLAIMER.md`).
+
 | Datei | Inhalt |
 | --- | --- |
 | `data-dictionary.csv` | flache Sicht, eine Zeile je Datenelement |
@@ -10,6 +12,8 @@
 | `mappings.csv` | eine Zeile je Standard-Mapping |
 | `references.csv` | eine Zeile je Quellenangabe, ohne wörtliches Zitat |
 | `statistics.md` | Kennzahlen |
+
+In jeder CSV-Zeile nennen die Spalten `publication_status` (Reifegrad) und `ai_usage` (KI-Nutzung) die Kennzeichnung des Datenelements. Bitte beim Weitergeben oder Auswerten nicht entfernen.
 
 ## Lizenz und Drittinhalte
 

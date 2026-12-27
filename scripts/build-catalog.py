@@ -33,6 +33,8 @@ from typing import Any
 
 import yaml
 
+from _marking import AI_USAGE_VALUE, catalog_note
+
 ROOT = Path(__file__).resolve().parent.parent
 SEP = " | "  # Trenner für Listenfelder innerhalb einer CSV-Zelle
 
@@ -113,16 +115,18 @@ COLUMNS = [
     ("n_guideline_refs", "n_guideline_refs"),
     ("n_open_issues", "n_open_issues"),
     ("publication_status*", "publication_status"),
+    ("ai_usage", "ai_usage"),
     ("iso13972_type+", "iso13972_type"),
     ("version*", "version"),
 ]
 HEADER = [c[0] for c in COLUMNS]
 KEYS = [c[1] for c in COLUMNS]
 
-CODING_COLUMNS = ["id", "name", "phase", "position", "system", "code", "display", "role"]
-MAPPING_COLUMNS = ["id", "name", "phase", "position", "standard", "profile_or_url", "resource", "path", "notes"]
+CODING_COLUMNS = ["id", "name", "phase", "position", "system", "code", "display", "role", "publication_status", "ai_usage"]
+MAPPING_COLUMNS = ["id", "name", "phase", "position", "standard", "profile_or_url", "resource", "path", "notes",
+                   "publication_status", "ai_usage"]
 REFERENCE_COLUMNS = ["id", "name", "phase", "position", "source", "source_title", "version", "section", "locator",
-                     "recommendation_grade", "evidence_level", "url", "accessed"]
+                     "recommendation_grade", "evidence_level", "url", "accessed", "publication_status", "ai_usage"]
 
 
 # --- Zugriff auf die Listenfelder -----------------------------------------------------------
@@ -281,6 +285,10 @@ def open_issues(doc: dict) -> list:
     return [i for i in doc.get("issues") or [] if not isinstance(i, dict) or i.get("status", "open") == "open"]
 
 
+def status_of(doc: dict) -> str:
+    return str((doc.get("iso13972_metadata") or {}).get("publication_status", "") or "")
+
+
 def is_set(value: Any) -> bool:
     return value not in (None, "", "n/a")
 
@@ -357,6 +365,7 @@ def row(doc: dict[str, Any]) -> dict[str, str]:
         "n_guideline_refs": str(len(refs)),
         "n_open_issues": str(len(open_issues(doc))),
         "publication_status": md.get("publication_status", ""),
+        "ai_usage": AI_USAGE_VALUE,
         "iso13972_type": md.get("type", ""),
         "version": md.get("version_number", ""),
     }
@@ -375,16 +384,18 @@ def long_rows(docs: list[dict]) -> tuple[list[list], list[list], list[list]]:
     cod_rows, map_rows, ref_rows = [], [], []
     for d in docs:
         key = [d.get("id", ""), d.get("name", ""), d.get("phase", "")]
+        marks = [status_of(d), AI_USAGE_VALUE]
         for i, c in enumerate(codings_of(d), 1):
-            cod_rows.append(key + [i, c.get("system", ""), c.get("code", ""), c.get("display", ""), c.get("role", "")])
+            cod_rows.append(key + [i, c.get("system", ""), c.get("code", ""), c.get("display", ""), c.get("role", "")]
+                            + marks)
         for i, m in enumerate(mappings_of(d), 1):
             map_rows.append(key + [i, m.get("standard", ""), m.get("profile_or_url", ""), m.get("resource", ""),
-                                   m.get("path", ""), " ".join(str(m.get("notes", "") or "").split())])
+                                   m.get("path", ""), " ".join(str(m.get("notes", "") or "").split())] + marks)
         for i, r in enumerate(references_of(d), 1):
             ref_rows.append(key + [i, r.get("source", ""), source_title(r), source_field(r, "version"),
                                    " ".join(str(r.get("section", "") or "").split()), r.get("locator", ""),
                                    r.get("recommendation_grade", ""), evidence_text(r),
-                                   source_field(r, "url"), r.get("accessed", "")])
+                                   source_field(r, "url"), r.get("accessed", "")] + marks)
     return cod_rows, map_rows, ref_rows
 
 
@@ -406,13 +417,15 @@ def md_table(header: list[str], rows: list[list[Any]]) -> list[str]:
     return lines
 
 
-def render_mirror(rows: list[dict], total: int) -> str:
+def render_mirror(rows: list[dict], total: int, note: str) -> str:
     """1:1-Markdown-Spiegelung der flachen CSV (gleiche Spalten, gleiche Reihenfolge)."""
     lines: list[str] = []
     lines.append("# Data Dictionary — Markdown-Mirror der `data-dictionary.csv`")
     lines.append("")
     lines.append("> **Auto-generiert** durch `scripts/build-catalog.py`. 1:1-Spiegelung der CSV in Markdown-Form "
                  "für GitHub-PR-Diffs, Web-UI-Suche und Element-Direktverlinkung.")
+    lines.append("")
+    lines.append(note)
     lines.append("")
     lines.append(THIRD_PARTY_NOTE)
     lines.append("")
@@ -435,12 +448,14 @@ def render_mirror(rows: list[dict], total: int) -> str:
     return "\n".join(lines)
 
 
-def render_overview(docs_by_dir: dict[str, list[dict]], total: int) -> str:
+def render_overview(docs_by_dir: dict[str, list[dict]], total: int, note: str) -> str:
     """Lesefreundliche Phasen-Übersicht (Klinik-Zielgruppe)."""
     header = ["Bezeichnung (DE)", "name", "Kategorie", "Datentyp · Card", "Codings", "Standards",
               "Trigger", "Frequenz", "Rolle", "Quellen"]
     out: list[str] = []
     out.append("# Phasenübersicht — Datenelemente")
+    out.append("")
+    out.append(note)
     out.append("")
     out.append(f"Lesefreundliche {len(header)}-Spalten-Sicht je Versorgungsphase. "
                "Quelle: `elements/<phase>/*.yaml` (autogeneriert durch `scripts/build-catalog.py`).")
@@ -527,7 +542,7 @@ def matrix(docs: list[dict], getter, col_title: str) -> list[str]:
     return md_table([col_title] + PHASE_ORDER + ["gesamt"], rows)
 
 
-def render_statistics(docs: list[dict]) -> str:
+def render_statistics(docs: list[dict], note: str) -> str:
     total = len(docs)
     n_cod = sum(len(codings_of(d)) for d in docs)
     n_map = sum(len(mappings_of(d)) for d in docs)
@@ -541,6 +556,8 @@ def render_statistics(docs: list[dict]) -> str:
     lines.append("")
     lines.append("> **Auto-generiert** durch `scripts/build-catalog.py` aus `elements/<phase>/*.yaml`. "
                  "Nicht von Hand ändern. Zahlen in README, Release-Notes und Publikationen bitte von hier übernehmen.")
+    lines.append("")
+    lines.append(note)
     lines.append("")
     lines.append(THIRD_PARTY_NOTE)
     lines.append("")
@@ -631,14 +648,16 @@ def render_statistics(docs: list[dict]) -> str:
 
 # --- Aufbau und Ausgabe ---------------------------------------------------------------------
 
-def render_catalog_readme(total: int) -> str:
-    """Begleittext zu catalog/: Lizenz, Drittinhalte und Pflichtvermerke für die CSV-Dateien,
-    die selbst keinen Kopf mit Hinweisen tragen können."""
+def render_catalog_readme(total: int, note: str) -> str:
+    """Begleittext zu catalog/: Entwurfs- und KI-Hinweis, Lizenz, Drittinhalte und Pflichtvermerke für die
+    CSV-Dateien, die selbst keinen Kopf mit Hinweisen tragen können (Status und KI-Nutzung stehen dort je Zeile)."""
     lines = [
         "# catalog/ — erzeugte Sichten des Datenelement-Katalogs",
         "",
         "> **Auto-generiert** durch `scripts/build-catalog.py` aus `elements/<phase>/*.yaml` "
         f"({total} Datenelemente). Nicht von Hand ändern.",
+        "",
+        note,
         "",
         "| Datei | Inhalt |",
         "| --- | --- |",
@@ -648,6 +667,9 @@ def render_catalog_readme(total: int) -> str:
         "| `mappings.csv` | eine Zeile je Standard-Mapping |",
         "| `references.csv` | eine Zeile je Quellenangabe, ohne wörtliches Zitat |",
         "| `statistics.md` | Kennzahlen |",
+        "",
+        "In jeder CSV-Zeile nennen die Spalten `publication_status` (Reifegrad) und `ai_usage` (KI-Nutzung) die Kennzeichnung "
+        "des Datenelements. Bitte beim Weitergeben oder Auswerten nicht entfernen.",
         "",
         "## Lizenz und Drittinhalte",
         "",
@@ -681,15 +703,16 @@ def build_outputs() -> tuple[dict[str, str], int]:
         docs_by_dir.setdefault(fp.parent.name, []).append(doc)
     rows = [row(d) for d in docs]
     cod_rows, map_rows, ref_rows = long_rows(docs)
+    note = catalog_note([status_of(d) for d in docs])
     outputs = {
         "catalog/data-dictionary.csv": to_csv(HEADER, [[r[k] for k in KEYS] for r in rows]),
-        "catalog/data-dictionary.md": render_mirror(rows, len(docs)),
+        "catalog/data-dictionary.md": render_mirror(rows, len(docs), note),
         "catalog/codings.csv": to_csv(CODING_COLUMNS, cod_rows),
         "catalog/mappings.csv": to_csv(MAPPING_COLUMNS, map_rows),
         "catalog/references.csv": to_csv(REFERENCE_COLUMNS, ref_rows),
-        "catalog/statistics.md": render_statistics(docs),
-        "catalog/README.md": render_catalog_readme(len(docs)),
-        "docs/phases-overview.md": render_overview(docs_by_dir, len(docs)),
+        "catalog/statistics.md": render_statistics(docs, note),
+        "catalog/README.md": render_catalog_readme(len(docs), note),
+        "docs/phases-overview.md": render_overview(docs_by_dir, len(docs), note),
     }
     return outputs, len(docs)
 

@@ -17,6 +17,7 @@ Zusätzlich zur Schema-Prüfung (Konsistenz über Dateien hinweg):
   - `id`, `name`, `uuid` sind katalogweit eindeutig
   - `related_elements[].target` ist die vollständige `id` eines existierenden Datenelements (keine Selbstreferenz)
   - Formate laut Schema (`date`, `uuid`) werden geprüft
+  - Die erste Zeile jeder Elementdatei unter elements/<phase>/ nennt Status und KI-Nutzung (`scripts/_marking.py`)
   - `iso13972_metadata.language` enthält `en` nur, wenn die englischen Inhalte gepflegt sind
   - Verweise auf die Verzeichnisse existieren (Schema 2.0): `guideline_references[].source` und
     `care_process.frequency.schedules[].source` in registry/sources.yaml, `provenance.verification[].run` in
@@ -40,6 +41,8 @@ from pathlib import Path
 
 import yaml  # PyYAML
 from jsonschema import Draft202012Validator
+
+from _marking import header_error
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = ROOT / "schemas" / "data-element.schema.json"
@@ -258,6 +261,9 @@ def _consistency_errors(path: Path, doc: dict | None, known_ids: set[str], en_fi
             errs.append(f"Dateiname '{path.name}' entspricht nicht name '{name}'")
         if phase and inside.parts[0] != PHASE_DIRS.get(phase, phase):
             errs.append(f"Ordner '{inside.parts[0]}' passt nicht zu phase '{phase}' (erwartet '{PHASE_DIRS.get(phase, phase)}')")
+        marking = header_error(path.read_text(encoding="utf-8"), str((doc.get("iso13972_metadata") or {}).get("publication_status", "")))
+        if marking:
+            errs.append(marking)
     errs.extend(registry_errors(doc))
     for i, r in enumerate(doc.get("related_elements") or []):
         t = str((r or {}).get("target", ""))

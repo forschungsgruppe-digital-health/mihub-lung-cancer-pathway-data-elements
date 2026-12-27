@@ -29,6 +29,7 @@ import yaml
 from openpyxl import load_workbook
 
 import _elicitation as E
+from _marking import with_header
 import importlib.util as _ilu
 
 _spec = _ilu.spec_from_file_location("schema_2_0", Path(__file__).with_name("migrations") / "schema_2_0.py")
@@ -278,7 +279,7 @@ def main() -> int:
             doc["issues"] = M.structure_issues(["Klinische Definition fehlte in der Excel-Erhebung — Platzhalter, bitte ergänzen."]
                                                + [i["text"] for i in doc.get("issues") or []])
         fp = out_dir / f"{doc['phase']}__{doc['name']}.yaml"
-        fp.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        fp.write_text(with_header(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), "AuthorDraft"), encoding="utf-8")
         written.append(fp)
         print(f"  -> {fp.relative_to(E.ROOT) if E.ROOT in fp.parents else fp}  (id: {doc['id']})")
 

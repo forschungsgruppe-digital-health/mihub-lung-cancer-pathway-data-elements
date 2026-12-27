@@ -442,6 +442,8 @@ Optionale Sortier-/Review-Hilfe je Datenelement (Taxonomie der Nachsorge-WG, Exc
 | `Superseded` | durch eine neuere Element-Version ersetzt (`related_elements: supersededBy`) |
 | `Withdrawn` / `Rejected` | zurückgezogen bzw. abgelehnt |
 
+**`ai_usage`** (Spalte der CSV-Sichten; dieselbe Angabe steht in der ersten Zeile jeder Elementdatei): KI-Nutzung bei der Erstellung, derzeit bei allen Elementen „KI-gestützt erstellt“. Umfang, Modelle und Prüfung: `AI_USAGE.md`.
+
 **`binding_strength`** (wie streng die Codes gelten; FHIR-Semantik): `required` = nur diese Codes · `extensible` = diese Codes, andere nur, wenn keiner passt · `preferred` = empfohlen · `example` = nur Beispiele.
 
 **`concept_binding_strength`** (seit Schema 2.0): Bindungsstärke für den Code, der das Element selbst bezeichnet oder einordnet (z. B. `Observation.code`, `Encounter.type`, `DocumentReference.type`); `binding_strength` gilt dann nur noch für den **Wertebereich** (Codings der Rolle `value` oder `value_set.uri`).

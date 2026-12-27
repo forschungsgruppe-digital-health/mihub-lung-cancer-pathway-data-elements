@@ -28,7 +28,7 @@
 > Die Datei ist bei wesentlichen Änderungen im KI-Einsatz zu aktualisieren.
 
 **Verantwortliche Person (Human Oversight):** Marcel Susky, Forschungsgruppe Digital Health (FGDH), Technische Universität Dresden — `marcel.susky@tu-dresden.de`
-**Letzte Aktualisierung:** 2026-12-25
+**Letzte Aktualisierung:** 2026-12-26
 **Geltungsbereich:** Repository `data-elements/` — Erhebung, Strukturierung und Pflege der klinischen Datenelemente entlang der Lungenkrebs-Patient Journey im Rahmen von MiHUB (AP6/AP7/AP8 in Bezug auf AP3); umfasst auch die Erhebungs-/Import-Werkzeuge (Excel), die Dubletten-Prüfung und die werkzeug-unabhängigen Agent Skills. Alle Branches.
 
 ---
@@ -83,7 +83,7 @@
 | **Claude Code (Fable 5.1)** | Anthropic | `claude-fable-5-1` | 2026-10 (Leitlinien-Resync S3-LL 5.1 / Onkopedia NSCLC 04-2025 + SCLC 08-2026 mit drei Read-only-Recherche-Agenten; Terminologie-Verifikation aller Codings gegen den MII TermServ; Abgleich zweier Excel-Erhebungen; Phase `primarycare`; 61 neue Elemente; Doku/Audit-Log) | Recherche, Code-Verifikation, YAML-Generierung, Skript-/Doku-Entwicklung |
 | **Claude Code (Fable 5.2)** | Anthropic | `claude-fable-5-2` | 2026-11-27 – 2026-12-03 (Umsetzung der Nutzbarkeitsprüfung: generierte Sichten, Skripte und CI, Schema, Lizenz- und Mapping-Prüfung; Quellen-Extraktion Teile 01–06 mit KI-Sub-Agenten und Gegenprüfung; Audit-Log §17, §20) | Recherche, adversariale Gegenprüfung, Skript-/Doku-Entwicklung, Entwürfe von Kandidaten (nicht freigegeben) |
 | **Claude Code (Opus 5.5)** | Anthropic | `claude-opus-5-5` | 2026-10-14 (Zweitprüfung der Nachsorge-, Surveillance-, Palliativ- und Hausarzt-Elemente gegen lokal beschaffte Primärquellen mit Multi-Agenten-Workflows: Quellenbeschaffung, 22 Verifizierer-Gruppen, je zwei Skeptiker mit unterschiedlicher Linse, Zusammenführung von Teilkorrekturen; Mapping-Audit gegen MII-KDS-/ISiK-/KBV-/gematik-/mCODE-Pakete; Quellenrecherche Screening-Episode; Release-Vorbereitung 0.2.0-rc.1); 2026-11-25 (Aktualitätsprüfung der Primärquellen und Standards, oBDS-3.1.0-Abgleich, drei neue Quellen mit maschineller Zitatprüfung, Doku-Konsistenzprüfung mit zwei Read-only-Prüfagenten); 2026-12-04 (Quellen-Extraktion ab Teil 07, Gesamtprüfung); 2026-12-20 (Nachprüfung der Nachsorge-Elemente, Merge der PRs #15/#16/#33/#34 in `dev`, Lizenzprüfung der Terminologien mit Gegenprüfung an den Primärquellen und Umsetzung in 46 Elementen, `NOTICE.md`, README, DISCLAIMER, Generatoren, Glossar, `.zenodo.json`; LOINC-Namen in `docs/reviews/` und `docs/screening/`; Korrektur von 12 Codes im Glossar; Audit-Log §19, §22) | Recherche, adversariale Verifikation, YAML-Korrekturen, Skript-/Doku-Entwicklung |
-| **Claude Code (Opus 5.6)** | Anthropic | `claude-opus-5-6` | 2026-12-25 (Auswertung der Lungenkrebs-Früherkennungs-Verordnung und der G-BA-Richtlinie, Aufnahme der Phasen `screening` und `initialentry` mit Multi-Agenten-Workflows, Schema 2.1, Release-Vorbereitung 0.3.0-rc.1; Audit-Log §35) | Recherche, adversariale Gegenprüfung, YAML-Generierung, Skript-/Doku-Entwicklung |
+| **Claude Code (Opus 5.6)** | Anthropic | `claude-opus-5-6` | 2026-12-25 (Auswertung der Lungenkrebs-Früherkennungs-Verordnung und der G-BA-Richtlinie, Aufnahme der Phasen `screening` und `initialentry` mit Multi-Agenten-Workflows, Schema 2.1, Release-Vorbereitung 0.3.0-rc.1; Nachprüfung der Quellen und Standard-Mappings; Vorschlag für das Abnahmeverfahren mit Excel-Mappe; Zuordnung der Pfadschritte; Audit-Log §35, §37–§39); 2026-12-26 (Kennzeichnung der Elementdateien und Sichten; Audit-Log §40) | Recherche, adversariale Gegenprüfung, YAML-Generierung, Skript-/Doku-Entwicklung |
 | **MII TermServ (Ontoserver) + AskMIIAnything MCP-Server v0.9.0** | Medizininformatik-Initiative (kein KI-Modell) | FHIR-Terminologie-API (`$lookup`, `$expand`, mTLS); MCP-Werkzeuge `lookup_code` / `validate_code` / `expand_valueset` | 2026-10, 2026-11, 2026-12 | deterministische Verifikation von SNOMED-CT-/LOINC-/ICD-10-GM-/OPS-/ATC-/ICD-O-3-Codes; KDL 2026-10 und 2026-12 (am 2026-11-25 nicht abrufbar, seit 2026-12-20 wieder als Jahrgang 2025); ICF seit dem URI-Wechsel auf `http://hl7.org/fhir/sid/icf` (2026-12-20) als BfArM-ICF 2005 ohne Anzeigetexte; MedDRA nicht vorhanden. Seit 2026-12-20 Querprüfung an tx.fhir.de (HL7 Deutschland; KDL 2026.0.0, ohne ICF und MedDRA) und Code-Suche an tx.fhir.org (HL7 International; ICF 2017a) (Ergebnisse in `docs/reviews/2026-10-13-terminologie-verifikation.md`) |
 | **tx.fhir.de (HL7 Deutschland) und tx.fhir.org (HL7 International)** | HL7 Deutschland bzw. HL7 International (kein KI-Modell) | FHIR-Terminologie-API (`$lookup`, `$validate-code`, `$expand`), öffentlich ohne Zertifikat; tx.fhir.org für die Code-Suche und seit 2026-12-25 für Codes, die tx.fhir.de nicht führt, sowie den Status der SNOMED-CT-Codes | 2026-12 (Querprüfung seit Audit-Log §19; Lizenzprüfung §22: LOINC-Namen, Glossar-Codes) | deterministische Querprüfung von Codes und Anzeigetexten zusätzlich zum MII TermServ; übermittelt werden nur Codes und Suchbegriffe |
 | **Integrierter Browser von Claude Code; allgemeine KI-Sub-Agenten** | Anthropic | Modell der Hauptsitzung (Opus 5.5 am 2026-12-20, Opus 5.6 am 2026-12-25); das Modell der allgemeinen Sub-Agenten ist nicht einzeln erfasst | 2026-12-20 (Lizenzprüfung, Nachprüfung, Zenodo-Recherche); 2026-12-25 (Recherche, Überarbeitung und Gegenprüfung der 63 neuen Elemente) | Lesen von Primärquellen (Lizenztexte, Downloadbedingungen, Detailseiten von LOINC), Recherche und Berichtsentwurf; Ergebnisse von der Hauptsitzung gegengeprüft |
@@ -188,10 +188,18 @@ im Datei-Header dokumentiert, sofern das Dateiformat es erlaubt:
 <!-- AI-Assisted: Claude (Anthropic), claude-sonnet-4-6, 2026-05-06 -->
 ```
 
-> **Aktueller Stand:** Auf Datei-Ebene wird die KI-Nutzung in den YAML-Datenelementen
-> indirekt über `iso13972_metadata.publication_status: AuthorDraft` markiert (bis Schema 1.x
-> zusätzlich über `provenance.created_by`, seit Schema 2.0 über `iso13972_metadata.authors`). Eine zusätzliche, für Nicht-YAML-Dateien einheitliche
-> Header-Konvention ist in §11 als Verbesserungspunkt aufgeführt.
+> **Aktueller Stand (2026-12-26):** Die Kennzeichnung steht dort, wo die Inhalte gelesen oder weitergegeben werden:
+>
+> - **Elementdateien** (`elements/<phase>/*.yaml`): Die erste Zeile nennt Status und KI-Nutzung, zum Beispiel
+>   `# Status: AuthorDraft – ENTWURF, klinisch nicht geprüft · KI-gestützt erstellt · siehe AI_USAGE.md und DISCLAIMER.md`.
+>   Sie folgt aus `iso13972_metadata.publication_status`; `scripts/_marking.py` setzt sie, `scripts/validate.py` prüft sie
+>   in der CI.
+> - **Erzeugte Übersichten** (`docs/phases-overview.md`, `catalog/*.md`): Hinweis am Anfang.
+> - **CSV-Dateien** (`catalog/*.csv`): Spalten `publication_status` und `ai_usage` in jeder Zeile.
+> - **FHIR Logical Model** (auf Abruf erzeugt): Hinweis in der README und im Logical Model, Kopfzeile in jeder Instanz.
+> - **Metadaten** (`CITATION.cff`, `.zenodo.json`) und `DISCLAIMER.md`: Hinweis im Text.
+>
+> Für die übrigen Markdown-Dateien gilt §2; eine einheitliche Kopfzeile dafür ist in §11 als Verbesserungspunkt aufgeführt.
 
 ### 5.3 Repository-Topic
 
@@ -271,6 +279,7 @@ Folgende Bereiche unterliegen **bewusst nicht** dem KI-Workflow (entspricht Scop
 | 2026-11-25 | Scope-Erweiterung (§3, Opus 5.5): Aktualitätsprüfung der Primärquellen und Standards, Abgleich mit oBDS 3.1.0 und drei neuen Quellen (S3-LL Supportive Therapie 2.1, G-BA KFE-RL, STIKO 2026; Zitate maschinell gegen die Quelltexte geprüft), Doku-Konsistenzprüfung mit zwei Read-only-Prüfagenten; jede inhaltliche Element-Änderung datenelementweise freigegeben. Faktenkorrekturen in dieser Datei (Beitrags-Spuren, Sub-Agenten, Terminologie-Status, PR-Template). Audit-Log §16. | Marcel Susky (Repository-Maintainer), KI-assistiert (Opus 5.5) |
 | 2026-12-20 | Nachtrag (Curator-Lauf) für 2026-11-27 bis 2026-12-20: Modell `claude-fable-5-2` (Nutzbarkeitsprüfung, Quellen-Extraktion Teile 01–06) und erweiterter Einsatz von Opus 5.5 (Quellen-Extraktion, Nachsorge-Nachprüfung, Lizenzprüfung, Glossar-Codes; Audit-Log §17, §19, §20, §22) in §3; tx.fhir.de/tx.fhir.org, integrierter Browser und allgemeine Sub-Agenten als Werkzeuge in §3; §2: Quellen-Extraktion und Lizenzprüfung als Artefakte, Liste der generierten Sichten angeglichen; §4: Ausnahme Art. 50 Abs. 4 statt Abs. 2 berichtigt, Prüfpunkt Rechts- und Lizenzfragen; §5.1: Trailer `Co-Authored-By: Claude …` als Standard; §6/§7: Terminologieserver, Lizenz-Abgrenzung; §8: finaler Code of Practice, Guidelines, ICMJE 2026. Audit-Log §23. | Marcel Susky (Repository-Maintainer), KI-assistiert (Opus 5.5; Curator-Vorschläge: Sonnet 5.5) |
 | 2026-12-25 | Modell `claude-opus-5-6` ergänzt (§3); §2: 63 Datenelemente der Phasen `screening` und `initialentry` als Artefakt. Faktennachtrag im Rahmen der Doku-Konsistenz, ohne eigenen Curator-Lauf. Audit-Log §35. | Marcel Susky (Repository-Maintainer), KI-assistiert (Opus 5.6) |
+| 2026-12-26 | §5.2: Kennzeichnung auf Dateiebene umgesetzt (Kopfzeile je Elementdatei, Hinweis in den erzeugten Übersichten, Spalten `publication_status` und `ai_usage` in den CSV-Dateien, FHIR Logical Model, Zitier- und Zenodo-Metadaten); §3: Einsatz von Opus 5.6 am 2026-12-25 vervollständigt (Audit-Log §37–§39) und um den 2026-12-26 ergänzt; §11 Nr. 4 angepasst. Auf Weisung der Maintainer:in, Audit-Log §40. | Marcel Susky (Repository-Maintainer), KI-assistiert (Opus 5.6) |
 
 ---
 
@@ -297,7 +306,7 @@ Die folgenden Punkte sind **noch nicht umgesetzt** und werden im Laufe der weite
 | 1 | ~~`.github/PULL_REQUEST_TEMPLATE.md` um KI-Disclosure-Feld erweitern~~ — **erledigt** (Abschnitt „KI-Nutzung“ im PR-Template) | Macht KI-Anteil pro PR sichtbar; harmonisiert mit Commit-Trailer | hoch |
 | 2 | ~~Commit-Trailer-Konvention in CONTRIBUTING.md aufnehmen~~ — **erledigt 2026-12-20** (`Co-Authored-By: Claude …`, siehe §5.1) | Maschinenlesbare Markierung | hoch |
 | 3 | GitHub-Repository-Topic `ai-assisted` setzen (Veröffentlichungs-Checkliste FGDH) | Erkennbarkeit auf Repo-Ebene | mittel |
-| 4 | Datei-Header-Konvention `<!-- AI-Assisted: ... -->` für Markdown-Dateien außerhalb der YAMLs definieren | Einheitliche Datei-Ebene-Markierung | mittel |
+| 4 | Datei-Header-Konvention `<!-- AI-Assisted: ... -->` für die übrigen Markdown-Dateien definieren (Elementdateien und erzeugte Sichten: **erledigt 2026-12-26**, §5.2) | Einheitliche Datei-Ebene-Markierung | niedrig |
 | 5 | Rückwirkende `git notes`-Annotation für bisherige Commits prüfen | Vollständige historische Disclosure | niedrig |
 | 6 | Klinisches Review-Board konstituieren und in CODEOWNERS pflegen | Voraussetzung für Statuswechsel `AuthorDraft → CommitteeDraft → ApprovedForProductionUse` | hoch (außerhalb KI-Disclosure, hier nur erwähnt, da §6 darauf verweist) |
 | 7 | Finaler Code of Practice (2026-06-10) und Guidelines der Kommission zu Art. 50 liegen vor: Datei im Ganzen dagegen prüfen (u. a. Mehrschicht-Markierung für Quellcode); die Zuordnung der Ausnahme zu Abs. 4 ist am 2026-12-20 berichtigt | Compliance-Fortschreibung | hoch |

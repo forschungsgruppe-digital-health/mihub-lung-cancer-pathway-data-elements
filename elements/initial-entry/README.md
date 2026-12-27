@@ -1,5 +1,7 @@
 # Phase `initialentry` — Konventioneller Einstieg (Symptome, Notfall, Zufallsbefund)
 
+> ⚠️ **Entwurf – mit KI-Unterstützung erstellt.** Status `AuthorDraft`, klinisch noch nicht geprüft; siehe [`AI_USAGE.md`](../../AI_USAGE.md) und [`DISCLAIMER.md`](../../DISCLAIMER.md).
+
 12 Datenelemente vom ersten Verdacht bis zur Überweisung: Zugangsweg, Symptome, Anamnese und Risikofaktoren,
 Allgemeinzustand, Basislabor, erste Thorax-Bildgebung und Ergebnis der ambulanten Abklärung.
 

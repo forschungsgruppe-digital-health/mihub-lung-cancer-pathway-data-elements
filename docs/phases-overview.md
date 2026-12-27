@@ -1,8 +1,10 @@
 # Phasenübersicht — Datenelemente
 
+> ⚠️ **Entwurf – mit KI-Unterstützung erstellt.** Alle 175 Datenelemente haben den Status `AuthorDraft`: Sie sind klinisch noch nicht geprüft und können Fehler enthalten. Definitionen, Codes, Zuordnungen und Quellenangaben sind mit Unterstützung von KI-Sprachmodellen (Anthropic Claude) entstanden; Umfang, Modelle und Prüfung stehen in `AI_USAGE.md`. Nicht für die Versorgung von Patient:innen und nicht für klinische Entscheidungen verwenden (`DISCLAIMER.md`).
+
 Lesefreundliche 10-Spalten-Sicht je Versorgungsphase. Quelle: `elements/<phase>/*.yaml` (autogeneriert durch `scripts/build-catalog.py`).
 
-Stand: **175 Datenelemente**. Codings, Standards und Quellen sind je Element vollständig aufgeführt, in Kurzform: Codings als `system:code (Anzeigetext)`, Standards als Kennung, Quellen als Fundstelle mit Empfehlungsgrad. Profil-URLs, Abschnittstexte und der Wortlaut der eigenen MiHUB-Erhebungen stehen im YAML (Link in der Spalte `name`). Für Auswertungen: `catalog/data-dictionary.csv` (flache Sicht, 34 Spalten), `catalog/codings.csv`, `catalog/mappings.csv`, `catalog/references.csv` und `catalog/statistics.md`.
+Stand: **175 Datenelemente**. Codings, Standards und Quellen sind je Element vollständig aufgeführt, in Kurzform: Codings als `system:code (Anzeigetext)`, Standards als Kennung, Quellen als Fundstelle mit Empfehlungsgrad. Profil-URLs, Abschnittstexte und der Wortlaut der eigenen MiHUB-Erhebungen stehen im YAML (Link in der Spalte `name`). Für Auswertungen: `catalog/data-dictionary.csv` (flache Sicht, 35 Spalten), `catalog/codings.csv`, `catalog/mappings.csv`, `catalog/references.csv` und `catalog/statistics.md`.
 
 > **Drittinhalte:** Codes und Anzeigetexte fremder Terminologien (SNOMED CT, LOINC, ICD-10-GM, OPS, ICD-O-3, ICF, ATC, KDL, UCUM, RadLex, NCI Thesaurus, DICOM, RadElement, openEHR, HL7 Terminology, EBM) stehen nicht unter CC BY 4.0, sondern unter den Bedingungen ihrer Rechteinhaber; Hinweise und Pflichtvermerke in `NOTICE.md`.
 
